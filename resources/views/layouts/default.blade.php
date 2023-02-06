@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zxx">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home Page</title>
+        <!-- favicon -->
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+        <!-- bootstrap -->
+        <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+        <!-- fontawesome icon  -->
+        <link rel="stylesheet" href="{{ asset('css/fontawesome.min.css') }}">
+        <!-- flaticon css -->
+        <link rel="stylesheet" href="{{ asset('fonts/flaticon.css') }}">
+        <!-- animate.css -->
+        <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
+        <!-- Owl Carousel -->
+        <link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}">
+        <!-- magnific popup -->
+        <link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/odometer.min.css') }}">
+        <!-- stylesheet -->
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        <!-- responsive -->
+        <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+    </head>
+
+    <body>
+        @include('layouts.header')
+        @yield('content')
+        @include('layouts.footer')
+        <!-- jquery -->
+        <!-- <script src="assets/js/jquery.js"></script> -->
+        <script src="{{ asset('js/jquery-3.4.1.min.js') }}"></script>
+        <!-- bootstrap -->
+        <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+        <!-- owl carousel -->
+        <script src="{{ asset('js/owl.carousel.js') }}"></script>
+        <!-- magnific popup -->
+        <script src="{{ asset('js/jquery.magnific-popup.js') }}"></script>
+        <!-- filterizr js -->
+        <script src="{{ asset('js/jquery.filterizr.min.js') }}"></script>
+        <!-- wow js-->
+        <script src="{{ asset('js/wow.min.js') }}"></script>
+        <!-- clock js -->
+        <script src="{{ asset('js/clock.min.js') }}"></script>
+        <script src="{{ asset('js/jquery.appear.min.js') }}"></script>
+        <script src="{{ asset('js/odometer.min.js') }}"></script>
+        <script src="{{ asset('js/oddometer-active.js') }}"></script>
+        <!-- main -->
+        <script src="{{ asset('js/main.js') }}"></script>
+    </body>
+</html>
