@@ -1,4 +1,4 @@
-<!-- footer begin -->
+<!--footer begin -->
 <div class="footer" id="contact">
     <div class="container">
         <div class="row justify-content-between">
@@ -7,7 +7,7 @@
                     <a class="logo" href="index.html">
                         <img src="{{ asset('img/SportsData.png') }}" alt="">
                     </a>
-                    <p>PerediOn offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
+                    <p>Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
                     <div class="social">
                         <ul>
                             <li>
@@ -24,7 +24,7 @@
                                     <i class="fab fa-pinterest-p"></i>
                                 </a>
                                 <a href="#" class="social-icon">
-                                    <i class="fab fa-facebook-f"></i>
+                                    <i class="fab fa-linkedin"></i>
                                 </a>
                             </li>
                         </ul>
@@ -58,22 +58,16 @@
                     <h3>Useful links</h3>
                     <ul>
                         <li>
-                            <a href="#">IN-PLAY</a>
+                            <a href="{{url('odds')}}">ODDS</a>
                         </li>
                         <li>
-                            <a href="#">PROMOTIONS</a>
+                            <a href="#">EXPERTS</a>
                         </li>
                         <li>
-                            <a href="#">STATICS</a>
+                            <a href="{{url('results')}}">LATEST RESULTS</a>
                         </li>
                         <li>
-                            <a href="#">RESULTS</a>
-                        </li>
-                        <li>
-                            <a href="#">Predict now</a>
-                        </li>
-                        <li>
-                            <a href="#">GAME RESULTS</a>
+                            <a href="#">FINALS</a>
                         </li>
                         <li>
                             <a href="#">STANDINGS</a>
@@ -117,22 +111,19 @@
                             <a href="#">FOOTBALL</a>
                         </li>
                         <li>
-                            <a href="#">TENNIS</a>
-                        </li>
-                        <li>
                             <a href="#">BASKETBALL</a>
                         </li>
                         <li>
                             <a href="#">ICE HOCKEY</a>
                         </li>
                         <li>
-                            <a href="#">VOLLEYBALL</a>
+                            <a href="#">FIFA</a>
                         </li>
                         <li>
-                            <a href="#">BADMINTON</a>
+                            <a href="#">GOLF</a>
                         </li>
                         <li>
-                            <a href="#">BASEBALL</a>
+                            <a href="#">TENNIS</a>
                         </li>
                     </ul>
                 </div>
@@ -164,8 +155,15 @@
                                 </div>
                                 
                                 <div class="single-method">
-                                    <img src="{{ asset('img/brand-5.png') }}" alt="">
+                                    <img src="{{ asset('img/brand-6.png') }}" alt="">
                                 </div>
+                                 <div class="single-method">
+                                    <img src="{{ asset('img/brand-7.png') }}" alt="">
+                                </div>
+                                 <div class="single-method">
+                                    <img src="{{ asset('img/brand-8.png') }}" alt="">
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -177,15 +175,15 @@
 <!-- footer end -->
 
 <!-- notes begin -->
-<div class="notes">
+<!-- <div class="notes">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xl-10 col-lg-10">
-                PerediOn is a sports prediction html template, published by autworks throgh envato marketplace. You can use this template on any kind of sports prediction in the world. as like football, baseball, soccer, cricket etc. all rights reserved by autworks © 2020.
+                Sportsdata Odds is a sports prediction html template, published by autworks throgh envato marketplace. You can use this template on any kind of sports prediction in the world. as like football, baseball, soccer, cricket etc. all rights reserved by autworks © 2020.
             </div>
         </div>
     </div>
-</div>
+</div> -->
 <!-- notes end -->
 
 <!-- copyright footer begin -->
@@ -194,15 +192,15 @@
         <div class="row justify-content-between">
             <div class="col-xl-5 col-md-6 col-lg-6 d-lg-flex d-lg-flex d-block align-items-center">
                 <p class="copyright-text">
-                    <a href="#">PerediOn</a> © 2020. PRIVACY POLICY
+                    <a href="#">Sportsdata Odds</a> © 2023. PRIVACY POLICY
                 </p>
             </div>
             <div class="text-right col-md-6 col-xl-4 col-lg-6 d-xl-flex d-lg-flex d-block align-items-center">
                 <p class="copyright-text">
-                    Powerd By <a href="https://themeforest.net/user/autworks/portfolio">Autworks ( Envato Author )</a>
+                    Powerd By <a href="#">Sportsdata</a>
                 </p>
             </div>
         </div>
     </div>
 </div>
-<!-- copyright footer end -->
+<!-- copyright footer end

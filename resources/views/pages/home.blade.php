@@ -1,1822 +1,23 @@
 @extends('layouts.default')
 @section('content')
     @include('layouts.slider')
-	<!-- betting begin -->
-	<div class="betting" id="in_play">
-	    <div class="container">
-	        <div class="row justify-content-center">
-	            <div class="col-xl-6 col-lg-8 col-md-8">
-	                <div class="section-title">
-	                    <h2>Predict & Playing Now</h2>
-	                    <p>PerediOn shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
-	                </div>
-	            </div>
-	        </div>
-	        <div class="betting-table">
-	            <div class="row">
-	                <div class="col-xl-2 col-lg-2">
-	                    <div class="bett-menu">
-	                        <ul class="nav nav-tabs" id="myTab" role="tablist">
-	                            <li class="nav-item">
-	                                <a class="nav-link active" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
-	                                    <i class="flaticon-medal"></i>
-	                                    <span class="text">
-	                                        all sports
-	                                    </span> 
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="football-tab" data-toggle="tab" href="#football" role="tab" aria-controls="football" aria-selected="false">
-	                                    <i class="flaticon-football"></i>
-	                                    <span class="text">
-	                                        football
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="tennis-tab" data-toggle="tab" href="#tennis" role="tab" aria-controls="tennis" aria-selected="false">
-	                                    <i class="flaticon-tennis-ball"></i>
-	                                    <span class="text">
-	                                        tennis
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="basketball-tab" data-toggle="tab" href="#basketball" role="tab" aria-controls="basketball" aria-selected="false">
-	                                    <i class="flaticon-basketball-ball-variant"></i>
-	                                    <span class="text">
-	                                        Basketball
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="hockey-tab" data-toggle="tab" href="#hockey" role="tab" aria-controls="hockey" aria-selected="false">
-	                                    <i class="flaticon-ice-hockey"></i>
-	                                    <span class="text">
-	                                        Ice hockey
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="volleyball-tab" data-toggle="tab" href="#volleyball" role="tab" aria-controls="volleyball" aria-selected="false">
-	                                    <i class="flaticon-volleyball"></i>
-	                                    <span class="text">
-	                                        VOLLEYBALL
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="badminton-tab" data-toggle="tab" href="#badminton" role="tab" aria-controls="badminton" aria-selected="false">
-	                                    <i class="flaticon-badminton"></i>
-	                                    <span class="text">
-	                                        BADMINTON
-	                                    </span>
-	                                </a>
-	                            </li>
-	                            <li class="nav-item">
-	                                <a class="nav-link" id="baseball-tab" data-toggle="tab" href="#baseball" role="tab" aria-controls="baseball" aria-selected="false">
-	                                    <i class="flaticon-baseball"></i>
-	                                    <span class="text">
-	                                        BASEBALL
-	                                    </span>
-	                                </a>
-	                            </li>
-	                        </ul>
-	                    </div>
-	                </div>
-	                <div class="col-xl-10 col-lg-10">
-	                    <div class="tab-content bet-tab-content" id="myTabContent">
-	                        <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
-	                            <div class="sport-content-title">
-	                                <h3>All Sports 
-	                                    <span class="sport-content-conter">[30]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">England International League</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.00</span>
-	                                                <span class="result-for-final">
-	                                                    arsenal
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">5.75</span>
-	                                                <span class="result-for-final">
-	                                                    everton
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.52</span>
-	                                                <span class="result-for-final">
-	                                                    Aston Villa
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.35</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.65</span>
-	                                                <span class="result-for-final">
-	                                                    Norwich City
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.50</span>
-	                                                <span class="result-for-final">
-	                                                    West Ham United
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.45</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.75</span>
-	                                                <span class="result-for-final">
-	                                                    Bournemouth
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">France National tennis</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">League of europe</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="football" role="tabpanel" aria-labelledby="football-tab">
-	                            <div class="sport-content-title">
-	                                <h3>Football 
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">England International League</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.00</span>
-	                                                <span class="result-for-final">
-	                                                    arsenal
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">5.75</span>
-	                                                <span class="result-for-final">
-	                                                    everton
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.52</span>
-	                                                <span class="result-for-final">
-	                                                    Aston Villa
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.35</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.65</span>
-	                                                <span class="result-for-final">
-	                                                    Norwich City
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-football"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.50</span>
-	                                                <span class="result-for-final">
-	                                                    West Ham United
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.45</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.75</span>
-	                                                <span class="result-for-final">
-	                                                    Bournemouth
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="tennis" role="tabpanel" aria-labelledby="tennis-tab">
-	                            <div class="sport-content-title">
-	                                <h3>tennis
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">France National tennis</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-tennis-ball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="basketball" role="tabpanel" aria-labelledby="basketball-tab">
-	                            <div class="sport-content-title">
-	                                <h3>basketball
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">League of europe</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-basketball-ball-variant"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="hockey" role="tabpanel" aria-labelledby="hockey-tab">
-	                            <div class="sport-content-title">
-	                                <h3>ice hockey
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            
-	                            <div class="sports-list">
-	                                <h4 class="title">Hocky Tour'20</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-ice-hockey"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-ice-hockey"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-ice-hockey"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="volleyball" role="tabpanel" aria-labelledby="volleyball-tab">
-	                            <div class="sport-content-title">
-	                                <h3>volleyball
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">Hocky Tour'20</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-volleyball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-volleyball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-volleyball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="badminton" role="tabpanel" aria-labelledby="badminton-tab">
-	                            <div class="sport-content-title">
-	                                <h3>badminton
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            
-	                            <div class="sports-list">
-	                                <h4 class="title">Hocky Tour'20</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-badminton"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-badminton"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-badminton"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                        <div class="tab-pane fade" id="baseball" role="tabpanel" aria-labelledby="baseball-tab">
-	                            <div class="sport-content-title">
-	                                <h3>baseball
-	                                    <span class="sport-content-conter">[3]</span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title">Hocky Tour'20</h4>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-baseball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Quentin Robert
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.25</span>
-	                                                <span class="result-for-final">
-	                                                    Kenny Schepper
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.62</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.44</span>
-	                                                <span class="result-for-final">
-	                                                    Quentin Robert
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-baseball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Christian Langmo
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    5
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">1.70</span>
-	                                                <span class="result-for-final">
-	                                                    Christian Langmo
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.30</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.05</span>
-	                                                <span class="result-for-final">
-	                                                    Manuel Pena Lopez
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box">
-	                                    <div class="part-icon">
-	                                        <i class="flaticon-baseball"></i>
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Nantes II
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                    <div class="part-match">
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">3.22</span>
-	                                                <span class="result-for-final">
-	                                                    Stade Bordelais
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">4.00</span>
-	                                                <span class="result-for-final">
-	                                                    draw
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                        <div class="single-place-to-bet">
-	                                            <a href="#">
-	                                                <span class="bet-price">2.45</span>
-	                                                <span class="result-for-final">
-	                                                    Nantes II
-	                                                </span>
-	                                            </a>
-	                                        </div>
-	                                    </div>
-	                                    <div class="part-bnonus">
-	                                        <span class="bonus-number">+336</span>
-	                                    </div>
-	                                </div>
-	                            </div>
-	                        </div>
-	                    </div>
-	                </div>
-	            </div>
-	        </div>
-	    </div>
-	</div>
-	<!-- betting end -->
+	
 	<!-- about begin -->
 	<div class="about">
 	    <div class="container">
 	        <div class="row no-gutters">
 	            <div class="col-xl-8 col-lg-8">
 	                <div class="part-img">
-	                    <img src="{{ asset('img/about.jpg') }}" alt="">
+	                    <img src="{{ asset('img/about2.jpg') }}" alt="">
 	                </div>
 	            </div>
 	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
 	                <div>
 	                    <div class="part-text">
-	                        <h2>Introducing Our Words</h2>
-	                        <p>The bigger the sports event the more interest, excitement and media attention on the action. And the more betting markets we have available here at Peredion to turn your opinions into winning bets. And few events come any bigger than the World Cup and the Olympics.</p>
+	                        <h2>Very Edge Imagiable</h2>
+	                        <p>Emporing Your Winning Experience. Start Your Winning Journey With The Real Time Odds From SportsData. Covering The Biggest Sports Events To Everyday Action Daily</p>
 	                    </div>
-	                    <a href="#" class="about-btn">Predict Now</a>
+	                    <a href="{{url('odds')}}" class="about-btn">Predict Now</a>
 	                </div>
 	            </div>
 	        </div>
@@ -1827,9 +28,9 @@
 	<!-- cta begin -->
 	<div class="cta">
 	    <div class="container">
-	        <h3>PerediOn shows real time odds for betting with the higher stakes you can get.</h3>
+	        <h3>Sportsdata Odds shows real time odds for betting with the higher stakes you can get.</h3>
 	        <div class="cta-btn-group">
-	            <a href="#" class="bet-btn bet-btn-base">Predict Now</a>
+	            <a href="{{url('odds')}}" class="bet-btn bet-btn-base">Predict Now</a>
 	            <a href="#" class="bet-btn bet-btn-border">Explore More</a>
 	        </div>
 	    </div>
@@ -1842,8 +43,8 @@
 	        <div class="row justify-content-center">
 	            <div class="col-xl-6 col-lg-6 col-md-8">
 	                <div class="section-title">
-	                    <h2>PerediOn Features</h2>
-	                    <p>PerediOn shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
+	                    <h2>Sportsdata Odds Features</h2>
+	                    <p>Sportsdata Odds shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
 	                </div>
 	            </div>
 	        </div>
@@ -1855,7 +56,7 @@
 	                    </div>
 	                    <div class="part-text">
 	                        <h3 class="title">Live Prediction</h3>
-	                        <p>PerediOn has a quality in-play Prediction service and the live console has extensive coverage from sporting events and prediction markets.</p>
+	                        <p>Sportsdata Odds has a quality in-play Prediction service and the live console has extensive coverage from sporting events and prediction markets.</p>
 	                    </div>
 	                </div>
 	            </div>
@@ -1866,7 +67,7 @@
 	                    </div>
 	                    <div class="part-text">
 	                        <h3 class="title">Daily Promotions</h3>
-	                        <p>PerediOn offers a huge range of different promotions, every day. These include money-back offers when your horse is beaten by a nose.</p>
+	                        <p>Sportsdata Odds offers a huge range of different promotions, every day. These include money-back offers when your horse is beaten by a nose.</p>
 	                    </div>
 	                </div>
 	            </div>
@@ -1888,7 +89,7 @@
 	                    </div>
 	                    <div class="part-text">
 	                        <h3 class="title">Prediction browser</h3>
-	                        <p>PerediOn on an arbitrage or value predict is extremely easy. All the information you need is gathered on one single Prediction Browser using the software.</p>
+	                        <p>Sportsdata Odds on an arbitrage or value predict is extremely easy. All the information you need is gathered on one single Prediction Browser using the software.</p>
 	                    </div>
 	                </div>
 	            </div>
@@ -1926,7 +127,7 @@
 	            <div class="col-xl-6 col-lg-6 col-md-8">
 	                <div class="section-title">
 	                    <h2>Upcoming Match</h2>
-	                    <p>PerediOn shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
+	                    <p>Sportsdata Odds shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
 	                </div>
 	            </div>
 	        </div>
@@ -1940,9 +141,9 @@
 	                    <div class="part-team">
 	                        <div class="single-team">
 	                            <div class="logo">
-	                                <img src="{{ asset('img/team-1.png') }}" alt="">
+	                                <img src="{{ asset('img/NHLTEAM/Arizona 2.png') }}" alt="">
 	                            </div>
-	                            <span class="team-name">Khulna Tigers</span>
+	                            <span class="team-name">Arizona</span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -1956,15 +157,15 @@
 	                        </div>
 	                        <div class="single-team">
 	                            <div class="logo">
-	                                <img src="{{ asset('img/team-2.png') }}" alt="">
+	                                <img src="{{ asset('img/NHLTEAM/Baltimore 1.png') }}" alt="">
 	                            </div>
-	                            <span class="team-name">Dhaka Platoon</span>
+	                            <span class="team-name">Baltimore</span>
 	                        </div>
 	                    </div>
 	                    <span class="to-begin-time">
 	                        Starting on
 	                    </span>
-	                    <div class="part-timer timer" data-date="30 April 2020 9:56:00 GMT+01:00">
+	                    <div class="part-timer timer" data-date="22 February 2023 9:56:00 GMT+01:00">
 	                        <div class="single-time">
 	                            <span class="number day">01</span>
 	                            <span class="title">Days</span>
@@ -1989,11 +190,11 @@
 	                    <div class="single-upcoming-match">
 	                        <div class="single-team">
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-1.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Arizona 2.png') }}" alt="">
 	                            </div>
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    Khulna tigers
+	                                    Arizona
 	                                </span>
 	                            </div>
 	                        </div>
@@ -2001,22 +202,22 @@
 	                        <div class="single-team">
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    dhaka platoon
+	                                    Boston
 	                                </span>
 	                            </div>
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-2.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Boston 1.png') }}" alt="">
 	                            </div>
 	                        </div>
 	                    </div>
 	                    <div class="single-upcoming-match">
 	                        <div class="single-team">
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-3.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Chi Cubs 1.png') }}" alt="">
 	                            </div>
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    Cumilla Viking
+	                                    Chi Cubs
 	                                </span>
 	                            </div>
 	                        </div>
@@ -2024,22 +225,22 @@
 	                        <div class="single-team">
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    Barishal Bulls
+	                                    Chi Sox
 	                                </span>
 	                            </div>
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-4.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Chi Sox 1.png') }}" alt="">
 	                            </div>
 	                        </div>
 	                    </div>
 	                    <div class="single-upcoming-match">
 	                        <div class="single-team">
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-5.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Cleveland 1.png') }}" alt="">
 	                            </div>
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    CG challenge
+	                                    Cleveland
 	                                </span>
 	                            </div>
 	                        </div>
@@ -2047,22 +248,22 @@
 	                        <div class="single-team">
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    r.shahi royals
+	                                   Colorado
 	                                </span>
 	                            </div>
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-6.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Colorado.png') }}" alt="">
 	                            </div>
 	                        </div>
 	                    </div>
 	                    <div class="single-upcoming-match">
 	                        <div class="single-team">
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-7.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Detroit 2.png') }}" alt="">
 	                            </div>
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    Khulna tigers
+	                                    Detroit
 	                                </span>
 	                            </div>
 	                        </div>
@@ -2070,11 +271,11 @@
 	                        <div class="single-team">
 	                            <div class="part-text">
 	                                <span class="team-name">
-	                                    dhaka platoon
+	                                   Texas
 	                                </span>
 	                            </div>
 	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/team-8.png') }}" alt="">
+	                                 <img src="{{ asset('img/NHLTEAM/Texas.png') }}" alt="">
 	                            </div>
 	                        </div>
 	                    </div>
@@ -2132,7 +333,7 @@
 	        <div class="row justify-content-center">
 	            <div class="col-xl-7 col-lg-7">
 	                <div class="section-title">
-	                    <h2>Feedback to PerediOn</h2>
+	                    <h3>Feedback to Sportsdata Odds</h3>
 	                    <!-- <p>PerediOn shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p> -->
 	                </div>
 	            </div>
@@ -2142,46 +343,46 @@
 	                <div class="testimonial-slider owl-carousel owl-theme">
 	                    <div class="single-testimonial">
 	                        <div class="part-img">
-	                            <img src="{{ asset('img/testi-user-1.jpg') }}" alt="">
+	                            <img src="{{ asset('img/Stefan.jpg') }}" alt="">
 	                        </div>
 	                        <div class="part-text">
 	                            <i class="icon-for-quot fas fa-quote-left"></i>
-	                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
+	                            <p>Considers problems as a challenge and enjoys finding creative yet appropriate solutions. Sportsdata is able to work out his own solutions, but also works well with a group to solve problems. </p>
 	                            <span class="position">
 	                                Player
 	                            </span>
 	                            <span class="user-name">
-	                                Illustino Calibia
+	                                Stefan Combs
 	                            </span>
 	                        </div>
 	                    </div>
 	                    <div class="single-testimonial">
 	                        <div class="part-img">
-	                            <img src="{{ asset('img/testi-user-1.jpg') }}" alt="">
+	                            <img src="{{ asset('img/Iona.jpg') }}" alt="">
 	                        </div>
 	                        <div class="part-text">
 	                            <i class="icon-for-quot fas fa-quote-left"></i>
-	                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
+	                            <p>From a set of data, Sportsdata is able to establish a principle, or work out a rule, or suggest a reason for failure or success. Her analysis is always accurate and sometimes original. </p>
 	                            <span class="position">
 	                                Player
 	                            </span>
 	                            <span class="user-name">
-	                                Illustino Calibia
+	                                Iona Taylor
 	                            </span>
 	                        </div>
 	                    </div>
 	                    <div class="single-testimonial">
 	                        <div class="part-img">
-	                            <img src="{{ asset('img/testi-user-1.jpg') }}" alt="">
+	                            <img src="{{ asset('img/Leslie.jpg') }}" alt="">
 	                        </div>
 	                        <div class="part-text">
 	                            <i class="icon-for-quot fas fa-quote-left"></i>
-	                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint nesciunt dignissimos laborum praesentium illo dolorem, fuga commodi? Laudantium totam porro quod nihil eius!</p>
+	                            <p>Sportsdata has outstanding artistic or craft skills, bringing creativity and originality to the task. </p>
 	                            <span class="position">
 	                                Player
 	                            </span>
 	                            <span class="user-name">
-	                                Illustino Calibia
+	                                Leslie Sawyer
 	                            </span>
 	                        </div>
 	                    </div>
@@ -2200,261 +401,94 @@
 	            <div class="col-xl-5 col-lg-5">
 	                <div class="part-img">
 	                    <img class="app" src="{{ asset('img/app.png') }}" alt="">
-	                    <img class="app" src="{{ asset('img/app.png') }}" alt="">
+	                    <img class="app" src="{{ asset('img/app1.png') }}" alt="">
 	                </div>
 	            </div>
 	            <div class="col-xl-6 col-lg-7 col-md-10 d-xl-flex d-lg-flex d-block align-items-xl-baseline align-items-lg-center">
 	                <div>
 	                    <div class="part-text">
-	                        <h4>enjoy your favourites right now</h4>
-	                        <h3>download our app</h3>
-	                        <p>Predict you love anywhere, on any device with <span><img src="{{ asset('img/small-logo.png') }}" alt=""></span> stream app. included at no additional cost, exclusively for PerediOn customers. It comes with two variations. Dark & Light. You can get to download <span><img src="{{ asset('img/small-logo.png') }}" alt=""></span> on google play store an apple mobile store.</p>
-	                        <ul>
-	                            <li>
-	                                <a href="#">
-	                                    <img src="{{ asset('img/apple.png') }}" alt="">
-	                                </a>
-	                            </li>
-	                            <li>
-	                                <a href="#">
-	                                    <img src="{{ asset('img/and.png') }}" alt="">
-	                                </a>
-	                            </li>
-	                        </ul>
-	                    </div>
-	                    <div class="app-features">
-	                        <div class="single-feature">
-	                            <div class="part-icon">
-	                                <img src="{{ asset('img/svg/ram.svg') }}" alt="">
-	                            </div>
-	                            <span class="title">
-	                                lite weight
-	                            </span>
-	                        </div>
-	                        <div class="single-feature">
-	                            <div class="part-icon">
-	                                <img src="{{ asset('img/svg/memory-card.svg') }}" alt="">
-	                            </div>
-	                            <span class="title">
-	                                2MB size
-	                            </span>
-	                        </div>
-	                        <div class="single-feature">
-	                            <div class="part-icon">
-	                                <img src="{{ asset('img/svg/dark-and-light.svg') }}" alt="">
-	                            </div>
-	                            <span class="title">
-	                                light & dark
-	                            </span>
-	                        </div>
-	                        <div class="single-feature">
-	                            <div class="part-icon">
-	                                <img src="{{ asset('img/svg/easy-return.svg') }}" alt="">
-	                            </div>
-	                            <span class="title">
-	                                easy to use
-	                            </span>
-	                        </div>
-	                    </div>
+	                        <h4>Marc Lawrence's Playbook Sports Handicapping</h4>
+	                        <h3>Guaranteed Experts Picks</h3>
+	                        <p>Marc Lawrence's Playbook, the nation's most respected sports handicapping service. Providing free and guaranteed picks and award winning newsletters.</p>
+	                        <a href="https://www.picksite.com/picks" target="_blank" class="vew-more-news bet-btn bet-btn-dark-light">
+				                Visit Picks Now
+				            </a>
+	                    </div>	                   
 	                </div>
 	            </div>
 	        </div>
 	    </div>
 	</div>
-	<!-- download app end -->
+	
+	<div class="promotions">
+            <div class="container">
+            	<div class="row justify-content-center">
+	            <div class="col-xl-6 col-lg-8 col-md-8">
+	                <div class="section-title">
+	                    <h2 style="color: white;">PLAYBOOKSPORTS STORE</h2>
+	                    <p style="color: white;">Marc Lawrence's Playbook, the nation's most respected sports handicapping service. Providing free and guaranteed picks and award winning newsletters.</p>
+	                </div>
+	            </div>
+	        </div>
 
-	<!-- sponsor begin -->
-	<div class="sponsor">
-	    <div class="container">
-	        <div class="row">
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-1.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-2.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-3.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-6.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-5.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-4.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-7.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	            <div class="col-xl-3 col-lg-3 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div class="single-sponsor">
-	                    <a href="#">
-	                        <img src="{{ asset('img/sponsor-8.png') }}" alt="">
-	                    </a>
-	                </div>
-	            </div>
-	        </div>
-	    </div>
-	</div>
-	<!-- sponsor end -->
-
-	<!-- news letter begin -->
-	<div class="newsletter">
-	    <div class="container">
-	        <div class="row no-gutters justify-content-center">
-	            <div class="col-xl-4 col-lg-4">
-	                <div class="part-img">
-	                    <img src="{{ asset('img/newsletter-img.png') }}" alt="">
-	                </div>
-	            </div>
-	            <div class="col-xl-8 col-lg-10">
-	                <div class="part-text">
-	                    <h4>PerediOn Newsletter</h4>
-	                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident et repellendus deleniti dolor aperiam, magni est tenetur ullam omnis eius illo cum cupiditate, eligendi aspernatur praesentium fuga.</p>
-	                    <div class="part-form">
-	                        <form>
-	                            <input type="text" placeholder="Input Your Mail Here">
-	                            <button type="submit">
-	                                <img src="{{ asset('img/svg/spaceship.svg') }}" alt="">
-	                            </button>
-	                        </form>
-	                    </div>
-	                </div>
-	            </div>
-	        </div>
-	    </div>
-	</div>
+                <div class="row">
+                    <div class="col-xl-3 col-lg-6">
+                        <div class="single-promotion">
+                            <div class="single-promotion-img">
+                                <img src="{{ asset('img/last1.jpg') }}" alt="">
+                            </div>
+                            <div class="part-text">
+                                <span class="sub-title">Online Publications</span>
+                                <h4 class="title">As Low as $12.00</h4>
+                                <p>Newsletters, Digital Magazines and More, Instant Download</p>
+                                <a href="https://www.ipsports.net/ecps/ecapper_store/index.php?SITE_ID=0&CATEGORY_ID=1" target="_blank">See All</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6">
+                        <div class="single-promotion">
+                            <div class="single-promotion-img">
+                                <img src="{{ asset('img/last2.jpg') }}" alt="">
+                            </div>
+                            <div class="part-text">
+                                <span class="sub-title">Print Publications</span>
+                                <h4 class="title">As Low as $25.00</h4>
+                                <p>Magazines, Black Book Stat & Log Book Printed and Shipped</p>
+                                <a href="https://www.ipsports.net/ecps/ecapper_store/index.php?SITE_ID=0&CATEGORY_ID=2" target="_blank">See All</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6">
+                        <div class="single-promotion">
+                            <div class="single-promotion-img">
+                                <img src="{{ asset('img/last3.jpg') }}" alt="">
+                            </div>
+                            <div class="part-text">
+                                <span class="sub-title">Pick Services</span>
+                                <h4 class="title">As Low as $79.00</h4>
+                                <p>Marc Lawrence's Late Phone Service All Sports</p>
+                                <a href="https://www.ipsports.net/ecps/ecapper_store/index.php?SITE_ID=0&CATEGORY_ID=3" target="_blank">See All</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6">
+                        <div class="single-promotion">
+                            <div class="single-promotion-img">
+                                <img src="{{ asset('img/last4.jpg') }}" alt="">
+                            </div>
+                            <div class="part-text">
+                                <span class="sub-title">Playbucks Tokens</span>
+                                <h4 class="title">As Low as $1.00</h4>
+                                <p>20% Free Bonus, VIP Members Save 20%</p>
+                                <a href="https://www.ipsports.net/ecps/ecapper_store/index.php?SITE_ID=0&CATEGORY_ID=ALL" target="_blank">See All</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
 	<!-- news letter end -->
 
-	<!-- blog begin -->
-	<div class="blog">
-	    <div class="container">
-	        <div class="row justify-content-center">
-	            <div class="col-xl-6 col-lg-6 col-md-8">
-	                <div class="section-title">
-	                    <h2>Our Latest news</h2>
-	                    <p>PerediOn shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
-	                </div>
-	            </div>
-	        </div>
-	        <div class="row">
-	            <div class="col-xl-4 col-lg-4 col-md-6">
-	                <div class="single-blog">
-	                    <div class="part-img">
-	                        <img src="{{ asset('img/blog-1.jpg') }}" alt="">
-	                        <a href="#"><i class="far fa-eye"></i></a>
-	                        <div class="post-date">
-	                            <span class="date">16</span>
-	                            <span class="month">Dec</span>
-	                        </div>
-	                    </div>
-	                    <div class="part-text">
-	                        <a href="#" class="title">How could the Premier League resume?</a>
-	                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.</p>
-	                       <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
-	                    </div>
-	                </div>
-	            </div>
-	            <div class="col-xl-4 col-lg-4 col-md-6">
-	                <div class="single-blog">
-	                    <div class="part-img">
-	                        <img src="{{ asset('img/blog-2.jpg') }}" alt="">
-	                        <a href="#"><i class="far fa-eye"></i></a>
-	                        <div class="post-date">
-	                            <span class="date">26</span>
-	                            <span class="month">JAn</span>
-	                        </div>
-	                    </div>
-	                    <div class="part-text">
-	                        <a href="#" class="title">When coronavirus stops your league</a>
-	                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.</p>
-	                        <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
-	                    </div>
-	                </div>
-	            </div>
-	            <div class="col-xl-4 col-lg-4 col-md-6">
-	                <div class="single-sidebar">
-	                    <div class="popular-news">
-	                        <div class="single-post">
-	                            <div>
-	                                <div class="part-img">
-	                                    <img src="{{ asset('img/popular-news-1.jpg') }}" alt="">
-	                                </div>
-	                            </div>
-	                            <div class="part-text">
-	                                <a href="#">How could the Premier League resume?</a>
-	                            </div>
-	                        </div>
-	                        <div class="single-post">
-	                            <div>
-	                                <div class="part-img">
-	                                    <img src="{{ asset('img/popular-news-2.jpg') }}" alt="">
-	                                </div>
-	                            </div>
-	                            <div class="part-text">
-	                                <a href="#">How could the Premier League resume?</a>
-	                            </div>
-	                        </div>
-	                        <div class="single-post">
-	                            <div>
-	                                <div class="part-img">
-	                                    <img src="{{ asset('img/popular-news-3.jpg') }}" alt="">
-	                                </div>
-	                            </div>
-	                            <div class="part-text">
-	                                <a href="#">How could the Premier League resume?</a>
-	                            </div>
-	                        </div>
-	                        <div class="single-post">
-	                            <div>
-	                                <div class="part-img">
-	                                    <img src="{{ asset('img/popular-news-1.jpg') }}" alt="">
-	                                </div>
-	                            </div>
-	                            <div class="part-text">
-	                                <a href="#">How could the Premier League resume?</a>
-	                            </div>
-	                        </div>
-	                    </div>
-	                </div>
-	            </div>
-	        </div>
-	        <div class="text-center">
-	            <a href="#" class="vew-more-news bet-btn bet-btn-base">
-	                <i class="fas fa-redo"></i> See More News
-	            </a>
-	        </div>
-	    </div>
-	</div>
-	<!-- blog end -->
 @endsection

@@ -4,7 +4,7 @@
     <span>SPORTS-ODDS LOADING</span>
 </div>
 <!-- preloader end -->
-
+  @include('layouts.score')
 <!-- header begin -->
 <div class="header">
     <div class="header-top">

@@ -1,4 +1,6 @@
 <div id="navbar" class="header-bottom">
+
+
     <div class="container">
         <div class="row">
             <div class="col-xl-2 col-lg-2 d-xl-flex d-lg-flex d-block align-items-center">
@@ -34,7 +36,7 @@
                                     <a class="nav-link" href="statics.html">EXPERTS</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="promotions.html">LATEST RESULTS</a>
+                                    <a class="nav-link" href="{{url('results')}}">LATEST RESULTS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="contact.html">FINALS</a>

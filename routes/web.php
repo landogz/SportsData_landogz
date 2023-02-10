@@ -18,3 +18,5 @@ Route::get('/home','HomeController@index')->name('home');
 
 Route::get('/odds', 'OddsController@index');
 
+Route::get('/results', 'ResultsController@index');
+
