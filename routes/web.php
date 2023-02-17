@@ -20,3 +20,6 @@ Route::get('/odds', 'OddsController@index');
 
 Route::get('/results', 'ResultsController@index');
 
+Route::get('/finals', 'FinalsController@index');
+
+
