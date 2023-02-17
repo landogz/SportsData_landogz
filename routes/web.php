@@ -22,4 +22,5 @@ Route::get('/results', 'ResultsController@index');
 
 Route::get('/finals', 'FinalsController@index');
 
+Route::get('/experts', 'ExpertsController@index');
 

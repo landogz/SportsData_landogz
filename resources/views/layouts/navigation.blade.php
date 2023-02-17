@@ -33,7 +33,7 @@
                                     <a class="nav-link" href="{{url('odds')}}">ODDS</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="statics.html">EXPERTS</a>
+                                    <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('results')}}">LATEST RESULTS</a>
