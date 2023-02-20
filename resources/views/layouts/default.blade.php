@@ -25,6 +25,9 @@
         <link rel="stylesheet" href="{{ asset('css/style.css') }}">
         <!-- responsive -->
         <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css">
     </head>
 
     <body>
@@ -51,5 +54,36 @@
         <script src="{{ asset('js/oddometer-active.js') }}"></script>
         <!-- main -->
         <script src="{{ asset('js/main.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+
+        <script type="text/javascript">
+    $(document).ready(function($) {
+      $('.card-slider').slick({
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        autoplay: false,
+        autoplaySpeed: 2000,
+        arrows: true,
+        responsive: [{
+          breakpoint: 600,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1
+          }
+        },
+        {
+           breakpoint: 400,
+           settings: {
+              arrows: false,
+              slidesToShow: 1,
+              slidesToScroll: 1
+           }
+        }]
+    });
+});
+</script>
     </body>
 </html>
