@@ -31,7 +31,7 @@
                         <div class="col-xl-4 col-lg-4 col-md-4">
                             <div class="form-group">
                                 <div class="form-control select-rolan">
-                                		<p style="padding-top:10px;"><a href="#">YESTERDAY</a> | <a href="#">TODAY</a></p>
+                                		<p style=""><a href="#">YESTERDAY</a> | <a href="#">TODAY</a></p>
                                 </div>
                             </div>
                         </div>
