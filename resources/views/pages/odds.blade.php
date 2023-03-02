@@ -4,14 +4,14 @@
 	<!-- betting begin -->
 	<div class="betting" id="in_play">
 	    <div class="container">
-	        <div class="row justify-content-center">
+	      <!--   <div class="row justify-content-center">
 	            <div class="col-xl-6 col-lg-8 col-md-8">
 	                <div class="section-title">
 	                    <h2>Predict & Playing Now</h2>
 	                    <p>Sportsdata Odds shows real time odds for betting with the higher stakes you can get. We place your bets in various bMakers to do highest liquidity</p>
 	                </div>
 	            </div>
-	        </div>
+	        </div> -->
 	        <div class="betting-table">
 	            <div class="row">
 	                <div class="col-xl-2 col-lg-2">
@@ -80,24 +80,32 @@
 	                <div class="col-xl-10 col-lg-10">
 	                    <div class="tab-content bet-tab-content" id="myTabContent">
 	                        <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
-	                            <div class="sport-content-title">
-	                                <h3>All Sports 			
-	                                    <span class="sport-content-conter">[30]</span>
-	                                    <span class="sport-content-conter"><a class="all-sports" href="#">SPORTS BOOK 1</a></span>
-	                                    <span class="sport-content-conter"><a class="all-sports" href="#">SPORTS BOOK 2</a></span>
-	                                    <span class="sport-content-conter"><a class="all-sports" href="#">SPORTS BOOK 3</a></span>
-	                                </h3>
-	                                <span class="sport-content-conter righttext" style="color: black !important;">
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>All Sports 			
+								         <span class="sport-content-conter">[30]</span>
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								      </select>
+								   </div>
+								</div>
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
 	                                    	<a href="#">SATURDAY </a> |
 	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
 	                                    	<a href="#">MONDAY</a>
 	                                    </span>
-
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title"> </h4>
+	                                </h4><br>
 	                                <div style="overflow-x:auto;">
-		                                <table>
+		                                <table class="table table-striped">
 										  <tr>
 										    <th style="width: 365px;">ROT | TIME</th>
 										    <th>Open</th>
@@ -318,9 +326,9 @@
 		                                        </ul>
 										    </td>										   
 										  </tr>
-										  <tr>
+										<!--   <tr>
 										    <td>&nbsp </td><td></td> <td></td> <td></td> <td></td> <td></td>									   
-										  </tr>
+										  </tr> -->
 										   <tr>
 										    <td>
 										   <div class="single-sport-box">
@@ -542,577 +550,706 @@
 	                            
 	                        </div>
 	                        <div class="tab-pane fade" id="football" role="tabpanel" aria-labelledby="football-tab">
-	                            <div class="sport-content-title">
-	                                <h3>Football 
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>Football 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
 	                                    <a href="#"> <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>
 	                                    <a href="#"> <img src="{{ asset('img/logos/ncaafb_logo.png') }}" alt="NCAA" height="30" style="margin-right: 20px;"> </a>
 	                                    <a href="#"> <img src="{{ asset('img/logos/afb.png') }}" alt="AFB" height="30" style="margin-right: 20px;"> </a>
-	                                    <a href="#"> <img src="{{ asset('img/logos/cfl_logo.png') }}" alt="CFL" height="30" style="margin-right: 20px;"> </a>                                  	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
+	                                    <a href="#"> <img src="{{ asset('img/logos/cfl_logo.png') }}" alt="CFL" height="30" style="margin-right: 20px;"> </a>             
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
 	                            <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                <h4 class="title text-center"> 
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+
+										  <tr>
+										</table>
+									</div>
 	                            </div>
 	                        </div>	                       
 	                        <div class="tab-pane fade" id="basketball" role="tabpanel" aria-labelledby="basketball-tab">
-	                            <div class="sport-content-title">
-	                                 <h3>basketball 
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>basketball 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
 	                                    <a href="#"> <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>
 	                                    <a href="#"> <img src="{{ asset('img/logos/mens_ncaabb.jpeg') }}" alt="NCAA" height="30" style="margin-right: 20px;"> </a>
 	                                    <a href="#"> <img src="{{ asset('img/logos/wnba_logo.jpeg') }}" alt="AFB" height="30" style="margin-right: 20px;"> </a>
-	                                    <a href="#"> <img src="{{ asset('img/logos/womensncaa.png') }}" alt="CFL" height="30" style="margin-right: 20px;"> </a>                                  	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
-	                             <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                    <a href="#"> <img src="{{ asset('img/logos/womensncaa.png') }}" alt="CFL" height="30" style="margin-right: 20px;"> </a>                
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+										  
+										  <tr>
+										</table>
+									</div>
 	                            </div>
+
 	                        </div>
 	                        <div class="tab-pane fade" id="hockey" role="tabpanel" aria-labelledby="hockey-tab">
-	                            <div class="sport-content-title">
-	                                <h3>ice hockey 
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>ice hockey 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
 	                                    <a href="#"> <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>
-	                                    <a href="#"> <img src="{{ asset('img/logos/nhl_logo.png') }}" alt="NCAA" height="30" style="margin-right: 20px;"> </a>                               	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                    <a href="#"> <img src="{{ asset('img/logos/nhl_logo.png') }}" alt="NCAA" height="30" style="margin-right: 20px;"> </a>           
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+										  
+										  <tr>
+										</table>
+									</div>
 	                            </div>
+
+	                            
 	                        </div>
 	                        <div class="tab-pane fade" id="volleyball" role="tabpanel" aria-labelledby="volleyball-tab">
-	                            <div class="sport-content-title">
-	                                <h3>FIFA 
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>FIFA 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
-	                                    <a href="#"> <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>                      	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
-	                             <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                    <a href="#"> <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>           
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+										  
+										  <tr>
+										</table>
+									</div>
 	                            </div>
 	                        </div>
 	                        <div class="tab-pane fade" id="badminton" role="tabpanel" aria-labelledby="badminton-tab">
-	                            <div class="sport-content-title">
-	                                <h3>GOLF 
+	                            <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>GOLF 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
-	                                    <a href="#"> <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>                             	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
-	                            
-	                            <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                    <a href="#"> <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>         
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+
+
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+										  
+										  <tr>
+										</table>
+									</div>
 	                            </div>
+
 	                        </div>
 	                         <div class="tab-pane fade" id="tennis" role="tabpanel" aria-labelledby="tennis-tab">
-	                            <div class="sport-content-title">
-	                                <h3>tennis 
+	                             <div class="row sport-content-title">
+								   <div class="col-xl-8 col-lg-6 ">
+								      <h3>tennis 
 	                                    <span class="sport-content-conter">[3]</span>
 	                                    <span class="sport-content-conter"> </span>
-	                                    <a href="#"> <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>                             	
-	                                    <span class="sport-content-conter righttext per-sports">
-	                                    	<a href="#">VIEW ALL </a> | Sports Book 
-	                                    	<a href="#">1</a>&nbsp |
-	                                    	<a href="#">2</a>&nbsp |
-	                                    	<a href="#">3</a>
-	                                    </span>
-	                                </h3>
-	                            </div>
-	                            <div class="sports-list">
-	                                <h4 class="title"> </h4>
-	                                <div class="single-sport-box  per-sports-box">
-	                                    <div class="part-icon">
-	                                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
+	                                    <a href="#"> <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;"> </a>        
+								      </h3>
+								   </div>
+								   <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
+								      <select class="form-control select-rolan">
+								         <option>SELECT BOOK</option>
+								         <option>SPORTS BOOK 1</option>
+								         <option>SPORTS BOOK 2</option>
+								         <option>SPORTS BOOK 3</option>
+								         <option>VIEW ALL</option>
+								      </select>
+								   </div>
+								</div>
 
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    arsenal
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    2
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    everton
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Aston Villa
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    4
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Norwich City
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    3
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
-	                                <div class="single-sport-box per-sports-box">
-	                                    <div class="part-icon">
-	                                       <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-	                                    </div>
-	                                    <div class="part-team">
-	                                        <ul>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    West Ham United
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    1
-	                                                </span>
-	                                            </li>
-	                                            <li>
-	                                                <span class="team-name">
-	                                                    Bournemouth
-	                                                </span>
-	                                                <span class="score-number">
-	                                                    6
-	                                                </span>
-	                                            </li>
-	                                        </ul>
-	                                    </div>
-	                                </div>
+
+	                      
+
+	                            <div class="sports-list">
+	                                <h4 class="title text-center"> 
+
+	                                <span class="sport-content-conter" style="color: black !important;">
+	                                    	<a href="#">SATURDAY </a> |
+	                                    	<a href="#">SUNDAY DECEMBER 19</a>&nbsp; |
+	                                    	<a href="#">MONDAY</a>
+	                                    </span>
+	                                </h4><br>
+	                                <div style="overflow-x:auto;">
+		                                <table class="table table-striped">
+										  <tr>
+										    <th style="width: 365px;">ROT | TIME</th>
+										    <th>Open</th>
+										    <th>Current</th>
+										    <th>Money Line</th>
+										    <th>1st Half</th>
+										  </tr>
+										  <tr>
+										    <td>
+										   <div class="single-sport-box">
+		                                    <div class="part-icon">
+		                                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
+		                                    </div>
+		                                    <div class="part-team">
+		                                        <ul>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    arsenal
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    2
+		                                                </span>
+		                                            </li>
+		                                            <li>
+		                                                <span class="team-name">
+		                                                    everton
+		                                                </span>
+		                                                <span class="score-number">
+		                                                    4
+		                                                </span>
+		                                            </li>
+		                                        </ul>
+		                                    </div>
+		                                </div>
+
+										    </td>
+		                                     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">47</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-3.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">49.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-4.5</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										     <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">+115</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-140</span>
+		                                            </li>
+		                                        </ul>
+										    </td>
+										    <td>
+										    	<ul>
+		                                            <li>
+		                                                 <span class="bet-price">24.5</span>
+		                                            </li>
+		                                            <li>
+		                                               <span class="bet-price">-2</span>
+		                                            </li>
+		                                        </ul>
+										    </td>										   
+										  </tr>
+										  
+										  <tr>
+										</table>
+									</div>
 	                            </div>
+
+
 	                        </div>
 	                    </div>
 	                </div>

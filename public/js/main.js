@@ -3,6 +3,8 @@
 
     jQuery(document).ready(function($){
 
+   
+
         // initialize live clock
         const clock = new Clock();
         clock.start();

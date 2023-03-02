@@ -42,7 +42,7 @@
                                     <a class="nav-link" href="{{url('finals')}}">FINALS</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="contact.html">STANDINGS</a>
+                                    <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
                                 </li>
                             </ul>
                         </div>
