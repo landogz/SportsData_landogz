@@ -24,63 +24,68 @@
 <div class="standing">
   <div class="container">
     <div class="filter-menu">
-      <div class="row">
-        <div class="col-xl-4 col-lg-4">
+
+       <div class="row top-box">
+        <div class="col-xl-6 col-lg-6">
+          <div class="psrt-text">
+                <h1> <strong>College Basketball Standings</strong></h1>
+                <p>2022-2023</p>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-3">
           <div class="form-group">
             <select class="form-control select-rolan">
-              <option>Last 7 days</option>
-              <option>Last 24 hours</option>
-              <option>Last 12 hours</option>
-              <option>Last 6 hours</option>
-              <option>Last 1 hours</option>
+              <option>Regular Season</option>
             </select>
           </div>
         </div>
-        <div class="col-xl-4 col-lg-4">
+        <div class="col-xl-3 col-lg-3">
           <div class="form-group">
             <select class="form-control select-rolan">
-              <option>All Sports</option>
-              <option>Football</option>
-              <option>Ice Hocky</option>
-              <option>Badminton</option>
-              <option>Baseball</option>
-              <option>Basketball</option>
-              <option>Tennis</option>
-              <option>Cycling</option>
-            </select>
-          </div>
-        </div>
-        <div class="col-xl-4 col-lg-4">
-          <div class="form-group">
-            <select class="form-control select-rolan">
-              <option>Bangla Cricket League</option>
-              <option>Indian Football Federation</option>
-              <option>English premier league</option>
+              <option>2022-2023</option>
+              <option>2021-2022</option>
+              <option>2020-2021</option>
+              <option>2019-2020</option>
+              <option>2018-2019</option>
+              <option>2017-2018</option>
+              <option>2016-2017</option>
+              <option>2015-2016</option>
+              <option>2014-2015</option>
+              <option>2013-2014</option>
+              <option>2012-2013</option>
+              <option>2011-2012</option>
+              <option>2010-2011</option>
+              <option>2009-2010</option>
+              <option>2008-2009</option>
+              <option>2007-2008</option>
+              <option>2006-2007</option>
             </select>
           </div>
         </div>
       </div>
+
+
     </div>
     <div class="standing-list-cover">
-      <div class="standing-team-list">
-        <h4 class="result-title">American Athletic</h4>
+      <div class="standing-team-list" style="overflow-x: scroll;">
+        <h5 class="result-title"><a href="#">NBA</a> | <a href="#">NFL</a> | <a href="#">MLB</a> | <a href="#">NHL</a> | <a href="#">NCAAB</a> | <a href="#">NCAAF</a> | <a href="#">Soccer</a> | <a href="#">UFC</a> | <a href="#">WNBA</a> | <a href="#">CFL</a> | <a href="#">GOLF</a></h5>
         <br>
-        <table class="table table-striped table-hover covers-CoversStandings-table" id="landogz_stand">
+        <table class="table table-striped table-hover covers-CoversStandings-table" id="landogz_stand" >
           <thead>
             <tr style="background-color : #FF5400;">
-              <th scope="col"></th>
+              <th scope="col" style="border: 1px solid black !important;"><h5>Conferences</h5></th>
               <th title="Conference" scope="col" colspan="5" style="border: 1px solid black !important;">
-                <h5>SU</h5>
+                <h5>Straight Up</h5>
               </th>
               <th title="Conference" scope="col" colspan="6" style="border: 1px solid black !important;">
-                <h5>ATS</h5>
+                <h5>Against The Spread</h5>
               </th>
               <th title="Over / Under" scope="col" colspan="3" style="border: 1px solid black !important;">
-                <h5>STREAKS</h5>
+                <h5>L10 Streaks</h5>
               </th>
             </tr>
-            <tr style="background-color: #FF5400;">
-              <th scope="col"></th>
+            <tr id="header_">
+              <th scope="col" style="border-left: 1px solid black !important;"><strong>American Athletic</strong></th>
               <th title="Conference" scope="col">W L</th>
               <th title="Losses" scope="col">Home</th>
               <th title="Points For" scope="col">Away</th>
@@ -89,17 +94,17 @@
               <th title="Conference" scope="col">ATS</th>
               <th title="Wins" scope="col">
                 <select id="sel1">
-                  <option id="1">O/U</option>
                   <option id="2">ATS</option>
+                  <option id="1">O/U</option>
                 </select>
               </th>
-              <th title="Losses" scope="col" id="cha_1">H-Ou</th>
-              <th title="Points For" scope="col" id="cha_2">A-Ou</th>
+              <th title="Losses" scope="col" id="cha_1">H-ATS</th>
+              <th title="Points For" scope="col" id="cha_2">A-ATS</th>
               <th title="Points Against" scope="col">Conf</th>
               <th title="Points Against" scope="col"></th>
               <th title="Over / Under" scope="col">L10 SU</th>
               <th title="Over / Under" scope="col">L10 ATS</th>
-              <th title="Over / Under" scope="col">L10 O/U</th>
+              <th title="Over / Under" scope="col" style="border-right: 1px solid black !important;">L10 O/U</th>
             </tr>
           </thead>
           <tbody>

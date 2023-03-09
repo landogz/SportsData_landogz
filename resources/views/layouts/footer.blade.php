@@ -11,10 +11,10 @@
                     <div class="social">
                         <ul>
                             <li>
-                                <a href="#" class="social-icon">
+                                <a href="https://www.facebook.com/Sportsdata4D" target="_blank" class="social-icon">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
-                                <a href="#" class="social-icon">
+                                <a href="https://twitter.com/sporstsdataq" target="_blank" class="social-icon">
                                     <i class="fab fa-twitter"></i>
                                 </a>
                                 <a href="#" class="social-icon">
@@ -37,7 +37,7 @@
                                 </span>
                                 <span class="text">
                                     <span class="title">Mail Us</span>
-                                    <span class="descr">don't@reply.com</span>
+                                    <a href="mailto:info@sportsdata.com"><span class="descr">info@sportsdata.com</span></a>
                                 </span>
                             </li>
                             <li>
@@ -46,7 +46,7 @@
                                 </span>
                                 <span class="text">
                                     <span class="title">Get In Touch</span>
-                                    <span class="descr">+88 015 00 00 00</span>
+                                  <a href="tel:8006434700">  <span class="descr">800.643.4700</span></a>
                                 </span>
                             </li>
                         </ul>

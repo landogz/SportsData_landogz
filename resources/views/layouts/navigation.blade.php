@@ -7,7 +7,7 @@
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-6 d-xl-block d-lg-block d-flex align-items-center">
                         <div class="logo">
-                            <a href="index.html">
+                            <a href="{{url('home')}}">
                                 <img src="{{ asset('img/SportsData.png') }}" alt="SportsData">
                             </a>
                         </div>

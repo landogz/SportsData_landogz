@@ -5,17 +5,19 @@
                     <div class="row justify-content-xl-start justify-content-lg-center justify-content-md-center">
                         <div class="col-xl-7 col-lg-11 col-md-10 col-12 d-xl-flex d-lg-flex d-block align-items-center">
                             <div class="text-content">
-                                <h1>GET INTO THE GAME EVERY EDGE IMAGINABLE</h1>
-                                <p>Real Time Odds ○ Real Winning Information<br>Begin Your Winning Experience</p>
-                                <h4>SPORTSDATA.com</h4>
-                                <p>Inspiring Sports Enthusiasts Quest For Game Time Information Winning Stems From Knowledge ... Empower Your Journey</p>
+                                <h1>SportsData ODDS</h1>
+                                <p>Game Day Odds ○ Game Day Insights</p>
+                                <h4> </h4>
+                                <p>Empowering your Winning Experience.  Start your wagering
+                                journey with Real Time Odds powered by SportsData.  
+                                Covering The Biggest Sporting Events For You Daily</p>
                                 <div class="banner-button">
                                     <ul>
                                         <li>
                                             <a href="{{url('odds')}}" class="bet-btn bet-btn-base">View ODDS</a>
                                         </li>
                                         <li>
-                                            <a href="#" class="bet-btn bet-btn-border">explore more</a>
+                                            <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>
                                         </li>
                                     </ul>
                                 </div>

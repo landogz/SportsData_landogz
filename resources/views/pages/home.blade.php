@@ -14,7 +14,7 @@
 	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
 	                <div>
 	                    <div class="part-text">
-	                        <h2>Very Edge Imagiable</h2>
+	                        <h2>Every Edge Imagiable</h2>
 	                        <p>Emporing Your Winning Experience. Start Your Winning Journey With The Real Time Odds From SportsData. Covering The Biggest Sports Events To Everyday Action Daily</p>
 	                    </div>
 	                    <a href="{{url('odds')}}" class="about-btn">Predict Now</a>

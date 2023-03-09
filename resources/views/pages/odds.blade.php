@@ -105,9 +105,9 @@
 	                                    </span>
 	                                </h4><br>
 	                                <div style="overflow-x:auto;">
-		                                <table class="table table-striped">
+		                                <table class="table table-striped" id="second_table">
 										  <tr>
-										    <th style="width: 365px;">ROT | TIME</th>
+										    <th style="width: 250px;">ROT | TIME</th>
 										    <th>Open</th>
 										    <th>Current</th>
 										    <th>Money Line</th>
