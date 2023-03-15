@@ -38,9 +38,9 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('results')}}">LATEST RESULTS</a>
                                 </li>
-                                <li class="nav-item">
+<!--                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('finals')}}">FINALS</a>
-                                </li>
+                                </li> -->
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
                                 </li>

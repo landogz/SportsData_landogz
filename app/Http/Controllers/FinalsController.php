@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 class FinalsController extends Controller
 {
     public function index(){
-        // return view('pages.finals');
-        return view('pages.odds');
+        return view('pages.finals');
     }
 }
