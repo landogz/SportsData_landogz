@@ -1047,6 +1047,72 @@
     /* background: linear-gradient(160deg, #ff6000, #ff3c00); */
     color: black !important;
 }
+.betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box .part-team {
+    width: 200px;
+    margin: 0 0px 0 0;
+    border-right: 1px solid #ddd;
+    padding-right: 0px; }
+    #first_table td:nth-child(5) span {
+        padding: 0px 15px 0px 15px;
+        }
+        #first_table td:nth-child(4) span {
+          border-right: 1px solid #ddd !important;
+        padding: 0px 25px 0px 20px;
+        }
+        #first_table td:nth-child(3) span {
+            border-right: 1px solid #ddd !important;
+            padding: 0px 25px 0px 20px;
+         
+            
+        }
+        
+        #first_table tr {
+            white-space: nowrap;
+        }
+        #landogz_stand td {
+            white-space: nowrap;
+            
+        }
+        #first_table td:nth-child(2) {
+           text-align: left !important;   
+           
+        }
+        
+        
+        #first_table td:nth-child(1) {
+           /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
+           width: 106px;
+           text-align: left;
+           padding: 0px 30px 0px 30px;
+        }
+#spor{
+    margin-bottom:10px !important;
+    margin-left: 62px !important;
+    margin-top:0px !important;
+    margin-right:0px !important;
+    text-align: center;
+    font-size: 12px;
+}
+#first_table .team-name{
+    margin-left: 0px;
+    padding-right: 12px;
+    border-right: 1px solid #ddd;
+}
+#header_ .part-icon{
+    width: 50px;
+    font-size: 30px;
+    color: #fff;
+    padding: 0px 7px 0px 7px;
+    background: -webkit-linear-gradient(290deg, #ff6000, #ff3c00);
+    background: -o-linear-gradient(290deg, #ff6000, #ff3c00);
+    background: linear-gradient(160deg, #ff6000, #ff3c00);
+    border-radius: 0 10px 10px 0;
+}
+.select-odd{
+    width: 70%;
+    margin-left: 77px;
+}
+
 
     #first_table th:nth-child(1) p {
    /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
@@ -1200,10 +1266,11 @@
     .betting .betting-table .bet-tab-content .tab-pane .sports-list h4.title {
         font-size: 14px;
         margin-bottom: 0;
+        padding: 0px 9px 0px 0px;
     }
     .betting .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box {
         display: block;
-        padding: 10px;
+        padding: -3px;
     }
     .betting .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box .part-bnonus {
         width: 100%;

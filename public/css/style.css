@@ -26,14 +26,24 @@
 .footer.content > p {
     display: inline-block;
 }
+
 #first_table tbody tr:nth-of-type(odd) {
     background-color: rgb(0 0 0 / 0%) !important;
     border-color: #ffffff00 !important;
+  
+}
+#first_table td:nth-child(5) span {
+padding: 0px -1px 0px 60px;
+}
+#first_table td:nth-child(4) span {
+  border-right: 1px solid #ddd !important;
+  padding: 0px 22px 0px 9px;
 }
 #first_table td:nth-child(3) span {
-       border-right: 1px solid #ddd !important;
-    width: 40px;
-    padding-right: 20px;
+    border-right: 1px solid #ddd !important;
+    padding: 0px 24px 0px 26px;
+ 
+    
 }
 
 #first_table tr {
@@ -41,19 +51,24 @@
 }
 #landogz_stand td {
     white-space: nowrap;
+    
 }
 #first_table td:nth-child(2) {
    text-align: left !important;   
-   padding-top: 5px !important; 
-   padding-bottom: 5px !important; 
+   padding: 0px 10px 0px 30px;
 }
+
+
 #first_table td:nth-child(1) {
    /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
-   width: 110px;
+   width: 106px;
+   text-align: left;
+   padding: 0px 30px 0px 30px;
 }
 #first_table th,td{
     padding: 0px !important;
     border: 0px !important;
+    padding-right: px !important;
 }
 #header_{
 	background-color: white !important;
@@ -234,6 +249,31 @@ html {
     z-index: -1;
     opacity: .8;
 }
+.container {
+  width: 100%; /* set the width of the container */
+  overflow: hidden; /* clear any floats */
+}
+
+.column {
+  width: 90%; /* set the width of each column to 50% */
+  float: right; /* float the columns left */
+  
+}
+.column1 {
+  width: 10%; /* set the width of each column to 50% */
+  float: left; /* float the columns left */
+  
+}
+.select-odd{
+  background: #ff6000 !important; 
+  color: white  !important;
+  text-align: center !important;
+  font-size: 15px !important;
+  margin-bottom: 10px;
+  margin-top: 17px;
+  width: 40%;
+  margin-left: 60%;
+}
 .select-rolan{
   background: #ff6000 !important; 
   color: white  !important;
@@ -285,6 +325,7 @@ html {
 }
 .sports-list .single-sport-box .score-number{
 	/*color: black !important;*/
+
 }
 
 .betting-table .bet-tab-content .tab-pane .sport-content-title {
@@ -324,6 +365,13 @@ html {
     font-size: 16px;
     line-height: 28px;
     color: #111705; }
+#rot{
+  text-align: left;
+}
+#gam{
+  text-align: left;
+  padding-left: 30px;
+}
 
 .c-white {
   color: #fff; }
@@ -832,6 +880,7 @@ ul {
       display: inline-block; }
   .header .header-bottom .navbar {
     padding: 0 0; }
+
     .header .header-bottom .navbar .navbar-nav .nav-item .nav-link {
       padding: 30px 20px;
       text-transform: uppercase;
@@ -1172,7 +1221,7 @@ ul {
           opacity: 0;
           z-index: -1; }
         .betting-table .bett-menu .nav-tabs .nav-item .nav-link i {
-          font-size: 35px;
+          font-size: 20px;
           margin-bottom: 9px;
           display: block;
           color: #383838;
@@ -1212,7 +1261,7 @@ ul {
     margin: 0; }
     .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
       display: inline-block;
-      margin-left: 10px;
+      margin-left: 20px;
       color: black; }
 
 .betting-table .bet-tab-content .tab-pane .sports-list {
@@ -1225,9 +1274,9 @@ ul {
     font-weight: 500;
     letter-spacing: 0.6px;
     color: #777;
-    padding: 15px 30px;
+    padding: 0px 15px;
     margin-bottom: 0px;
-    margin-top: 30px;
+    margin-top: 7px;
     position: relative;
     background: #fff;
     border: 1px solid #ddd;
@@ -1284,12 +1333,12 @@ ul {
       background: linear-gradient(160deg, #ff6000, #ff3c00);
       border-radius: 0 10px 10px 0; }
 
-        #header_ .part-icon {
+    #header_ .part-icon {
       font-size: 30px;
       color: #fff;
      /* padding-left: 30px;
       padding-right: 30px;*/
-      padding: 5px 12px;
+      padding: -1px 12px;
       background: -webkit-linear-gradient(290deg, #ff6000, #ff3c00);
       background: -o-linear-gradient(290deg, #ff6000, #ff3c00);
       background: linear-gradient(160deg, #ff6000, #ff3c00);
@@ -1303,10 +1352,16 @@ ul {
   }
 
     .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box .part-team {
-      width: 380px;
+      width: 450px;
       margin: 0 0px 0 0;
       border-right: 1px solid #ddd;
-      padding-right: 20px; }
+      padding-right: -1px; }
+
+        #first_table td:nth-child(3) span{
+    border-right: 1px solid #ddd !important;
+    width: 40px;
+    padding-right: -3px;
+  }
 
     #second_table .part-team {
       width: 250px;
