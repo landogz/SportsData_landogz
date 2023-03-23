@@ -8,7 +8,7 @@
                     <div class="col-xl-12 col-lg-12 col-6 d-xl-block d-lg-block d-flex align-items-center">
                         <div class="logo">
                             <a href="{{url('home')}}">
-                                <img src="{{ asset('img/SportsData.png') }}" alt="SportsData">
+                                <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;">
                             </a>
                         </div>
                     </div>
@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="col-xl-10 col-lg-10">
-                <div class="mainmenu">
+                <div class="mainmenu" style="margin-top: 15px;">
                     <nav class="navbar navbar-expand-lg">
                         <div class="collapse navbar-collapse" id="navbarSupportedContent">
                             <ul class="navbar-nav">

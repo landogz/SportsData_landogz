@@ -26,45 +26,71 @@
 .footer.content > p {
     display: inline-block;
 }
-
+#first_table1 td{
+	line-height: 35px;
+}
+#first_table1 .team-name1{
+	font-size: 15px;
+    font-weight: 600;
+}
+#presented{
+	border-bottom: 2px solid #ff6000 !important;
+	margin-left: 34px;
+	margin-right: 34px;
+}
 #first_table tbody tr:nth-of-type(odd) {
     background-color: rgb(0 0 0 / 0%) !important;
     border-color: #ffffff00 !important;
   
+}
+#first_table1 tbody tr:nth-of-type(odd) {
+    background-color: rgb(0 0 0 / 0%) !important;
+    border-color: #ffffff00 !important;
 }
 #first_table td:nth-child(5) span {
 padding: 0px -1px 0px 60px;
 }
 #first_table td:nth-child(4) span {
   border-right: 1px solid #ddd !important;
-  padding: 0px 22px 0px 9px;
+  padding: 0px 13px 0px 5px;
 }
 #first_table td:nth-child(3) span {
     border-right: 1px solid #ddd !important;
-    padding: 0px 24px 0px 26px;
- 
-    
+    padding: 0px 17px 0px 16px;    
+}
+#first_table td:nth-child(2) img {
+    margin-left: -8px;   
 }
 
 #first_table tr {
     white-space: nowrap;
+}
+
+#first_table .score-number {
+  font-size:15px; font-weight:600;
 }
 #landogz_stand td {
     white-space: nowrap;
     
 }
 #first_table td:nth-child(2) {
-   text-align: left !important;   
+   text-align: start !important;   
    padding: 0px 10px 0px 30px;
 }
 
 
 #first_table td:nth-child(1) {
    /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
-   width: 106px;
+   width: 1px;
    text-align: left;
    padding: 0px 30px 0px 30px;
 }
+#first_table th:nth-child(1) {
+   /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
+   width: 10px;
+   padding-left:5px !important;
+}
+
 #first_table th,td{
     padding: 0px !important;
     border: 0px !important;
@@ -204,7 +230,7 @@ html {
     /*border-right: 1px solid #ddd;*/
 }
 #first_table .team-name{
-    margin-left: 10px;
+        margin-left: 18px;
     padding-right: 20px;
     border-right: 1px solid #ddd;
 }
@@ -255,7 +281,11 @@ html {
 }
 
 .column {
-  width: 90%; /* set the width of each column to 50% */
+  /*  width: 90%; set the width of each column to 50% */
+  /*margin-bottom: 10px;*/
+    margin-top: 10px;
+    border: 1px solid;
+    padding:6px;
   float: right; /* float the columns left */
   
 }
@@ -269,10 +299,10 @@ html {
   color: white  !important;
   text-align: center !important;
   font-size: 15px !important;
-  margin-bottom: 10px;
-  margin-top: 17px;
-  width: 40%;
-  margin-left: 60%;
+ /* margin-bottom: 10px;
+  margin-top: 17px;*/
+  /*width: 40%;*/
+  /*margin-left: 60%;*/
 }
 .select-rolan{
   background: #ff6000 !important; 
@@ -875,7 +905,7 @@ ul {
     -o-transition: all 0.3s ease-in;
     transition: all 0.3s ease-in; }
   .header .header-bottom .logo {
-    max-width: 80px; }
+    max-width: 180px; }
     .header .header-bottom .logo a {
       display: inline-block; }
   .header .header-bottom .navbar {
@@ -1309,7 +1339,7 @@ ul {
     flex-direction: row;
     -webkit-box-pack: justify;
     -ms-flex-pack: justify;
-    justify-content: space-between;
+    justify-content: center;
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
@@ -1319,7 +1349,7 @@ ul {
     border-bottom: none;
     padding-left: 0; }
     .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box:last-child {
-      border-bottom: 1px solid rgba(221, 221, 221, 0.4); }
+      border-bottom: 1px solid rgba(221, 221, 221, 0.4);padding-right: 10px; }
     .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box:nth-child(2) {
       border-top: none; }
     .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box .part-icon {
@@ -1352,9 +1382,10 @@ ul {
   }
 
     .betting-table .bet-tab-content .tab-pane .sports-list .single-sport-box .part-team {
-      width: 450px;
+      /*width: 370px;*/
+      width: 100%;
       margin: 0 0px 0 0;
-      border-right: 1px solid #ddd;
+      /*border-right: 1px solid #ddd;*/
       padding-right: -1px; }
 
         #first_table td:nth-child(3) span{
