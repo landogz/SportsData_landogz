@@ -68,21 +68,31 @@
                            <h3>All Sports <span class="sport-content-conter">[30]</span>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
-                        </h4>
+                        <div class="container">
+                           <div class="column1" id="header_">
+                              <div class="part-icon">
+                                 <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                        <div class="column">
+                           <select class="form-control select-odd">
+                                 <option>SELECT BOOK</option>
+                                 <option>SPORTS BOOK 1</option>
+                                 <option>SPORTS BOOK 2</option>
+                                 <option>SPORTS BOOK 3</option>
+                              </select>
+                           </div>
+                     </div>
+                  </h4>  
                         <br>
                         <div style="overflow-x:scroll;">
                            <table class="table table-striped">
@@ -90,18 +100,17 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                         
+                                          <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
+         
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -111,75 +120,96 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                   <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>201</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nfllogo/buf.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Buffalo </span>
-                                                   </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                      <span class="score-number" style="font-size:16px; font-weight:600; color: black;display: inline-block;"> Buffalo </span>
+                                                    </td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600; color: #ff6000;">23</span></td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600; color: #ff6000;">25</span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W</span></td>
+                                                   
+                                                
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td><span class="team-name" style="font-size:15 px; font-weight:600;"><strong>202</strong></span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nfllogo/mia.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Miami </span>
+                                                      <span class="score-number" style="font-size:16px; font-weight:600; color: black;"> Miami </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
+                                                   
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -189,95 +219,128 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>203</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>203</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nfllogo/nyj.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> N.Y. Jets </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;"> N.Y. Jets </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>204</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>204</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nfllogo/bal.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Baltimore </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600; color: black;"> Baltimore </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
+                           <h4 class="title text-center">
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                           <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                           <div class="column">
+                                 <select class="form-control select-odd">
+                                       <option>SELECT BOOK</option>
+                                       <option>SPORTS BOOK 1</option>
+                                       <option>SPORTS BOOK 2</option>
+                                       <option>SPORTS BOOK 3</option>
+                                    </select>
+                           </div>
+                  </h4> 
                            <table class="table table-striped">
                               <thead class="center-vertical">
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                         
+                                     
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -287,75 +350,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>205</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>205</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nbalogo/bos.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Boston </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;"> Boston </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>206</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>206</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nbalogo/bk.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Brooklyn </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600; color: black;"> Brooklyn </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600; color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -365,95 +446,128 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>207</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>207</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nbalogo/chi.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Chicago </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Chicago </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>208</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>208</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nbalogo/cle.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Cleveland </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Cleveland </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
+                           <h4 class="title text-center">
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                           <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                           <select class="form-control select-odd">
+                                 <option>SELECT BOOK</option>
+                                 <option>SPORTS BOOK 1</option>
+                                 <option>SPORTS BOOK 2</option>
+                                 <option>SPORTS BOOK 3</option>
+                              </select>
+                           </div>
+                  </h4> 
                            <table class="table table-striped">
                               <thead class="center-vertical">
                                  <tr id="header_">
+                                    
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                        
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -463,75 +577,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>209</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>209</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/mlblogo/cle.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Cleveland </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Cleveland </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>210</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>210</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/mlblogo/min.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Minnesota </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Minnesota </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -541,75 +673,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>211</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>211</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nbalogo/chi.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Chicago </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Chicago </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>212</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>212</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nbalogo/cle.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Cleveland </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Cleveland </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -622,34 +772,43 @@
                            <h3>Football <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/ncaafb_logo.png') }}" alt="NCAA" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/ncaafb_logo.png') }}" alt="NCAA" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/afb.png') }}" alt="AFB" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/afb.png') }}" alt="AFB" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/cfl_logo.png') }}" alt="CFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/cfl_logo.png') }}" alt="CFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                           <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -658,18 +817,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                        
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -679,75 +836,94 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>201</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nfllogo/buf.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Buffalo </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Buffalo </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
+                                                   
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nfllogo/mia.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Miami </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Miami </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -757,75 +933,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>203</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>203</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nfllogo/nyj.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> N.Y. Jets </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> N.Y. Jets </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>204</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>204</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nfllogo/bal.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Baltimore </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Baltimore </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;olor: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -838,34 +1032,43 @@
                            <h3>basketball <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/mens_ncaabb.jpeg') }}" alt="NCAA" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/mens_ncaabb.jpeg') }}" alt="NCAA" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/wnba_logo.jpeg') }}" alt="AFB" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/wnba_logo.jpeg') }}" alt="AFB" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/womensncaa.png') }}" alt="CFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/womensncaa.png') }}" alt="CFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -874,18 +1077,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                       
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -895,75 +1096,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nbalogo/bos.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Boston </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Boston </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nbalogo/bk.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Brooklyn </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Brooklyn </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -973,75 +1192,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/nbalogo/chi.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Chicago </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Chicago </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/nbalogo/cle.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Cleveland </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Cleveland </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -1054,25 +1291,34 @@
                            <h3>baseball <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -1081,18 +1327,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                       
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -1102,85 +1346,103 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>201</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
                                                    <td class="row">
                                                       <div class="col-4 center-vertical">
-                                                         <img src="{{ asset('img/mlblogo/cle.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                         <img src="{{ asset('img/mlblogo/cle.png') }}" alt="NFL" height="25" style="display: inline-block;margin-top: 5px;margin-left: 4px;">
                                                       </div>
-                                                      <div class="col-8" style="margin-top: 15px;">
-                                                         <span class="score-number">Cleveland</span><br>
+                                                      <div class="col-8" style="margin-top: 15px;margin-left: -17px;">
+                                                         <span class="score-number" style="font-size:15px; font-weight:600;">Cleveland</span><br>
                                                          <span class="subtext">Rodriguez (L)</span>   
                                                       </div>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td class="row">
                                                       <div class="col-4 center-vertical">
-                                                         <img src="{{ asset('img/mlblogo/min.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                         <img src="{{ asset('img/mlblogo/min.png') }}" alt="NFL" height="25" style="display: inline-block;margin-top: 5px;margin-left: 4px;">
                                                       </div>
-                                                      <div class="col-8" style="margin-top: 15px;">
-                                                         <span class="score-number">Minnesota</span><br>
+                                                      <div class="col-8" style="margin-top: 15px;margin-left: -17px;">
+                                                         <span class="score-number" style="font-size:15px; font-weight:600;">Minnesota</span><br>
                                                          <span class="subtext">Rodriguez (L)</span>   
                                                       </div>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -1190,85 +1452,103 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>203</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>203</strong> </span></td>
                                                    <td class="row">
                                                       <div class="col-4 center-vertical">
-                                                         <img src="{{ asset('img/mlblogo/mil.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                         <img src="{{ asset('img/mlblogo/mil.png') }}" alt="NFL" height="25" style="display: inline-block;margin-top: 5px;margin-left: 4px;">
                                                       </div>
-                                                      <div class="col-8" style="margin-top: 15px;">
-                                                         <span class="score-number">Milwaukee</span><br>
+                                                      <div class="col-8" style="margin-top: 15px;margin-left: -17px;">
+                                                         <span class="score-number" style="font-size:15px; font-weight:600;">Milwaukee</span><br>
                                                          <span class="subtext">Rodriguez (L)</span>   
                                                       </div>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>204</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>204</strong> </span></td>
                                                    <td class="row">
                                                       <div class="col-4 center-vertical">
-                                                         <img src="{{ asset('img/mlblogo/pit.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                         <img src="{{ asset('img/mlblogo/pit.png') }}" alt="NFL" height="25" style="display: inline-block;margin-top: 5px;margin-left: 4px;">
                                                       </div>
-                                                      <div class="col-8" style="margin-top: 15px;">
-                                                         <span class="score-number">Pittsburgh</span><br>
+                                                      <div class="col-8" style="margin-top: 15px;margin-left: -17px;">
+                                                         <span class="score-number" style="font-size:15px; font-weight:600;">Pittsburgh</span><br>
                                                          <span class="subtext">Rodriguez (L)</span>   
                                                       </div>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -1281,28 +1561,37 @@
                            <h3>ice hockey <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                               <a href="#">
-                              <img src="{{ asset('img/logos/nhl_logo.png') }}" alt="NCAA" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/nhl_logo.png') }}" alt="NCAA" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -1311,18 +1600,15 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -1332,30 +1618,33 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/NHLTEAM/bos.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Boston </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Boston </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/NHLTEAM/buf.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Buffalo </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Buffalo </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
@@ -1372,35 +1661,60 @@
                                        </li>
                                     </ul>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -1410,75 +1724,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/NHLTEAM/det.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Detroit </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Detroit </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/NHLTEAM/fla.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Florida </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Florida </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -1491,25 +1823,34 @@
                            <h3>FIFA <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -1518,18 +1859,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                     
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -1539,75 +1878,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/liv.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Liverpool </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Liverpool </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/no_team.jpg') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Rangers </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Rangers </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -1617,75 +1974,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/brugge.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Club Brugge </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Club Brugge </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/porto.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> FC Porto </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> FC Porto </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -1698,25 +2073,34 @@
                            <h3>GOLF <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="70">
+                           </div>
+</div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                        </div>
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -1725,18 +2109,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                      
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -1746,75 +2128,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/liv.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Liverpool </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Liverpool </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/no_team.jpg') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> Rangers </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> Rangers </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -1824,75 +2224,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/brugge.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;display: inline-block;"> Club Brugge </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;display: inline-block;"> Club Brugge </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 23 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 25 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/porto.png') }}" alt="NFL" height="35" style="display: inline-block;">
-                                                      <span class="score-number" style="color: black;"> FC Porto </span>
+                                                      <span class="score-number" style="font-size:15px; font-weight:600;color: black;"> FC Porto </span>
                                                    </td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
-                                                   <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="font-size:15px; font-weight:600;color: #ff6000;"> 21 </span></td>
+                                                   <td><span style="color: #000; font-size:15px; font-weight:600;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>
@@ -1905,25 +2323,34 @@
                            <h3>tennis <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
                               <a href="#">
-                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="30" style="margin-right: 20px;">
+                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
                               </a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" style="margin-top: 10px;">
-                           <select class="form-control select-rolan">
-                              <option>SELECT BOOK</option>
-                              <option>SPORTS BOOK 1</option>
-                              <option>SPORTS BOOK 2</option>
-                              <option>SPORTS BOOK 3</option>
-                              <option>VIEW ALL</option>
-                           </select>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
                         </div>
                      </div>
                      <div class="sports-list">
                         <h4 class="title text-center">
-                           <span class="sport-content-conter" style="color: black !important;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
-                           </span>
+                        <div class="container">
+                     <div class="column1" id="header_">
+                        <div class="part-icon">
+                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="70">
+                              </div>
+                           </div>
+                     <div class="column">
+                        <select class="form-control select-odd">
+                              <option>SELECT BOOK</option>
+                              <option>SPORTS BOOK 1</option>
+                              <option>SPORTS BOOK 2</option>
+                              <option>SPORTS BOOK 3</option>
+                           </select>
+                  
+                     </div>
                         </h4>
                         <br>
                         <div style="overflow-x:auto;">
@@ -1932,18 +2359,16 @@
                                  <tr id="header_">
                                     <th style="width: 380px;">
                                        <div class="row">
-                                          <div class="col-5">
-                                             <div class="part-icon">
-                                                <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="50">
-                                             </div>
-                                          </div>
-                                          <div class="col-7 center-vertical">ROT | TIME</div>
+                                      
+                                       <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                                          <div class="col-5 center-vertical" id="gam">Game Scores</div>
                                        </div>
                                     </th>
                                     <th>Open</th>
+                                    <th>Last Hour</th>
                                     <th>Current</th>
-                                    <th>Money Line</th>
                                     <th>1st Half</th>
+                                    <th>M Line</th>
                                  </tr>
                               </thead>
                               <tr>
@@ -1953,75 +2378,94 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
+                                                
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/liv.png') }}" alt="NFL" height="35" style="display: inline-block;">
                                                       <span class="score-number" style="color: black;display: inline-block;"> Liverpool </span>
                                                    </td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="color: #000;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/no_team.jpg') }}" alt="NFL" height="35" style="display: inline-block;">
                                                       <span class="score-number" style="color: black;"> Rangers </span>
                                                    </td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="color: #000;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : Consensus Lines</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                               <tr>
@@ -2031,75 +2475,93 @@
                                           <table id="first_table">
                                              <tr style="font-size: 13px;padding-top: 10px;">
                                                 <th>
-                                                   <p style="font-size: 13px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
                                                 </th>
                                                 <th></th>
                                                 <th>HT</th>
                                                 <th>FNL</th>
+                                                <th>ATS</th>
                                              </tr>
                                              <tbody>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
                                                       <img src="{{ asset('img/fifalogo/brugge.png') }}" alt="NFL" height="35" style="display: inline-block;">
                                                       <span class="score-number" style="color: black;display: inline-block;"> Club Brugge </span>
                                                    </td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 23 </span></td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 25 </span></td>
+                                                   <td><span class="score-number" style="color: #000;"> Buf W </span></td>
                                                 </tr>
                                                 <tr>
-                                                   <td> <span class="team-name"> <strong>202</strong> </span></td>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td> 
                                                       <img src="{{ asset('img/fifalogo/porto.png') }}" alt="NFL" height="35" style="display: inline-block;">
                                                       <span class="score-number" style="color: black;"> FC Porto </span>
                                                    </td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
                                                    <td><span class="score-number" style="color: #ff6000;"> 21 </span></td>
+                                                   <td><span class="score-number" style="color: #000;"> 46.5 U </span></td>
                                                 </tr>
                                              </tbody>
                                           </table>
                                        </div>
                                     </div>
                                  </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">47</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-3.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">49.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-4.5</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">+115</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-140</span>
-                                       </li>
-                                    </ul>
-                                 </td>
-                                 <td>
-                                    <ul>
-                                       <li>
-                                          <span class="bet-price">24.5</span>
-                                       </li>
-                                       <li>
-                                          <span class="bet-price">-2</span>
-                                       </li>
-                                    </ul>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : My Bookie</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> 47 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 49.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> +115 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 24.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> 120 </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> -3.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -4.5 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -140 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -2 </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165  </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
                                  </td>
                               </tr>
                            </table>

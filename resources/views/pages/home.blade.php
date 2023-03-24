@@ -26,7 +26,7 @@
 	<!-- about end -->
 
 	<!-- cta begin -->
-	<div class="cta">
+	<!-- <div class="cta">
 	    <div class="container">
 	        <h3>Sportsdata Odds shows real time odds for betting with the higher stakes you can get.</h3>
 	        <div class="cta-btn-group">
@@ -34,7 +34,7 @@
 	            <a href="#" class="bet-btn bet-btn-border">Explore More</a>
 	        </div>
 	    </div>
-	</div>
+	</div> -->
 	<!-- cta end -->
 	
 	<!-- feature begin -->
@@ -48,7 +48,7 @@
 	                </div>
 	            </div>
 	        </div>
-	        <div class="row">
+	       <!--  <div class="row">
 	            <div class="col-xl-4 col-lg-4 col-md-6">
 	                <div class="single-feature">
 	                    <div class="part-icon">
@@ -115,7 +115,7 @@
 	                    </div>
 	                </div>
 	            </div>
-	        </div>
+	        </div> -->
 	    </div>
 	</div>
 	<!-- feature end -->
@@ -295,7 +295,7 @@
 	<!-- upcoming match end -->
 
 	<!-- statics begin -->
-	<div class="statics">
+<!-- 	<div class="statics">
 	    <div class="container">
 	        <div class="row">
 	            <div class="col-xl-3 col-lg-3 col-md-6">
@@ -324,7 +324,7 @@
 	            </div>
 	        </div>
 	    </div>
-	</div>
+	</div> -->
 	<!-- statics end -->
 
 	<!-- testimonial begin -->
@@ -408,10 +408,10 @@
 	                <div>
 	                    <div class="part-text">
 	                        <h4>Marc Lawrence's Playbook Sports Handicapping</h4>
-	                        <h3>Guaranteed Experts Picks</h3>
-	                        <p>Marc Lawrence's Playbook, the nation's most respected sports handicapping service. Providing free and guaranteed picks and award winning newsletters.</p>
+	                        <h3>PLAYBOOKSPORTS PUBLICATIONS</h3>
+	                        <p>PlaybookSports Is Your Source For Fresh Winning Information Get Into The Game ... Get Into The Know ... Every Edge Imaginable</p>
 	                        <a href="https://www.picksite.com/picks" target="_blank" class="vew-more-news bet-btn bet-btn-dark-light">
-				                Visit Picks Now
+				                Get Yours Today
 				            </a>
 	                    </div>	                   
 	                </div>
