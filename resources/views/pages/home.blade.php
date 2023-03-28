@@ -38,7 +38,7 @@
 	<!-- cta end -->
 	
 	<!-- feature begin -->
-	<div class="feature" id="feature_section">
+	<!-- <div class="feature" id="feature_section">
 	    <div class="container">
 	        <div class="row justify-content-center">
 	            <div class="col-xl-6 col-lg-6 col-md-8">
@@ -48,7 +48,7 @@
 	                </div>
 	            </div>
 	        </div>
-	       <!--  <div class="row">
+	         <div class="row">
 	            <div class="col-xl-4 col-lg-4 col-md-6">
 	                <div class="single-feature">
 	                    <div class="part-icon">
@@ -115,9 +115,9 @@
 	                    </div>
 	                </div>
 	            </div>
-	        </div> -->
+	        </div>
 	    </div>
-	</div>
+	</div> -->
 	<!-- feature end -->
 
 	<!-- upcoming match begin -->
@@ -356,7 +356,7 @@
 	                            </span>
 	                        </div>
 	                    </div>
-	                    <div class="single-testimonial">
+	               <!--      <div class="single-testimonial">
 	                        <div class="part-img">
 	                            <img src="{{ asset('img/Iona.jpg') }}" alt="">
 	                        </div>
@@ -385,7 +385,7 @@
 	                                Leslie Sawyer
 	                            </span>
 	                        </div>
-	                    </div>
+	                    </div> -->
 	                </div>
 	            </div>
 	        </div>

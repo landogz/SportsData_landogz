@@ -113,6 +113,105 @@
                                     <th>M Line</th>
                                  </tr>
                               </thead>
+                               <tr>
+                                 <td>
+                                    <div class="single-sport-box">
+                                       <div class="part-team center-vertical">
+                                          <table id="first_table">
+                                             <tr style="font-size: 13px;padding-top: 10px;">
+                                                <th>
+                                                   <p style="font-size: 10px;color: #ff6000;"><strong>11:00 PM EST</strong></p>
+                                                </th>
+                                                <th></th>
+                                                <th>Side</th>
+                                                <th>O | U</th>
+                                                <th>MLine</th>
+                                             </tr>
+                                             <tbody style="line-height: 3;">
+                                                <tr>
+                                                   <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
+                                                   <td>
+                                                      <img src="{{ asset('img/nfllogo/buf.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                      <span class="score-number" style="font-size:16px; font-weight:600; color: black;display: inline-block;"> Buffalo </span>
+                                                    </td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600;">42%</span></td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600;">13%</span></td>
+                                                   <td><span class="score-number" >22%</span></td>
+                                                   
+                                                
+                                                </tr>
+                                                <tr>
+                                                   <td><span class="team-name" style="font-size:15 px; font-weight:600;"><strong>202</strong></span></td>
+                                                   <td> 
+                                                      <img src="{{ asset('img/nfllogo/mia.png') }}" alt="NFL" height="35" style="display: inline-block;">
+                                                      <span class="score-number" style="font-size:16px; font-weight:600; color: black;"> Miami </span>
+                                                   </td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600;">58%</span></td>
+                                                   <td><span class="score-number" style="font-size:16px; font-weight:600;">13%</span></td>
+                                                   <td><span class="score-number" >78%</span></td>
+                                                   
+                                                </tr>
+                                             </tbody>
+                                          </table>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td colspan="5">
+                                   <div class="single-sport-box" style="background: #fff0 !important;border: none;">
+                                     <div class="part-team center-vertical">
+                                       <table style="border: none !important;" id="first_table1">
+                                         <tbody style="border-bottom: none;border: none !important;">
+                                           <tr style="border: none !important;">
+                                             <th colspan="5" style="padding: 0px;border-top: none;">
+                                               <div id="presented">
+                                                 <span class="bet-price">
+                                                   <b>ODDS Presented By : N/A</b>
+                                                 </span>
+                                               </div>
+                                             </th>
+                                           </tr>
+                                         </tbody>
+                                         <tbody style="border: none;">
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                           </tr>
+                                           <tr>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> N/A </span>
+                                             </td>
+                                             <td>
+                                               <span class="team-name1"> -165 </span>
+                                             </td>
+                                           </tr>
+                                         </tbody>
+                                       </table>
+                                     </div>
+                                   </div>
+                                 </td>
+                              </tr>
                               <tr>
                                  <td>
                                     <div class="single-sport-box">
@@ -127,7 +226,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
                                                    <td>
@@ -226,7 +325,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>203</strong> </span></td>
                                                    <td>
@@ -325,6 +424,7 @@
                                     </select>
                            </div>
                   </h4> 
+                        <br>
                            <table class="table table-striped">
                               <thead class="center-vertical">
                                  <tr id="header_">
@@ -357,7 +457,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>205</strong> </span></td>
                                                    <td>
@@ -453,7 +553,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>207</strong> </span></td>
                                                    <td>
@@ -552,6 +652,7 @@
                               </select>
                            </div>
                   </h4> 
+                        <br>
                            <table class="table table-striped">
                               <thead class="center-vertical">
                                  <tr id="header_">
@@ -584,7 +685,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>209</strong> </span></td>
                                                    <td>
@@ -680,7 +781,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>211</strong> </span></td>
                                                    <td>
@@ -771,21 +872,11 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>Football <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/ncaafb_logo.png') }}" alt="NCAA" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/afb.png') }}" alt="AFB" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/cfl_logo.png') }}" alt="CFL" height="35" style="margin-right: 20px;">
-                              </a>
+                            <a href="#"><b>NFL</b></a> | <a href="#"><b>NCAAF</b></a> | <a href="#"><b>CFL</b></a>
+                             
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -799,7 +890,7 @@
                         <div class="part-icon">
                            <img src="{{ asset('img/logos/nfl_logo.png') }}" alt="NFL" height="70">
                               </div>
-                           </div>
+                     </div>
                      <div class="column">
                         <select class="form-control select-odd">
                               <option>SELECT BOOK</option>
@@ -843,7 +934,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>201</strong> </span></td>
                                                    <td>
@@ -940,7 +1031,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>203</strong> </span></td>
                                                    <td>
@@ -1031,21 +1122,11 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>basketball <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/mens_ncaabb.jpeg') }}" alt="NCAA" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/wnba_logo.jpeg') }}" alt="AFB" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/womensncaa.png') }}" alt="CFL" height="35" style="margin-right: 20px;">
-                              </a>
+                              <a href="#"><b>NBA</b></a> | <a href="#"><b>NCAA</b></a> | <a href="#"><b>WNBA</b></a> | <a href="#"><b>WNCAA</b></a>
+                             
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -1103,7 +1184,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -1199,7 +1280,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -1290,12 +1371,10 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>baseball <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/mlb.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
+                                <a href="#"><b>MLB</b></a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -1560,15 +1639,10 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>ice hockey <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/nhl1_logo.jpeg') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/nhl_logo.png') }}" alt="NCAA" height="35" style="margin-right: 20px;">
-                              </a>
+                                <a href="#"><b>NHL</b></a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -1625,7 +1699,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -1731,7 +1805,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -1822,12 +1896,10 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>FIFA <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/soccer_logo.jpeg') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
+                                <a href="#"><b>FIFA</b></a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -1885,7 +1957,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -1981,7 +2053,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -2072,12 +2144,10 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>GOLF <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
+                                <a href="#"><b>PGA TOUR</b></a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -2135,7 +2205,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -2231,7 +2301,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -2322,12 +2392,10 @@
                         <div class="col-xl-8 col-lg-6 ">
                            <h3>tennis <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
-                              <a href="#">
-                              <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="35" style="margin-right: 20px;">
-                              </a>
+                               <a href="#"><b>TENNIS</b></a>
                            </h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 20px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -2386,7 +2454,7 @@
                                                 <th>ATS</th>
                                                 
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
@@ -2482,7 +2550,7 @@
                                                 <th>FNL</th>
                                                 <th>ATS</th>
                                              </tr>
-                                             <tbody>
+                                             <tbody style="line-height: 3;">
                                                 <tr>
                                                    <td> <span class="team-name" style="font-size:15 px; font-weight:600;"> <strong>202</strong> </span></td>
                                                    <td>
