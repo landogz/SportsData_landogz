@@ -91,7 +91,6 @@
               <th title="Points For" scope="col">Away</th>
               <th title="Points Against" scope="col">Conf</th>
               <th title="Points Against" scope="col"></th>
-              <th title="Conference" scope="col">ATS</th>
               <th title="Wins" scope="col">
                 <select id="sel1">
                   <option id="2">ATS</option>
@@ -119,7 +118,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -138,7 +136,6 @@
               <td>6-2</td>
               <td class="covers-landogz">6-2</td>
               <td></td>
-              <td>6-2-1</td>
               <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
@@ -159,7 +156,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -178,7 +174,6 @@
               <td>6-2</td>
               <td class="covers-landogz">6-2</td>
               <td></td>
-              <td>6-2-1</td>
               <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
@@ -199,7 +194,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -218,7 +212,6 @@
               <td>6-2</td>
               <td class="covers-landogz">6-2</td>
               <td></td>
-              <td>6-2-1</td>
               <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
@@ -239,7 +232,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -258,7 +250,6 @@
               <td>6-2</td>
               <td class="covers-landogz">6-2</td>
               <td></td>
-              <td>6-2-1</td>
               <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
@@ -279,7 +270,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -299,7 +289,6 @@
               <td class="covers-landogz">6-2</td>
               <td></td>
               <td>6-2-1</td>
-              <td>6-2-1</td>
               <td>4</td>
               <td>447</td>
               <td class="covers-landogz">6-2</td>
@@ -318,7 +307,6 @@
               <td>6-2</td>
               <td class="covers-landogz">6-2</td>
               <td></td>
-              <td>6-2-1</td>
               <td>6-2-1</td>
               <td>4</td>
               <td>447</td>

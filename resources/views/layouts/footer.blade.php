@@ -61,21 +61,18 @@
                             <a href="{{url('odds')}}">ODDS</a>
                         </li>
                         <li>
-                            <a href="#">EXPERTS</a>
+                            <a href="{{url('experts')}}">EXPERTS</a>
                         </li>
                         <li>
                             <a href="{{url('results')}}">LATEST RESULTS</a>
                         </li>
                         <li>
-                            <a href="#">FINALS</a>
-                        </li>
-                        <li>
-                            <a href="#">STANDINGS</a>
+                            <a href="{{url('standings')}}">STANDINGS</a>
                         </li>
                     </ul>
                 </div>
             </div>
-            <div class="col-xl-2 col-lg-3 col-md-3">
+<!--             <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">
                     <h3>Connect With Us</h3>
                     <ul>
@@ -102,7 +99,7 @@
                         </li>
                     </ul>
                 </div>
-            </div>
+            </div> -->
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>All Sports</h3>
@@ -112,6 +109,9 @@
                         </li>
                         <li>
                             <a href="#">BASKETBALL</a>
+                        </li>
+                        <li>
+                            <a href="#">BASEBALL</a>
                         </li>
                         <li>
                             <a href="#">ICE HOCKEY</a>
