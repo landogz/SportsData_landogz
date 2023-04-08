@@ -2407,7 +2407,7 @@
                         <div class="container">
                      <div class="column1" id="header_">
                         <div class="part-icon">
-                        <img src="{{ asset('img/logos/PGA_Golf.png') }}" alt="NFL" height="70">
+                        <img src="{{ asset('img/logos/atp-logo.jpg') }}" alt="NFL" height="70">
                               </div>
                            </div>
                      <div class="column">
