@@ -45,7 +45,7 @@
                         <span class="text"> FIFA </span>
                         </a>
                      </li>
-                     <li class="nav-item">
+                  <!--    <li class="nav-item">
                         <a class="nav-link" id="badminton-tab" data-toggle="tab" href="#badminton" role="tab" aria-controls="badminton" aria-selected="false">
                         <i class="fa-solid fa-golf-ball-tee"></i>
                         <span class="text"> GOLF </span>
@@ -56,7 +56,7 @@
                         <i class="fa-solid fa-baseball"></i>
                         <span class="text"> tennis </span>
                         </a>
-                     </li>
+                     </li> -->
                   </ul>
                </div>
             </div>
@@ -176,37 +176,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -275,37 +275,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -371,37 +371,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -988,37 +988,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -1084,37 +1084,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -1543,37 +1543,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -1639,37 +1639,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -2121,38 +2121,38 @@
                                            </tr>
                                          </tbody>
                                          <tbody style="border: none;">
-                                           <tr>
-                                             <td>
+                                          <tr>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -2218,37 +2218,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -2699,37 +2699,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -2795,37 +2795,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -3284,37 +3284,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -3390,37 +3390,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -3890,37 +3890,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -3986,37 +3986,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -4466,37 +4466,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -4562,37 +4562,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -5041,37 +5041,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -5137,37 +5137,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -5617,37 +5617,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165 </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
@@ -5713,37 +5713,37 @@
                                          </tbody>
                                          <tbody style="border: none;">
                                            <tr>
-                                             <td>
+                                             <td width="95">
                                                <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
+                                             <td width="144">
                                                <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
+                                             <td width="120">
                                                <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
+                                             <td width="109">
                                                <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                            <tr>
-                                             <td>
-                                               <span class="team-name1"> -3.5 </span>
+                                             <td width="95">
+                                               <span class="team-name1"> 47 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -4.5 </span>
+                                             <td width="144">
+                                               <span class="team-name1"> 49.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -140 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> +115 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -2 </span>
+                                             <td width="120">
+                                               <span class="team-name1"> 24.5 </span>
                                              </td>
-                                             <td>
-                                               <span class="team-name1"> -165  </span>
+                                             <td width="109">
+                                               <span class="team-name1"> 120 </span>
                                              </td>
                                            </tr>
                                          </tbody>
