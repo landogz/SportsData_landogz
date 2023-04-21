@@ -14,14 +14,14 @@
             border-top: 1px solid #ddd;
             &:after {
                 position: absolute;
-                content: '';
+                content: "";
                 left: 0;
                 top: 0;
                 width: 100%;
                 background: #f7f7f7;
                 height: 100%;
                 z-index: -1;
-                opacity: .98;
+                opacity: 0.98;
             }
             .match-title {
                 text-transform: uppercase;
@@ -70,7 +70,7 @@
                         color: $white;
                         &:after {
                             position: absolute;
-                            content: '';
+                            content: "";
                             left: 50%;
                             width: 10px;
                             height: 10px;
@@ -88,9 +88,9 @@
                     font-size: 14px;
                     color: $bg-2;
                     display: block;
-                    opacity: .9;
+                    opacity: 0.9;
                 }
-            }   
+            }
             .match-details {
                 display: inline-block;
                 text-align: center;
@@ -109,7 +109,7 @@
                         &.date {
                             font-weight: 500;
                             color: $bg-1;
-                            opacity: .6;
+                            opacity: 0.6;
                             font-size: 14px;
                         }
                     }
