@@ -45,13 +45,13 @@
                                 </p>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-3">
-                            <div class="section-title">
-                                <a class="logo" href="#">
-                                    <img src="{{ asset('img/002xMB-GenSports-PromCodePLAYBOOK-280x280.gif') }}" alt="">
-                                </a>
-                            </div>
-                        </div>
+                    {{-- <div class="col-xl-3 col-lg-3 col-md-3">
+                           <div class="section-title">
+                              <a class="logo" href="#">
+                                 <img src="{{ asset('img/002xMB-GenSports-PromCodePLAYBOOK-280x280.gif') }}" alt="">
+                              </a>
+                           </div>
+                     </div> --}}
                 </div>
 
                      <div class="col-xl-12">

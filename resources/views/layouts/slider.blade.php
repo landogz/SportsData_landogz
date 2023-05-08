@@ -6,11 +6,13 @@
                         <div class="col-xl-7 col-lg-11 col-md-10 col-12 d-xl-flex d-lg-flex d-block align-items-center">
                             <div class="text-content">
                                 <h1>SportsData ODDS</h1>
-                                <p>Game Day Odds ○ Game Day Insights</p>
+                                <p>sd Day Odds ○ Game Day Insights</p>
                                 <h4> </h4>
-                                <p>Empowering your Winning Experience.  Start your wagering
-                                journey with Real Time Odds powered by SportsData.  
-                                Covering The Biggest Sporting Events For You Daily</p>
+                                <p>A Winning Experience Is The Result
+                                    Of Effective Execution.  The Endeavor
+                                    Starts With Exclusive SportsData.com
+                                    Insights … Every Edge Imaginable …!
+                                </p>
                                 <div class="banner-button">
                                     <ul>
                                         <li>
