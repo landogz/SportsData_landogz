@@ -28,4 +28,4 @@ Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
  
- 
+   

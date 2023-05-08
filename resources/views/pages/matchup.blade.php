@@ -472,7 +472,7 @@
                                     
                                     <span class="d-block">12-13 (48%)</span>
                                     <span class="d-block">11-14 (44%)</span>
-                                </div>
+                                </div> 
                             </div>
                         </div>
                     </div>

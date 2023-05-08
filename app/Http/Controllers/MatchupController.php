@@ -10,4 +10,4 @@ class MatchupController extends Controller
         return view('pages.matchup');
     }
 }
- 
+  
