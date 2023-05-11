@@ -27,4 +27,9 @@ Route::get('/experts', 'ExpertsController@index');
 Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
+<<<<<<< HEAD
 
+=======
+ 
+   
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52

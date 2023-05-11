@@ -45,7 +45,11 @@
                                 </p>
                         </div>
                     </div>
+<<<<<<< HEAD
                     {{-- <div class="col-xl-3 col-lg-3 col-md-3"> 
+=======
+                    {{-- <div class="col-xl-3 col-lg-3 col-md-3">
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                            <div class="section-title">
                               <a class="logo" href="#">
                                  <img src="{{ asset('img/002xMB-GenSports-PromCodePLAYBOOK-280x280.gif') }}" alt="">

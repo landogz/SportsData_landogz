@@ -201,8 +201,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch1">
+                                    <label class="custom-control-label" for="customSwitch1"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -232,8 +237,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch2">
+                                    <label class="custom-control-label" for="customSwitch2"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -263,8 +273,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch3">
+                                    <label class="custom-control-label" for="customSwitch3"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -294,8 +309,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch4">
+                                    <label class="custom-control-label" for="customSwitch4"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -426,8 +446,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch6">
+                                    <label class="custom-control-label" for="customSwitch6"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -457,8 +482,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch7">
+                                    <label class="custom-control-label" for="customSwitch7"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
@@ -472,7 +502,11 @@
                                     
                                     <span class="d-block">12-13 (48%)</span>
                                     <span class="d-block">11-14 (44%)</span>
+<<<<<<< HEAD
                                 </div>
+=======
+                                </div> 
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                             </div>
                         </div>
                     </div>
@@ -488,8 +522,13 @@
                             <div class="d-flex justify-content-between">
                                 <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
+<<<<<<< HEAD
                                     <input type="checkbox" class="custom-control-input" id="customSwitch5">
                                     <label class="custom-control-label" for="customSwitch5"></label>
+=======
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch8">
+                                    <label class="custom-control-label" for="customSwitch8"></label>
+>>>>>>> 789eebf87813f375b5b5da5d385ae31998f4dc52
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-end">
