@@ -3218,8 +3218,12 @@ ul {
     background: url("../img/breadcrumb-bg-result.jpg") bottom center no-repeat;
     background-size: cover; height: auto !important;}
 
-  .breadcrumb-bettix.expert-page {
+  /* .breadcrumb-bettix.expert-page {
     background: url("../img/main-banner-small_hcap.jpg") bottom center no-repeat;
+    background-size: cover; height: auto !important;} */
+
+  .breadcrumb-bettix.expert-page {
+    background: url("../img/main-banner-sdxperts.png") bottom center no-repeat;
     background-size: cover; height: auto !important;}
 
   .breadcrumb-bettix.standing-page {

@@ -14,8 +14,10 @@
 	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
 	                <div>
 	                    <div class="part-text">
-	                        <h2>Every Edge Imagiable</h2>
-	                        <p>Emporing Your Winning Experience. Start Your Winning Journey With The Real Time Odds From SportsData. Covering The Biggest Sports Events To Everyday Action Daily</p>
+	                        <h2>May The Ball Bounce Our Way</h2>
+	                        <p>
+								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
+							</p>
 	                    </div>
 	                    <a href="{{url('odds')}}" class="about-btn">Predict Now</a>
 	                </div>
