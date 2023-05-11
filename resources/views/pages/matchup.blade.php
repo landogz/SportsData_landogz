@@ -1,0 +1,700 @@
+@extends('layouts.default')
+@section('content')
+<style>
+    .dashed-number { 
+        color: #ff6000;
+        border: 2px dotted #ff6000;
+        font-size: 16px;
+        border-radius: 5px;
+        height: 30px;
+        line-height: 30px;
+        text-align: center
+    }
+
+    .border-dotted { 
+        display: block;
+        margin-inline: auto;
+    }
+
+    .nbalogo-custom { 
+        
+    }
+
+    .smaller-text { 
+        font-size: 9px;
+        font-weight: bold;
+    }
+
+    .last-nba-font-size { 
+        font-size: 16px;
+    }
+
+    .card-rounded { 
+        border-radius: 10px !important;
+    }
+
+    span.d-block { 
+        font-size: 12px !important;
+    }
+
+    select.bet-btn.bet-btn-base.text-uppercase.custom-select {
+        background-color: #FF5400;
+        color: white;
+        font-weight: 600;
+        height: 50px;
+    }
+
+    .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
+        background-color: #000000;
+        border-radius: 50%;
+    }
+
+    .custom-control-input:checked~.custom-control-label::before {
+        border-color: unset !important;
+    }
+
+    .custom-control-input:checked~.custom-control-label::before {
+        border-color: unset !important;
+    }
+
+
+    .custom-checkbox .custom-control-label::before {
+        border-radius: 50% !important;
+    }
+
+    /* .checkbox-round {
+    width: 1.3em;
+    height: 1.3em;
+    background-color: white;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 1px solid #ddd;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+    }
+
+    .checkbox-round:checked {
+        background-color: gray;
+    } */
+
+    @media only screen and (max-width: 400px) { 
+        small b { 
+            font-size: 11px
+        }
+
+        small.d-block { 
+            font-size: 10px;
+        }
+
+        .last-nba-font-size { 
+            font-size: 9px;
+        }
+
+        .dashed-number { 
+            font-size: 11px;
+        }
+
+        .number-below-dashed {
+            font-size: 16px;
+        }
+    }
+
+    @media only screen and (min-width: 401px) and (max-width: 767px) { 
+        .last-nba-font-size { 
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center align-items-center mt-5">
+        <div class="bet-btn bet-btn-base text-uppercase m-3">
+            TODAY | TOMMOROW
+        </div>
+        <div class="bet-btn bet-btn-base text-uppercase m-3">
+            CHOOSE SPORTS
+        </div>
+        {{-- <div class="bet-btn bet-btn-base text-uppercase m-3">
+            CHOOSE LEAGUE
+        </div> --}}
+        <div class="py-3">
+            <select class="bet-btn bet-btn-base text-uppercase custom-select">
+                <option selected>CHOOSE LEAGUE</option>
+                <option value="1">ALL LEAGUES</option>
+                <option value="2">FOOTBALL</option>
+                <option value="3">NFL, NCAAF, CFL, USFL</option>
+                <option value="2">BASKETBALL</option>
+                <option value="2">NBA, NCAAB, WNBA</option>
+                <option value="2">BASEBALL, MLB</option>
+                <option value="2">HOCKEY, NHL</option>
+                <option value="2">FIFA</option>
+                <option value="2">EPL, CHAMPIONS, LA LIGA, MLS, PRIMERA (MX)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between">
+                    <div class="">
+                        <h5 class="text-center"><strong>LAL</strong></h5>
+                        <img src="/img/nbalogo/58419d0aa6515b1e0ad75a6c.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                    </div>
+                    <div class=" text-center">
+                        <div class="d-flex justify-content-center text-center">
+                            <div class="mx-1 mx-sm-3">
+                                <div class="border-dotted">
+                                    <h5 class="dashed-number"> -4.5</h5>
+                                </div>
+                                <h5 class="text-center mt-2 number-below-dashed"><strong>504</strong></h5>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>Side</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>OIU</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>MLine</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1 mx-sm-3">
+                                <div class="border-dotted">
+                                    <h5 class="dashed-number"> 219</h5>
+                                </div>
+                                <h5 class="text-center mt-2 number-below-dashed"><strong>503</strong></h5>
+                            </div>
+
+                        </div>
+                        
+                        <span class="text-uppercase smaller-text d-block mt-2">FRIDAY APRIL 27 | 8:30PM EST</span>
+                        <span class="text-uppercase d-block last-nba-font-size mt-2"><b>Last Mtg: 04/26/23</b></span>
+                        <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span>
+                    </div>
+                    <div class=""> 
+                        <h5 class="text-center"><strong>MEM</strong></h5>
+                        <img src="/img/nbalogo/795.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mx-0">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">23-21 (52%)</span>
+                                    <span class="d-block">18-24 (43%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">14-29 (33%)</span>
+                                    <span class="d-block">19-23 (45%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">12-13 (48%)</span>
+                                    <span class="d-block">11-14 (44%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419d52a6515b1e0ad75a6d.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">2-16 (11%)</span>
+                                    <span class="d-block">9-9 (50%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mb-5">
+                <div class="mx-3">
+                    <button class="btn card">Apply Filters</button>
+                </div>
+                <div class="d-flex">
+                    <button class="btn card border-red">YTD</button>
+                    <button class="btn card">Series</button>
+                </div>
+                <div class="mx-3">
+                    <button class="btn card">Series</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between">
+                    <div class="">
+                        <h5 class="text-center"><strong>ROC</strong></h5>
+                        <img src="/img/nbalogo/58419ceda6515b1e0ad75a6a.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                    </div>
+                    <div class=" text-center">
+                        <div class="d-flex justify-content-center text-center">
+                            <div class="mx-1 mx-sm-3">
+                                <div class="border-dotted">
+                                    <h5 class="dashed-number"> -4.5</h5>
+                                </div>
+                                <h5 class="text-center mt-2 number-below-dashed"><strong>504</strong></h5>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>Side</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>OIU</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1">
+                                <small><b>MLine</b></small>
+                                <small class="d-block">42%</small>
+                                <small class="d-block">58%</small>
+                            </div>
+
+                            <div class="mx-1 mx-sm-3">
+                                <div class="border-dotted">
+                                    <h5 class="dashed-number"> 219</h5>
+                                </div>
+                                <h5 class="text-center mt-2 number-below-dashed"><strong>503</strong></h5>
+                            </div>
+
+                        </div>
+                        
+                        <span class="text-uppercase smaller-text d-block mt-2">FRIDAY APRIL 27 | 8:30PM EST</span>
+                        <span class="text-uppercase d-block last-nba-font-size mt-2"><b>Last Mtg: 04/26/23</b></span>
+                        <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span>
+                    </div>
+                    <div class=""> 
+                        <h5 class="text-center"><strong>PHO</strong></h5>
+                        <img src="/img/nbalogo/58419d52a6515b1e0ad75a6d.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mx-0">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419ceda6515b1e0ad75a6a.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">17-17 (50%)</span>
+                                    <span class="d-block">17-17 (50%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419d52a6515b1e0ad75a6d.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">14-29 (33%)</span>
+                                    <span class="d-block">19-23 (45%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419ceda6515b1e0ad75a6a.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">12-13 (48%)</span>
+                                    <span class="d-block">11-14 (44%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="customCheck11">
+                            <label class="custom-control-label" for="customCheck11"></label>
+                        </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                            <div class="d-flex justify-content-between">
+                                <span class="d-block"><b>Home</b></span>
+                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch5">
+                                    <label class="custom-control-label" for="customSwitch5"></label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-end">
+                                <div class="">
+                                    <span class="d-block">OU</span>
+                                </div>
+                                <div class="">
+                                    <img src="/img/nbalogo/58419d52a6515b1e0ad75a6d.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <div class="">
+                                    
+                                    <span class="d-block">2-16 (11%)</span>
+                                    <span class="d-block">9-9 (50%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mb-5">
+                <div class="mx-3">
+                    <button class="btn card">Apply Filters</button>
+                </div>
+                <div class="d-flex">
+                    <button class="btn card border-red">YTD</button>
+                    <button class="btn card">Series</button>
+                </div>
+                <div class="mx-3">
+                    <button class="btn card">Series</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <style>
+        .border-red { 
+            border: 4px solid #680A06;
+            border-radius: 0px;
+        }
+
+        .btn.card { 
+            color: #680A06;
+            font-weight: 600;
+        }
+
+        .bg-header-custom {
+            background-color: #263342 !important;
+            padding: 1rem;
+        }
+        .bg-header-body-custom {
+            background-color: #15202B !important;
+            padding: 1rem;
+            height: 190px !important;
+        }
+
+        .black__border{ 
+            background-color: #222222;
+            text-align: center;
+            padding: .5rem;
+        }
+
+        .hr-black-border {
+            display: block;
+            margin-inline: auto !important;
+            border-top: 1px solid rgb(255 255 255);
+        }
+    </style>
+
+    <div class="row mb-5 g-5">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 rounded mt-5 mt-lg-0">
+            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
+                <div class="bg-header-custom d-flex align-items-center flex-wrap h-100">
+                    <img src="img/headshots/bitler.png" alt="" class="img-fluid rounded-circle">
+                    <div class="ml-3">
+                        <a href="" class="text-white">Brian Bitler</a>
+                        <div class="black__border mt-2">
+                            <h6>
+                                <b>17 of 9<br>
+                                    <hr class="my-1 hr-black-border">
+                                    L26
+                                </b>
+                            </h6>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="bg-header-body-custom py-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419b7da6515b1e0ad75a51.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">MAGIC</h6>
+                    </div>
+
+                    <hr class="w-100" style="border-top: 1px solid gray;">
+
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419cf6a6515b1e0ad75a6b.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">BULLS</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 rounded mt-5 mt-lg-0">
+            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
+                <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
+                    <img src="img/headshots/jamesp.png" alt="" class="img-fluid rounded-circle">
+                    <div class="ml-3">
+                        <a href="" class="text-white">James Patrick</a>
+                        <div class="black__border mt-2">
+                            <h6>
+                                <b>3 of 4<br>
+                                    <hr class="my-1 hr-black-border">
+                                    Plus Days
+                                </b>
+                            </h6>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="bg-header-body-custom py-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419bc5a6515b1e0ad75a56.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">TIMBERWOLVES</h6>
+                    </div>
+
+                    <hr class="w-100" style="border-top: 1px solid gray;">
+
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419ce2a6515b1e0ad75a69.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">Warriors</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 rounded mt-5 mt-lg-0">
+            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
+                <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
+                    <img src="img/headshots/Nellys_sm.png" alt="" class="img-fluid rounded-circle">
+                    <div class="ml-3">
+                        <a href="" class="text-white">Joe D'Amico</a>
+                        <div class="black__border mt-2">
+                            <h6>
+                                <b>3 Winning<br>
+                                    <hr class="my-1 hr-black-border">
+                                    Weeks
+                                </b>
+                            </h6>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="bg-header-body-custom py-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419ca3a6515b1e0ad75a64.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">76ERS</h6>
+                    </div>
+
+                    <hr class="w-100" style="border-top: 1px solid gray;">
+
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419c4ca6515b1e0ad75a5f.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">PISTON</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 rounded mt-5 mt-lg-0">
+            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
+                <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
+                    <img src="img/headshots/jf_sm.png" alt="" class="img-fluid rounded-circle">
+                    <div class="ml-3">
+                        <a href="" class="text-white">Jim Feist</a>
+                        <div class="black__border mt-2">
+                            <h6>
+                                <b>4 of 0<br>
+                                    <hr class="my-1 hr-black-border">
+                                    L4
+                                </b>
+                            </h6>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="bg-header-body-custom py-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419cc8a6515b1e0ad75a67.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">KNICKS</h6>
+                    </div>
+
+                    <hr class="w-100" style="border-top: 1px solid gray;">
+
+                    <div class="d-flex align-items-center">
+                        <img width="50" height="50" src="img/nbalogo/58419cbca6515b1e0ad75a66.png" alt="" class="">
+                        <h6 class="text-uppercase ml-3">SPURS</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</div>
+
+@endsection

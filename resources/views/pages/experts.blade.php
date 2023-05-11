@@ -7,7 +7,7 @@
                 <div class="row">
                     <div class="col-xl-7 col-lg-7">
                         <div class="breadcrumb-content">
-                            <h2>Playbook Experts</h2>
+                            <h2>Sportsdata Experts</h2>
                             <ul>
                                 <li>
                                     <a href="{{url('home')}}">Home</a>
@@ -33,7 +33,7 @@
                         <div class="col-xl-3 col-lg-3 col-md-3">
                             <div class="section-title">
                                 <a class="logo" href="#">
-                                    <img src="{{ asset('img/1day.jpg') }}" alt="">
+                                    <!-- <img src="{{ asset('img/1day.jpg') }}" alt=""> -->
                                 </a>
                             </div>
                         </div>
@@ -45,13 +45,13 @@
                                 </p>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-3">
-                            <div class="section-title">
-                                <a class="logo" href="#">
-                                    <img src="{{ asset('img/002xMB-GenSports-PromCodePLAYBOOK-280x280.gif') }}" alt="">
-                                </a>
-                            </div>
-                        </div>
+                    {{-- <div class="col-xl-3 col-lg-3 col-md-3">
+                           <div class="section-title">
+                              <a class="logo" href="#">
+                                 <img src="{{ asset('img/002xMB-GenSports-PromCodePLAYBOOK-280x280.gif') }}" alt="">
+                              </a>
+                           </div>
+                     </div> --}}
                 </div>
 
                      <div class="col-xl-12">
