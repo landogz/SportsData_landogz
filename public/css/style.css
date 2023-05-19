@@ -250,6 +250,11 @@ padding: 0px -1px 0px 60px;
     border-right: 1px solid #ddd !important;
     padding: 0px 17px 0px 16px;    
 }
+span.score-pipe-lines {
+  border-right: 1px solid #ff600057 !important;
+  padding: 0px 37px;  
+  margin-bottom: 15px !important;  
+}
 #first_table td:nth-child(2) img {
     margin-left: -8px;   
 }
@@ -583,9 +588,18 @@ html {
 /*==========================================
     section title
 ==========================================*/
+@font-face {
+  font-family: Airbeat;
+  src: url("./fonts/Airbeat.ttf");
+}
+
+h2.sdexperts-text-air {
+  font-family: Airbeat;
+}
+
 .section-title {
   margin-bottom: 70px;
-  text-align: center; }
+  text-align: center;}
   .section-title span.subtitle {
     font-size: 16px;
     font-weight: 700;
@@ -595,7 +609,7 @@ html {
   .section-title h2 {
     font-size: 45px;
     font-weight: 600;
-    text-transform: uppercase;
+    /* text-transform: uppercase; */
     color: #383838;
     margin-bottom: 20px;
   }
@@ -980,7 +994,9 @@ ul {
 
 .bet-btn {
   background: #ddd;
-  display: inline-block;
+  /* display: inline-block; */
+  display: block;
+  margin-inline: auto;
   padding: 0 20px;
   height: 50px;
   font-size: 15px;
@@ -1349,7 +1365,26 @@ ul {
       opacity: .9;
       line-height: 28px;
       font-weight: 400; }
-  .about .about-btn {
+  /* .about .about-btn {
+    display: inline-block;
+    padding: 0 30px;
+    height: 50px;
+    border: 2px solid #383838;
+    color: #383838;
+    font-weight: 500;
+    line-height: 50px;
+    text-transform: uppercase;
+    margin-top: 30px;
+    margin-left: 30px;
+    -webkit-transition: all 0.3s ease-in;
+    -moz-transition: all 0.3s ease-in;
+    -o-transition: all 0.3s ease-in;
+    transition: all 0.3s ease-in; }
+    .about .about-btn:hover {
+      color: #fff;
+      background: #383838; } */
+
+  .about-btn {
     display: inline-block;
     padding: 0 30px;
     height: 50px;
@@ -2750,10 +2785,11 @@ ul {
         color: #fff; }
   .blog .single-blog {
     padding: 30px;
-    -webkit-box-shadow: 0px 0px 2px 2px rgba(56, 56, 56, 0.1);
+    /* -webkit-box-shadow: 0px 0px 2px 2px rgba(56, 56, 56, 0.1);
     box-shadow: 0px 0px 2px 2px rgba(56, 56, 56, 0.1);
     -webkit-box-shadow: 0px 0px 11px 7px rgba(56, 56, 56, 0.08);
-    box-shadow: 0px 0px 11px 7px rgba(56, 56, 56, 0.08);
+    box-shadow: 0px 0px 11px 7px rgba(56, 56, 56, 0.08); */
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 7px 0px;
     border-radius: 10px; }
     .blog .single-blog:hover .part-img:after {
       opacity: 0.6; }
@@ -3223,7 +3259,7 @@ ul {
     background-size: cover; height: auto !important;} */
 
   .breadcrumb-bettix.expert-page {
-    background: url("../img/main-banner-sdxperts.png") bottom center no-repeat;
+    background: url("../img/main-banner.png") bottom center no-repeat;
     background-size: cover; height: auto !important;}
 
   .breadcrumb-bettix.standing-page {
@@ -3255,11 +3291,15 @@ ul {
   .breadcrumb-bettix .breadcrumb-content {
     padding: 120px 0; }
     .breadcrumb-bettix .breadcrumb-content h2 {
-      font-size: 45px;
+      /* font-size: 45px; */
+      font-size: 80px;
       color: #fff;
       margin-bottom: 11px;
       text-transform: uppercase;
       margin-top: -11px; }
+    b.text-x-red {
+      color: #d24c49;
+    }
     .breadcrumb-bettix .breadcrumb-content ul {
       margin-bottom: -6px; }
       .breadcrumb-bettix .breadcrumb-content ul li {
@@ -4090,7 +4130,10 @@ ul {
       width: 400px; }
 
 .latest-result {
-  padding: 120px 0; }
+  padding: 120px 0;
+  background-color: #EDEEF0;
+  /* background-image: linear-gradient(315deg, #ffffff 0%, #d7e1ec 74%); */
+ }
   .latest-result .single-match {
     -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.09);
     box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.09);
@@ -4145,7 +4188,7 @@ padding-bottom: 20px;}
       .latest-result .single-match .part-team .single-team {
         display: inline-block;
         text-align: center;
-        background: #EDEEF0;
+        /* background: #EDEEF0; */
         border-radius: 3px; }
         .latest-result .single-match .part-team .single-team .logo {
           height: 80px;
@@ -4191,6 +4234,9 @@ padding-bottom: 20px;}
           opacity: .9; }
       .latest-result .single-match .part-team .match-details {
         display: inline-block;
+        background-color: white;
+        border: 1px solid #FF6000;
+        padding: 1.5rem 1rem;
         text-align: center; }
         .latest-result .single-match .part-team .match-details .match-time {
           margin-bottom: 12px; }
@@ -4215,7 +4261,7 @@ padding-bottom: 20px;}
         color: #ff6000;
         border: 2px dotted #ff6000;
         line-height: 50px;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: 500;
         border-radius: 5px;
         margin-bottom: 10px; }
@@ -5291,3 +5337,97 @@ padding-bottom: 20px;}
               opacity: 1; }
         .user-panel-header .dashboard-menu ul li:last-child a {
           margin-right: 0; }
+
+        /* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 35px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 13px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(15px);
+  -ms-transform: translateX(15px);
+  transform: translateX(15px);
+}
+
+/*MOBILE VIEW*/
+@media only screen and (max-width: 320px){
+
+  .border-icon {
+    margin: 0px 83px !important;
+  }
+  .d-flex.wrap.justify-content-between.text-center.p-3 {
+    flex-wrap: wrap !important;
+    padding-right: 0rem !important;
+  }
+  .p-3 {
+    padding-right: 0rem !important;
+  }
+  .p-3 {
+    padding: 0rem !important;
+  }
+  .detail-plays.detail1 {
+    width: 20% !important;
+    display: grid !important;
+    align-items: start !important;
+    justify-content: center;
+  }
+  .detail-plays.detail2 {
+    width: 20% !important;
+  }
+  .detail-plays.detail3 {
+    width: 20% !important;
+  }
+  .detail-plays.detail4 {
+    width: 20% !important;
+  }
+  .detail-plays.detail5 {
+    width: 20% !important;
+  }
+  .latest-result .single-match .part-team .single-team .logo img {
+    height: 100% !important;
+    width: 100% !important;
+  }
+}
