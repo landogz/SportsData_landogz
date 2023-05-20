@@ -80,22 +80,33 @@
                         color: #ff6000;
                         border: 2px dotted #ff6000;
                         line-height: 50px;
-                        font-size: 20px;
+                        font-size: 24px;
                         font-weight: 500;
                         border-radius: 5px;
                         margin-bottom: 10px;
+                        background-color: white;
                     }
 
-                    .box-shadow-custom { 
-                        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+                    .big-box.goal span { 
+                        width: 65px;
                     }
+
+                    /* .box-shadow-custom { 
+                        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+                    } */
 
                     .detail-plays span{ 
                         display: block;
+                        margin-bottom: 10px;
                     }
 
                     .latest-result .single-match .part-team {
                         padding: 40px 20px 50px;
+                    }
+
+                    .single-match {
+                        border-bottom-right-radius: 10px;
+                        border-bottom-left-radius: 10px;
                     }
 
                     .part-head {
@@ -107,39 +118,70 @@
                         overflow: hidden;
                         border-bottom: 1px solid #ddd;
                         border-top: 1px solid #ddd;
+                        background-color: #f7f7f7;
+                    }
+
+                    .part-head.main {
+                        text-align: center;
+                        padding: 25px 0;
+                        border-radius: 0 0 0px 0px;
+                        position: relative;
+                        z-index: 2;
+                        overflow: hidden;
+                        border-bottom: 1px solid #ddd;
+                        border-top: 1px solid #ddd;
+                        background-color: #f7f7f7;
+                        margin: -1px;
+                        border-top-left-radius: 10px;
+                        border-top-right-radius: 10px;
+                    }
+                    .p-3 {
+                        padding-right: 3rem !important;
+                        padding-top: 1rem !important;
+                        padding-bottom: 1rem !important;
+                    }
+                    .border-icon {
+                        /* padding: -1px 12px; */
+                        background: -webkit-linear-gradient(290deg, #ff6000, #ff3c00);
+                        background: -o-linear-gradient(290deg, #ff6000, #ff3c00);
+                        background: linear-gradient(160deg, #ff6000, #ff3c00);
+                        border-radius: 0 10px 10px 0;
+                        margin: 0px 35px;
                     }
                 </style>
 
                 <div class="row">
                     <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
-                        <div class="row part-head">
+                        <div class="row part-head main ">
                             <div class="col-xl-4 col-lg-4">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="mr-1">
                                         <h4>BAL</h4>
                                     </div>
                                     <div class="text-center">
-                                        <h5>917</h5>
+                                        <h6>917</h6>
                                     </div>
                                     <div class="ml-1">
-                                        <div class="goal">
+                                        <div class="big-box goal">
                                             <span> -177</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4">
-                                <img src="img/logos/mlb_logo.png" class="mx-auto d-block" width="70" alt="">
+                                <div class="border-icon">
+                                    <img src="img/logos/nba-logo-transparent 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
                             </div>
                             <div class="col-xl-4 col-lg-4">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="mr-1">
-                                        <div class="goal">
+                                        <div class="big-box goal">
                                             <span>8.5</span>
                                         </div>
                                     </div>
                                     <div class="text-center">
-                                        <h5>917</h5>
+                                        <h6>917</h6>
                                     </div>
                                     <div class="ml-1">
                                         <h4>KAN</h4>
@@ -147,37 +189,37 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between text-center p-3">
-                            <div class="detail-plays">
-                                <span><b>ROT</b></span>
-                                <span><b>917</b></span>
-                                <span><b>918</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>Open</b></span>
-                                <span><b>-144</b></span>
-                                <span><b>9</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>Current</b></span>
-                                <span><b> -177</b></span>
-                                <span><b>8.5</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>R Line</b></span>
-                                <span><b> -1.5 -123</b></span>
-                                <span><b>+1.5+107</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>1st 5</b></span>
-                                <span><b> -175</b></span>
-                                <span><b>4.5</b></span>
-                            </div>
-                        </div>
 
                         <div class="single-match">
-                            <div class="part-team">
-                                <div class="single-team">
+                            <div class="d-flex wrap justify-content-between text-center p-3">
+                                <div class="detail-plays detail1">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays detail2">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>-144</b></span>
+                                    <span class="score-pipe-lines"><b>9</b></span>
+                                </div>
+                                <div class="detail-plays detail3">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b> -177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays detail4">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b> -1.5 -123</b></span>
+                                    <span class="score-pipe-lines"><b>+1.5+107</b></span>
+                                </div>
+                                <div class="detail-plays detail5">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-3 pl-3"><b> -175</b></span>
+                                    <span class="pt-1 pb-1 pr-3 pl-3"><b>4.5</b></span>
+                                </div>
+                            </div>
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
                                     <div class="logo">
                                         <span class="win">win</span>
                                         <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
@@ -185,9 +227,10 @@
                                     <div class="goal">
                                         <span>11</span>
                                     </div>
-                                    <span class="team-name">Houston Astros</span>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
-                                <div class="match-details">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
                                     <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -197,52 +240,55 @@
                                         </ul>
                                     </div>
                                     <div class="match-time">
-                                        <h5 class="text-uppercase">FINAL</h5>
+                                        <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
                                     </div>
                                 </div>
-                                <div class="single-team win-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
                                         <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
                                     </div>
                                     <div class="goal">
                                         <span>7</span>
                                     </div>
-                                    <span class="team-name">Seattle Mariners</span>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
                             </div>
                         </div>
                     </div>
                     
                     <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
-                        <div class="row part-head">
+                        <div class="row part-head main">
                             <div class="col-xl-4 col-lg-4">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="mr-1">
                                         <h4>BAY</h4>
                                     </div>
                                     <div class="text-center">
-                                        <h5>501</h5>
+                                        <h6>501</h6>
                                     </div>
                                     <div class="ml-1">
-                                        <div class="goal">
+                                        <div class="big-box goal">
                                             <span>51</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-lg-4">
-                                <img src="img/logos/nfl_logo.png" class="mx-auto d-block" width="70" alt="">
+                                <div class="border-icon">
+                                    <img src="img/logos/nfl_logo (1) 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
                             </div>
                             <div class="col-xl-4 col-lg-4">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="mr-1">
-                                        <div class="goal">
+                                        <div class="big-box goal">
                                             <span>-10</span>
                                         </div>
                                     </div>
                                     <div class="text-center">
-                                        <h5>502</h5>
+                                        <h6>502</h6>
                                     </div>
                                     <div class="ml-1">
                                         <h4>OKL</h4>
@@ -250,46 +296,48 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between text-center p-3">
-                            <div class="detail-plays">
-                                <span><b>ROT</b></span>
-                                <span><b>917</b></span>
-                                <span><b>918</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>Open</b></span>
-                                <span><b>46.5</b></span>
-                                <span><b>8</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>Current</b></span>
-                                <span><b>51</b></span>
-                                <span><b>-10</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>R Line</b></span>
-                                <span><b>-177</b></span>
-                                <span><b>8.5</b></span>
-                            </div>
-                            <div class="detail-plays">
-                                <span><b>1st 5</b></span>
-                                <span><b>-25.5</b></span>
-                                <span><b>-6</b></span>
-                            </div>
-                        </div>
-
+                        
                         <div class="single-match">
-                            <div class="part-team">
-                                <div class="single-team">
+                            <div class="d-flex justify-content-between text-center p-3">
+                                <div class="detail-plays">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>46.5</b></span>
+                                    <span class="score-pipe-lines"><b>8</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b>51</b></span>
+                                    <span class="score-pipe-lines"><b>-10</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b>-177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-1 pl-1"><b>-25.5</b></span>
+                                    <span class="pt-1 pb-1 pr-1 pl-1"><b>-6</b></span>
+                                </div>
+                            </div>
+
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
                                     <div class="logo">
                                         <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
                                     </div>
                                     <div class="goal">
                                         <span>24</span>
                                     </div>
-                                    <span class="team-name">Houston Astros</span>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
-                                <div class="match-details">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
                                     <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
@@ -299,11 +347,11 @@
                                         </ul>
                                     </div>
                                     <div class="match-time">
-                                        <h5 class="text-uppercase">FINAL</h5>
+                                        <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
                                     </div>
                                 </div>
-                                <div class="single-team win-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
                                         <span class="win">win</span>
                                         <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
@@ -311,239 +359,442 @@
                                     <div class="goal">
                                         <span>45</span>
                                     </div>
-                                    <span class="team-name">Seattle Mariners</span>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
+                    <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
+                        <div class="row part-head main ">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <h4>BAL</h4>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>917</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <div class="big-box goal">
+                                            <span> -177</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="part-team">
-                                <div class="single-team">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="border-icon">
+                                    <img src="img/logos/nba-logo-transparent 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <div class="big-box goal">
+                                            <span>8.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>917</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <h4>KAN</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="single-match">
+                            <div class="d-flex justify-content-between text-center p-3">
+                                <div class="detail-plays">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>-144</b></span>
+                                    <span class="score-pipe-lines"><b>9</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b> -177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b> -1.5 -123</b></span>
+                                    <span class="score-pipe-lines"><b>+1.5+107</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-3 pl-3"><b> -175</b></span>
+                                    <span class="pt-1 pb-1 pr-3 pl-3"><b>4.5</b></span>
+                                </div>
+                            </div>
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
+                                    <div class="logo">
+                                        <span class="win">win</span>
+                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
+                                    </div>
+                                    <div class="goal">
+                                        <span>11</span>
+                                    </div>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
+                                    <h5><b>First 5 Inn</b></h5>
+
+                                    <div class="goal mt-4">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>3</li>
+                                        </ul>
+                                    </div>
+                                    <div class="match-time">
+                                        <h5 class="text-uppercase">SCORE</h5>
+                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
+                                    <div class="logo">
+                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
+                                    </div>
+                                    <div class="goal">
+                                        <span>7</span>
+                                    </div>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
+                        <div class="row part-head main">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <h4>BAY</h4>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>501</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <div class="big-box goal">
+                                            <span>51</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="border-icon">
+                                    <img src="img/logos/nfl_logo (1) 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <div class="big-box goal">
+                                            <span>-10</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>502</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <h4>OKL</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="single-match">
+                            <div class="d-flex justify-content-between text-center p-3">
+                                <div class="detail-plays">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>46.5</b></span>
+                                    <span class="score-pipe-lines"><b>8</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b>51</b></span>
+                                    <span class="score-pipe-lines"><b>-10</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b>-177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-1 pl-1"><b>-25.5</b></span>
+                                    <span class="pt-1 pb-1 pr-1 pl-1"><b>-6</b></span>
+                                </div>
+                            </div>
+
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
                                     <div class="logo">
                                         <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
                                     </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
                                     <div class="goal">
+                                        <span>24</span>
+                                    </div>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
+                                    <h5><b>First Half</b></h5>
+
+                                    <div class="goal mt-4">
                                         <ul>
-                                            <li>24</li>
-                                            <li>31</li>
+                                            <li>7</li>
+                                            <li>7</li>
                                         </ul>
                                     </div>
+                                    <div class="match-time">
+                                        <h5 class="text-uppercase">SCORE</h5>
+                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
+                                    </div>
                                 </div>
-                                <div class="single-team win-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
                                         <span class="win">win</span>
                                         <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
                                     </div>
-                                    <span class="team-name">Seattle Mariners</span>
+                                    <div class="goal">
+                                        <span>45</span>
+                                    </div>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
                             </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
                         </div>
                     </div>
 
-
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
+                    <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
+                        <div class="row part-head main ">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <h4>BAL</h4>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>917</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <div class="big-box goal">
+                                            <span> -177</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="part-team">
-                                <div class="single-team">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="border-icon">
+                                    <img src="img/logos/nba-logo-transparent 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <div class="big-box goal">
+                                            <span>8.5</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>917</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <h4>KAN</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="single-match">
+                            <div class="d-flex justify-content-between text-center p-3">
+                                <div class="detail-plays">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>-144</b></span>
+                                    <span class="score-pipe-lines"><b>9</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b> -177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b> -1.5 -123</b></span>
+                                    <span class="score-pipe-lines"><b>+1.5+107</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-3 pl-3"><b> -175</b></span>
+                                    <span class="pt-1 pb-1 pr-3 pl-3"><b>4.5</b></span>
+                                </div>
+                            </div>
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
+                                    <div class="logo">
+                                        <span class="win">win</span>
+                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
+                                    </div>
+                                    <div class="goal">
+                                        <span>11</span>
+                                    </div>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
+                                    <h5><b>First 5 Inn</b></h5>
+
+                                    <div class="goal mt-4">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>3</li>
+                                        </ul>
+                                    </div>
+                                    <div class="match-time">
+                                        <h5 class="text-uppercase">SCORE</h5>
+                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
+                                    <div class="logo">
+                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
+                                    </div>
+                                    <div class="goal">
+                                        <span>7</span>
+                                    </div>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-6 col-lg-6 box-shadow-custom rounded">
+                        <div class="row part-head main">
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <h4>BAY</h4>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>501</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <div class="big-box goal">
+                                            <span>51</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="border-icon">
+                                    <img src="img/logos/nfl_logo (1) 1.png" class="mx-auto d-block" width="70" alt="">
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mr-1">
+                                        <div class="big-box goal">
+                                            <span>-10</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6>502</h6>
+                                    </div>
+                                    <div class="ml-1">
+                                        <h4>OKL</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="single-match">
+                            <div class="d-flex justify-content-between text-center p-3">
+                                <div class="detail-plays">
+                                    <span><b>ROT</b></span>
+                                    <span class="score-pipe-lines"><b>917</b></span>
+                                    <span class="score-pipe-lines"><b>918</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Open</b></span>
+                                    <span class="score-pipe-lines"><b>46.5</b></span>
+                                    <span class="score-pipe-lines"><b>8</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>Current</b></span>
+                                    <span class="score-pipe-lines"><b>51</b></span>
+                                    <span class="score-pipe-lines"><b>-10</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>R Line</b></span>
+                                    <span class="score-pipe-lines"><b>-177</b></span>
+                                    <span class="score-pipe-lines"><b>8.5</b></span>
+                                </div>
+                                <div class="detail-plays">
+                                    <span><b>1st 5</b></span>
+                                    <span class="pt-0 pb-1 pr-1 pl-1"><b>-25.5</b></span>
+                                    <span class="pt-1 pb-1 pr-1 pl-1"><b>-6</b></span>
+                                </div>
+                            </div>
+
+                            <div class="row part-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team">
                                     <div class="logo">
                                         <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
                                     </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
                                     <div class="goal">
+                                        <span>24</span>
+                                    </div>
+                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <h6>Pitcher Name</h6>
+                                </div>
+                                <div class="col-sm-12 col-xl-4 col-lg-4 match-details">
+                                    <h5><b>First Half</b></h5>
+
+                                    <div class="goal mt-4">
                                         <ul>
-                                            <li>24</li>
-                                            <li>31</li>
+                                            <li>7</li>
+                                            <li>7</li>
                                         </ul>
                                     </div>
+                                    <div class="match-time">
+                                        <h5 class="text-uppercase">SCORE</h5>
+                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
+                                    </div>
                                 </div>
-                                <div class="single-team win-team">
+                                <div class="col-sm-12 col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
                                         <span class="win">win</span>
                                         <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
                                     </div>
-                                    <span class="team-name">Seattle Mariners</span>
-                                </div>
-                            </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
-                        </div>
-                    </div>
-
-
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
-                            </div>
-                            <div class="part-team">
-                                <div class="single-team">
-                                    <div class="logo">
-                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
-                                    </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
                                     <div class="goal">
-                                        <ul>
-                                            <li>24</li>
-                                            <li>31</li>
-                                        </ul>
+                                        <span>45</span>
                                     </div>
-                                </div>
-                                <div class="single-team win-team">
-                                    <div class="logo">
-                                        <span class="win">win</span>
-                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
-                                    </div>
-                                    <span class="team-name">Seattle Mariners</span>
+                                    <span class="team-name pb-3">Seattle Mariners</span>
+                                    <h6>Pitcher Name</h6>
                                 </div>
                             </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
                         </div>
                     </div>
-
-
-
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
-                            </div>
-                            <div class="part-team">
-                                <div class="single-team">
-                                    <div class="logo">
-                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
-                                    </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
-                                    <div class="goal">
-                                        <ul>
-                                            <li>24</li>
-                                            <li>31</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="single-team win-team">
-                                    <div class="logo">
-                                        <span class="win">win</span>
-                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
-                                    </div>
-                                    <span class="team-name">Seattle Mariners</span>
-                                </div>
-                            </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
-                        </div>
-                    </div>
-
-
-
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
-                            </div>
-                            <div class="part-team">
-                                <div class="single-team">
-                                    <div class="logo">
-                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
-                                    </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
-                                    <div class="goal">
-                                        <ul>
-                                            <li>24</li>
-                                            <li>31</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="single-team win-team">
-                                    <div class="logo">
-                                        <span class="win">win</span>
-                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
-                                    </div>
-                                    <span class="team-name">Seattle Mariners</span>
-                                </div>
-                            </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
-                        </div>
-                    </div>
-
-
-
-                    <div class="col-xl-6 col-lg-6">
-                        <div class="single-match">
-                            <div class="part-head">
-                                <h5 class="match-title"><strong>NFL | New England @ LAS VEGAS</strong></h5>
-                                <h5 class="match-title"><a href="#">Closing Line: Las Vegas -2 | 45.5</a></h5>
-                            </div>
-                            <div class="part-team">
-                                <div class="single-team">
-                                    <div class="logo">
-                                        <img src="{{ asset('img/NHLTEAM/Houston 2.png') }}" alt="">
-                                    </div>
-                                    <span class="team-name">Houston Astros</span>
-                                </div>
-                                <div class="match-details">
-                                    <div class="match-time">
-                                        <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
-                                    <div class="goal">
-                                        <ul>
-                                            <li>24</li>
-                                            <li>31</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="single-team win-team">
-                                    <div class="logo">
-                                        <span class="win">win</span>
-                                        <img src="{{ asset('img/NHLTEAM/Seattle.png') }}" alt="" height="200">
-                                    </div>
-                                    <span class="team-name">Seattle Mariners</span>
-                                </div>
-                            </div>
-                           <h5 class="match-title" style="text-align: center"><a href="#">GAME FINAL</a> | <a href="#">1ST HALF</a></h5>
-                        </div>
-                    </div>
-
-
-
-
                 </div>
                 <div class="bettix-pagination">
                     <ul>

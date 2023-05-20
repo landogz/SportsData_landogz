@@ -10,6 +10,9 @@
 	                <div class="part-img">
 	                    <img src="{{ asset('img/about2.jpg') }}" alt="">
 	                </div>
+					<!-- <div class="text-right">
+						<a href="{{url('odds')}}" class="about-btn">Predict Now</a>
+					</div> -->
 	            </div>
 	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
 	                <div>
@@ -19,12 +22,13 @@
 								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
 							</p>
 	                    </div>
-	                    <a href="{{url('odds')}}" class="about-btn">Predict Now</a>
+	                    <!-- <a href="{{url('odds')}}" class="about-btn">Predict Now</a> -->
 	                </div>
 	            </div>
 	        </div>
 	    </div>
 	</div>
+	
 	<!-- about end -->
 
 	<!-- cta begin -->
@@ -740,6 +744,10 @@
 	        <span class="text-special">
 	            <b>Note:</b>  The timing of each match will depend on the weather conditions.
 	        </span>
+
+			<div class="text-center">
+				<a href="{{url('odds')}}" class="about-btn">Predict Now</a>
+			</div>
 	    </div>
 	</div>
 	<!-- upcoming match end -->
