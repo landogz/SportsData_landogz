@@ -85,12 +85,12 @@
                            </div>
                         <div class="column_select_book">
                            <select class="form-control select-odd">
-                                 <option>SELECT BOOK</option>
-                                 <option>SPORTS BOOK 1</option>
-                                 <option>SPORTS BOOK 2</option>
-                                 <option>SPORTS BOOK 3</option>
-                              </select>
-                           </div>
+                                <option>SELECT BOOK</option>
+                                <option>SPORTS BOOK 1</option>
+                                <option>SPORTS BOOK 2</option>
+                                <option>SPORTS BOOK 3</option>
+                            </select>
+                          </div>
                      </div>
                   </h4>  
                         <br>

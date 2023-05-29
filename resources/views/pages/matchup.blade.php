@@ -72,6 +72,14 @@
         height: 55px;
     }
 
+    .rounded-circle {
+        background-color: white !important;
+    }
+
+    .bg-header-custom.d-flex.align-items-center.flex-wrap.h-100 {
+        justify-content: space-evenly;
+    }
+
     /* .checkbox-round {
     width: 1.3em;
     height: 1.3em;
@@ -203,7 +211,7 @@
                 <div class="d-flex justify-content-between">
                     <div class="">
                         <h5 class="text-center"><strong>LAL</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                     </div>
                     <div class=" text-center">
                         <div class="d-flex justify-content-center text-center">
@@ -247,7 +255,7 @@
                     </div>
                     <div class=""> 
                         <h5 class="text-center"><strong>MEM</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                     </div>
                 </div>
             </div>
@@ -296,7 +304,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Away</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch2">
                                     <label class="custom-control-label" for="customSwitch2"></label> -->
@@ -331,7 +339,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Favs</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch3">
                                     <label class="custom-control-label" for="customSwitch3"></label> -->
@@ -346,7 +354,7 @@
                                     <span class="d-block">OU</span>
                                 </div>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
                                 </div>
                                 <div class="">
                                     
@@ -366,7 +374,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Dogs</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch4">
                                     <label class="custom-control-label" for="customSwitch4"></label> -->
@@ -381,7 +389,7 @@
                                     <span class="d-block">OU</span>
                                 </div>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d52a6515b1e0ad75a6d.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
                                 </div>
                                 <div class="">
                                     
@@ -413,7 +421,7 @@
                 <div class="d-flex justify-content-between">
                     <div class="">
                         <h5 class="text-center"><strong>ROC</strong></h5>
-                        <img src="/img/nbalogo_resize/58419ceda6515b1e0ad75a6a.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/58419ceda6515b1e0ad75a6a1.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                     </div>
                     <div class=" text-center">
                         <div class="d-flex justify-content-center text-center">
@@ -457,7 +465,7 @@
                     </div>
                     <div class=""> 
                         <h5 class="text-center"><strong>PHO</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d52a6515b1e0ad75a6d.png" width="100" height="100" alt="" class="img-fluid mt-3 nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/58419d52a6515b1e0ad75a6d.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                     </div>
                 </div>
             </div>
@@ -506,7 +514,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Away</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch6">
                                     <label class="custom-control-label" for="customSwitch6"></label> -->
@@ -541,7 +549,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Favs</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch7">
                                     <label class="custom-control-label" for="customSwitch7"></label> -->
@@ -576,7 +584,7 @@
                         </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                             <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                                <span class="d-block"><b>Dogs</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
                                     <!-- <input type="checkbox" class="custom-control-input" id="customSwitch8">
                                     <label class="custom-control-label" for="customSwitch8"></label> -->
