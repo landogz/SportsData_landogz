@@ -79,7 +79,7 @@
 
                      <div class="col-xl-12">
                             <div class="section-title">
-                            <h2>SPORTSDATA EXPERTS</h2>
+                            <h2 class="sdexperts-text-air">SPORTSDATA EXPERTS</h2>
                         </div>
                          </div>
                         
