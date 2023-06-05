@@ -1819,6 +1819,14 @@ ul {
           color: #383838;
           display: block;
           opacity: .9; }
+        /* h6.team-name {
+          text-transform: uppercase;
+          font-weight: 600;
+          font-size: 14px;
+          color: #383838;
+          display: block;
+          opacity: .9;
+        } */
       .upcoming-match .single-match .part-team .match-details {
         display: inline-block;
         text-align: center; }
@@ -5385,7 +5393,8 @@ padding-bottom: 20px;}
 }
 
 input:checked + .slider {
-  background-color: #2196F3;
+  /* background-color: #2196F3; */
+  background-color: #ff6000;
 }
 
 input:focus + .slider {

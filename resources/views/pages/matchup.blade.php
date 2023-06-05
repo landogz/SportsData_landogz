@@ -46,8 +46,24 @@
     }
 
     .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
-        background-color: #000000;
+        /* background-color: #000000; */
+        background-color: #ff6000;
         border-radius: 50%;
+        /* padding: 0.7rem; */
+    }
+
+    .custom-control-label::before {
+        top: 0.4rem !important;
+        left: -1.6rem !important;
+        width: 1.6rem !important;
+        height: 1.5rem !important;
+    }
+
+    .custom-control-label::after {
+        top: 0.4rem !important;
+        left: -1.6rem !important;
+        width: 1.6rem !important;
+        height: 1.5rem !important;
     }
 
     .custom-control-input:checked~.custom-control-label::before {
@@ -58,6 +74,9 @@
         border-color: unset !important;
     }
 
+    .custom-control {
+        margin-right: 0.5rem;
+    }
 
     .custom-checkbox .custom-control-label::before {
         border-radius: 50% !important;
