@@ -215,5 +215,16 @@
 });
     </script><script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script><script src="js/swiper-bundle.min.js"></script><script src="js/script.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0R4PNSYS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-Y0R4PNSYS3');
+  </script>
+
   </body>
 </html>
