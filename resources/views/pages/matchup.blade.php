@@ -48,6 +48,7 @@
     .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
         /* background-color: #000000; */
         background-color: #ff6000;
+        border: unset;
         border-radius: 50%;
         /* padding: 0.7rem; */
     }
@@ -57,6 +58,11 @@
         left: -1.6rem !important;
         width: 1.6rem !important;
         height: 1.5rem !important;
+        border: 4px solid #ff6000;
+    }
+
+    .slider {
+        border: 4px solid #ff6000;
     }
 
     .custom-control-label::after {
@@ -427,6 +433,7 @@
                 </div>
                 <div class="d-flex">
                     <button class="btn card border-red">YTD</button>
+                    <button class="btn card">1st H</button>
                     <button class="btn card">Series</button>
                 </div>
                 <div class="mx-3">
@@ -637,6 +644,7 @@
                 </div>
                 <div class="d-flex">
                     <button class="btn card border-red">YTD</button>
+                    <button class="btn card">1st H</button>
                     <button class="btn card">Series</button>
                 </div>
                 <div class="mx-3">

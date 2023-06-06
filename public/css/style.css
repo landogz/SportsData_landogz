@@ -5383,10 +5383,12 @@ padding-bottom: 20px;}
 .slider:before {
   position: absolute;
   content: "";
-  height: 12px;
-  width: 13px;
-  left: 4px;
-  bottom: 4px;
+  /* height: 12px;
+  width: 13px; */
+  height: 10px;
+  width: 12px;
+  left: 1px;
+  bottom: 1.7px;
   background-color: white;
   -webkit-transition: .4s;
   transition: .4s;
