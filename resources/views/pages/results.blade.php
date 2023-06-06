@@ -436,7 +436,20 @@
                                     <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First 5 Inn</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>3</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -447,7 +460,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -457,7 +470,8 @@
                                         <span>7</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>
@@ -590,7 +604,20 @@
                                     <span class="team-name pb-3">Houston Astros</span>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First Half</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>7</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -601,7 +628,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -612,7 +639,8 @@
                                         <span>45</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>
@@ -705,7 +733,20 @@
                                     <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First 5 Inn</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>3</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -716,7 +757,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -726,7 +767,8 @@
                                         <span>7</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>
@@ -856,10 +898,23 @@
                                     <div class="goal">
                                         <span>24</span>
                                     </div>
-                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <span class="team-name mb-4">Houston Astros</span>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First Half</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>7</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -870,7 +925,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -881,7 +936,8 @@
                                         <span>45</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>
@@ -974,7 +1030,20 @@
                                     <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First 5 Inn</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>3</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -985,7 +1054,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class=" col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -995,7 +1064,8 @@
                                         <span>7</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>
@@ -1125,10 +1195,23 @@
                                     <div class="goal">
                                         <span>24</span>
                                     </div>
-                                    <span class="team-name pb-3">Houston Astros</span>
+                                    <span class="team-name mb-4">Houston Astros</span>
                                 </div>
                                 <div class="col-xl-4 col-lg-4 match-details">
-                                    <h5><b>First Half</b></h5>
+                                    <div class="match-time">
+                                        <!-- <h5 class="text-uppercase">SCORE</h5> -->
+                                        <!-- <span class="date">Fri 09 Oct 2019 || 09:00 am</span> -->
+                                        <span class="date">Friday Oct 09 2022</span>
+                                        <span class="date">9:00 PM EST</span>
+                                    </div>
+                                    <div class="goal">
+                                        <ul>
+                                            <li>7</li>
+                                            <li>7</li>
+                                        </ul>
+                                    </div>
+                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
                                         <ul>
@@ -1139,7 +1222,7 @@
                                     <div class="match-time">
                                         <h5 class="text-uppercase">SCORE</h5>
                                         <span class="date">Fri 09 Oct 2019 || 09:00 am</span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="col-xl-4 col-lg-4 single-team win-team">
                                     <div class="logo">
@@ -1150,7 +1233,8 @@
                                         <span>45</span>
                                     </div>
                                     <span class="team-name">Seattle Mariners</span>
-                                    <h6>Pitcher Name</h6>
+                                    <span class="team-name text-capitalize">Pitcher Name</span>
+                                    <!-- <h6>Pitcher Name</h6> -->
                                 </div>
                             </div>
                         </div>

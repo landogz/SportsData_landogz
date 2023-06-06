@@ -1,3 +1,10 @@
+<style>
+    @media only screen and (min-width: 320px) and (max-width: 479px){
+        .header .header-bottom .navbar .navbar-nav .nav-item .nav-link.latest-result-mobile {
+            display: none !important;
+        }
+    }
+</style>
 <div id="navbar" class="header-bottom">
 
 
@@ -36,7 +43,7 @@
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{url('results')}}">LATEST RESULTS</a>
+                                    <a class="nav-link latest-result-mobile" href="{{url('results')}}">LATEST RESULTS</a>
                                 </li>
 <!--                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('finals')}}">FINALS</a>
