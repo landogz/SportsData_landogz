@@ -5,7 +5,7 @@
             <div class="col-xl-4 col-lg-5 col-md-10">
                 <div class="about-widget">
                     <a class="logo" href="index.html">
-                        <img src="{{ asset('img/SportsData.png') }}" alt="">
+                        <img src="{{ asset('img/banner-img-2.png') }}" alt="">
                     </a>
                     <p>Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
                     <div class="social">
@@ -61,18 +61,21 @@
                             <a href="{{url('odds')}}">ODDS</a>
                         </li>
                         <li>
-                            <a href="{{url('experts')}}">EXPERTS</a>
+                            <a href="#">EXPERTS</a>
                         </li>
                         <li>
                             <a href="{{url('results')}}">LATEST RESULTS</a>
                         </li>
                         <li>
-                            <a href="{{url('standings')}}">STANDINGS</a>
+                            <a href="#">FINALS</a>
+                        </li>
+                        <li>
+                            <a href="#">STANDINGS</a>
                         </li>
                     </ul>
                 </div>
             </div>
-<!--             <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">
                     <h3>Connect With Us</h3>
                     <ul>
@@ -99,7 +102,7 @@
                         </li>
                     </ul>
                 </div>
-            </div> -->
+            </div>
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>All Sports</h3>
@@ -109,9 +112,6 @@
                         </li>
                         <li>
                             <a href="#">BASKETBALL</a>
-                        </li>
-                        <li>
-                            <a href="#">BASEBALL</a>
                         </li>
                         <li>
                             <a href="#">ICE HOCKEY</a>

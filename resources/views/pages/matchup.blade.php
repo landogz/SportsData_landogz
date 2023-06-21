@@ -149,13 +149,28 @@
             font-size: 13px;
         }
     }
+    @media only screen and (max-width: 767px) {
+        .row.matchup-padding-row {
+            display: block !important;
+        }
+
+        .row.select-row-padding {
+            margin: 0 !important;
+        }
+
+        /* .d-flex.justify-content-center.mb-5 {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+        } */
+    }
 </style>
 
 <div class="matchup-padding">
 <div class="container">
-<div class="row">
+<div class="row matchup-padding-row">
     <div class="filter-menu">
-    <div class="row">
+    <div class="row select-row-padding">
         <div class="col-xl-4 col-lg-4 col-md-4">
             <div class="form-group">
                 <div class="form-control select-rolan">
