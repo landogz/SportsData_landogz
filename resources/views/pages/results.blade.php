@@ -449,7 +449,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First 5 <br> Score</h5>
+                                    <h5>First 5 Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -617,7 +617,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
@@ -746,7 +746,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First 5 <br>Score</h5>
+                                    <h5>First 5 Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -914,7 +914,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
@@ -1043,7 +1043,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First 5<br> Score</h5>
+                                    <h5>First 5<br> Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -1211,7 +1211,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
