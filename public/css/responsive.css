@@ -1048,7 +1048,7 @@
     }
     .logo img{
         width: 96px  !important;
-        height:40px !important;
+        height:90px !important;
     }
     #second_table .part-team ul li span {
     /* background: linear-gradient(160deg, #ff6000, #ff3c00); */
@@ -1540,7 +1540,7 @@
         margin-right: 0;
     }
     .betting .betting-table .bett-menu .nav-tabs .nav-item {
-        width: 25%;
+        width: 16.6%;
         margin-right: 0;
     }
     .betting .betting-table .bett-menu .nav-tabs .nav-item .nav-link {

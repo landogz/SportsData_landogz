@@ -1,7 +1,8 @@
 @extends('layouts.default')
 @section('content')
-    @include('layouts.slider')
+@include('layouts.slider')
 	
+
 	<!-- about begin -->
 	<div class="about">
 	    <div class="container">
@@ -17,7 +18,7 @@
 	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
 	                <div>
 	                    <div class="part-text">
-	                        <h2>May The Ball Bounce Our Way</h2>
+	                       <h2 id="ball-heading">May The Ball Bounce Our Way</h2>
 	                        <p>
 								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
 							</p>
@@ -917,5 +918,12 @@
             </div>
         </div>
 	<!-- news letter end -->
+
+<script>
+    if (window.innerWidth <= 767) {
+        var ballHeading = document.getElementById("ball-heading");
+        ballHeading.innerHTML = ballHeading.innerHTML.replace("Ball", "Ball<br>");
+    }
+</script>
 
 @endsection

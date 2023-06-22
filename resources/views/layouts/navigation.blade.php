@@ -15,7 +15,8 @@
                     <div class="col-xl-12 col-lg-12 col-6 d-xl-block d-lg-block d-flex align-items-center">
                         <div class="logo">
                             <a href="{{url('home')}}">
-                                <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;">
+                                <!-- <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;"> -->
+                                <img src="{{ asset('img/banner-img-2.png') }}" alt="SportsData" style="width: 130px;height: 110px ;">
                             </a>
                         </div>
                     </div>

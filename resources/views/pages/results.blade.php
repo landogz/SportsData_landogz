@@ -7,13 +7,13 @@
                 <div class="row">
                     <div class="col-xl-7 col-lg-7">
                         <div class="breadcrumb-content">
-                            <h2>Latest Result</h2>
+                            <h2>Latest Results</h2>
                             <ul>
                                 <li>
                                     <a href="{{url('home')}}">Home</a>
                                 </li>
                                 <li>
-                                    Result
+                                    Results
                                 </li>
                             </ul>
                         </div>
@@ -144,6 +144,7 @@
                         padding-right: 3rem !important;
                         padding-top: 1rem !important;
                         padding-bottom: 1rem !important;
+                        background-color: whitesmoke;
                     }
                     .border-icon {
                         /* padding: -1px 12px; */
@@ -340,8 +341,8 @@
 
                     .white-shades {
                         border-bottom: 3px solid white;
-                        margin-left: 25px;
-                        margin-right: 25px;
+                        /* margin-left: 25px;
+                        margin-right: 25px; */
                     }
 
                     .justify-content-between {
@@ -448,7 +449,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <h5>First 5 Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -616,7 +617,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
@@ -745,7 +746,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <h5>First 5 Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -913,7 +914,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
@@ -1042,7 +1043,7 @@
                                             <li>3</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Five Score</h5>
+                                    <h5>First 5<br> Score</h5>
                                     <!-- <h5><b>First 5 Inn</b></h5>
 
                                     <div class="goal mt-4">
@@ -1210,7 +1211,7 @@
                                             <li>7</li>
                                         </ul>
                                     </div>
-                                    <h5 class="text-uppercase">First Half Score</h5>
+                                    <h5>First Half Score</h5>
                                     <!-- <h5><b>First Half</b></h5>
 
                                     <div class="goal mt-4">
