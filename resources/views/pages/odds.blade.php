@@ -2007,7 +2007,7 @@
                      </div>
                   </div>
                   <div class="tab-pane fade" id="football" role="tabpanel" aria-labelledby="football-tab">
-                    <div class="row sport-content-title">
+                    <div class="row sport-content-title bar-mobile">
                         <div class="col-xl-3 col-lg-6 ">
                            <h3>Football <span class="sport-content-conter">[3]</span>  
                            </h3>
@@ -2022,6 +2022,21 @@
                            </select>
                         </div>
                         </div><div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                           
+                        </div>
+                     </div>
+                      <div class="row sport-content-title  bar-desktop">
+                        <div class="col-xl-8 col-lg-6 ">
+                           <h3>Football <span class="sport-content-conter">[3]</span>
+                              <span class="sport-content-conter"></span>
+                            <a href="#"><b>NFL</b></a> | <a href="#"><b>NCAAF</b></a> | <a href="#"><b>CFL</b></a>
+                             
+                           </h3>
+                        </div>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
@@ -2592,7 +2607,7 @@
                   </div>
                   <div class="tab-pane fade" id="basketball" role="tabpanel" aria-labelledby="basketball-tab">
                                           
-                    <div class="row sport-content-title">
+                    <div class="row sport-content-title bar-mobile">
                         <div class="col-xl-3 col-lg-6 ">
                            <h3>basketball <span class="sport-content-conter">[3]</span>  
                            </h3>
@@ -2610,11 +2625,27 @@
                         </div>
                         </div><div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                            <a href="#"><b>NBA</b></a> | <a href="#"><b>NCAA</b></a> | <a href="#"><b>WNBA</b></a> | <a href="#"><b>WNCAA</b></a>
+                              </span>
+                           
+                        </div>
+                     </div>
+                      <div class="row sport-content-title  bar-desktop">
+                        <div class="col-xl-8 col-lg-6 ">
+                           <h3>Football <span class="sport-content-conter">[3]</span>
+                              <span class="sport-content-conter"></span>
+                            <a href="#"><b>NFL</b></a> | <a href="#"><b>NCAAF</b></a> | <a href="#"><b>CFL</b></a>
+                             
+                           </h3>
+                        </div>
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
+                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
                            
                         </div>
                      </div>
+
                      <div class="sports-list">
                         <h4 class="title text-center">
                         <div class="container">
