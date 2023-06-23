@@ -868,7 +868,7 @@
                      </div>
                   </div>
                   <div class="tab-pane fade" id="football" role="tabpanel" aria-labelledby="football-tab">
-                       <div class="row sport-content-title" id="bar-mobile">
+                       <div class="row sport-content-title bar-mobile">
                         <div class="col-xl-3 col-lg-6 ">
                            <h3>Football <span class="sport-content-conter">[3]</span>  
                            </h3>
@@ -889,8 +889,8 @@
                            
                         </div>
                      </div>
-                     
-                      <div class="row sport-content-title" id="bar-desktop">
+
+                      <div class="row sport-content-title bar-desktop">
                          <div class="col-xl-8 col-lg-6 ">
                            <h3>Football <span class="sport-content-conter">[3]</span>
                               <span class="sport-content-conter"></span>
