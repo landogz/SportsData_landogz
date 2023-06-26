@@ -344,6 +344,7 @@
                         /* margin-left: 25px;
                         margin-right: 25px; */
 
+    margin-bottom: 1rem;
     width: 80%;
     margin-left: auto;
     margin-right: auto;
