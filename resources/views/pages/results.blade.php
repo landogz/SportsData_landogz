@@ -24,7 +24,7 @@
         <!-- breadcrumb end -->
 
 
-
+  
 
         <!-- latest result begin -->
         <div class="latest-result">
