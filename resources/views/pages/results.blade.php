@@ -144,7 +144,7 @@
                         padding-right: 3rem !important;
                         padding-top: 1rem !important;
                         padding-bottom: 1rem !important;
-                        background-color: whitesmoke;
+                        background-color: #EDEEF1;
                     }
                     .border-icon {
                         /* padding: -1px 12px; */
@@ -343,6 +343,11 @@
                         border-bottom: 3px solid white;
                         /* margin-left: 25px;
                         margin-right: 25px; */
+
+    margin-bottom: 1rem;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
                     }
 
                     .justify-content-between {
@@ -395,7 +400,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 losing-team">
                                     <div class="detail-plays detail1">
-                                        <span><b>Rot</b></span>
+                                        <span><b>ROT</b></span>
                                         <span class="score-pipe-lines"><b>917</b></span>
                                         <span class="score-pipe-lines"><b>918</b></span>
                                     </div>
@@ -548,7 +553,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 winning-team-oddsinfo">
                                 <div class="detail-plays detail1">
-                                    <span><b>Rot</b></span>
+                                    <span><b>ROT</b></span>
                                     <span class="score-pipe-lines"><b>917</b></span>
                                     <span class="score-pipe-lines"><b>918</b></span>
                                 </div>
@@ -692,7 +697,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 losing-team">
                                     <div class="detail-plays detail1">
-                                        <span><b>Rot</b></span>
+                                        <span><b>ROT</b></span>
                                         <span class="score-pipe-lines"><b>917</b></span>
                                         <span class="score-pipe-lines"><b>918</b></span>
                                     </div>
@@ -845,7 +850,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 winning-team-oddsinfo">
                                 <div class="detail-plays detail1">
-                                    <span><b>Rot</b></span>
+                                    <span><b>ROT</b></span>
                                     <span class="score-pipe-lines"><b>917</b></span>
                                     <span class="score-pipe-lines"><b>918</b></span>
                                 </div>
@@ -989,7 +994,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 losing-team">
                                     <div class="detail-plays detail1">
-                                        <span><b>Rot</b></span>
+                                        <span><b>ROT</b></span>
                                         <span class="score-pipe-lines"><b>917</b></span>
                                         <span class="score-pipe-lines"><b>918</b></span>
                                     </div>
@@ -1142,7 +1147,7 @@
                         <div class="single-match">
                             <div class="d-flex wrap justify-content-around text-center p-3 winning-team-oddsinfo">
                                 <div class="detail-plays detail1">
-                                    <span><b>Rot</b></span>
+                                    <span><b>ROT</b></span>
                                     <span class="score-pipe-lines"><b>917</b></span>
                                     <span class="score-pipe-lines"><b>918</b></span>
                                 </div>
