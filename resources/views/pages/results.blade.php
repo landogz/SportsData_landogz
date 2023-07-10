@@ -36,7 +36,7 @@
                             <div class="form-group">
                                 <div class="form-control select-rolan">
                                         <!-- <p style="padding-top:10px;"><a href="#">YESTERDAY</a> | <a href="#">TODAY</a></p> -->
-                                        <p style="padding-top:10px;"><a href="#">YESTERDAY</a></p>
+                                        <p style="padding-top:10px;"><a href="{{url('finals')}}">YESTERDAY</a></p>
                                 </div>
                             </div>
                         </div>
