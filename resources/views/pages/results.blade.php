@@ -338,7 +338,7 @@
                         margin-left: 25px;
                         margin-right: 25px;
                     } */
-
+ 
                     .white-shades {
                         border-bottom: 3px solid white;
                         /* margin-left: 25px;
