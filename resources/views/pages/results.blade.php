@@ -24,7 +24,7 @@
         <!-- breadcrumb end -->
 
 
-
+  
 
         <!-- latest result begin -->
         <div class="latest-result">
@@ -36,7 +36,7 @@
                             <div class="form-group">
                                 <div class="form-control select-rolan">
                                         <!-- <p style="padding-top:10px;"><a href="#">YESTERDAY</a> | <a href="#">TODAY</a></p> -->
-                                        <p style="padding-top:10px;"><a href="#">YESTERDAY</a></p>
+                                        <p style="padding-top:10px;"><a href="{{url('finals')}}">YESTERDAY</a></p>
                                 </div>
                             </div>
                         </div>
@@ -338,7 +338,7 @@
                         margin-left: 25px;
                         margin-right: 25px;
                     } */
-
+ 
                     .white-shades {
                         border-bottom: 3px solid white;
                         /* margin-left: 25px;
