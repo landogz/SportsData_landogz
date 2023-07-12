@@ -20,7 +20,6 @@ use Illuminate\Support\Facades\Log;
 use App\Models\ApiDetails;
 class RequestResponse 
 {
-    public function __construct(){
     public function __construct()
     {
         set_time_limit(0);
