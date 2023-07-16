@@ -24,9 +24,9 @@ class OddsController extends Controller
     public function index()
     {
         // $this->storeUpdatedOddsData();
-        $odds = $this->displayOddsDetails();
-        // dd($odds);
-        return view('pages.odds', ['odds' => $odds]);
+        // $odds = $this->displayOddsDetails();
+        // dd($odds[0]);
+        // return view('pages.odds', ['odds' => $odds]);
         // $this->updateTeamsData();
     }
     
@@ -531,8 +531,9 @@ class OddsController extends Controller
         endif;
         $odds->join('leagues', 'leagues.league_id', 'odds.league_id');
         $odds->where('leagues.active', 1);
+        $odds->groupBy('odds.id');
         // $odds->whereIn('odds.id', [921, 922]);
-        $odds->orderBy('odds.league_id', 'asc');
+        // $odds->orderBy('odds.league_id', 'asc');
 
         return $odds->get();
     }
