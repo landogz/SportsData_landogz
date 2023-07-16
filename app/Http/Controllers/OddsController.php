@@ -24,10 +24,10 @@ class OddsController extends Controller
     public function index()
     {
         // $this->storeUpdatedOddsData();
-        // $odds = $this->displayOddsDetails();
+        $odds = $this->displayOddsDetails();
         // dd($odds[0]);
-        // return view('pages.odds', ['odds' => $odds]);
-        $this->updateTeamsData();
+        return view('pages.odds', ['odds' => $odds]);
+        // $this->updateTeamsData();
     }
     
     /**
