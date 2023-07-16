@@ -27,7 +27,7 @@ class OddsController extends Controller
         // $odds = $this->displayOddsDetails();
         // dd($odds[0]);
         // return view('pages.odds', ['odds' => $odds]);
-        // $this->updateTeamsData();
+        $this->updateTeamsData();
     }
     
     /**
