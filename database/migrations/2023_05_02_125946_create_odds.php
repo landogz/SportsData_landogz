@@ -51,6 +51,7 @@ class CreateOdds extends Migration
             $table->string('pitcher_name', 255)->nullable();
             $table->string('rot', 255)->nullable();
             $table->string('event_datetime_input', 255)->nullable();
+            $table->string('team_id', 255)->nullable();
             $table->string('team_name', 255)->nullable();
             $table->string('side', 255)->nullable();
             $table->string('time_input', 255)->nullable();
