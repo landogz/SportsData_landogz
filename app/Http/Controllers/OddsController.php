@@ -23,7 +23,7 @@ class OddsController extends Controller
 
     public function index()
     {
-        // $this->storeUpdatedOddsData();
+        $this->storeUpdatedOddsData();
         $odds = $this->displayOddsDetails();
         // dd($odds[0]);
         return view('pages.odds', ['odds' => $odds]);
@@ -252,6 +252,7 @@ class OddsController extends Controller
                                                                 $data['pitcher_name'] = $participant_team->event_value->pitcher_name ?? null;
                                                                 $data['rot'] = $participant_team->event_value->rot ?? null;
                                                                 $data['event_datetime_input'] = $participant_team->event_value->event_datetime_input ?? null;
+                                                                $data['team_id'] = $participant_team->event_value->team_id ?? null;
                                                                 $data['team_name'] = $participant_team->event_value->team_name ?? null;
                                                                 $data['side'] = $participant_team->event_value->side ?? null;
                                                                 $data['time_input'] = $participant_team->event_value->time_input ?? null;
@@ -376,6 +377,7 @@ class OddsController extends Controller
                                                                 $data['pitcher_name'] = $participant_team->event_value->pitcher_name ?? null;
                                                                 $data['rot'] = $participant_team->event_value->rot ?? null;
                                                                 $data['event_datetime_input'] = $participant_team->event_value->event_datetime_input ?? null;
+                                                                $data['team_id'] = $participant_team->event_value->team_id ?? null;
                                                                 $data['team_name'] = $participant_team->event_value->team_name ?? null;
                                                                 $data['side'] = $participant_team->event_value->side ?? null;
                                                                 $data['time_input'] = $participant_team->event_value->time_input ?? null;
@@ -507,7 +509,10 @@ class OddsController extends Controller
                             sports_book.name,
                             sports_book.abbreviation_one,
                             sports_book.abbreviation_two,
-                            leagues.league_abbreviation")
+                            leagues.league_abbreviation,
+                            leagues.logo_one,
+                            teams.logo,
+                            teams.team_abbreviation")
                         // ->leftJoin('open_odds', 'open_odds.rot', 'odds.rot')
                         ->leftJoin('open_odds', function($join){
                             $join->on('open_odds.event_id', '=', 'odds.event_id');
@@ -519,6 +524,7 @@ class OddsController extends Controller
                                 ->orWhere('scores.home_rot', '=', 'odds.rot');
                         })
                         // ->leftJoin('scores', 'scores.event_id', 'odds.event_id')
+                        ->leftJoin('teams', 'teams.team_id', 'odds.team_id')
                         ->leftJoin('sports_book', 'sports_book.sportsbook_id', 'odds.sportsbook');
         if(!is_null($league_id)):
             $odds->where('league_id', $league_id);
@@ -533,7 +539,7 @@ class OddsController extends Controller
         $odds->where('leagues.active', 1);
         $odds->groupBy('odds.id');
         // $odds->whereIn('odds.id', [921, 922]);
-        // $odds->orderBy('odds.league_id', 'asc');
+        $odds->orderBy('odds.league_id', 'asc');
 
         return $odds->get();
     }
