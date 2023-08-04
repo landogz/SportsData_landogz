@@ -1793,7 +1793,7 @@ ul.list-unstyled span {
                   <div class="box-violet-top">
                       <div class="row">
                         <div class="col-md-3">
-                          <img src="http://127.0.0.1:8000/img/helmets/sportsdata.png" alt="Image">
+                          <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="Image">
                         </div> 
                         <div class="col-md-9">
                             <h4 class="sportsdata"><i>Sportsdata</i></h4>
@@ -2381,7 +2381,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/helmet-grey.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/helmet-grey.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-blue-cowboys-top">
@@ -2837,7 +2837,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/NY GIANTS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/NY GIANTSNY GIANTS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-green-eagles-top">
@@ -3299,7 +3299,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/PHILADELPHIA EAGLES.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/PHILADELPHIA EAGLES.png.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-giants-top">
@@ -3757,7 +3757,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/helmet_red.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/helmet_red.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-maroon-commanders-top">
@@ -4294,7 +4294,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/CHICAGO BEARS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/CHICAGO BEARS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -4835,7 +4835,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/DETROIT LIONS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/DETROIT LIONS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -5381,7 +5381,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/GREEN BAY PACKERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/GREEN BAY PACKERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -5915,7 +5915,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/MINNESOTA VIKINGS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/MINNESOTA VIKINGS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -6442,7 +6442,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/ATLANTA FALCONS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/ATLANTA FALCONS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top">
@@ -6972,7 +6972,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/CAROLINA PANTHERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/CAROLINA PANTHERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -7509,7 +7509,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/NEW ORLEANS SAINTS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/NEW ORLEANS SAINTS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -8018,7 +8018,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/TAMPA BAY BUCANEERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/TAMPA BAY BUCANEERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top">
@@ -8465,7 +8465,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/helmet_white.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/helmet_white.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top">
@@ -8982,7 +8982,7 @@ ul.list-unstyled span {
 
                 <div class="row pt-4">
                   <div class="col-md-4 helmet-img-helmet">
-                    <img src="http://127.0.0.1:8000/img/helmets/LA RAMS.png" class="img-fluid d-block mx-auto" alt="Image">
+                    <img src="{{ asset('img/helmets/LA RAMS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
@@ -9528,7 +9528,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/SAN FRANCISCO 49ERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/SAN FRANCISCO 49ERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -10084,7 +10084,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/SEATTLE SEAHAWKS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/SEATTLE SEAHAWKS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top">
@@ -10634,7 +10634,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/BUFFALO BILLS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/BUFFALO BILLS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -11196,7 +11196,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/MIAMI DOLPHINS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/MIAMI DOLPHINS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -11760,7 +11760,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/NEW ENGLAND PATRIOTS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/NEW ENGLAND PATRIOTS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top">
@@ -12320,7 +12320,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/NEW YORK JETS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/NEW YORK JETS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -12892,7 +12892,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/BALTIMORE RAVENS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/BALTIMORE RAVENS.png.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -13457,7 +13457,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/CINCINNATI BENGALS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/CINCINNATI BENGALS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -14029,7 +14029,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/CLEVELAND BROWNS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/CLEVELAND BROWNS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -14592,7 +14592,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/PITTSBURGH STEELERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/PITTSBURGH STEELERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -15152,7 +15152,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/HOUSTON TEXANS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/HOUSTON TEXANS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -15712,7 +15712,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/INDIANAPOLIS COLTS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/INDIANAPOLIS COLTS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -16281,7 +16281,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/JACKSONVILLE JAGUARS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/JACKSONVILLE JAGUARS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -16825,7 +16825,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/TENNESSEE TITANS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/TENNESSEE TITANS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -17388,7 +17388,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/DENVER BRONCOS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/DENVER BRONCOS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -17929,7 +17929,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/KANSAS CITY CHIEFS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/KANSAS CITY CHIEFS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top">
@@ -18489,7 +18489,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/LAS VEGAS RAIDERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/LAS VEGAS RAIDERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -19051,7 +19051,7 @@ ul.list-unstyled span {
 
                       <div class="row pt-4">
                         <div class="col-md-4 helmet-img-helmet">
-                          <img src="http://127.0.0.1:8000/img/helmets/LOS ANGELES CHARGERS.png" class="img-fluid d-block mx-auto" alt="Image">
+                          <img src="{{ asset('img/helmets/LOS ANGELES CHARGERS.png') }}" class="img-fluid d-block mx-auto" alt="Image">
                         </div>
                         <div class="col-md-8 pb-4 team-game-tendencies">
                           <div class="box-red-cardinals-top" style="
@@ -20815,7 +20815,7 @@ ul.list-unstyled span {
                       </div>
                   </div>
                   <div class="col-md-7">
-                      <img src="http://127.0.0.1:8000/img/helmets/sportsdata_img.png" class="img-fluid sportsdata_img" alt="Image">
+                      <img src="{{ asset('img/helmets/sportsdata_img.png') }}" class="img-fluid sportsdata_img" alt="Image">
     
                       <div class="border-line"></div>
                       <div class="border-line"></div>
