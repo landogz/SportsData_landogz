@@ -30,5 +30,5 @@ Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
 
-Route::get('/nfltouchdown', 'nfltouchdownController@index');
+Route::get('/nfltouchdown', 'nfltouchdownController@index'); 
 
