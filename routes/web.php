@@ -29,6 +29,3 @@ Route::get('/experts', 'ExpertsController@index');
 Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
-
-Route::get('/nfltouchdown', 'nfltouchdownController@index');
-
