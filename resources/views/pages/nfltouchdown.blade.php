@@ -1,5 +1,7 @@
 @extends('layouts.default')
 @section('content')
+
+
 	<style>
         * {
     margin: 0;
@@ -30,7 +32,7 @@ img.img-fluid.d-block.mx-auto {
 
 /*Table of Contents*/
 .sports_bg_logo {
-  background-image: url('./img/helmets/backgroundWithLogo.png');
+  background-image: url({{ asset('img/helmets/backgroundWithLogo.png') }});
   background-position: center;
   background-size: cover;
   padding: 2.5rem 0;
@@ -42,7 +44,7 @@ h2.sports_heading_top {
 }
 
 .sports_bg {
-  background-image: url('./img/helmets/sportsdata_bg.png');
+  background-image: url({{ asset('img/helmets/sportsdata_bg.png') }});
   /* background-position: center; */
   background-size: cover;
   padding: 2.5rem 0;
@@ -86,6 +88,7 @@ h2.sports_heading_bottom {
 .custom-checkbox .custom-control-label::before {
     border-radius: 50% !important;
 }
+
 
 /* img.img-fluid.sports_interactive {
     width: 100%;
@@ -1742,6 +1745,89 @@ h6.cowboy-score, h6.eagle-score, h6.giant-score, h6.commander-score, h6.cardinal
 ul.list-unstyled span {
     padding-left: 15px;
 }
+@media (max-width: 768px) {
+ 
+  .sports_bg_logo{
+   
+  }
+  .sports_bg_logo.header{
+    margin-right: 18rem;
+  }
+  h2.sports_heading_top {
+    padding-top: 20px;
+   margin-right: 9rem;
+    font-size: 20px;
+  }
+  .box-lightblue-small.home {
+    margin-right: 9.5rem;
+    
+}
+.box-lightblue-col-top {
+    margin-right: 27.8rem;
+}
+.box-lightblue-col-top.aft {
+    
+    margin-right: 9.5rem;
+}
+.box-lightblue-small {
+
+    margin-right: 27.5rem;
+}
+    .container {
+        width: 100%; /* Adjust layout for mobile */
+        padding: 10px; /* Add padding for better spacing on mobile */
+    }
+    .box-lightblue-top{
+      margin-right: 27.5rem;
+    }
+    .box-violet-top{
+      margin-right: 27.5rem;
+    }
+    .box-lightblue-col-bottom.bottom{
+      margin-right: 27.8rem;
+    }
+    .box-lightblue-tallies {
+    margin-right: 9.5rem;
+}
+
+.box-lightblue-col-bottom {
+   
+    margin-right: 9.5rem;
+}
+.box-lightblue-top.aft {
+  
+    margin-right: 9.5rem;
+}
+.box-red-bottom {
+
+    margin-right: 10rem;
+}
+}
+.tablewrapper th, .tablewrapper td{
+  font-size: 12px;
+    text-align: center;
+    color: #717171;
+    font-weight: 700;
+    border:1px solid black !important;
+    padding: 5px 10px 5px 10px !important;
+}
+
+.tablewrapper td:first-child {
+    width: 150px; /* Set the desired width */
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden; /* Hide overflow text */
+    text-overflow: ellipsis; /* Display ellipsis (...) for overflow text */
+}
+
+.tablewrapper td:last-child {
+    width: 180px; /* Set the desired width */
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden; /* Hide overflow text */
+    text-overflow: ellipsis; /* Display ellipsis (...) for overflow text */
+}
+.blog .blog-page{
+  background-color: white !important;
+}
     </style>
          <!-- breadcrumb begin -->
          <div class="breadcrumb-bettix expert-page">
@@ -1773,8 +1859,8 @@ ul.list-unstyled span {
   <div class="table-contents">
       <div class="container">
         <div class="row">
-          <div class="col-md-6 px-4">
-            <div class="sports_bg_logo">
+          <div class="col-md-6  px-4">
+            <div class="sports_bg_logo header">
                 <h2 class="sports_heading_top">SportsData NFL Divisions</h2>
             </div>
             <div class="box-lightblue-top">
@@ -1900,7 +1986,7 @@ ul.list-unstyled span {
                   <div class="border-line"></div>
                   <div class="border-line"></div>
 
-                  <div class="box-lightblue-col-bottom">
+                  <div class="box-lightblue-col-bottom bottom">
                     <ul class="list-unstyled">
                       <li><h4 class="interactive">QUARTERLY TENDENCIES</h4></li>
                       <li><h4 class="interactive">SERIES HEAD TO HEAD</h4></li>
@@ -1915,7 +2001,7 @@ ul.list-unstyled span {
           </div>
           
           <div class="col-md-6 pr-0">
-              <div class="sports_bg_logo">
+              <div class="sports_bg_logo ">
                   <h2 class="sports_heading_top">Table of Contents</h2>
               </div>
               <div class="row pt-3">
@@ -7823,7 +7909,7 @@ ul.list-unstyled span {
                         </th>
                         <td class="text-black-sm score">10/1</td>
                         <td class="text-black-sm-borderl ps-1" colspan="4">1-3 L4</td>
-                        <td colspan="3"></td>
+                      
                         <td class="text-black-sm-borderl" colspan="2">4-1 Ou Game 4</td>
                       </tr>
                       <tr class="divider-bottom">
@@ -9879,7 +9965,7 @@ ul.list-unstyled span {
                               </th>
                               <td class="text-black-sm score">10/2</td>
                               <td class="text-black-sm-borderl" colspan="3">4-1 L5</td>
-                              <td colspan="3"></td>
+                             
                               <td class="text-black-sm-borderl" colspan="2">6-0 ATS Game 4</td>
                             </tr>
                             <tr class="divider-bottom">
@@ -19264,490 +19350,364 @@ ul.list-unstyled span {
                   </div>
                   <div class="box-lightblue-tallies">
                         <div>
-                          <p class="heading-text-tallies pt-3">NFL FOOTBALL THURSDAY 09.07.23</p>
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>08:20PM EST</h6></li>
-                                  <li><h6>451 Detroit Lions</h6></li>
-                                  <li><h6>452 Kansas City Chiefs</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>53.5</h6></li>
-                                  <li><h6>-7</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>54</h6></li>
-                                  <li><h6>-7</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>+230</h6></li>
-                                  <li><h6>-280</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li><h6>Double Y2</h6></li>
-                                  <li></li>
-                                </ul>
-                            </div>
+
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                  
+                                <tr >
+                                        <td colspan="8">NFL FOOTBALL THURSDAY 09.07.23</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                  
+                                <tr>
+                                        <th>08:20PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                    <tr>
+                                        <td>451 Detroit Lions </td>
+                                        <td>53.5 </td>
+                                        <td>54</td>
+                                        <td>+230 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Double Y2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>452 Kansas City Chiefs</td>
+                                        <td>-7</td>
+                                        <td>-7</td>
+                                        <td>-280</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 09/29/19 KC 34 @ DET 30 DET 7.5 || O 54.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 09/29/19 KC 34 @ DET 30 DET 7.5 || O 54.5 </p>
+                          
                         </div>
                         
                         
                         <div>
-                          <p class="heading-text-tallies pt-3">NFL FOOTBALL SUNDAY 09.10.23 </p>
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>453 Carolina Panthers</h6></li>
-                                  <li><h6>454 Atlanta Falcons</h6></li>
-                                </ul>
+                     
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                <tr >
+                                        <td colspan="8">NFL FOOTBALL SUNDAY 09.10.23</td>
+                                    </tr>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>453 Carolina Panthers</td>
+                                        <td>-3 </td>
+                                        <td>43</td>
+                                        <td>+135 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>454 Atlanta Falcons </td>
+                                        <td>46.5 </td>
+                                        <td>-3</td>
+                                        <td>-155 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 11/10/22 ATL 15 @ CAR 25 CAR 2.5 || U 41.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                             </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>-3</h6></li>
-                                  <li><h6>46.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>43</h6></li>
-                                  <li><h6>-3</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>+135</h6></li>
-                                  <li><h6>-155</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li></li>
-                                  <li><h6>Single Y1</h6></li>
-                                </ul>
-                            </div>
+                       
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>455 Houston Texans</td>
+                                        <td>44.5 </td>
+                                        <td>44.5</td>
+                                        <td>+340 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>456 Baltimore Ravens</td>
+                                        <td>-9.5</td>
+                                        <td>-9.5</td>
+                                        <td>-430 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Double Y2</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 09/20/20 BAL 33 @ HOU 16 BAL -7.5 || U 49.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 11/10/22 ATL 15 @ CAR 25 CAR 2.5 || U 41.5</p>
+                  
 
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>455 Houston Texans </h6></li>
-                                  <li><h6>456 Baltimore Ravens </h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>44.5</h6></li>
-                                  <li><h6>-9.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>44.5</h6></li>
-                                  <li><h6>-9.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>+340</h6></li>
-                                  <li><h6>-430</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li></li>
-                                  <li><h6>Double Y2</h6></li>
-                                </ul>
-                            </div>
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>457 Cincinnati Bengals</td>
+                                        <td>46 </td>
+                                        <td>2.5</td>
+                                        <td>-135 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>458 Cleveland Browns </td>
+                                        <td>-7</td>
+                                        <td>47</td>
+                                        <td>+115 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/11/22 CLE 10 @ CIN 23 CIN -4.5 || U 47.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 09/20/20 BAL 33 @ HOU 16 BAL -7.5 || U 49.5</p>
+                            
+                      
 
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>457 Cincinnati Bengals</h6></li>
-                                  <li><h6>458 Cleveland Browns </h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>46</h6></li>
-                                  <li><h6>-7</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>-2.5</h6></li>
-                                  <li><h6>47</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>-135</h6></li>
-                                  <li><h6>+115</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li></li>
-                                  <li><h6>Single Y1</h6></li>
-                                </ul>
-                            </div>
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>459 Jacksonville Jaguars</td>
+                                        <td>+0 </td>
+                                        <td>-3.5 </td>
+                                        <td>-170 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>460 Indianapolis Colts</td>
+                                        <td>+0</td>
+                                        <td>43.5</td>
+                                        <td>+150 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 10/16/22 JAC 27 @ IND 34 IND -1.0 || O 41.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 12/11/22 CLE 10 @ CIN 23 CIN -4.5 || U 47.5</p>
+                           
+                  
 
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>459 Jacksonville Jaguars</h6></li>
-                                  <li><h6>460 Indianapolis Colts </h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>+0</h6></li>
-                                  <li><h6>+0</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>-3.5</h6></li>
-                                  <li><h6>43.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>-170</h6></li>
-                                  <li><h6>+150</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li><h6>Single Y1</h6></li>
-                                  <li><h6></h6></li>
-                                </ul>
-                            </div>
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>461 Tampa Bay Buccaneers</td>
+                                        <td>-3.5 </td>
+                                        <td>45.5 </td>
+                                        <td>+230</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>462 Minnesota Vikings</td>
+                                        <td>46</td>
+                                        <td>-6.5</td>
+                                        <td>-280</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/13/20 MIN 14 @ TB 26 TB -7.0 || U 52.0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 10/16/22 JAC 27 @ IND 34 IND -1.0 || O 41.5</p>
+                            
+                         
 
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>461 Tampa Bay Buccaneers</h6></li>
-                                  <li><h6>462 Minnesota Vikings </h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>-3.5</h6></li>
-                                  <li><h6>46</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>45.5</h6></li>
-                                  <li><h6>-6.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>+230</h6></li>
-                                  <li><h6>-280</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li><h6>Single Y1</h6></li>
-                                  <li><h6></h6></li>
-                                </ul>
-                            </div>
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>01:00 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>461 Tampa Bay Buccaneers</td>
+                                        <td>-3.5 </td>
+                                        <td>45.5 </td>
+                                        <td>+230</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>462 Minnesota Vikings</td>
+                                        <td>46</td>
+                                        <td>-6.5</td>
+                                        <td>-280</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 11/14/21 NO 21 @ TEN 23 NO 3.0 || O 42.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                           </div>
-                          <p class="text-bottom-tallies">Last Mtg: 12/13/20 MIN 14 @ TB 26 TB -7.0 || U 52.0</p>
+                     
 
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>01:00 PM EST</h6></li>
-                                  <li><h6>463 Tennessee Titans </h6></li>
-                                  <li><h6>464 New Orleans Saints</h6></li>
-                                </ul>
+                          <div class="row py-2 tablewrapper">
+                          <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>4:05 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>465 San Francisco 49ers</td>
+                                        <td>-2.5</td>
+                                        <td>-3</td>
+                                        <td>-150 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>466 Pittsburgh Steelers</td>
+                                        <td>41.5</td>
+                                        <td>41</td>
+                                        <td>+130</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/02/18 LAR 30 @ DET 16 LAR -10.5 || U 54.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                             </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>-41.5</h6></li>
-                                  <li><h6>-3.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>42</h6></li>
-                                  <li><h6>-3.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>+160</h6></li>
-                                  <li><h6>-185</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li></li>
-                                  <li><h6>Single Y1</h6></li>
-                                </ul>
-                            </div>
-                          </div>
-                          <p class="text-bottom-tallies">Last Mtg: 11/14/21 NO 21 @ TEN 23 NO 3.0 || O 42.5</p>
-
-                          <div class="row py-2">
-                            <div class="col-md-4">
-                                <ul class="sched-text">
-                                  <li><h6>4:05 PM EST </h6></li>
-                                  <li><h6>465 San Francisco 49ers </h6></li>
-                                  <li><h6>466 Pittsburgh Steelers </h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Open</h6></li>
-                                  <li><h6>-2.5</h6></li>
-                                  <li><h6>41.5</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Current</h6></li>
-                                  <li><h6>-3</h6></li>
-                                  <li><h6>41</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1">
-                                <ul class="sched-text">
-                                  <li><h6>Mline</h6></li>
-                                  <li><h6>-150</h6></li>
-                                  <li><h6>+130</h6></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>(1st HL)</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>1HSc</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-1 px-0">
-                                <ul class="sched-text">
-                                  <li><h6>SDProj</h6></li>
-                                  <li></li>
-                                  <li></li>
-                                </ul>
-                            </div>
-                            <div class="col-md-2">
-                                <ul class="sched-text">
-                                  <li><h6>Revenge</h6></li>
-                                  <li></li>
-                                  <li><h6>Single Y1</h6></li>
-                                </ul>
-                            </div>
-                          </div>
-                          <p class="text-bottom-tallies">Last Mtg: 12/02/18 LAR 30 @ DET 16 LAR -10.5 || U 54.0</p>
+                  
                         </div>                      
                   </div>
               </div>
@@ -19758,490 +19718,363 @@ ul.list-unstyled span {
                 </div>
                 <div class="box-lightblue-tallies">
                   <div>
-                    <p class="heading-text-tallies pt-3">NFL FOOTBALL SUNDAY 09.10.23</p>
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>4:05 PM EST </h6></li>
-                            <li><h6>467 Arizona Cardinals </h6></li>
-                            <li><h6>468 Washington Commanders</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>40</h6></li>
-                            <li><h6>-6</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>40</h6></li>
-                            <li><h6>-6</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>+210</h6></li>
-                            <li><h6>-250</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li></li>
-                            <li><h6>Single Y1</h6></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 09/20/20 WAS 15 @ ARI 30 ARI -7.5 || U 46.5</p>
+
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                <thead>
+                                <tr >
+                                        <td colspan="8">NFL FOOTBALL SUNDAY 09.10.23</td>
+                                    </tr>
+                                    <tr>
+                                        <th>4:05 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>467 Arizona Cardinals</td>
+                                        <td>40</td>
+                                        <td>40</td>
+                                        <td>+210</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>468 Washington Commanders</td>
+                                        <td>-6</td>
+                                        <td>-6</td>
+                                        <td>-250 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 09/20/20 WAS 15 @ ARI 30 ARI -7.5 || U 46.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+              
                   </div>
                   
                   
                   <div>
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>4:05 PM EST </h6></li>
-                            <li><h6>469 Green Bay Packers</h6></li>
-                            <li><h6>470 Chicago Bears </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>45</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>44.5</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>+120</h6></li>
-                            <li><h6>-140</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li></li>
-                            <li><h6>Octuple Y8</h6></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 12/04/22 GB 28 @ CHI 19 GB -3.5 || O 44.5</p>
+                    <div class="row py-2 tablewrapper">
+                      <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>4:05 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>469 Green Bay Packers</td>
+                                        <td>45 </td>
+                                        <td>44.5 </td>
+                                        <td>+120</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>470 Chicago Bears</td>
+                                        <td>-2.5 </td>
+                                        <td>-2.5</td>
+                                        <td>-140 </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Octuple Y8</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/04/22 GB 28 @ CHI 19 GB -3.5 || O 44.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                   
 
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>4:25 PM EST </h6></li>
-                            <li><h6>471 Las Vegas Raiders</h6></li>
-                            <li><h6>472 Denver Broncos </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>49</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>44.5</h6></li>
-                            <li><h6>-3.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>+160</h6></li>
-                            <li><h6>-185</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li></li>
-                            <li><h6>Sextuple Y6</h6></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 11/20/22 LV 22 @ DEN 16 LV 2.5 || U 41.0</p>
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>4:25 PM EST </th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>471 Las Vegas Raiders</td>
+                                        <td>49</td>
+                                        <td>44.5</td>
+                                        <td>+160</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>472 Denver Broncos</td>
+                                        <td>-2.5</td>
+                                        <td>-3.5</td>
+                                        <td>-185</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Sextuple Y6</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 11/20/22 LV 22 @ DEN 16 LV 2.5 || U 41.0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+               
 
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>4:25 PM EST </h6></li>
-                            <li><h6>473 Miami Dolphins</h6></li>
-                            <li><h6>474 Los Angeles Chargers </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>+0</h6></li>
-                            <li><h6>+0</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>50</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>+115</h6></li>
-                            <li><h6>-135</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li><h6>Single Y1</h6></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 12/11/22 MIA 17 @ LAC 23 LAC 3.0 || U 54.5</p>
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>4:25 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>473 Miami Dolphins</td>
+                                        <td>+0</td>
+                                        <td>50</td>
+                                        <td>+115</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1 </td>
+                                    </tr>
+                                    <tr>
+                                        <td>474 Los Angeles Chargers</td>
+                                        <td>+0</td>
+                                        <td>-2.5</td>
+                                        <td>-135</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/11/22 MIA 17 @ LAC 23 LAC 3.0 || U 54.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                 
+            
 
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>8:20 PM EST</h6></li>
-                            <li><h6>475 Philadelphia Eagles</h6></li>
-                            <li><h6>476 New England Patriots </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>46</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>-5</h6></li>
-                            <li><h6>46</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>-210</h6></li>
-                            <li><h6>+180</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li><h6>Single Y1</h6></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 11/17/19 NE 17 @ PHI 10 NE -4.5 || U 45.0</p>
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>8:20 PM EST</th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>475 Philadelphia Eagles</td>
+                                        <td>46</td>
+                                        <td>-5</td>
+                                        <td>-210</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1 </td>
+                                    </tr>
+                                    <tr>
+                                        <td>476 New England Patriots</td>
+                                        <td>-2.5</td>
+                                        <td>46</td>
+                                        <td>+180</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 11/17/19 NE 17 @ PHI 10 NE -4.5 || U 45.0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                  
+                    
 
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>4:25 PM EST</h6></li>
-                            <li><h6>477 Los Angeles Rams</h6></li>
-                            <li><h6>478 Seattle Seahawks</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>41</h6></li>
-                            <li><h6>-2.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>46.5</h6></li>
-                            <li><h6>-5.5</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>+210</h6></li>
-                            <li><h6>-250</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li><h6>Double Y2</h6></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 01/08/23 LAR 16 @ SEA 19 LAR 5.5 || U 43.5</p>
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>4:25 PM EST </th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>477 Los Angeles Rams</td>
+                                        <td>41</td>
+                                        <td>46.5</td>
+                                        <td>+210</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Double Y2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>478 Seattle Seahawks</td>
+                                        <td>-2.5</td>
+                                        <td>-5.5</td>
+                                        <td>-250</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 01/08/23 LAR 16 @ SEA 19 LAR 5.5 || U 43.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                  
 
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>8:20 PM EST</h6></li>
-                            <li><h6>479 Dallas Cowboys </h6></li>
-                            <li><h6>480 New York Giants </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>-3</h6></li>
-                            <li><h6>47</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>-3</h6></li>
-                            <li><h6>47</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>-150</h6></li>
-                            <li><h6>+130</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li></li>
-                            <li><h6>Quadruple Y4</h6></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 11/24/22 NYG 20 @ DAL 28 NYG 10.5 || O 45.5</p>
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                    <thead>
+                                    <tr>
+                                        <th>8:20 PM EST </th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>479 Dallas Cowboys</td>
+                                        <td>-3</td>
+                                        <td>-3</td>
+                                        <td>-150</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>480 New York Giants</td>
+                                        <td>47</td>
+                                        <td>47</td>
+                                        <td>+130</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Quadruple Y4</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 11/24/22 NYG 20 @ DAL 28 NYG 10.5 || O 45.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                      
+                    
 
-                    <p class="heading-text-tallies pt-3">NFL FOOTBALL MONDAY 09.11.23</p>
-                    <div class="row py-2">
-                      <div class="col-md-4">
-                          <ul class="sched-text">
-                            <li><h6>8:15 PM EST</h6></li>
-                            <li><h6>481 Buffalo Bills </h6></li>
-                            <li><h6>482 New York Jets </h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Open</h6></li>
-                            <li><h6>-1</h6></li>
-                            <li><h6>47</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Current</h6></li>
-                            <li><h6>-1</h6></li>
-                            <li><h6>47</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1">
-                          <ul class="sched-text">
-                            <li><h6>Mline</h6></li>
-                            <li><h6>-120</h6></li>
-                            <li><h6>+100</h6></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>(1st HL)</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>1HSc</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-1 px-0">
-                          <ul class="sched-text">
-                            <li><h6>SDProj</h6></li>
-                            <li></li>
-                            <li></li>
-                          </ul>
-                      </div>
-                      <div class="col-md-2">
-                          <ul class="sched-text">
-                            <li><h6>Revenge</h6></li>
-                            <li></li>
-                            <li><h6>Single Y1</h6></li>
-                          </ul>
-                      </div>
-                    </div>
-                    <p class="text-bottom-tallies">Last Mtg: 12/11/22 NYJ 12 @ BUF 20 NYJ 10.0 || U 43.5 </p>
+            
+                    <div class="row py-2 tablewrapper">
+                    <table class="table">
+                                    <thead>
+                                    <tr >
+                                        <td colspan="8">NFL FOOTBALL MONDAY 09.11.23</td>
+                                    </tr>
+                                    <tr>
+                                        <th>8:15 PM EST </th>
+                                        <th>Open</th>
+                                        <th>Current</th>
+                                        <th>Mline</th>
+                                        <th>(1st HL)</th>
+                                        <th>1HSc</th>
+                                        <th>SDProj </th>
+                                        <th>Revenge</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>481 Buffalo Bills </td>
+                                        <td>-1</td>
+                                        <td>-1</td>
+                                        <td>-120</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>482 New York Jets</td>
+                                        <td>47</td>
+                                        <td>47</td>
+                                        <td>+100</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Single Y1</td>
+                                    </tr>
+                                    <tr >
+                                        <td colspan="8">Last Mtg: 12/11/22 NYJ 12 @ BUF 20 NYJ 10.0 || U 43.5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                 
                   </div>                      
                 </div>
 
