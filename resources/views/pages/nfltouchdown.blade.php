@@ -1825,8 +1825,8 @@ ul.list-unstyled span {
     overflow: hidden; /* Hide overflow text */
     text-overflow: ellipsis; /* Display ellipsis (...) for overflow text */
 }
-.blog .blog-page{
-  background-color: white !important;
+.blog{
+  background-color: #FFFFFF !important;
 }
     </style>
          <!-- breadcrumb begin -->
