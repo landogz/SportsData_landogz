@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Https\Controller\nfltouchdownController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,4 +31,6 @@ Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
 
-Route::get('/nfltouchdown', 'nfltouchdownController@index');
+Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
+
+// Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');
