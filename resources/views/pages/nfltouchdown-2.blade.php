@@ -25,6 +25,9 @@
 
 
 <style>
+    body{
+    background-color: white !important;
+    }
     .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
     /* background-color: #000000; */
     background-color: #ff6000;
@@ -7471,7 +7474,7 @@
 
             .dark-red-light-brown-table table tbody tr .first-column {
                 padding: 3px;
-                background-color: #EFDB54;
+                background-color: #C09C6B;
                 border-bottom: 1px solid #AFBFCE;
                 color: white;
             }
@@ -9667,7 +9670,7 @@
 
             <div class="tendencies-dark-blue-light-red-wrapper">
                 <div>
-                    <img src="{{ asset('img/helmets/BUFFALO BILLS.png') }}" width="175" height="175" class="img-fluid" alt="">
+                    <img src="{{ asset('img/helmets/NEW ENGLAND PATRIOTS.png') }}" width="175" height="175" class="img-fluid" alt="">
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
@@ -13950,7 +13953,7 @@
 
             <div class="tendencies-crimson-dark-bluey-wrapper">
                 <div>
-                    <img src="{{ asset('img/helmets/JACKSONVILLE JAGUARS.png') }}" width="175" height="175" class="img-fluid" alt="">
+                    <img src="{{ asset('img/helmets/TENNESSEE TITANS.png') }}" width="175" height="175" class="img-fluid" alt="">
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
