@@ -302,8 +302,8 @@
         display: flex;
         justify-content: space-between;
         border: 1px solid #1B3A6A;
-        border-radius: 15px;
-        padding: 2px;
+        border-radius: 15px;        
+        padding: 0px 8px;
     }
 
     .border-blue-outline-header h6 { 
@@ -1132,14 +1132,14 @@
                     </div>
 
                     <div class="tendecies-score-data-flex">
-                        <h6>6-1 Ou vs foe Won < 8 Games</h6>
+                        <h6>8-1 vs division</h6>
                         <h6>( 0-0 )</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex">
-                        <h6>8-1 vs division</h6>
+                        <h6>6-1 Ou vs foe Won < 8 Games</h6>
                         <h6>( 0-0 )</h6>
-                    </div>
+                    </div>                   
 
                     <div class="tendecies-score-data-flex">
                         <h6>9-2 vs foe off Su loss</h6>
@@ -1275,6 +1275,7 @@
                 border: 1px solid #B21E3D;
                 border-radius: 15px;
                 padding: 2px;
+    padding: 0px 8px !important;
             }
 
             .border-red-outline-header h6 { 
@@ -1734,7 +1735,7 @@
                 justify-content: space-between;
                 border: 1px solid #2B6B6B;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
             }
 
             .border-dark-light-green-outline-header h6 { 
@@ -2204,7 +2205,7 @@
                 justify-content: space-between;
                 border: 1px solid #913A3E;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
             }
 
             .border-red-yellow-outline-header h6 { 
@@ -2678,7 +2679,7 @@
                 justify-content: space-between;
                 border: 1px solid #E56823;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -3156,7 +3157,7 @@
                 justify-content: space-between;
                 border: 1px solid #075C90;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -3635,7 +3636,7 @@
                 justify-content: space-between;
                 border: 1px solid #FFECBC;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -4112,7 +4113,7 @@
                 justify-content: space-between;
                 border: 1px solid #F6AF25;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -4590,7 +4591,7 @@
                 justify-content: space-between;
                 border: 1px solid #000;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -5067,7 +5068,7 @@
                 justify-content: space-between;
                 border: 1px solid #000;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -5544,7 +5545,7 @@
                 justify-content: space-between;
                 border: 1px solid #827136;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -6022,7 +6023,7 @@
                 justify-content: space-between;
                 border: 1px solid #685C48;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -6500,7 +6501,7 @@
                 justify-content: space-between;
                 border: 1px solid #F5BC36;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -6978,7 +6979,7 @@
                 justify-content: space-between;
                 border: 1px solid #2E3988;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -7456,7 +7457,7 @@
                 justify-content: space-between;
                 border: 1px solid #891829;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -7934,7 +7935,7 @@
                 justify-content: space-between;
                 border: 1px solid #77C25F;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -8412,7 +8413,7 @@
                 justify-content: space-between;
                 border: 1px solid #083050;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -8890,7 +8891,7 @@
                 justify-content: space-between;
                 border: 1px solid #005778;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -9367,7 +9368,7 @@
                 justify-content: space-between;
                 border: 1px solid #B21E3D;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -9845,7 +9846,7 @@
                 justify-content: space-between;
                 border: 1px solid #0D6953;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -10323,7 +10324,7 @@
                 justify-content: space-between;
                 border: 1px solid #2C2D8B;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -10801,7 +10802,7 @@
                 justify-content: space-between;
                 border: 1px solid #000;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -11279,7 +11280,7 @@
                 justify-content: space-between;
                 border: 1px solid #F04E23;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -11757,7 +11758,7 @@
                 justify-content: space-between;
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -12235,7 +12236,7 @@
                 justify-content: space-between;
                 border: 1px solid crimson;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -12713,7 +12714,7 @@
                 justify-content: space-between;
                 border: 1px solid #00427E;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -13190,7 +13191,7 @@
                 justify-content: space-between;
                 border: 1px solid #9F792C;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -13668,7 +13669,7 @@
                 justify-content: space-between;
                 border: 1px solid #002A5C;
                 border-radius: 15px;
-                padding: 2px;                
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -14146,7 +14147,7 @@
                 justify-content: space-between;
                 border: 1px solid #002A5C;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -14625,7 +14626,7 @@
                 justify-content: space-between;
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -15104,7 +15105,7 @@
                 justify-content: space-between;
                 border: 1px solid #6D8295;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
@@ -15583,7 +15584,7 @@
                 justify-content: space-between;
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 0px 8px;
                 text-align: center;
             }
 
