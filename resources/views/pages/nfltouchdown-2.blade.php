@@ -260,7 +260,7 @@
     .in-this-issue-below { 
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 22px;
     }
 
     .in-this-issue-below-row { 
@@ -313,7 +313,7 @@
     }
 
     .border-blue-outline-header small { 
-        font-size: 80% !important;
+        font-size: 110% !important;
     }
 
     .blue-table th{ 
@@ -346,6 +346,7 @@
         font-weight: 800;
         white-space: nowrap;
         text-align: center;
+    padding: 0px 8px !important;
     }
 
     .border-blue-solid-header { 
@@ -788,52 +789,41 @@
                 </div>
 
                 <div class="table-contents-issue-bg">
-                    <h6>IN THIS ISSUE...</h6>
+                    <h6 style="margin-bottom:20px;">Table of Contents</h6>
 
                     <div class="in-this-issue-below">
-                        <div class="in-this-issue-below-row">
+                        {{-- <div class="in-this-issue-below-row">
                             <h6>Table of Contents / Abbreviations Legend</h6>
-                            <h6>2</h6>
-                        </div>
+                        </div> --}}
                         <div class="in-this-issue-below-row">
                             <h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6>
-                            <h6>3</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>NFC North: Chicago | Detroit | Green Bay | Minnesota</h6>
-                            <h6>4</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6>
-                            <h6>5</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>NFL West: Arizona | La Rams | San Francisco | Seattle</h6>
-                            <h6>6</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>AFC East: Buffalo | Miami | New England | NY Jets</h6>
-                            <h6>7</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>AFC North: Baltimore | Cincinnati | Cleveland | Pittsburgh</h6>
-                            <h6>8</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>AFC South: Houston | Indianapolis | Jacksonville | Tennessee</h6>
-                            <h6>9</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>AFC West: Denver | Kansas City | La Chargers | Las Vegas</h6>
-                            <h6>10</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6>
-                            <h6>11</h6>
                         </div>
                         <div class="in-this-issue-below-row">
                             <h6>NFL Overtime Chart</h6>
-                            <h6>12</h6>
                         </div>
                     </div>
                 </div>
@@ -1294,7 +1284,7 @@
             }
 
             .border-red-outline-header small { 
-                font-size: 80% !important;
+                font-size: 110% !important;
             }
 
             .red-table th{ 
@@ -1328,6 +1318,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-red-solid-header { 
@@ -1753,7 +1744,7 @@
             }
 
             .border-dark-light-green-outline-header small { 
-                font-size: 80% !important;
+                font-size: 110% !important;
             }
 
             .dark-light-green-table th{ 
@@ -1787,6 +1778,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-dark-light-green-solid-header { 
@@ -2222,7 +2214,7 @@
             }
 
             .border-red-yellow-outline-header small { 
-                font-size: 80% !important;
+                font-size: 110% !important;
             }
 
             .red-yellow-table th{ 
@@ -2257,6 +2249,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-red-yellow-solid-header { 
@@ -2528,7 +2521,7 @@
         <!--### GREEN GREEN TABLE SOLID COLOR-->
         <div class="red-yellow-solid-table">
             <div class="border-red-yellow-solid-header">
-                <h6>EAGLES Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+                <h6>COMMANDERS  Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                 <h6>HOME: 2-6 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 3-3</h6>
             </div>
 
@@ -2538,7 +2531,7 @@
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
-                        <h6>EAGLES Q1 TENDENCIES</h6>
+                        <h6>COMMANDERS  Q1 TENDENCIES</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex">
@@ -2565,7 +2558,7 @@
 
             <div class="tendencies-red-yellow-wrapper">
                 <div class="outline-tendencies w-100">
-                    <h6>EAGLES ATS RESULTS VS ALL FOES SINCE 2019</h6>
+                    <h6>COMMANDERS  ATS RESULTS VS ALL FOES SINCE 2019</h6>
                 </div>
             </div>
 
@@ -2627,7 +2620,7 @@
             </div>
 
             <div class="border-red-yellow-solid-header">
-                <h6>EAGLES DIVISION DATA SINCE 2019</h6>
+                <h6>COMMANDERS  DIVISION DATA SINCE 2019</h6>
                 
 
                 <div class="border-red-yellow-solid-header-between mt-2">
@@ -2686,6 +2679,7 @@
                 border: 1px solid #E56823;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-orange-violet-outline-header h6 { 
@@ -2730,6 +2724,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-orange-violet-solid-header { 
@@ -2843,7 +2838,7 @@
                 </div>
     
                 <div>
-                    <h6>WASHINGTON COMMANDERS • NFC EAST</h6>
+                    <h6>Chicago Bears • NFC North</h6>
                     <small>2022 • 8-8 | 4th • 2023 Win Total: 7.5</small>
                 </div>
     
@@ -3014,7 +3009,7 @@
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
-                        <h6>EAGLES Q1 TENDENCIES</h6>
+                        <h6>BEARS Q1 TENDENCIES</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex">
@@ -3041,7 +3036,7 @@
 
             <div class="tendencies-orange-violet-wrapper">
                 <div class="outline-tendencies w-100">
-                    <h6>EAGLES ATS RESULTS VS ALL FOES SINCE 2019</h6>
+                    <h6>BEARS ATS RESULTS VS ALL FOES SINCE 2019</h6>
                 </div>
             </div>
 
@@ -3162,6 +3157,7 @@
                 border: 1px solid #075C90;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-sky-blue-outline-header h6 { 
@@ -3206,6 +3202,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-sky-blue-solid-header { 
@@ -3639,6 +3636,7 @@
                 border: 1px solid #FFECBC;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-green-yellow-outline-header h6 { 
@@ -3683,6 +3681,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-green-yellow-solid-header { 
@@ -4114,6 +4113,7 @@
                 border: 1px solid #F6AF25;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-purple-yellow-outline-header h6 { 
@@ -4158,6 +4158,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-purple-yellow-solid-header { 
@@ -4590,6 +4591,7 @@
                 border: 1px solid #000;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-red-black-outline-header h6 { 
@@ -4634,6 +4636,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-red-black-solid-header { 
@@ -5065,6 +5068,7 @@
                 border: 1px solid #000;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-sky-blue-black-outline-header h6 { 
@@ -5109,6 +5113,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-sky-blue-black-solid-header { 
@@ -5540,6 +5545,7 @@
                 border: 1px solid #827136;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-gold-black-outline-header h6 { 
@@ -5562,10 +5568,10 @@
                 border: 2px solid #000000;
             }
 
-            .gold-black-table thead tr { 
-                background-color: #D3DAE4;
+            .gold-black-table thead tr {
+                background-color: #000000;
                 border-bottom: 1px solid #000;
-                color: #000;
+                color: #fff;
             }
 
             .gold-black-table table tbody tr .first-column {
@@ -5584,6 +5590,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-gold-black-solid-header { 
@@ -6016,6 +6023,7 @@
                 border: 1px solid #685C48;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-red-brown-outline-header h6 { 
@@ -6060,6 +6068,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-red-brown-solid-header { 
@@ -6173,7 +6182,7 @@
                 </div>
     
                 <div>
-                    <h6>NTAMPA BAY BUCANEERS • NFC SOUTH</h6>
+                    <h6>TAMPA BAY BUCANEERS • NFC SOUTH</h6>
                     <small>2022 • 8-9 | 1st • 2023 Win Total: 6.5</small>
                 </div>
     
@@ -6492,6 +6501,7 @@
                 border: 1px solid #F5BC36;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-gold-red-outline-header h6 { 
@@ -6536,6 +6546,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-gold-red-solid-header { 
@@ -6968,6 +6979,7 @@
                 border: 1px solid #2E3988;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-blue-yellow-outline-header h6 { 
@@ -7012,6 +7024,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-blue-yellow-solid-header { 
@@ -7151,7 +7164,7 @@
 
                 <tbody>
                     <tr>
-                        <td class="first-column">@tSeattle</td>
+                        <td class="first-column">@Seattle</td>
                         <td>9/10</td>
                     </tr>
                     <tr>
@@ -7162,7 +7175,7 @@
                         <td colspan="2">GAME NO. MRT</td>
                     </tr>
                     <tr>
-                        <td class="first-column">@tSeattle •</td>
+                        <td class="first-column">@Seattle •</td>
                         <td>9/10</td>
                         <td colspan="2">5-0 L5</td>
                         <td colspan="2">5-1 ATS Game 1</td>
@@ -7444,6 +7457,7 @@
                 border: 1px solid #891829;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-dark-red-light-brown-outline-header h6 { 
@@ -7488,6 +7502,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-dark-red-light-brown-solid-header { 
@@ -7601,7 +7616,7 @@
                 </div>
     
                 <div>
-                    <h6>LA RAMS • NFC WEST</h6>
+                    <h6>SAN FRANCISCO 49ERS • NFC WEST</h6>
                     <small>2022 • 5-12 | 3rd • Win Total: 7.5</small>
                 </div>
     
@@ -7627,7 +7642,7 @@
 
                 <tbody>
                     <tr>
-                        <td class="first-column">@LA Rams •</td>
+                        <td class="first-column">@ Pittsburgh •</td>
                         <td>9/10</td>
                     </tr>
                     <tr>
@@ -7920,6 +7935,7 @@
                 border: 1px solid #77C25F;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-green-dark-blue-outline-header h6 { 
@@ -7964,6 +7980,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-green-dark-blue-solid-header { 
@@ -8077,7 +8094,7 @@
                 </div>
     
                 <div>
-                    <h6>LA RAMS • NFC WEST</h6>
+                    <h6>SEATTLE SEAHAWKS • NFC WEST</h6>
                     <small>2022 • 5-12 | 3rd • Win Total: 7.5</small>
                 </div>
     
@@ -8396,6 +8413,7 @@
                 border: 1px solid #083050;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-red-light-blue-outline-header h6 { 
@@ -8440,6 +8458,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-red-light-blue-solid-header { 
@@ -8812,7 +8831,7 @@
             </div>
 
             <div class="border-light-red-light-blue-solid-header">
-                <h6>SEAHAWKS DIVISION DATA SINCE 2019</h6>
+                <h6>BILLS DIVISION DATA SINCE 2019</h6>
                 
 
                 <div class="border-light-red-light-blue-solid-header-between mt-2">
@@ -8872,6 +8891,7 @@
                 border: 1px solid #005778;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-blue-orange-blue-green-outline-header h6 { 
@@ -8916,6 +8936,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-blue-orange-blue-green-solid-header { 
@@ -9347,6 +9368,7 @@
                 border: 1px solid #B21E3D;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-dark-blue-light-red-outline-header h6 { 
@@ -9391,6 +9413,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-dark-blue-light-red-solid-header { 
@@ -9823,6 +9846,7 @@
                 border: 1px solid #0D6953;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-medium-green-outline-header h6 { 
@@ -9867,6 +9891,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-medium-green-solid-header { 
@@ -10140,7 +10165,7 @@
         <!--### GREEN GREEN TABLE SOLID COLOR-->
         <div class="medium-green-solid-table">
             <div class="border-medium-green-solid-header">
-                <h6>PNY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+                <h6>NY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                 <h6>HOME: 1-7 • AWAY: 3-5 • FAVS: 0-2 • DOGS: 4-10</h6>
             </div>
 
@@ -10299,6 +10324,7 @@
                 border: 1px solid #2C2D8B;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-brown-light-purple-outline-header h6 { 
@@ -10343,6 +10369,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-brown-light-purple-solid-header { 
@@ -10775,6 +10802,7 @@
                 border: 1px solid #000;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-light-orange-with-dark-color-outline-header h6 { 
@@ -10819,6 +10847,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-light-orange-with-dark-color-solid-header { 
@@ -10932,7 +10961,7 @@
                 </div>
     
                 <div>
-                    <h6>BCINCINNATI BENGALS • AFC NORTH</h6>
+                    <h6>CINCINNATI BENGALS • AFC NORTH</h6>
                     <small>2022 • 12-4 | 1st • Win Total: 11.5</small>
                 </div>
     
@@ -11251,6 +11280,7 @@
                 border: 1px solid #F04E23;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-pure-orange-with-dark-color-outline-header h6 { 
@@ -11295,6 +11325,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-pure-orange-with-dark-color-solid-header { 
@@ -11727,6 +11758,7 @@
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-pure-yellow-with-black-color-outline-header h6 { 
@@ -11771,6 +11803,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-pure-yellow-with-black-color-solid-header { 
@@ -11884,7 +11917,7 @@
                 </div>
     
                 <div>
-                    <h6>CLEVELAND BROWNS • AFC NORTH</h6>
+                    <h6>Pittsburgh Steelers • AFC NORTH</h6>
                     <small>2022 • 7-10 | 4th • Win Total: 8.5</small>
                 </div>
     
@@ -12203,6 +12236,7 @@
                 border: 1px solid crimson;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-pure-dark-purple-with-crimson-red-outline-header h6 { 
@@ -12247,6 +12281,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-pure-dark-purple-with-crimson-red-solid-header { 
@@ -12360,7 +12395,7 @@
                 </div>
     
                 <div>
-                    <h6>CLEVELAND BROWNS • AFC NORTH</h6>
+                    <h6>Houston Texans • AFC South</h6>
                     <small>2022 • 7-10 | 4th • Win Total: 8.5</small>
                 </div>
     
@@ -12679,6 +12714,7 @@
                 border: 1px solid #00427E;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-pure-slight-blue-with-slight-grey-outline-header h6 { 
@@ -12723,6 +12759,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-pure-slight-blue-with-slight-grey-solid-header { 
@@ -13154,6 +13191,7 @@
                 border: 1px solid #9F792C;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-golden-with-blue-green-black-outline-header h6 { 
@@ -13198,6 +13236,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-golden-with-blue-green-black-solid-header { 
@@ -13629,7 +13668,8 @@
                 justify-content: space-between;
                 border: 1px solid #002A5C;
                 border-radius: 15px;
-                padding: 2px;
+                padding: 2px;                
+                text-align: center;
             }
 
             .border-crimson-dark-bluey-outline-header h6 { 
@@ -13674,6 +13714,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-crimson-dark-bluey-solid-header { 
@@ -14106,6 +14147,7 @@
                 border: 1px solid #002A5C;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-crimson-orange-with-darky-blue-outline-header h6 { 
@@ -14150,6 +14192,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-crimson-orange-with-darky-blue-solid-header { 
@@ -14583,6 +14626,7 @@
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-crimson-yellow-crimson-red-outline-header h6 { 
@@ -14627,6 +14671,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-crimson-yellow-crimson-red-solid-header { 
@@ -15060,6 +15105,7 @@
                 border: 1px solid #6D8295;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-blue-light-gray-with-darker-outline-header h6 { 
@@ -15104,6 +15150,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-blue-light-gray-with-darker-solid-header { 
@@ -15383,7 +15430,7 @@
 
             <div class="tendencies-blue-light-gray-with-darker-wrapper">
                 <div>
-                    <img src="{{ asset('img/helmets/KANSAS CITY CHIEFS.png') }}" width="175" height="175" class="img-fluid" alt="">
+                    <img src="{{ asset('img/helmets/LAS VEGAS RAIDERS.png') }}" width="175" height="175" class="img-fluid" alt="">
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
@@ -15537,6 +15584,7 @@
                 border: 1px solid #FFC20E;
                 border-radius: 15px;
                 padding: 2px;
+                text-align: center;
             }
 
             .border-yellow-orange-with-blueish-outline-header h6 { 
@@ -15581,6 +15629,7 @@
                 font-weight: 800;
                 white-space: nowrap;
                 text-align: center;
+    padding: 0px 8px !important;
             }
 
             .border-yellow-orange-with-blueish-solid-header { 
