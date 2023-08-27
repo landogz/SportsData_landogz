@@ -1,0 +1,474 @@
+<style>
+    .border-golden-with-blue-green-black-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #9F792C;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-golden-with-blue-green-black-outline-header h6 { 
+        font-size: 10px;
+        color: #000;
+        font-weight: 800;
+    }
+
+    .border-golden-with-blue-green-black-outline-header small { 
+        font-size: 80% !important;
+    }
+
+    .golden-with-blue-green-black-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .golden-with-blue-green-black-table table { 
+        margin-top: 0.25rem;
+        border: 2px solid #000000;
+    }
+
+    .golden-with-blue-green-black-table thead tr { 
+        background-color: #00839C;
+        border-bottom: 1px solid #000;
+        color: white;
+    }
+
+    .golden-with-blue-green-black-table table tbody tr .first-column {
+        padding: 3px;
+        background-color: #9F792C;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .golden-with-blue-green-black-table table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .golden-with-blue-green-black-table table tbody tr td {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 8px !important;
+    }
+
+    .border-golden-with-blue-green-black-solid-header { 
+        background-color: #9F792C;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .golden-with-blue-green-black-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-golden-with-blue-green-black-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-golden-with-blue-green-black-wrapper .outline-tendencies {
+        background-color: #00839C;
+        border: 2px solid  #000;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-golden-with-blue-green-black-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #fff;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-golden-with-blue-green-black-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+    .tendecies-golden-with-blue-green-black-wrapper-table-between-border { 
+        border-right: 1px solid #000;
+        /* padding-inline: .5rem; */
+    }
+
+    .tendecies-golden-with-blue-green-black-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-golden-with-blue-green-black-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-golden-with-blue-green-black-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-golden-with-blue-green-black-solid-header-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-golden-with-blue-green-black-solid-header-between div {
+        padding-inline: 5px;
+    } 
+
+    .border-golden-with-blue-green-black-solid-header-between-white {
+        border-right: 1px solid #fff;
+        /* padding-right: 3rem; */
+    } 
+
+    .border-golden-with-blue-green-black-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-golden-with-blue-green-black-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+</style>
+
+<!--golden-with-blue-green-black TABLE OUTLINE COLOR-->
+<div class="golden-with-blue-green-black-table">
+    <div class="border-golden-with-blue-green-black-outline-header">
+        <div>
+            <h6>RUSH: 125</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 234</h6>
+        </div>
+
+        <div>
+            <h6>JACKSONVILLE JAGUARS • AFC EAST</h6>
+            <small>2022 • 9-8 | 1st • 2023 Win Total: 9.5</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 114</h6>
+            <h6>DYPR: 4.1</h6>
+            <h6>PASS: 238</h6>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA ROLE</th>
+                <th>ROLE</th>
+                <th>OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td class="first-column">@Indianapolis •</td>
+                <td>9/10</td>
+            </tr>
+            <tr>
+                <td class="first-column">SITE/ FOE</td>
+                <td>DATE</td>
+                <td colspan="2">ATS SERIES</td>
+                
+                <td colspan="2">GAME NO. MRT</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Indianapolis •</td>
+                <td>9/10</td>
+                <td colspan="2">6-1 L7</td>
+                <td colspan="2">4-0 Ou Game 1</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td>9/17</td>
+                <td colspan="2">1-3 L4</td>
+                <td colspan="2">4-1 ATS Game 2</td>
+            </tr>
+            <tr>
+                <td class="first-column">HOUSTON •</td>
+                <td>9/24</td>
+                <td colspan="2">1-3 L4</td>
+                
+                <td colspan="2">1-4 oU Game 3</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Atlanta *</td>
+                <td>10/1</td>
+                <td colspan="2">0-3 L3.</td>
+                <td colspan="2">6-1 Ou Game 4</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Buffalo **</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2">0-5 ATS Game 5</td>
+            </tr>
+            <tr>
+                <td class="first-column">@INDIANAPOLIS •</td>
+                <td>10/15</td>
+                <td colspan="2">^6-1 L7 / 7-2 H</td>
+                <td colspan="2">1-4 oU Game 6</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New Orleans T</td>
+                <td>10/19</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">1-4 oU Game 7</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh</td>
+                <td>10/29</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>11/5</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
+
+            </tr>
+            <tr>
+                <td class="first-column">SAN FRANCISCO</td>
+                <td>11/12</td>
+                <td colspan="2">0-3 L3.</td>
+                
+                <td colspan="2">0-4 oU Game 9</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE •</td>
+                <td>11/19</td>
+                <td colspan="2">1-4 L5</td>
+                
+                <td colspan="2">1-7 oU Game 10</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston •</td>
+                <td>11/26</td>
+                <td colspan="2">^1-3 L4</td>
+                <td colspan="2">7-1 Ou Game 11</td>
+            </tr>
+            <tr>
+                <td class="first-column">CINCINNATI M</td>
+                <td>12/4</td>
+                <td colspan="2">3-1 L4</td>
+                <td colspan="2">1-5 oU Game 12</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cleveland</td>
+                <td>12/10</td>
+                <td colspan="2">4-0 L4</td>
+                
+                <td colspan="2">1-4 ATS Game 13</td>
+            </tr>
+            <tr>
+                <td class="first-column">BALTIMORE</td>
+                <td>12/17</td>
+                <td colspan="2">4-1-1 L6</td>
+                <td colspan="2"></td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Tampa Bay</td>
+                <td>12/24</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">CAROLINA</td>
+                <td>12/31</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee •</td>
+                <td>1/7</td>
+                <td colspan="2">^1-4 L5</td>
+                <td colspan="2">0-2 oU Game 17</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<!--### golden-with-blue-green-black TABLE SOLID COLOR-->
+<div class="golden-with-blue-green-black-solid-table">
+    <div class="border-golden-with-blue-green-black-solid-header">
+        <h6>JAGUARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6>HOME: 3-4 • AWAY: 5-4 • FAVS: 0-2 • DOGS: 8-6</h6>
+    </div>
+
+    <div class="tendencies-golden-with-blue-green-black-wrapper">
+        <div>
+            <img src="{{ asset('img/helmets/JACKSONVILLE JAGUARS.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>JAGUARS Q1 TENDENCIES</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>0-6 division favs</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-6 vs foe off BB wins</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-6 A off SUATS loss w/ rvg</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>7-0 Ou dogs</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-golden-with-blue-green-black-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>JAGUARS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-golden-with-blue-green-black-wrapper-table-between">
+        <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>13-18</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>1-6</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>12-12</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>H Conf</h6>
+                <h6>12-10</h6>
+            </div>
+        </div>
+        <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>15-19</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>2-1</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>13-18</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>A Conf</h6>
+                <h6>13-12</h6>
+            </div>
+        </div>
+        <div class="">
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>Hm off Away</h6>
+                <h6>9-14</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>2-3</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>Aw off Home</h6>
+                <h6>13-8</h6>
+            </div>
+            <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>2-7</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-golden-with-blue-green-black-solid-header">
+        <h6>JAGUARS DIVISION DATA SINCE 2019</h6>
+        
+
+        <div class="border-golden-with-blue-green-black-solid-header-between mt-2">
+            <div class="border-golden-with-blue-green-black-solid-header-between-white">
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>H Favs</h6>
+                    <h6>0-3</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>H Dogs</h6>
+                    <h6>6-2</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>H vRvg</h6>
+                    <h6>4-4</h6>
+                </div>
+            </div>
+            <div class="border-golden-with-blue-green-black-solid-header-between-white">
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>A Favs</h6>
+                    <h6>1-1</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>A Dogs</h6>
+                    <h6>5-5</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>A wRvg1</h6>
+                    <h6>5-3</h6>
+                </div>
+            </div>
+            <div class="">
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>Before Div</h6>
+                    <h6>8-14</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>2nd BB Div</h6>
+                    <h6>2-5</h6>
+                </div>
+                <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
+                    <h6>After Div</h6>
+                    <h6>8-13</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -25,6 +25,7 @@
         <link rel="stylesheet" href="{{ asset('css/odometer.min.css') }}">
         <!-- stylesheet -->
         <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        
         <!-- responsive -->
         <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
         
@@ -35,6 +36,9 @@
         
           <!-- Swiper CSS -->
         <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+
+        <!-- nfltouchdown page stylesheet -->
+        <link rel="stylesheet" href="{{ asset('css/nfltouchdown2.css') }}">
     </head>
 
   <style>

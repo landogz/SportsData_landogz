@@ -1,0 +1,347 @@
+<div class="sports-data-table-contents-wrapper">
+
+    <div class="sports-data-division-wrapper">
+        <div class="sports-data-header">
+            <h2>SportsData NFL Divisions</h2>
+        </div>
+        <div class="box-lightblue-top">
+            <div class="row">
+              <div class="col-md-6">
+                <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
+              </div>
+              <div class="col-md-6">
+                <h6 class="text-end me-2">SEPTEMBER 2023</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-5">
+                <div class="box-violet-top">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <img src="{{ asset('img/helmets/sportsdata.png') }}" class="d-block mx-auto" alt="Image">
+                      </div> 
+                      <div class="col-md-9">
+                          <h4 class="sportsdata"><i>Sportsdata</i></h4>
+                          <p class="sportsdata-subtitle">Sports Investing Thru Science</p>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-10 col-sm-10 col-md-8">
+                      <div class="box-hr-line mt-2">
+                        <div class="box-lightblue-small mt-2">
+                          <ul class="list-unstyled">
+                            <li><h6>REVENGE DATA</h6></li>
+                            <li><h6>DIVISION DATA</h6></li>
+                          </ul>
+                        </div>
+                      </div>
+                  </div>
+                  <div class="col-2 col-sm-2 col-md-4">
+                      <div class="border-line2-narrow"></div>
+                      <div class="mt-2 mb-2">
+                        <div class="mt-2 mb-2">
+                            <div class="row">
+                              <div class="col-md-8">
+                                  <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="checkCircle1">
+                                    <label class="custom-control-label" for="checkCircle1"></label>
+                                  </div>
+                              </div>
+                              <div class="col-md-4 checkbox-borderr"></div>
+                            </div>
+                        </div>
+                      </div>
+                      <div class="border-line2-wide"></div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-10 col-sm-10 col-md-8">
+                      <div class="box-lightblue-small mt-3">
+                          <ul class="list-unstyled">
+                            <li><h6>SEASON SCHEDULES</h6></li>
+                            <li><h6>ATS WEEKLY RESULTS</h6></li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="col-2 col-sm-2 col-md-4">
+                      <div class="border-line1"></div>
+                      <div class="mt-2 mb-2">
+                          <div class="row">
+                            <div class="col-md-8">
+                                <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" id="checkCircle2" checked="">
+                                  <label class="custom-control-label" for="checkCircle2"></label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 checkbox-borderr"></div>
+                          </div>
+                      </div>
+                      <div class="border-line2-wide"></div>
+                      <div class="border-line1"></div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-10 col-sm-10 col-md-8">
+                      <div class="box-lightblue-small mt-4">
+                        <ul class="list-unstyled">
+                          <li><h6>EMERGING TRENDS</h6></li>
+                          <li><h6>YTD ATS SPOTLIGHT</h6></li>
+                        </ul>
+                      </div>
+                  </div>
+                  <div class="col-2 col-sm-2 col-md-4">
+                      <div class="border-line2-wide"></div>
+                      <div class="border-line1-bottom"></div>
+
+                      <div class="mt-2 mb-2">
+                          <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="checkCircle3">
+                            <label class="custom-control-label" for="checkCircle3"></label>
+                          </div>
+                      </div>
+
+                      <div class="border-line2-wide-bottom"></div>
+                      <div class="border-line1-bottom"></div>
+                  </div>
+                </div>
+            </div>
+            <div class="col-md-7 my-5">
+                <div class="box-lightblue-col-top">
+                  <ul class="list-unstyled mb-4">
+                    <li><h4 class="interactive">2023 SPORTSDATA</h4></li>
+                    <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
+                  </ul>
+                  <ul class="list-unstyled">
+                    <li><h4 class="interactive">NFL</h4></li>
+                    <li><h4 class="interactive">DIVISION</h4></li>
+                    <li><h4 class="interactive">DATA</h4></li>
+                  </ul>
+                </div>
+
+                <div class="border-line"></div>
+                <div class="border-line"></div>
+
+                <div class="box-lightblue-col-bottom bottom">
+                  <ul class="list-unstyled">
+                    <li><h4 class="interactive">QUARTERLY TENDENCIES</h4></li>
+                    <li><h4 class="interactive">SERIES HEAD TO HEAD</h4></li>
+                    <li><h4 class="interactive">TRENDING THIS WEEK</h4></li>
+                    <li><h4 class="interactive">8 DIVISION VIEWS</h4></li>
+                  </ul>
+                </div>
+            </div>
+          </div>
+
+          <div class="border-line"></div>
+    </div>
+    
+    <div class="table-contents-wrapper">
+        <div class="sports-data-header">
+            <h2>Table of Contents</h2>
+        </div>
+        <div class="table-of-contents-grid">
+
+            <div>
+                <div class="welcome-to-the-all-sports-data">
+                    <b class="text-danger">W</b>
+                    <p>
+                        elcome to the all-new SportsData NFL Touchdown Divisions Digest covering the 2023 football season.
+                    </p>
+                </div>
+                <p>
+                    You will come to enjoy on these pages unique NFL information carefully designed to assist in realizing a winning endeavor on a weekly basis.<br>
+                    <br>
+                    Discover the Quarterly Team Tendencies spanning Games 1-4 dating back to 2019 highlighting Trends that identify each teams strengths and pitfalls during the 1st Quarter of the Season!<br>
+                    <br>
+                    Home & Away Strengths and Weaknesses are defined along with every teams Division prowess or lack thereof in addition to specific Conference aspects.<br>
+                    <br>
+                    On Wednesday's the results for each Team updated keeping you abreast of emerging patterns and Trends to enhance your winning experience<br>
+                    <br>
+                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... May The Ball Bounce Our Way!
+                </p>
+            </div>
+
+            <div class="table-contents-issue-bg">
+                <h6 style="margin-bottom:20px;">Table of Contents</h6>
+
+                <div class="in-this-issue-below">
+                    {{-- <div class="in-this-issue-below-row">
+                        <h6>Table of Contents / Abbreviations Legend</h6>
+                    </div> --}}
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_1"><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_2"><h6>NFC North: Chicago | Detroit | Green Bay | Minnesota</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_3"><h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_4"> <h6>NFL West: Arizona | La Rams | San Francisco | Seattle</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_5"><h6>AFC East: Buffalo | Miami | New England | NY Jets</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_6"> <h6>AFC North: Baltimore | Cincinnati | Cleveland | Pittsburgh</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_7">  <h6>AFC South: Houston | Indianapolis | Jacksonville | Tennessee</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_8"> <h6>AFC West: Denver | Kansas City | La Chargers | Las Vegas</h6></a></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#schedule"> <h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#overtime">   <h6>NFL Overtime Chart</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="abbreviations-legend-wrapper">
+            <div class="sports-data-header">
+                <h2>Abbreviations Legend</h2>
+            </div>
+
+            <div class="abbreviations-legend-flex">
+                <div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">A:</b>
+                        <h6>Away</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">ATS:</b>
+                        <h6>Against The Spread</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">BB:</b>
+                        <h6>Back to Back</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">CON:</b>
+                        <h6>Conference</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DOG:</b>
+                        <h6>Underdog</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DD:</b>
+                        <h6>Double Digit</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DIV:</b>
+                        <h6>Division</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FAV:</b>
+                        <h6>Favorite</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FOE:</b>
+                        <h6>Opponent</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">H:</b>
+                        <h6>Home</h6>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">A:</b>
+                        <h6>Away</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">ATS:</b>
+                        <h6>Against The Spread</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">BB:</b>
+                        <h6>Back to Back</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">CON:</b>
+                        <h6>Conference</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DOG:</b>
+                        <h6>Underdog</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DD:</b>
+                        <h6>Double Digit</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DIV:</b>
+                        <h6>Division</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FAV:</b>
+                        <h6>Favorite</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FOE:</b>
+                        <h6>Opponent</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">H:</b>
+                        <h6>Home</h6>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">A:</b>
+                        <h6>Away</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">ATS:</b>
+                        <h6>Against The Spread</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">BB:</b>
+                        <h6>Back to Back</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">CON:</b>
+                        <h6>Conference</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DOG:</b>
+                        <h6>Underdog</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DD:</b>
+                        <h6>Double Digit</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">DIV:</b>
+                        <h6>Division</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FAV:</b>
+                        <h6>Favorite</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">FOE:</b>
+                        <h6>Opponent</h6>
+                    </div>
+                    <div class="abbreviations-legend-inside-flex">
+                        <b class="text-danger">H:</b>
+                        <h6>Home</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

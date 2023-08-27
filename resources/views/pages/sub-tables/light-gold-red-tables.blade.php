@@ -1,0 +1,474 @@
+<style>
+    .border-light-gold-red-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #F5BC36;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-light-gold-red-outline-header h6 { 
+        font-size: 10px;
+        color: #B21E3D;
+        font-weight: 800;
+    }
+
+    .border-light-gold-red-outline-header small { 
+        font-size: 80% !important;
+    }
+
+    .light-gold-red-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .light-gold-red-table table { 
+        margin-top: 0.25rem;
+        border: 2px solid #000000;
+    }
+
+    .light-gold-red-table thead tr { 
+        background-color: #D3DAE4;
+        border-bottom: 1px solid #000;
+        color: #000;
+    }
+
+    .light-gold-red-table table tbody tr .first-column {
+        padding: 3px;
+        background-color: #B21E3D;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .light-gold-red-table table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .light-gold-red-table table tbody tr td {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 8px !important;
+    }
+
+    .border-light-gold-red-solid-header { 
+        background-color: #B21E3D;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .light-gold-red-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-light-gold-red-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-light-gold-red-wrapper .outline-tendencies {
+        background-color: transparent;
+        border: 2px solid #F5BC36;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-light-gold-red-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #000;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-light-gold-red-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+    .tendecies-light-gold-red-wrapper-table-between-border { 
+        border-right: 1px solid #000;
+        /* padding-inline: .5rem; */
+    }
+
+    .tendecies-light-gold-red-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-light-gold-red-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-light-gold-red-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-light-gold-red-solid-header-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-light-gold-red-solid-header-between div {
+        padding-inline: 5px;
+    } 
+
+    .border-light-gold-red-solid-header-between-white {
+        border-right: 1px solid #fff;
+        /* padding-right: 3rem; */
+    } 
+
+    .border-light-gold-red-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-light-gold-red-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+</style>
+
+<!--light-gold-red TABLE OUTLINE COLOR-->
+<div class="light-gold-red-table">
+    <div class="border-light-gold-red-outline-header">
+        <div>
+            <h6>RUSH: 110</h6>
+            <h6>OYPR: 4.3</h6>
+            <h6>PASS: 213</h6>
+        </div>
+
+        <div>
+            <h6>ARIZONA CARDINALS • NFC WEST</h6>
+            <small>2022 • 4-13 | 4th • 2023 Win Total: 5.5</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 119</h6>
+            <h6>DYPR: 4.5</h6>
+            <h6>PASS: 230</h6>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA ROLE</th>
+                <th>ROLE</th>
+                <th>OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td class="first-column">@Washington</td>
+                <td>9/10</td>
+            </tr>
+            <tr>
+                <td class="first-column">SITE/ FOE</td>
+                <td>DATE</td>
+                <td colspan="2">ATS SERIES</td>
+                
+                <td colspan="2">GAME NO. MRT</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Washington</td>
+                <td>9/10</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td>9/17</td>
+                <td colspan="2">4-0 L4</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">DALLAS</td>
+                <td>9/25</td>
+                <td colspan="2">3-1 L4</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@San Francisco •</td>
+                <td>10/1</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">CINCINNATI</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">5-0 ATS Game 5</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Rams •</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@Seattle •</td>
+                <td>10/22</td>
+                <td colspan="2">0-3 L3 / 7-3 A</td>
+                
+                <td colspan="2">4-0 ATS Game 7</td>
+
+            </tr>
+            <tr>
+                <td class="first-column">BALTIMORE</td>
+                <td>10/29</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">0-4 ATS Game 8</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cleveland</td>
+                <td>11/5</td>
+                <td colspan="2">3-0 L3</td>
+                
+                <td colspan="2">4-0 Ou Game 9</td>
+            </tr>
+            <tr>
+                <td class="first-column">ATLANTA</td>
+                <td>11/12</td>
+                <td colspan="2"></td>
+                <td colspan="2">7-1 Ou Game 10</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston</td>
+                <td>11/19</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS •</td>
+                <td>11/26</td>
+                <td colspan="2">1-3 L4</td>
+                
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh</td>
+                <td>12/3</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">1-4 ATS Game 13</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>12/10</td>
+                <td colspan="2"></td>
+                <td colspan="2">4-1 Ou Game 14</td>
+            </tr>
+            <tr>
+                <td class="first-column">SAN FRANCISCO•</td>
+                <td>12/17</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@Chicago</td>
+                <td>12/24</td>
+                <td colspan="2">3-0 L3</td>
+                <td colspan="2">0-6 oU Game 15</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Philadelphia</td>
+                <td>12/31</td>
+                <td colspan="2">5-1 L6</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">SEATTLE •</td>
+                <td>1/7</td>
+                <td colspan="2">^0-3 L3 / 1-7 H</td>
+                <td colspan="2">0-2 ATS Game 17</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<!--### light-gold-red TABLE SOLID COLOR-->
+<div class="light-gold-red-solid-table">
+    <div class="border-light-gold-red-solid-header">
+        <h6>CARDINALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6>HOME: 2-6 • AWAY: 7-1 • FAVS: 2-4 • DOGS: 7-3</h6>
+    </div>
+
+    <div class="tendencies-light-gold-red-wrapper">
+        <div>
+            <img src="{{ asset('img/helmets/helmet_white.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>CARDINALS Q1 TENDENCIES</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>12-1 dogs vs < 8-Win foe</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-12 home off non-div</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-7 favs vs -500 foe</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>0-7 oU vs NFC East</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-light-gold-red-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-light-gold-red-wrapper-table-between">
+        <div class="tendecies-light-gold-red-wrapper-table-between-border">
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>13-19</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>5-12</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>8-7</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>H Conf</h6>
+                <h6>10-13</h6>
+            </div>
+        </div>
+        <div class="tendecies-light-gold-red-wrapper-table-between-border">
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>21-12</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>4-4</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>17-8</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>A Conf</h6>
+                <h6>14-10</h6>
+            </div>
+        </div>
+        <div class="">
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>Hm off Away</h6>
+                <h6>10-10</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>1-8</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>Aw off Home</h6>
+                <h6>15-8</h6>
+            </div>
+            <div class="tendecies-light-gold-red-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>4-4</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-light-gold-red-solid-header">
+        <h6>CARDINALS DIVISION DATA SINCE 2019</h6>
+        
+
+        <div class="border-light-gold-red-solid-header-between mt-2">
+            <div class="border-light-gold-red-solid-header-between-white">
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>H Favs</h6>
+                    <h6>1-4</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>H Dogs</h6>
+                    <h6>2-4</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>H vRvg</h6>
+                    <h6>1-5</h6>
+                </div>
+            </div>
+            <div class="border-light-gold-red-solid-header-between-white">
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>A Favs</h6>
+                    <h6>0-1</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>A Dogs</h6>
+                    <h6>6-5</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>A wRvg1</h6>
+                    <h6>5-5</h6>
+                </div>
+            </div>
+            <div class="">
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>Before Div</h6>
+                    <h6>16-7</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>2nd BB Div</h6>
+                    <h6>6-2</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>After Div</h6>
+                    <h6>15-7</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

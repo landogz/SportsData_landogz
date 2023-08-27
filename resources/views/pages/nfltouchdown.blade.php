@@ -1855,338 +1855,338 @@ ul.list-unstyled span {
           <div class="container" style="max-width: 1600px !important;">
               <div class="row">
 
-                     <!----------------------------Table of Contents------------------------------------>
-  <div class="table-contents">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6  px-4">
-            <div class="sports_bg_logo header">
-                <h2 class="sports_heading_top">SportsData NFL Divisions</h2>
-            </div>
-            <div class="box-lightblue-top">
-              <div class="row">
-                <div class="col-md-6">
-                  <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
-                </div>
-                <div class="col-md-6">
-                  <h6 class="text-end me-2">SEPTEMBER 2023</h6>
+    <!----------------------------Table of Contents------------------------------------>
+    <div class="table-contents">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6  px-4">
+              <div class="sports_bg_logo header">
+                  <h2 class="sports_heading_top">SportsData NFL Divisions</h2>
+              </div>
+              <div class="box-lightblue-top">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
+                  </div>
+                  <div class="col-md-6">
+                    <h6 class="text-end me-2">SEPTEMBER 2023</h6>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="row">
-              <div class="col-md-5">
-                  <div class="box-violet-top">
-                      <div class="row">
-                        <div class="col-md-3">
-                          <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="Image">
-                        </div> 
-                        <div class="col-md-9">
-                            <h4 class="sportsdata"><i>Sportsdata</i></h4>
-                            <p class="sportsdata-subtitle">Sports Investing Thru Science</p>
-                        </div>
-                      </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-8">
-                        <div class="box-hr-line mt-2">
-                          <div class="box-lightblue-small mt-2">
-                            <ul class="list-unstyled">
-                              <li><h6>REVENGE DATA</h6></li>
-                              <li><h6>DIVISION DATA</h6></li>
-                            </ul>
+              <div class="row">
+                <div class="col-md-5">
+                    <div class="box-violet-top">
+                        <div class="row">
+                          <div class="col-md-3">
+                            <img src="{{ asset('img/helmets/sportsdata.png') }}" alt="Image">
+                          </div> 
+                          <div class="col-md-9">
+                              <h4 class="sportsdata"><i>Sportsdata</i></h4>
+                              <p class="sportsdata-subtitle">Sports Investing Thru Science</p>
                           </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="border-line2-narrow"></div>
-                        <div class="mt-2 mb-2">
+
+                    <div class="row">
+                      <div class="col-md-8">
+                          <div class="box-hr-line mt-2">
+                            <div class="box-lightblue-small mt-2">
+                              <ul class="list-unstyled">
+                                <li><h6>REVENGE DATA</h6></li>
+                                <li><h6>DIVISION DATA</h6></li>
+                              </ul>
+                            </div>
+                          </div>
+                      </div>
+                      <div class="col-md-4">
+                          <div class="border-line2-narrow"></div>
+                          <div class="mt-2 mb-2">
+                            <div class="mt-2 mb-2">
+                                <div class="row">
+                                  <div class="col-md-8">
+                                      <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="checkCircle1">
+                                        <label class="custom-control-label" for="checkCircle1"></label>
+                                      </div>
+                                  </div>
+                                  <div class="col-md-4 checkbox-borderr"></div>
+                                </div>
+                            </div>
+                          </div>
+                          <div class="border-line2-wide"></div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-8">
+                          <div class="box-lightblue-small mt-3">
+                              <ul class="list-unstyled">
+                                <li><h6>SEASON SCHEDULES</h6></li>
+                                <li><h6>ATS WEEKLY RESULTS</h6></li>
+                              </ul>
+                          </div>
+                      </div>
+                      <div class="col-md-4">
+                          <div class="border-line1"></div>
                           <div class="mt-2 mb-2">
                               <div class="row">
                                 <div class="col-md-8">
                                     <div class="custom-control custom-checkbox">
-                                      <input type="checkbox" class="custom-control-input" id="checkCircle1">
-                                      <label class="custom-control-label" for="checkCircle1"></label>
+                                      <input type="checkbox" class="custom-control-input" id="checkCircle2" checked="">
+                                      <label class="custom-control-label" for="checkCircle2"></label>
                                     </div>
                                 </div>
                                 <div class="col-md-4 checkbox-borderr"></div>
                               </div>
                           </div>
-                        </div>
-                        <div class="border-line2-wide"></div>
+                          <div class="border-line2-wide"></div>
+                          <div class="border-line1"></div>
+                      </div>
                     </div>
-                  </div>
 
-                  <div class="row">
-                    <div class="col-md-8">
-                        <div class="box-lightblue-small mt-3">
+                    <div class="row">
+                      <div class="col-md-8">
+                          <div class="box-lightblue-small mt-4">
                             <ul class="list-unstyled">
-                              <li><h6>SEASON SCHEDULES</h6></li>
-                              <li><h6>ATS WEEKLY RESULTS</h6></li>
+                              <li><h6>EMERGING TRENDS</h6></li>
+                              <li><h6>YTD ATS SPOTLIGHT</h6></li>
                             </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="border-line1"></div>
-                        <div class="mt-2 mb-2">
-                            <div class="row">
-                              <div class="col-md-8">
-                                  <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="checkCircle2" checked="">
-                                    <label class="custom-control-label" for="checkCircle2"></label>
-                                  </div>
-                              </div>
-                              <div class="col-md-4 checkbox-borderr"></div>
-                            </div>
-                        </div>
-                        <div class="border-line2-wide"></div>
-                        <div class="border-line1"></div>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-8">
-                        <div class="box-lightblue-small mt-4">
-                          <ul class="list-unstyled">
-                            <li><h6>EMERGING TRENDS</h6></li>
-                            <li><h6>YTD ATS SPOTLIGHT</h6></li>
-                          </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="border-line2-wide"></div>
-                        <div class="border-line1-bottom"></div>
-
-                        <div class="mt-2 mb-2">
-                            <div class="custom-control custom-checkbox">
-                              <input type="checkbox" class="custom-control-input" id="checkCircle3">
-                              <label class="custom-control-label" for="checkCircle3"></label>
-                            </div>
-                        </div>
-
-                        <div class="border-line2-wide-bottom"></div>
-                        <div class="border-line1-bottom"></div>
-                    </div>
-                  </div>
-              </div>
-              <div class="col-md-7">
-                  <div class="box-lightblue-col-top">
-                    <ul class="list-unstyled mb-4">
-                      <li><h4 class="interactive">2023 SPORTSDATA</h4></li>
-                      <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
-                    </ul>
-                    <ul class="list-unstyled">
-                      <li><h4 class="interactive">NFL</h4></li>
-                      <li><h4 class="interactive">DIVISION</h4></li>
-                      <li><h4 class="interactive">DATA</h4></li>
-                    </ul>
-                  </div>
-
-                  <div class="border-line"></div>
-                  <div class="border-line"></div>
-
-                  <div class="box-lightblue-col-bottom bottom">
-                    <ul class="list-unstyled">
-                      <li><h4 class="interactive">QUARTERLY TENDENCIES</h4></li>
-                      <li><h4 class="interactive">SERIES HEAD TO HEAD</h4></li>
-                      <li><h4 class="interactive">TRENDING THIS WEEK</h4></li>
-                      <li><h4 class="interactive">8 DIVISION VIEWS</h4></li>
-                    </ul>
-                  </div>
-              </div>
-            </div>
-
-            <div class="border-line"></div>
-          </div>
-          
-          <div class="col-md-6 pr-0">
-              <div class="sports_bg_logo ">
-                  <h2 class="sports_heading_top">Table of Contents</h2>
-              </div>
-              <div class="row pt-3">
-                <div class="col-md-5">
-                    <ul class="list-unstyled context">
-                      <li>
-                        <p>
-                          </p><div class="welcome-container">
-                            <b class="text-red">W</b><span style="margin: 5px 5px 0px 0px;">elcome to the all-new SportsData NFL Interactive for the 2023 football season.</span>
                           </div>
-                        <p></p>
-                      </li>
-                      <li>
-                        <p>Between the pages you’ll find unique NFL
-                          information carefully designed to help you
-                          reach the winner’s circle each week</p>
-                      </li>
-                      <li>
-                        <p>Inside come discover team tendencies for
-                          overall and division foes spanning back to
-                          the 2019 seasons for each respectively</p>
-                      </li>
-                      <li>
-                        <p>Discover the Quarterly Trends report
-                          isolating each teams strengths and pitfalls
-                          during the stretch run of the season!</p>
-                      </li>
-                      <li>
-                        <p>The Coaches Corner reveals the prowess
-                          of the coaching influence with their clubs
-                          during their tenure roaming the sidelines.</p>
-                      </li>
-                      <li>
-                        <p>Best of all .... Thanks for joining SportsData
-                          adding the 2023 NFL Interactive this season
-                          ... May The Ball Bounce Our Way!</p>
-                      </li>
-                    </ul>
+                      </div>
+                      <div class="col-md-4">
+                          <div class="border-line2-wide"></div>
+                          <div class="border-line1-bottom"></div>
+
+                          <div class="mt-2 mb-2">
+                              <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="checkCircle3">
+                                <label class="custom-control-label" for="checkCircle3"></label>
+                              </div>
+                          </div>
+
+                          <div class="border-line2-wide-bottom"></div>
+                          <div class="border-line1-bottom"></div>
+                      </div>
+                    </div>
                 </div>
                 <div class="col-md-7">
-                    <div class="box-lightyellow">
-                        <h6 class="heading-text">IN THIS ISSUE...</h6>
-                        <div class="row">
-                          <div class="col-md-9">
-                            <ul class="list-unstyled">
-                              <li><h6>Table of Contents / Abbreviations Legend</h6></li>
-                              <li><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></li>
-                              <li><h6>NFC North: Chicago | Detroit | Green Bay | Minnesota</h6></li>
-                              <li><h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6></li>
-                              <li><h6>NFL West: Arizona | La Rams | San Francisco | Seattle</h6></li>
-                              <li><h6>AFC East: Buffalo | Miami | New England | NY Jets</h6></li>
-                              <li><h6>AFC North: Baltimore | Cincinnati | Cleveland | Pittsburgh</h6></li>
-                              <li><h6>AFC South: Houston | Indianapolis | Jacksonville | Tennessee</h6></li>
-                              <li><h6>AFC West: Denver | Kansas City | La Chargers | Las Vegas</h6></li>
-                              <li><h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6></li>
-                              <li><h6>NFL Overtime Chart <span>12</span></h6></li>
-                            </ul>
-                          </div>
-                          <div class="col-md-3">
-                            <ul class="list-unstyled">
-                              <li><h6>2</h6></li>
-                              <li><h6>3</h6></li>
-                              <li><h6>4</h6></li>
-                              <li><h6>5</h6></li>
-                              <li><h6>6</h6></li>
-                              <li><h6>7</h6></li>
-                              <li><h6>8</h6></li>
-                              <li><h6>9</h6></li>
-                              <li><h6>10</h6></li>
-                              <li><h6>11</h6></li>
-                              <li><h6>12</h6></li>
-                            </ul>
-                          </div>
-                        </div>
+                    <div class="box-lightblue-col-top">
+                      <ul class="list-unstyled mb-4">
+                        <li><h4 class="interactive">2023 SPORTSDATA</h4></li>
+                        <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
+                      </ul>
+                      <ul class="list-unstyled">
+                        <li><h4 class="interactive">NFL</h4></li>
+                        <li><h4 class="interactive">DIVISION</h4></li>
+                        <li><h4 class="interactive">DATA</h4></li>
+                      </ul>
                     </div>
-                </div>
 
+                    <div class="border-line"></div>
+                    <div class="border-line"></div>
 
-                <div class="sports_bg">
-                  <h2 class="sports_heading_bottom">Abbreviations Legend</h2>
-                </div>
-
-                <div class="row legends-border">
-                  <div class="col-md-4 legends-contents">
-                    <div class="row legends">
-                      <div class="col-md-2">
-                        <ul class="list-unstyled legend">
-                          <li><h6><b class="text-red-text">A:</b></h6></li>
-                          <li><h6><b class="text-red-text">ATS: </b></h6></li>
-                          <li><h6><b class="text-red-text">BB: </b></h6></li>
-                          <li><h6><b class="text-red-text">CON: </b></h6></li>
-                          <li><h6><b class="text-red-text">DOG: </b></h6></li>
-                          <li><h6><b class="text-red-text">DD: </b></h6></li>
-                          <li><h6><b class="text-red-text">DIV: </b></h6></li>
-                          <li><h6><b class="text-red-text">FAV: </b></h6></li>
-                          <li><h6><b class="text-red-text">FOE: </b></h6></li>
-                          <li><h6><b class="text-red-text">H: </b></h6></li>
-                        </ul>
-                      </div>
-                      <div class="col-md-10">
-                        <ul class="list-unstyled legend">
-                          <li><h6>Away</h6></li>
-                          <li><h6>Against The Spread</h6></li>
-                          <li><h6>Back to Back</h6></li>
-                          <li><h6>Conference</h6></li>
-                          <li><h6>Underdog</h6></li>
-                          <li><h6>Double Digit</h6></li>
-                          <li><h6>Division</h6></li>
-                          <li><h6>Favorite</h6></li>
-                          <li><h6>Opponent</h6></li>
-                          <li><h6>Home</h6></li>
-                        </ul>
-                      </div>
+                    <div class="box-lightblue-col-bottom bottom">
+                      <ul class="list-unstyled">
+                        <li><h4 class="interactive">QUARTERLY TENDENCIES</h4></li>
+                        <li><h4 class="interactive">SERIES HEAD TO HEAD</h4></li>
+                        <li><h4 class="interactive">TRENDING THIS WEEK</h4></li>
+                        <li><h4 class="interactive">8 DIVISION VIEWS</h4></li>
+                      </ul>
                     </div>
-                  </div>
-                  <div class="col-md-4 legends-contents">
-                    <div class="row legends">
-                      <div class="col-md-2">
-                        <ul class="list-unstyled legend">
-                          <li><h6><b class="text-red-text">HD:</b></h6></li>
-                          <li><h6><b class="text-red-text">HF: </b></h6></li>
-                          <li><h6><b class="text-red-text">L: </b></h6></li>
-                          <li><h6><b class="text-red-text">LD: </b></h6></li>
-                          <li><h6><b class="text-red-text">LHG: </b></h6></li>
-                          <li><h6><b class="text-red-text">LRG: </b></h6></li>
-                          <li><h6><b class="text-red-text">LY: </b></h6></li>
-                          <li><h6><b class="text-red-text">MRT: </b></h6></li>
-                          <li><h6><b class="text-red-text">N: </b></h6></li>
-                          <li><h6><b class="text-red-text">PF: </b></h6></li>
-                        </ul>
-                      </div>
-                      <div class="col-md-10">
-                        <ul class="list-unstyled legend">
-                          <li><h6>Home Dog</h6></li>
-                          <li><h6>Home Favorite</h6></li>
-                          <li><h6>Last</h6></li>
-                          <li><h6>Line Differential</h6></li>
-                          <li><h6>Last Home Game</h6></li>
-                          <li><h6>Last Road Game</h6></li>
-                          <li><h6>Last Year</h6></li>
-                          <li><h6>Most Recent Trend</h6></li>
-                          <li><h6>Neutral</h6></li>
-                          <li><h6>Points For</h6></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4 legends-contents">
-                    <div class="row legends">
-                      <div class="col-md-2">
-                        <ul class="list-unstyled legend">
-                          <li><h6><b class="text-red-text">OU:</b></h6></li>
-                          <li><h6><b class="text-red-text">OWL: </b></h6></li>
-                          <li><h6><b class="text-red-text">PA: </b></h6></li>
-                          <li><h6><b class="text-red-text">RD: </b></h6></li>
-                          <li><h6><b class="text-red-text">REG: </b></h6></li>
-                          <li><h6><b class="text-red-text">REV: </b></h6></li>
-                          <li><h6><b class="text-red-text">RF: </b></h6></li>
-                          <li><h6><b class="text-red-text">SU: </b></h6></li>
-                          <li><h6><b class="text-red-text">VS: </b></h6></li>
-                          <li><h6><b class="text-red-text">Y: </b></h6></li>
-                        </ul>
-                      </div>
-                      <div class="col-md-10">
-                        <ul class="list-unstyled legend">
-                          <li><h6>Over / Under</h6></li>
-                          <li><h6>Foe W-L Record</h6></li>
-                          <li><h6>Points Against</h6></li>
-                          <li><h6>Road Dog</h6></li>
-                          <li><h6>Regular</h6></li>
-                          <li><h6>Revenge</h6></li>
-                          <li><h6>Road Favorite</h6></li>
-                          <li><h6>Straight Up</h6></li>
-                          <li><h6>Versus</h6></li>
-                          <li><h6>Year</h6></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
+
+              <div class="border-line"></div>
+            </div>
+            
+            <div class="col-md-6 pr-0">
+                <div class="sports_bg_logo ">
+                    <h2 class="sports_heading_top">Table of Contents</h2>
+                </div>
+                <div class="row pt-3">
+                  <div class="col-md-5">
+                      <ul class="list-unstyled context">
+                        <li>
+                          <p>
+                            </p><div class="welcome-container">
+                              <b class="text-red">W</b><span style="margin: 5px 5px 0px 0px;">elcome to the all-new SportsData NFL Interactive for the 2023 football season.</span>
+                            </div>
+                          <p></p>
+                        </li>
+                        <li>
+                          <p>Between the pages you’ll find unique NFL
+                            information carefully designed to help you
+                            reach the winner’s circle each week</p>
+                        </li>
+                        <li>
+                          <p>Inside come discover team tendencies for
+                            overall and division foes spanning back to
+                            the 2019 seasons for each respectively</p>
+                        </li>
+                        <li>
+                          <p>Discover the Quarterly Trends report
+                            isolating each teams strengths and pitfalls
+                            during the stretch run of the season!</p>
+                        </li>
+                        <li>
+                          <p>The Coaches Corner reveals the prowess
+                            of the coaching influence with their clubs
+                            during their tenure roaming the sidelines.</p>
+                        </li>
+                        <li>
+                          <p>Best of all .... Thanks for joining SportsData
+                            adding the 2023 NFL Interactive this season
+                            ... May The Ball Bounce Our Way!</p>
+                        </li>
+                      </ul>
+                  </div>
+                  <div class="col-md-7">
+                      <div class="box-lightyellow">
+                          <h6 class="heading-text">IN THIS ISSUE...</h6>
+                          <div class="row">
+                            <div class="col-md-9">
+                              <ul class="list-unstyled">
+                                <li><h6>Table of Contents / Abbreviations Legend</h6></li>
+                                <li><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></li>
+                                <li><h6>NFC North: Chicago | Detroit | Green Bay | Minnesota</h6></li>
+                                <li><h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6></li>
+                                <li><h6>NFL West: Arizona | La Rams | San Francisco | Seattle</h6></li>
+                                <li><h6>AFC East: Buffalo | Miami | New England | NY Jets</h6></li>
+                                <li><h6>AFC North: Baltimore | Cincinnati | Cleveland | Pittsburgh</h6></li>
+                                <li><h6>AFC South: Houston | Indianapolis | Jacksonville | Tennessee</h6></li>
+                                <li><h6>AFC West: Denver | Kansas City | La Chargers | Las Vegas</h6></li>
+                                <li><h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6></li>
+                                <li><h6>NFL Overtime Chart <span>12</span></h6></li>
+                              </ul>
+                            </div>
+                            <div class="col-md-3">
+                              <ul class="list-unstyled">
+                                <li><h6>2</h6></li>
+                                <li><h6>3</h6></li>
+                                <li><h6>4</h6></li>
+                                <li><h6>5</h6></li>
+                                <li><h6>6</h6></li>
+                                <li><h6>7</h6></li>
+                                <li><h6>8</h6></li>
+                                <li><h6>9</h6></li>
+                                <li><h6>10</h6></li>
+                                <li><h6>11</h6></li>
+                                <li><h6>12</h6></li>
+                              </ul>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+
+
+                  <div class="sports_bg">
+                    <h2 class="sports_heading_bottom">Abbreviations Legend</h2>
+                  </div>
+
+                  <div class="row legends-border">
+                    <div class="col-md-4 legends-contents">
+                      <div class="row legends">
+                        <div class="col-md-2">
+                          <ul class="list-unstyled legend">
+                            <li><h6><b class="text-red-text">A:</b></h6></li>
+                            <li><h6><b class="text-red-text">ATS: </b></h6></li>
+                            <li><h6><b class="text-red-text">BB: </b></h6></li>
+                            <li><h6><b class="text-red-text">CON: </b></h6></li>
+                            <li><h6><b class="text-red-text">DOG: </b></h6></li>
+                            <li><h6><b class="text-red-text">DD: </b></h6></li>
+                            <li><h6><b class="text-red-text">DIV: </b></h6></li>
+                            <li><h6><b class="text-red-text">FAV: </b></h6></li>
+                            <li><h6><b class="text-red-text">FOE: </b></h6></li>
+                            <li><h6><b class="text-red-text">H: </b></h6></li>
+                          </ul>
+                        </div>
+                        <div class="col-md-10">
+                          <ul class="list-unstyled legend">
+                            <li><h6>Away</h6></li>
+                            <li><h6>Against The Spread</h6></li>
+                            <li><h6>Back to Back</h6></li>
+                            <li><h6>Conference</h6></li>
+                            <li><h6>Underdog</h6></li>
+                            <li><h6>Double Digit</h6></li>
+                            <li><h6>Division</h6></li>
+                            <li><h6>Favorite</h6></li>
+                            <li><h6>Opponent</h6></li>
+                            <li><h6>Home</h6></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 legends-contents">
+                      <div class="row legends">
+                        <div class="col-md-2">
+                          <ul class="list-unstyled legend">
+                            <li><h6><b class="text-red-text">HD:</b></h6></li>
+                            <li><h6><b class="text-red-text">HF: </b></h6></li>
+                            <li><h6><b class="text-red-text">L: </b></h6></li>
+                            <li><h6><b class="text-red-text">LD: </b></h6></li>
+                            <li><h6><b class="text-red-text">LHG: </b></h6></li>
+                            <li><h6><b class="text-red-text">LRG: </b></h6></li>
+                            <li><h6><b class="text-red-text">LY: </b></h6></li>
+                            <li><h6><b class="text-red-text">MRT: </b></h6></li>
+                            <li><h6><b class="text-red-text">N: </b></h6></li>
+                            <li><h6><b class="text-red-text">PF: </b></h6></li>
+                          </ul>
+                        </div>
+                        <div class="col-md-10">
+                          <ul class="list-unstyled legend">
+                            <li><h6>Home Dog</h6></li>
+                            <li><h6>Home Favorite</h6></li>
+                            <li><h6>Last</h6></li>
+                            <li><h6>Line Differential</h6></li>
+                            <li><h6>Last Home Game</h6></li>
+                            <li><h6>Last Road Game</h6></li>
+                            <li><h6>Last Year</h6></li>
+                            <li><h6>Most Recent Trend</h6></li>
+                            <li><h6>Neutral</h6></li>
+                            <li><h6>Points For</h6></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 legends-contents">
+                      <div class="row legends">
+                        <div class="col-md-2">
+                          <ul class="list-unstyled legend">
+                            <li><h6><b class="text-red-text">OU:</b></h6></li>
+                            <li><h6><b class="text-red-text">OWL: </b></h6></li>
+                            <li><h6><b class="text-red-text">PA: </b></h6></li>
+                            <li><h6><b class="text-red-text">RD: </b></h6></li>
+                            <li><h6><b class="text-red-text">REG: </b></h6></li>
+                            <li><h6><b class="text-red-text">REV: </b></h6></li>
+                            <li><h6><b class="text-red-text">RF: </b></h6></li>
+                            <li><h6><b class="text-red-text">SU: </b></h6></li>
+                            <li><h6><b class="text-red-text">VS: </b></h6></li>
+                            <li><h6><b class="text-red-text">Y: </b></h6></li>
+                          </ul>
+                        </div>
+                        <div class="col-md-10">
+                          <ul class="list-unstyled legend">
+                            <li><h6>Over / Under</h6></li>
+                            <li><h6>Foe W-L Record</h6></li>
+                            <li><h6>Points Against</h6></li>
+                            <li><h6>Road Dog</h6></li>
+                            <li><h6>Regular</h6></li>
+                            <li><h6>Revenge</h6></li>
+                            <li><h6>Road Favorite</h6></li>
+                            <li><h6>Straight Up</h6></li>
+                            <li><h6>Versus</h6></li>
+                            <li><h6>Year</h6></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
 
 
@@ -3407,8 +3407,7 @@ ul.list-unstyled span {
                             </h6>
                           </li>
                           <li>
-                            <h6 class="giant-score">6-21 favs ( 2-10 away )
-</h6>
+                            <h6 class="giant-score">6-21 favs ( 2-10 away )</h6>
                           </li>
                           <li>
                             <h6 class="giant-score">11-3 Ou vs non-div off home</h6>
@@ -4040,313 +4039,313 @@ ul.list-unstyled span {
                 <div class="box-grey-top">
                   <div class="row">
                     <div class="col-md-3 ps-1 pe-0 team-scoring" style="
-">
-                      <ul class="list-unstyled">
-                        <li><h6 style="
-  color: #E56823;
-">RUSH: 177</h6></li>
-                        <li><h6 style="
-  color: #E56823;
-">OYPR: 5.4</h6></li>
-                        <li><h6 style="
-  color: #E56823;
-">PASS: 131</h6></li>
+                      ">
+                                            <ul class="list-unstyled">
+                                              <li><h6 style="
+                        color: #E56823;
+                      ">RUSH: 177</h6></li>
+                                              <li><h6 style="
+                        color: #E56823;
+                      ">OYPR: 5.4</h6></li>
+                                              <li><h6 style="
+                        color: #E56823;
+                      ">PASS: 131</h6></li>
                       </ul>
                     </div>
                     <div class="col-md-6 px-0 py-1 team-versus">
                       <h6 style="
-  color: #E56823;
-"><strong>CHICAGO BEARS • NFC NORTH</strong></h6>
-                      <h6 style="
-  color: #E56823;
-">
-                        <small>2022 • 3-14 | 4th • 2023 Win Total: 7.5</small>
-                      </h6>
-                    </div>
-                    <div class="col-md-3 pe-1 ps-0 team-scoring">
-                      <ul class="list-unstyled">
-                        <li><h6 style="
-  color: #E56823;
-">RUSH: 157</h6></li>
-                        <li><h6 style="
-  color: #E56823;
-">DYPR: 4.9</h6></li>
-                        <li><h6 style="
-  color: #E56823;
-">PASS: 219</h6></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div class="py-1">
-                  <table class="table first-table-border">
-                    <thead class="custom-head-txt">
-                      <tr style="
-                          border-top: 1px solid #000000;
-                          border-bottom: 1px solid #000000;
+                        color: #E56823;
+                        "><strong>CHICAGO BEARS • NFC NORTH</strong></h6>
+                                              <h6 style="
+                          color: #E56823;
                         ">
-                        <th class="head-red-text ps-2" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
-                          SITE/FOE
-                        </th>
-                        <th class="head-red-text text-center" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
-                          DATE
-                        </th>
-                        <th class="head-red-text text-center" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
-                          SU
-                        </th>
-                        <th class="head-red-text text-center" scope="col" colspan="2" style="
-  background-color: #26445F;
-">
-                          PF-PA
-                        </th>
-                        <th class="head-red-text text-center" scope="col" style="
-  background-color: #26445F;
-">
-                          LINE
-                        </th>
-                        <th class="head-red-text text-center" scope="col" style="
-  background-color: #26445F;
-">
-                          ROLE
-                        </th>
-                        <th class="head-red-text text-center" style="background-color: #26445F;border-left: 1px solid #000000" scope="col">
-                          OU RESULTS
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        GREEN BAY •
-                        </th>
-                        <td class="text-black-sm score">9/10</td>
-                        <td class="text-black-sm ps-1" colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3"></td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                          SITE/ FOE
-                        </th>
-                        <td class="text-black-sm">DATE</td>
-                        <td class="text-black-sm-noborder" colspan="4">
-                          ATS SERIES
-                        </td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                          GAME NO. MRT
-                        </td>
-                        
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        GREEN BAY •
-                        </th>
-                        <td class="text-black-sm score">9/10</td>
-                        <td class="text-black-sm-borderl ps-1">0-8 L8/ 2-8 H</td>
-                        <td colspan="3"></td>
-                        <td class="text-black-sm-borderl" colspan="2"></td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atTampa Bay
-                        </th>
-                        <td class="text-black-sm score">9/17</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="4">
-                        1-3 L4A
-                        </td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">2-7 SU Game 1</td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atKansas City
-                        </th>
-                        <td class="text-black-sm score">9/24</td>
-                        <td colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">0-6 oU Game 2</td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        DENVER
-                        </th>
-                        <td class="text-black-sm score">10/1</td>
-                        <td></td>
-                        <td colspan="3"></td>
-                        <td class="text-black-sm-borderl" colspan="2"></td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atWashington T
-                        </th>
-                        <td class="text-black-sm score">10/5</td>
-                        <td class="text-black-sm ps-1" colspan="4">1-4 L5</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">0-4 oU Game 4</td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        MINNESOTA •
-                        </th>
-                        <td class="text-black-sm score">10/15</td>
-                        <td class="text-black-sm ps-1" colspan="4">
-                        1-3 L4
-                        </td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3"></td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        LAS VEGAS
-                        </th>
-                        <td class="text-black-sm score">10/22</td>
-                        <td class="text-black-sm ps-1" colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">1-4 ATS Game 6</td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atLA Chargers
-                        </th>
-                        <td class="text-black-sm score">10/29</td>
-                        <td style="border-right: 1px solid #000000" colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        1-8 oU Game 7
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atNew Orleans
-                        </th>
-                        <td class="text-black-sm score">11/5</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="4">
-                        1-5 L6
-                        </td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        4-1 Ou Game 8
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        CAROLINA T
-                        </th>
-                        <td class="text-black-sm score">11/9</td>
-                        <td colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        4-1 ATS Game 9
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atDetroit •
-                        </th>
-                        <td class="text-black-sm score">11/19</td>
-                        <td class="text-black-sm ps-1" colspan="4">0-3 L3</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">0-4 ATS Game 10</td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        atMinnesota • M
-                        </th>
-                        <td class="text-black-sm score">11/27</td>
-                        <td class="text-black-sm ps-1" colspan="4">^1-3 L4</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        0-4 ATS Game 11
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        OPEN DATE
-                        </th>
-                        <td class="text-black-sm score">12/3</td>
-                        <td class="text-black-sm ps-1" colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        1-15 ATS Game 12
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        DETROIT •
-                        </th>
-                        <td class="text-black-sm score">12/10</td>
-                        <td class="text-black-sm ps-1" colspan="4">^0-3 L3</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                          
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        at Cleveland S
-                        </th>
-                        <td class="text-black-sm score">12/16</td>
-                        <td class="text-black-sm ps-1" colspan="4"></td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        1-5 oU Game 14
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
-                        ARIZONA
-                        </th>
-                        <td class="text-black-sm score">12/24</td>
-                        <td class="text-black-sm ps-1" colspan="4">0-3 L3</td>
-                        <td class="text-black-sm-borderl ps-1" colspan="3">
-                        
-                        </td>
-                      </tr>
-                      <tr class="divider-bottom">
-                        <th class="text-grey-highlight ps-2" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
+                                                <small>2022 • 3-14 | 4th • 2023 Win Total: 7.5</small>
+                                              </h6>
+                                            </div>
+                                            <div class="col-md-3 pe-1 ps-0 team-scoring">
+                                              <ul class="list-unstyled">
+                                                <li><h6 style="
+                          color: #E56823;
+                        ">RUSH: 157</h6></li>
+                                                <li><h6 style="
+                          color: #E56823;
+                        ">DYPR: 4.9</h6></li>
+                                                <li><h6 style="
+                          color: #E56823;
+                        ">PASS: 219</h6></li>
+                                              </ul>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div class="py-1">
+                                          <table class="table first-table-border">
+                                            <thead class="custom-head-txt">
+                                              <tr style="
+                                                  border-top: 1px solid #000000;
+                                                  border-bottom: 1px solid #000000;
+                                                ">
+                                                <th class="head-red-text ps-2" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
+                                                  SITE/FOE
+                                                </th>
+                                                <th class="head-red-text text-center" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
+                                                  DATE
+                                                </th>
+                                                <th class="head-red-text text-center" style="background-color: #26445F;border-right: 1px solid #000000" scope="col">
+                                                  SU
+                                                </th>
+                                                <th class="head-red-text text-center" scope="col" colspan="2" style="
+                          background-color: #26445F;
+                        ">
+                                                  PF-PA
+                                                </th>
+                                                <th class="head-red-text text-center" scope="col" style="
+                          background-color: #26445F;
+                        ">
+                                                  LINE
+                                                </th>
+                                                <th class="head-red-text text-center" scope="col" style="
+                          background-color: #26445F;
+                        ">
+                                                  ROLE
+                                                </th>
+                                                <th class="head-red-text text-center" style="background-color: #26445F;border-left: 1px solid #000000" scope="col">
+                                                  OU RESULTS
+                                                </th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                GREEN BAY •
+                                                </th>
+                                                <td class="text-black-sm score">9/10</td>
+                                                <td class="text-black-sm ps-1" colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3"></td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                  SITE/ FOE
+                                                </th>
+                                                <td class="text-black-sm">DATE</td>
+                                                <td class="text-black-sm-noborder" colspan="4">
+                                                  ATS SERIES
+                                                </td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                  GAME NO. MRT
+                                                </td>
+                                                
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                GREEN BAY •
+                                                </th>
+                                                <td class="text-black-sm score">9/10</td>
+                                                <td class="text-black-sm-borderl ps-1">0-8 L8/ 2-8 H</td>
+                                                <td colspan="3"></td>
+                                                <td class="text-black-sm-borderl" colspan="2"></td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atTampa Bay
+                                                </th>
+                                                <td class="text-black-sm score">9/17</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="4">
+                                                1-3 L4A
+                                                </td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">2-7 SU Game 1</td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atKansas City
+                                                </th>
+                                                <td class="text-black-sm score">9/24</td>
+                                                <td colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">0-6 oU Game 2</td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                DENVER
+                                                </th>
+                                                <td class="text-black-sm score">10/1</td>
+                                                <td></td>
+                                                <td colspan="3"></td>
+                                                <td class="text-black-sm-borderl" colspan="2"></td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atWashington T
+                                                </th>
+                                                <td class="text-black-sm score">10/5</td>
+                                                <td class="text-black-sm ps-1" colspan="4">1-4 L5</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">0-4 oU Game 4</td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                MINNESOTA •
+                                                </th>
+                                                <td class="text-black-sm score">10/15</td>
+                                                <td class="text-black-sm ps-1" colspan="4">
+                                                1-3 L4
+                                                </td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3"></td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                LAS VEGAS
+                                                </th>
+                                                <td class="text-black-sm score">10/22</td>
+                                                <td class="text-black-sm ps-1" colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">1-4 ATS Game 6</td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atLA Chargers
+                                                </th>
+                                                <td class="text-black-sm score">10/29</td>
+                                                <td style="border-right: 1px solid #000000" colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                1-8 oU Game 7
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atNew Orleans
+                                                </th>
+                                                <td class="text-black-sm score">11/5</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="4">
+                                                1-5 L6
+                                                </td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                4-1 Ou Game 8
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                CAROLINA T
+                                                </th>
+                                                <td class="text-black-sm score">11/9</td>
+                                                <td colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                4-1 ATS Game 9
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atDetroit •
+                                                </th>
+                                                <td class="text-black-sm score">11/19</td>
+                                                <td class="text-black-sm ps-1" colspan="4">0-3 L3</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">0-4 ATS Game 10</td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                atMinnesota • M
+                                                </th>
+                                                <td class="text-black-sm score">11/27</td>
+                                                <td class="text-black-sm ps-1" colspan="4">^1-3 L4</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                0-4 ATS Game 11
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                OPEN DATE
+                                                </th>
+                                                <td class="text-black-sm score">12/3</td>
+                                                <td class="text-black-sm ps-1" colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                1-15 ATS Game 12
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                DETROIT •
+                                                </th>
+                                                <td class="text-black-sm score">12/10</td>
+                                                <td class="text-black-sm ps-1" colspan="4">^0-3 L3</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                  
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight-up ps-3" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                at Cleveland S
+                                                </th>
+                                                <td class="text-black-sm score">12/16</td>
+                                                <td class="text-black-sm ps-1" colspan="4"></td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                1-5 oU Game 14
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
+                                                ARIZONA
+                                                </th>
+                                                <td class="text-black-sm score">12/24</td>
+                                                <td class="text-black-sm ps-1" colspan="4">0-3 L3</td>
+                                                <td class="text-black-sm-borderl ps-1" colspan="3">
+                                                
+                                                </td>
+                                              </tr>
+                                              <tr class="divider-bottom">
+                                                <th class="text-grey-highlight ps-2" scope="row" style="
+                          color: white;
+                          background-color: #E56823;
+                        ">
                         ATLANTA
                         </th>
                         <td class="text-black-sm score">12/31</td>
@@ -4357,9 +4356,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  color: white;
-  background-color: #E56823;
-">
+                          color: white;
+                          background-color: #E56823;
+                        ">
                         atGreen Bay •
                         </th>
                         <td class="text-black-sm score">1/7</td>
@@ -4372,8 +4371,8 @@ ul.list-unstyled span {
               </div>
               <div class="col-md-6 cardinals-col pt-4 px-0">
                 <div class="box-red-top" style="
-  background-color: #26445F;
-">
+                    background-color: #26445F;
+                  ">
                   <h6>BEARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                   <h6>HOME: 4-3 • AWAY: 3-5 • FAVS: 3-3 • DOGS: 3-5</h6>
                 </div>
@@ -4384,12 +4383,12 @@ ul.list-unstyled span {
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
-  background-color: #26445F;
-">
+                        background-color: #26445F;
+                      ">
                       <h6 class="text-center cardinal-heading-text" style="
-  background-color: #26445F;
-  color: white;
-">
+                        background-color: #26445F;
+                        color: white;
+                      ">
                       BEARS Q1 TENDENCIES
                       </h6>
                     </div>
@@ -4429,12 +4428,12 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-cardinals-bottom" style="
-  background-color: #26445F;
-">
-                    <h6 class="text-center cardinal-heading-text" style="
-  background-color: #26445F;
-  color: white;
-">
+                      background-color: #26445F;
+                    ">
+                                        <h6 class="text-center cardinal-heading-text" style="
+                      background-color: #26445F;
+                      color: white;
+                    ">
                     BEARS ATS RESULTS VS ALL FOES SINCE 2019
                     </h6>
                   </div>
@@ -4501,8 +4500,8 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-bottom" style="
-  background-color: #26445F;
-">
+                      background-color: #26445F;
+                    ">
                     <h6 class="heading-text-white text-center">
                     BEARS DIVISION DATA SINCE 2019
                     </h6>
@@ -4575,43 +4574,43 @@ ul.list-unstyled span {
             <div class="row">
               <div class="col-md-6 cardinals-table col-sm-12 pt-4 px-1">
                 <div class="box-grey-top" style="
-  border: 1px solid;
-">
+                    border: 1px solid;
+                  ">
                   <div class="row">
                     <div class="col-md-3 ps-1 pe-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-  color: #075C90;
-">RUSH: 128</h6></li>
+                        color: #075C90;
+                      ">RUSH: 128</h6></li>
                         <li><h6 style="
-  color: #075C90;
-">OYPR: 4.5</h6></li>
+                        color: #075C90;
+                      ">OYPR: 4.5</h6></li>
                         <li><h6 style="
-  color: #075C90;
-">PASS: 252</h6></li>
+                        color: #075C90;
+                      ">PASS: 252</h6></li>
                       </ul>
                     </div>
                     <div class="col-md-6 px-0 py-1 team-versus">
                       <h6 style="
-  color: #075C90;
-"><strong>DETROIT LIONS • NFC NORTH</strong></h6>
+                        color: #075C90;
+                      "><strong>DETROIT LIONS • NFC NORTH</strong></h6>
                       <h6 style="
-  color: #075C90;
-">
+                        color: #075C90;
+                      ">
                         <small>2022 • 9-8 | 2nd • 2023 Win Total: 9</small>
                       </h6>
                     </div>
                     <div class="col-md-3 pe-1 ps-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-  color: #075C90;
-">RUSH: 147</h6></li>
+                          color: #075C90;
+                        ">RUSH: 147</h6></li>
                         <li><h6 style="
-  color: #075C90;
-">DYPR: 5.2</h6></li>
+                          color: #075C90;
+                        ">DYPR: 5.2</h6></li>
                         <li><h6 style="
-  color: #075C90;
-">PASS: 246</h6></li>
+                          color: #075C90;
+                        ">PASS: 246</h6></li>
                       </ul>
                     </div>
                   </div>
@@ -4633,21 +4632,21 @@ ul.list-unstyled span {
                           SU
                         </th>
                         <th class="head-red-text text-center" scope="col" colspan="2" style="
-  background-color: #D3DAE4;
-  color: #075C90;
-">
+                          background-color: #D3DAE4;
+                          color: #075C90;
+                        ">
                           PF-PA
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-  background-color: #D3DAE4;
-  color: #075C90;
-">
+                          background-color: #D3DAE4;
+                          color: #075C90;
+                        ">
                           LINE
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-  background-color: #D3DAE4;
-  color: #075C90;
-">
+                          background-color: #D3DAE4;
+                          color: #075C90;
+                        ">
                           ROLE
                         </th>
                         <th class="head-red-text text-center" style="background-color: #D3DAE4;color: #075C90;border-left: 1px solid #000000" scope="col">
@@ -4658,9 +4657,9 @@ ul.list-unstyled span {
                     <tbody>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atKansas City T
                         </th>
                         <td class="text-black-sm score">9/7</td>
@@ -4669,9 +4668,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                           SITE/ FOE
                         </th>
                         <td class="text-black-sm">DATE</td>
@@ -4685,9 +4684,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atKansas City T
                         </th>
                         <td class="text-black-sm score">9/7</td>
@@ -4697,9 +4696,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         SEATTLE
                         </th>
                         <td class="text-black-sm score">9/17</td>
@@ -4710,9 +4709,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         ATLANTA
                         </th>
                         <td class="text-black-sm score">9/24</td>
@@ -4721,9 +4720,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atGreen Bay • T
                         </th>
                         <td class="text-black-sm score">9/28</td>
@@ -4733,9 +4732,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         CAROLINA
                         </th>
                         <td class="text-black-sm score">10/8</td>
@@ -4744,9 +4743,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atTampa Bay
                         </th>
                         <td class="text-black-sm score">10/15</td>
@@ -4757,9 +4756,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atBaltimore
                         </th>
                         <td class="text-black-sm score">10/22</td>
@@ -4768,9 +4767,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         LAS VEGAS M
                         </th>
                         <td class="text-black-sm score">10/30</td>
@@ -4781,9 +4780,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         OPEN DATE
                         </th>
                         <td class="text-black-sm score">11/5</td>
@@ -4796,9 +4795,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atLA Chargers
                         </th>
                         <td class="text-black-sm score">11/12</td>
@@ -4809,9 +4808,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         CHICAGO •
                         </th>
                         <td class="text-black-sm score">11/19</td>
@@ -4820,9 +4819,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         GREEN BAY • T
                         </th>
                         <td class="text-black-sm score">11/23</td>
@@ -4833,9 +4832,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atNew Orleans
                         </th>
                         <td class="text-black-sm score">12/3</td>
@@ -4846,9 +4845,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atChicago •
                         </th>
                         <td class="text-black-sm score">12/10</td>
@@ -4859,9 +4858,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         DENVER S
                         </th>
                         <td class="text-black-sm score">12/16</td>
@@ -4872,9 +4871,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atMinnesota •
                         </th>
                         <td class="text-black-sm score">12/24</td>
@@ -4885,9 +4884,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         atDallas S
                         </th>
                         <td class="text-black-sm score">12/30</td>
@@ -4898,9 +4897,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-  background-color: #075C90;
-  color: white;
-">
+                          background-color: #075C90;
+                          color: white;
+                        ">
                         MINNESOTA •
                         </th>
                         <td class="text-black-sm score">1/7</td>
@@ -4913,8 +4912,8 @@ ul.list-unstyled span {
               </div>
               <div class="col-md-6 cardinals-col col-sm-12 pt-4 px-0">
                 <div class="box-red-top" style="
-  background-color: #075C90;
-">
+                          background-color: #075C90;
+                        ">
                   <h6>LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                   <h6>HOME: 6-3 • AWAY: 3-4 • FAVS: 0-3 • DOGS: 8-4</h6>
                 </div>
@@ -4925,12 +4924,12 @@ ul.list-unstyled span {
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
-  background-color: #D3DAE4;
-  border: 1px solid  #075C90;
-">
+                          background-color: #D3DAE4;
+                          border: 1px solid  #075C90;
+                        ">
                       <h6 class="text-center cardinal-heading-text" style="
-  color: #075C90;
-">
+                          color: #075C90;
+                        ">
                       LIONS Q1 TENDENCIES
                       </h6>
                     </div>
@@ -4966,12 +4965,12 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-cardinals-bottom" style="
-  background-color: #D3DAE4;
-  border: 1px solid #075C90;
-">
+                          background-color: #D3DAE4;
+                          border: 1px solid #075C90;
+                        ">
                     <h6 class="text-center cardinal-heading-text" style="
-  color: #075C90;
-">
+                          color: #075C90;
+                        ">
                     LIONS ATS RESULTS VS ALL FOES SINCE 2019
                     </h6>
                   </div>
@@ -5038,8 +5037,8 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-bottom" style="
-  background-color: #075C90;
-">
+                          background-color: #075C90;
+                        ">
                     <h6 class="heading-text-white text-center">
                     LIONS DIVISION DATA SINCE 2019
                     </h6>
@@ -5120,14 +5119,14 @@ ul.list-unstyled span {
             <div class="row">
               <div class="col-md-6 cardinals-table pt-4 px-1">
                 <div class="box-grey-top" style="
-    border: 1px solid #FFECBC;
-">
+                            border: 1px solid #FFECBC;
+                        ">
                   <div class="row">
                     <div class="col-md-3 ps-1 pe-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-    color: #005F40;
-">RUSH: 124</h6></li>
+                            color: #005F40;
+                        ">RUSH: 124</h6></li>
                         <li><h6 style="
     color: #005F40;
 ">OYPR: 4.6</h6></li>
@@ -5138,25 +5137,25 @@ ul.list-unstyled span {
                     </div>
                     <div class="col-md-6 px-0 py-1 team-versus">
                       <h6 style="
-    color: #005F40;
-"><strong>GREEN BAY PACKERS • NFC NORTH</strong></h6>
+                            color: #005F40;
+                        "><strong>GREEN BAY PACKERS • NFC NORTH</strong></h6>
                       <h6 style="
-    color: #005F40;
-">
+                            color: #005F40;
+                        ">
                         <small>2022 • 8-9 | 3rd • 2023 Win Total: 7.5</small>
                       </h6>
                     </div>
                     <div class="col-md-3 pe-1 ps-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-    color: #005F40;
-">RUSH: 140</h6></li>
+                            color: #005F40;
+                        ">RUSH: 140</h6></li>
                         <li><h6 style="
-    color: #005F40;
-">DYPR: 5.0</h6></li>
+                            color: #005F40;
+                        ">DYPR: 5.0</h6></li>
                         <li><h6 style="
-    color: #005F40;
-">PASS: 197</h6></li>
+                            color: #005F40;
+                        ">PASS: 197</h6></li>
                       </ul>
                     </div>
                   </div>
@@ -5178,21 +5177,21 @@ ul.list-unstyled span {
                           SU
                         </th>
                         <th class="head-red-text text-center" scope="col" colspan="2" style="
-    background-color: #FFECBC;
-    color: #005F40;
-">
+                            background-color: #FFECBC;
+                            color: #005F40;
+                        ">
                           PF-PA
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: #FFECBC;
-    color: #005F40;
-">
+                            background-color: #FFECBC;
+                            color: #005F40;
+                        ">
                           LINE
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: #FFECBC;
-    color: #005F40;
-">
+                            background-color: #FFECBC;
+                            color: #005F40;
+                        ">
                           ROLE
                         </th>
                         <th class="head-red-text text-center" style="background-color: #FFECBC;color: #005F40;border-left: 1px solid #000000" scope="col">
@@ -5203,9 +5202,9 @@ ul.list-unstyled span {
                     <tbody>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         atChicago •
                         </th>
                         <td class="text-black-sm score">9/10</td>
@@ -5214,9 +5213,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           SITE/ FOE
                         </th>
                         <td class="text-black-sm">DATE</td>
@@ -5230,9 +5229,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         atChicago •
                         </th>
                         <td class="text-black-sm score">9/10</td>
@@ -5242,9 +5241,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         atAtlanta
                         </th>
                         <td class="text-black-sm score">9/17</td>
@@ -5255,9 +5254,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         NEW ORLEANS
                         </th>
                         <td class="text-black-sm score">9/24</td>
@@ -5266,9 +5265,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         DETROIT • T
                         </th>
                         <td class="text-black-sm score">9/28</td>
@@ -5278,9 +5277,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                         atLas Vegas M
                         </th>
                         <td class="text-black-sm score">10/9</td>
@@ -5289,9 +5288,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           OPEN DATE
                         </th>
                         <td class="text-black-sm score">10/15</td>
@@ -5302,9 +5301,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           atDenver
                         </th>
                         <td class="text-black-sm score">10/22</td>
@@ -5313,9 +5312,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           MINNESOTA •
                         </th>
                         <td class="text-black-sm score">10/29</td>
@@ -5326,9 +5325,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           LA RAMS
                         </th>
                         <td class="text-black-sm score">11/5</td>
@@ -5341,9 +5340,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           at Pittsburgh
                         </th>
                         <td class="text-black-sm score">11/12</td>
@@ -5354,9 +5353,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           LA CHARGERS
                         </th>
                         <td class="text-black-sm score">11/19</td>
@@ -5365,9 +5364,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           atDetroit • T
                         </th>
                         <td class="text-black-sm score">11/23</td>
@@ -5378,9 +5377,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           KANSAS CITY
                         </th>
                         <td class="text-black-sm score">12/3</td>
@@ -5391,9 +5390,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                          atNY Giants M
                         </th>
                         <td class="text-black-sm score">12/11</td>
@@ -5404,9 +5403,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           TAMPA BAY
                         </th>
                         <td class="text-black-sm score">12/17</td>
@@ -5417,9 +5416,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                            background-color: #005F40;
+                            color: white;
+                        ">
                           atCarolina
                         </th>
                         <td class="text-black-sm score">12/24</td>
@@ -5430,9 +5429,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                          background-color: #005F40;
+                          color: white;
+                      ">
                         atMinnesota •
                         </th>
                         <td class="text-black-sm score">12/31</td>
@@ -5443,9 +5442,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #005F40;
-    color: white;
-">
+                          background-color: #005F40;
+                          color: white;
+                      ">
                         CHICAGO •
                         </th>
                         <td class="text-black-sm score">1/7</td>
@@ -5458,9 +5457,9 @@ ul.list-unstyled span {
               </div>
               <div class="col-md-6 cardinals-col pt-4 px-0">
                 <div class="box-red-top" style="
-    background-color: #005F40;
-    color: white;
-">
+                          background-color: #005F40;
+                          color: white;
+                      ">
                   <h6>PACKERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                   <h6>HOME: 7-2 • AWAY: 5-1 • FAVS: 7-3 • DOGS: 5-1</h6>
                 </div>
@@ -5471,12 +5470,12 @@ ul.list-unstyled span {
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
-    background-color: white;
-    border: 1px solid #FFECBC;
-">
+                          background-color: white;
+                          border: 1px solid #FFECBC;
+                      ">
                       <h6 class="text-center cardinal-heading-text" style="
-    color: #005F40;
-">
+                          color: #005F40;
+                      ">
                       PACKERS Q1 TENDENCIES
                       </h6>
                     </div>
@@ -5512,12 +5511,12 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-cardinals-bottom" style="
-    background-color: white;
-    border: 1px solid #FFECBC;
-">
+                          background-color: white;
+                          border: 1px solid #FFECBC;
+                      ">
                     <h6 class="text-center cardinal-heading-text" style="
-    color: #005F40;
-">
+                          color: #005F40;
+                      ">
                     PACKERS ATS RESULTS VS ALL FOES SINCE 2019
                     </h6>
                   </div>
@@ -5584,9 +5583,9 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-bottom" style="
-    background-color: #005F40;
-    color: white;
-">
+                          background-color: #005F40;
+                          color: white;
+                      ">
                     <h6 class="heading-text-white text-center">
                     PACKERS DIVISION DATA SINCE 2019
                     </h6>
@@ -5663,37 +5662,37 @@ ul.list-unstyled span {
                     <div class="col-md-3 ps-1 pe-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-    color: #3F2876;
-">RUSH: 96</h6></li>
+                          color: #3F2876;
+                      ">RUSH: 96</h6></li>
                         <li><h6 style="
-    color: #3F2876;
-">OYPR: 4.1</h6></li>
+                          color: #3F2876;
+                      ">OYPR: 4.1</h6></li>
                         <li><h6 style="
-    color: #3F2876;
-">PASS: 264</h6></li>
+                          color: #3F2876;
+                      ">PASS: 264</h6></li>
                       </ul>
                     </div>
                     <div class="col-md-6 px-0 py-1 team-versus">
                       <h6><strong style="
-    color: #3F2876;
-">MINNESOTA VIKINGS • NFC NORTH</strong></h6>
+                          color: #3F2876;
+                      ">MINNESOTA VIKINGS • NFC NORTH</strong></h6>
                       <h6>
                         <small style="
-    color: #3F2876;
-">2022 • 13-4 | 1st • 2023 Win Total: 8.5</small>
+                          color: #3F2876;
+                      ">2022 • 13-4 | 1st • 2023 Win Total: 8.5</small>
                       </h6>
                     </div>
                     <div class="col-md-3 pe-1 ps-0 team-scoring">
                       <ul class="list-unstyled">
                         <li><h6 style="
-    color: #3F2876;
-">RUSH: 124</h6></li>
+                          color: #3F2876;
+                      ">RUSH: 124</h6></li>
                         <li><h6 style="
-    color: #3F2876;
-">DYPR: 4.5</h6></li>
+                          color: #3F2876;
+                      ">DYPR: 4.5</h6></li>
                         <li><h6 style="
-    color: #3F2876;
-">PASS: 267</h6></li>
+                          color: #3F2876;
+                      ">PASS: 267</h6></li>
                       </ul>
                     </div>
                   </div>
@@ -5715,18 +5714,18 @@ ul.list-unstyled span {
                           SU
                         </th>
                         <th class="head-red-text text-center" scope="col" colspan="2" style="
-    background-color: #F6AF25;
-">
+                          background-color: #F6AF25;
+                      ">
                           PF-PA
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: #F6AF25;
-">
+                          background-color: #F6AF25;
+                      ">
                           LINE
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: #F6AF25;
-">
+                          background-color: #F6AF25;
+                      ">
                           ROLE
                         </th>
                         <th class="head-red-text text-center" style="background-color: #F6AF25;border-left: 1px solid #000000" scope="col">
@@ -5737,9 +5736,9 @@ ul.list-unstyled span {
                     <tbody>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         TAMPA BAY
                         </th>
                         <td class="text-black-sm score">9/10</td>
@@ -5748,9 +5747,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                           SITE/ FOE
                         </th>
                         <td class="text-black-sm">DATE</td>
@@ -5764,9 +5763,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         TAMPA BAY
                         </th>
                         <td class="text-black-sm score">9/10</td>
@@ -5776,9 +5775,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atPhiladelphia T
                         </th>
                         <td class="text-black-sm score">9/14</td>
@@ -5789,9 +5788,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         LA CHARGERS
                         </th>
                         <td class="text-black-sm score">9/24</td>
@@ -5800,9 +5799,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atCarolina
                         </th>
                         <td class="text-black-sm score">10/1</td>
@@ -5812,9 +5811,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         KANSAS CITY
                         </th>
                         <td class="text-black-sm score">10/8</td>
@@ -5823,9 +5822,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atChicago •
                         </th>
                         <td class="text-black-sm score">10/15</td>
@@ -5836,9 +5835,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         SAN FRANCICOM
                         </th>
                         <td class="text-black-sm score">10/23</td>
@@ -5847,9 +5846,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atGreen Bay •
                         </th>
                         <td class="text-black-sm score">10/29</td>
@@ -5860,9 +5859,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atAtlanta
                         </th>
                         <td class="text-black-sm score">11/5</td>
@@ -5875,9 +5874,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         NEW ORLEANS
                         </th>
                         <td class="text-black-sm score">11/12</td>
@@ -5888,9 +5887,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atDenver
                         </th>
                         <td class="text-black-sm score">11/19</td>
@@ -5899,9 +5898,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         CHICAGO • M
                         </th>
                         <td class="text-black-sm score">11/27</td>
@@ -5912,9 +5911,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         OPEN DATE
                         </th>
                         <td class="text-black-sm score">12/3</td>
@@ -5925,9 +5924,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atLas Vegas
                         </th>
                         <td class="text-black-sm score">12/10</td>
@@ -5938,9 +5937,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atCincinnati S
                         </th>
                         <td class="text-black-sm score">12/16</td>
@@ -5951,9 +5950,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         DETROIT •
                         </th>
                         <td class="text-black-sm score">12/24</td>
@@ -5964,9 +5963,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight ps-2" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         GREEN BAY •
                         </th>
                         <td class="text-black-sm score">12/31</td>
@@ -5977,9 +5976,9 @@ ul.list-unstyled span {
                       </tr>
                       <tr class="divider-bottom">
                         <th class="text-grey-highlight-up ps-3" scope="row" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                         atDetroit •
                         </th>
                         <td class="text-black-sm score">1/7</td>
@@ -5992,9 +5991,9 @@ ul.list-unstyled span {
               </div>
               <div class="col-md-6 cardinals-col col-sm-12 pt-4 px-0">
                 <div class="box-red-top" style="
-    background-color: #3F2876;
-    color: white;
-">
+                          background-color: #3F2876;
+                          color: white;
+                      ">
                   <h6>VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
                   <h6>HOME: 5-3 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 4-4</h6>
                 </div>
@@ -6005,12 +6004,12 @@ ul.list-unstyled span {
                   </div>
                   <div class="col-md-8 pb-4 team-game-tendencies">
                     <div class="box-red-cardinals-top" style="
-    border: 1px solid #3F2876;
-    background-color: white;
-">
+                          border: 1px solid #3F2876;
+                          background-color: white;
+                      ">
                       <h6 class="text-center cardinal-heading-text" style="
-    color: #3F2876;
-">
+                          color: #3F2876;
+                      ">
                       VIKINGS Q1 TENDENCIES
                       </h6>
                     </div>
@@ -6046,12 +6045,12 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-cardinals-bottom" style="
-    border: 1px solid #3F2876;
-    background-color: white;
-">
+                              border: 1px solid #3F2876;
+                              background-color: white;
+                          ">
                     <h6 class="text-center cardinal-heading-text" style="
-    color: #3F2876;
-">
+                              color: #3F2876;
+                          ">
                     VIKINGS ATS RESULTS VS ALL FOES SINCE 2019
                     </h6>
                   </div>
@@ -6118,9 +6117,9 @@ ul.list-unstyled span {
                     </div>
                   </div>
                   <div class="box-red-bottom" style="
-    background-color: #3F2876;
-    color: white;
-">
+                              background-color: #3F2876;
+                              color: white;
+                          ">
                     <h6 class="heading-text-white text-center">
                     VIKINGS DIVISION DATA SINCE 2019
                     </h6>
@@ -6201,8 +6200,8 @@ ul.list-unstyled span {
             <div class="row">
               <div class="col-md-6 cardinals-table pt-4 px-1">
                 <div class="box-grey-top" style="
-    border: 1px solid #000000;
-">
+                              border: 1px solid #000000;
+                          ">
                   <div class="row">
                     <div class="col-md-3 ps-1 pe-0 team-scoring">
                       <ul class="list-unstyled">
@@ -6243,18 +6242,18 @@ ul.list-unstyled span {
                           SU
                         </th>
                         <th class="head-red-text text-center" scope="col" colspan="2" style="
-    background-color: black;
-">
+                              background-color: black;
+                          ">
                           PF-PA
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: black;
-">
+                              background-color: black;
+                          ">
                           LINE
                         </th>
                         <th class="head-red-text text-center" scope="col" style="
-    background-color: black;
-">
+                              background-color: black;
+                          ">
                           ROLE
                         </th>
                         <th class="head-red-text text-center" style="background-color: black;border-left: 1px solid #000000" scope="col">

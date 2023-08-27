@@ -1,0 +1,474 @@
+<style>
+    .border-light-orange-with-dark-color-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #000;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-light-orange-with-dark-color-outline-header h6 { 
+        font-size: 10px;
+        color: #000;
+        font-weight: 800;
+    }
+
+    .border-light-orange-with-dark-color-outline-header small { 
+        font-size: 80% !important;
+    }
+
+    .light-orange-with-dark-color-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .light-orange-with-dark-color-table table { 
+        margin-top: 0.25rem;
+        border: 2px solid #000000;
+    }
+
+    .light-orange-with-dark-color-table thead tr { 
+        background-color: #000;
+        border-bottom: 1px solid #000;
+        color: white;
+    }
+
+    .light-orange-with-dark-color-table table tbody tr .first-column {
+        padding: 3px;
+        background-color: #F04E23;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .light-orange-with-dark-color-table table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .light-orange-with-dark-color-table table tbody tr td {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 8px !important;
+    }
+
+    .border-light-orange-with-dark-color-solid-header { 
+        background-color: #F04E23;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .light-orange-with-dark-color-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-light-orange-with-dark-color-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-light-orange-with-dark-color-wrapper .outline-tendencies {
+        background-color: transparent;
+        border: 2px solid  #F04E23;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-light-orange-with-dark-color-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #000;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-light-orange-with-dark-color-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+    .tendecies-light-orange-with-dark-color-wrapper-table-between-border { 
+        border-right: 1px solid #000;
+        /* padding-inline: .5rem; */
+    }
+
+    .tendecies-light-orange-with-dark-color-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-light-orange-with-dark-color-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-light-orange-with-dark-color-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-light-orange-with-dark-color-solid-header-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-light-orange-with-dark-color-solid-header-between div {
+        padding-inline: 5px;
+    } 
+
+    .border-light-orange-with-dark-color-solid-header-between-white {
+        border-right: 1px solid #fff;
+        /* padding-right: 3rem; */
+    } 
+
+    .border-light-orange-with-dark-color-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-light-orange-with-dark-color-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+</style>
+
+<!--light-orange-with-dark-color TABLE OUTLINE COLOR-->
+<div class="light-orange-with-dark-color-table">
+    <div class="border-light-orange-with-dark-color-outline-header">
+        <div>
+            <h6>RUSH: 96</h6>
+            <h6>OYPR: 3.9</h6>
+            <h6>PASS: 258</h6>
+        </div>
+
+        <div>
+            <h6>CINCINNATI BENGALS • AFC NORTH</h6>
+            <small>2022 • 12-4 | 1st • Win Total: 11.5</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 104</h6>
+            <h6>DYPR: 4.1</h6>
+            <h6>PASS: 234</h6>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA ROLE</th>
+                <th>ROLE</th>
+                <th>OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td class="first-column">@Cleveland •</td>
+                <td>9/10</td>
+            </tr>
+            <tr>
+                <td class="first-column">SITE/ FOE</td>
+                <td>DATE</td>
+                <td colspan="2">ATS SERIES</td>
+                
+                <td colspan="2">GAME NO. MRT</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cleveland •</td>
+                <td>9/10</td>
+                <td colspan="2">5-2 L7</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">BALTIMORE •</td>
+                <td>9/17</td>
+                <td colspan="2">3-1-1 L5</td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS M</td>
+                <td>9/25</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">4-0 ATS Game 3</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee</td>
+                <td>10/1</td>
+                <td colspan="2">5-0 L5 / 3-0 A</td>
+                <td colspan="2">6-2 ATS Game 4</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Arizona</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">SEATTLE</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2">4-0 ATS Game 6</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/22</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">5-1 Ou Game 7</td>
+            </tr>
+            <tr>
+                <td class="first-column">@San Francisco</td>
+                <td>10/29</td>
+                <td colspan="2"></td>
+                <td colspan="2">1-6 ATS Game 8</td>
+            </tr>
+            <tr>
+                <td class="first-column">BUFFALO</td>
+                <td>11/5</td>
+                <td colspan="2">3-0 L3</td>
+                
+                <td colspan="2">6-1 Ou Game 9</td>
+
+            </tr>
+            <tr>
+                <td class="first-column">HOUSTON •</td>
+                <td>11/12</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">5-1 ATS Game 10</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Baltimore • T</td>
+                <td>11/16</td>
+                <td colspan="2">^3-1-1 L5</td>
+                
+                <td colspan="2">4-1 ATS Game 11</td>
+            </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH •</td>
+                <td>11/26</td>
+                <td colspan="2">4-1 L5</td>
+                <td colspan="2">1-4 oU Game 12</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Jacksonville M</td>
+                <td>12/4</td>
+                <td colspan="2">1-3 L4</td>
+                <td colspan="2">1-5 oU Game 13</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td>12/10</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2">4-1 ATS Game 14</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA S</td>
+                <td>12/16</td>
+                <td colspan="2"></td>
+                <td colspan="2">12-1 ATS Game 15</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Pittsburgh • S</td>
+                <td>12/23</td>
+                <td colspan="2">^4-1 L5</td>
+                <td colspan="2">5-1 ATS Game</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Kansas City</td>
+                <td>12/31</td>
+                <td colspan="2">3-1 L4</td>
+                <td colspan="2">0-2 ATS Game 17</td>
+            </tr>
+            <tr>
+                <td class="first-column">CLEVELAND •</td>
+                <td>1/7</td>
+                <td colspan="2">^5-2 L7</td>
+                <td colspan="2"></td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<!--### light-orange-with-dark-color TABLE SOLID COLOR-->
+<div class="light-orange-with-dark-color-solid-table">
+    <div class="border-light-orange-with-dark-color-solid-header">
+        <h6>BENGALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6>HOME: 3-3 • AWAY: 6-3 • FAVS: 6-3 • DOGS: 3-3</h6>
+    </div>
+
+    <div class="tendencies-light-orange-with-dark-color-wrapper">
+        <div>
+            <img src="{{ asset('img/helmets/CINCINNATI BENGALS.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>BENGALS Q1 TENDENCIES</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>6-1 Game One A vs rvng</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>16-4 vs LY < 8-Win foe</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-5 RF’s vs div</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>10-4 Ou favs 1st BB div</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-light-orange-with-dark-color-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>BENGALS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-light-orange-with-dark-color-wrapper-table-between">
+        <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>17-3</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>8-5</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>9-8</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>H Conf</h6>
+                <h6>13-8</h6>
+            </div>
+        </div>
+        <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>24-12</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>7-4</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>17-8</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>A Conf</h6>
+                <h6>19-9</h6>
+            </div>
+        </div>
+        <div class="">
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>Hm off Away</h6>
+                <h6>11-8</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>5-2</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>Aw off Home</h6>
+                <h6>13-8</h6>
+            </div>
+            <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>9-4</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-light-orange-with-dark-color-solid-header">
+        <h6>BENGALS DIVISION DATA SINCE 2019</h6>
+        
+
+        <div class="border-light-orange-with-dark-color-solid-header-between mt-2">
+            <div class="border-light-orange-with-dark-color-solid-header-between-white">
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>H Favs</h6>
+                    <h6>3-3</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>H Dogs</h6>
+                    <h6>3-2</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>H vRvg</h6>
+                    <h6>4-3</h6>
+                </div>
+            </div>
+            <div class="border-light-orange-with-dark-color-solid-header-between-white">
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>A Favs</h6>
+                    <h6>1-1</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>A Dogs</h6>
+                    <h6>6-4</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>A wRvg1</h6>
+                    <h6>4-5</h6>
+                </div>
+            </div>
+            <div class="">
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>Before Div</h6>
+                    <h6>16-6</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>2nd BB Div</h6>
+                    <h6>0-1</h6>
+                </div>
+                <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
+                    <h6>After Div</h6>
+                    <h6>14-9</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
