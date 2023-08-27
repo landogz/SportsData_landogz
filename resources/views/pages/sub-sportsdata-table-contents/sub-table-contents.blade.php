@@ -201,7 +201,7 @@
                         <a href="#schedule"> <h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#overtime">   <h6>NFL Overtime Chart</h6>
+                        <a href="#overtime">   <h6>NFL Overtime Chart</h6></a>
                     </div>
                 </div>
             </div>
