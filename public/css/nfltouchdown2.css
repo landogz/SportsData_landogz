@@ -468,6 +468,19 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        .bulk-various-color-table-wrapper table thead th {
+            white-space: unset !important;
+        }
+
+        .bulk-various-color-table-wrapper table {
+            width: 90% !important;
+            margin-inline: auto;
+        }
+        
+        .container-max-width-custom {
+            padding-inline: 0 !important;
+        }
+
         .blue-table {
             grid-area: 2;
         }
