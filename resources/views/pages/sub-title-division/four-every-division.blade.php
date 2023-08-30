@@ -115,7 +115,7 @@
                 
             </div>
 
-            <h3>NFC WEST DIVISION</h3>
+            <h3>NFC West Division</h3>
 
             <div class="text-center">
                 <h6>

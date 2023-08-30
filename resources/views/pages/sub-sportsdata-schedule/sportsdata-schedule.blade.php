@@ -29,6 +29,14 @@
         padding: 0rem 3rem 0rem 3rem;
         margin: 1rem 0rem 1rem 0rem;
     }
+
+    @media only screen and (max-width: 767px){
+      .row.align-items-center {
+        align-items: center !important;
+      }
+    }
+
+    
 </style>
 
 
@@ -1354,7 +1362,7 @@ padding: 0px;
         </div>
       </div>
 
-      <div class="row">
+      <div class="row align-items-center">
         <div class="col-md-5">
           <div class="box-lightblue-col-top aft">
             <ul class="list-unstyled">
@@ -1363,7 +1371,7 @@ padding: 0px;
             </ul>
           </div>
 
-            <div class="row">
+            <div class="row align-items-center">
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
@@ -1398,7 +1406,7 @@ padding: 0px;
               </div>
             </div>
 
-            <div class="row">
+            <div class="row align-items-center">
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">

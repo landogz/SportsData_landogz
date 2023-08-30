@@ -115,11 +115,11 @@
                 
             </div>
 
-            <h3>AFC SOUTH DIVISION</h3>
+            <h3>AFC South Division</h3>
 
             <div class="text-center">
                 <h6>
-                    Division<br>Rank 8
+                    Rank 8
                 </h6>
             </div>
         </div>

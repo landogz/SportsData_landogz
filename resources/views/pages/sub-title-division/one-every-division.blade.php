@@ -115,11 +115,11 @@
                 
             </div>
 
-            <h3>NFC EAST DIVISION</h3>
+            <h3>NFC East Division</h3>
 
             <div class="text-center">
                 <h6>
-                    Division<br>Rank 2
+                    Rank 2
                 </h6>
             </div>
         </div>

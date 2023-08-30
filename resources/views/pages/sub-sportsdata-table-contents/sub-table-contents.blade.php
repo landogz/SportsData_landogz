@@ -29,7 +29,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row align-items-center">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-hr-line mt-2">
                         <div class="box-lightblue-small mt-2">
@@ -58,7 +58,7 @@
                       <div class="border-line2-wide"></div>
                   </div>
                 </div>
-                <div class="row">
+                <div class="row align-items-center">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-lightblue-small mt-3">
                           <ul class="list-unstyled">
@@ -85,7 +85,7 @@
                   </div>
                 </div>
 
-                <div class="row">
+                <div class="row align-items-center">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-lightblue-small mt-4">
                         <ul class="list-unstyled">

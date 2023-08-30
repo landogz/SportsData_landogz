@@ -115,11 +115,11 @@
                 
             </div>
 
-            <h3>AFC WEST DIVISION</h3>
+            <h3>AFC West Division</h3>
 
             <div class="text-center">
                 <h6>
-                    Division<br>Rank 3
+                    Rank 3
                 </h6>
             </div>
         </div>

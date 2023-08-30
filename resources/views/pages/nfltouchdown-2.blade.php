@@ -5,7 +5,8 @@
     .sports-data-header {
         background-image: url('{{ asset("img/helmets/backgroundWithLogo.png") }}');
         background-position: center;
-        background-size: cover;
+        background-size: contain;
+        background-repeat: no-repeat;
         padding: 3.5rem 0;
     }
 
@@ -29,6 +30,13 @@
         
     }
 
+    @media only screen and (min-width: 768px) and (max-width: 992px){
+        .sports-data-header {
+            padding-top: 14px;
+            font-size: 17px !important;
+        }
+    }
+
     @media only screen and (min-width: 768px) and (max-width: 1236px){
         .every-division-wrapper {
             grid-template-columns: 1fr !important;
@@ -36,6 +44,27 @@
         
         .every-division-column-middle {
             padding: 5rem 0 !important;
+        }
+    }
+
+    @media only screen and (max-width: 425px) {
+        .sports-data-header h2{
+            padding-top: 10px ;
+            font-size: 14px !important;
+        }
+    }
+
+    @media only screen and (min-width: 426px) and (max-width: 767px) {
+        .sports-data-header h2{
+            padding-top: 16px;
+            font-size: 18px;
+        }
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 992px) {
+        .sports-data-header h2{
+            padding-top: 57px;
+            font-size: 18px;
         }
     }
 
@@ -51,6 +80,23 @@
 
         .every-division-column-middle {
             padding: 1rem 0 !important;
+        }
+
+        .every-division-column-left, .every-division-column-right {
+            padding: 0 0 !important;
+        }
+
+        .every-division-column-left h6, .every-division-column-right h6{
+            font-size: 10px !important;
+        }
+
+        .every-division-wrapper {
+            gap: 5px !important;
+        }
+
+        .custom-control {
+            padding-left: 1rem !important;
+            margin-right: 0 !important;
         }
     }
 </style>

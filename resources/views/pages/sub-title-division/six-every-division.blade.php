@@ -115,11 +115,11 @@
                 
             </div>
 
-            <h3>AFC NORTH DIVISION</h3>
+            <h3>AFC North Division</h3>
 
             <div class="text-center">
                 <h6>
-                    Division<br>Rank 1
+                    Rank 1
                 </h6>
             </div>
         </div>
