@@ -36,7 +36,7 @@
 
     .pure-orange-with-dark-color-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #F04E23;
+        background-color: #F26522;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -54,7 +54,7 @@
     }
 
     .border-pure-orange-with-dark-color-solid-header { 
-        background-color: #F04E23;
+        background-color: #F26522;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -84,7 +84,7 @@
     .tendencies-pure-orange-with-dark-color-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #F04E23;
+        color: #F26522;
         font-weight: 800;
     }
 

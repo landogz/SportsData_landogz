@@ -164,7 +164,7 @@
         </div>
 
         <div>
-            <h6>JACKSONVILLE JAGUARS • AFC EAST</h6>
+            <h6>JACKSONVILLE JAGUARS • AFC SOUTH</h6>
             <small>2022 • 9-8 | 1st • 2023 Win Total: 9.5</small>
         </div>
 

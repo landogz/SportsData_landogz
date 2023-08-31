@@ -38,7 +38,7 @@
         padding: 3px;
         background-color: #00143F;
         border-bottom: 1px solid #AFBFCE;
-        color: white;
+        color: white !important;
     }
 
     .pure-dark-purple-with-crimson-red-table table tbody tr {
@@ -164,7 +164,7 @@
         </div>
 
         <div>
-            <h6>Houston Texans • AFC South</h6>
+            <h6>HOUSTON TEXANS • AFC SOUTH</h6>
             <small>2022 • 7-10 | 4th • Win Total: 8.5</small>
         </div>
 

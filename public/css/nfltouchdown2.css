@@ -481,7 +481,7 @@
             padding-inline: 0 !important;
         }
 
-        .blue-table {
+        /* .blue-table {
             grid-area: 2;
         }
 
@@ -498,19 +498,19 @@
         }
 
         .orange-violet-table{
-            grid-area: 10;
+            grid-area: 11;
         }
 
         .sky-blue-table {
-            grid-area: 12;
+            grid-area: 13;
         }
 
         .green-yellow-table {
-            grid-area: 14;
+            grid-area: 15;
         }
 
         .purple-yellow-table {
-            grid-area: 16;
+            grid-area: 17;
         }
 
         .red-black-table {
@@ -603,7 +603,7 @@
 
         .sportsdata, .sportsdata-subtitle {
             text-align: center;
-        }
+        } */
     }
 
     @media only screen and (max-width: 1439px) {

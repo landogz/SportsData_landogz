@@ -164,7 +164,7 @@
         </div>
 
         <div>
-            <h6>Pittsburgh Steelers • AFC NORTH</h6>
+            <h6>PITTSBURGH STEELERS • AFC NORTH</h6>
             <small>2022 • 7-10 | 4th • Win Total: 8.5</small>
         </div>
 

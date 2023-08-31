@@ -201,13 +201,13 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@LA Rams •</td>
+                <td class="first-column">@Pittsburgh •</td>
                 <td>9/10</td>
                 <td colspan="2"></td>
                 <td colspan="2">1-8 oU Game 1</td>
             </tr>
             <tr>
-                <td class="first-column">@Pittsburgh •</td>
+                <td class="first-column">@LA Rams •</td>
                 <td>9/17</td>
                 <td colspan="2">7-0 L7 / 9-2 A</td>
                 <td colspan="2">4-0 ATS Game 2</td>

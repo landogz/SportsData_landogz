@@ -36,7 +36,7 @@
 
     .crimson-dark-bluey-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #9F792C;
+        background-color: #002A5C;
         border-bottom: 1px solid #002A5C;
         color: white;
     }

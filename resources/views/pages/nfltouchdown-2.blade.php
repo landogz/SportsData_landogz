@@ -98,7 +98,11 @@
             padding-left: 1rem !important;
             margin-right: 0 !important;
         }
+         .bulk-various-color-table-wrapper table tr .first-column {
+            color: white !important;
+        }
     }
+    
 </style>
 
 <!-- breadcrumb begin -->

@@ -38,7 +38,7 @@
         padding: 3px;
         background-color: transparent;
         border-bottom: 1px solid #AFBFCE;
-        color: #00427E;
+        color: #00427E !important;
     }
 
     .pure-slight-blue-with-slight-grey-table table tbody tr {
