@@ -107,8 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    
-
+ 
     .tendecies-blue-light-gray-with-darker-wrapper-table-between div {
         padding-inline: 5px;
     }

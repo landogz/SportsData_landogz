@@ -386,7 +386,12 @@
     .tendecies-blue-wrapper-table-between div{
         padding-inline: 5px;
     }
-
+    
+    @media only screen and (max-width: 600px) {
+        .tendecies-blue-wrapper-table-between div{
+            padding-inline: 2px;
+        }
+      }
     /* .tendecies-blue-wrapper-table-between-border { 
         border-right: 1px solid #000;
         padding-inline: .5rem;
