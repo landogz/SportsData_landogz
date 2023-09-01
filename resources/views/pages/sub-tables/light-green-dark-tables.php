@@ -107,10 +107,7 @@
                 margin: 0.5rem 0 1rem;
             }
 
-            .tendecies-light-green-dark-blue-wrapper-table-between-border { 
-                border-right: 1px solid #000;
-                /* padding-inline: .5rem; */
-            }
+          
 
             .tendecies-light-green-dark-blue-wrapper-table-between div {
                 padding-inline: 5px;
@@ -137,10 +134,7 @@
                 padding-inline: 5px;
             } 
 
-            .border-light-green-dark-blue-solid-header-between-white {
-                border-right: 1px solid #fff;
-                /* padding-right: 3rem; */
-            } 
+          
 
             .border-light-green-dark-blue-solid-header-between-white-inside {
                 display: flex;
@@ -324,8 +318,8 @@
         <!--### light-green-dark TABLE SOLID COLOR-->
         <div class="light-green-dark-blue-solid-table">
             <div class="border-light-green-dark-blue-solid-header">
-                <h6>SEAHWAKS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-                <h6>HOME: 3-4 • AWAY: 7-2 • FAVS: 5-5 • DOGS: 5-1</h6>
+                <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+                <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-2 • FAVS: 5-5 • DOGS: 5-1</h6>
             </div>
 
             <div class="tendencies-light-green-dark-blue-wrapper">
@@ -384,6 +378,7 @@
                         <h6>11-14</h6>
                     </div>
                 </div>
+                <div class="vr-custom-for-table"></div>
                 <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
                     <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                         <h6>Away</h6>
@@ -402,6 +397,7 @@
                         <h6>9-15</h6>
                     </div>
                 </div>
+                <div class="vr-custom-for-table"></div>
                 <div class="">
                     <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                         <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                             <h6>3-3</h6>
                         </div>
                     </div>
+                    <div class="vr-custom-for-table"></div>
                     <div class="border-light-green-dark-blue-solid-header-between-white">
                         <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                             <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                             <h6>4-5</h6>
                         </div>
                         <div class="border-light-green-dark-blue-solid-header-between-white-inside">
-                            <h6>A wRvg1</h6>
+                            <h6>A wRvg</h6>
                             <h6>2-5</h6>
                         </div>
                     </div>
+                    <div class="vr-custom-for-table"></div>
                     <div class="">
                         <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                             <h6>Before Div</h6>

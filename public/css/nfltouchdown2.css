@@ -42,6 +42,8 @@
         font-weight: 700;
     }
 
+    
+
     .box-lightblue-top {
         border: 1px solid #A3B1C4;
         border-radius: 15px;
@@ -113,9 +115,13 @@
 
     .bulk-various-color-table-wrapper .img-fluid {
         max-width: 100%;
-        height: 180px;
+        height: 174px;
         object-fit: contain;
         width: 145px;
+    }
+
+    .outline-tendencies {
+        margin-bottom: 1rem;
     }
 
     .bulk-various-color-table-wrapper th {
@@ -381,14 +387,15 @@
         padding-inline: 5px;
     }
 
-    .tendecies-blue-wrapper-table-between-border { 
+    /* .tendecies-blue-wrapper-table-between-border { 
         border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+        padding-inline: .5rem;
+    } */
 
     .tendecies-blue-wrapper-table-between-inside { 
         display: flex;
         gap: 10px;
+        justify-content: space-between;
     }
 
     .tendecies-blue-wrapper-table-between-inside h6 {
@@ -396,6 +403,8 @@
         font-weight: 800;
         text-align: left;
     }
+
+
 
     .border-blue-solid-header-between { 
         display: flex;
@@ -407,20 +416,38 @@
         padding-inline: 5px;
     } 
 
-    .border-blue-solid-header-between-white {
+    /* .border-blue-solid-header-between-white {
         border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+        padding-right: 3rem;
+    }  */
 
     .border-blue-solid-header-between-white-inside {
         display: flex;
         gap: 10px;
+        justify-content: space-between;
     }
     
     .border-blue-solid-header-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
         color: white;
+    }
+
+    .border-blue-solid-header-between, .border-red-solid-header-between, .border-dark-light-green-solid-header-between, .border-red-yellow-solid-header-between, .border-orange-violet-solid-header-between, .border-sky-blue-solid-header-between, .border-green-yellow-solid-header-between, .border-purple-yellow-solid-header-between, .border-red-black-solid-header-between, .border-sky-blue-black-solid-header-between, .border-gold-black-solid-header-between, .border-red-brown-solid-header-between, .border-light-gold-red-solid-header-between, .border-light-blue-yellow-solid-header-between, .border-dark-red-light-brown-solid-header-between, .border-light-green-dark-blue-solid-header-between, .border-light-red-light-blue-solid-header-between, .border-light-blue-orange-blue-green-solid-header-between, .border-dark-blue-light-red-solid-header-between, .border-medium-green-solid-header-between, 
+    .border-medium-green-solid-header-between,
+    .border-light-brown-light-purple-solid-header-between,
+    .border-light-orange-with-dark-color-solid-header-between,
+    .border-pure-orange-with-dark-color-solid-header-between,
+    .border-pure-yellow-with-black-color-solid-header-between,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between,
+    .border-golden-with-blue-green-black-solid-header-between,
+    .border-crimson-dark-bluey-solid-header-between,
+    .border-crimson-orange-with-darky-blue-solid-header-between,
+    .border-crimson-yellow-crimson-red-solid-header-between,
+    .border-blue-light-gray-with-darker-solid-header-between,
+    .border-yellow-orange-with-blueish-solid-header-between{
+        justify-content: space-between !important;
     }
 
     @media only screen and (max-width: 1439px) { 
@@ -481,138 +508,156 @@
             padding-inline: 0 !important;
         }
 
-        /* .blue-table {
-            grid-area: 2;
+        .blue-table {
+            grid-area: 3;
         }
 
         .red-table {
-            grid-area: 4;
+            grid-area: 5;
         }
 
         .dark-light-green-table {
-            grid-area: 6;
+            grid-area: 7;
         }
 
         .red-yellow-table {
-            grid-area: 8;
+            grid-area: 9;
         }
 
         .orange-violet-table{
-            grid-area: 11;
+            grid-area: 12;
         }
 
         .sky-blue-table {
-            grid-area: 13;
+            grid-area: 14;
         }
 
         .green-yellow-table {
-            grid-area: 15;
+            grid-area: 16;
         }
 
         .purple-yellow-table {
-            grid-area: 17;
-        }
-
-        .red-black-table {
             grid-area: 18;
         }
 
+        .red-black-table {
+            grid-area: 21;
+        }
+
         .sky-blue-black-table {
-            grid-area: 20;
+            grid-area: 23;
         }
 
         .gold-black-table {
-            grid-area: 22;
+            grid-area: 25;
         }
 
         .red-brown-table {
-            grid-area: 24;
+            grid-area: 27;
         }
 
         .light-gold-red-table {
-            grid-area: 26;
-        }
-
-        .light-blue-yellow-table {
-            grid-area: 28;
-        }
-
-        .dark-red-light-brown-table {
             grid-area: 30;
         }
 
-        .light-green-dark-blue-table {
+        .light-blue-yellow-table {
             grid-area: 32;
         }
 
-        .light-red-light-blue-table {
+        .dark-red-light-brown-table {
             grid-area: 34;
         }
 
-        .light-blue-orange-blue-green-table {
+        .light-green-dark-blue-table {
             grid-area: 36;
         }
 
+        .light-red-light-blue-table {
+            grid-area: 39;
+        }
+
+        .light-blue-orange-blue-green-table {
+            grid-area: 41;
+        }
+
         .dark-blue-light-red-table {
-            grid-area: 38;
+            grid-area: 43;
         }
 
         .medium-green-table {
-            grid-area: 40;
+            grid-area: 45;
         }
 
         .light-brown-light-purple-table {
-            grid-area: 42;
-        }
-
-        .light-orange-with-dark-color-table {
-            grid-area: 44;
-        }
-
-        .pure-orange-with-dark-color-table {
-            grid-area: 46;
-        }
-
-        .pure-yellow-with-black-color-table {
             grid-area: 48;
         }
 
-        .pure-dark-purple-with-crimson-red-table {
+        .light-orange-with-dark-color-table {
             grid-area: 50;
         }
 
-        .pure-slight-blue-with-slight-grey-table {
+        .pure-orange-with-dark-color-table {
             grid-area: 52;
         }
 
-        .golden-with-blue-green-black-table {
+        .pure-yellow-with-black-color-table {
             grid-area: 54;
         }
 
+        .pure-dark-purple-with-crimson-red-table {
+            grid-area: 57;
+        }
+
+        .pure-slight-blue-with-slight-grey-table {
+            grid-area: 59;
+        }
+
+        .golden-with-blue-green-black-table {
+            grid-area: 61;
+        }
+
         .crimson-dark-bluey-table {
-            grid-area: 56;
+            grid-area: 63;
         }
 
         .crimson-orange-with-darky-blue-table {
-            grid-area: 58;
+            grid-area: 66;
         }
 
         .crimson-yellow-crimson-red-table {
-            grid-area: 60;
+            grid-area: 68;
+        }
+
+
+        .blue-light-gray-with-darker-table {
+            grid-area: 70;
+        }
+
+        .yellow-orange-with-blueish-table {
+            grid-area: 72;
         }
 
         .sportsdata, .sportsdata-subtitle {
             text-align: center;
-        } */
+        }
     }
 
     @media only screen and (max-width: 1439px) {
         .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
         .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
-            justify-content: space-evenly !important;
+            justify-content: space-between !important;
         }
     }
 
+    @media only screen and (max-width: 767px) {
+        .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
+        .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
+            justify-content: space-between !important;
+            padding-inline: .5rem;
+        }
+
+        
+    }
 
     @media only screen and (max-width: 425px) {
         .custom-gap-division {
@@ -626,4 +671,39 @@
         .every-division-column-middle {
             background-size: contain !important;
         }
+    }
+
+    .tendecies-blue-wrapper-table-between,
+    .tendecies-dark-light-green-wrapper-table-between,
+    .tendecies-red-yellow-wrapper-table-between,
+    .tendecies-orange-violet-wrapper-table-between,
+    .tendecies-sky-blue-wrapper-table-between,
+    .tendecies-green-yellow-wrapper-table-between,
+    .tendecies-purple-yellow-wrapper-table-between,
+    .tendecies-red-black-wrapper-table-between,
+    .tendecies-sky-blue-black-wrapper-table-between,
+    .tendecies-gold-black-wrapper-table-between,
+    .tendecies-red-brown-wrapper-table-between,
+    .tendecies-light-gold-red-wrapper-table-between,
+    .tendecies-light-blue-yellow-wrapper-table-between,
+    .tendecies-dark-red-light-brown-wrapper-table-between,
+    .tendecies-light-green-dark-blue-wrapper-table-between,
+    .tendecies-light-red-light-blue-wrapper-table-between,
+    .tendecies-light-blue-orange-blue-green-wrapper-table-between,
+    .tendecies-dark-blue-light-red-wrapper-table-between,
+    .tendecies-medium-green-wrapper-table-between,
+    .tendecies-light-brown-light-purple-wrapper-table-between,
+    .tendecies-light-orange-with-dark-color-wrapper-table-between,
+    .tendecies-pure-orange-with-dark-color-wrapper-table-between,
+    .tendecies-pure-yellow-with-black-color-wrapper-table-between,
+    .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between,
+    .tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between,
+    .tendecies-golden-with-blue-green-black-wrapper-table-between,
+    .tendecies-crimson-dark-bluey-wrapper-table-between,
+    .tendecies-crimson-orange-with-darky-blue-wrapper-table-between,
+    .tendecies-crimson-yellow-crimson-red-wrapper-table-between,
+    .tendecies-blue-light-gray-with-darker-wrapper-table-between,
+    .tendecies-yellow-orange-with-blueish-wrapper-table-between,
+    .tendecies-red-wrapper-table-between {
+        justify-content: space-between !important;
     }

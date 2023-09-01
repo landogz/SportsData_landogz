@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-pure-yellow-with-black-color-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+   
 
     .tendecies-pure-yellow-with-black-color-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-pure-yellow-with-black-color-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-pure-yellow-with-black-color-solid-header-between-white-inside {
         display: flex;
@@ -158,20 +152,20 @@
 <div class="pure-yellow-with-black-color-table">
     <div class="border-pure-yellow-with-black-color-outline-header">
         <div>
-            <h6>RUSH: 147</h6>
-            <h6>OYPR: 4.7</h6>
-            <h6>PASS: 202</h6>
+            <h6>RUSH: 122</h6>
+            <h6>OYPR: 4.1</h6>
+            <h6>PASS: 201</h6>
         </div>
 
         <div>
             <h6>PITTSBURGH STEELERS • AFC NORTH</h6>
-            <small>2022 • 7-10 | 4th • Win Total: 8.5</small>
+            <small>2022 • 9-8  | 3rd • Win Total: 8.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 135</h6>
-            <h6>DYPR: 4.7</h6>
-            <h6>PASS: 196</h6>
+            <h6>RUSH: 108</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 222</h6>
         </div>
     </div>
 
@@ -324,8 +318,8 @@
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6>STEELERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-5 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -384,6 +378,7 @@
                 <h6>13-10</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +397,7 @@
                 <h6>13-11</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                     <h6>2-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                     <h6>6-3</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>4-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>

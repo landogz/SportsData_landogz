@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-crimson-dark-bluey-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+  
 
     .tendecies-crimson-dark-bluey-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-crimson-dark-bluey-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+    
 
     .border-crimson-dark-bluey-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +318,8 @@
 <!--### crimson-dark-bluey TABLE SOLID COLOR-->
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
-        <h6>TITANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-4 • AWAY: 4-5 • FAVS: 1-8 • DOGS: 6-1</h6>
+        <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-5 • FAVS: 1-8 • DOGS: 6-1</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -384,6 +378,7 @@
                 <h6>12-13</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +397,7 @@
                 <h6>15-11</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                     <h6>1-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-crimson-dark-bluey-solid-header-between-white">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                     <h6>4-0</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>4-1</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>Before Div</h6>

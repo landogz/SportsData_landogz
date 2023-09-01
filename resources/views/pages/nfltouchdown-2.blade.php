@@ -22,6 +22,99 @@
         background-position: center;
     }
 
+    .vr-custom-for-table {
+        border-right: 1px solid;
+    }
+
+    .tendecies-red-wrapper-table-between-inside,
+    .border-red-solid-header-between-white-inside,
+    .tendecies-blue-wrapper-table-between-inside,
+    .tendecies-dark-light-green-wrapper-table-between-inside,
+    .border-dark-light-green-solid-header-between-white-inside,
+    .tendecies-red-yellow-wrapper-table-between-inside,
+    .border-red-yellow-solid-header-between-white-inside,
+    .tendecies-orange-violet-wrapper-table-between-inside,
+    .border-orange-violet-solid-header-between-white-inside,
+    .tendecies-sky-blue-wrapper-table-between-inside,
+    .border-sky-blue-solid-header-between-white-inside,
+    .tendecies-green-yellow-wrapper-table-between-inside,
+    .border-green-yellow-solid-header-between-white-inside,
+    .tendecies-purple-yellow-wrapper-table-between-inside,
+    .border-purple-yellow-solid-header-between-white-inside,
+    .tendecies-red-black-wrapper-table-between-inside,
+    .border-red-black-solid-header-between-white-inside,
+    .tendecies-sky-blue-black-wrapper-table-between-inside,
+    .border-sky-blue-black-solid-header-between-white-inside,
+    .tendecies-gold-black-wrapper-table-between-inside,
+    .border-gold-black-solid-header-between-white-inside,
+    .tendecies-red-brown-wrapper-table-between-inside,
+    .border-red-brown-solid-header-between-white-inside,
+    .tendecies-light-gold-red-wrapper-table-between-inside,
+    .border-light-gold-red-solid-header-between-white-inside,
+    .tendecies-light-blue-yellow-wrapper-table-between-inside,
+    .border-light-blue-yellow-solid-header-between-white-inside,
+    .tendecies-dark-red-light-brown-wrapper-table-between-inside,
+    .border-dark-red-light-brown-solid-header-between-white-inside,
+    .tendecies-light-green-dark-blue-wrapper-table-between-inside,
+    .border-light-green-dark-blue-solid-header-between-white-inside,
+    .tendecies-light-red-light-blue-wrapper-table-between-inside,
+    .border-light-red-light-blue-solid-header-between-white-inside,
+    .tendecies-light-blue-orange-blue-green-wrapper-table-between-inside,
+    .border-light-blue-orange-blue-green-solid-header-between-white-inside,
+    .tendecies-dark-blue-light-red-wrapper-table-between-inside,
+    .border-dark-blue-light-red-solid-header-between-white-inside,
+    .tendecies-medium-green-wrapper-table-between-inside,
+    .border-medium-green-solid-header-between-white-inside,
+    .tendecies-light-brown-light-purple-wrapper-table-between-inside,
+    .border-light-brown-light-purple-solid-header-between-white-inside,
+    .tendecies-light-orange-with-dark-color-wrapper-table-between-inside,
+    .border-light-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside,
+    .tendecies-pure-yellow-with-black-color-wrapper-table-between-inside,
+    .border-pure-yellow-with-black-color-solid-header-between-white-inside,
+    .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside,
+    .tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside,
+    .tendecies-golden-with-blue-green-black-wrapper-table-between-inside,
+    .border-golden-with-blue-green-black-solid-header-between-white-inside,
+    .tendecies-crimson-dark-bluey-wrapper-table-between-inside,
+    .border-crimson-dark-bluey-solid-header-between-white-inside,
+    .tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside,
+    .border-crimson-orange-with-darky-blue-solid-header-between-white-inside,
+    .tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside,
+    .border-crimson-yellow-crimson-red-solid-header-between-white-inside,
+    .tendecies-blue-light-gray-with-darker-wrapper-table-between-inside,
+    .border-blue-light-gray-with-darker-solid-header-between-white-inside,
+    .tendecies-yellow-orange-with-blueish-wrapper-table-between-inside,
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside{
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+
+    .border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px, 
+    .border-medium-green-solid-header .fourteen-px,
+    .border-light-brown-light-purple-solid-header .fourteen-px,
+    .border-light-orange-with-dark-color-solid-header .fourteen-px,
+    .border-pure-orange-with-dark-color-solid-header .fourteen-px,
+    .border-pure-yellow-with-black-color-solid-header .fourteen-px,
+    .border-pure-dark-purple-with-crimson-red-solid-header .fourteen-px,
+    .border-pure-slight-blue-with-slight-grey-solid-header .fourteen-px,
+    .border-golden-with-blue-green-black-solid-header .fourteen-px,
+    .border-crimson-dark-bluey-solid-header .fourteen-px,
+    .border-crimson-orange-with-darky-blue-solid-header .fourteen-px,
+    .border-crimson-yellow-crimson-red-solid-header .fourteen-px,
+    .border-blue-light-gray-with-darker-solid-header .fourteen-px,
+    .border-yellow-orange-with-blueish-solid-header .fourteen-px{
+        font-size: 14px !important;
+    }
+
+    .blue-solid-table h6{
+        /* font-size: 14px !important; */
+    }
+
     @media only screen and (max-width: 1439px){
         .column-span-every-division {
             grid-column: span 2;

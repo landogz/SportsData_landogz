@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-sky-blue-black-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+   
 
     .tendecies-sky-blue-black-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-sky-blue-black-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-sky-blue-black-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +318,8 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6>PANTHERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 4-5 • AWAY: 4-3 • FAVS: 2-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 2-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -384,6 +378,7 @@
                 <h6>7-16</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +397,7 @@
                 <h6>12-11</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                     <h6>4-6</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-sky-blue-black-solid-header-between-white">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                     <h6>6-5</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>4-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>

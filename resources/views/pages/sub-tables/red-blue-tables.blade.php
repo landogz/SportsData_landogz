@@ -110,10 +110,7 @@
         padding-inline: 5px;
     }
 
-    .tendecies-red-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+    
 
     .tendecies-red-wrapper-table-between-inside { 
         display: flex;
@@ -136,10 +133,7 @@
         padding-inline: 5px;
     }
 
-    .border-red-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-red-solid-header-between-white-inside {
         display: flex;
@@ -168,7 +162,7 @@
         </div>
 
         <div>
-            <h6>RUSH: 446</h6>
+            <h6>RUSH: 146</h6>
             <h6>DYPR: 5.3</h6>
             <h6>PASS: 213</h6>
         </div>
@@ -309,8 +303,8 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
-        <h6>NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-6 • AWAY: 6-1 • FAVS: 2-2 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-1 • FAVS: 2-2 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -369,6 +363,7 @@
                 <h6>9-15</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -387,6 +382,7 @@
                 <h6>18-7</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -426,6 +422,7 @@
                     <h6>3-6</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-red-solid-header-between-white">
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -436,10 +433,11 @@
                     <h6>8-4</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>5-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>

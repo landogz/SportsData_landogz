@@ -107,11 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-pure-orange-with-dark-color-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
-
+    
     .tendecies-pure-orange-with-dark-color-wrapper-table-between div {
         padding-inline: 5px;
     }
@@ -137,10 +133,7 @@
         padding-inline: 5px;
     } 
 
-    .border-pure-orange-with-dark-color-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+  
 
     .border-pure-orange-with-dark-color-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +317,8 @@
 <!--### pure-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
-        <h6>BROWNS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-5 • AWAY: 5-2 • FAVS: 5-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-2 • FAVS: 5-5 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -384,6 +377,7 @@
                 <h6>9-13</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +396,7 @@
                 <h6>9-17</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +436,7 @@
                     <h6>3-4</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-pure-orange-with-dark-color-solid-header-between-white">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +447,11 @@
                     <h6>4-5</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>1-4</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>

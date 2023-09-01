@@ -444,9 +444,9 @@
             display: none;
         }
 
-        /* .bulk-various-color-table-wrapper table tr .first-column {
+        .bulk-various-color-table-wrapper table tr .first-column {
             color: white !important;
-        } */
+        }
 
         .bulk-various-color-table-wrapper .blue-table table tr .first-column {
             color: #000 !important;
@@ -481,7 +481,7 @@
             padding-inline: 0 !important;
         }
 
-        .blue-table {
+        /* .blue-table {
             grid-area: 2;
         }
 
@@ -498,19 +498,19 @@
         }
 
         .orange-violet-table{
-            grid-area: 10;
+            grid-area: 11;
         }
 
         .sky-blue-table {
-            grid-area: 12;
+            grid-area: 13;
         }
 
         .green-yellow-table {
-            grid-area: 14;
+            grid-area: 15;
         }
 
         .purple-yellow-table {
-            grid-area: 16;
+            grid-area: 17;
         }
 
         .red-black-table {
@@ -603,13 +603,21 @@
 
         .sportsdata, .sportsdata-subtitle {
             text-align: center;
-        }
+        } */
     }
 
     @media only screen and (max-width: 1439px) {
         .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
         .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
             justify-content: space-evenly !important;
+        }
+    }
+
+    @media only screen and (max-width: 767px) {
+        .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
+        .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
+            justify-content: space-between !important;
+            padding-inline: .5rem;
         }
     }
 

@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-light-brown-light-purple-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+    
 
     .tendecies-light-brown-light-purple-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,6 @@
         padding-inline: 5px;
     } 
 
-    .border-light-brown-light-purple-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
 
     .border-light-brown-light-purple-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +317,8 @@
 <!--### light-brown-light-purple TABLE SOLID COLOR-->
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
-        <h6>RAVENS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-4 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">RAVENS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -384,6 +377,7 @@
                 <h6>11-14</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +396,7 @@
                 <h6>16-9</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +436,7 @@
                     <h6>0-3</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-light-brown-light-purple-solid-header-between-white">
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +447,11 @@
                     <h6>4-2</h6>
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>4-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>Before Div</h6>
