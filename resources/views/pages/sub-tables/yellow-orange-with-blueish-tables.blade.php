@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-yellow-orange-with-blueish-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+   
 
     .tendecies-yellow-orange-with-blueish-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-yellow-orange-with-blueish-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-yellow-orange-with-blueish-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +318,8 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6>CHARGERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 4-4 • AWAY: 6-1 • FAVS: 5-4 • DOGS: 5-0</h6>
+        <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 5-4 • DOGS: 5-0</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -384,6 +378,7 @@
                 <h6>10-12</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +397,7 @@
                 <h6>9-12</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                     <h6>5-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-yellow-orange-with-blueish-solid-header-between-white">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                     <h6>4-2</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>3-3</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>Before Div</h6>

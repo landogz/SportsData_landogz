@@ -146,22 +146,22 @@
         </div>
         <div class="table-of-contents-grid">
 
-            <div>
+            <div class="px-2 text-justify">
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the all-new SportsData NFL Touchdown Divisions Digest covering the 2023 football season.
+                        elcome to the Kickoff Edition of the SportsData NFL Touchdown Divisions Digest covering the 1st Quarter of the 2023 football season
                     </p>
                 </div>
                 <p>
-                    You will come to enjoy on these pages unique NFL information carefully designed to assist in realizing a winning endeavor on a weekly basis.<br>
-                    <br>
-                    Discover the Quarterly Team Tendencies spanning Games 1-4 dating back to 2019 highlighting Trends that identify each teams strengths and pitfalls during the 1st Quarter of the Season!<br>
-                    <br>
-                    Home & Away Strengths and Weaknesses are defined along with every teams Division prowess or lack thereof in addition to specific Conference aspects.<br>
-                    <br>
-                    On Wednesday's the results for each Team updated keeping you abreast of emerging patterns and Trends to enhance your winning experience<br>
-                    <br>
+                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff Quarterly strategies in preparing their teams to win games synthesizing our Games 1-4 Quarterly Winning Game Plan
+                    <br><br>
+                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2019 season which reveals individual Team Trends while isolating Divisional profiles unlike you have seen previously
+                    <br><br>
+                    Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof  along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
+                    <br><br>
+                    Our Plans to update these pages Wednesdays by Noon EST which will illuminate emerging Tendencies to enhance our Winning Experience
+                    <br><br>
                     Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... May The Ball Bounce Our Way!
                 </p>
             </div>

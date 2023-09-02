@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-orange-violet-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+   
 
     .tendecies-orange-violet-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-orange-violet-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+    
 
     .border-orange-violet-solid-header-between-white-inside {
         display: flex;
@@ -158,20 +152,20 @@
 <div class="orange-violet-table">
     <div class="border-orange-violet-outline-header">
         <div>
-            <h6>RUSH: 121</h6>
-            <h6>OYPR: 4.0</h6>
-            <h6>PASS: 204</h6>
+            <h6>RUSH: 177</h6>
+            <h6>OYPR: 5.4</h6>
+            <h6>PASS: 131</h6>
         </div>
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2022 • 8-8 | 4th • 2023 Win Total: 7.5</small>
+            <small>2022 • 3-14 | 4th • 2023 Win Total: 7.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 113</h6>
-            <h6>DYPR: 4.4</h6>
-            <h6>PASS: 191</h6>
+            <h6>RUSH: 157</h6>
+            <h6>DYPR: 4.9</h6>
+            <h6>PASS: 219</h6>
         </div>
     </div>
 
@@ -325,8 +319,8 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6>BEARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 4-3 • AWAY: 3-5 • FAVS: 3-3 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-5 • FAVS: 3-3 • DOGS: 3-5</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -385,6 +379,7 @@
                 <h6>9-15</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -403,6 +398,7 @@
                 <h6>7-18</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -442,6 +438,7 @@
                     <h6>1-4</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-orange-violet-solid-header-between-white">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -452,10 +449,11 @@
                     <h6>3-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>2-6</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Before Div</h6>

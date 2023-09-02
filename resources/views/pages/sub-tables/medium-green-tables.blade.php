@@ -107,10 +107,6 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-medium-green-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
 
     .tendecies-medium-green-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +133,7 @@
         padding-inline: 5px;
     } 
 
-    .border-medium-green-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-medium-green-solid-header-between-white-inside {
         display: flex;
@@ -324,8 +317,8 @@
 <!--### medium-green TABLE SOLID COLOR-->
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
-        <h6>NY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 1-7 • AWAY: 3-5 • FAVS: 0-2 • DOGS: 4-10</h6>
+        <h6 class="fourteen-px">NY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 3-5 • FAVS: 0-2 • DOGS: 4-10</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -384,6 +377,7 @@
                 <h6>11-13</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +396,7 @@
                 <h6>9-15</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +436,7 @@
                     <h6>4-7</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-medium-green-solid-header-between-white">
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +447,11 @@
                     <h6>3-7</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>3-5</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>

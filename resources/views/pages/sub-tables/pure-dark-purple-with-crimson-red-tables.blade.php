@@ -54,7 +54,7 @@
     }
 
     .border-pure-dark-purple-with-crimson-red-solid-header { 
-        background-color: #00143F;
+        background-color: crimson;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+    
 
     .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,7 @@
         padding-inline: 5px;
     } 
 
-    .border-pure-dark-purple-with-crimson-red-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
+   
 
     .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside {
         display: flex;
@@ -158,9 +152,9 @@
 <div class="pure-dark-purple-with-crimson-red-table">
     <div class="border-pure-dark-purple-with-crimson-red-outline-header">
         <div>
-            <h6>RUSH: 147</h6>
-            <h6>OYPR: 4.7</h6>
-            <h6>PASS: 202</h6>
+            <h6>RUSH: 87</h6>
+            <h6>OYPR: 3.7</h6>
+            <h6>PASS: 198</h6>
         </div>
 
         <div>
@@ -169,9 +163,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 135</h6>
-            <h6>DYPR: 4.7</h6>
-            <h6>PASS: 196</h6>
+            <h6>RUSH: 170</h6>
+            <h6>DYPR: 5.1</h6>
+            <h6>PASS: 209</h6>
         </div>
     </div>
 
@@ -324,8 +318,8 @@
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6>TEXANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 2-6 • AWAY: 4-3 • FAVS: 0-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 0-3 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -384,6 +378,7 @@
                 <h6>11-14</h6>
             </div>
         </div>
+         <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +397,7 @@
                 <h6>12-11</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +437,7 @@
                     <h6>2-3</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +448,11 @@
                     <h6>7-3</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>3-1</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>

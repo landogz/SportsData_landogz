@@ -107,10 +107,7 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-sky-blue-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
+   
 
     .tendecies-sky-blue-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +134,6 @@
         padding-inline: 5px;
     } 
 
-    .border-sky-blue-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
 
     .border-sky-blue-solid-header-between-white-inside {
         display: flex;
@@ -325,8 +318,8 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6>LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 6-3 • AWAY: 3-4 • FAVS: 0-3 • DOGS: 8-4</h6>
+        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-4 • FAVS: 0-3 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -385,6 +378,7 @@
                 <h6>15-9</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -403,6 +397,7 @@
                 <h6>12-12</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -442,6 +437,7 @@
                     <h6>8-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -452,10 +448,11 @@
                     <h6>6-6</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>3-5</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>

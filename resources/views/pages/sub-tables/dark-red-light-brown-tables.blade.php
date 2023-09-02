@@ -107,10 +107,6 @@
         margin: 0.5rem 0 1rem;
     }
 
-    .tendecies-dark-red-light-brown-wrapper-table-between-border { 
-        border-right: 1px solid #000;
-        /* padding-inline: .5rem; */
-    }
 
     .tendecies-dark-red-light-brown-wrapper-table-between div {
         padding-inline: 5px;
@@ -137,10 +133,6 @@
         padding-inline: 5px;
     } 
 
-    .border-dark-red-light-brown-solid-header-between-white {
-        border-right: 1px solid #fff;
-        /* padding-right: 3rem; */
-    } 
 
     .border-dark-red-light-brown-solid-header-between-white-inside {
         display: flex;
@@ -158,20 +150,20 @@
 <div class="dark-red-light-brown-table">
     <div class="border-dark-red-light-brown-outline-header">
         <div>
-            <h6>RUSH: 98</h6>
-            <h6>OYPR: 4.0</h6>
-            <h6>PASS: 183</h6>
+            <h6>RUSH: 137</h6>
+            <h6>OYPR: 4.6</h6>
+            <h6>PASS: 223</h6>
         </div>
 
         <div>
             <h6>SAN FRANCISCO 49ERS • NFC WEST</h6>
-            <small>2022 • 5-12 | 3rd • Win Total: 7.5</small>
+            <small>2022 • 13-4 | 1st • Win Total: 11.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 115</h6>
-            <h6>DYPR: 4.3</h6>
-            <h6>PASS: 226</h6>
+            <h6>RUSH: 83</h6>
+            <h6>DYPR: 3.4</h6>
+            <h6>PASS: 217</h6>
         </div>
     </div>
 
@@ -324,8 +316,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6>49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6>HOME: 3-5 • AWAY: 5-3 • FAVS: 7-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 7-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -384,6 +376,7 @@
                 <h6>17-19</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
@@ -402,6 +395,7 @@
                 <h6>16-11</h6>
             </div>
         </div>
+        <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
@@ -441,6 +435,7 @@
                     <h6>3-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-between-white">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -451,10 +446,11 @@
                     <h6>6-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
-                    <h6>A wRvg1</h6>
+                    <h6>A wRvg</h6>
                     <h6>3-2</h6>
                 </div>
             </div>
+            <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
