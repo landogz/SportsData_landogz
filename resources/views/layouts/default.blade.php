@@ -5,6 +5,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="csrf-token" content="{{ csrf_token() }}" />
         <title>SPORTSDATA ODDS</title>
         <!-- favicon -->
         <link rel="shortcut icon" href="{{ asset('img/SportsData.png') }}" type="image/x-icon">
@@ -28,17 +29,19 @@
         
         <!-- responsive -->
         <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+        {{-- loader --}}
+        <link rel="stylesheet" href="{{ asset('css/loader.css') }}">
         
         <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous"> -->
         <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"> -->
 
-        
           <!-- Swiper CSS -->
         <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
 
         <!-- nfltouchdown page stylesheet -->
         <link rel="stylesheet" href="{{ asset('css/nfltouchdown2.css') }}">
+        <script src="{{ asset('js/jquery-3.6.0.min.js') }}"></script>
     </head>
 
   <style>
@@ -144,7 +147,7 @@
         @include('layouts.footer')
         <!-- jquery -->
         <!-- <script src="assets/js/jquery.js"></script> -->
-        <script src="{{ asset('js/jquery-3.4.1.min.js') }}"></script>
+        {{-- <script src="{{ asset('js/jquery-3.4.1.min.js') }}"></script> --}}
         <!-- bootstrap -->
         <script src="{{ asset('js/bootstrap.min.js') }}"></script>
         <!-- owl carousel -->
@@ -159,11 +162,11 @@
         <script src="{{ asset('js/clock.min.js') }}"></script>
         <script src="{{ asset('js/jquery.appear.min.js') }}"></script>
         <script src="{{ asset('js/odometer.min.js') }}"></script>
-        <script src="{{ asset('js/oddometer-active.js') }}"></script>
+        {{-- <script src="{{ asset('js/oddometer-active.js') }}"></script> --}}
         <!-- main -->
         <script src="{{ asset('js/main.js') }}"></script>
         <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script> -->
-        <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+        {{-- <script src="{{ asset('js/jquery-3.6.0.slim.min.js') }}"></script> --}}
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.6/dist/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
         <!-- <script type="text/javascript">
@@ -217,8 +220,9 @@
     disableOnInteraction: false, // Prevent the autoplay when user interacts with the swiper
   },
 });
-    </script><script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script><script src="js/swiper-bundle.min.js"></script><script src="js/script.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </script><script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{{--     <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script> --}}
 
     <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0R4PNSYS3"></script>
@@ -228,7 +232,15 @@
     gtag('js', new Date());
 
     gtag('config', 'G-Y0R4PNSYS3');
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
   </script>
+
+  @yield('pagescript')
 
   </body>
 </html>
