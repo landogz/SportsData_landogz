@@ -186,7 +186,7 @@
                 <td class="first-column">CINCINNATI •</td>
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
             </tr>

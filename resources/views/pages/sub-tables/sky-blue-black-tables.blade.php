@@ -187,7 +187,7 @@
                 <td class="first-column">@Atlanta</td>                
                 <td  class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
             </tr>

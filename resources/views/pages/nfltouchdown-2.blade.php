@@ -200,7 +200,7 @@
         }
     }
     .categories-border-right{
-        border-right: 2px solid black !important;
+        border-right: 1px solid black !important;
     }
 </style>
 
