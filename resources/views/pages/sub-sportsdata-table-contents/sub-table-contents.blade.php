@@ -1,10 +1,39 @@
+<style>
+    @media only screen and (max-width: 600px) {
+.box-top-3{
+    display: none !important;
+}
+.box-lightblue-col-top {
+    padding: 1rem 1rem 1rem 1rem !important;
+    margin: 0rem 1rem 1rem 1rem;
+}
+
+.box-lightblue-col-bottom{
+    padding: 1rem 1rem 1rem 1rem !important ;
+    margin: 0rem 1rem 1rem 1rem;
+}
+h4.interactive {
+    font-size: 19px;
+    padding: 0rem !important;
+}
+.table-contents-header{
+    margin-top: -47px;
+}
+.in-this-issue-below-row a {
+    text-decoration: underline;
+}
+}
+.box-top-3{
+    display: flex;
+}
+</style>
 <div class="sports-data-table-contents-wrapper">
 
     <div class="sports-data-division-wrapper">
         <div class="sports-data-header">
             <h2>SportsData NFL Divisions</h2>
         </div>
-        <div class="box-lightblue-top">
+        <div class="box-lightblue-top box-top-3">
             <div class="row">
               <div class="col-md-6">
                 <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
@@ -29,7 +58,7 @@
                     </div>
                 </div>
 
-                <div class="row align-items-center">
+                <div class="row align-items-center box-top-3">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-hr-line mt-2">
                         <div class="box-lightblue-small mt-2">
@@ -58,7 +87,7 @@
                       <div class="border-line2-wide"></div>
                   </div>
                 </div>
-                <div class="row align-items-center">
+                <div class="row align-items-center box-top-3">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-lightblue-small mt-3">
                           <ul class="list-unstyled">
@@ -85,7 +114,7 @@
                   </div>
                 </div>
 
-                <div class="row align-items-center">
+                <div class="row align-items-center box-top-3">
                   <div class="col-10 col-sm-10 col-md-8">
                       <div class="box-lightblue-small mt-4">
                         <ul class="list-unstyled">
@@ -110,7 +139,7 @@
                   </div>
                 </div>
             </div>
-            <div class="col-md-7 my-5">
+            <div class="col-md-7 my-3">
                 <div class="box-lightblue-col-top">
                   <ul class="list-unstyled mb-4">
                     <li><h4 class="interactive">2023 SPORTSDATA</h4></li>
@@ -141,7 +170,7 @@
     </div>
     
     <div class="table-contents-wrapper">
-        <div class="sports-data-header">
+        <div class="sports-data-header table-contents-header">
             <h2>Table of Contents</h2>
         </div>
         <div class="table-of-contents-grid">
@@ -162,12 +191,15 @@
                     <br><br>
                     Our Plans to update these pages Wednesdays by Noon EST which will illuminate emerging Tendencies to enhance our Winning Experience
                     <br><br>
-                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... May The Ball Bounce Our Way!
+                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... 
+                    <br><br>
+                    May The Ball Bounce Our Way!
+                    <br><br>
                 </p>
             </div>
 
             <div class="table-contents-issue-bg">
-                <h6 style="margin-bottom:20px;">Table of Contents</h6>
+                <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
 
                 <div class="in-this-issue-below">
                     {{-- <div class="in-this-issue-below-row">

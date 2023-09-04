@@ -199,7 +199,9 @@
             color: white !important;
         }
     }
-    
+    .categories-border-right{
+        border-right: 2px solid black !important;
+    }
 </style>
 
 <!-- breadcrumb begin -->

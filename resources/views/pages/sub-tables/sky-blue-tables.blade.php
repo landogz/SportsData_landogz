@@ -184,7 +184,11 @@
         <tbody>
             <tr>
                 <td class="first-column">@Kansas City T</td>
-                <td>9/7</td>
+                <td  class="categories-border-right">9/7</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

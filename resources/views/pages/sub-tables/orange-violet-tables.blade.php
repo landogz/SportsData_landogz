@@ -185,7 +185,11 @@
         <tbody>
             <tr>
                 <td class="first-column">GREEN BAY •</td>
-                <td>9/10</td>
+                <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
