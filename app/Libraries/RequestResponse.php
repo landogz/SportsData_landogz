@@ -148,16 +148,20 @@ class RequestResponse
                                 $get_token_response->status_code = $get_token->getStatusCode();
                                 break;
                             endif;
-                            if($get_token->getStatusCode() == 200):
-                                $get_token_response = json_decode($get_token->getBody());
-                                $get_token_response->host = $host;
-                                $get_token_response->status_code = 200;
-                                $api_details->access_token = $get_token_response->access_token;
-                                $api_details->refresh_token = $get_token_response->refresh_token;
-                                $api_details->token_type = $get_token_response->token_type;
-                                $api_details->token_expires_in = date('Y-m-d H:i:s', time()+$get_token_response->expires_in);
-                                $api_details->save();
-                                break;
+                            if(!$get_token):
+                                continue;
+                            else:
+                                if($get_token->getStatusCode() == 200):
+                                    $get_token_response = json_decode($get_token->getBody());
+                                    $get_token_response->host = $host;
+                                    $get_token_response->status_code = 200;
+                                    $api_details->access_token = $get_token_response->access_token;
+                                    $api_details->refresh_token = $get_token_response->refresh_token;
+                                    $api_details->token_type = $get_token_response->token_type;
+                                    $api_details->token_expires_in = date('Y-m-d H:i:s', time()+$get_token_response->expires_in);
+                                    $api_details->save();
+                                    break;
+                                endif;
                             endif;
                         endfor;
                     else:

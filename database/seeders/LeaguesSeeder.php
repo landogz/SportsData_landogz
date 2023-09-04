@@ -27,7 +27,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 1,
                 'sport_name' => 'Football',
                 'sport_abbreviation' => 'FB',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -43,7 +44,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 1,
                 'sport_name' => 'Football',
                 'sport_abbreviation' => 'FB',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -59,7 +61,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 2,
                 'sport_name' => 'Basketball',
                 'sport_abbreviation' => 'BK',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -75,7 +78,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 2,
                 'sport_name' => 'Basketball',
                 'sport_abbreviation' => 'BK',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -91,7 +95,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 2,
                 'sport_name' => 'Basketball',
                 'sport_abbreviation' => 'BK',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -107,7 +112,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 2,
                 'sport_name' => 'Basketball',
                 'sport_abbreviation' => 'BK',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -123,7 +129,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 3,
                 'sport_name' => 'Baseball',
                 'sport_abbreviation' => 'BB',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -139,7 +146,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 4,
                 'sport_name' => 'Hockey',
                 'sport_abbreviation' => 'HK',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
         Leagues::updateOrCreate(
@@ -155,7 +163,8 @@ class LeaguesSeeder extends Seeder
                 'sport_id' => 5,
                 'sport_name' => 'Soccer',
                 'sport_abbreviation' => 'SC',
-                'active' => 1
+                'active' => 1,
+                'default' => 0
             ]
         );
     }

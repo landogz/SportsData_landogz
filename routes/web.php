@@ -18,6 +18,7 @@ Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
 
 Route::get('/odds', 'OddsController@index');
+Route::post('/odds/get-odds', 'OddsController@getOddsData');
 
 Route::get('/results', 'ResultsController@index');
 

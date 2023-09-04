@@ -28,6 +28,7 @@ class CreateLeagues extends Migration
             $table->string('logo_four')->nullable();
             $table->string('logo_five')->nullable();
             $table->tinyInteger('active')->default(0);
+            $table->tinyInteger('active')->default(0);
             $table->timestamps();
         });
     }
