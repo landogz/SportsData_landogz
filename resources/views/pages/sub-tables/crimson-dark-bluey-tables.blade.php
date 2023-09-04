@@ -347,7 +347,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 favs</h6>
+                <h6>1-6 away vs foe off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

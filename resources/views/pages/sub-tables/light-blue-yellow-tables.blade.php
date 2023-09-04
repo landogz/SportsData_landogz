@@ -426,7 +426,7 @@
             <div class="border-light-blue-yellow-solid-header-between-white">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>16-7</h6>
+                    <h6>6-7</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

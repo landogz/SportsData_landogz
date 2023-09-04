@@ -332,7 +332,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>08-1 Su Game One home</h6>
+                <h6>8-1 Su Game One Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

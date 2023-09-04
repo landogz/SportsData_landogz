@@ -1442,13 +1442,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Week 6 Best Bets:</h6></li>
-                      <li><h6>YTD Best Bets: 0-0</h6></li>
+                      <li><h6>Week 6 Marquee:</h6></li>
+                      <li><h6>YTD Marquee: 0-0</h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Week 6 Marquee:</h6></li>
-                      <li><h6>YTD Marquee: 0-0</h6></li>
+                      <li><h6>Week 6 Showcase :</h6></li>
+                      <li><h6>YTD Showcase : 0-0</h6></li>
                     </ul>
                   </div>
               </div>

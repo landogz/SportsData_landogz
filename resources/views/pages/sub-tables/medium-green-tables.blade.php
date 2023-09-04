@@ -440,7 +440,7 @@
             <div class="border-medium-green-solid-header-between-white">
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>6-1</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

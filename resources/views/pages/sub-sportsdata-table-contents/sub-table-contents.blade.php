@@ -258,87 +258,87 @@
 
                 <div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">A:</b>
-                        <h6>Away</h6>
+                        <b class="text-danger">HD:</b>
+                        <h6>Home Dog</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">ATS:</b>
-                        <h6>Against The Spread</h6>
+                        <b class="text-danger">HF:</b>
+                        <h6>Home Favorite</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">BB:</b>
-                        <h6>Back to Back</h6>
+                        <b class="text-danger">L:</b>
+                        <h6>Last</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">CON:</b>
-                        <h6>Conference</h6>
+                        <b class="text-danger">LD:</b>
+                        <h6>Line Differential</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DOG:</b>
-                        <h6>Underdog</h6>
+                        <b class="text-danger">LHG:</b>
+                        <h6>Last Home Game</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DD:</b>
-                        <h6>Double Digit</h6>
+                        <b class="text-danger">LRG:</b>
+                        <h6>Last Road Game</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DIV:</b>
-                        <h6>Division</h6>
+                        <b class="text-danger">LY:</b>
+                        <h6>Last Year</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">FAV:</b>
-                        <h6>Favorite</h6>
+                        <b class="text-danger">MRT:</b>
+                        <h6>Most Recent Trend</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">FOE:</b>
-                        <h6>Opponent</h6>
+                        <b class="text-danger">N:</b>
+                        <h6>Neutral</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">H:</b>
-                        <h6>Home</h6>
+                        <b class="text-danger">PF:</b>
+                        <h6>Points For</h6>
                     </div>
                 </div>
 
                 <div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">A:</b>
-                        <h6>Away</h6>
+                        <b class="text-danger">OU:</b>
+                        <h6>Over / Under</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">ATS:</b>
-                        <h6>Against The Spread</h6>
+                        <b class="text-danger">OWL:</b>
+                        <h6>Foe W-L Record</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">BB:</b>
-                        <h6>Back to Back</h6>
+                        <b class="text-danger">PA:</b>
+                        <h6>Points Against</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">CON:</b>
-                        <h6>Conference</h6>
+                        <b class="text-danger">RD:</b>
+                        <h6>Road Dog</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DOG:</b>
-                        <h6>Underdog</h6>
+                        <b class="text-danger">REG:</b>
+                        <h6>Regular</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DD:</b>
-                        <h6>Double Digit</h6>
+                        <b class="text-danger">REV:</b>
+                        <h6>Revenge</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">DIV:</b>
-                        <h6>Division</h6>
+                        <b class="text-danger">RF:</b>
+                        <h6>Road Favorite</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">FAV:</b>
-                        <h6>Favorite</h6>
+                        <b class="text-danger">SU:</b>
+                        <h6>Straight Up</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">FOE:</b>
-                        <h6>Opponent</h6>
+                        <b class="text-danger">VS:</b>
+                        <h6>Versus</h6>
                     </div>
                     <div class="abbreviations-legend-inside-flex">
-                        <b class="text-danger">H:</b>
-                        <h6>Home</h6>
+                        <b class="text-danger">Y:</b>
+                        <h6>Year</h6>
                     </div>
                 </div>
             </div>
