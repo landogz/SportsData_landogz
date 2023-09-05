@@ -1394,7 +1394,7 @@ padding: 0px;
                         <div class="row">
                           <div class="col-md-8">
                               <div class="custom-control custom-checkbox">
-                                <input type="checkbox" class="custom-control-input" id="checkCircle4">
+                                <input type="checkbox" class="custom-control-input" id="checkCircle4" checked="">
                                 <label class="custom-control-label" for="checkCircle4"></label>
                               </div>
                           </div>
@@ -1458,7 +1458,7 @@ padding: 0px;
 
                 <div class="mt-2 mb-2">
                     <div class="custom-control custom-checkbox">
-                      <input type="checkbox" class="custom-control-input" id="checkCircle6">
+                      <input type="checkbox" class="custom-control-input" id="checkCircle6" checked="">
                       <label class="custom-control-label" for="checkCircle6"></label>
                     </div>
                 </div>
