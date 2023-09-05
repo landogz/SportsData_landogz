@@ -290,7 +290,7 @@
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY M</td>
-                <td>12/17</td>
+                <td>12/18</td>
                 <td colspan="2">1-4 L5</td>
                 <td colspan="2">1-4 ATS Game 14</td>
             </tr>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>7-11</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>5-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>12-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">

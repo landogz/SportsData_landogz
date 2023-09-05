@@ -42,7 +42,7 @@
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
-                <td>9/10</td>
+                <td>DATE</td>
                 <td colspan="2">ATS SERIES</td>
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
@@ -164,12 +164,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 vs division</h6>
+                <h6>4-0 vs AFC East</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Ou vs foe Won < 8 Games</h6>
+                <h6>8-1 vs division</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 

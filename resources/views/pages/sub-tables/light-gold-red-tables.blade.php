@@ -212,7 +212,7 @@
             </tr>
             <tr>
                 <td class="first-column">DALLAS</td>
-                <td>9/25</td>
+                <td>9/24</td>
                 <td colspan="2">3-1 L4</td>
                 <td colspan="2"></td>
             </tr>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>10-10</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>1-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>15-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">

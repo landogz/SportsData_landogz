@@ -238,7 +238,7 @@
             </tr>
             <tr>
                 <td class="first-column">ARIZONA •</td>
-                <td>10/23</td>
+                <td>10/22</td>
                 <td colspan="2">3-0 L3 / 3-7 H</td>
                 
                 <td colspan="2">6-1 ATS Game 6</td>
@@ -265,7 +265,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">LA Rams •</td>
+                <td class="first-column">@LA Rams •</td>
                 <td>11/19</td>
                 <td colspan="2">^0-5 L5 / 2-8 A</td>
                 <td colspan="2"></td>
@@ -279,13 +279,13 @@
             </tr>
             <tr>
                 <td class="first-column">@Dallas T</td>
-                <td>12/3</td>
+                <td>11/30</td>
                 <td colspan="2">4-0 L4</td>
                 
                 <td colspan="2">12-2 ATS Game 12</td>
             </tr>
             <tr>
-                <td class="first-column">San Francisco •</td>
+                <td class="first-column">@San Francisco •</td>
                 <td>12/10</td>
                 <td colspan="2">^0-3 L3</td>
                 <td colspan="2"></td>
@@ -297,8 +297,8 @@
                 <td colspan="2">0-5 ATS Game 14</td>
             </tr>
             <tr>
-                <td class="first-column">Tennessee</td>
-                <td>12/25</td>
+                <td class="first-column">@Tennessee</td>
+                <td>12/24</td>
                 <td colspan="2">0-3 L3</td>
                 <td colspan="2"></td>
             </tr>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>11-13</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>4-3</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>12-13</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">

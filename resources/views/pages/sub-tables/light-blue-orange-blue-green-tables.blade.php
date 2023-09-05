@@ -250,7 +250,7 @@
             </tr>
             <tr>
                 <td class="first-column">n Kansas City *</td>
-                <td>10/5</td>
+                <td>11/5</td>
                 <td colspan="2"></td>
                 
                 <td colspan="2">4-1 ATS Game 9</td>
@@ -271,13 +271,13 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">NY Jets • F</td>
+                <td class="first-column">@NY Jets • F</td>
                 <td>11/24</td>
                 <td colspan="2">8-2 L10</td>
                 <td colspan="2">4-1 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">Washington</td>
+                <td class="first-column">@Washington</td>
                 <td>12/3</td>
                 <td colspan="2"></td>
                 <td colspan="2">5-1 ATS Game 12</td>
@@ -303,7 +303,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Baltimore</td>
+                <td class="first-column">@Baltimore</td>
                 <td>12/31</td>
                 <td colspan="2">2-6 L8</td>
                 <td colspan="2">4-1 Ou Game 16</td>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>13-7</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>6-3</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>14-6</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">

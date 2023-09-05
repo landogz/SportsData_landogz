@@ -214,8 +214,8 @@
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON •</td>
-                <td>10/8</td>
-                <td colspan="2">3-1 L4</td>
+                <td>10/1</td>
+                <td colspan="2">1-3-2 L6</td>
                 
                 <td colspan="2">6-1 Ou Game 4</td>
             </tr>
@@ -291,19 +291,19 @@
             <tr>
                 <td class="first-column">NY GIANTS • M</td>
                 <td>12/25</td>
-                <td colspan="2">13-1 L4</td>
+                <td colspan="2">3-1 L4</td>
                 
                 <td colspan="2">8-2 Ou Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
-                <td>12/25</td>
+                <td>12/31</td>
                 <td colspan="2">1-5 L6</td>
                 
                 <td colspan="2">1-6 oU Game 16</td>
             </tr>
             <tr>
-                <td class="first-column">PHILADELPHIA •</td>
+                <td class="first-column">@NY Giants •</td>
                 <td>1/7</td>
                 <td colspan="2">^3-1 L4</td>
             </tr>
@@ -397,7 +397,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>12-10</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
@@ -405,7 +405,7 @@
                 <h6>6-5</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>8-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
@@ -457,7 +457,7 @@
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>46-3</h6>
+                    <h6>6-3</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>After Div</h6>

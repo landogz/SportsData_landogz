@@ -256,7 +256,7 @@
 
             </tr>
             <tr>
-                <td class="first-column">Las Vegas*</td>
+                <td class="first-column">@Las Vegas*</td>
                 <td>11/12</td>
                 <td colspan="2"></td>
                 
@@ -389,11 +389,11 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>10-17</h6>
+                <h6>2-3</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-15</h6>
+                <h6>10-17</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>12-10</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>3-6</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>9-14</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">

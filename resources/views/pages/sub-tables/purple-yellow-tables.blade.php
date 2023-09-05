@@ -201,7 +201,7 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td>9/10</td>
-                <td colspan="2">8-0 L8 / 8-2 A</td>
+                <td colspan="2"></td>
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>7-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>3-5</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>10-12</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">

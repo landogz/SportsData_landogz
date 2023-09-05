@@ -228,7 +228,7 @@
                 <td colspan="2">0-5 ATS Game 5</td>
             </tr>
             <tr>
-                <td class="first-column">@INDIANAPOLIS •</td>
+                <td class="first-column">INDIANAPOLIS •</td>
                 <td>10/15</td>
                 <td colspan="2">^6-1 L7 / 7-2 H</td>
                 <td colspan="2">1-4 oU Game 6</td>
@@ -402,7 +402,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>9-14</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
@@ -410,7 +410,7 @@
                 <h6>2-3</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>13-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">

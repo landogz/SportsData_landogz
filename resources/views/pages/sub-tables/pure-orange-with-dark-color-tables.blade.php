@@ -245,7 +245,7 @@
                 <td class="first-column">@Seattle</td>
                 <td>10/29</td>
                 <td colspan="2"></td>
-                <td colspan="2">-5 oU Game 7</td>
+                <td colspan="2">1-5 oU Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>4-13</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>8-4</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>10-9</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">

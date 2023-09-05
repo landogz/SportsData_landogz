@@ -205,7 +205,7 @@
             </tr>
             <tr>
                 <td class="first-column">SEATTLE</td>
-                <td>9/7</td>
+                <td>9/17</td>
                 <td colspan="2">0-4 L4</td>
                 <td colspan="2"></td>
             </tr>
@@ -236,7 +236,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">@tBaltimore</td>
+                <td class="first-column">@Baltimore</td>
                 <td>10/22</td>
                 <td colspan="2"></td>
                 
@@ -259,7 +259,7 @@
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers</td>
-                <td>11/2</td>
+                <td>11/12</td>
                 <td colspan="2"></td>
                 
                 <td colspan="2"></td>
@@ -293,7 +293,7 @@
             <tr>
                 <td class="first-column">DENVER S</td>
                 <td>12/16</td>
-                <td colspan="2">5-0 L5</td>
+                <td colspan="2">0-3 L3</td>
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>12-11</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>6-1</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>11-12</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">

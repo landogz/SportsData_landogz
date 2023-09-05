@@ -151,7 +151,7 @@
 <div class="red-yellow-table">
     <div class="border-red-yellow-outline-header">
         <div>
-            <h6>RUSH: 121</h6>
+            <h6>RUSH: 126</h6>
             <h6>OYPR: 4.0</h6>
             <h6>PASS: 204</h6>
         </div>
@@ -273,14 +273,14 @@
             <tr>
                 <td class="first-column">@Dallas • T</td>
                 <td>11/23</td>
-                <td colspan="2">-3 L4</td>
+                <td colspan="2">1-3 L4</td>
                 
                 <td colspan="2">4-0 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td>11/30</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="2"></td>
                 <td colspan="2">1-4 oU Game 13</td>
             </tr>
             <tr>
@@ -333,7 +333,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 vs 500+ foe</h6>
+                <h6>0-7 vs .500 > foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
@@ -395,13 +395,13 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-1</h6>
+                <h6>11-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>11-12</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
@@ -409,7 +409,7 @@
                 <h6>4-9</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>13-13</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">

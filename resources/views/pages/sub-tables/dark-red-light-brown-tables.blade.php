@@ -210,7 +210,7 @@
             </tr>
             <tr>
                 <td class="first-column">NY GIANTS T</td>
-                <td>9/25</td>
+                <td>9/21</td>
                 <td colspan="2">4-1 L5</td>
                 <td colspan="2">1-4 ATS Game 3</td>
             </tr>
@@ -257,7 +257,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Jacksonville</td>
+                <td class="first-column">@Jacksonville</td>
                 <td>11/12</td>
                 <td colspan="2">3-0 L3</td>
                 <td colspan="2"></td>
@@ -289,7 +289,7 @@
                 <td colspan="2">5-1 ATS Game 13</td>
             </tr>
             <tr>
-                <td class="first-column">Arizona •</td>
+                <td class="first-column">@Arizona •</td>
                 <td>12/17</td>
                 <td colspan="2"></td>
                 <td colspan="2"></td>
@@ -402,7 +402,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>10-10</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
@@ -410,7 +410,7 @@
                 <h6>9-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>11-8</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">

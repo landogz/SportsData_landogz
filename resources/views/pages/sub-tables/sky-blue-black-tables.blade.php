@@ -271,14 +271,14 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Tennessee</td>
+                <td class="first-column">@Tennessee</td>
                 <td>11/26</td>
                 <td colspan="2"></td>
                 
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Tampa Bay •</td>
+                <td class="first-column">@Tampa Bay •</td>
                 <td>12/3</td>
                 <td colspan="2">1-5 L6</td>
                 
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>7-14</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>3-4</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>12-11</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">

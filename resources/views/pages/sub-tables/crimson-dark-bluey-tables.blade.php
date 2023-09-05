@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>11-11</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>5-5</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>10-12</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">

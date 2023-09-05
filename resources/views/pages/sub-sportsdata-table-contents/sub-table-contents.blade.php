@@ -33,7 +33,7 @@ h4.interactive {
         <div class="sports-data-header">
             <h2>SportsData NFL Divisions</h2>
         </div>
-        <div class="box-lightblue-top box-top-3">
+        <div class="box-lightblue-top box-top-3"  style="display: none;">
             <div class="row">
               <div class="col-md-6">
                 <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
@@ -76,7 +76,7 @@ h4.interactive {
                             <div class="row">
                               <div class="col-md-8">
                                   <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="checkCircle1">
+                                    <input type="checkbox" class="custom-control-input" id="checkCircle1" checked=""    >
                                     <label class="custom-control-label" for="checkCircle1"></label>
                                   </div>
                               </div>
@@ -129,7 +129,7 @@ h4.interactive {
 
                       <div class="mt-2 mb-2">
                           <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="checkCircle3">
+                            <input type="checkbox" class="custom-control-input" id="checkCircle3" checked="">
                             <label class="custom-control-label" for="checkCircle3"></label>
                           </div>
                       </div>
@@ -215,7 +215,7 @@ h4.interactive {
                         <a href="#division_3"><h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_4"> <h6>NFL West: Arizona | La Rams | San Francisco | Seattle</h6></a>
+                        <a href="#division_4"> <h6>NFC West: Arizona | La Rams | San Francisco | Seattle</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
                         <a href="#division_5"><h6>AFC East: Buffalo | Miami | New England | NY Jets</h6></a>

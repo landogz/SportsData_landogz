@@ -224,7 +224,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Washington T</td>
+                <td class="first-column">@Washington T</td>
                 <td>10/5</td>
                 <td colspan="2">1-4 L5</td>
                 
@@ -292,7 +292,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Cleveland S</td>
+                <td class="first-column">@Cleveland S</td>
                 <td>12/16</td>
                 <td colspan="2"></td>
                 <td colspan="2">1-5 oU Game 14</td>
@@ -304,9 +304,9 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">ARIZONA</td>
+                <td class="first-column">ATLANTA</td>
                 <td>12/31</td>
-                <td colspan="2">31 L4</td>
+                <td colspan="2">3-1 L4</td>
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -405,7 +405,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>8-15</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
@@ -413,7 +413,7 @@
                 <h6>3-3</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>7-18</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">

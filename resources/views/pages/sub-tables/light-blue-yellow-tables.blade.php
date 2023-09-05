@@ -267,8 +267,8 @@
             <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td>11/19</td>
-                <td colspan="2"></td>
                 <td colspan="2">^5-0 L5 / 8-2 H</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona •</td>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>13-10</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>3-6</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>14-9</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">

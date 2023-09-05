@@ -183,7 +183,7 @@
         <tbody>
             <tr>
                 <td class="first-column">DETROIT T</td>
-                <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
@@ -198,7 +198,7 @@
             </tr>
             <tr>
                 <td class="first-column">DETROIT T</td>
-                <td>9/10</td>
+                <td>9/7</td>
                 <td colspan="2">3-1 L4</td>
                 <td colspan="2"></td>
             </tr>
@@ -402,7 +402,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>10-11</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
@@ -410,7 +410,7 @@
                 <h6>9-9</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>10-11</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">

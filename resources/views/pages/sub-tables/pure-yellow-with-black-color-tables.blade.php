@@ -266,7 +266,7 @@
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td>11/19</td>
-                <td colspan="2">^5-2 L77</td>
+                <td colspan="2">^5-2 L7</td>
                 
                 <td colspan="2">1-4 ATS Game 11</td>
             </tr>
@@ -336,7 +336,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Su Game One Home</h6>
+                <h6>08-1 Su Game One home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>12-10</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>5-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>13-8</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">

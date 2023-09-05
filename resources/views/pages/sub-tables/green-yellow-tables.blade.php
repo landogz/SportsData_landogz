@@ -286,7 +286,7 @@
             <tr>
                 <td class="first-column">@NY Giants M</td>
                 <td>12/11</td>
-                <td colspan="2">5-0 L5</td>
+                <td colspan="2"></td>
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -366,7 +366,7 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-13</h6>
+                <h6>23-13</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>15-8</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>7-4</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>11-10</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">

@@ -200,13 +200,13 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td>9/10</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="2">1-3 L4</td>
                 
                 <td colspan="2">1-5 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona</td>
-                <td>9/12</td>
+                <td>9/17</td>
                 <td colspan="2">0-4 L4</td>
                 
                 <td colspan="2">1-8 oU Game 2</td>
@@ -214,8 +214,8 @@
             <tr>
                 <td class="first-column">@San Francisco T</td>
                 <td>9/21</td>
-                <td colspan="2"></td>
                 <td colspan="2">1-4 L5</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SEATTLE M</td>
@@ -273,7 +273,7 @@
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY M</td>
-                <td>12/12</td>
+                <td>12/11</td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans</td>
@@ -283,7 +283,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Philadelphia • M</td>
-                <td>12/24</td>
+                <td>12/25</td>
                 <td colspan="2">1-3 L4</td>
                 
                 <td colspan="2">4-1 Ou Game 15</td>
@@ -389,7 +389,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>11-12</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
@@ -397,7 +397,7 @@
                 <h6>2-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>15-7</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">

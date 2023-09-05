@@ -230,7 +230,7 @@
                 <td colspan="2">6-1 ATS Game 5</td>
             </tr>
             <tr>
-                <td class="first-column">Houston</td>
+                <td class="first-column">@Houston</td>
                 <td>10/15</td>
                 <td colspan="2"></td>
                 <td colspan="2"></td>
@@ -244,7 +244,7 @@
 
             </tr>
             <tr>
-                <td class="first-column">Indianapolis</td>
+                <td class="first-column">@Indianapolis</td>
                 <td>10/29</td>
                 <td colspan="2"></td>
                 
@@ -258,7 +258,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Minnesota</td>
+                <td class="first-column">@Minnesota</td>
                 <td>11/12</td>
                 <td colspan="2">3-1 L4</td>
                 <td colspan="2"></td>
@@ -270,7 +270,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Atlanta •</td>
+                <td class="first-column">@Atlanta •</td>
                 <td>11/26</td>
                 <td colspan="2">1-3 L4</td>
                 
@@ -296,13 +296,13 @@
                 <td colspan="2">1-4 oU Game 14</td>
             </tr>
             <tr>
-                <td class="first-column">LA Rams T</td>
+                <td class="first-column">@LA Rams T</td>
                 <td>12/21</td>
                 <td colspan="2">0-3 L3A</td>
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">Tampa Bay •</td>
+                <td class="first-column">@Tampa Bay •</td>
                 <td>12/31</td>
                 <td colspan="2">^3-1 L4</td>
                 <td colspan="2">4-0 ATS Game 16</td>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>7-11</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>5-7</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>12-7</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">

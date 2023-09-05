@@ -206,7 +206,7 @@
             </tr>
             <tr>
                 <td class="first-column">INDIANAPOLIS •</td>
-                <td>9/18</td>
+                <td>9/17</td>
                 <td colspan="2">3-7 L10 / 1-9 H</td>
                 <td colspan="2">1-6 oU Game 2</td>
             </tr>
@@ -291,7 +291,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Tennessee •</td>
-                <td>12/16</td>
+                <td>12/17</td>
                 <td colspan="2">4-1 L5</td>
                 <td colspan="2">4-1 ATS Game 14</td>
             </tr>
@@ -404,7 +404,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>6-16</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
@@ -412,7 +412,7 @@
                 <h6>6-3</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>11-10</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">

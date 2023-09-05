@@ -183,7 +183,7 @@
 
         <tbody>
             <tr>
-                <td class="first-column">NY Jets • M</td>
+                <td class="first-column">@NY Jets • M</td>
                 <td  class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
                 <td></td>
@@ -198,7 +198,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">NY Jets • M</td>
+                <td class="first-column">@NY Jets • M</td>
                 <td>9/11</td>
                 <td colspan="2"></td>
                 
@@ -271,7 +271,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Philadelphia</td>
-                <td>11/23</td>
+                <td>11/26</td>
                 <td colspan="2"></td>
                 
                 <td colspan="2">1-5 oU Game 12</td>
@@ -296,8 +296,8 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">LA Chargers S</td>
-                <td>12/25</td>
+                <td class="first-column">@LA Chargers S</td>
+                <td>12/23</td>
                 <td colspan="2">1-3 L4</td>
                 <td colspan="2">4-1 ATS Game 15</td>
             </tr>
@@ -378,7 +378,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-14</h6>
+                <h6>14-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>9-11</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>8-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>12-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">

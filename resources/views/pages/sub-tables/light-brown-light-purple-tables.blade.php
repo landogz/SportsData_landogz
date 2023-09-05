@@ -264,7 +264,7 @@
             </tr>
             <tr>
                 <td class="first-column">CINCINNATI • T</td>
-                <td>11/19</td>
+                <td>11/16</td>
                 <td colspan="2">^1-3-1 L5</td>
                 
                 <td colspan="2"></td>
@@ -403,7 +403,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>13-12</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
@@ -411,7 +411,7 @@
                 <h6>2-6</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>13-8</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">

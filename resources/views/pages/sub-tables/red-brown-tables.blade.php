@@ -333,7 +333,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 RD’S 6</h6>
+                <h6>11-3 RD’S 6 ></h6>
                 <h6>( 0-0 )</h6>
             </div>
 
@@ -401,7 +401,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>Hm off Away</h6>
+                <h6>H off Away</h6>
                 <h6>10-9</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
@@ -409,7 +409,7 @@
                 <h6>4-6</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>Aw off Home</h6>
+                <h6>A off Home</h6>
                 <h6>9-9</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
