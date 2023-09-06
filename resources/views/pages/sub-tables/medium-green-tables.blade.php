@@ -174,7 +174,8 @@
                 <th>SITE/FOE</th>
                 <th>DATE</th>
                 <th>SU</th>
-                <th>PF-PA ROLE</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
                 <th>ROLE</th>
                 <th>OU RESULTS</th>
 
@@ -187,26 +188,27 @@
                 <td class="categories-border-right">9/11</td>
                 <td class="categories-border-right"></td>
                 <td></td>
+                <td>2'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">BUFFALO • M</td>
                 <td>9/11</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">0-4 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Dallas</td>
                 <td>9/17</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-5 ATS Game 2</td>
             </tr>
             <tr>
@@ -225,7 +227,7 @@
             <tr>
                 <td class="first-column">@Denver</td>
                 <td>10/8</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">4-1 Ou Game 5</td>
             </tr>
             <tr>
@@ -244,7 +246,7 @@
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td>10/29</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">0-5 ATS Game 8</td>
             </tr>
             <tr>
@@ -265,20 +267,20 @@
             <tr>
                 <td class="first-column">@Buffalo •</td>
                 <td>11/19</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">1-4 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI • F</td>
                 <td>11/24</td>
-                <td colspan="2">2-8 L10</td>
+                <td colspan="3">2-8 L10</td>
                 <td colspan="2">6-1 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">0-4 oU Game 13</td>
             </tr>
             <tr>
@@ -310,7 +312,7 @@
             <tr>
                 <td class="first-column">@New England •</td>
                 <td>1/7</td>
-                <td colspan="2">^5-0 L5</td>
+                <td colspan="3">^5-0 L5</td>
                 <td colspan="2">0-2 ATS Game 17</td>
             </tr>
 

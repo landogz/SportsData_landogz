@@ -174,7 +174,8 @@
                 <th>SITE/FOE</th>
                 <th>DATE</th>
                 <th>SU</th>
-                <th>PF-PA ROLE</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
                 <th>ROLE</th>
                 <th>OU RESULTS</th>
 
@@ -187,26 +188,27 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
                 <td></td>
+                <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">41</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td>9/10</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">8-1 Ou Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Carolina • M</td>
                 <td>9/18</td>
-                <td colspan="2">1-3 L4</td>
+                <td colspan="3">1-3 L4</td>
                 <td colspan="2">0-6 ATS Game 2</td>
             </tr>
             <tr>
@@ -218,14 +220,14 @@
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td>10/1</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="3">3-1 L4</td>
                 
                 <td colspan="2">7-1 ATS Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">@New England</td>
                 <td>10/8</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">6-1 ATS Game 5</td>
             </tr>
@@ -238,7 +240,7 @@
             <tr>
                 <td class="first-column">JACKSONVILLE T</td>
                 <td>10/19</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">8-2 ATS Game 7</td>
 
@@ -246,7 +248,7 @@
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td>10/29</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">7-1 ATS Game 8</td>
             </tr>
@@ -272,14 +274,14 @@
             <tr>
                 <td class="first-column">@Atlanta •</td>
                 <td>11/26</td>
-                <td colspan="2">1-3 L4</td>
+                <td colspan="3">1-3 L4</td>
                 
                 <td colspan="2">4-1 SU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">0-5 oU Game 12</td>
             </tr>
@@ -292,7 +294,7 @@
             <tr>
                 <td class="first-column">NY GIANTS</td>
                 <td>12/17</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-4 oU Game 14</td>
             </tr>
             <tr>
@@ -304,7 +306,7 @@
             <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td>12/31</td>
-                <td colspan="2">^3-1 L4</td>
+                <td colspan="3">^3-1 L4</td>
                 <td colspan="2">4-0 ATS Game 16</td>
             </tr>
             <tr>

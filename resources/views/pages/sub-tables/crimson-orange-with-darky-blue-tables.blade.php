@@ -173,7 +173,8 @@
                 <th>SITE/FOE</th>
                 <th>DATE</th>
                 <th>SU</th>
-                <th>PF-PA ROLE</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
                 <th>ROLE</th>
                 <th>OU RESULTS</th>
 
@@ -186,26 +187,27 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
                 <td></td>
+                <td>-3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">LAS VEGAS •</td>
                 <td>9/10</td>
-                <td colspan="2">0-4 L4</td>
+                <td colspan="3">0-4 L4</td>
                 <td colspan="2">0-4 oU Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td>9/17</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-4 oU Game 2</td>
             </tr>
             <tr>
@@ -230,7 +232,7 @@
             <tr>
                 <td class="first-column">@Kansas City • T</td>
                 <td>10/12</td>
-                <td colspan="2">3-0 L3</td>
+                <td colspan="3">3-0 L3</td>
                 <td colspan="2">1-6 oU Game 6</td>
             </tr>
             <tr>
@@ -243,7 +245,7 @@
             <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td>10/29</td>
-                <td colspan="2">^3-0 L3</td>
+                <td colspan="3">^3-0 L3</td>
                 <td colspan="2">4-1 ATS Game 8</td>
             </tr>
             <tr>
@@ -257,47 +259,47 @@
             <tr>
                 <td class="first-column">@Buffalo M</td>
                 <td>11/13</td>
-                <td colspan="2">0-4 L4</td>
+                <td colspan="3">0-4 L4</td>
                 
                 <td colspan="2">1-4 Ou Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td>11/19</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">1-9 oU Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td>11/26</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-5 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Houston</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">13-2 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">@LA CHARGERS •</td>
                 <td>12/10</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">4-0 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit S</td>
                 <td>12/16</td>
-                <td colspan="2">3-0L3</td>
+                <td colspan="3">3-0L3</td>
                 <td colspan="2">1-4 ATS Game 14</td>
             </tr>
             
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td>12/24</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-8 ATS Game 15</td>
             </tr>
             <tr>
@@ -309,7 +311,7 @@
             <tr>
                 <td class="first-column">@Las Vegas •</td>
                 <td>1/7</td>
-                <td colspan="2">^0-4 L4</td>
+                <td colspan="3">^0-4 L4</td>
                 <td colspan="2">2-0 Ou Game 17</td>
             </tr>
 

@@ -173,7 +173,8 @@
                 <th>SITE/FOE</th>
                 <th>DATE</th>
                 <th>SU</th>
-                <th>PF-PA ROLE</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
                 <th>ROLE</th>
                 <th>OU RESULTS</th>
 
@@ -186,13 +187,14 @@
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right"></td>
                 <td></td>
+                <td>-6'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">54'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
@@ -211,7 +213,7 @@
             <tr>
                 <td class="first-column">CHICAGO</td>
                 <td>9/24</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="3">3-1 L4</td>
                 
                 <td colspan="2">4-0 ATS Game 3</td>
             </tr>
@@ -224,32 +226,32 @@
             <tr>
                 <td class="first-column">@Minnesota</td>
                 <td>10/8</td>
-                <td colspan="2">0-3 L3</td>
+                <td colspan="3">0-3 L3</td>
                 <td colspan="2">0-4 ATS Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">DENVER • T</td>
                 <td>10/12</td>
-                <td colspan="2">1-5 L6 / 3-7 H</td>
+                <td colspan="3">1-5 L6 / 3-7 H</td>
                 <td colspan="2">2-8 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td>10/22</td>
-                <td colspan="2">^0-3 L3</td>
+                <td colspan="3">^0-3 L3</td>
                 
                 <td colspan="2">4-1 ATS Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">@Denver •</td>
                 <td>10/29</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-4 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">n MIAMI *</td>
                 <td>11/5</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2">5-0 SU Game 9</td>
 
@@ -264,33 +266,33 @@
             <tr>
                 <td class="first-column">PHILADELPHIA M</td>
                 <td>11/20</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="3">3-1 L4</td>
                 
                 <td colspan="2">1-6 ATS Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">Las Vegas •</td>
                 <td>11/26</td>
-                <td colspan="2">0-3 L3</td>
+                <td colspan="3">0-3 L3</td>
                 <td colspan="2">0-4 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Green Bay</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">0-4 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">BUFFALO</td>
                 <td>12/10</td>
-                <td colspan="2">4-1 L5</td>
+                <td colspan="3">4-1 L5</td>
                 
                 <td colspan="2">4-1 Ou Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@New England M</td>
                 <td>12/18</td>
-                <td colspan="2">^3-1 L4 / 7-3 H</td>
+                <td colspan="3">^3-1 L4 / 7-3 H</td>
                 <td colspan="2">4-1 Ou Game 14</td>
             </tr>
             
@@ -303,13 +305,13 @@
             <tr>
                 <td class="first-column">CINCINNATI</td>
                 <td>12/31</td>
-                <td colspan="2">^1-5 L6 / 7-2 A</td>
+                <td colspan="3">^1-5 L6 / 7-2 A</td>
                 <td colspan="2">6-1 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers •</td>
                 <td>1/7</td>
-                <td colspan="2">1-5 L6H</td>
+                <td colspan="3">1-5 L6H</td>
                 <td colspan="2">2-0 Ou Game 17</td>
             </tr>
 

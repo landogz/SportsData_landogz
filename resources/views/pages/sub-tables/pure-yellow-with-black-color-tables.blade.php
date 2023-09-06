@@ -175,7 +175,8 @@
                 <th>SITE/FOE</th>
                 <th>DATE</th>
                 <th>SU</th>
-                <th>PF-PA ROLE</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
                 <th>ROLE</th>
                 <th>OU RESULTS</th>
 
@@ -188,13 +189,14 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right"></td>
                 <td></td>
+                <td>2'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">41</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
-                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
@@ -207,7 +209,7 @@
             <tr>
                 <td class="first-column">CLEVELAND • M</td>
                 <td>9/18</td>
-                <td colspan="2">1-4 L5</td>
+                <td colspan="3">1-4 L5</td>
                 <td colspan="2">0-4 ATS Game 2</td>
             </tr>
             <tr>
@@ -232,7 +234,7 @@
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>10/15</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">0-10 oU Game 6</td>
             </tr>
             <tr>
@@ -251,7 +253,7 @@
             <tr>
                 <td class="first-column">TENNESSEE T</td>
                 <td>11/2</td>
-                <td colspan="2">3-0 L3</td>
+                <td colspan="3">3-0 L3</td>
                 
                 <td colspan="2">4-1 ATS Game 9</td>
 
@@ -266,20 +268,20 @@
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td>11/19</td>
-                <td colspan="2">^5-2 L7</td>
+                <td colspan="3">^5-2 L7</td>
                 
                 <td colspan="2">1-4 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>11/26</td>
-                <td colspan="2">1-4 L5</td>
+                <td colspan="3">1-4 L5</td>
                 <td colspan="2">0-4 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2">1-5 ATS Game 13</td>
             </tr>
             <tr>
