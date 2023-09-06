@@ -51,7 +51,7 @@
         font-weight: 800;
         white-space: nowrap;
         text-align: center;
-    padding: 0px 8px !important;
+    padding: 0px 5px !important;
     }
 
     .border-red-black-solid-header { 

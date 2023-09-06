@@ -153,7 +153,7 @@
 
 
     .container-max-width-custom { 
-        max-width: 1660px !important;
+        max-width: 1600px !important;
     }
 
     .sports-data-table-contents-wrapper { 
@@ -325,7 +325,7 @@
         font-weight: 800;
         white-space: nowrap;
         text-align: center;
-    padding: 0px 8px !important;
+    padding: 0px 5px !important;
     }
 
     .border-blue-solid-header { 
