@@ -1,0 +1,820 @@
+
+    body{
+        background-color: white !important;
+    }
+    .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
+    /* background-color: #000000; */
+    background-color: #ff6000;
+    /* border: unset; */
+    border-radius: 50%;
+    /* padding: 0.7rem; */
+    }
+
+    .box-lightblue-top.aft h6 {
+        font-weight: 500;
+    }
+
+    .box-lightblue-top h6 {
+        font-size: 10px;
+        text-align: center;
+        color: #717171;
+        font-weight: 800;
+    }
+
+    .box-lightblue-col-bottom h4.interactive_spot {
+        text-align: center;
+        color: #717171;
+        font-weight: 500;
+        padding: 0rem;
+        margin: 0;
+    }
+
+    .border-line {
+        border-top: 3px solid #577293;
+        border-bottom: 3px solid #577293;
+        padding: 0.5rem;
+        margin: 2rem 0rem 1rem 0rem;
+    }
+
+    .box-lightblue-col-top h4.interactive {
+        text-align: center;
+        color: #717171;
+        font-weight: 700;
+    }
+
+    
+
+    .box-lightblue-top {
+        border: 1px solid #A3B1C4;
+        border-radius: 15px;
+        padding: 2px;
+        margin: 1rem 0rem 1rem 0rem;
+    }
+
+    .box-lightblue-small {
+        border: 1px solid #A3B1C4;
+        border-radius: 15px;
+        padding: 2.2rem 0rem 2.2rem 0rem;
+    }
+
+    .box-lightblue-small h6 {
+        font-size: 12px;
+        color: #717171;
+        font-weight: 700;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .box-lightblue-col-bottom h4.interactive {
+        text-align: center;
+        color: #717171;
+        font-weight: 700;
+        padding: 0.9rem;
+    }
+
+    .box-violet-top h4.sportsdata {
+        color: #A72BBC;
+        text-transform: uppercase;
+    }
+
+    .box-violet-top {
+        border: 1px solid #574387;
+        border-radius: 15px;
+        padding: 1rem 0rem 0.5rem 0rem;
+    }
+
+    .box-violet-top p.sportsdata-subtitle {
+        color: #CC9B76;
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+
+    .custom-control-label::before {
+        top: 0.4rem !important;
+        left: -1.6rem !important;
+        width: 2.3rem !important;
+        height: 2rem !important;
+        border: 4px solid #554186;
+    }
+    .custom-control-label::after {
+        top: 0.3rem !important;
+        left: -1.2rem !important;
+        width: 1.5rem !important;
+        height: 2rem !important;
+    }
+
+    .custom-control {
+        margin-right: 0.5rem;
+        padding-left: 2.7rem;
+        padding-bottom: 3rem;
+    }
+
+    .custom-checkbox .custom-control-label::before {
+        border-radius: 50% !important;
+    }
+
+    .bulk-various-color-table-wrapper .img-fluid {
+        max-width: 100%;
+        height: 174px;
+        object-fit: contain;
+        width: 145px;
+    }
+
+    .outline-tendencies {
+        margin-bottom: 1rem;
+    }
+
+    .bulk-various-color-table-wrapper th {
+        text-align: start !important;
+        padding-inline: .5rem !important;
+    }
+
+    .bulk-various-color-table-wrapper td {
+        width: 0% !important;
+    }
+
+    .bulk-various-color-table-wrapper .border-blue-outline-header, .bulk-various-color-table-wrapper .border-red-outline-header, .bulk-various-color-table-wrapper .border-dark-light-green-outline-header, .bulk-various-color-table-wrapper .border-red-yellow-outline-header {
+        text-align: center;
+        font-size: 10px !important;
+    }
+
+    .bulk-various-color-table-wrapper table tbody tr td {
+        text-align: start !important;
+    }
+
+    .bulk-various-color-table-wrapper table { 
+        width: 100% !important;
+    }
+
+    .first-column {
+        border-right: 2px solid black !important;
+        padding: 8px;
+    }
+
+
+    .container-max-width-custom { 
+        max-width: 1630px !important;
+    }
+
+    .sports-data-table-contents-wrapper { 
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 1rem;
+    }
+
+
+
+
+    
+
+    @media only screen and (min-width: 1200px) and (max-width: 1550px) {
+        .sports-data-header {
+            background-position: right;
+        }
+    }
+
+    .sports-data-header h2 { 
+        color: white;
+        text-align: center;
+        padding-top: 20px;
+        font-size: 22px;
+    }
+
+    .sports-data-interactive-month { 
+        display: flex;
+        justify-content: center;
+        border: 1px solid #A3B1C4;
+        border-radius: 15px;
+        padding: 2px;
+        margin: 1rem 0;
+        gap: 10rem;
+    }
+
+    .sports-data-interactive-month h6{
+        font-size: 10px;
+        text-align: center;
+        color: #717171;
+        font-weight: 800;
+    }
+
+    .table-of-contents-grid { 
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 1rem 0;
+        gap: 10px;
+    }
+
+    .welcome-to-the-all-sports-data { 
+        display: flex;
+        gap: 10px;
+    }
+
+    b.text-danger { 
+        font-size: 24px;
+        vertical-align: middle;
+        color: #D2232A;
+    }
+
+    .table-of-contents-grid p { 
+        font-size: 13px;
+        font-weight: 600;
+    }
+    
+    .welcome-to-the-all-sports-data p {
+        margin-bottom: .5rem;
+    }
+
+    .table-contents-issue-bg { 
+        background-color: #F8F5DD;
+        padding: .6rem;
+    }
+
+    .table-contents-issue-bg h6{ 
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .in-this-issue-below { 
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .in-this-issue-below-row { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .in-this-issue-below-row h6 { 
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .abbreviations-legend-flex { 
+        display: flex;
+        justify-content: space-between;
+        padding: 1.3rem;
+        border-bottom: 3px solid #577293;
+        border-left: 3px solid #577293;
+        border-right: 3px solid #577293;
+    }
+
+    .abbreviations-legend-inside-flex { 
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 8px;
+    }
+    .abbreviations-legend-inside-flex h6, .abbreviations-legend-inside-flex b {
+        font-size: 10px;
+    }
+
+    .bulk-various-color-table-wrapper { 
+        display: grid;
+        grid-template-columns: repeat(4, 385px);
+        column-gap: 20px;
+        row-gap: 15px;
+    }
+
+    /********  Blue  **********/
+    .border-blue-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #1B3A6A;
+        border-radius: 15px;        
+        padding: 0px 8px;
+    }
+
+    .border-blue-outline-header h6 { 
+        font-size: 10px;
+        color: #1B3A6A;
+        font-weight: 800;
+    }
+
+    .border-blue-outline-header small { 
+        font-size: 110% !important;
+    }
+
+    .blue-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .blue-table table { 
+        margin-top: 0.25rem;
+        border: 2px solid #000000;
+    }
+
+    .blue-table thead tr { 
+        background-color: #d3dae4;
+        border-bottom: 1px solid #1B3A6A;
+    }
+
+    .blue-table table tbody tr .first-column {
+        padding: 3px;
+        background-color: #d3dae4;
+        color: #1B3A6A;
+    }
+
+    .blue-table table tbody tr {
+        border-bottom: 1px solid #1B3A6A;
+    }
+
+    .blue-table table tbody tr td {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-blue-solid-header { 
+        background-color: #1B3A6A;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .blue-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-blue-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-blue-wrapper .outline-tendencies {
+        background-color: #D3DAE4;
+        border: 1px solid #1B3A6A;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-blue-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #1B3A6A;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+        white-space: nowrap;
+    } 
+
+    .tendecies-blue-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+    .tendecies-blue-wrapper-table-between div{
+        padding-inline: 5px;
+    }
+
+    /* .tendecies-blue-wrapper-table-between-border { 
+        border-right: 1px solid #000;
+        padding-inline: .5rem;
+    } */
+
+    .tendecies-blue-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .tendecies-blue-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+
+
+    .border-blue-solid-header-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-blue-solid-header-between div{
+        padding-inline: 5px;
+    } 
+
+    /* .border-blue-solid-header-between-white {
+        border-right: 1px solid #fff;
+        padding-right: 3rem;
+    }  */
+
+    .border-blue-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+    }
+    
+    .border-blue-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .border-blue-solid-header-between, .border-red-solid-header-between, .border-dark-light-green-solid-header-between, .border-red-yellow-solid-header-between, .border-orange-violet-solid-header-between, .border-sky-blue-solid-header-between, .border-green-yellow-solid-header-between, .border-purple-yellow-solid-header-between, .border-red-black-solid-header-between, .border-sky-blue-black-solid-header-between, .border-gold-black-solid-header-between, .border-red-brown-solid-header-between, .border-light-gold-red-solid-header-between, .border-light-blue-yellow-solid-header-between, .border-dark-red-light-brown-solid-header-between, .border-light-green-dark-blue-solid-header-between, .border-light-red-light-blue-solid-header-between, .border-light-blue-orange-blue-green-solid-header-between, .border-dark-blue-light-red-solid-header-between, .border-medium-green-solid-header-between, 
+    .border-medium-green-solid-header-between,
+    .border-light-brown-light-purple-solid-header-between,
+    .border-light-orange-with-dark-color-solid-header-between,
+    .border-pure-orange-with-dark-color-solid-header-between,
+    .border-pure-yellow-with-black-color-solid-header-between,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between,
+    .border-golden-with-blue-green-black-solid-header-between,
+    .border-crimson-dark-bluey-solid-header-between,
+    .border-crimson-orange-with-darky-blue-solid-header-between,
+    .border-crimson-yellow-crimson-red-solid-header-between,
+    .border-blue-light-gray-with-darker-solid-header-between,
+    .border-yellow-orange-with-blueish-solid-header-between{
+        justify-content: space-between !important;
+        gap: 11px;
+    }
+
+    @media only screen and (max-width: 1439px) { 
+        .bulk-various-color-table-wrapper { 
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        }
+    }
+
+    @media only screen and (max-width: 767px) { 
+        .sports-data-table-contents-wrapper { 
+            display: unset !important;
+        }
+
+        .border-line, .border-line2-wide, .border-line1, .border-line1-bottom, .border-line2-wide-bottom, .border-line2-narrow {
+            display: none;
+        }
+
+        .col-md-4 .checkbox-borderr {
+            display: none;
+        }
+
+        .bulk-various-color-table-wrapper table tr .first-column {
+            color: white !important;
+        }
+
+        .bulk-various-color-table-wrapper .blue-table table tr .first-column {
+            color: #000 !important;
+        }
+
+        .sports-data-interactive-month { 
+            gap: 0rem;
+        }
+
+        .table-of-contents-grid { 
+            display: unset;
+        }
+
+        .bulk-various-color-table-wrapper { 
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .bulk-various-color-table-wrapper table thead th {
+            white-space: unset !important;
+        }
+
+        .bulk-various-color-table-wrapper table {
+            width: 90% !important;
+            margin-inline: auto;
+        }
+        
+        .container-max-width-custom {
+            padding-inline: 0 !important;
+        }
+
+        .blue-table {
+            grid-area: 3;
+        }
+
+        .red-table {
+            grid-area: 5;
+        }
+
+        .dark-light-green-table {
+            grid-area: 7;
+        }
+
+        .red-yellow-table {
+            grid-area: 9;
+        }
+
+        .orange-violet-table{
+            grid-area: 12;
+        }
+
+        .sky-blue-table {
+            grid-area: 14;
+        }
+
+        .green-yellow-table {
+            grid-area: 16;
+        }
+
+        .purple-yellow-table {
+            grid-area: 18;
+        }
+
+        .red-black-table {
+            grid-area: 21;
+        }
+
+        .sky-blue-black-table {
+            grid-area: 23;
+        }
+
+        .gold-black-table {
+            grid-area: 25;
+        }
+
+        .red-brown-table {
+            grid-area: 27;
+        }
+
+        .light-gold-red-table {
+            grid-area: 30;
+        }
+
+        .light-blue-yellow-table {
+            grid-area: 32;
+        }
+
+        .dark-red-light-brown-table {
+            grid-area: 34;
+        }
+
+        .light-green-dark-blue-table {
+            grid-area: 36;
+        }
+
+        .light-red-light-blue-table {
+            grid-area: 39;
+        }
+
+        .light-blue-orange-blue-green-table {
+            grid-area: 41;
+        }
+
+        .dark-blue-light-red-table {
+            grid-area: 43;
+        }
+
+        .medium-green-table {
+            grid-area: 45;
+        }
+
+        .light-brown-light-purple-table {
+            grid-area: 48;
+        }
+
+        .light-orange-with-dark-color-table {
+            grid-area: 50;
+        }
+
+        .pure-orange-with-dark-color-table {
+            grid-area: 52;
+        }
+
+        .pure-yellow-with-black-color-table {
+            grid-area: 54;
+        }
+
+        .pure-dark-purple-with-crimson-red-table {
+            grid-area: 57;
+        }
+
+        .pure-slight-blue-with-slight-grey-table {
+            grid-area: 59;
+        }
+
+        .golden-with-blue-green-black-table {
+            grid-area: 61;
+        }
+
+        .crimson-dark-bluey-table {
+            grid-area: 63;
+        }
+
+        .crimson-orange-with-darky-blue-table {
+            grid-area: 66;
+        }
+
+        .crimson-yellow-crimson-red-table {
+            grid-area: 68;
+        }
+
+
+        .blue-light-gray-with-darker-table {
+            grid-area: 70;
+        }
+
+        .yellow-orange-with-blueish-table {
+            grid-area: 72;
+        }
+
+        .sportsdata, .sportsdata-subtitle {
+            text-align: center;
+        }
+    }
+
+    @media only screen and (max-width: 1439px) {
+        .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
+        .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
+            justify-content: space-between !important;
+        }
+    }
+
+    @media only screen and (max-width: 767px) {
+        .tendencies-blue-wrapper, .tendencies-red-wrapper, .tendencies-dark-light-green-wrapper, .tendencies-red-yellow-wrapper, .tendencies-orange-violet-wrapper, .tendencies-sky-blue-wrapper, .tendencies-green-yellow-wrapper, .tendencies-purple-yellow-wrapper, .tendencies-red-black-wrapper, .tendencies-sky-blue-black-wrapper, .tendencies-gold-black-wrapper, .tendencies-red-brown-wrapper, 
+        .tendencies-light-gold-red-wrapper, .tendencies-light-blue-yellow-wrapper, .tendencies-dark-red-light-brown-wrapper, .tendencies-light-green-dark-blue-wrapper, .tendencies-light-red-light-blue-wrapper, .tendencies-light-blue-orange-blue-green-wrapper, .tendencies-dark-blue-light-red-wrapper, .tendencies-medium-green-wrapper, .tendencies-light-brown-light-purple-wrapper, .tendencies-light-orange-with-dark-color-wrapper, .tendencies-pure-orange-with-dark-color-wrapper, .tendencies-pure-yellow-with-black-color-wrapper, .tendencies-pure-dark-purple-with-crimson-red-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-pure-slight-blue-with-slight-grey-wrapper, .tendencies-golden-with-blue-green-black-wrapper, .tendencies-crimson-dark-bluey-wrapper, .tendencies-crimson-orange-with-darky-blue-wrapper, .tendencies-crimson-yellow-crimson-red-wrapper, .tendencies-blue-light-gray-with-darker-wrapper, .tendencies-yellow-orange-with-blueish-wrapper{
+            justify-content: space-between !important;
+            padding-inline: .5rem;
+        }
+
+        
+    }
+
+    @media only screen and (max-width: 425px) {
+        .custom-gap-division {
+            gap: 0 !important;
+        }
+
+        .align-items-center {
+            padding-top: 0rem !important;
+        }
+
+        .every-division-column-middle {
+            background-size: contain !important;
+        }
+    }
+
+    .tendecies-blue-wrapper-table-between,
+    .tendecies-dark-light-green-wrapper-table-between,
+    .tendecies-red-yellow-wrapper-table-between,
+    .tendecies-orange-violet-wrapper-table-between,
+    .tendecies-sky-blue-wrapper-table-between,
+    .tendecies-green-yellow-wrapper-table-between,
+    .tendecies-purple-yellow-wrapper-table-between,
+    .tendecies-red-black-wrapper-table-between,
+    .tendecies-sky-blue-black-wrapper-table-between,
+    .tendecies-gold-black-wrapper-table-between,
+    .tendecies-red-brown-wrapper-table-between,
+    .tendecies-light-gold-red-wrapper-table-between,
+    .tendecies-light-blue-yellow-wrapper-table-between,
+    .tendecies-dark-red-light-brown-wrapper-table-between,
+    .tendecies-light-green-dark-blue-wrapper-table-between,
+    .tendecies-light-red-light-blue-wrapper-table-between,
+    .tendecies-light-blue-orange-blue-green-wrapper-table-between,
+    .tendecies-dark-blue-light-red-wrapper-table-between,
+    .tendecies-medium-green-wrapper-table-between,
+    .tendecies-light-brown-light-purple-wrapper-table-between,
+    .tendecies-light-orange-with-dark-color-wrapper-table-between,
+    .tendecies-pure-orange-with-dark-color-wrapper-table-between,
+    .tendecies-pure-yellow-with-black-color-wrapper-table-between,
+    .tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between,
+    .tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between,
+    .tendecies-golden-with-blue-green-black-wrapper-table-between,
+    .tendecies-crimson-dark-bluey-wrapper-table-between,
+    .tendecies-crimson-orange-with-darky-blue-wrapper-table-between,
+    .tendecies-crimson-yellow-crimson-red-wrapper-table-between,
+    .tendecies-blue-light-gray-with-darker-wrapper-table-between,
+    .tendecies-yellow-orange-with-blueish-wrapper-table-between,
+    .tendecies-red-wrapper-table-between {
+        justify-content: space-between !important;
+        /* gap: 11px;
+        width: 90% !important; */
+        margin-inline: auto !important;
+    }
+
+    .border-blue-solid-header-between-white-inside,
+    .border-red-solid-header-between-white-inside,
+    .border-dark-light-green-solid-header-between-white-inside,
+    .border-red-yellow-solid-header-between-white-inside,
+    .border-orange-violet-solid-header-between-white-inside,
+    .border-sky-blue-solid-header-between-white-inside,
+    .border-green-yellow-solid-header-between-white-inside,
+    .border-purple-yellow-solid-header-between-white-inside,
+    .border-red-black-solid-header-between-white-inside,
+    .border-sky-blue-black-solid-header-between-white-inside,
+    .border-gold-black-solid-header-between-white-inside,
+    .border-red-brown-solid-header-between-white-inside,
+    .border-light-gold-red-solid-header-between-white-inside,
+    .border-light-blue-yellow-solid-header-between-white-inside,
+    .border-dark-red-light-brown-solid-header-between-white-inside,
+    .border-light-green-dark-blue-solid-header-between-white-inside,
+    .border-light-red-light-blue-solid-header-between-white-inside,
+    .border-light-blue-orange-blue-green-solid-header-between-white-inside,
+    .border-dark-blue-light-red-solid-header-between-white-inside,
+    .border-medium-green-solid-header-between-white-inside,
+    .border-light-brown-light-purple-solid-header-between-white-inside,
+    .border-light-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-yellow-with-black-color-solid-header-between-white-inside,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside,
+    .border-golden-with-blue-green-black-solid-header-between-white-inside,
+    .border-crimson-dark-bluey-solid-header-between-white-inside,
+    .border-crimson-orange-with-darky-blue-solid-header-between-white-inside,
+    .border-crimson-yellow-crimson-red-solid-header-between-white-inside,
+    .border-blue-light-gray-with-darker-solid-header-between-white-inside,
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside{
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+    }
+
+    .border-blue-solid-header-between,
+    .border-red-solid-header-between,
+    .border-dark-light-green-solid-header-between,
+    .border-red-yellow-solid-header-between,
+    .border-orange-violet-solid-header-between,
+    .border-sky-blue-solid-header-between,
+    .border-green-yellow-solid-header-between,
+    .border-purple-yellow-solid-header-between,
+    .border-red-black-solid-header-between,
+    .border-sky-blue-black-solid-header-between,
+    .border-gold-black-solid-header-between,
+    .border-red-brown-solid-header-between,
+    .border-light-gold-red-solid-header-between,
+    .border-light-blue-yellow-solid-header-between,
+    .border-dark-red-light-brown-solid-header-between,
+    .border-light-green-dark-blue-solid-header-between,
+    .border-light-red-light-blue-solid-header-between,
+    .border-light-blue-orange-blue-green-solid-header-between,
+    .border-dark-blue-light-red-solid-header-between,
+    .border-medium-green-solid-header-between,
+    .border-light-brown-light-purple-solid-header-between,
+    .border-light-orange-with-dark-color-solid-header-between,
+    .border-pure-orange-with-dark-color-solid-header-between,
+    .border-pure-yellow-with-black-color-solid-header-between,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between,
+    .border-golden-with-blue-green-black-solid-header-between,
+    .border-crimson-dark-bluey-solid-header-between,
+    .border-crimson-orange-with-darky-blue-solid-header-between,
+    .border-crimson-yellow-crimson-red-solid-header-between,
+    .border-blue-light-gray-with-darker-solid-header-between,
+    .border-yellow-orange-with-blueish-solid-header-between{
+        gap: 0px !important;
+    }
+
+    .border-blue-solid-header-between-white-inside h6,
+    .border-red-solid-header-between-white-inside h6,
+    .border-dark-light-green-solid-header-between-white-inside h6,
+    .border-red-yellow-solid-header-between-white-inside h6,
+    .border-orange-violet-solid-header-between-white-inside h6,
+    .border-sky-blue-solid-header-between-white-inside h6,
+    .border-green-yellow-solid-header-between-white-inside h6,
+    .border-purple-yellow-solid-header-between-white-inside h6,
+    .border-red-black-solid-header-between-white-inside h6,
+    .border-sky-blue-black-solid-header-between-white-inside h6,
+    .border-gold-black-solid-header-between-white-inside h6,
+    .border-red-brown-solid-header-between-white-inside h6,
+    .border-light-gold-red-solid-header-between-white-inside h6,
+    .border-light-blue-yellow-solid-header-between-white-inside h6,
+    .border-dark-red-light-brown-solid-header-between-white-inside h6,
+    .border-light-green-dark-blue-solid-header-between-white-inside h6,
+    .border-light-red-light-blue-solid-header-between-white-inside h6,
+    .border-light-blue-orange-blue-green-solid-header-between-white-inside h6,
+    .border-dark-blue-light-red-solid-header-between-white-inside h6,
+    .border-medium-green-solid-header-between-white-inside h6,
+    .border-light-brown-light-purple-solid-header-between-white-inside h6,
+    .border-light-orange-with-dark-color-solid-header-between-white-inside h6,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside h6,
+    .border-pure-yellow-with-black-color-solid-header-between-white-inside h6,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside h6,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside h6,
+    .border-golden-with-blue-green-black-solid-header-between-white-inside h6,
+    .border-crimson-dark-bluey-solid-header-between-white-inside h6,
+    .border-crimson-orange-with-darky-blue-solid-header-between-white-inside h6,
+    .border-crimson-yellow-crimson-red-solid-header-between-white-inside h6,
+    .border-blue-light-gray-with-darker-solid-header-between-white-inside h6,
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside h6{
+        text-align: start !important;
+    }

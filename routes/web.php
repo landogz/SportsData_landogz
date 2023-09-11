@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Https\Controller\nfltouchdownController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::redirect('/','/home');
+Route::get('/home','HomeController@index')->name('home');
+
+Route::get('/odds', 'OddsController@index');
+Route::post('/odds/get-odds', 'OddsController@getOddsData');
+
+Route::get('/results', 'ResultsController@index');
+
+Route::get('/finals', 'Finals_resultsController@index');
+
+Route::get('/allodds', 'FinalsController@index');
+
+Route::get('/experts', 'ExpertsController@index');
+
+Route::get('/standings', 'standingsController@index');
+
+Route::get('/matchup', 'MatchupController@index');
+
+Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
+
+// Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');
