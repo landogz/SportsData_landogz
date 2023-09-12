@@ -17,7 +17,7 @@
     .border-crimson-orange-with-darky-blue-outline-header small { 
         font-size: 80% !important;
     }
-
+ 
     .crimson-orange-with-darky-blue-table th{ 
         font-size: 9px;
         white-space: nowrap;

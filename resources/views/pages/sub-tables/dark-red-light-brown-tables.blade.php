@@ -27,7 +27,7 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
-
+ 
     .dark-red-light-brown-table thead tr { 
         background-color: #891829;
         border-bottom: 1px solid #000;

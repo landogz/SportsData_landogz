@@ -22,7 +22,7 @@
         font-size: 9px;
         white-space: nowrap;
     }
-
+ 
     .crimson-yellow-crimson-red-table table { 
         margin-top: 0.25rem;
         border: 2px solid #000000;
