@@ -33,7 +33,7 @@
         border-bottom: 1px solid #000;
         color: #000;
     }
-
+ 
     .light-gold-red-table table tbody tr .first-column {
         padding: 3px;
         background-color: #B21E3D;

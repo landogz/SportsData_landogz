@@ -33,7 +33,7 @@
         border-bottom: 1px solid #AFBFCE;
         color: #075C90;
     }
-
+ 
     .sky-blue-table table tbody tr .first-column {
         padding: 3px;
         background-color: #075C90;

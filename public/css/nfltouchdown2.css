@@ -268,7 +268,7 @@
     .abbreviations-legend-inside-flex h6, .abbreviations-legend-inside-flex b {
         font-size: 10px;
     }
-
+ 
     .bulk-various-color-table-wrapper { 
         display: grid;
         grid-template-columns: repeat(4, 385px);
