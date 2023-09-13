@@ -183,11 +183,20 @@
             <tr>
                 <td class="first-column">@NEW ENGLAND</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>25-20</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">45&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA T</td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;">-7</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -196,14 +205,11 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@NEW ENGLAND</td>
-                <td>9/10</td>
-            </tr>
+            
             <tr>
                 <td class="first-column">MINNESOTA T</td>
                 <td>9/14</td>
-                <td colspan="3"></td>
+                <td colspan="3">3-1 L4H</td>
                 <td colspan="2">1-5 ATS Game 2</td>
             </tr>
             <tr>
