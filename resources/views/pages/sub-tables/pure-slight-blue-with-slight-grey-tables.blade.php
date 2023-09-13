@@ -324,7 +324,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-5 • FAVS: 4-5 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-5 • FAVS: 4-5 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -368,7 +368,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>14-20</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -376,11 +376,11 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-4</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-16</h6>
+                <h6>8-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -435,11 +435,11 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-1</h6>
+                    <h6>0-2</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-3</h6>
+                    <h6>2-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

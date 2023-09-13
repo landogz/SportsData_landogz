@@ -40,7 +40,7 @@
 </style>
 
 
-<div class="">
+<div class="" style="display: none;">
     <div class="row">
       <div class="col-12 col-sm-12 col-lg-6" id="schedule">
             <div class="sports-data-division-wrapper">

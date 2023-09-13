@@ -317,7 +317,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -380,11 +380,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-22</h6>
+                <h6>13-22</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-12</h6>
+                <h6>7-12</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>

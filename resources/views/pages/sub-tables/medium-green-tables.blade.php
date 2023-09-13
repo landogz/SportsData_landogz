@@ -323,7 +323,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 3-5 • FAVS: 0-2 • DOGS: 4-10</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-5 • FAVS: 0-2 • DOGS: 5-10</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -367,7 +367,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-18</h6>
+                <h6>16-18</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -375,11 +375,11 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>13-13</h6>
+                <h6>14-13</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -434,11 +434,11 @@
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>4-6</h6>
+                    <h6>5-6</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-7</h6>
+                    <h6>5-7</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

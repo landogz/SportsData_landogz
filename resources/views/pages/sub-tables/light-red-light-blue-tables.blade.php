@@ -323,7 +323,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HHOME: 6-2 • AWAY: 5-3 • FAVS: 9-5 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HHOME: 6-2 • AWAY: 5-4 • FAVS: 9-6 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -386,11 +386,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-14</h6>
+                <h6>19-15</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -398,7 +398,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -445,7 +445,7 @@
             <div class="border-light-red-light-blue-solid-header-between-white">
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>5-4</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

@@ -322,7 +322,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 3-5 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -366,11 +366,11 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-16</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-10</h6>
+                <h6>6-11</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -378,7 +378,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-13</h6>
+                <h6>11-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -429,7 +429,7 @@
             <div class="border-crimson-orange-with-darky-blue-solid-header-between-white">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>0-4</h6>
+                    <h6>0-5</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

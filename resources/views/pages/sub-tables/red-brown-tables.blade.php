@@ -321,7 +321,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-3 • FAVS: 5-8 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 6-3 • FAVS: 5-8 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">

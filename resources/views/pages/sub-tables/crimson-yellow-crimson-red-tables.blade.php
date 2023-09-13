@@ -207,12 +207,6 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">DETROIT T</td>
-                <td>9/7</td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td>9/17</td>
                 <td colspan="2"></td>

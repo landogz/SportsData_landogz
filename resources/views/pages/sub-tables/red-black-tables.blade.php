@@ -320,7 +320,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-4 • FAVS: 0-4 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-4 • FAVS: 1-4 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -364,11 +364,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>11-20</h6>
+                <h6>12-20</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-11</h6>
+                <h6>6-11</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -376,7 +376,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>7-16</h6>
+                <h6>8-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -427,7 +427,7 @@
             <div class="border-red-black-solid-header-between-white">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>2-4</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

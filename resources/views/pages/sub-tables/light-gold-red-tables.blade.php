@@ -324,7 +324,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 7-1 • FAVS: 2-4 • DOGS: 7-3</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 8-1 • FAVS: 2-4 • DOGS: 8-3</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -387,7 +387,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-12</h6>
+                <h6>22-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -395,11 +395,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>17-8</h6>
+                <h6>18-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-10</h6>
+                <h6>15-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

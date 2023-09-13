@@ -309,7 +309,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-1 • FAVS: 2-2 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-1 • FAVS: 2-2 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -353,7 +353,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>14-20</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -361,11 +361,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-14</h6>
+                <h6>9-15</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-15</h6>
+                <h6>9-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

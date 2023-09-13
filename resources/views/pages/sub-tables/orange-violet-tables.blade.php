@@ -324,7 +324,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-5 • FAVS: 3-3 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 3-5</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -368,11 +368,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-20</h6>
+                <h6>12-21</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-8</h6>
+                <h6>4-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -380,7 +380,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-15</h6>
+                <h6>9-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -431,7 +431,7 @@
             <div class="border-orange-violet-solid-header-between-white">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>2-4</h6>
+                    <h6>2-5</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

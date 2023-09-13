@@ -324,7 +324,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-3 • FAVS: 6-3 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-4 • FAVS: 6-4 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -387,11 +387,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-12</h6>
+                <h6>24-13</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-4</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -399,7 +399,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>19-9</h6>
+                <h6>19-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -446,7 +446,7 @@
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

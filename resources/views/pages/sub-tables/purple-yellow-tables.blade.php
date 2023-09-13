@@ -322,7 +322,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 2-5 • FAVS: 3-5 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -366,11 +366,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-19</h6>
+                <h6>15-20</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-16</h6>
+                <h6>11-17</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -378,7 +378,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
