@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: #0D6953;
     }
-
     .medium-green-table table tbody tr .first-column {
         padding: 3px;
         background-color: #0D6953;

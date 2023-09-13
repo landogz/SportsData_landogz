@@ -22,7 +22,6 @@
         font-size: 9px;
         white-space: nowrap;
     }
-
     .crimson-yellow-crimson-red-table table { 
         margin-top: 0.25rem;
         border: 2px solid #000000;
@@ -185,11 +184,20 @@
             <tr>
                 <td class="first-column">DETROIT T</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right">L</td>
+                <td>24-27</td>
+                <td>-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">54'&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Jacksonville</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td>-6'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">54'</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -323,7 +331,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-4 • FAVS: 7-7 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 7-8 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -337,7 +345,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-1 vs NFC foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -352,7 +360,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>14-4 Ou vs NDiv foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -367,11 +375,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-21</h6>
+                <h6>21-22</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-18</h6>
+                <h6>20-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>

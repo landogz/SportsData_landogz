@@ -17,7 +17,6 @@
     .border-blue-light-gray-with-darker-outline-header small { 
         font-size: 80% !important;
     }
-
     .blue-light-gray-with-darker-table th{ 
         font-size: 9px;
         white-space: nowrap;

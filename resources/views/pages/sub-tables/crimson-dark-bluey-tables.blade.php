@@ -17,8 +17,7 @@
     .border-crimson-dark-bluey-outline-header small { 
         font-size: 80% !important;
     }
-
-    .crimson-dark-bluey-table th{ 
+   .crimson-dark-bluey-table th{ 
         font-size: 9px;
         white-space: nowrap;
     }

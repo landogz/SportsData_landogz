@@ -31,7 +31,6 @@
         background-color: #d3dae4;
         border-bottom: 1px solid #AFBFCE;
     }
-
     .dark-light-green-table table tbody tr .first-column {
         padding: 3px;
         background-color: #2B6B6B;

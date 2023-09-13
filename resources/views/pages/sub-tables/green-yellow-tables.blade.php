@@ -32,8 +32,7 @@
         background-color: #FFECBC;
         border-bottom: 1px solid #AFBFCE;
         color: #005F40;
-    }
-
+}
     .green-yellow-table table tbody tr .first-column {
         padding: 3px;
         background-color: #005F40;

@@ -61,9 +61,13 @@
         .every-division-wrapper {
             grid-template-columns: 1fr !important;
         }
-    }
-
-
+   }
+    .d-flex-col-one h6 {
+    text-align: center;
+}
+.d-flex-col-one-inside h6 {
+    margin: 0px 10px;
+}
 </style>
 
 <div class="every-division-wrapper"  id="division_5">
@@ -72,12 +76,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC East</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0:0</h6>
-                    <h6>RF 0:0</h6>
+                    <h6>HF 0-0</h6>
+                    <h6>RF 0-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0:0</h6>
-                    <h6>RD 0:0</h6>
+                    <h6>HD 1-0</h6>
+                    <h6>RD 0-0</h6>
                 </div>
             </div>
 
@@ -86,12 +90,12 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0:0</h6>
-                    <h6>RF 0:0</h6>
+                    <h6>HF 0-0</h6>
+                    <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0:0</h6>
-                    <h6>RD 0:0</h6>
+                    <h6>HD 0-1</h6>
+                    <h6>RD 1-0</h6>
                 </div>
             </div>
         </div>
@@ -130,12 +134,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC West</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0:0</h6>
-                    <h6>RF 0:0</h6>
+                    <h6>HF 0-0</h6>
+                    <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0:0</h6>
-                    <h6>RD 0:0</h6>
+                    <h6>HD 0-0</h6>
+                    <h6>RD 1-0</h6>
                 </div>
             </div>
 
@@ -144,12 +148,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC East</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0:0</h6>
-                    <h6>RF 0:0</h6>
+                    <h6>HF 0-0</h6>
+                    <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0:0</h6>
-                    <h6>RD 0:0</h6>
+                    <h6>HD 0-1</h6>
+                    <h6>RD 0-0</h6>
                 </div>
             </div>
         </div>

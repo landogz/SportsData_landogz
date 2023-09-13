@@ -153,7 +153,7 @@
 
 
     .container-max-width-custom { 
-        max-width: 1600px !important;
+        max-width: 1630px !important;
     }
 
     .sports-data-table-contents-wrapper { 
@@ -267,11 +267,10 @@
     }
     .abbreviations-legend-inside-flex h6, .abbreviations-legend-inside-flex b {
         font-size: 10px;
-    }
-
+    } 
     .bulk-various-color-table-wrapper { 
         display: grid;
-        grid-template-columns: repeat(4, auto);
+        grid-template-columns: repeat(4, 385px);
         column-gap: 20px;
         row-gap: 15px;
     }
@@ -707,7 +706,114 @@
     .tendecies-yellow-orange-with-blueish-wrapper-table-between,
     .tendecies-red-wrapper-table-between {
         justify-content: space-between !important;
-        gap: 11px;
+     gap: 11px;
         width: 90% !important;
-        margin-inline: auto !important;
+      margin-inline: auto !important;
+    }
+
+    .border-blue-solid-header-between-white-inside,
+    .border-red-solid-header-between-white-inside,
+    .border-dark-light-green-solid-header-between-white-inside,
+    .border-red-yellow-solid-header-between-white-inside,
+    .border-orange-violet-solid-header-between-white-inside,
+    .border-sky-blue-solid-header-between-white-inside,
+    .border-green-yellow-solid-header-between-white-inside,
+    .border-purple-yellow-solid-header-between-white-inside,
+    .border-red-black-solid-header-between-white-inside,
+    .border-sky-blue-black-solid-header-between-white-inside,
+    .border-gold-black-solid-header-between-white-inside,
+    .border-red-brown-solid-header-between-white-inside,
+    .border-light-gold-red-solid-header-between-white-inside,
+    .border-light-blue-yellow-solid-header-between-white-inside,
+    .border-dark-red-light-brown-solid-header-between-white-inside,
+    .border-light-green-dark-blue-solid-header-between-white-inside,
+    .border-light-red-light-blue-solid-header-between-white-inside,
+    .border-light-blue-orange-blue-green-solid-header-between-white-inside,
+    .border-dark-blue-light-red-solid-header-between-white-inside,
+    .border-medium-green-solid-header-between-white-inside,
+    .border-light-brown-light-purple-solid-header-between-white-inside,
+    .border-light-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside,
+    .border-pure-yellow-with-black-color-solid-header-between-white-inside,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside,
+    .border-golden-with-blue-green-black-solid-header-between-white-inside,
+    .border-crimson-dark-bluey-solid-header-between-white-inside,
+    .border-crimson-orange-with-darky-blue-solid-header-between-white-inside,
+    .border-crimson-yellow-crimson-red-solid-header-between-white-inside,
+    .border-blue-light-gray-with-darker-solid-header-between-white-inside,
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside{
+        display: grid !important;
+        grid-template-columns: 75px 1fr !important;
+        gap: 0 !important;
+    }
+
+    .border-blue-solid-header-between,
+    .border-red-solid-header-between,
+    .border-dark-light-green-solid-header-between,
+    .border-red-yellow-solid-header-between,
+    .border-orange-violet-solid-header-between,
+    .border-sky-blue-solid-header-between,
+    .border-green-yellow-solid-header-between,
+    .border-purple-yellow-solid-header-between,
+    .border-red-black-solid-header-between,
+    .border-sky-blue-black-solid-header-between,
+    .border-gold-black-solid-header-between,
+    .border-red-brown-solid-header-between,
+    .border-light-gold-red-solid-header-between,
+    .border-light-blue-yellow-solid-header-between,
+    .border-dark-red-light-brown-solid-header-between,
+    .border-light-green-dark-blue-solid-header-between,
+    .border-light-red-light-blue-solid-header-between,
+    .border-light-blue-orange-blue-green-solid-header-between,
+    .border-dark-blue-light-red-solid-header-between,
+    .border-medium-green-solid-header-between,
+    .border-light-brown-light-purple-solid-header-between,
+    .border-light-orange-with-dark-color-solid-header-between,
+    .border-pure-orange-with-dark-color-solid-header-between,
+    .border-pure-yellow-with-black-color-solid-header-between,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between,
+    .border-golden-with-blue-green-black-solid-header-between,
+    .border-crimson-dark-bluey-solid-header-between,
+    .border-crimson-orange-with-darky-blue-solid-header-between,
+    .border-crimson-yellow-crimson-red-solid-header-between,
+    .border-blue-light-gray-with-darker-solid-header-between,
+    .border-yellow-orange-with-blueish-solid-header-between{
+        gap: 0px !important;
+    }
+
+    .border-blue-solid-header-between-white-inside h6,
+    .border-red-solid-header-between-white-inside h6,
+    .border-dark-light-green-solid-header-between-white-inside h6,
+    .border-red-yellow-solid-header-between-white-inside h6,
+    .border-orange-violet-solid-header-between-white-inside h6,
+    .border-sky-blue-solid-header-between-white-inside h6,
+    .border-green-yellow-solid-header-between-white-inside h6,
+    .border-purple-yellow-solid-header-between-white-inside h6,
+    .border-red-black-solid-header-between-white-inside h6,
+    .border-sky-blue-black-solid-header-between-white-inside h6,
+    .border-gold-black-solid-header-between-white-inside h6,
+    .border-red-brown-solid-header-between-white-inside h6,
+    .border-light-gold-red-solid-header-between-white-inside h6,
+    .border-light-blue-yellow-solid-header-between-white-inside h6,
+    .border-dark-red-light-brown-solid-header-between-white-inside h6,
+    .border-light-green-dark-blue-solid-header-between-white-inside h6,
+    .border-light-red-light-blue-solid-header-between-white-inside h6,
+    .border-light-blue-orange-blue-green-solid-header-between-white-inside h6,
+    .border-dark-blue-light-red-solid-header-between-white-inside h6,
+    .border-medium-green-solid-header-between-white-inside h6,
+    .border-light-brown-light-purple-solid-header-between-white-inside h6,
+    .border-light-orange-with-dark-color-solid-header-between-white-inside h6,
+    .border-pure-orange-with-dark-color-solid-header-between-white-inside h6,
+    .border-pure-yellow-with-black-color-solid-header-between-white-inside h6,
+    .border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside h6,
+    .border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside h6,
+    .border-golden-with-blue-green-black-solid-header-between-white-inside h6,
+    .border-crimson-dark-bluey-solid-header-between-white-inside h6,
+    .border-crimson-orange-with-darky-blue-solid-header-between-white-inside h6,
+    .border-crimson-yellow-crimson-red-solid-header-between-white-inside h6,
+    .border-blue-light-gray-with-darker-solid-header-between-white-inside h6,
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside h6{
+        text-align: start !important;
     }

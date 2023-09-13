@@ -33,7 +33,6 @@
         border-bottom: 1px solid #AFBFCE;
         color: #075C90;
     }
-
     .sky-blue-table table tbody tr .first-column {
         padding: 3px;
         background-color: #075C90;
@@ -181,16 +180,15 @@
 
             </tr>
         </thead>
-
         <tbody>
             <tr>
                 <td class="first-column">@Kansas City T</td>
                 <td  class="categories-border-right">9/7</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right">W</td>
+                <td>12-20</td>
                 <td style="text-align: center;">6'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">54'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">54'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -202,7 +200,7 @@
             <tr>
                 <td class="first-column">@Kansas City T</td>
                 <td>9/7</td>
-                <td colspan="3"></td>
+                <td colspan="3">1-3 L4A</td>
                 <td colspan="2">12-0 Ou Game 1</td>
             </tr>
             <tr>
@@ -321,7 +319,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-4 • FAVS: 0-3 • DOGS: 8-4</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-4 • FAVS: 0-3 • DOGS: 9-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -345,7 +343,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-0 Ou Game 1 vs AFC</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

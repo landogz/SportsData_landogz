@@ -27,7 +27,6 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
-
     .gold-black-table thead tr {
         background-color: #000000;
         border-bottom: 1px solid #000;

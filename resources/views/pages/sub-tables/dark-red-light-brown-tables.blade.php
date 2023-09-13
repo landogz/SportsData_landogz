@@ -1,5 +1,4 @@
-<style>
-    .border-dark-red-light-brown-outline-header { 
+<style> .border-dark-red-light-brown-outline-header {
         display: flex;
         justify-content: space-between;
         border: 1px solid #891829;
@@ -27,7 +26,6 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
-
     .dark-red-light-brown-table thead tr { 
         background-color: #891829;
         border-bottom: 1px solid #000;
