@@ -281,7 +281,7 @@
             <tr>
                 <td class="first-column">@Dallas T</td>
                 <td>11/30</td>
-                <td colspan="2">4-0 L4</td>
+                <td colspan="3">4-0 L4</td>
                 
                 <td colspan="2">12-2 ATS Game 12</td>
             </tr>
