@@ -197,7 +197,7 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;&nbsp;&nbsp;7</td>
+                <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">48'</td>
             </tr>
