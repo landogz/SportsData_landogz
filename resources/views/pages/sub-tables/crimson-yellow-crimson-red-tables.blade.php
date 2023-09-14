@@ -181,11 +181,11 @@
         </thead>
 
         <tbody>
-            <tr>
+            <tr> 
                 <td class="first-column">DETROIT T</td>
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right">L</td>
-                <td>24-27</td>
+                <td>20-21</td>
                 <td>-4</td>
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">54'&emsp;UND</td>
