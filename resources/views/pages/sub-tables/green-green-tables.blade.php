@@ -187,7 +187,7 @@
                 <td>25-20</td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">45&emsp;OVR</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA T</td>
@@ -346,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-21 favs ( 2-10 away )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-21 favs ( 3-10 away )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

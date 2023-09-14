@@ -337,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Game One A vs rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-2 Game One A vs rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 vs LY < 8-Win foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-5 vs LY < 8-Win foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 RF’s vs div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 RF’s vs div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 Ou favs 1st BB div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-5 Ou favs 1st BB div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

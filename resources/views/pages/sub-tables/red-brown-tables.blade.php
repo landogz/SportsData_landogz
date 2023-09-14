@@ -334,8 +334,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 RD’S 6 ></h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 RD’S 6 ></h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -344,13 +344,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 away bef Chicago</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 away bef Chicago</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-16 vs non-div ( 6-1 div )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-16 vs non-div ( 6-1 div )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

@@ -336,23 +336,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 home bef Bengals</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-0 home bef Bengals</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 HF’s < 10 vs AFC w/ rev</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-1 HF’s < 10 vs AFC w/ rev</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 HF’s < 12 bef away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-5 HF’s < 12 bef away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 Ou vs ndiv bef div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-4 Ou vs ndiv bef div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

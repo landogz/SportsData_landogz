@@ -335,8 +335,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 division favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 division favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

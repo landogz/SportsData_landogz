@@ -337,8 +337,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs AFC East w/ rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 vs AFC East w/ rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -347,8 +347,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Game One vs NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 Game One vs NDiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

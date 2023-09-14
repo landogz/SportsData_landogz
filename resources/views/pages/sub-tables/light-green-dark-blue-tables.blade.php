@@ -337,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs foe w/ DBL rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 vs foe w/ DBL rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-5 HF’s vs foe w/ rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>18-6 HF’s vs foe w/ rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 home bef away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-3 home bef away</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 oU home game 1</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-7 oU home game 1</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

@@ -338,12 +338,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 home vs non-div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 home vs non-div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vss foe off HF role</h6>
+                <h6>8-2 vs foe off HF role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

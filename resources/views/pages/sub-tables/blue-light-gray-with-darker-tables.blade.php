@@ -337,7 +337,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 sub 500 off div game</h6>
+                <h6>0-7 -500 off div game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

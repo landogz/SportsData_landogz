@@ -342,7 +342,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 Ou Game 1 vs AFC</h6>
+                <h6>5-1 Ou Game 1 vs AFC</h6>
                 <h6>( 0-1 )</h6>
             </div>
 

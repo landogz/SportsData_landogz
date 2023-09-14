@@ -337,13 +337,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-1 dogs</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 dogs vs revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-2 dogs vs revenge</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

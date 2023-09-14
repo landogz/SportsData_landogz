@@ -337,8 +337,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-1 dogs vs < 8-Win foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-1 dogs vs < 8-Win foe</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 oU vs NFC East</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-8 oU vs NFC East</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

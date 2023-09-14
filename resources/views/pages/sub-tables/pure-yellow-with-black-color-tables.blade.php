@@ -337,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>08-1 Su Game One home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-2 Su Game One home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-22 home w/ revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-23 home w/ revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 home bef div game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-12 home bef div game</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU vs LY 10-win foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 oU vs LY 10-win foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

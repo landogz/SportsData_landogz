@@ -333,13 +333,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 last 6 games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-1 last 6 games</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-5 favs bef non-div home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-5 favs bef non-div home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -348,8 +348,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Ou favs w/ revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 Ou favs w/ revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

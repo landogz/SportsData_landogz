@@ -350,8 +350,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 oU home games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-10 oU home games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

@@ -341,13 +341,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 home favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 home favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Ou home game 1</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 Ou home game 1</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

@@ -336,23 +336,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 HD’s bef away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-0 HD’s bef away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 HD’s vs div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-5 HD’s vs div</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 home w single revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 home w single revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 SU home game one</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-12 SU home game one</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

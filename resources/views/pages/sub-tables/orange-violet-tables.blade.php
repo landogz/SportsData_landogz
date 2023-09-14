@@ -342,8 +342,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 home vs NFC foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 home vs NFC foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU home games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 oU home games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

@@ -343,8 +343,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs AFC East</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 vs AFC East</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -353,7 +353,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 Ou vs NDiv foes</h6>
+                <h6>14-5 Ou vs NDiv foes</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

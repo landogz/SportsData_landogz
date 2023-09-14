@@ -352,7 +352,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>6-1 Ou vs < 8-Win LY foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
