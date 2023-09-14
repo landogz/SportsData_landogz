@@ -17,8 +17,7 @@
     .border-crimson-dark-bluey-outline-header small { 
         font-size: 80% !important;
     }
- 
-    .crimson-dark-bluey-table th{ 
+   .crimson-dark-bluey-table th{ 
         font-size: 9px;
         white-space: nowrap;
     }
@@ -325,7 +324,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-5 • FAVS: 1-8 • DOGS: 6-1</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-5 • FAVS: 1-8 • DOGS: 7-1</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -338,13 +337,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-1 dogs</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 dogs vs revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-2 dogs vs revenge</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -388,7 +387,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-15</h6>
+                <h6>21-15</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,7 +395,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-8</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Conf</h6>

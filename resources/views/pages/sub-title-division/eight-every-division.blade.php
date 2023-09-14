@@ -62,7 +62,7 @@
             grid-template-columns: 1fr !important;
         }
     }
-    .d-flex-col-one h6 {
+ .d-flex-col-one h6 {
     text-align: center;
 }
 .d-flex-col-one-inside h6 {

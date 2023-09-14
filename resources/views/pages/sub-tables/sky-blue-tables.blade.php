@@ -33,7 +33,6 @@
         border-bottom: 1px solid #AFBFCE;
         color: #075C90;
     }
- 
     .sky-blue-table table tbody tr .first-column {
         padding: 3px;
         background-color: #075C90;
@@ -181,16 +180,21 @@
 
             </tr>
         </thead>
- 
         <tbody>
             <tr>
                 <td class="first-column">@Kansas City T</td>
                 <td  class="categories-border-right">9/7</td>
                 <td class="categories-border-right">W</td>
-                <td>12-20</td>
+                <td>21-20</td>
                 <td style="text-align: center;">6'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">54'&emsp;Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">SEATTLE</td>
+                <td></td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +202,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Kansas City T</td>
-                <td>9/7</td>
-                <td colspan="3">1-3 L4A</td>
-                <td colspan="2">12-0 Ou Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">SEATTLE</td>
@@ -344,7 +342,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 Ou Game 1 vs AFC</h6>
+                <h6>5-1 Ou Game 1 vs AFC</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
@@ -384,7 +382,7 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-17</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -392,7 +390,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>

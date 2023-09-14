@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: #fff;
     }
- 
     .light-blue-yellow-table table tbody tr .first-column {
         padding: 3px;
         background-color: #EFDB54;
@@ -325,7 +324,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 5-5 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 5-5 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -388,7 +387,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-17</h6>
+                <h6>19-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +395,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>8-8</h6>
+                <h6>9-8</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-9</h6>
+                <h6>18-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -451,11 +450,11 @@
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>8-4</h6>
+                    <h6>9-4</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-2</h6>
+                    <h6>6-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

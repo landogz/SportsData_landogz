@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .pure-dark-purple-with-crimson-red-table table tbody tr .first-column {
         padding: 3px;
         background-color: #00143F;
@@ -325,7 +324,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 0-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-4 • FAVS: 0-3 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -388,7 +387,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-15</h6>
+                <h6>15-16</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +395,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

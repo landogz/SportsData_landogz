@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .pure-yellow-with-black-color-table table tbody tr .first-column {
         padding: 3px;
         background-color: #000;
@@ -325,7 +324,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -338,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>08-1 Su Game One home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-2 Su Game One home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-22 home w/ revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-23 home w/ revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 home bef div game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-12 home bef div game</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU vs LY 10-win foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 oU vs LY 10-win foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -369,7 +368,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -377,7 +376,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-1</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>

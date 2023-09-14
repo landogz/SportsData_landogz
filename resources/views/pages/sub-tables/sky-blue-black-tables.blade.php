@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: #000;
     }
- 
     .sky-blue-black-table table tbody tr .first-column {
         padding: 3px;
         background-color: #0081BE;
@@ -325,7 +324,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 2-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-4 • FAVS: 2-4 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -388,7 +387,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +395,11 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -451,7 +450,7 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>6-5</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

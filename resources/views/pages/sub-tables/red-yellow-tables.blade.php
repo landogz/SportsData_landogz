@@ -32,7 +32,6 @@
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
- 
     .red-yellow-table table tbody tr .first-column {
         padding: 3px;
         background-color: #F5BC36;
@@ -322,7 +321,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERSS Q1 • ATS RESULTS GAMES 1-4  2019</h6>
-        <h6 class="fourteen-px">HOME:  2-5  • AWAY:  2-6  • FAVS:  2-3  • DOGS:  2-8</h6>
+        <h6 class="fourteen-px">HOME:  2-6  • AWAY:  2-6  • FAVS:  2-4  • DOGS:  2-8</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -366,11 +365,11 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-18</h6>
+                <h6>14-19</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-6</h6>
+                <h6>3-7</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -378,7 +377,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

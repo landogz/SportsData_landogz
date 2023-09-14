@@ -32,8 +32,7 @@
         background-color: #FFECBC;
         border-bottom: 1px solid #AFBFCE;
         color: #005F40;
-    } 
-
+}
     .green-yellow-table table tbody tr .first-column {
         padding: 3px;
         background-color: #005F40;
@@ -324,7 +323,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-1 • FAVS: 7-3 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-1 • FAVS: 7-3 • DOGS: 6-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -353,7 +352,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>6-1 Ou vs < 8-Win LY foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -387,7 +386,7 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-14</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -395,11 +394,11 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-5</h6>
+                <h6>11-25</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-11</h6>
+                <h6>14-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -450,7 +449,7 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>3-1</h6>
+                    <h6>4-1</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

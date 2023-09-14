@@ -31,7 +31,6 @@
         background-color: #d3dae4;
         border-bottom: 1px solid #AFBFCE;
     }
- 
     .dark-light-green-table table tbody tr .first-column {
         padding: 3px;
         background-color: #2B6B6B;
@@ -184,11 +183,20 @@
             <tr>
                 <td class="first-column">@NEW ENGLAND</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>25-20</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA T</td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;">-7</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,14 +205,11 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@NEW ENGLAND</td>
-                <td>9/10</td>
-            </tr>
+            
             <tr>
                 <td class="first-column">MINNESOTA T</td>
                 <td>9/14</td>
-                <td colspan="3"></td>
+                <td colspan="3">3-1 L4H</td>
                 <td colspan="2">1-5 ATS Game 2</td>
             </tr>
             <tr>
@@ -318,7 +323,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -341,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-21 favs ( 2-10 away )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-21 favs ( 3-10 away )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -381,11 +386,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-22</h6>
+                <h6>13-22</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-12</h6>
+                <h6>7-12</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>

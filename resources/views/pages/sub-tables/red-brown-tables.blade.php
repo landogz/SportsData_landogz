@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .red-brown-table table tbody tr .first-column {
         padding: 3px;
         background-color: #685C48;
@@ -322,7 +321,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-3 • FAVS: 5-8 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 6-3 • FAVS: 5-8 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -335,8 +334,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 RD’S 6 ></h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 RD’S 6 ></h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -345,13 +344,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 away bef Chicago</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 away bef Chicago</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-16 vs non-div ( 6-1 div )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-16 vs non-div ( 6-1 div )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

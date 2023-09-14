@@ -1,5 +1,4 @@
-<style>
-    .border-dark-red-light-brown-outline-header { 
+<style> .border-dark-red-light-brown-outline-header {
         display: flex;
         justify-content: space-between;
         border: 1px solid #891829;
@@ -27,7 +26,6 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
- 
     .dark-red-light-brown-table thead tr { 
         background-color: #891829;
         border-bottom: 1px solid #000;
@@ -323,7 +321,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 7-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 8-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -346,8 +344,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 vs non-div bef div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 vs non-div bef div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -386,11 +384,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-14</h6>
+                <h6>23-14</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>10-10</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>

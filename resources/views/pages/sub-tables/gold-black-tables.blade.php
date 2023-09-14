@@ -27,7 +27,6 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
- 
     .gold-black-table thead tr {
         background-color: #000000;
         border-bottom: 1px solid #000;
@@ -324,7 +323,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 3-5 • FAVS: 2-7 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-5 • FAVS: 2-8 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -342,13 +341,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 home favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 home favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Ou home game 1</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 Ou home game 1</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -368,11 +367,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>14-20</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-13</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>

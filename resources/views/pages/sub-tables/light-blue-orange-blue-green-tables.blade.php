@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: #fff;
     }
- 
     .light-blue-orange-blue-green-table table tbody tr .first-column {
         padding: 3px;
         background-color: #F58220;
@@ -325,7 +324,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 1-1 • DOGS: 6-8</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-3 • FAVS: 1-1 • DOGS: 7-8</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -388,7 +387,7 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-14</h6>
+                <h6>19-14</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +395,11 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-8</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-9</h6>
+                <h6>15-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

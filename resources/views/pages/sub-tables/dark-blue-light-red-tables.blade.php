@@ -22,7 +22,6 @@
         font-size: 9px;
         white-space: nowrap;
     }
- 
     .dark-blue-light-red-table table { 
         margin-top: 0.25rem;
         border: 2px solid #000000;
@@ -324,7 +323,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-4 • FAVS: 5-4 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-4 • FAVS: 5-4 • DOGS: 2-5</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -368,7 +367,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>14-20</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -376,7 +375,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-6</h6>
+                <h6>3-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>

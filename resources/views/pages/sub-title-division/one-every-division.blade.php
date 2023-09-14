@@ -14,7 +14,6 @@
         display: flex;
         justify-content: space-between;
     }
-    
     .su-ats-ou {
         display: flex;
         justify-content: space-between;

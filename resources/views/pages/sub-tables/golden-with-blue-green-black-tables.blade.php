@@ -27,7 +27,6 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
- 
     .golden-with-blue-green-black-table thead tr { 
         background-color: #00839C;
         border-bottom: 1px solid #000;
@@ -323,7 +322,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 0-2 • DOGS: 8-6</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 1-2 • DOGS: 8-6</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -336,8 +335,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 division favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 division favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -386,11 +385,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-19</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-1</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -398,7 +397,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-12</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -445,7 +444,7 @@
             <div class="border-golden-with-blue-green-black-solid-header-between-white">
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -453,7 +452,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-3</h6>
+                    <h6>6-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

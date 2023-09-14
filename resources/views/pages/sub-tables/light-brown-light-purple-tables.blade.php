@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .light-brown-light-purple-table table tbody tr .first-column {
         padding: 3px;
         background-color: #2C2D8B;
@@ -324,7 +323,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -337,23 +336,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 home bef Bengals</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-0 home bef Bengals</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 HF’s < 10 vs AFC w/ rev</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-1 HF’s < 10 vs AFC w/ rev</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 HF’s < 12 bef away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-5 HF’s < 12 bef away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 Ou vs ndiv bef div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-4 Ou vs ndiv bef div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -368,11 +367,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-18</h6>
+                <h6>17-18</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-18</h6>
+                <h6>11-18</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -380,7 +379,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

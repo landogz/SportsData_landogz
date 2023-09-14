@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .yellow-orange-with-blueish-table table tbody tr .first-column {
         padding: 3px;
         background-color: #FFC20E;
@@ -325,7 +324,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 5-4 • DOGS: 5-0</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-1 • FAVS: 5-5 • DOGS: 5-0</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -338,8 +337,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs AFC East w/ rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 vs AFC East w/ rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -348,8 +347,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Game One vs NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 Game One vs NDiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -369,11 +368,11 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-17</h6>
+                <h6>14-18</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-14</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -381,7 +380,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>10-12</h6>
+                <h6>10-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

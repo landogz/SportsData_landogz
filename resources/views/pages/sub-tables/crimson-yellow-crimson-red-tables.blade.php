@@ -22,7 +22,6 @@
         font-size: 9px;
         white-space: nowrap;
     }
- 
     .crimson-yellow-crimson-red-table table { 
         margin-top: 0.25rem;
         border: 2px solid #000000;
@@ -182,11 +181,11 @@
         </thead>
 
         <tbody>
-            <tr>
+            <tr> 
                 <td class="first-column">DETROIT T</td>
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right">L</td>
-                <td>24-27</td>
+                <td>20-21</td>
                 <td>-4</td>
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">54'&emsp;UND</td>
@@ -344,8 +343,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs AFC East</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 vs AFC East</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -354,7 +353,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 Ou vs NDiv foes</h6>
+                <h6>14-5 Ou vs NDiv foes</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

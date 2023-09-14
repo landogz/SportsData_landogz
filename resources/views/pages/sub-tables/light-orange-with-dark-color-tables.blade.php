@@ -33,7 +33,6 @@
         border-bottom: 1px solid #000;
         color: white;
     }
- 
     .light-orange-with-dark-color-table table tbody tr .first-column {
         padding: 3px;
         background-color: #F04E23;
@@ -325,7 +324,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-3 • FAVS: 6-3 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-4 • FAVS: 6-4 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -338,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Game One A vs rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-2 Game One A vs rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 vs LY < 8-Win foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-5 vs LY < 8-Win foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 RF’s vs div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 RF’s vs div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 Ou favs 1st BB div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-5 Ou favs 1st BB div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -388,11 +387,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-12</h6>
+                <h6>24-13</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-4</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -400,7 +399,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>19-9</h6>
+                <h6>19-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -447,7 +446,7 @@
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

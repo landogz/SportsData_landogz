@@ -33,7 +33,6 @@
         border-bottom: 1px solid #083050;
         color: #fff;
     }
- 
     .light-green-dark-blue-table table tbody tr .first-column {
         padding: 3px;
         background-color: #77C25F;
@@ -282,7 +281,7 @@
             <tr>
                 <td class="first-column">@Dallas T</td>
                 <td>11/30</td>
-                <td colspan="2">4-0 L4</td>
+                <td colspan="3">4-0 L4</td>
                 
                 <td colspan="2">12-2 ATS Game 12</td>
             </tr>
@@ -325,7 +324,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-2 • FAVS: 5-5 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 7-2 • FAVS: 5-6 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -338,23 +337,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs foe w/ DBL rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 vs foe w/ DBL rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-5 HF’s vs foe w/ rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>18-6 HF’s vs foe w/ rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 home bef away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-3 home bef away</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 oU home game 1</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-7 oU home game 1</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -369,11 +368,11 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-18</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -381,7 +380,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -432,7 +431,7 @@
             <div class="border-light-green-dark-blue-solid-header-between-white">
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-5</h6>
+                    <h6>3-6</h6>
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -440,7 +439,7 @@
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
