@@ -185,11 +185,11 @@
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-10</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">L</td>
+                <td>9-25</td>
+                <td>9</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

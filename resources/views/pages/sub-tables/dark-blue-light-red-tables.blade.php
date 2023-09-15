@@ -185,11 +185,11 @@
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">W</td>
+                <td>25-20</td>
+                <td>-3'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

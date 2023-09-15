@@ -185,11 +185,11 @@
             <tr>
                 <td class="first-column">CINCINNATI •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'</td>
+                <td class="categories-border-right">L</td>
+                <td>3-24</td>
+                <td>-1'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

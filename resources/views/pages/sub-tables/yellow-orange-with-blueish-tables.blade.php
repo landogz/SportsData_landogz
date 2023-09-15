@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">MIAMI</td>                
                 <td  class="categories-border-right">9/7</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right">W</td>
+                <td>36-34</td>
                 <td>3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">51</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">50&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

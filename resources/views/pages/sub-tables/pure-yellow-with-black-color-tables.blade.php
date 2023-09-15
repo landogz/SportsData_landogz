@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right">W</td>
+                <td>30-7</td>
+                <td>-1'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">41&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
