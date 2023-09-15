@@ -183,11 +183,11 @@
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right">L</td>
+                <td>7-30</td>
+                <td>1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">41&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

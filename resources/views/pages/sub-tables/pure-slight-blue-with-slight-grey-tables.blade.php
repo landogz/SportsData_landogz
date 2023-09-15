@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>5</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">W</td>
+                <td>31-21</td>
+                <td>-3</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

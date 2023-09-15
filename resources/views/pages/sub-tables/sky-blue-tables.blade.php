@@ -186,9 +186,9 @@
                 <td  class="categories-border-right">9/7</td>
                 <td class="categories-border-right">W</td>
                 <td>21-20</td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;">7</td>
                 <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">54'&emsp;Und</td>
+                <td class="categories-border-right">52'&emsp;Und</td>
             </tr>            
             <tr>
                 <td class="first-column">SEATTLE</td>

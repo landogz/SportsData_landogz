@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">L</td>
+                <td>13-30 </td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">44&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

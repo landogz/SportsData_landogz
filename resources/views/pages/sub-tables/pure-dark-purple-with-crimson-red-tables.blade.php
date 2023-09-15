@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>10</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">W</td>
+                <td>25-9</td>
+                <td>-9</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

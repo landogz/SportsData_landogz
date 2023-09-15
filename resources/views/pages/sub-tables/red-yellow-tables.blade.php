@@ -185,11 +185,11 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td  class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37'</td>
+                <td class="categories-border-right">L</td>
+                <td>16-20</td>
+                <td style="text-align: center;">7</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">38' &emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

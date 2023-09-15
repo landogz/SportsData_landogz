@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">GREEN BAY •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right">W</td>
+                <td>38-20</td>
+                <td style="text-align: center;">1</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

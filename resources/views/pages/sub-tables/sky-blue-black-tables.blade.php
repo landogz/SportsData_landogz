@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">@Atlanta</td>                
                 <td  class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39'</td>
+                <td class="categories-border-right">W</td>
+                <td>24-10</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">40'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

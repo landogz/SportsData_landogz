@@ -183,11 +183,11 @@
             <tr>
                 <td class="first-column">@Minnesota</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">6</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

@@ -185,11 +185,11 @@
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right">L</td>
+                <td>15-16</td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">41&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

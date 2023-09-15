@@ -186,9 +186,9 @@
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right">L</td>
                 <td>20-21</td>
-                <td>-4</td>
+                <td>&nbsp;-7</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">54'&emsp;UND</td>
+                <td class="categories-border-right">52'&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>

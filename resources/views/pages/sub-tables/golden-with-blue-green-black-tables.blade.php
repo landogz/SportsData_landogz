@@ -184,11 +184,11 @@
             <tr>
                 <td class="first-column">@Indianapolis •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-5</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">L</td>
+                <td>21-31</td>
+                <td>3</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

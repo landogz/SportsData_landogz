@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">W</td>
+                <td>30-13</td>
+                <td>4</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">44&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

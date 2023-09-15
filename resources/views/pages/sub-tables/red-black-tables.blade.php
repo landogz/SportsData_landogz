@@ -187,11 +187,11 @@
             <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39'</td>
+                <td class="categories-border-right">L</td>
+                <td>10-24</td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">40'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">51</td>
+                <td class="categories-border-right">L</td>
+                <td>34-36</td>
+                <td>-3</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">50&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

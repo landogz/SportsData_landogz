@@ -184,11 +184,11 @@
             <tr>
                 <td class="first-column">LAS VEGAS •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right">W</td>
+                <td>17-16</td>
+                <td>3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

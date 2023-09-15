@@ -186,11 +186,11 @@
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'</td>
+                <td class="categories-border-right">W</td>
+                <td>24-3</td>
+                <td>1'</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

@@ -183,20 +183,20 @@
             <tr>
                 <td class="first-column">@NEW ENGLAND</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
-                <td>25-20</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">L</td>
+                <td>20-25</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">44&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA T</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right">W</td>
+                <td>34-28</td>
                 <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">48'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -386,7 +386,7 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>13-22</h6>
+                <h6>18-16</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -394,11 +394,11 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-10</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-16</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -413,7 +413,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>8-14</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
