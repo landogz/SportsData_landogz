@@ -185,11 +185,20 @@
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>15-16</td>
-                <td style="text-align: center;">3'</td>
-                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">W</td>
+                <td>16-15</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Carolina • M</td>
+                <td class="categories-border-right">9/18</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">39'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,12 +206,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td>9/10</td>
-                <td colspan="3"></td>
-                <td colspan="2">8-1 Ou Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Carolina • M</td>

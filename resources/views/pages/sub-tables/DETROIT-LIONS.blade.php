@@ -186,16 +186,19 @@
                 <td  class="categories-border-right">9/7</td>
                 <td class="categories-border-right">W</td>
                 <td>21-20</td>
-                <td style="text-align: center;">7</td>
+                <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">52'&emsp;Und</td>
-            </tr>            
+            </tr>         
             <tr>
                 <td class="first-column">SEATTLE</td>
+                <td  class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
                 <td></td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47</td>
+            </tr>      
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>

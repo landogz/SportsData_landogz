@@ -184,11 +184,20 @@
             <tr>
                 <td class="first-column">@Indianapolis •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>21-31</td>
-                <td>3</td>
-                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">W</td>
+                <td>31-21</td>
+                <td>-3</td>
+                <td class="categories-border-right">RFW</td>
                 <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>&nbsp;2</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">51</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -196,12 +205,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Indianapolis •</td>
-                <td>9/10</td>
-                <td colspan="3">6-1 L7</td>
-                <td colspan="2">4-0 Ou Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY</td>

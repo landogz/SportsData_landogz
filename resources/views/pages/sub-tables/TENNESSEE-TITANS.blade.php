@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">@New Orleans</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
-                <td>16-15</td>
-                <td>-3'</td>
-                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">L</td>
+                <td>15-16</td>
+                <td>3'</td>
+                <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@New Orleans</td>
-                <td>9/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS</td>

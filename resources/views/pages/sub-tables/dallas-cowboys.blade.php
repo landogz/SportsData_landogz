@@ -35,11 +35,20 @@
             <tr>
                 <td class="first-column">@ NY Giants •</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>40-0</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">46' &emsp; Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY JETS</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;">-9'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">38'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -47,11 +56,7 @@
                 <td colspan="3">ATS SERIES</td>
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@ NY Giants •</td>
-                <td>9/10</td>
-                <td colspan="2">3-1 L4</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">NY JETS</td>
                 <td>9/17</td>

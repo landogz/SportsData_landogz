@@ -183,11 +183,20 @@
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>7-30</td>
-                <td>1'</td>
-                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">W</td>
+                <td>30-7</td>
+                <td>-1'</td>
+                <td class="categories-border-right">RFW</td>
                 <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Rams •</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>-7'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -195,12 +204,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Pittsburgh •</td>
-                <td>9/10</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-8 oU Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Rams •</td>

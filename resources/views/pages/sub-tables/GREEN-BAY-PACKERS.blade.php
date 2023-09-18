@@ -192,17 +192,20 @@
                 <td class="categories-border-right">41'&emsp;Ovr</td>
             </tr>
             <tr>
+                <td class="first-column">@Atlanta</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40</td>
+            </tr>
+            <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Chicago •</td>
-                <td>9/10</td>
-                <td colspan="2">8-0 L8 / 8-2 A</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
