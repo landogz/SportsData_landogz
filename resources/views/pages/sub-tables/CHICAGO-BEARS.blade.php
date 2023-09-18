@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">GREEN BAY •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-38</td>
                 <td style="text-align: center;">-1'</td>
                 <td class="categories-border-right">HFL</td>
@@ -195,11 +195,17 @@
             <tr>
                 <td class="first-column">@Tampa Bay</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-27</td>
                 <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Kansas City</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -208,18 +214,11 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            
-            <tr>
-                <td class="first-column">@Tampa Bay</td>
-                <td>9/17</td>
-                <td colspan="3">1-3 L4A</td>
-                <td colspan="2">2-7 SU Game 1</td>
-            </tr>
             <tr>
                 <td class="first-column">@Kansas City</td>
                 <td>9/24</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-6 oU Game 2</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">DENVER</td>
@@ -328,7 +327,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-6 • FAVS: 3-4 • DOGS: 3-6</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -391,7 +390,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-22</h6>
+                <h6>11-23</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -399,11 +398,11 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-18</h6>
+                <h6>9-19</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>7-18</h6>
+                <h6>7-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

@@ -185,7 +185,7 @@
             <tr>
                 <td class="first-column">DALLAS •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>0-40</td>
                 <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">HDL</td>
@@ -194,11 +194,17 @@
             <tr>
                 <td class="first-column">@Arizona</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-28</td>
                 <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">40&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@San Francisco T</td>
+                <td>9/21</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,14 +212,6 @@
                 <td colspan="3">ATS SERIES</td>
 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            
-            <tr>
-                <td class="first-column">@Arizona</td>
-                <td>9/17</td>
-                <td colspan="3">0-4 L4</td>
-                
-                <td colspan="2">1-8 oU Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco T</td>
@@ -312,7 +310,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-1 • FAVS: 2-2 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-2 • FAVS: 2-3 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -330,8 +328,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 A vs foe off dog role</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-6 A vs foe off dog role</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -375,11 +373,11 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-13</h6>
+                <h6>21-14</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>1-2</h6>
+                <h6>1-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -387,7 +385,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>18-7</h6>
+                <h6>18-8</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

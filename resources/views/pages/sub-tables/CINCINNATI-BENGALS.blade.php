@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>3-24</td>
                 <td>-1'</td>
                 <td class="categories-border-right">RFL</td>
@@ -195,11 +195,18 @@
             <tr>
                 <td class="first-column">BALTIMORE •</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-27</td>
                 <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">45'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS M</td>
+                <td>9/25</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -207,12 +214,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">BALTIMORE •</td>
-                <td>9/17</td>
-                <td colspan="2">3-1-1 L5</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS M</td>
@@ -327,7 +328,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 6-4 • FAVS: 6-4 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 6-5 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -371,11 +372,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-13</h6>
+                <h6>17-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -383,7 +384,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-8</h6>
+                <h6>13-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -434,7 +435,7 @@
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -442,7 +443,7 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-3</h6>
+                    <h6>4-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

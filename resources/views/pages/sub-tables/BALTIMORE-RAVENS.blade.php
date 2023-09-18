@@ -185,7 +185,7 @@
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>25-9</td>
                 <td>-9</td>
                 <td class="categories-border-right">HFW</td>
@@ -194,11 +194,18 @@
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>27-24</td>
                 <td>&nbsp;3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">45'&emsp;Ovr</td>
+            </tr>                   
+            <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td>9/24</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,13 +213,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>           
-            <tr>
-                <td class="first-column">@Cincinnati •</td>
-                <td>9/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+            </tr>       
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td>9/24</td>
@@ -326,7 +327,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-3 • FAVS: 6-6 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -389,7 +390,7 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-12</h6>
+                <h6>22-12</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -397,11 +398,11 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -452,11 +453,11 @@
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-2</h6>
+                    <h6>5-2</h6>
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>4-2</h6>
+                    <h6>5-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

@@ -184,12 +184,27 @@
         <tbody>
             <tr>
                 <td class="first-column">@NY Jets • M</td>
-                <td  class="categories-border-right">9/10</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td  class="categories-border-right">9/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>16-22</td>
                 <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">46'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LAS VEGAS</td>
+                <td  class="categories-border-right">9/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-1</td>
+                <td>-7'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">47'&emsp;Ovr</td>
+            </tr>            
+            <tr>
+                <td class="first-column">@Washington</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,19 +212,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@NY Jets • M</td>
-                <td>9/11</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td>9/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Washington</td>
@@ -323,7 +325,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HHOME: 6-2 • AWAY: 5-4 • FAVS: 9-6 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-4 • FAVS: 10-6 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -336,18 +338,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs 500+</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 vs 500+</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 home games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 home games</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs foe off win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-2 vs foe off win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -367,19 +369,19 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-15</h6>
+                <h6>17-14</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-3</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-13</h6>
+                <h6>15-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

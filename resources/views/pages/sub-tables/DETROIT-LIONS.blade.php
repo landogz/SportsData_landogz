@@ -184,7 +184,7 @@
             <tr>
                 <td class="first-column">@Kansas City T</td>
                 <td  class="categories-border-right">9/7</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>21-20</td>
                 <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right">ADW</td>
@@ -192,25 +192,25 @@
             </tr>         
             <tr>
                 <td class="first-column">SEATTLE</td>
-                <td  class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47</td>
-            </tr>      
+                <td  class="categories-border-right">9/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>31-37</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">47&emsp;Und</td>
+            </tr>   
+            <tr>
+                <td class="first-column">ATLANTA</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">SEATTLE</td>
-                <td>9/17</td>
-                <td colspan="2">0-4 L4</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
@@ -322,7 +322,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-4 • FAVS: 0-3 • DOGS: 9-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-4 • FAVS: 0-4 • DOGS: 9-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -350,8 +350,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Ou off non-div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-2 Ou off non-div</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -366,11 +366,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-13</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-3</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -378,7 +378,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-9</h6>
+                <h6>15-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

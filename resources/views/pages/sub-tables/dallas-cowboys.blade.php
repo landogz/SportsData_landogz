@@ -35,7 +35,7 @@
             <tr>
                 <td class="first-column">@ NY Giants •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-0</td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">RFW</td>
@@ -44,24 +44,23 @@
             <tr>
                 <td class="first-column">NY JETS</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td style="text-align: center;">-9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-10</td>
+                <td style="text-align: center;">-8'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">38' &emsp; Ovr</td>
+            </tr>            
+            <tr>
+                <td class="first-column">@Arizona</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-           
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td>9/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona</td>
@@ -156,7 +155,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-3 • FAVS: 7-4 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-3 • FAVS: 8-4 • DOGS: 4-2</h6>
         
     </div>
 
@@ -170,8 +169,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 vs AFC East</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-0 vs AFC East</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -201,11 +200,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-14</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>

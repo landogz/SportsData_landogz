@@ -185,7 +185,7 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td  class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-16</td>
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
@@ -194,11 +194,17 @@
             <tr>
                 <td class="first-column">@Denver</td>
                 <td  class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-33</td>
                 <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">39 &emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">BUFFALO</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,12 +212,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Denver</td>
-                <td>9/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-5 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">BUFFALO</td>
@@ -323,8 +323,8 @@
 <!--### RED YELLOW TABLE SOLID COLOR-->
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
-        <h6 class="fourteen-px">COMMANDERSS Q1 • ATS RESULTS GAMES 1-4  2019</h6>
-        <h6 class="fourteen-px">HOME:  2-6  • AWAY:  2-6  • FAVS:  2-4  • DOGS:  2-8</h6>
+        <h6 class="fourteen-px">COMMANDERS Q1 • ATS RESULTS GAMES 1-4  2019</h6>
+        <h6 class="fourteen-px">HOME:  2-6  • AWAY:  3-6  • FAVS:  2-8  • DOGS:  2-8</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -347,13 +347,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs foe off Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 vs foe off Su Fav Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 dogs vs AFC</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 dogs vs AFC</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -387,7 +387,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-15</h6>
+                <h6>16-15</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -395,7 +395,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-12</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
