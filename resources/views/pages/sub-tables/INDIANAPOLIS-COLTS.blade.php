@@ -186,20 +186,28 @@
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>21-31</td>
-                <td>&nbsp;3</td>
+                <td>3</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">45&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">@Houston •</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-20</td>
+                <td>1</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">40'&emsp;Ovr</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Baltimore</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -207,12 +215,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Houston •</td>
-                <td>9/17</td>
-                <td colspan="3">7-3 L10 / 9-1 A</td>
-                <td colspan="2">5-1 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Baltimore</td>
@@ -327,7 +329,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-5 • FAVS: 4-5 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-5 • FAVS: 4-5 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -350,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 off div game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-3 off div game</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -390,7 +392,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-15</h6>
+                <h6>19-15</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -398,11 +400,11 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-8</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-12</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -453,11 +455,11 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>2-2</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>2-4</h6>
+                    <h6>3-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

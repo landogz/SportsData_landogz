@@ -186,11 +186,21 @@
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>34-36</td>
-                <td>-3</td>
-                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">W</td>
+                <td>36-34</td>
+                <td>&nbsp;3</td>
+                <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">50&emsp;Ovr</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@New England •</td>
+                <td>9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>-2</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +208,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@LA Chargers</td>
-                <td>9/10</td>
-                <td colspan="3"></td>
-                <td colspan="2">8-2 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@New England •</td>
@@ -324,7 +328,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-3 • FAVS: 1-1 • DOGS: 7-8</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-3 • FAVS: 2-1 • DOGS: 7-8</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -342,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs foe off home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-10 vs foe off home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -352,8 +356,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-23 oU away off non-div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-24 oU away off non-div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -387,7 +391,7 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-14</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -395,11 +399,11 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-8</h6>
+                <h6>16-8</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-9</h6>
+                <h6>16-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -446,7 +450,7 @@
             <div class="border-light-blue-orange-blue-green-solid-header-between-white">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>2-2</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -454,7 +458,7 @@
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-1</h6>
+                    <h6>4-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

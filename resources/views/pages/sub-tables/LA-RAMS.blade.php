@@ -327,7 +327,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 5-5 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-3 • FAVS: 5-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -355,8 +355,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-22 off any dog role</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-22 off any dog role</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -371,7 +371,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-17</h6>
+                <h6>19-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -379,11 +379,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-2</h6>
+                <h6>6-2</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -438,7 +438,7 @@
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>1-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

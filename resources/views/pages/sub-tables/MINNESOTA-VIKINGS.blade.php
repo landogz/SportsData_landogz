@@ -325,7 +325,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 2-5 • FAVS: 4-8 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-5 • FAVS: 4-8 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -338,7 +338,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 home vs non-div</h6>
+                <h6>8-2 home vs non-div</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
@@ -348,13 +348,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-22 off SU win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>0-8 off SU win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 oU off SUATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-13 oU off SUATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -388,7 +388,7 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-16</h6>
+                <h6>18-16</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +396,11 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-11</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

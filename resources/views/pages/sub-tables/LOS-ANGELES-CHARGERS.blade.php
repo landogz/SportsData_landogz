@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">MIAMI</td>                
                 <td  class="categories-border-right">9/7</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>34-36</td>
                 <td>-3'</td>
                 <td class="categories-border-right">HFL</td>
@@ -195,11 +195,18 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td  class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right"  style="text-align: center !important;">L OT</td>
+                <td>24-27</td>
                 <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">45'&emsp;Ovr</td>
+            </tr>            
+            <tr>
+                <td class="first-column">@Minnesota</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -207,12 +214,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Tennessee</td>
-                <td>9/17</td>
-                <td colspan="3">1-1-3 L5</td>
-                <td colspan="2">0-4 oU Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Minnesota</td>
@@ -327,7 +328,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-1 • FAVS: 5-5 • DOGS: 5-0</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 5-6 • DOGS: 5-0</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -345,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 away off home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 away off home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -390,11 +391,11 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-14</h6>
+                <h6>16-15</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-8</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -402,7 +403,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-12</h6>
+                <h6>9-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

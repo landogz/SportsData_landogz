@@ -184,20 +184,26 @@
             <tr> 
                 <td class="first-column">DETROIT T</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align:center !important;">L</td>
                 <td>20-21</td>
-                <td>&nbsp;-7</td>
+                <td>-7</td>
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">52'&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align:center !important;">W</td>
+                <td>17-9</td>
+                <td>-3</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">51'&emsp;Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">CHICAGO</td>
+                <td>9/24</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -205,12 +211,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Jacksonville</td>
-                <td>9/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">CHICAGO</td>
@@ -325,7 +325,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 7-8 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-4 • FAVS: 8-8 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -353,8 +353,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 Ou vs NDiv foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>14-6 Ou vs NDiv foes</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>

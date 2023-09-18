@@ -184,7 +184,7 @@
             <tr>
                 <td class="first-column">LAS VEGAS •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>16-17</td>
                 <td>-3'</td>
                 <td class="categories-border-right">HFL</td>
@@ -193,11 +193,19 @@
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>33-35</td>
                 <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">38'&emsp;Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Miami</td>
+                <td>9/24</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -205,12 +213,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">WASHINGTON</td>
-                <td>9/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami</td>
@@ -325,7 +327,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -348,13 +350,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 favs after Raiders</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 favs after Raiders</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU home games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-10 oU home games</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -369,11 +371,11 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-17</h6>
+                <h6>17-18</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-11</h6>
+                <h6>6-12</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>

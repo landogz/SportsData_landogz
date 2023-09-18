@@ -183,7 +183,7 @@
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-7</td>
                 <td>-1'</td>
                 <td class="categories-border-right">RFW</td>
@@ -192,11 +192,17 @@
             <tr>
                 <td class="first-column">@LA Rams •</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>30-23</td>
                 <td>-7'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>            
+            <tr>
+                <td class="first-column">NY GIANTS T</td>
+                <td>9/21</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -204,12 +210,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@LA Rams •</td>
-                <td>9/17</td>
-                <td colspan="3">7-0 L7 / 9-2 A</td>
-                <td colspan="2">4-0 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">NY GIANTS T</td>
@@ -324,7 +324,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 8-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-4 • FAVS: 8-9 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -337,8 +337,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs foe off dog role</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 vs foe off dog role</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU favs vs 500+</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 oU favs vs 500+</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -387,11 +387,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-14</h6>
+                <h6>23-15</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-10</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -399,7 +399,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-11</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -446,7 +446,7 @@
             <div class="border-dark-red-light-brown-solid-header-between-white">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>2-2</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

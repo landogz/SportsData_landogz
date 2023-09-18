@@ -183,7 +183,7 @@
             <tr>
                 <td class="first-column">@NEW ENGLAND</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>25-20</td>
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">RFW</td>
@@ -192,7 +192,7 @@
             <tr>
                 <td class="first-column">MINNESOTA T</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-28</td>
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
@@ -325,7 +325,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 5-4 • FAVS: 5-5 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -338,8 +338,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 off away vs < .500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-7 off away vs < .500</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -348,13 +348,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-21 favs ( 3-10 away )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-22 favs ( 3-10 away )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou vs non-div off home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 Ou vs non-div off home</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -369,11 +369,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-16</h6>
+                <h6>19-17</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-6</h6>
+                <h6>13-7</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
