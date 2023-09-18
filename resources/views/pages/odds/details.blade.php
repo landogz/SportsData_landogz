@@ -12,18 +12,6 @@
                      <img src="{{ asset($odd[0]->logo_one) }}" alt="NFL" height="70">
                   </div>
                </div>
-               <div class="column">
-                  <p style="margin-top: 7px;">
-                     <label class="toggleSwitch xlarge">
-                        <input type="checkbox" id="option_all" checked="" />
-                        <span>
-                           <span>1st Half</span>
-                           <span>Game</span>
-                        </span>
-                        <a></a>
-                     </label>
-                  </p>
-               </div>
             </div>
          </h4>
       @endif
