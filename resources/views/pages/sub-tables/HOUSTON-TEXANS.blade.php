@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">L</td>
+                <td>9-25</td>
+                <td>&nbsp;9</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANAPOLIS •</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td>10</td>
+                <td>-1'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">40'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Baltimore</td>
-                <td>9/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">INDIANAPOLIS •</td>

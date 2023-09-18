@@ -185,11 +185,20 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td  class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>20-16</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">38' &emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Denver</td>
+                <td  class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">-7</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">37'</td>
+                <td class="categories-border-right">39</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,12 +206,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">ARIZONA</td>
-                <td>9/10</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Denver</td>

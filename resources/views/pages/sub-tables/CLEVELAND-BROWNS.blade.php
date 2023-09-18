@@ -185,11 +185,20 @@
             <tr>
                 <td class="first-column">CINCINNATI •</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>24-3</td>
+                <td>&nbsp;1'</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh • M</td>
+                <td class="categories-border-right">9/18</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td>2'</td>
+                <td>-2'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'</td>
+                <td class="categories-border-right">38'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,12 +206,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CINCINNATI •</td>
-                <td>9/10</td>
-                <td colspan="3">2-5 L7</td>
-                <td colspan="2">4-1 Ou Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh • M</td>

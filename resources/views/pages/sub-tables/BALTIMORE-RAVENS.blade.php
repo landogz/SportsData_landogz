@@ -185,11 +185,20 @@
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>25-9</td>
+                <td>-9</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cincinnati •</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td>-10</td>
+                <td>&nbsp;3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -197,13 +206,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">HOUSTON</td>
-                <td>9/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+            </tr>           
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>9/17</td>

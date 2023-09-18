@@ -185,11 +185,20 @@
             <tr>
                 <td class="first-column">DALLAS •</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">L</td>
+                <td>0-40</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">46'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Arizona</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">3'</td>
+                <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">40</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,13 +207,7 @@
 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td>9/10</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="2">1-5 ATS Game 1</td>
-            </tr>
+            
             <tr>
                 <td class="first-column">@Arizona</td>
                 <td>9/17</td>

@@ -83,7 +83,6 @@ class OddsController extends Controller
                             leagues.logo_one,
                             teams.logo,
                             teams.team_abbreviation")
-                        // ->leftJoin('open_odds', 'open_odds.rot', 'odds.rot')
                         ->leftJoin('open_odds', function($join){
                             $join->on('open_odds.event_id', '=', 'odds.event_id');
                             $join->on('open_odds.rot', '=', 'odds.rot');
@@ -93,7 +92,6 @@ class OddsController extends Controller
                                 ->where('scores.away_rot', '=', 'odds.rot')
                                 ->orWhere('scores.home_rot', '=', 'odds.rot');
                         })
-                        // ->leftJoin('scores', 'scores.event_id', 'odds.event_id')
                         ->leftJoin('teams', 'teams.team_id', 'odds.team_id')
                         ->leftJoin('sports_book', 'sports_book.sportsbook_id', 'odds.sportsbook')
                         ->join('leagues', 'leagues.league_id', 'odds.league_id');
@@ -113,8 +111,7 @@ class OddsController extends Controller
         endif;
         
         $odds->where('leagues.active', 1);
-        $odds->groupBy('odds.id');
-        // $odds->whereIn('odds.id', [921, 922]);
+        $odds->groupBy('odds.sportsbook', 'odds.rot');
         $odds->orderBy('odds.league_id', 'asc');
 
         return $odds->get();

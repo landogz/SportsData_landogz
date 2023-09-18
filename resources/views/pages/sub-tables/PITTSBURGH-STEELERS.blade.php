@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">L</td>
+                <td>7-30</td>
+                <td>1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">CLEVELAND • M</td>
+                <td class="categories-border-right">9/18</td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td>2'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right">38'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">SAN FRANCISCO</td>
-                <td>9/10</td>
-                <td colspan="2">5-2 L7</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND • M</td>

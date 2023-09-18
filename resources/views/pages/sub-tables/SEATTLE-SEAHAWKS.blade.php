@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">L</td>
+                <td>13-30</td>
+                <td>-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Detroit</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td>5'</td>
+                <td>&nbsp;5</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">47</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,13 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS •</td>
-                <td>9/10</td>
-                <td colspan="2">0-5 L5</td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit</td>

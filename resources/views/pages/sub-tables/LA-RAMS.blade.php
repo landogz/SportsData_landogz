@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>30-13</td>
+                <td style="text-align: center;">4</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">SAN FRANCISCO•</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">5'</td>
+                <td style="text-align: center;">7'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Seattle •</td>
-                <td>9/10</td>
-                <td colspan="3">5-0 L5</td>
-                <td colspan="2">5-1 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">SAN FRANCISCO•</td>

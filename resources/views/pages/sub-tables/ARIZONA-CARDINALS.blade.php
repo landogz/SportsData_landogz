@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">@Washington</td>
                 <td class="categories-border-right">9/10</td>
+                <td class="categories-border-right">L</td>
+                <td>16-20</td>
+                <td style="text-align: center;">7</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">38'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;">7</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">37'</td>
+                <td class="categories-border-right">39'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Washington</td>
-                <td>9/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">NY GIANTS</td>

@@ -242,17 +242,17 @@
         </div>
 
         <!--BLUE TABLE COLOR-->
-        @include('pages.sub-tables.blue-tables')
+        @include('pages.sub-tables.dallas-cowboys')
 
         <!--RED BLUE TABLE COLOR-->
-        @include('pages.sub-tables.red-blue-tables')
+        @include('pages.sub-tables.ny-giants')
 
         
         <!--GREEN GREEN TABLE COLOR-->
-        @include('pages.sub-tables.green-green-tables')
+        @include('pages.sub-tables.PHILADELPHIA-EAGLES')
 
         <!--RED YELLOW TABLE COLOR-->
-        @include('pages.sub-tables.red-yellow-tables')
+        @include('pages.sub-tables.WASHINGTON-COMMANDERS')
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -261,16 +261,16 @@
 
         
         <!--orange-violet TABLE COLOR-->
-        @include('pages.sub-tables.orange-violet-tables')
+        @include('pages.sub-tables.CHICAGO-BEARS')
                    
         <!--sky-blue TABLE COLOR-->
-        @include('pages.sub-tables.sky-blue-tables')
+        @include('pages.sub-tables.DETROIT-LIONS')
 
         <!--green-yellow TABLE COLOR-->
-        @include('pages.sub-tables.green-yellow-tables')
+        @include('pages.sub-tables.GREEN-BAY-PACKERS')
 
         <!--purple-yellow TABLE COLOR-->
-        @include('pages.sub-tables.purple-yellow-tables')
+        @include('pages.sub-tables.MINNESOTA-VIKINGS')
 
          <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -278,16 +278,16 @@
          </div>
 
         <!--red-black TABLE COLOR-->
-        @include('pages.sub-tables.red-black-tables')
+        @include('pages.sub-tables.ATLANTA-FALCONS')
         
         <!--sky-blue-black TABLE COLOR-->
-        @include('pages.sub-tables.sky-blue-black-tables')
+        @include('pages.sub-tables.CAROLINA-PANTHERS')
 
         <!--gold-black TABLE COLOR-->
-        @include('pages.sub-tables.gold-black-tables')
+        @include('pages.sub-tables.NEW-ORLEANS-SAINTS')
 
         <!--red-brown TABLE COLOR-->
-        @include('pages.sub-tables.red-brown-tables')
+        @include('pages.sub-tables.TAMPA-BAY-BUCANEERS')
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -295,16 +295,16 @@
          </div>
 
         <!--light-gold-red TABLE COLOR-->
-        @include('pages.sub-tables.light-gold-red-tables')
+        @include('pages.sub-tables.ARIZONA-CARDINALS')
 
         <!--light-blue-yellow TABLE COLOR-->
-        @include('pages.sub-tables.light-blue-yellow-tables')
+        @include('pages.sub-tables.LA-RAMS')
 
         <!--dark-red-light-brown TABLE COLOR-->
-        @include('pages.sub-tables.dark-red-light-brown-tables')
+        @include('pages.sub-tables.SAN-FRANCISCO-49ERS')
 
         <!--light-green-dark-blue TABLE COLOR-->
-        @include('pages.sub-tables.light-green-dark-blue-tables')
+        @include('pages.sub-tables.SEATTLE-SEAHAWKS')
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -312,16 +312,16 @@
          </div>
 
         <!--light-red-light-blue TABLE COLOR-->
-        @include('pages.sub-tables.light-red-light-blue-tables')
+        @include('pages.sub-tables.BUFFALO-BILLS')
 
         <!--light-blue-orange-blue-green TABLE COLOR-->
-        @include('pages.sub-tables.light-blue-orange-blue-green-tables')
+        @include('pages.sub-tables.MIAMI-DOLPHINS')
 
         <!--dark-blue-light-red TABLE COLOR-->
-        @include('pages.sub-tables.dark-blue-light-red-tables')
+        @include('pages.sub-tables.NEW-ENGLAND-PATRIOTS')
 
         <!--medium-green TABLE COLOR-->
-        @include('pages.sub-tables.medium-green-tables')
+        @include('pages.sub-tables.NEW-YORK-JETS')
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -329,16 +329,16 @@
          </div>
 
         <!--light-brown-light-purple TABLE COLOR-->
-        @include('pages.sub-tables.light-brown-light-purple-tables')
+        @include('pages.sub-tables.BALTIMORE-RAVENS')
 
         <!--light-orange-with-dark-color TABLE COLOR-->
-        @include('pages.sub-tables.light-orange-with-dark-color-tables')
+        @include('pages.sub-tables.CINCINNATI-BENGALS')
 
         <!--pure-orange-with-dark-color TABLE COLOR-->
-        @include('pages.sub-tables.pure-orange-with-dark-color-tables')
+        @include('pages.sub-tables.CLEVELAND-BROWNS')
 
         <!--pure-yellow-with-black-color TABLE COLOR-->
-        @include('pages.sub-tables.pure-yellow-with-black-color-tables')
+        @include('pages.sub-tables.PITTSBURGH-STEELERS')
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -346,16 +346,16 @@
          </div>
 
         <!--pure-dark-purple-with-crimson-red TABLE COLOR-->
-        @include('pages.sub-tables.pure-dark-purple-with-crimson-red-tables')
+        @include('pages.sub-tables.HOUSTON-TEXANS')
 
         <!--pure-slight-blue-with-slight-grey TABLE COLOR-->
-        @include('pages.sub-tables.pure-slight-blue-with-slight-grey-tables')
+        @include('pages.sub-tables.INDIANAPOLIS-COLTS')
 
         <!--golden-with-blue-green-black TABLE COLOR-->
-        @include('pages.sub-tables.golden-with-blue-green-black-tables')
+        @include('pages.sub-tables.JACKSONVILLE-JAGUARS')
 
         <!--crimson-dark-bluey TABLE COLOR-->
-        @include('pages.sub-tables.crimson-dark-bluey-tables')
+        @include('pages.sub-tables.TENNESSEE-TITANS')
 
         <!--#####################################################################-->
          <div class="column-span-every-division">
@@ -363,16 +363,16 @@
          </div>
 
         <!--crimson-orange-with-darky-blue TABLE COLOR-->
-        @include('pages.sub-tables.crimson-orange-with-darky-blue-tables')
+        @include('pages.sub-tables.DENVER-BRONCOS')
 
         <!--crimson-yellow-crimson-red TABLE COLOR-->
-        @include('pages.sub-tables.crimson-yellow-crimson-red-tables')
+        @include('pages.sub-tables.KANSAS-CITY-CHIEFS')
 
         <!--blue-light-gray-with-darker TABLE COLOR-->
-        @include('pages.sub-tables.blue-light-gray-with-darker-tables')
+        @include('pages.sub-tables.LAS-VEGAS-RAIDERS')
 
         <!--yellow-orange-with-blueish TABLE COLOR-->
-        @include('pages.sub-tables.yellow-orange-with-blueish-tables')
+        @include('pages.sub-tables.LOS-ANGELES-CHARGERS')
 
         
         

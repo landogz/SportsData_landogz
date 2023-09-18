@@ -186,6 +186,15 @@
             <tr>
                 <td class="first-column">@Atlanta</td>                
                 <td  class="categories-border-right">9/10</td>
+                <td class="categories-border-right">W</td>
+                <td>10-24</td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">40'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NEW ORLEANS• M</td>
+                <td  class="categories-border-right">9/18</td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td style="text-align: center;">3'</td>
@@ -199,12 +208,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Atlanta</td>
-                <td>9/10</td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">NEW ORLEANS• M</td>
                 <td>9/18</td>
