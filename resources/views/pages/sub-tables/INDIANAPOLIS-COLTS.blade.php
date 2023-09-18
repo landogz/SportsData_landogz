@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
-                <td>31-21</td>
-                <td>-3</td>
-                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">L</td>
+                <td>21-31</td>
+                <td>&nbsp;3</td>
+                <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston •</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>-1'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">JACKSONVILLE •</td>
-                <td>9/10</td>
-                <td colspan="3">1-6 L7</td>
-                <td colspan="2">0-8 ATS Game 1</td>
             </tr>
             <tr>
                 <td class="first-column">@Houston •</td>

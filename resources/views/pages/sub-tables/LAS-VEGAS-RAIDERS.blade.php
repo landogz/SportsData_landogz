@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">@Denver •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>16-17</td>
-                <td>-3'</td>
-                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">W</td>
+                <td>17-16</td>
+                <td>3'</td>
+                <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">43&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Buffalo</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>9'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Denver •</td>
-                <td>9/10</td>
-                <td colspan="2">4-0 L4</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Buffalo</td>

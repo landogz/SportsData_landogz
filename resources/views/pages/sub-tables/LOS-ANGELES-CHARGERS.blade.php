@@ -186,11 +186,20 @@
             <tr>
                 <td class="first-column">MIAMI</td>                
                 <td  class="categories-border-right">9/7</td>
-                <td class="categories-border-right">W</td>
-                <td>36-34</td>
-                <td>3</td>
-                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">L</td>
+                <td>34-36</td>
+                <td>-3'</td>
+                <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">50&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee</td>
+                <td  class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td>-3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -198,12 +207,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">MIAMI</td>
-                <td>9/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee</td>

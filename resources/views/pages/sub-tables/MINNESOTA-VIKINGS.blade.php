@@ -186,10 +186,10 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
-                <td>20-17</td>
-                <td style="text-align: center;">4</td>
-                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
             <tr>
@@ -202,17 +202,17 @@
                 <td class="categories-border-right">48'&emsp;Ovr</td>
             </tr>
             <tr>
+                <td class="first-column">LA CHARGERS</td>
+                <td>9/24</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Philadelphia T</td>
-                <td>9/14</td>
-                <td colspan="3">1-3 L4A</td>
-                <td colspan="2">1-5 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS</td>

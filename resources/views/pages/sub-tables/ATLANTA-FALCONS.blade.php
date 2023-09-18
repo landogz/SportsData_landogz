@@ -187,11 +187,20 @@
             <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
-                <td>10-24</td>
-                <td style="text-align: center;">3'</td>
-                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">W</td>
+                <td>24-10</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">40'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">GREEN BAY</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -200,12 +209,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td>9/10</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="2">1-6 ATS Game 1</td>
-            </tr>
+            
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>9/17</td>
