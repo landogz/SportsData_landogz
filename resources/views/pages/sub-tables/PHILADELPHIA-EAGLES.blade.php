@@ -407,7 +407,7 @@
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-10</h6>
+                <h6>12-11</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

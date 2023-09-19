@@ -186,21 +186,28 @@
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>36-34</td>
-                <td>&nbsp;3</td>
+                <td>3</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">50&emsp;Ovr</td>
             </tr>
             
             <tr>
                 <td class="first-column">@New England •</td>
-                <td>9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>-2</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-17</td>
+                <td>3</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">46'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DENVER</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -208,12 +215,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@New England •</td>
-                <td>9/17</td>
-                <td colspan="3">5-0 L5 / 3-7 A</td>
-                <td colspan="2">2-7 SU Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">DENVER</td>
@@ -422,7 +423,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-6</h6>
+                <h6>4-6</h6>
             </div>
         </div>
     </div>
@@ -465,7 +466,7 @@
             <div class="">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-9</h6>
+                    <h6>14-9</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

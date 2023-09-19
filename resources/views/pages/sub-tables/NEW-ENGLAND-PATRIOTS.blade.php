@@ -185,20 +185,27 @@
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20-25</td>
-                <td>3'</td>
+                <td>&nbsp;3'</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">44&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI •</td>
-                <td>9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td>2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">9/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-24</td>
+                <td>-3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">46'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@NY Jets •</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,13 +213,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>            
-            <tr>
-                <td class="first-column">MIAMI •</td>
-                <td>9/17</td>
-                <td colspan="3">0-5 L5 / 7-3 H</td>
-                <td colspan="2">6-2 ATS Game 2</td>
-            </tr>
+            </tr>        
             <tr>
                 <td class="first-column">@NY Jets •</td>
                 <td>9/24</td>
@@ -412,7 +413,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -463,7 +464,7 @@
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

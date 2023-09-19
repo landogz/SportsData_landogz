@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-13</td>
                 <td style="text-align: center;">4</td>
                 <td class="categories-border-right">ADW</td>
@@ -195,11 +195,17 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO•</td>
                 <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-30</td>
                 <td style="text-align: center;">7'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right">45'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cincinnati M</td>
+                <td>9/25</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -207,12 +213,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">SAN FRANCISCO•</td>
-                <td>9/17</td>
-                <td colspan="2">0-7 L7 / 2-9 H</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati M</td>
@@ -409,7 +409,7 @@
         <div class="">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-10</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -468,11 +468,11 @@
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>8-2</h6>
+                    <h6>9-2</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-8</h6>
+                    <h6>13-14</h6>
                 </div>
             </div>
         </div>

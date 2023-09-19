@@ -185,7 +185,7 @@
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>16-15</td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">HFL</td>
@@ -194,11 +194,17 @@
             <tr>
                 <td class="first-column">@Carolina • M</td>
                 <td class="categories-border-right">9/18</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">39'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Green Bay</td>
+                <td>9/24</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,12 +212,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Carolina • M</td>
-                <td>9/18</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="2">0-6 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Green Bay</td>
@@ -326,7 +326,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-5 • FAVS: 2-8 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-6 • FAVS: 2-9 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -389,11 +389,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-12</h6>
+                <h6>21-13</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-7</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -401,7 +401,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -416,7 +416,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-7</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -448,7 +448,7 @@
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>6-3</h6>
+                    <h6>6-4</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -456,14 +456,14 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-0</h6>
+                    <h6>3-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
