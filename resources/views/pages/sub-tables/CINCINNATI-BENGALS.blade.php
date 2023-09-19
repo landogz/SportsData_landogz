@@ -410,7 +410,7 @@
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-8</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -465,15 +465,15 @@
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-6</h6>
+                    <h6>16-7</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>0-1</h6>
+                    <h6>0-2</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
             </div>
         </div>

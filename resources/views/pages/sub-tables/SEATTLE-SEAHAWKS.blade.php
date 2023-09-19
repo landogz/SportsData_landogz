@@ -416,7 +416,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -471,7 +471,7 @@
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-14</h6>
+                    <h6>9-14</h6>
                 </div>
             </div>
         </div>

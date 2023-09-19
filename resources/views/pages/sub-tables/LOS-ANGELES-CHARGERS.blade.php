@@ -418,7 +418,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-11</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

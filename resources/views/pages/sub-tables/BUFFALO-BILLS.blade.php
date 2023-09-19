@@ -407,7 +407,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>9-11</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -470,7 +470,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-16</h6>
+                    <h6>10-16</h6>
                 </div>
             </div>
         </div>

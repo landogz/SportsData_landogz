@@ -185,18 +185,18 @@
             <tr>
                 <td class="first-column">@Chicago •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>20-38</td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">41'&emsp;Ovr</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-20</td>
+                <td style="text-align: center;">1'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>24-2</td>
-                <td style="text-align: center;">+3</td>
+                <td>24-25</td>
+                <td style="text-align: center;">3'</td>
                 <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">40&emsp;Ovr</td>
             </tr>
@@ -420,7 +420,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
         </div>
     </div>
@@ -471,7 +471,7 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-6</h6>
+                    <h6>18-6</h6>
                 </div>
             </div>
         </div>

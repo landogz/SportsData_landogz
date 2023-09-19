@@ -202,17 +202,18 @@
                 <td class="categories-border-right">47'&emsp;Ovr</td>
             </tr>
             <tr>
+                <td class="first-column">PITTSBURGH</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
+            </tr>
+            <tr>
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Buffalo</td>
-                <td>9/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">PITTSBURGH</td>
@@ -421,7 +422,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-4</h6>
+                <h6>5-5</h6>
             </div>
         </div>
     </div>
@@ -472,7 +473,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-12</h6>
+                    <h6>9-13</h6>
                 </div>
             </div>
         </div>

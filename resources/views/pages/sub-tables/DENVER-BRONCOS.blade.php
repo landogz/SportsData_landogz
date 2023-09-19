@@ -413,7 +413,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -472,7 +472,7 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-8</h6>
+                    <h6>12-9</h6>
                 </div>
             </div>
         </div>

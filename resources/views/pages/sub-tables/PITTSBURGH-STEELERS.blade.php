@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>7-30</td>
                 <td>1'</td>
                 <td class="categories-border-right">HDL</td>
@@ -195,11 +195,18 @@
             <tr>
                 <td class="first-column">CLEVELAND • M</td>
                 <td class="categories-border-right">9/18</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-22</td>
                 <td>2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">39'&emsp;Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">@Las Vegas</td>
+                <td>9/24</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -207,12 +214,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CLEVELAND • M</td>
-                <td>9/18</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="2">0-4 ATS Game 2</td>
             </tr>
             <tr>
                 <td class="first-column">@Las Vegas</td>
@@ -327,7 +328,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -355,8 +356,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU vs LY 10-win foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-8 oU vs LY 10-win foe</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -371,7 +372,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-16</h6>
+                <h6>18-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -379,11 +380,11 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-2</h6>
+                <h6>6-2</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-10</h6>
+                <h6>14-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -413,7 +414,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-5</h6>
+                <h6>6-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -438,11 +439,11 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-2</h6>
+                    <h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -464,7 +465,7 @@
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-8</h6>
+                    <h6>14-9</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

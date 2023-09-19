@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">GREEN BAY •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20-38</td>
                 <td style="text-align: center;">-1'</td>
                 <td class="categories-border-right">HFL</td>
@@ -417,7 +417,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>7-18</h6>
+                <h6>7-19</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -472,7 +472,7 @@
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>6-14</h6>
+                    <h6>6-15</h6>
                 </div>
             </div>
         </div>

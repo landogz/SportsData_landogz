@@ -185,7 +185,7 @@
             <tr>
                 <td class="first-column">CINCINNATI •</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-3</td>
                 <td>&nbsp;1'</td>
                 <td class="categories-border-right">HDW</td>
@@ -194,11 +194,18 @@
             <tr>
                 <td class="first-column">@Pittsburgh • M</td>
                 <td class="categories-border-right">9/18</td>
-                <td class="categories-border-right"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>22-26</td>
                 <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">39'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE</td>
+                <td>9/24</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -206,12 +213,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Pittsburgh • M</td>
-                <td>9/18</td>
-                <td colspan="2">2-5 L7</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE</td>
@@ -326,7 +327,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-2 • FAVS: 5-5 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -389,11 +390,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-8</h6>
+                <h6>4-9</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -401,7 +402,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-17</h6>
+                <h6>9-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -416,7 +417,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-9</h6>
+                <h6>10-10</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -448,7 +449,7 @@
             <div class="border-pure-orange-with-dark-color-solid-header-between-white">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-3</h6>
+                    <h6>0-4</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -456,22 +457,22 @@
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>1-4</h6>
+                    <h6>1-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-15</h6>
+                    <h6>9-15</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>5-5</h6>
+                    <h6>5-6</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-12</h6>
+                    <h6>10-13</h6>
                 </div>
             </div>
         </div>
