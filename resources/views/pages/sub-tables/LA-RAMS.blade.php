@@ -198,7 +198,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>23-30</td>
                 <td style="text-align: center;">7'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">45'&emsp;Ovr</td>
             </tr>
             <tr>

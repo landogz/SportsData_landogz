@@ -195,7 +195,7 @@
                 <td class="first-column">LAS VEGAS</td>
                 <td  class="categories-border-right">9/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>38-1</td>
+                <td>38-10</td>
                 <td>-7'</td>
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">47'&emsp;Ovr</td>
