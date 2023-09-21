@@ -198,7 +198,7 @@
                 <td class="categories-border-right">L</td>
                 <td>28-34</td>
                 <td style="text-align: center;">&nbsp;7</td>
-                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">48'&emsp;Ovr</td>
             </tr>
             <tr>
