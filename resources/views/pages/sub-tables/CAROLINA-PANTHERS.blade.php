@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">@Atlanta</td>                
                 <td  class="categories-border-right">9/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-24</td>
                 <td style="text-align: center;">3'</td>
                 <td class="categories-border-right">RDL</td>
