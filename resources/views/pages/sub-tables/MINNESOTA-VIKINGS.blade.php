@@ -186,7 +186,7 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>17-20</td>
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">HFL</td>
@@ -195,7 +195,7 @@
             <tr>
                 <td class="first-column">@Philadelphia T</td>
                 <td class="categories-border-right">9-17</td>
-                <td class="categories-border-right">L</td>
+                <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>28-34</td>
                 <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right">RDW</td>
@@ -203,9 +203,12 @@
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS</td>
-                <td>9/24</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">9/24</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;P</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">50</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

@@ -203,9 +203,9 @@
                 <td class="categories-border-right">9/25</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-5</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

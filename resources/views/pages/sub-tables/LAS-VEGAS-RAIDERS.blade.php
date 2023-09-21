@@ -188,7 +188,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-16</td>
-                <td>3'</td>
+                <td>&nbsp;3'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">43&emsp;Und</td>
             </tr>
@@ -197,16 +197,18 @@
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>10-38</td>
-                <td>7'</td>
+                <td>&nbsp;7'</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">47'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">PITTSBURGH</td>
-                <td>9/24</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >9/24</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td>-2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">43</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

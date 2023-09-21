@@ -202,10 +202,12 @@
             
             <tr>
                 <td class="first-column">@Miami</td>
-                <td>9/24</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">9/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>&nbsp;6</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
