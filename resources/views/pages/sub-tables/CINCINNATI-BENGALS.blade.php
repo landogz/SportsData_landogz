@@ -203,10 +203,12 @@
             </tr>
             <tr>
                 <td class="first-column">LA RAMS M</td>
-                <td>9/25</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">9/25</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>-2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">43'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

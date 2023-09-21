@@ -187,7 +187,7 @@
                 <td class="categories-border-right">9/11</td>
                 <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>22-16</td>
-                <td>2'</td>
+                <td>&nbsp;2'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">46'&emsp;Und</td>
             </tr>
@@ -196,15 +196,18 @@
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-30</td>
-                <td>8</td>
+                <td>&nbsp;8</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">38'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ENGLAND •</td>
-                <td>9/24</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">9/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>&nbsp;2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">37</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>

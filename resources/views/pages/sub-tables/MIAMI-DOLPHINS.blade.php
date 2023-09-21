@@ -188,7 +188,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>36-34</td>
-                <td>3</td>
+                <td>&nbsp;3</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">50&emsp;Ovr</td>
             </tr>
@@ -198,16 +198,18 @@
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-17</td>
-                <td>3</td>
+                <td>&nbsp;3</td>
                 <td class="categories-border-right">RFW</td>
                 <td class="categories-border-right">46'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">DENVER</td>
-                <td>9/24</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >9/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>-6</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
