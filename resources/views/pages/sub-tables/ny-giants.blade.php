@@ -203,11 +203,18 @@
             <tr>
                 <td class="first-column">@San Francisco T</td>
                 <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-30</td>
                 <td style="text-align: center;">&nbsp;10'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">43&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">SEATTLE M</td>
+                <td>10/2</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -216,12 +223,7 @@
 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@San Francisco T</td>
-                <td>9/21</td>
-                <td colspan="2">1-4 L5</td>
-                <td colspan="2"></td>
-            </tr>
+            
             <tr>
                 <td class="first-column">SEATTLE M</td>
                 <td>10/2</td>
@@ -313,7 +315,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-2 • FAVS: 2-3 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-3 • FAVS: 2-3 • DOGS: 7-3</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -326,8 +328,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 dogs vs foe off ATS loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 dogs vs foe off ATS loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -341,8 +343,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU .500 > W-L</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 oU .500 > W-L</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -376,7 +378,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-14</h6>
+                <h6>21-15</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -384,11 +386,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>20-11</h6>
+                <h6>20-12</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>18-8</h6>
+                <h6>18-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -407,7 +409,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-5</h6>
+                <h6>5-6</h6>
             </div>
         </div>
     </div>

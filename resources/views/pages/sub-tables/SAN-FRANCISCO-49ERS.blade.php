@@ -201,11 +201,18 @@
             <tr>
                 <td class="first-column">NY GIANTS T</td>
                 <td class="categories-border-right" >9/21</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>30-12</td>
                 <td>-10'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43 &emsp;Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">ARIZONA •</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -213,12 +220,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">NY GIANTS T</td>
-                <td>9/21</td>
-                <td colspan="3">4-1 L5</td>
-                <td colspan="2">1-4 ATS Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA •</td>
@@ -327,7 +328,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-4 • FAVS: 8-9 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-4 • FAVS: 9-9 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -350,13 +351,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 vs non-div bef div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-9 vs non-div bef div</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 oU favs vs 500+</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-12 oU favs vs 500+</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -371,11 +372,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-14</h6>
+                <h6>21-14</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>17-12</h6>
+                <h6>18-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -383,7 +384,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -409,7 +410,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-10</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
