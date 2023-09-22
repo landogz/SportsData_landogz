@@ -3,7 +3,7 @@
 @endphp
 
 @forelse ($odds as $odd)
-   @if ($odd[0]->sportsbook_id == 19)   
+   @if ($odd[0]->sportsbook_id == 52)   
       @if ($odd[0]->league_id != $current_league)
          <h4 class="title text-center">
             <div class="container">
@@ -112,17 +112,17 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td width="95">
-                                       <span class="team-name1"> {{ $odd_team_data->open_game }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->side == 'AWAY') ? $odd_team_data->ov_un : $odd_team_data->game  }} </span>
                                     </td>
                                     <td width="144">
-                                       <span class="team-name1"> 49.5 </span>
+                                       <span class="team-name1"> {{ $odd_team_data->ov_un }} </span>
                                     </td>
                                     <td width="120">
-                                       <span class="team-name1"> {{ $odd_team_data->game }} </span>
+                                       <span class="team-name1"> {{ $odd_team_data->ov_un }} </span>
                                     </td>
                                     <td width="120">
                                        <span class="team-name1">
-                                          {{ ((int)$odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  $odd_team_data->first_half_game }}
+                                          {{ ($odd_team_data->side == 'AWAY') ? substr($odd_team_data->first_half_ov_un, 1) :  $odd_team_data->first_half_game }}
                                        </span>
                                     </td>
                                     <td width="109">
