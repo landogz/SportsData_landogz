@@ -245,6 +245,7 @@ ul.ScoreCell__Competitors {
 #first_table1 .team-name1{
 	font-size: 15px;
     font-weight: 600;
+    text-transform: none !important;
 }
 #presented{
 	border-bottom: 2px solid #ff6000 !important;
