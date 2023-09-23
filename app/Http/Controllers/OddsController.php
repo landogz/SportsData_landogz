@@ -64,6 +64,7 @@ class OddsController extends Controller
     {
         $odds = Odds::selectRaw("odds.*,
                             open_odds.game as open_game,
+                            open_odds.ov_un as open_ov_un,
                             scores.away_rot,
                             scores.home_rot,
                             scores.away_score,

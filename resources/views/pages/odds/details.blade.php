@@ -112,13 +112,13 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td width="95">
-                                       <span class="team-name1"> {{ ($odd_team_data->side == 'AWAY') ? $odd_team_data->ov_un : $odd_team_data->game  }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->side == 'AWAY') ? $odd_team_data->open_ov_un : $odd_team_data->open_game  }} </span>
                                     </td>
                                     <td width="144">
-                                       <span class="team-name1"> {{ $odd_team_data->ov_un }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->side == 'AWAY') ? $odd_team_data->ov_un :  $odd_team_data->game }} </span>
                                     </td>
                                     <td width="120">
-                                       <span class="team-name1"> {{ $odd_team_data->ov_un }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->side == 'AWAY') ? $odd_team_data->ov_un :  $odd_team_data->game }} </span>
                                     </td>
                                     <td width="120">
                                        <span class="team-name1">
