@@ -188,7 +188,7 @@
                 <td>20-21</td>
                 <td>-7</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">52'&emsp;UND</td>
+                <td class="categories-border-right">52'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>
@@ -202,11 +202,17 @@
             <tr>
                 <td class="first-column">CHICAGO</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right" style="text-align:center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align:center !important;">W</td>
+                <td>41-10</td>
                 <td>-12'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">48'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@NY Jets</td>
+                <td>10/1</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -214,13 +220,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CHICAGO</td>
-                <td>9/24</td>
-                <td colspan="3">3-1 L4</td>
-                
-                <td colspan="2">4-0 ATS Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">@NY Jets</td>
@@ -328,7 +327,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-4 • FAVS: 8-8 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-4 • FAVS: 9-8 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -341,8 +340,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs NFC foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-1 vs NFC foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -351,13 +350,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 favs off win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-5 favs off win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-6 Ou vs NDiv foes</h6>
-                <h6>( 0-2 )</h6>
+                <h6>15-6 Ou vs NDiv foes</h6>
+                <h6>( 1-2 )</h6>
             </div>
         </div>
     </div>
@@ -372,11 +371,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-22</h6>
+                <h6>22-22</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-19</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -410,7 +409,7 @@
         <div class="">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-11</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

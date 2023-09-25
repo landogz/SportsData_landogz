@@ -203,11 +203,17 @@
             <tr>
                 <td class="first-column">@NY Jets •</td>
                 <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>15-10</td>
                 <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">35'&emsp;Und</td>
+            </tr>   
+            <tr>
+                <td class="first-column">@Dallas</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -215,14 +221,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>        
-            <tr>
-                <td class="first-column">@NY Jets •</td>
-                <td>9/24</td>
-                <td colspan="3">5-0 L5</td>
-                
-                <td colspan="2">1-5 ATS Game 3</td>
-            </tr>
+            </tr>      
             <tr>
                 <td class="first-column">@Dallas</td>
                 <td>10/1</td>
@@ -329,7 +328,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-4 • FAVS: 5-4 • DOGS: 2-6</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-4 • FAVS: 6-4 • DOGS: 2-6</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -347,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 off Su loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-2 off Su loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -392,11 +391,11 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-12</h6>
+                <h6>22-12</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-7</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -404,7 +403,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-10</h6>
+                <h6>15-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -419,7 +418,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-7</h6>
+                <h6>13-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -474,7 +473,7 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-11</h6>
+                    <h6>12-11</h6>
                 </div>
             </div>
         </div>

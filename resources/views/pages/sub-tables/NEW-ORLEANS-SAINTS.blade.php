@@ -203,11 +203,18 @@
             <tr>
                 <td class="first-column">@Green Bay</td>
                 <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-18</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">41'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TAMPA BAY •</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -215,13 +222,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Green Bay</td>
-                <td>9/24</td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
-            </tr>
+            </tr>            
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td>10/1</td>
@@ -329,7 +330,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-6 • FAVS: 2-9 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-7 • FAVS: 2-10 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -392,11 +393,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-13</h6>
+                <h6>21-14</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-8</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -404,7 +405,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-11</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -423,7 +424,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-3</h6>
+                <h6>9-4</h6>
             </div>
         </div>
     </div>
@@ -466,7 +467,7 @@
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-10</h6>
+                    <h6>14-11</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
