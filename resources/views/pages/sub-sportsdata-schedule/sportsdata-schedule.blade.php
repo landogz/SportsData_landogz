@@ -1037,7 +1037,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>15-17</td>
                     <td>14-18</td>
-                    <td>6-22</td>
+                    <td>7-22</td>
                     <td>8-14</td>
                     <td>7-11</td>
                     <td>16-11</td>
@@ -1048,7 +1048,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>12-19</td>
                     <td>15-17</td>
-                    <td>10-17</td>
+                    <td>11-17</td>
                     <td>9-13</td>
                     <td>7-9</td>
                     <td>13-14</td>
@@ -1059,7 +1059,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>11-20</td>
                     <td>19-12</td>
-                    <td>12-16</td>
+                    <td>12-17</td>
                     <td>15-7</td>
                     <td>6-12</td>
                     <td>6-12</td>
@@ -1104,7 +1104,7 @@ padding: 0px;
               
                     <td>4-11</td>
                     <td>6-9</td>
-                    <td>3-10</td>
+                    <td>4-10</td>
                     <td>3-5</td>
                     <td>5-4</td>
                     <td>6-8</td>
@@ -1115,7 +1115,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT FAV LOSS</th>
                     <td>2-5</td>
                     <td>3-4</td>
-                    <td>1-4</td>
+                    <td>2-4</td>
                     <td>1-2</td>
                     <td>0-1</td>
                     <td>1-3</td>
@@ -1145,7 +1145,7 @@ padding: 0px;
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>14-14</td>
-                    <td>10-17</td>
+                    <td>11-17</td>
                     <td>8-11</td>
                     <td>10-15</td>
                     <td>13-19</td>
@@ -1155,8 +1155,8 @@ padding: 0px;
                   </tr>
                   <tr class="team-aft-text bg-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
-                    <td>12-16/td&gt;
-                    </td><td>13-14</td>
+                    <td>12-16</td>
+                    <td>14-14</td>
                     <td>8-11</td>
                     <td>14-11</td>
                     <td>16-15</td>
@@ -1167,7 +1167,7 @@ padding: 0px;
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>15-11</td>
-                    <td>14-13</td>
+                    <td>14-14</td>
                     <td>10-9</td>
                     <td>15-10</td>
                     <td>17-13</td>
@@ -1211,7 +1211,7 @@ padding: 0px;
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">OFF OT LOSS</th>
                     <td>5-10</td>
-                    <td>10-7</td>
+                    <td>11-7</td>
                     <td>2-6</td>
                     <td>6-4</td>
                     <td>5-6</td>
@@ -1222,7 +1222,7 @@ padding: 0px;
                   <tr class="team-aft-text bg-yellow">
                     <th class="aft-border ps-1" scope="row">OFF OT FAV LOSS</th>
                     <td>2-7</td>
-                    <td>3-2</td>
+                    <td>4-2</td>
                     <td>3-2</td>
                     <td>1-2</td>
                     <td>3-5</td>
@@ -1257,9 +1257,9 @@ padding: 0px;
                     <td>15-9</td>
                     <td>16-17</td>
                     <td>19-16</td>
-                    <td>22-11</td>
+                    <td>23-11</td>
                     <td>14-15</td>
-                    <td>16-13</td>
+                    <td>16-14</td>
                     <td>16-19</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
@@ -1268,9 +1268,9 @@ padding: 0px;
                     <td>14-17</td>
                     <td>16-13</td>
                     <td>19-14</td>
-                    <td>21-11</td>
+                    <td>22-11</td>
                     <td>14-15</td>
-                    <td>11-15</td>
+                    <td>11-16</td>
                     <td>16-16</td>
                   </tr>
                   <tr class="team-aft-text bg-light-yellow">
@@ -1279,9 +1279,9 @@ padding: 0px;
                     <td>11-13</td>
                     <td>11-22</td>
                     <td>19-16</td>
-                    <td>14-19</td>
+                    <td>15-19</td>
                     <td>18-11</td>
-                    <td>18-11</td>
+                    <td>18-12</td>
                     <td>20-14</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
@@ -1303,7 +1303,7 @@ padding: 0px;
                     <td>10-8</td>
                     <td>10-4</td>
                     <td>7-6</td>
-                    <td>6-8</td>
+                    <td>6-9</td>
                     <td>8-8</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
@@ -1314,7 +1314,7 @@ padding: 0px;
                     <td>2-6</td>
                     <td>6-1</td>
                     <td>3-4</td>
-                    <td>4-3</td>
+                    <td>4-4</td>
                     <td>2-4</td>
                   </tr>
                   <tr class="team-aft-text bg-light-yellow">
@@ -1323,7 +1323,7 @@ padding: 0px;
                     <td>9-4</td>
                     <td>7-7</td>
                     <td>8-6</td>
-                    <td>11-6</td>
+                    <td>12-6</td>
                     <td>7-9</td>
                     <td>5-7</td>
                     <td>7-6</td>
