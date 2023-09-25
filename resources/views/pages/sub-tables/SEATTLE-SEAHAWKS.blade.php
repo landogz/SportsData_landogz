@@ -204,11 +204,17 @@
             <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td>&nbsp;6</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41'</td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>37-27</td>
+                <td>-4'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@NY GIANTS M</td>
+                <td>10/2</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -216,12 +222,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CAROLINA</td>
-                <td>9/24</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@NY GIANTS M</td>
@@ -329,7 +329,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 8-2 • FAVS: 5-6 • DOGS: 6-1</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 8-2 • FAVS: 6-6 • DOGS: 6-1</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-3 home bef away</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-3 home bef away</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -373,11 +373,11 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-19</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-16</h6>
+                <h6>12-16</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -385,7 +385,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-15</h6>
+                <h6>12-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -411,7 +411,7 @@
         <div class="">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

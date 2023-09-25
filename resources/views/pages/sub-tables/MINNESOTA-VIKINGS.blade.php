@@ -204,11 +204,17 @@
             <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;P</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">50</td>
+                <td class="categories-border-right"  style="text-align: center !important;">L</td>
+                <td>24-28</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">52'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Carolina</td>
+                <td>10/1</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -216,12 +222,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td>9/24</td>
-                <td colspan="2">3-0 L3</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Carolina</td>
@@ -328,7 +328,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-5 • FAVS: 4-8 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 2-8 • AWAY: 3-5 • FAVS: 4-9 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -341,8 +341,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 home vs non-div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-3 home vs non-div</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -372,11 +372,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-17</h6>
+                <h6>19-18</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-10</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -384,7 +384,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-14</h6>
+                <h6>13-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -410,7 +410,7 @@
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

@@ -205,11 +205,17 @@
             <tr>
                 <td class="first-column">@Jacksonville •</td>
                 <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td>&nbsp;9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>37-17</td>
+                <td>&nbsp;7'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -217,13 +223,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Jacksonville •</td>
-                <td>9/24</td>
-                <td colspan="2">3-1 L4</td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">PITTSBURGH</td>
@@ -331,7 +330,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 4-4 • FAVS: 0-4 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 5-4 • FAVS: 0-4 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -354,8 +353,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-8 off SU loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-8 off SU loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -394,7 +393,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-16</h6>
+                <h6>16-16</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -402,11 +401,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-14</h6>
+                <h6>15-14</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -421,7 +420,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-10</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -461,7 +460,7 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-1</h6>
+                    <h6>4-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -472,11 +471,11 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>1-2</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-12</h6>
+                    <h6>10-12</h6>
                 </div>
             </div>
         </div>

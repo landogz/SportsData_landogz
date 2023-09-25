@@ -204,11 +204,17 @@
             <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right"  style="text-align: center !important;">L</td>
+                <td>18-23</td>
                 <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Chargers •</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -216,13 +222,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">PITTSBURGH</td>
-                <td>9/24</td>
-                <td colspan="3">4-1 L5</td>
-                
-                <td colspan="2">0-6 ATS Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers •</td>
@@ -330,7 +329,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-6 • FAVS: 2-3 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-6 • FAVS: 2-4 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -358,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>33-12 Ou vs NDiv AFC foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>33-13 Ou vs NDiv AFC foe</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -374,11 +373,11 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-16</h6>
+                <h6>16-17</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-8</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -386,7 +385,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -412,7 +411,7 @@
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-10</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -467,7 +466,7 @@
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-11</h6>
+                    <h6>11-12</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

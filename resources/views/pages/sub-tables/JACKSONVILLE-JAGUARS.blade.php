@@ -203,11 +203,17 @@
             <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td>-9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-37</td>
+                <td>-7'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Atlanta *</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -215,13 +221,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">HOUSTON •</td>
-                <td>9/24</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="2">1-4 oU Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">n Atlanta *</td>
@@ -329,7 +328,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-4 • FAVS: 1-2 • DOGS: 8-7</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-4 • FAVS: 1-3 • DOGS: 8-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -342,8 +341,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 division favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 division favs</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -373,11 +372,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-19</h6>
+                <h6>13-20</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>1-6</h6>
+                <h6>1-7</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -385,7 +384,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -415,7 +414,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-3</h6>
+                <h6>2-4</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>

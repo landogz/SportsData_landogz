@@ -204,12 +204,18 @@
             </tr>            
             <tr>
                 <td class="first-column">@Detroit</td>
-                <td>9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right">9/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-20</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">47'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Jacksonville *</td>
+                <td>10/1</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -217,12 +223,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Detroit</td>
-                <td>9/24</td>
-                <td colspan="3"></td>
-                <td colspan="2">9-1 Ou Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">n Jacksonville *</td>
@@ -326,7 +326,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-4 • FAVS: 1-5 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-5 • FAVS: 1-5 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -339,8 +339,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 last 6 games</h6>
-                <h6>( 1-1 )</h6>
+                <h6>6-3 last 6 games</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -349,8 +349,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 Ou vs non-div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-2 Ou vs non-div</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -389,7 +389,7 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -397,11 +397,11 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-13</h6>
+                <h6>15-14</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -416,7 +416,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-9</h6>
+                <h6>13-10</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

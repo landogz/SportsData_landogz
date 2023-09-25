@@ -203,11 +203,17 @@
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-3</td>
                 <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">38&emsp;Und</td>
+            </tr>        
+            <tr>
+                <td class="first-column">BALTIMORE •</td>
+                <td>10/1</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -215,14 +221,7 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td>9/24</td>
-                <td colspan="3">4-1 L5</td>
-                
-                <td colspan="2">4-1 ATS Game 3</td>
-            </tr>
+            </tr>            
             <tr>
                 <td class="first-column">BALTIMORE •</td>
                 <td>10/1</td>
@@ -329,7 +328,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -373,11 +372,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-18</h6>
+                <h6>15-18</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-15</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -385,7 +384,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>10-13</h6>
+                <h6>11-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -411,7 +410,7 @@
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>4-13</h6>
+                <h6>5-13</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -466,7 +465,7 @@
             <div class="">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-15</h6>
+                    <h6>10-15</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -474,7 +473,7 @@
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-13</h6>
+                    <h6>11-13</h6>
                 </div>
             </div>
         </div>
