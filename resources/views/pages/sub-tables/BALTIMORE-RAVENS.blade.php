@@ -203,7 +203,7 @@
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right"  style="text-align: center !important;">L</td>
+                <td class="categories-border-right"  style="text-align: center !important;">L OT</td>
                 <td>19-22</td>
                 <td>-7'</td>
                 <td class="categories-border-right">HFL</td>

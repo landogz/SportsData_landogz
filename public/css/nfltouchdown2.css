@@ -305,9 +305,10 @@ b.text-danger {
     border: 2px solid #000000;
 }
 
-.blue-table thead tr { 
-    background-color: #d3dae4;
+.blue-table thead tr,.site-foe { 
+    background-color: #1B3A6A;
     border-bottom: 1px solid #1B3A6A;
+    color: white;
 }
 
 .blue-table table tbody tr .first-column {

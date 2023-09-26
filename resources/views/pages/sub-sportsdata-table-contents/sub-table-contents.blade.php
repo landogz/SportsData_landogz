@@ -189,7 +189,7 @@ h4.interactive {
                     <br><br>
                     Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof  along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
                     <br><br>
-                    Our Plans to update these pages Wednesdays by Noon EST which will illuminate emerging Tendencies to enhance our Winning Experience
+                    Our Plans to update these pages Wednesdays by 9pm EST which will illuminate emerging Tendencies to enhance our Winning Experience
                     <br><br>
                     Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... 
                     <br><br>

@@ -201,7 +201,7 @@
             </tr>   
             <tr>
                 <td class="first-column">ATLANTA</td>
-                <td>9/24</td>
+                <td class="categories-border-right">9/24</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-6</td>
                 <td style="text-align: center;">-3</td>
