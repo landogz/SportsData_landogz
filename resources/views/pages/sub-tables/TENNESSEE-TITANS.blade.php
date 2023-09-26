@@ -73,7 +73,7 @@
         justify-content: space-between;
     }
 
-    .tendencies-crimson-dark-bluey-wrapper .outline-tendencies {
+    .tendencies-crimson-dark-bluey-wrapper .outline-tendencies{
         background-color: #4495D1;
         border: 2px solid  crimson;
         border-radius: 15px;
@@ -216,8 +216,8 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr style="background-color: #4495D1;color:white;">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
