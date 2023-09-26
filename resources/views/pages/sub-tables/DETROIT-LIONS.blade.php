@@ -214,8 +214,8 @@
                 <td colspan="2"></td>                
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr style="background-color: #D3DAE4;color: #075C90;">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 

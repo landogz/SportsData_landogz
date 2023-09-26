@@ -28,7 +28,7 @@
         border: 2px solid #000000;
     }
 
-    .pure-dark-purple-with-crimson-red-table thead tr { 
+    .pure-dark-purple-with-crimson-red-table thead tr,.site-foe-texas { 
         background-color: crimson;
         border-bottom: 1px solid #000;
         color: white;
@@ -217,8 +217,8 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe-texas">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 

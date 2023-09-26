@@ -28,7 +28,7 @@
         border: 2px solid #000000;
     }
 
-    .light-orange-with-dark-color-table thead tr { 
+    .light-orange-with-dark-color-table thead tr,.site-foe-cincinnati { 
         background-color: #000;
         border-bottom: 1px solid #000;
         color: white;
@@ -216,8 +216,8 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe-cincinnati">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 

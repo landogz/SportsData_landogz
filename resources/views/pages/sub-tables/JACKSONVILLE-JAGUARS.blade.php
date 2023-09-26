@@ -27,7 +27,7 @@
         margin-top: 0.25rem;
         border: 2px solid #000000;
     }
-    .golden-with-blue-green-black-table thead tr { 
+    .golden-with-blue-green-black-table thead tr,.site-foe-jaguars { 
         background-color: #00839C;
         border-bottom: 1px solid #000;
         color: white;
@@ -215,8 +215,8 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe-jaguars">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 

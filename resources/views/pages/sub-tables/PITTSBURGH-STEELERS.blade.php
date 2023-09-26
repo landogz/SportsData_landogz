@@ -28,7 +28,7 @@
         border: 2px solid #000000;
     }
 
-    .pure-yellow-with-black-color-table thead tr { 
+    .pure-yellow-with-black-color-table thead tr,.site-foe-pitts { 
         background-color: #FFC20E;
         border-bottom: 1px solid #000;
         color: white;
@@ -216,8 +216,8 @@
                 <td colspan="2"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe-pitts">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 

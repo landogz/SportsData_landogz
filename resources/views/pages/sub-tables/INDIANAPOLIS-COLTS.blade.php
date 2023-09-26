@@ -28,7 +28,7 @@
         border: 2px solid #000000;
     }
 
-    .pure-slight-blue-with-slight-grey-table thead tr { 
+    .pure-slight-blue-with-slight-grey-table thead tr,.site-foe-colts { 
         background-color: #B1BAC0;
         border-bottom: 1px solid #000;
         color: white;
@@ -217,8 +217,8 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe-colts">
+                <td class="first-column" style="background: white;"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
