@@ -204,11 +204,17 @@
             <tr>
                 <td class="first-column">LA RAMS M</td>
                 <td class="categories-border-right">9/25</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>19-16</td>
+                <td>-3</td>
+                <td class="categories-border-right">HFT</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -216,13 +222,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS M</td>
-                <td>9/25</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">4-0 ATS Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee</td>
