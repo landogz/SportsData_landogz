@@ -1,3 +1,4 @@
+
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
@@ -56,15 +57,15 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>16-28</td>
                 <td style="text-align: center;">-11</td>
-                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">RFL</td>
                 <td class="categories-border-right">44 &emsp; Und</td>
             </tr>            
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td>10/1</td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 <td colspan="2">GAME NO. MRT</td>

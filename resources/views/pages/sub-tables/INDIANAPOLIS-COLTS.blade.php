@@ -205,7 +205,7 @@
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td class="categories-border-right" >9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>22-19</td>
                 <td>7'</td>
                 <td class="categories-border-right">ADW</td>

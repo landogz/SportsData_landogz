@@ -28,9 +28,10 @@
         border: 2px solid #000000;
     }
 
-    .red-table thead tr { 
-        background-color: #d3dae4;
+    .red-table thead tr,.site-foe { 
+        background-color: #1B3A6A;
         border-bottom: 1px solid #AFBFCE;
+        color: white;
     }
     .red-table table tbody tr .first-column {
         padding: 3px;
@@ -216,8 +217,8 @@
                 
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">SITE/ FOE</td>
+            <tr class="site-foe">
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
 

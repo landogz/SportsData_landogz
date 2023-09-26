@@ -201,11 +201,18 @@
             <tr>
                 <td class="first-column">PHILADELPHIA M</td>
                 <td>9/25</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;5</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
+                <td class="categories-border-right"  style="text-align: center !important;">L</td>
+                <td>11-25</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New Orleans •</td>
+                <td>10/1</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">SITE/ FOE</td>
@@ -213,12 +220,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">PHILADELPHIA M</td>
-                <td>9/25</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="2">1-9 ATS Game 3</td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans •</td>
@@ -327,7 +328,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-3 • FAVS: 6-8 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-3 • FAVS: 6-8 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -355,8 +356,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-16 vs non-div ( 6-1 div )</h6>
-                <h6>( 0-2 )</h6>
+                <h6>7-17 vs non-div ( 6-1 div )</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -371,7 +372,7 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-17</h6>
+                <h6>15-18</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -379,11 +380,11 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-2</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -413,7 +414,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-6</h6>
+                <h6>4-7</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -464,7 +465,7 @@
             <div class="">
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-15</h6>
+                    <h6>8-16</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
