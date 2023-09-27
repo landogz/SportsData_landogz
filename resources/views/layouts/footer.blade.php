@@ -1,4 +1,11 @@
 <!--footer begin -->
+<style>
+    @media only screen and (max-width: 600px) {
+  .landogz{
+    position: relative !important;
+  }
+}
+</style>
 <div class="footer" id="contact">
     <div class="container">
         <div class="row justify-content-between">
@@ -73,6 +80,9 @@
                             <a href="#">STANDINGS</a>
                         </li>
                     </ul>
+                </div>
+                <div class="useful-links landogz" style="position: absolute;bottom: 0;">
+                    <p style="background: white;text-align: center;padding: 50px 20px;">HTML Designs by <br> Magic 'ROLAN'</p>
                 </div>
             </div>
             <div class="col-xl-2 col-lg-3 col-md-3">
