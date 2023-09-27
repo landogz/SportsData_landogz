@@ -217,9 +217,9 @@
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>                
-                <td colspan="2">GAME NO. MRT</td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
             <tr>
                 <td class="first-column">@Cleveland •</td>

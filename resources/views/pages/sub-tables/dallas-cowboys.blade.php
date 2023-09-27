@@ -1,4 +1,9 @@
+<style>
+    .site-foe td{
+        color: white !important;
+    }
 
+    </style>
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
