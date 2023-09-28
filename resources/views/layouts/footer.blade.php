@@ -4,6 +4,9 @@
   .landogz{
     position: relative !important;
   }
+  #image_landogz{
+    width: 30% !important;
+  }
 }
 </style>
 <div class="footer" id="contact">
@@ -82,10 +85,10 @@
                     </ul>
                 </div>
                 <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
-                    <img src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
+                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                     <p>HTML Designs by <br> 'ROLAN'</p>
                 </div>
-                <div class="support" style="margin-top:20px;">
+                <div class="support" style="margin-top:20px;margin-bottom:20px">
                         <ul>
                             <li>
                                 <span class="icon">
