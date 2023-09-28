@@ -212,10 +212,12 @@
             </tr>            
             <tr>
                 <td class="first-column">@Indianapolis</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">Pk</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'</td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>

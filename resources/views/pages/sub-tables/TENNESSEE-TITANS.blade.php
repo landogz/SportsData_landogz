@@ -212,9 +212,12 @@
             </tr>
             <tr>
                 <td class="first-column">CINCINNATI</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>2</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">40'</td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>

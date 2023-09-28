@@ -188,7 +188,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>7-30</td>
-                <td>1'</td>
+                <td>&nbsp;1'</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">41&emsp;Und</td>
             </tr>
@@ -197,7 +197,7 @@
                 <td class="categories-border-right">9/18</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>26-22</td>
-                <td>2'</td>
+                <td>&nbsp;2'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">39'&emsp;Und</td>
             </tr>            
@@ -206,15 +206,18 @@
                 <td class="categories-border-right" >9/24</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>23-18</td>
-                <td>2'</td>
+                <td>&nbsp;2'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Houston</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>-2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">42'</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>

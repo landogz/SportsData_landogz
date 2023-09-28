@@ -211,9 +211,12 @@
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>&nbsp;9'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">42</td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>

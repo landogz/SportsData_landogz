@@ -213,9 +213,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Buffalo •</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>&nbsp;2</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">53'</td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>

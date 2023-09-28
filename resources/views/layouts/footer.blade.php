@@ -81,9 +81,28 @@
                         </li>
                     </ul>
                 </div>
-                <div class="useful-links landogz" style="position: absolute;bottom: 0;">
-                    <p style="background: white;text-align: center;padding: 50px 20px;">HTML Designs by <br> Magic 'ROLAN'</p>
+                <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
+                    <img src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
+                    <p>HTML Designs by <br> 'ROLAN'</p>
                 </div>
+                <div class="support" style="margin-top:20px;">
+                        <ul>
+                            <li>
+                                <span class="icon">
+                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
+                                </span>
+                                <span class="text">
+                                    <span class="title" style="font-size: 16px;
+                                    font-weight: 500;
+                                    color: #bbb;
+                                    opacity: .9;">Get In Touch</span>
+                                  <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
+                                  font-size: 14px;
+                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
             </div>
             <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">

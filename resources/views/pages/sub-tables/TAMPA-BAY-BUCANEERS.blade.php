@@ -200,7 +200,7 @@
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA M</td>
-                <td>9/25</td>
+                <td class="categories-border-right">9/25</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>11-25</td>
                 <td style="text-align: center;">&nbsp;5'</td>
@@ -209,10 +209,12 @@
             </tr>
             <tr>
                 <td class="first-column">@New Orleans •</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >10/1</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40'</td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
