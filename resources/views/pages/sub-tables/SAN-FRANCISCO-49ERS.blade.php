@@ -209,10 +209,12 @@
             </tr>            
             <tr>
                 <td class="first-column">ARIZONA •</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td>-14</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>

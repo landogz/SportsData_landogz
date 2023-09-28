@@ -212,9 +212,12 @@
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers •</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right" >10/1</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td>5'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>

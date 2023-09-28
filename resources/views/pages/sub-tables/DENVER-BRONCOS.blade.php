@@ -211,9 +211,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Chicago</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td>-3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'</td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
