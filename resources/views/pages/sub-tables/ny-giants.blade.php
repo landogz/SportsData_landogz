@@ -317,7 +317,7 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">NY GIANTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 3-7 • AWAY: 6-3 • FAVS: 2-3 • DOGS: 7-3</h6>
     </div>
 
@@ -327,7 +327,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY GIANTS Q1 TENDENCIES</h6>
+                <h6>NY GIANTS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

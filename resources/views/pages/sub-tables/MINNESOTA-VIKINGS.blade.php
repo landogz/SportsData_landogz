@@ -330,7 +330,7 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">VIKINGS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 2-8 • AWAY: 3-5 • FAVS: 4-9 • DOGS: 5-4</h6>
     </div>
 
@@ -340,7 +340,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>VIKINGS Q1 TENDENCIES</h6>
+                <h6>VIKINGS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
