@@ -329,7 +329,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-4 • FAVS: 9-9 • DOGS: 1-0</h6>
     </div>
 
@@ -339,7 +339,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>49ERS Q1 TENDENCIES</h6>
+                <h6>49ERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

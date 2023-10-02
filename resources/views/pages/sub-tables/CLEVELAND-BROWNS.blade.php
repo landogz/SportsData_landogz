@@ -330,7 +330,7 @@
 <!--### pure-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">BROWNS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 5-2</h6>
     </div>
 
@@ -340,7 +340,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BROWNS Q1 TENDENCIES</h6>
+                <h6>BROWNS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

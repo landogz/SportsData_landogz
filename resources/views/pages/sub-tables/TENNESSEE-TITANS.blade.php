@@ -331,7 +331,7 @@
 <!--### crimson-dark-bluey TABLE SOLID COLOR-->
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
-        <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">TITANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-6 • FAVS: 1-8 • DOGS: 8-2</h6>
     </div>
 
@@ -341,7 +341,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TITANS JETS Q1 TENDENCIES</h6>
+                <h6>TITANS JETS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

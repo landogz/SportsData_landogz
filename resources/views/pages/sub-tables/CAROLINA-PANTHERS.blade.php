@@ -332,7 +332,7 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">PANTHERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-5 • FAVS: 2-4 • DOGS: 7-6</h6>
     </div>
 
@@ -342,7 +342,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PANTHERS Q1 TENDENCIES</h6>
+                <h6>PANTHERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

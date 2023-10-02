@@ -332,7 +332,7 @@
 <!--### light-gold-red TABLE SOLID COLOR-->
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">CARDINALS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 4-6 • AWAY: 8-1 • FAVS: 2-4 • DOGS: 10-3</h6>
     </div>
 
@@ -342,7 +342,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CARDINALS Q1 TENDENCIES</h6>
+                <h6>CARDINALS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
