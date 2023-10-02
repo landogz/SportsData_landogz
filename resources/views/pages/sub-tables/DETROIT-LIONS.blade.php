@@ -211,11 +211,17 @@
             <tr>
                 <td class="first-column">@Green Bay • T</td>
                 <td class="categories-border-right">9/28</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-20</td>
                 <td style="text-align: center;">-2</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">CAROLINA</td>
+                <td>10/8</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
@@ -223,12 +229,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Green Bay • T</td>
-                <td>9/28</td>
-                <td colspan="2">3-0 L3</td>                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">CAROLINA</td>
@@ -327,7 +327,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 4-4 • FAVS: 1-4 • DOGS: 9-4</h6>
+        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 5-4 • FAVS: 1-1 • DOGS: 5-9</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -340,23 +340,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs -500 ( 0-4 vs 500+ )</h6>
+                <h6>10-1 Dogs vs Foe off Dog Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 vs foe off Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-7 +500 vs Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Ou Game 1 vs AFC</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-12 +500 w/ Rvng</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou off non-div</h6>
-                <h6>( 1-1 )</h6>
+                <h6>2-9 HF's off Su Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -390,11 +390,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-17</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>1-3</h6>
+                <h6>2-3</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -402,7 +402,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -417,7 +417,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-12</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -449,7 +449,7 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>1-0</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

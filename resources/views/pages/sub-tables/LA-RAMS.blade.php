@@ -188,7 +188,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-13</td>
-                <td style="text-align: center;">4</td>
+                <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">44&emsp;Und</td>
             </tr>
@@ -197,7 +197,7 @@
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>23-30</td>
-                <td style="text-align: center;">7'</td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">45'&emsp;Ovr</td>
             </tr>
@@ -206,18 +206,24 @@
                 <td class="categories-border-right" >9/25</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>16-19</td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">RDT</td>
                 <td class="categories-border-right">45'&emsp;Und</td>
             </tr>            
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">Pk</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>29-23</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">PHILADELPHIA</td>
+                <td>10/8</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -225,13 +231,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-4 ATS Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
@@ -333,7 +332,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-3 • FAVS: 5-5 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 5-3 • FAVS: 7-7 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -346,23 +345,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs < 10-Win AFC foe</h6>
+                <h6>12-2 off DD ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs 500+ foe off home</h6>
+                <h6>6-0 off SU Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 HF’s off ATS loss</h6>
+                <h6>1-10 oU vs Non Div</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-22 off any dog role</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-12 oU Favorites</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -396,11 +395,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>10-9</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -427,7 +426,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-7</h6>
+                <h6>4-7</h6>
             </div>
         </div>
     </div>

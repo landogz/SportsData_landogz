@@ -213,11 +213,18 @@
             <tr>
                 <td class="first-column">DENVER</td>
                 <td class="categories-border-right" >10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>28-31</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">HDT</td>
+                <td class="categories-border-right">47&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Washington T</td>
+                <td>10/5</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
@@ -225,13 +232,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">DENVER</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-4 oU Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">@Washington T</td>
@@ -333,7 +333,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-7 • FAVS: 3-4 • DOGS: 3-7</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-4 • FAVS: 0-3 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -346,23 +346,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-0 home off DD loss</h6>
+                <h6>7-2 -500 Favs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 home vs NFC foes</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-7 A vs foe off $ATS loss</h6>
+                <h6>0-6 H vs Foe off SuATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 oU home games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-11 off DD SuATS Win</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-8 H vs -500 ( 7-2 A )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

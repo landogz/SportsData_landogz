@@ -212,11 +212,17 @@
             <tr>
                 <td class="first-column">@Chicago</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-28</td>
                 <td>-3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right">RFT</td>
+                <td class="categories-border-right">47&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY JETS</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -224,12 +230,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Chicago</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">NY JETS</td>
@@ -331,7 +331,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-5 • FAVS: 3-7 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 2-3 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -344,23 +344,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 off SuATS away win</h6>
+                <h6>3-13 Home vs Foe off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs NDiv off loss</h6>
+                <h6>3-10 off DD Win vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 favs after Raiders</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 off DD Su Fav Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 oU home games</h6>
-                <h6>( 1-1 )</h6>
+                <h6>1-5 Home vs Foe off BB Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

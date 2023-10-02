@@ -214,11 +214,17 @@
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td>Pk</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>23-29</td>
+                <td>1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE •</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -226,12 +232,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                <td colspan="2">2-6 ATS Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE •</td>
@@ -333,7 +333,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-5 • FAVS: 4-5 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -346,22 +346,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 HD’s off loss</h6>
+                <h6>7-0 Dogs off DD Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-3 vs Ndiv off SuATS loss</h6>
+                <h6>10-2 off Div vs Foe off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 off div game</h6>
-                <h6>( 2-0 )</h6>
+                <h6>11-3 Away off Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 home off SuATS loss</h6>
+                <h6>18-5 Ou Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -377,7 +377,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -385,7 +385,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-5</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -415,7 +415,7 @@
         <div class="">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-12</h6>
+                <h6>10-13</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -470,7 +470,7 @@
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-10</h6>
+                    <h6>13-11</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

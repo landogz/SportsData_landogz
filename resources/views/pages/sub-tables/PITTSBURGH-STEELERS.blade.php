@@ -213,11 +213,17 @@
             <tr>
                 <td class="first-column">@Houston</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td>-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-30</td>
+                <td>-3</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">41'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">BALTIMORE •</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -225,12 +231,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Houston</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">BALTIMORE •</td>
@@ -332,7 +332,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-3 • FAVS: 2-4 • DOGS: 7-2</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -345,23 +345,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Su Game One home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-0 +500 vs AFC Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-23 home w/ revenge</h6>
-                <h6>( 0-1 )</h6>
+                <h6>12-2 vs Foe off Fav Role</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 home bef div game</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-3 vs Foe w/ Rvng </h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 oU vs LY 10-win foe</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-2 Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -395,11 +395,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-15</h6>
+                <h6>19-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -407,7 +407,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-11</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -426,7 +426,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-6</h6>
+                <h6>2-7</h6>
             </div>
         </div>
     </div>
@@ -469,7 +469,7 @@
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

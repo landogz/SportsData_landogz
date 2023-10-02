@@ -213,11 +213,11 @@
             <tr>
                 <td class="first-column">@LA Chargers •</td>
                 <td class="categories-border-right" >10/1</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td>5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48'</td>
+                <td class="categories-border-right"  style="text-align: center !important;">L</td>
+                <td>17-24</td>
+                <td>6</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
@@ -332,7 +332,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-6 • FAVS: 2-4 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 6-4 • FAVS: 4-4 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -345,23 +345,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 -500 off div game</h6>
+                <h6>0-11 vs NFC off SuATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 favs off div game</h6>
+                <h6>3-14 Favs off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-17 vs foe off $ATS loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-14 vs Non Div off BB Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>33-13 Ou vs NDiv AFC foe</h6>
-                <h6>( 1-1 )</h6>
+                <h6>2-9 RD's off SuATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -395,7 +395,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-20</h6>
+                <h6>16-21</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -403,11 +403,11 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-14</h6>
+                <h6>13-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -422,7 +422,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-13</h6>
+                <h6>9-14</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -458,7 +458,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>7-4</h6>
+                    <h6>7-5</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

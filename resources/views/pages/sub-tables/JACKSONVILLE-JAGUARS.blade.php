@@ -212,11 +212,17 @@
             <tr>
                 <td class="first-column">n Atlanta *</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-7</td>
                 <td>-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">NFW</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Buffalo **</td>
+                <td>10/8</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -224,12 +230,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">n Atlanta *</td>
-                <td>10/1</td>
-                <td colspan="3">0-3 L3.</td>
-                <td colspan="2">6-1 Ou Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">n Buffalo **</td>
@@ -331,7 +331,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-4 • FAVS: 1-3 • DOGS: 8-7</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 1-5 • FAVS: 2-4 • DOGS: 3-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -344,23 +344,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 division favs</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-6 vs foe off BB wins</h6>
+                <h6>0-7 off DD ATS Win vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 A off SUATS loss w/ rvg</h6>
+                <h6>1-12 VS NFC Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou dogs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-9 HF's off Su Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-11 vs Foe off Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -394,11 +394,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-19</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-1</h6>
+                <h6>4-1</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -421,7 +421,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-8</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -476,7 +476,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-14</h6>
+                    <h6>9-14</h6>
                 </div>
             </div>
         </div>
