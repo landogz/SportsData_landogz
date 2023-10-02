@@ -68,21 +68,21 @@
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-3</td>
                 <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43&emsp; Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">@San Francisco</td>
+                <td>10/8</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td>10/1</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco</td>
@@ -168,7 +168,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-4 • FAVS: 8-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 6-5 • DOGS: 2-2</h6>
         
     </div>
 
@@ -182,22 +182,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs AFC East</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-3 +500 Away</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs division</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-1 Favs off DD ATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs foe off Su loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-1 vs Ndiv</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU off DD ATS loss</h6>
+                <h6>1-6 off DD ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -213,11 +213,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-14</h6>
+                <h6>21-14</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -251,7 +251,7 @@
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>12-9</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

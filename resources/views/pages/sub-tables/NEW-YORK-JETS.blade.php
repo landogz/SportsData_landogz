@@ -331,7 +331,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-8 • AWAY: 3-6 • FAVS: 0-2 • DOGS: 6-11</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-6 • FAVS: 1-1 • DOGS: 5-9</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -344,23 +344,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-4 500+ vs foe off div</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-12 vs foe off non-div</h6>
+                <h6>6-0 off DD Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-14 vs foe off fav role</h6>
-                <h6>( 0-2 )</h6>
+                <h6>2-10 Away off Su Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 off div vs non-div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 vs -500 Foe</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-7 -500 off Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

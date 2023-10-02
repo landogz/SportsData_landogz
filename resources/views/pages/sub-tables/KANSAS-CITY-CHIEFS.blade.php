@@ -330,7 +330,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-4 • FAVS: 9-8 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 1-9 • AWAY: 5-1 • FAVS: 6-8 • DOGS: 0-2</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -343,23 +343,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 vs NFC foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-0 aft allow 35 vs +500</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs AFC East</h6>
-                <h6>( 0-1 )</h6>
+                <h6>17-3 off Su Loss vs +500</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-5 favs off win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>17-6 +500 Away Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-6 Ou vs NDiv foes</h6>
-                <h6>( 1-2 )</h6>
+                <h6>2-13 oU HF's vs -500 Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

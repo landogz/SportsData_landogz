@@ -214,11 +214,17 @@
             <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right"  style="text-align: center !important;"></td>
-                <td></td>
-                <td>&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'</td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>30-6</td>
+                <td>&nbsp;3</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">41'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Atlanta</td>
+                <td>10/8</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -226,12 +232,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">PITTSBURGH</td>
-                <td>10/1</td>
-                <td colspan="3">0-3 L3</td>
-                <td colspan="2">0-4 ATS Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
@@ -333,7 +333,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 5-4 • FAVS: 0-4 • DOGS: 7-7</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 2-6 • FAVS: 2-2 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -346,22 +346,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 favs vs Ndiv w/ rvng</h6>
+                <h6>6-2 vs Foe off Fav Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs foe off SUATS win</h6>
+                <h6>2-6 vs NFC Foe off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off SU loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>2-9 off Su Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 home w/ revenge</h6>
+                <h6>4-15 vs Non Div off Away</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -377,7 +377,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-21</h6>
+                <h6>15-21</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -385,11 +385,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-12</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-15</h6>
+                <h6>12-15</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
@@ -478,7 +478,7 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-12</h6>
+                    <h6>11-12</h6>
                 </div>
             </div>
         </div>

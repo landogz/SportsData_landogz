@@ -212,11 +212,17 @@
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>9-26</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">41&emsp;Und</td>
+            </tr>              
+            <tr>
+                <td class="first-column">@New England</td>
+                <td>10/8</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -224,14 +230,7 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>            
-            <tr>
-                <td class="first-column">TAMPA BAY •</td>
-                <td>10/1</td>
-                <td colspan="3">3-1 L4</td>
-                
-                <td colspan="2">7-1 ATS Game 4</td>
-            </tr>
+            </tr>     
             <tr>
                 <td class="first-column">@New England</td>
                 <td>10/8</td>
@@ -332,7 +331,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-7 • FAVS: 2-10 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-3 • FAVS: 4-5 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -345,22 +344,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>31-9 Won < 8-LY vs 500+</h6>
+                <h6>13-0 vs Foe off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 home favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>12-1 vs +500 Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 Ou home game 1</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-7 vs Foe off Loss ( 0-5 Favs )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 Ou home vs AFC</h6>
+                <h6>23-9 Ou Favs vs Foe w/ Rvng</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -376,11 +375,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -388,7 +387,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -414,7 +413,7 @@
         <div class="">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-11</h6>
+                <h6>7-12</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -439,7 +438,7 @@
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>4-7</h6>
+                    <h6>4-8</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

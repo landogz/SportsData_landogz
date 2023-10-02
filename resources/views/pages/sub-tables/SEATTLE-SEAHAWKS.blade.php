@@ -332,7 +332,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 8-2 • FAVS: 6-6 • DOGS: 6-1</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-3 • FAVS: 3-5 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -345,23 +345,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs foe w/ DBL rvng</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-0 off Su Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-6 HF’s vs foe w/ rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-0 Dogs vs Foe off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 home bef away</h6>
-                <h6>( 1-1 )</h6>
+                <h6>7-1 Dogs vs Foe w/ Rvng</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU home game 1</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 Home vs Foe w/ Rvng</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
