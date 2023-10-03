@@ -213,11 +213,15 @@
             <tr>
                 <td class="first-column">SEATTLE M</td>
                 <td class="categories-border-right">10/2</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-24</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">46&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Miami</td>
+                <td>10/8</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
@@ -225,14 +229,6 @@
                 <td colspan="3">ATS SERIES</td>
 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            
-            <tr>
-                <td class="first-column">SEATTLE M</td>
-                <td>10/2</td>
-                <td colspan="3">1-4 L5</td>
-                
-                <td colspan="2">4-0 ATS Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami</td>
@@ -362,7 +358,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -370,11 +366,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-15</h6>
+                <h6>9-16</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-16</h6>
+                <h6>9-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -400,7 +396,7 @@
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
