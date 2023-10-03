@@ -212,11 +212,11 @@
             <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td>&nbsp;9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-23</td>
+                <td>&nbsp;7'</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
@@ -375,7 +375,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-19</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -383,11 +383,11 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>14-14</h6>
+                <h6>15-14</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -417,7 +417,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>3-6</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -476,7 +476,7 @@
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-11</h6>
+                    <h6>13-11</h6>
                 </div>
             </div>
         </div>

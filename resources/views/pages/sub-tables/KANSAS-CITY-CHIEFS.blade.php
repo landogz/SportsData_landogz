@@ -211,11 +211,17 @@
             <tr>
                 <td class="first-column">@NY Jets</td>
                 <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align:center !important;"></td>
-                <td></td>
-                <td>-9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42</td>
+                <td class="categories-border-right" style="text-align:center !important;">W</td>
+                <td>23-20</td>
+                <td>-7'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Minnesota</td>
+                <td>10/8</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -223,12 +229,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@NY Jets</td>
-                <td>10/1</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Minnesota</td>
@@ -393,11 +393,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-16</h6>
+                <h6>16-17</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>13-16</h6>
+                <h6>13-17</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -405,7 +405,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-13</h6>
+                <h6>10-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -420,7 +420,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-11</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
