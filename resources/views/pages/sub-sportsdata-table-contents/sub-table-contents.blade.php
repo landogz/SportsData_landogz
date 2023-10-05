@@ -179,21 +179,21 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the Kickoff Edition of the SportsData NFL Touchdown Divisions Digest covering the 1st Quarter of the 2023 football season
+                        elcome to the Kickoff Edition of the SportsData NFL Touchdown Divisions Digest entering the 2nd Quarter of the 2023 football season
                     </p>
                 </div>
                 <p>
-                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff Quarterly strategies in preparing their teams to win games synthesizing our Games 1-4 Quarterly Winning Game Plan
+                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff strategies when preparing their teams to win games synthesizing our Winning Game Plan
                     <br><br>
-                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2019 season which reveals individual Team Trends while isolating Divisional profiles unlike you have seen previously
+                    This perspective highlights the Second Quarter Team Tendencies in Games 5-8 dating back to 2019 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen
                     <br><br>
-                    Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof  along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
+                    Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
                     <br><br>
-                    Our Plans to update these pages Wednesdays by 9pm EST which will illuminate emerging Tendencies to enhance our Winning Experience
+                    Our Plans to update these pages Wednesdays by 9pm EST which will illuminate emerging Tendencies enhancing our Winning Experience
                     <br><br>
-                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ... 
+                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ...
                     <br><br>
-                    May The Ball Bounce Our Way!
+                    May The Ball Bounce Our Way! 
                     <br><br>
                 </p>
             </div>
