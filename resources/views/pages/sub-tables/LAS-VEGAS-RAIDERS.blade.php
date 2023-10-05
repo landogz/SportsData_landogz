@@ -219,18 +219,21 @@
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">GREEN BAY M</td>
+                <td class="categories-border-right">10/9</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44'</td>
+            </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@LA Chargers •</td>
-                <td>10/1</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 Ou Game 4</td>
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY M</td>

@@ -40,18 +40,18 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('odds')}}">ODDS</a>
                                 </li>
-                                <li class="nav-item">
+                                {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link latest-result-mobile" href="{{url('results')}}">LATEST RESULTS</a>
-                                </li>
+                                </li> --}}
 <!--                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('finals')}}">FINALS</a>
                                 </li> -->
-                                <li class="nav-item">
+                                {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
-                                </li>
+                                </li> --}}
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('nfltouchdown')}}">TOUCHDOWN</a>
                                 </li>

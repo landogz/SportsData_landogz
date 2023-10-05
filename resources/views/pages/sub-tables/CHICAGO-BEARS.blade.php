@@ -222,9 +222,11 @@
             <tr>
                 <td class="first-column">@Washington T</td>
                 <td>10/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44'</td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>

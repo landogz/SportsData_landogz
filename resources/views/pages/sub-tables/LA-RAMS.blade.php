@@ -222,8 +222,11 @@
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td>10/8</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">50'</td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
