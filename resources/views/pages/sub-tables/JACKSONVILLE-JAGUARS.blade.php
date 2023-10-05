@@ -220,9 +220,12 @@
             </tr>
             <tr>
                 <td class="first-column">n Buffalo **</td>
-                <td>10/8</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>

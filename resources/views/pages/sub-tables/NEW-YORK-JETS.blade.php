@@ -218,18 +218,21 @@
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
+            <tr>
+                <td class="first-column">@Denver</td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">43</td>
+            </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">KANSAS CITY</td>
-                <td>10/1</td>
-                <td colspan="2">1-3 L4</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Denver</td>
