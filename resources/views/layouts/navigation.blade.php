@@ -52,6 +52,9 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{url('nfltouchdown')}}">TOUCHDOWN</a>
+                                </li>
                             </ul>
                         </div>
                       </nav>
