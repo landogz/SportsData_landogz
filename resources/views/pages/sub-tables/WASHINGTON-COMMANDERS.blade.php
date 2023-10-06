@@ -221,11 +221,17 @@
             <tr>
                 <td class="first-column">CHICAGO T</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-40</td>
                 <td style="text-align: center;">-6</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Atlanta</td>
+                <td>10/16</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -233,13 +239,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CHICAGO T</td>
-                <td>10/8</td>
-                <td colspan="3">4-1 L5</td>
-                
-                <td colspan="2">0-4 ATS Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
@@ -332,7 +331,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q2 • ATS RESULTS GAMES 5-8  2019</h6>
-        <h6 class="fourteen-px">HOME:  3-6  • AWAY:  4-3  • FAVS:  1-2  • DOGS:  5-7</h6>
+        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  4-3  • FAVS:  1-3  • DOGS:  5-7</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -345,18 +344,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 off BB Losses</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-15 off BB Losses</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 Home Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-9 Home Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 oU vs Non Div</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -376,11 +375,11 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-7</h6>
+                <h6>3-8</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -388,7 +387,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -414,7 +413,7 @@
         <div class="">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-13</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -477,7 +476,7 @@
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>6-14</h6>
+                    <h6>6-15</h6>
                 </div>
             </div>
         </div>
