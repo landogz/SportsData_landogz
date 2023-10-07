@@ -220,7 +220,7 @@
             </tr>
             <tr>
                 <td class="first-column">CHICAGO T</td>
-                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20-40</td>
                 <td style="text-align: center;">-6</td>
