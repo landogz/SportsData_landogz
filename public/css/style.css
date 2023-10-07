@@ -1372,7 +1372,8 @@ ul {
   background: url("../img/SportsData-logo-1.jpg") bottom center no-repeat;
 }
 .slide-2{
-  background: url("../img/slider-2.jpg") bottom center no-repeat;
+  background: url("../img/slider-3.jpg") bottom center no-repeat;
+  background-size: cover;
 }
 
 .about {
