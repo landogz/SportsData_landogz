@@ -219,11 +219,17 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-10</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">44'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cleveland</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -231,13 +237,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td>10/8</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cleveland</td>
@@ -332,7 +331,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 5-5 • FAVS: 3-6 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-5 • FAVS: 4-6 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -355,13 +354,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Home Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 Home Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 Ou vs Non Div ( 8-0 H )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>17-4 Ou vs Non Div ( 9-0 H )</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -376,11 +375,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-14</h6>
+                <h6>23-14</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>19-12</h6>
+                <h6>20-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -388,7 +387,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-19</h6>
+                <h6>20-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -418,7 +417,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>10-3</h6>
+                <h6>11-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -477,7 +476,7 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-8</h6>
+                    <h6>16-8</h6>
                 </div>
             </div>
         </div>

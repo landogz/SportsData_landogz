@@ -223,11 +223,17 @@
             <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-16</td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">43'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Jacksonville •</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -235,12 +241,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">TENNESSEE •</td>
-                <td>10/8</td>
-                <td colspan="2">0-5 L5</td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville •</td>
@@ -336,7 +336,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -380,7 +380,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-21</h6>
+                <h6>15-21</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -388,11 +388,11 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-6</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-17</h6>
+                <h6>9-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -422,7 +422,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-6</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -447,7 +447,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-2</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
@@ -473,7 +473,7 @@
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-11</h6>
+                    <h6>14-11</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

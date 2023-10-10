@@ -221,12 +221,18 @@
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
-                <td>10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">50'</td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-23</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">50&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA •</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -234,13 +240,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">PHILADELPHIA</td>
-                <td>10/8</td>
-                <td colspan="2">1-3 L4</td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA •</td>
@@ -335,7 +334,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 5-3 • FAVS: 7-7 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 7-7 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -358,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 oU vs Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,7 +378,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-17</h6>
+                <h6>19-18</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -387,11 +386,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>6-2</h6>
+                <h6>6-3</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -417,7 +416,7 @@
         <div class="">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -472,7 +471,7 @@
             <div class="">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-14</h6>
+                    <h6>12-15</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

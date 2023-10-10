@@ -220,12 +220,18 @@
             </tr>
             <tr>
                 <td class="first-column">@Las Vegas M</td>
-                <td>10/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44'</td>
+                <td class="categories-border-right">10/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-17</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">44'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
@@ -233,13 +239,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Las Vegas M</td>
-                <td>10/9</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -334,7 +333,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 8-2 • FAVS: 0-6 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 8-3 • FAVS: 0-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -347,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 RD's vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-5 RD's vs Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -357,8 +356,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 Dogs vs -500 Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 Dogs vs -500 Foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -397,7 +396,7 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-14</h6>
+                <h6>21-15</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -405,7 +404,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-25</h6>
+                <h6>12-26</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -424,7 +423,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-10</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -479,7 +478,7 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>18-6</h6>
+                    <h6>18-7</h6>
                 </div>
             </div>
         </div>

@@ -221,11 +221,17 @@
             <tr>
                 <td class="first-column">n Buffalo **</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>25-20</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">NDW</td>
+                <td class="categories-border-right">48'&emsp;Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">INDIANAPOLIS •</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -233,12 +239,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">n Buffalo **</td>
-                <td>10/8</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-5 ATS Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">INDIANAPOLIS •</td>
@@ -334,7 +334,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 1-5 • FAVS: 2-4 • DOGS: 3-7</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 2-5 • FAVS: 2-4 • DOGS: 4-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -347,8 +347,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 off DD ATS Win vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-7 off DD ATS Win vs +500</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -397,7 +397,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -405,11 +405,11 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-18</h6>
+                <h6>14-18</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -428,7 +428,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-7</h6>
+                <h6>3-7</h6>
             </div>
         </div>
     </div>
@@ -471,7 +471,7 @@
             <div class="">
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-14</h6>
+                    <h6>9-14</h6>
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
