@@ -221,12 +221,18 @@
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY</td>
-                <td>10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">52'</td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-27</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">52&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Chicago •</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
@@ -234,13 +240,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">KANSAS CITY</td>
-                <td>10/8</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">1-5 oU Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">@Chicago •</td>
@@ -334,7 +333,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 7-0 • FAVS: 7-5 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 7-0 • FAVS: 7-5 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -347,8 +346,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-9 vs Foe off Win ( 11-1 Fav )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>22-10 vs Foe off Win ( 11-1 Fav )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -362,8 +361,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 -500 Dogs vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 -500 Dogs vs Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -378,7 +377,7 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-18</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -386,7 +385,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-3</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -416,7 +415,7 @@
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -471,7 +470,7 @@
             <div class="">
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-13</h6>
+                    <h6>9-14</h6>
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

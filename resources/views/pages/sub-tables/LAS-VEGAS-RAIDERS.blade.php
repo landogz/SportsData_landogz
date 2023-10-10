@@ -222,11 +222,17 @@
             <tr>
                 <td class="first-column">GREEN BAY M</td>
                 <td class="categories-border-right">10/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-13</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">44'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NEW ENGLAND</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
@@ -234,12 +240,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">GREEN BAY M</td>
-                <td>10/9</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
@@ -335,7 +335,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 6-4 • FAVS: 4-4 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 6-4 • FAVS: 5-4 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -348,13 +348,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-11 vs NFC off SuATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 vs NFC off SuATS Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 Favs off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-14 Favs off Su Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,11 +379,11 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-17</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-9</h6>
+                <h6>8-9</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -417,7 +417,7 @@
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-11</h6>
+                <h6>12-11</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -480,7 +480,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-13</h6>
+                    <h6>10-13</h6>
                 </div>
             </div>
         </div>

@@ -221,11 +221,17 @@
             <tr>
                 <td class="first-column">@Denver</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-21</td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">42'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">PHILADELPHIA</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
@@ -233,12 +239,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Denver</td>
-                <td>10/8</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 Ou Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
@@ -334,7 +334,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-6 • FAVS: 1-1 • DOGS: 5-9</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-6 • FAVS: 1-1 • DOGS: 6-9</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -352,18 +352,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 Away off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-10 Away off Su Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs -500 Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 vs -500 Foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 -500 off Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 -500 off Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -397,7 +397,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-21</h6>
+                <h6>13-21</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -405,11 +405,11 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-18</h6>
+                <h6>11-18</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-15</h6>
+                <h6>10-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -424,7 +424,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-15</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

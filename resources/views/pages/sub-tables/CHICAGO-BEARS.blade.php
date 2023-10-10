@@ -221,7 +221,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Washington T</td>
-                <td>10/5</td>
+                <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-20</td>
                 <td style="text-align: center;">&nbsp;6</td>

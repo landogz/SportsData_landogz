@@ -221,11 +221,17 @@
             <tr>
                 <td class="first-column">NY JETS</td>
                 <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-31</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Kansas City • T</td>
+                <td>10/12</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -233,18 +239,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td>10/8</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Kansas City • T</td>
-                <td>10/12</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="2">1-6 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
@@ -334,7 +328,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 2-3 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 2-4 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -347,8 +341,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 Home vs Foe off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-14 Home vs Foe off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -362,8 +356,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 Home vs Foe off BB Losses</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 Home vs Foe off BB Losses</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -378,11 +372,11 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-18</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-12</h6>
+                <h6>6-13</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -390,7 +384,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -416,7 +410,7 @@
         <div class="">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -471,7 +465,7 @@
             <div class="">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-15</h6>
+                    <h6>8-16</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
