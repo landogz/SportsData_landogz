@@ -929,7 +929,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>14-26</td>
                     <td>16-15</td>
-                    <td>11-17</td>
+                    <td>12-17</td>
                     <td>15-15</td>
                     <td>10-8</td>
                     <td>11-24</td>
@@ -940,7 +940,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>20-19</td>
                     <td>14-17</td>
-                    <td>9-18</td>
+                    <td>10-18</td>
                     <td>19-10</td>
                     <td>8-9</td>
                     <td>9-25</td>
@@ -951,7 +951,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>16-23</td>
                     <td>13-18</td>
-                    <td>14-14</td>
+                    <td>14-15</td>
                     <td>13-15</td>
                     <td>10-8</td>
                     <td>23-12</td>
@@ -962,7 +962,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT VS DIV</th>
                     <td>10-6</td>
                     <td>5-11</td>
-                    <td>3-9</td>
+                    <td>4-9</td>
                     <td>7-5</td>
                     <td>3-5</td>
                     <td>3-5</td>
@@ -995,7 +995,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT LOSS</th>
                     <td>7-6</td>
                     <td>9-7</td>
-                    <td>3-9</td>
+                    <td>4-9</td>
                     <td>9-5</td>
                     <td>4-6</td>
                     <td>5-12</td>
@@ -1006,7 +1006,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT FAV LOSS</th>
                     <td>3-1</td>
                     <td>5-3</td>
-                    <td>2-3</td>
+                    <td>3-3</td>
                     <td>4-4</td>
                     <td>2-1</td>
                     <td>3-7</td>
@@ -1040,7 +1040,7 @@ padding: 0px;
                     <td>7-22</td>
                     <td>8-14</td>
                     <td>7-11</td>
-                    <td>16-11</td>
+                    <td>17-12</td>
                     <td>8-10</td>
                     <td>15-16</td>
                   </tr>
@@ -1051,7 +1051,7 @@ padding: 0px;
                     <td>11-17</td>
                     <td>9-13</td>
                     <td>7-9</td>
-                    <td>13-14</td>
+                    <td>14-15</td>
                     <td>9-9</td>
                     <td>14-15</td>
                   </tr>
@@ -1062,7 +1062,7 @@ padding: 0px;
                     <td>12-17</td>
                     <td>15-7</td>
                     <td>6-12</td>
-                    <td>6-12</td>
+                    <td>7-13</td>
                     <td>8-10</td>
                     <td>16-15</td>
                   </tr>
@@ -1073,7 +1073,7 @@ padding: 0px;
                     <td>3-6</td>
                     <td>3-5</td>
                     <td>2-3</td>
-                    <td>6-7</td>
+                    <td>7-7</td>
                     <td>3-2</td>
                     <td>4-8</td>
                   </tr>
@@ -1084,7 +1084,7 @@ padding: 0px;
                     <td>6-7</td>
                     <td>6-6</td>
                     <td>1-5</td>
-                    <td>7-5</td>
+                    <td>7-6</td>
                     <td>3-6</td>
                     <td>6-9</td>
                   </tr>
@@ -1095,7 +1095,7 @@ padding: 0px;
                     <td>5-3</td>
                     <td>2-0</td>
                     <td>0-0</td>
-                    <td>6-2</td>
+                    <td>6-3</td>
                     <td>2-3</td>
                     <td>2-3</td>
                   </tr>
@@ -1107,7 +1107,7 @@ padding: 0px;
                     <td>4-10</td>
                     <td>3-5</td>
                     <td>5-4</td>
-                    <td>6-8</td>
+                    <td>7-8</td>
                     <td>6-3</td>
                     <td>8-6</td>
                   </tr>
@@ -1146,7 +1146,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>14-14</td>
                     <td>11-17</td>
-                    <td>8-11</td>
+                    <td>8-12</td>
                     <td>10-15</td>
                     <td>13-19</td>
                     <td>22-8</td>
@@ -1157,7 +1157,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>12-16</td>
                     <td>14-14</td>
-                    <td>8-11</td>
+                    <td>8-12</td>
                     <td>14-11</td>
                     <td>16-15</td>
                     <td>23-7</td>
@@ -1168,7 +1168,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>15-11</td>
                     <td>14-14</td>
-                    <td>10-9</td>
+                    <td>10-10</td>
                     <td>15-10</td>
                     <td>17-13</td>
                     <td>11-19</td>
@@ -1190,7 +1190,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT WIN</th>
                     <td>7-6</td>
                     <td>3-7</td>
-                    <td>6-4</td>
+                    <td>6-5</td>
                     <td>8-7</td>
                     <td>10-8</td>
                     <td>15-2</td>
@@ -1254,35 +1254,35 @@ padding: 0px;
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>14-19</td>
-                    <td>15-9</td>
+                    <td>16-9</td>
                     <td>16-17</td>
                     <td>19-16</td>
                     <td>23-11</td>
                     <td>14-15</td>
                     <td>16-14</td>
-                    <td>16-19</td>
+                    <td>16-20</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>14-18</td>
-                    <td>14-17</td>
+                    <td>15-17</td>
                     <td>16-13</td>
                     <td>19-14</td>
                     <td>22-11</td>
                     <td>14-15</td>
                     <td>11-16</td>
-                    <td>16-16</td>
+                    <td>16-17</td>
                   </tr>
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>17-15</td>
-                    <td>11-13</td>
+                    <td>11-14</td>
                     <td>11-22</td>
                     <td>19-16</td>
                     <td>15-19</td>
                     <td>18-11</td>
                     <td>18-12</td>
-                    <td>20-14</td>
+                    <td>20-15</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
                     <th class="aft-border ps-1" scope="row">AFT OT VS DIV</th>
@@ -1298,7 +1298,7 @@ padding: 0px;
                   <tr class="team-aft-text bg-light-yellow">
                     <th class="aft-border ps-1" scope="row">OFF OT WIN</th>
                     <td>7-12</td>
-                    <td>6-3</td>
+                    <td>7-3</td>
                     <td>9-4</td>
                     <td>10-8</td>
                     <td>10-4</td>
@@ -1326,7 +1326,7 @@ padding: 0px;
                     <td>12-6</td>
                     <td>7-9</td>
                     <td>5-7</td>
-                    <td>7-6</td>
+                    <td>7-7</td>
                   </tr>
                   <tr class="team-aft-text bg-yellow">
                     <th class="aft-border ps-1" scope="row">OFF OT FAV LOSS</th>

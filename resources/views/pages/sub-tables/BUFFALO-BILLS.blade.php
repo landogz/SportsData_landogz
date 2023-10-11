@@ -227,19 +227,18 @@
                 <td class="categories-border-right">NFL</td>
                 <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td>10/15</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">n JACKSONVILLE *</td>
-                <td>10/8</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">4-1 ATS Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">NY GIANTS</td>

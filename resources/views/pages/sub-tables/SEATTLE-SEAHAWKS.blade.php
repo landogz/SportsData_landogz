@@ -220,9 +220,9 @@
                 <td class="categories-border-right">46&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/8</td>
-                <td colspan="2"></td>                
+                <td class="first-column">@Cincinnati</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
             <tr style="background-color: #083050;color:white;">
@@ -231,13 +231,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/8</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati</td>

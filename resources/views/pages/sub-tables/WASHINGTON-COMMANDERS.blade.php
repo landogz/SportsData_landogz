@@ -229,7 +229,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
-                <td>10/16</td>
+                <td>10/15</td>
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
@@ -242,7 +242,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
-                <td>10/16</td>
+                <td>10/15</td>
                 <td colspan="3">4-1 L5 / 3-0 A</td>
                 
                 <td colspan="2">0-5 oU Game 6</td>
