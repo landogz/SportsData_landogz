@@ -215,13 +215,20 @@
                 <td style="text-align: center;">&nbsp;4'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">41&emsp;Und</td>
-            </tr>    
+            </tr>            
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
+            </tr>            
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td>10/15</td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>
-            </tr>   
+            </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

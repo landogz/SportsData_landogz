@@ -220,6 +220,12 @@
                 <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
             <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/8</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
                 <td class="first-column">DALLAS M</td>
                 <td>10/15</td>
                 <td colspan="3"></td>
@@ -234,7 +240,7 @@
             </tr>
             <tr>
                 <td class="first-column">DALLAS M</td>
-                <td>10/15</td>
+                <td>10/16</td>
                 <td colspan="3"></td>
                 <td colspan="2">5-1 ATS Game 5</td>
             </tr>
