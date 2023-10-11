@@ -1,12 +1,13 @@
 <style>
     .tablewrapper th, .tablewrapper td{
-    font-size: 12px;
+      font-size: 12px;
         text-align: center;
         color: #717171;
         font-weight: 700;
         border:1px solid black !important;
         padding: 5px 10px 5px 10px !important;
         white-space: nowrap;
+        width: 100px;
     }
 
     .tablewrapper td:first-child {
@@ -899,6 +900,10 @@ padding: 0px;
     .box-lightblue-small.home {
         padding: 2rem 0rem 2rem 0rem;
     }
+
+    .equal_width td,th{
+      width: 150px;
+    }
 </style>
 
 <div class="row">
@@ -910,7 +915,7 @@ padding: 0px;
         </div>
         <div class="border-line-narrow"></div>
         <div class="table-responsive">
-            <table class="table">
+            <table class="table equal_width">
                 <thead class="aft-tallies">
                   <tr class="aft-tallies-wrap">
                     <th class="ps-2" scope="col">SITUATION</th>
@@ -1018,7 +1023,7 @@ padding: 0px;
               <div class="border-line-bottom"></div>
   
               
-              <table class="table">
+              <table class="table equal_width">
                 <thead class="aft-tallies">
                   <tr class="aft-tallies-wrap">
                     <th class="ps-2" scope="col">SITUATION</th>
@@ -1127,7 +1132,7 @@ padding: 0px;
               <div class="border-line-bottom"></div>
   
   
-              <table class="table">
+              <table class="table equal_width">
                 <thead class="aft-tallies">
                   <tr class="aft-tallies-wrap">
                     <th class="ps-2" scope="col">SITUATION</th>
@@ -1236,7 +1241,7 @@ padding: 0px;
   
   
   
-              <table class="table">
+              <table class="table equal_width">
                 <thead class="aft-tallies">
                   <tr class="aft-tallies-wrap">
                     <th class="ps-2" scope="col">SITUATION</th>
