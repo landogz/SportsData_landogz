@@ -228,9 +228,12 @@
             </tr>
             <tr>
                 <td class="first-column">DENVER • T</td>
-                <td>10/12</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-10'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47</td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -242,13 +245,13 @@
             <tr>
                 <td class="first-column">DENVER • T</td>
                 <td>10/12</td>
-                <td colspan="3">1-5 L6 / 3-7 H</td>
+                <td colspan="3">0-3</td>
                 <td colspan="2">2-8 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td>10/22</td>
-                <td colspan="3">^0-3 L3</td>
+                <td colspan="3">1-5 L6</td>
                 
                 <td colspan="2">4-1 ATS Game 7</td>
             </tr>

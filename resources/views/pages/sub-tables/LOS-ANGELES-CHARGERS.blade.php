@@ -221,15 +221,21 @@
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td>10/8</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right"  style="text-align: center !important;"></td>
+                <td></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
                 <td class="first-column">DALLAS M</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">51</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>

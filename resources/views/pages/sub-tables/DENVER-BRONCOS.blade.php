@@ -229,9 +229,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Kansas City • T</td>
-                <td>10/12</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;10'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47</td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -240,6 +243,13 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
+            <tr>
+                <td class="first-column">@Kansas City • T</td>
+                <td>10/12</td>
+                <td colspan="3">3-0 L3</td>
+                <td colspan="2">1-6 oU Game 6</td>
+            </tr>
+
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>10/22</td>

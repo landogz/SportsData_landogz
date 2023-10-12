@@ -85,9 +85,12 @@
             </tr>            
             <tr>
                 <td class="first-column">@LA Chargers M</td>
-                <td>10/16</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/16</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">51</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>

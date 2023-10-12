@@ -223,16 +223,19 @@
                 <td class="first-column">@Arizona</td>
                 <td  class="categories-border-right" >10/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>34-20</td>
+                <td >34-20</td>
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">RFW</td>
                 <td class="categories-border-right">45'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">SEATTLE</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45</td>
             </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
