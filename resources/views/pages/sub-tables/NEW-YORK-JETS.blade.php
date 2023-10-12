@@ -229,9 +229,12 @@
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">41</td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>

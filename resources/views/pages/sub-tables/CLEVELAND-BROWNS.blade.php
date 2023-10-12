@@ -226,9 +226,12 @@
             </tr> 
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">37</td>
             </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>

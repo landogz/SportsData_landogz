@@ -229,9 +229,12 @@
             </tr>
             <tr>
                 <td class="first-column">n Tennessee *</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">41'</td>
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>

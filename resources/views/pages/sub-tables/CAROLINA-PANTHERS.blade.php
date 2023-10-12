@@ -230,9 +230,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Miami</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;13'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
