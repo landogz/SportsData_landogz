@@ -225,7 +225,7 @@
                 <td class="categories-border-right">10/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>23-16</td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;">2</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
@@ -234,7 +234,7 @@
                 <td class="categories-border-right">10/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
+                <td style="text-align: center;">4</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">45'</td>
             </tr>

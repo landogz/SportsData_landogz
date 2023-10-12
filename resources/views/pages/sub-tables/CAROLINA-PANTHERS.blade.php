@@ -224,7 +224,7 @@
                 <td class="categories-border-right">10/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>24-42</td>
-                <td style="text-align: center;">&nbsp;9</td>
+                <td style="text-align: center;">9</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">43'&emsp;Ovr</td>
             </tr>
@@ -233,7 +233,7 @@
                 <td class="categories-border-right">10/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;13'</td>
+                <td style="text-align: center;">13'</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">48'</td>
             </tr>
