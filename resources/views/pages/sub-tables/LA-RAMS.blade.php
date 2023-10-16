@@ -231,11 +231,17 @@
             <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-9</td>
                 <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">47'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -245,18 +251,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">ARIZONA •</td>
-                <td>10/15</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="2">0-5 oU Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td>10/22</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2">1-8 Ou Game 7</td>
-
             </tr>
             <tr>
                 <td class="first-column">@Dallas</td>
@@ -337,7 +335,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 7-7 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 8-7 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -365,8 +363,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-13 oU Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -381,11 +379,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-18</h6>
+                <h6>20-18</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-15</h6>
+                <h6>14-15</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -393,7 +391,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -423,7 +421,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>3-6</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -444,7 +442,7 @@
             <div class="border-light-blue-yellow-solid-header-between-white">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>6-7</h6>
+                    <h6>7-7</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

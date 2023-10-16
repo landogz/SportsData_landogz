@@ -231,11 +231,11 @@
             <tr>
                 <td class="first-column">SEATTLE</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-13</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
@@ -338,7 +338,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 7-3 • FAVS: 4-3 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 7-3 • FAVS: 5-3 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -351,8 +351,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 off DD ATS Win vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-0 off DD ATS Win vs +500</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -366,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-4 Ou vs NFC Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>15-5 Ou vs NFC Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -382,11 +382,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-14</h6>
+                <h6>18-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -420,7 +420,7 @@
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-9</h6>
+                <h6>12-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

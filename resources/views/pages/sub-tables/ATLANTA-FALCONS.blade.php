@@ -232,11 +232,11 @@
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-24</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
             </tr>
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
@@ -335,7 +335,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 5-3 • FAVS: 2-6 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 5-3 • FAVS: 2-7 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -348,8 +348,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 w/ Rvng ( 1-7 vs )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-3 w/ Rvng ( 1-7 vs )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -358,8 +358,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 +500 Favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-13 +500 Favs</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,11 +379,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-22</h6>
+                <h6>12-23</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-13</h6>
+                <h6>6-14</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -391,7 +391,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-17</h6>
+                <h6>8-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -421,7 +421,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-4</h6>
+                <h6>2-5</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -472,7 +472,7 @@
             <div class="">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-12</h6>
+                    <h6>9-13</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

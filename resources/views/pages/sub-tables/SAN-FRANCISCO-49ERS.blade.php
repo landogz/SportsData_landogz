@@ -228,11 +228,17 @@
             <tr>
                 <td class="first-column">@Cleveland</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-19</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">36&emsp;Tie</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Minnesota M</td>
+                <td>10/23</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -242,18 +248,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Cleveland</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@Minnesota M</td>
                 <td>10/23</td>
-                <td colspan="2">3-1 L4</td>
-                
+                <td colspan="2">3-1 L4</td>                
                 <td colspan="2"></td>
-
             </tr>
             <tr>
                 <td class="first-column">CINCINNATI</td>
@@ -334,7 +332,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-5 • FAVS: 4-6 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-6 • FAVS: 4-7 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -362,8 +360,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-4 Ou vs Non Div ( 9-0 H )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>17-5 Ou vs Non Div ( 9-0 H )</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -397,11 +395,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-15</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-11</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -424,7 +422,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-8</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

@@ -230,11 +230,17 @@
             <tr>
                 <td class="first-column">@Kansas City • T</td>
                 <td class="categories-border-right">10/12</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>8-19</td>
                 <td style="text-align: center;">&nbsp;10'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">47&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">GREEN BAY</td>
+                <td>10/22</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -244,17 +250,9 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Kansas City • T</td>
-                <td>10/12</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="2">1-6 oU Game 6</td>
-            </tr>
-
-            <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>10/22</td>
                 <td colspan="2"></td>
-                
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -338,7 +336,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 2-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-4 • FAVS: 2-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -361,8 +359,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off DD Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 off DD Su Fav Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -401,7 +399,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-18</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -409,11 +407,11 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-3</h6>
+                <h6>11-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -428,7 +426,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-11</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -464,11 +462,11 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>4-5</h6>
+                    <h6>4-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

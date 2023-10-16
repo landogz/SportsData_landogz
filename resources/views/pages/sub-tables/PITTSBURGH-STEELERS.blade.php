@@ -237,18 +237,18 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@LA Rams</td>
+                <td>10/22</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-10 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Rams</td>

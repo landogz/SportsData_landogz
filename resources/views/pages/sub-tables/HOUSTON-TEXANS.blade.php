@@ -232,11 +232,17 @@
             <tr>
                 <td class="first-column">NEW ORLEANS</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-13</td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/22</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -246,16 +252,9 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">NEW ORLEANS</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>10/22</td>
-                <td colspan="2"></td>
-                
+                <td colspan="2"></td>                
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -339,7 +338,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-6 • FAVS: 2-2 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-6 • FAVS: 2-2 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -367,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-15 vs Non Div off Away</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-15 vs Non Div off Away</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -383,7 +382,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-21</h6>
+                <h6>16-21</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -391,7 +390,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -421,7 +420,7 @@
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>6-17</h6>
+                <h6>7-17</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
