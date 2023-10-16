@@ -231,11 +231,17 @@
             <tr>
                 <td class="first-column">@Chicago •</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>19-13</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">45&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">SAN FRANCICOM</td>
+                <td>10/23</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
@@ -245,18 +251,10 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Chicago •</td>
-                <td>10/15</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="2">5-1 ATS Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">SAN FRANCICOM</td>
                 <td>10/23</td>
-                <td colspan="3">1-3 L4</td>
-                
+                <td colspan="3">1-3 L4</td>                
                 <td colspan="2">5-1 ATS Game 7</td>
-
             </tr>
             <tr>
                 <td class="first-column">@Green Bay •</td>
@@ -336,7 +334,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 7-0 • FAVS: 7-5 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 8-0 • FAVS: 8-5 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -349,8 +347,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-10 vs Foe off Win ( 11-1 Fav )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>23-10 vs Foe off Win ( 11-1 Fav )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -399,11 +397,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-16</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -411,7 +409,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-13</h6>
+                <h6>14-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -426,7 +424,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -458,7 +456,7 @@
             <div class="border-purple-yellow-solid-header-between-white">
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>3-2</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

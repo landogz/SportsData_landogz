@@ -230,11 +230,11 @@
             <tr>
                 <td class="first-column">NY GIANTS</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-14</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>14-9</td>
+                <td style="text-align: center;">-14'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">43&emsp;Und</td>
             </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -336,7 +336,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 3-6 • FAVS: 3-10 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 3-6 • FAVS: 3-11 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -354,8 +354,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Foe off SuATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 vs Foe off SuATS Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -364,8 +364,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs Foe w/ Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-12 vs Foe w/ Rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -380,11 +380,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-17</h6>
+                <h6>21-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>18-14</h6>
+                <h6>18-15</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -418,7 +418,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-11</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -473,7 +473,7 @@
             <div class="">
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-10</h6>
+                    <h6>13-11</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

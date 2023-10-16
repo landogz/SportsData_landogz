@@ -231,11 +231,17 @@
             <tr>
                 <td class="first-column">@Cincinnati</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-17</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">45'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
@@ -245,18 +251,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Cincinnati</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 5</td>
-            </tr>
-            <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td>10/22</td>
-                <td colspan="3">3-0 L3 / 3-7 H</td>
-                
+                <td colspan="3">3-0 L3 / 3-7 H</td>                
                 <td colspan="2">6-1 ATS Game 6</td>
-
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND</td>
@@ -337,7 +335,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-3 • FAVS: 3-5 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-4 • FAVS: 3-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -355,13 +353,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 Dogs vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-1 Dogs vs Foe off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Dogs vs Foe w/ Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 Dogs vs Foe w/ Rvng</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,7 +398,7 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-17</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -408,7 +406,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-9</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -431,7 +429,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-4</h6>
+                <h6>2-5</h6>
             </div>
         </div>
     </div>
@@ -474,7 +472,7 @@
             <div class="">
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>10-16</h6>
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

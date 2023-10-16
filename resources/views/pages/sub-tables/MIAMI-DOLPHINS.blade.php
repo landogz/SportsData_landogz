@@ -232,11 +232,17 @@
             <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-13'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-12</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">47&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Philadelphia</td>
+                <td>10/22</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
@@ -244,12 +250,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">CAROLINA</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">5-1 ATS Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">@Philadelphia</td>
@@ -339,7 +339,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-2 • FAVS: 3-3 • DOGS: 7-3</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-2 • FAVS: 4-3 • DOGS: 7-3</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -352,13 +352,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Home off DD Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 Home off DD Su Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 HF's vs Foe w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-6 HF's vs Foe w/ Rvng</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -383,11 +383,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-12</h6>
+                <h6>23-12</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-4</h6>
+                <h6>11-4</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -425,7 +425,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>

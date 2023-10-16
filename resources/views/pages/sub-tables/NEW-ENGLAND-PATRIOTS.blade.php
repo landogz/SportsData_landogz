@@ -230,11 +230,17 @@
             <tr>
                 <td class="first-column">@Las Vegas</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-21</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">BUFFALO •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -244,16 +250,9 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>    
             <tr>
-                <td class="first-column">@Las Vegas</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">9-2 Ou Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">BUFFALO •</td>
                 <td>10/22</td>
                 <td colspan="3">0-4 L4</td>
-                
                 <td colspan="2">7-1 ATS Game 7</td>
             </tr>
             <tr>
@@ -337,7 +336,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 7-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-3 • FAVS: 7-6 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -355,8 +354,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 Away Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-4 Away Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,7 +399,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-13</h6>
+                <h6>22-14</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -408,11 +407,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-6</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -427,7 +426,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-7</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -474,7 +473,7 @@
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-10</h6>
+                    <h6>14-11</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
