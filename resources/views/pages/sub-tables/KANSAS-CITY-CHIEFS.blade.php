@@ -235,6 +235,12 @@
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">47&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -243,16 +249,9 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">DENVER • T</td>
-                <td>10/12</td>
-                <td colspan="3">0-3</td>
-                <td colspan="2">2-8 oU Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td>10/22</td>
-                <td colspan="3">1-5 L6</td>
-                
+                <td colspan="3">1-5 L6</td>                
                 <td colspan="2">4-1 ATS Game 7</td>
             </tr>
             <tr>

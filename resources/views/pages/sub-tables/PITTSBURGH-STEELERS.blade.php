@@ -221,7 +221,7 @@
             </tr>
             <tr>
                 <td class="first-column">BALTIMORE •</td>
-                <td>10/8</td>
+                <td class="categories-border-right">10/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-10</td>
                 <td style="text-align: center;">&nbsp;5</td>

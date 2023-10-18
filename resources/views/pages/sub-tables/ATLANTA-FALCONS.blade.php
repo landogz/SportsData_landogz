@@ -238,6 +238,13 @@
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">42'&emsp;Und</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">WASHINGTON</td>
+                <td>10/15</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

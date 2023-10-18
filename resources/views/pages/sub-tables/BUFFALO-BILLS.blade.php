@@ -236,6 +236,12 @@
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">43&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">@New England •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -244,18 +250,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">NY GIANTS</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@New England •</td>
                 <td>10/22</td>
-                <td colspan="3">4-0 L4</td>
-                
+                <td colspan="3">4-0 L4</td>                
                 <td colspan="2">0-4 ATS Game 7</td>
-
             </tr>
             <tr>
                 <td class="first-column">TAMPA BAY T</td>
