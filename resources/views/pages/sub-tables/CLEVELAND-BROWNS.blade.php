@@ -233,6 +233,12 @@
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">36&emsp;Tie</td>
             </tr>
+            <tr>
+                <td class="first-column">@Indianapolis</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -241,16 +247,9 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
             <tr>
-                <td class="first-column">SAN FRANCISCO</td>
-                <td>10/15</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td>10/22</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2">0-6 ATS Game 6</td>
             </tr>
             <tr>
@@ -323,7 +322,7 @@
                 <td class="first-column">@Cincinnati •</td>
                 <td>1/7</td>
                 <td colspan="3">^2-5 L7 / 3-7</td>
-                <td colspan="2">0-2 ATS Game e 17</td>
+                <td colspan="2">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>

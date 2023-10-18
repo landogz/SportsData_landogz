@@ -250,12 +250,6 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/22</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@NY Giants</td>
                 <td>10/29</td>
                 <td colspan="3"></td>
