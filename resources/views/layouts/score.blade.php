@@ -272,9 +272,12 @@
                      </div>
                </div>
             </div>
-            <a class="AnchorLink FullScoreboardLink justify-center items-center tc n9 ph3 flex" tabindex="0" href="{{url('odds')}}">
+            <a class="AnchorLink FullScoreboardLink justify-center items-center tc n9 ph3 flex" tabindex="0" href="javascript:void();">
                <div style="font-size: 20px;">Sportsdata Odds »</div>
             </a>
+            {{-- <a class="AnchorLink FullScoreboardLink justify-center items-center tc n9 ph3 flex" tabindex="0" href="{{url('odds')}}">
+               <div style="font-size: 20px;">Sportsdata Odds »</div>
+            </a> --}}
          </div>
       </section>
    </div>
