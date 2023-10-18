@@ -260,7 +260,7 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td>10/29</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
                 <td colspan="2"></td>
             </tr>
@@ -279,14 +279,14 @@
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>11/19</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS •</td>
                 <td>11/26</td>
                 <td colspan="3">3-1 L4</td>                
-                <td colspan="2">0-8 ATS Game 12</td>
+                <td colspan="2">0-8 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">NY Jets</td>
@@ -299,31 +299,31 @@
                 <td class="first-column">TAMPA BAY •</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 14</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Carolina • S</td>
                 <td>12/16</td>
                 <td colspan="3">^1-3 L4</td>
-                <td colspan="2">0-8 oU Game 15</td>
+                <td colspan="2">4-1 ATS Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td>12/24</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="2">0-8 oU Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">Chicago</td>
                 <td>12/31</td>
                 <td colspan="3">1-3 L4</td>
-                <td colspan="2">2-0 Ou Game 17</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans •</td>
                 <td>1/7</td>
-                <td colspan="2">^1-3 L4</td>
-                <td colspan="2"></td>
+                <td colspan="3">^1-3 L4</td>
+                <td colspan="2">2-0 Ou Game 17</td>
             </tr>
 
         </tbody>

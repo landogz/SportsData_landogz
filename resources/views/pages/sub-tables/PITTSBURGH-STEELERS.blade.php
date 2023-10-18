@@ -268,41 +268,41 @@
                 <td>11/2</td>
                 <td colspan="3">3-0 L3</td>
                 
-                <td colspan="2">4-1 ATS Game 9</td>
+                <td colspan="2"></td>
 
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>11/12</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="2">4-1 ATS Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td>11/19</td>
                 <td colspan="3">^5-2 L7</td>
                 
-                <td colspan="2">1-4 ATS Game 11</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>11/26</td>
                 <td colspan="3">1-4 L5</td>
-                <td colspan="2">0-4 oU Game 12</td>
+                <td colspan="2">1-4 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-5 ATS Game 13</td>
+                <td colspan="2">0-4 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ENGLAND T</td>
                 <td>12/7</td>
-                <td colspan="2">1-4-3 L8</td>
+                <td colspan="3">1-4-3 L8</td>
                 
-                <td colspan="2"></td>
+                <td colspan="2">1-5 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Indianapolis S</td>
