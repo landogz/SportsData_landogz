@@ -16,7 +16,7 @@
                                 <div class="banner-button">
                                     <ul>
                                         <li>
-                                            <a href="{{url('odds')}}" class="bet-btn bet-btn-base">View ODDS</a>
+                                            <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
                                         </li>
                                         <li>
                                             <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>
@@ -35,3 +35,9 @@
             </div>
         </div>
         <!-- banner end -->
+
+        <script>
+            document.getElementById("oddsButton").addEventListener("click", function(event) {
+                event.preventDefault(); // Prevent the default click behavior
+            });
+        </script>
