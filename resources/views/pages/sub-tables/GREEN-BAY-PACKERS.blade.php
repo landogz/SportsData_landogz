@@ -236,6 +236,12 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@Denver</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
@@ -246,10 +252,8 @@
             <tr>
                 <td class="first-column">@Denver</td>
                 <td>10/22</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2">0-4 oU Game 6</td>
-
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA •</td>
