@@ -238,11 +238,10 @@
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">42'&emsp;Und</td>
             </tr>
-            
             <tr>
-                <td class="first-column">WASHINGTON</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
+                <td class="first-column">@Tampa Bay •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
             <tr style="background-color: black;color:white;">
@@ -253,17 +252,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">WASHINGTON</td>
-                <td>10/15</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="2">4-1 Ou Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td>10/22</td>
                 <td colspan="3"></td>                
                 <td colspan="2">0-10 ATS Game 7</td>
-
             </tr>
             <tr>
                 <td class="first-column">@Tennessee</td>
