@@ -237,25 +237,18 @@
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>10/22</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+            </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">SEATTLE</td>
-                <td>10/15</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-0 ATS Game 6</td>
-            </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/22</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">5-1 Ou Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco</td>
