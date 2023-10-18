@@ -231,11 +231,11 @@
             <tr>
                 <td class="first-column">DALLAS M</td>
                 <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">51</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">51&emsp;Und</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -338,7 +338,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-2 • FAVS: 4-6 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-2 • FAVS: 4-6 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -351,8 +351,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 vs +500 NFC Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 vs +500 NFC Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -382,7 +382,7 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-18</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -390,7 +390,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-3</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -424,7 +424,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-6</h6>
+                <h6>2-7</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -475,7 +475,7 @@
             <div class="">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-9</h6>
+                    <h6>13-10</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -483,7 +483,7 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-13</h6>
+                    <h6>8-14</h6>
                 </div>
             </div>
         </div>
