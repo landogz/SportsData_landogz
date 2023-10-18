@@ -314,7 +314,7 @@
                 <td class="first-column">@Kansas City</td>
                 <td>12/31</td>
                 <td colspan="3">3-1 L4</td>
-                <td colspan="2">5-1 ATS Game</td>
+                <td colspan="2">5-1 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND •</td>
