@@ -188,7 +188,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-16</td>
-                <td>&nbsp;3'</td>
+                <td>&emsp;3'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">43&emsp;Und</td>
             </tr>
@@ -197,7 +197,7 @@
                 <td class="categories-border-right">9/17</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>10-38</td>
-                <td>&nbsp;7'</td>
+                <td>&emsp;7'</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">47'&emsp;Ovr</td>
             </tr>
@@ -206,7 +206,7 @@
                 <td class="categories-border-right" >9/24</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>18-23</td>
-                <td>-2'</td>
+                <td>&nbsp;&nbsp;-2'</td>
                 <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">43'&emsp;Und</td>
             </tr>
@@ -215,7 +215,7 @@
                 <td class="categories-border-right" >10/1</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>17-24</td>
-                <td>6</td>
+                <td>&emsp;6</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
@@ -224,7 +224,7 @@
                 <td class="categories-border-right">10/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-13</td>
-                <td style="text-align: center;">-1'</td>
+                <td style="text-align: center;">&nbsp;&nbsp;-1'</td>
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
@@ -233,7 +233,7 @@
                 <td class="categories-border-right">10/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>21-17</td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;">&nbsp;&nbsp;-3</td>
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">42'&emsp;Und</td>
             </tr>

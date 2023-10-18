@@ -187,7 +187,7 @@
                 <td class="categories-border-right">9/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-3</td>
-                <td>&nbsp;1'</td>
+                <td>&emsp;1'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">45'&emsp;Und</td>
             </tr>
@@ -196,7 +196,7 @@
                 <td class="categories-border-right">9/18</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>22-26</td>
-                <td>-2'</td>
+                <td>&nbsp;&nbsp;-2'</td>
                 <td class="categories-border-right">RFL</td>
                 <td class="categories-border-right">39'&emsp;Und</td>
             </tr>
@@ -205,7 +205,7 @@
                 <td class="categories-border-right" >9/24</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>27-3</td>
-                <td>-3'</td>
+                <td>&nbsp;&nbsp;-3'</td>
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">38&emsp;Und</td>
             </tr>        
@@ -214,7 +214,7 @@
                 <td class="categories-border-right">10/1</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>3-28</td>
-                <td>&nbsp;2</td>
+                <td>&emsp;2</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">38&emsp;Und</td>
             </tr>
@@ -229,7 +229,7 @@
                 <td class="categories-border-right">10/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>19-17</td>
-                <td style="text-align: center;">&nbsp;9'</td>
+                <td style="text-align: center;">&emsp;9'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">36&emsp;Tie</td>
             </tr>
