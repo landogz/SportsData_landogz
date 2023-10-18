@@ -237,18 +237,19 @@
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">51&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">@Kansas City •</td>
+                <td>10/22</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">DALLAS M</td>
-                <td>10/16</td>
-                <td colspan="3"></td>
-                <td colspan="2">5-1 ATS Game 5</td>
             </tr>
             <tr>
                 <td class="first-column">@Kansas City •</td>
