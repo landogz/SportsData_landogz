@@ -294,27 +294,27 @@
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 13</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">1-4 ATS Game 14</td>
+                <td colspan="2">0-4 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS T</td>
                 <td>12/14</td>
                 <td colspan="3"></td>
-                <td colspan="2">6-1 ATS Game 15</td>
+                <td colspan="2">1-4 ATS Game 14</td>
             </tr>
             
             <tr>
                 <td class="first-column">@Kansas City • M</td>
                 <td>12/25</td>
-                <td colspan="2">^1-3 L4 / 3-7 A</td>
-                <td colspan="2"></td>
+                <td colspan="3">^1-3 L4 / 3-7 A</td>
+                <td colspan="2">6-1 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@Indianapolis</td>
