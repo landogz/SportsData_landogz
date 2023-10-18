@@ -224,7 +224,7 @@
                 <td class="categories-border-right">10/8</td>           
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20-34</td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;">3</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">45'&emsp;Ovr</td> 
             </tr>
