@@ -238,9 +238,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Denver</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/22</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45</td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>

@@ -239,9 +239,12 @@
             </tr>
             <tr>
                 <td class="first-column">SAN FRANCICOM</td>
-                <td>10/23</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44</td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>

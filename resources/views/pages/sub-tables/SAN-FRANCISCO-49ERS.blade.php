@@ -236,9 +236,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Minnesota M</td>
-                <td>10/23</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
