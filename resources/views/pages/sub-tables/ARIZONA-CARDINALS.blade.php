@@ -239,9 +239,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Seattle •</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/22</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">7'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44'</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>

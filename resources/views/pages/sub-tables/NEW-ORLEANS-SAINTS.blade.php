@@ -238,9 +238,12 @@
             </tr> 
             <tr>
                 <td class="first-column">JACKSONVILLE T</td>
-                <td>10/19</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/19</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40</td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
