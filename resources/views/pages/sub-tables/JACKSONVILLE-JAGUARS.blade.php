@@ -245,18 +245,19 @@
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">41'&emsp;Ovr</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">@Pittsburgh</td>
+                <td>10/29</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@New Orleans T</td>
-                <td>10/19</td>
-                <td colspan="3"></td>                
-                <td colspan="2">1-4 oU Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh</td>
