@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">JACKSONVILLE T</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-31</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Indianapolis</td>
+                <td>10/29</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -251,18 +257,11 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>     
-            <tr>
-                <td class="first-column">JACKSONVILLE T</td>
-                <td>10/19</td>
-                <td colspan="3"></td>                
-                <td colspan="2">8-2 ATS Game 7</td>
-            </tr>
+            </tr>  
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td>10/29</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2">7-1 ATS Game 8</td>
             </tr>
             <tr>
@@ -337,7 +336,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-4 • FAVS: 4-6 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -350,13 +349,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-0 vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-1 vs Foe off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-1 vs +500 Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-2 vs +500 Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -365,8 +364,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-10 Ou Favs vs Foe w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6>24-10 Ou Favs vs Foe w/ Rvng</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -381,11 +380,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-21</h6>
+                <h6>14-22</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -419,7 +418,7 @@
         <div class="">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-12</h6>
+                <h6>7-13</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

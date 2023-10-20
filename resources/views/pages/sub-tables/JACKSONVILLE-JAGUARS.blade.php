@@ -239,11 +239,11 @@
             <tr>
                 <td class="first-column">@New Orleans T</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-24</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">41'&emsp;Ovr</td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -339,7 +339,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 4-7</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -352,13 +352,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 off DD ATS Win vs +500</h6>
-                <h6>( 2-0 )</h6>
+                <h6>3-7 off DD ATS Win vs +500</h6>
+                <h6>( 3-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 VS NFC Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-12 VS NFC Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,7 +402,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-19</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -410,7 +410,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-18</h6>
+                <h6>15-18</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -429,7 +429,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-8</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -484,7 +484,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-14</h6>
+                    <h6>10-14</h6>
                 </div>
             </div>
         </div>
