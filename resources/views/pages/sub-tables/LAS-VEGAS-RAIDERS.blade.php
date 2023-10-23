@@ -215,7 +215,7 @@
                 <td class="categories-border-right" >10/1</td>
                 <td class="categories-border-right"  style="text-align: center !important;">L</td>
                 <td>17-24</td>
-                <td>6</td>
+                <td>&nbsp;6</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">48'&emsp;Und</td>
             </tr>
@@ -240,11 +240,17 @@
             <tr>
                 <td class="first-column">@Chicago</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-30</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">38'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Detroit M</td>
+                <td>10/30</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
@@ -252,12 +258,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Chicago</td>
-                <td>10/22</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit M</td>
@@ -340,7 +340,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 6-4 • FAVS: 6-4 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 6-5 • FAVS: 6-4 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -353,8 +353,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 vs NFC off SuATS Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-12 vs NFC off SuATS Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -403,11 +403,11 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-21</h6>
+                <h6>16-22</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-10</h6>
+                <h6>2-11</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -430,7 +430,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-14</h6>
+                <h6>9-15</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

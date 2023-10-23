@@ -242,6 +242,12 @@
                 <td colspan="2"></td>                
                 <td colspan="2"></td>
             </tr>
+            <tr>
+                <td class="first-column">@NY Giants</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -253,14 +259,14 @@
                 <td class="first-column">@NY Giants</td>
                 <td>10/29</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-5 ATS Game 8</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS M</td>
                 <td>11/6</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="2">0-5 ATS Game 8</td>
 
             </tr>
             <tr>
@@ -275,26 +281,26 @@
                 <td>11/19</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">1-4 oU Game 11</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI • F</td>
                 <td>11/24</td>
                 <td colspan="3">2-8 L10</td>
-                <td colspan="2">6-1 Ou Game 12</td>
+                <td colspan="2">1-4 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-4 oU Game 13</td>
+                <td colspan="2">6-1 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td>12/10</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="2">0-4 oU Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami •</td>

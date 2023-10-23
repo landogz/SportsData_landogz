@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-6</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Arizona</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -251,12 +257,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-            <tr>
-                <td class="first-column">DETROIT</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2">4-0 ATS Game 7</td>
-            </tr>
             <tr>
                 <td class="first-column">@Arizona</td>
                 <td>10/29</td>
@@ -338,7 +338,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-3 • FAVS: 3-10 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 4-3 • FAVS: 4-10 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -351,13 +351,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-15 +500 Favs</h6>
-                <h6>( 1-1 )</h6>
+                <h6>4-15 +500 Favs</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 Favs vs Foe w/ Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 Favs vs Foe w/ Rvng</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -366,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 +500 off Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>5-12 +500 off Non Div</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -382,11 +382,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-19</h6>
+                <h6>12-19</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -420,7 +420,7 @@
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-13</h6>
+                <h6>14-13</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

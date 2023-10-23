@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>19-17</td>
                 <td style="text-align: center;">&nbsp;1</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY •</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -251,12 +257,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">GREEN BAY</td>
-                <td>10/22</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY •</td>
@@ -339,7 +339,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-4 • FAVS: 2-4 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-4 • FAVS: 2-4 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 Home vs Foe off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-14 Home vs Foe off Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -367,8 +367,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Home vs Foe off BB Losses</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-6 Home vs Foe off BB Losses</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -383,7 +383,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -391,7 +391,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-6</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -421,7 +421,7 @@
         <div class="">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -476,7 +476,7 @@
             <div class="">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-16</h6>
+                    <h6>9-16</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -484,7 +484,7 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-9</h6>
+                    <h6>13-9</h6>
                 </div>
             </div>
         </div>

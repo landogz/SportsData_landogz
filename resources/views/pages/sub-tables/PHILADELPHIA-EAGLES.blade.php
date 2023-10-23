@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">51'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">52'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ WASHINGTON •</td>
+                <td>10/29</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -253,18 +259,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">MIAMI</td>
-                <td>10/22</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 7</td>
-            </tr>
-            <tr>
                 <td class="first-column">@ WASHINGTON •</td>
                 <td>10/29</td>
-                <td colspan="3">^1-3-2 L6</td>
-                
+                <td colspan="3">^1-3-2 L6</td>                
                 <td colspan="2">5-1 ATS Game 8</td>
-
             </tr>
             <tr>
                 <td class="first-column">DALLAS •</td>
@@ -335,7 +333,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 4-7• FAVS: 6-4 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 7-1 • AWAY: 4-7• FAVS: 7-4 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -353,13 +351,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Home w/ Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-2 Home w/ Rvng</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 500+ vs 500+ AFC</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 500+ vs 500+ AFC</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,11 +377,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-18</h6>
+                <h6>20-18</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-8</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -417,7 +415,7 @@
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -472,7 +470,7 @@
             <div class="">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-13</h6>
+                    <h6>11-13</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

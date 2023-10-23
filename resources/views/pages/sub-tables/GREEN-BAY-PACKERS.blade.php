@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">@Denver</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-19</td>
                 <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA •</td>
+                <td>10/29</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
@@ -253,16 +259,9 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Denver</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2">0-4 oU Game 6</td>
-            </tr>
-            <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td>10/29</td>
                 <td colspan="2"></td>
-                
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -337,7 +336,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 8-3 • FAVS: 0-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 8-4 • FAVS: 0-7 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -355,8 +354,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 -500 Away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 -500 Away</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,11 +399,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-15</h6>
+                <h6>21-16</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-9</h6>
+                <h6>8-10</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -431,7 +430,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-3</h6>
+                <h6>7-4</h6>
             </div>
         </div>
     </div>
@@ -474,7 +473,7 @@
             <div class="">
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-6</h6>
+                    <h6>16-7</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
