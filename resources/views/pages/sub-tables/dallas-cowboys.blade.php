@@ -96,6 +96,12 @@
                 <td class="first-column">OPEN DATE</td>
                 <td>10/22</td>
             </tr>
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>

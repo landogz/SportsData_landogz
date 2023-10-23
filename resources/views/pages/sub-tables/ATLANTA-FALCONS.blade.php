@@ -241,11 +241,17 @@
             <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-13</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">37&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee</td>
+                <td>10/29</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
@@ -255,16 +261,9 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Tampa Bay •</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2">0-10 ATS Game 7</td>
-            </tr>
-            <tr>
                 <td class="first-column">@Tennessee</td>
                 <td>10/29</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
             <tr>
@@ -337,7 +336,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 5-3 • FAVS: 2-7 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 6-3 • FAVS: 2-7 • DOGS: 6-3</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -350,8 +349,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-3 w/ Rvng ( 1-7 vs )</h6>
-                <h6>( 0-2 )</h6>
+                <h6>6-3 w/ Rvng ( 2-7 vs )</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,7 +399,7 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-17</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -408,11 +407,11 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-15</h6>
+                <h6>16-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-11</h6>
+                <h6>15-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -427,7 +426,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-10</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

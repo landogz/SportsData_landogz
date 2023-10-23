@@ -240,11 +240,11 @@
             <tr>
                 <td class="first-column">@Kansas City •</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-31</td>
                 <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">49&emsp;Und</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -341,7 +341,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-2 • FAVS: 4-6 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 4-6 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -364,8 +364,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 -500 vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-6 -500 vs +500</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -404,7 +404,7 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -412,11 +412,11 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-5</h6>
+                <h6>10-6</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-10</h6>
+                <h6>9-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -431,7 +431,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -467,11 +467,11 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

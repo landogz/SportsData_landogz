@@ -239,11 +239,17 @@
             <tr>
                 <td class="first-column">@NY Giants •</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-14</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">37&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">PHILADELPHIA •</td>
+                <td>10/29</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -253,18 +259,10 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@NY Giants •</td>
-                <td>10/22</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="2">1-4 oU Game 7</td>
-            </tr>
-            <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td>10/29</td>
-                <td colspan="3">^3-1-2 L6</td>
-                
+                <td colspan="3">^3-1-2 L6</td>                
                 <td colspan="2">1-4 oU Game 8</td>
-
             </tr>
             <tr>
                 <td class="first-column">@New England</td>
@@ -336,7 +334,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q2 • ATS RESULTS GAMES 5-8  2019</h6>
-        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  5-3  • FAVS:  1-3  • DOGS:  6-7</h6>
+        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  5-4  • FAVS:  1-4  • DOGS:  6-7</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -364,8 +362,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 oU Away Games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-13 oU Away Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -399,11 +397,11 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-15</h6>
+                <h6>18-16</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-3</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -411,7 +409,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-10</h6>
+                <h6>13-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -430,7 +428,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-6</h6>
+                <h6>4-7</h6>
             </div>
         </div>
     </div>
@@ -458,7 +456,7 @@
             <div class="border-red-yellow-solid-header-between-white">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -466,7 +464,7 @@
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-4</h6>
+                    <h6>3-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

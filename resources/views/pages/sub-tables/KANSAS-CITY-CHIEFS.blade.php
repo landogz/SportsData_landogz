@@ -238,11 +238,17 @@
             <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
                 <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">48</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">49&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Denver •</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -250,12 +256,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA CHARGERS •</td>
-                <td>10/22</td>
-                <td colspan="3">1-5 L6</td>                
-                <td colspan="2">4-1 ATS Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">@Denver •</td>
@@ -338,7 +338,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-9 • AWAY: 6-1 • FAVS: 8-8 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 3-9 • AWAY: 6-1 • FAVS: 9-8 • DOGS: 0-2</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -366,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-14 oU HF's vs -500 Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-14 oU HF's vs -500 Foes</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -382,11 +382,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-23</h6>
+                <h6>23-23</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>22-19</h6>
+                <h6>23-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -394,7 +394,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>18-16</h6>
+                <h6>19-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -424,7 +424,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>9-9</h6>
+                <h6>10-9</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -445,7 +445,7 @@
             <div class="border-crimson-yellow-crimson-red-solid-header-between-white">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>6-6</h6>
+                    <h6>7-6</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -453,7 +453,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>6-6</h6>
+                    <h6>7-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -475,7 +475,7 @@
             <div class="">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-10</h6>
+                    <h6>16-10</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -483,7 +483,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-8</h6>
+                    <h6>17-8</h6>
                 </div>
             </div>
         </div>

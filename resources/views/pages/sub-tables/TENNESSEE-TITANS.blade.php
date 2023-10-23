@@ -243,18 +243,18 @@
                 <td colspan="2"></td>                
                 <td colspan="2"></td>
             </tr>
+            <tr>
+                <td class="first-column">ATLANTA</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/22</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>

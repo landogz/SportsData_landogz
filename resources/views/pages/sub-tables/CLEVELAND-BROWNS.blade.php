@@ -220,9 +220,12 @@
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td>10/8</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/8</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr> 
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
@@ -236,11 +239,17 @@
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>39-38</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">40&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Seattle</td>
+                <td>10/29</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
@@ -249,12 +258,6 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-            <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>10/22</td>
-                <td colspan="3"></td>                
-                <td colspan="2">0-6 ATS Game 6</td>
-            </tr>
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td>10/29</td>
@@ -336,7 +339,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 1-6 • FAVS: 1-7 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 1-7 • FAVS: 1-8 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -359,13 +362,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 off SuATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 off SuATS Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-8 vs Non Div Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-9 vs Non Div Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -399,11 +402,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>14-21</h6>
+                <h6>14-22</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-9</h6>
+                <h6>4-10</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -411,7 +414,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-18</h6>
+                <h6>10-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -426,7 +429,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-10</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
