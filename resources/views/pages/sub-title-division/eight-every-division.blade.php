@@ -77,12 +77,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC West</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 2-1</h6>
+                    <h6>HF 3-1</h6>
                     <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 0-0</h6>
-                    <h6>RD 1-2</h6>
+                    <h6>RD 1-3</h6>
                 </div>
             </div>
 
@@ -92,10 +92,10 @@
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 3-5</h6>
-                    <h6>RF 2-2</h6>
+                    <h6>RF 2-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-1</h6>
+                    <h6>HD 1-1</h6>
                     <h6>RD 1-2</h6>
                 </div>
             </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>35-29</h6>
+                    <h6>13-14</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>34-29</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>29-36</h6>
+                    <h6>10-13</h6>
                 </div>
                 
             </div>
@@ -150,10 +150,10 @@
                 <h6>Vs NFC North</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 2-1</h6>
-                    <h6>RF 1-0</h6>
+                    <h6>RF 1-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-0</h6>
+                    <h6>HD 1-0</h6>
                     <h6>RD 1-0</h6>
                 </div>
             </div>
