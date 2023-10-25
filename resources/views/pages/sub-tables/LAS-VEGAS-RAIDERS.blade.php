@@ -249,8 +249,11 @@
             <tr>
                 <td class="first-column">@Detroit M</td>
                 <td>10/30</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;9</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>

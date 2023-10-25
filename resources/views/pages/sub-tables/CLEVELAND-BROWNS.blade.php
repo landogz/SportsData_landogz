@@ -29,7 +29,7 @@
     }
 
     .pure-orange-with-dark-color-table thead tr,.site-foe-cleveland { 
-        background-color: #000;
+        background-color: #593E31   ;
         border-bottom: 1px solid #000;
         color: white;
     }
@@ -75,7 +75,7 @@
 
     .tendencies-pure-orange-with-dark-color-wrapper .outline-tendencies {
         background-color: transparent;
-        border: 2px solid  #000;
+        border: 2px solid  #593E31;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -247,9 +247,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Seattle</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">39'</td>
             </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
