@@ -246,19 +246,21 @@
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">49&emsp;Und</td>
             </tr>
+            <tr>
+                <td class="first-column">CHICAGO</td>
+                <td class="categories-border-right">10/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-9</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'</td>
+            </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Kansas City •</td>
-                <td>10/22</td>
-                <td colspan="3">5-1 L6</td>
-                
-                <td colspan="2">2-6 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">CHICAGO</td>

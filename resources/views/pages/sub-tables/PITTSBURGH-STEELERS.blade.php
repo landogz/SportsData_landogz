@@ -248,9 +248,12 @@
             </tr>
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
-                <td>10/29</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">42</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>

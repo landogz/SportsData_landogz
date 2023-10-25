@@ -7,20 +7,20 @@
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
-            <h6>RUSH: 131</h6>
-            <h6>OYPR: 4.3</h6>
-            <h6>PASS: 223</h6>
+            <h6>RUSH: 173</h6>
+            <h6>OYPR: 4.4</h6>
+            <h6>PASS: 331</h6>
         </div>
 
         <div>
-            <h6>DALLAS COWBOYS • NFC EAST</h6>
-            <small>2022 • 12-5 | 2nd • 2023 Win Total: 9.5</small>
+            <h6>ALABAMA CRIMSON TIDE</h6>
+            <small>SEC WEST • CFP RANK #2</small>
         </div>
 
         <div>
-            <h6>RUSH: 124</h6>
-            <h6>DYPR: 4.4</h6>
-            <h6>PASS: 207</h6>
+            <h6>RUSH: 93</h6>
+            <h6>DYPR: 3.1</h6>
+            <h6>PASS: 226</h6>
         </div>
     </div>
     <table>
@@ -39,146 +39,188 @@
 
         <tbody>
             <tr>
-                <td class="first-column">@ NY Giants •</td>
-                <td class="categories-border-right">9/10</td>
+                <td class="first-column">MIDDLE TENN</td>
+                <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>40-0</td>
+                <td>56-7</td>
+                <td style="text-align: center;">-39</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">52'&emsp; OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">TEXAS</td>
+                <td class="categories-border-right">9/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-34</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">52'&emsp; OVR</td>
+            </tr>            
+            <tr>
+                <td class="first-column">at Usf</td>
+                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-3</td>
+                <td style="text-align: center;">-34'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">61&emsp; UND</td>
+            </tr>            
+            <tr>
+                <td class="first-column">OLE MISS •</td>
+                <td class="categories-border-right">9/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-10</td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">57&emsp; Und</td>
+            </tr>            
+            <tr>
+                <td class="first-column">at Mississippi St •</td>
+                <td class="categories-border-right" >9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>40-17</td>
+                <td style="text-align: center;">16'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">46&emsp; OVR</td>
+            </tr>            
+            <tr>
+                <td class="first-column">at Texas A&M •</td>
+                <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">46'&emsp; Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>30-10</td>
-                <td style="text-align: center;">-8'</td>
-                <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">38'&emsp; Ovr</td>
-            </tr>            
-            <tr>
-                <td class="first-column">@Arizona</td>
-                <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>16-28</td>
-                <td style="text-align: center;">-11</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">44&emsp; Und</td>
-            </tr>            
-            <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>38-3</td>
-                <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">43&emsp; Und</td>
-            </tr>            
-            <tr>
-                <td class="first-column">@San Francisco</td>
-                <td class="categories-border-right" >10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>10-42</td>
-                <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">44'&emsp; Ovr</td>
-            </tr>            
-            <tr>
-                <td class="first-column">@LA Chargers M</td>
-                <td class="categories-border-right">10/16</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-17</td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">51&emsp; Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>10/22</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">54'</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
-                <td colspan="2">GAME NO. MRT</td>
+                <td>0WL</td>
+                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">LA RAMS</td>
-                <td>10/29</td>
+                <td class="first-column">at Texas A&M •</td>
+                <td>10/7</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-5 oU Game 7</td>
+                <td colspan="3">7-1 SU Game Six</td>
             </tr>
             <tr>
-                <td class="first-column">@Philadelphia</td>
-                <td>11/5</td>
-                <td colspan="2">4-1 L5</td>
-            </tr>
-            <tr>
-                <td class="first-column">NY GIANTS •</td>
-                <td>11/2</td>
-                <td colspan="2">^3-1 L4</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Carolina</td>
-                <td>11/19</td>
+                <td class="first-column">ARKANSAS •</td>
+                <td>10/14</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 10</td>
+                <td colspan="3">8-2 ATS Game Seven</td>
             </tr>
             <tr>
-                <td class="first-column">WASHINGTON•T</td>
-                <td>11/23</td>
-                <td colspan="3">3-1 L4</td>
-                
-                <td colspan="2">4-1 Ou Game 11</td>
+                <td class="first-column">TENNESSEE •</td>
+                <td >10/21</td>
+                <td colspan="1"></td>
+                <td colspan="2">5-2 L7</td>
+                <td colspan="3">6-0 ATS Game Eight</td>
             </tr>
             <tr>
-                <td class="first-column">SEATTLE T</td>
-                <td>11/30</td>
-                <td colspan="3">0-4 L4</td>
-                
-                <td colspan="2">6-2 SU Game 12</td>
+                <td class="first-column">LSU •</td>
+                <td>11/4</td>
+                <td colspan="1"></td>
+                <td colspan="2">1-3 L4 / 0-3 L3H</td>
+                <td colspan="3">1-3 ATS Game Nine</td>
             </tr>
             <tr>
-                <td class="first-column">PHILADELPHIA •</td>
-                <td>12/10</td>
-                <td colspan="3">^4-1 L5 / 7-3 H</td>
-                
-                <td colspan="2">5-1 SU Game 13</td>
+                <td class="first-column">at Kentucky •</td>
+                <td>11/11</td>   
+                <td colspan="3"></td>          
+                <td colspan="3">0-4 oU Game Ten</td>
             </tr>
             <tr>
-                <td class="first-column">@Buffalo</td>
-                <td>12/17</td>
+                <td class="first-column">CHATTANOOGA</td>
+                <td>11/18</td>
+                <td colspan="1"></td>
+                <td colspan="2">0-4 L4</td>                
+                <td colspan="3">0-3 ATS Game Eleven</td>
             </tr>
             <tr>
-                <td class="first-column">@Miami</td>
-                <td>12/24</td>
+                <td class="first-column">at Auburn •</td>
+                <td>11/25</td>
+                <td colspan="1"></td>
+                <td colspan="2">0-3 L3A</td>                
+                <td colspan="3">1-3 ATS Game Twelve</td>
             </tr>
             <tr>
-                <td class="first-column">DETROIT S</td>
-                <td>12/30</td>
-                <td colspan="2">3-1 L4</td>
+                <td class="first-column">SEC Championship</td>
+                <td>12/4</td>
             </tr>
-            <tr>
-                <td class="first-column">Washington •</td>
-                <td>1/7</td>
-                <td colspan="2">^3-1 L4</td>
-            </tr>
-
         </tbody>
     </table>
+    <div class="tendencies-blue-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2019</h6>
+        </div>
+    </div>
+    <div class="tendecies-blue-wrapper-table-between">
+        <div class="tendecies-blue-wrapper-table-between-border">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>18-9</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>9-12</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Fav</h6>
+                <h6>33-23</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Dog</h6>
+                <h6>0-0</h6>
+            </div>
+        </div>
+
+        <div class="tendecies-blue-wrapper-table-between-border">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Off Win</h6>
+                <h6>24-21</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Off Loss</h6>
+                <h6>4-2</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>vs Conf</h6>
+                <h6>22-19</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Vs NConf</h6>
+                <h6>12-5</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>6-1 vs Foe off DD Win vs Rvg</h6>
+                <h6>( 1-0 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>7-2 vs -500 w/ Rvng</h6>
+                <h6>( 0-1 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>11-4 HF's vs Foe off Win</h6>
+                <h6>( 1-2 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>1-6 RF's off Non Conf</h6>
+                <h6>( 1-2 )</h6>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-5 • FAVS: 7-5 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">ROLL TIDE Q3 • ATS RESULTS GAMES 7-9 2016</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 2-2 • FAVS: 6-6 • DOGS: 0-0</h6>
         
     </div>
 
@@ -188,34 +230,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COWBOYS Q2 TENDENCIES</h6>
+                <h6>ROLL TIDE Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 +500 Away</h6>
-                <h6>( 1-1 )</h6>
+                <h6>9-0 Home vs Foe off home</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Favs off DD ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-1 Home vs Foe off DD Win</h6>
+                <h6>( 0-1 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs Ndiv</h6>
-                <h6>( 1-1 )</h6>
+                <h6>8-2 vs foe off SuATS Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 off DD ATS Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-2 vs - 500 foe ( 3-0 A )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -223,108 +265,120 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-14</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>16-13</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-1</h6>
+                <h6>0-0</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-10</h6>
+                <h6>8-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-18</h6>
+                <h6>9-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>14-10</h6>
+                <h6>9-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-7</h6>
+                <h6>0-0/h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-14</h6>
+                <h6>1-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>13-9</h6>
+                <h6>6-3</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>7-3</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>10-13</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-4</h6>
+                <h6>2-1</h6>
             </div>
         </div>
     </div>
 
     <div class="border-blue-solid-header">
-        <h6>COWBOYS DIVISION DATA SINCE 2019</h6>
+        <h6>ROLL TIDE COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
         
 
         <div class="border-blue-solid-header-between mt-2">
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>9-7</h6>
+                </div>
+                <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>8-3</h6>
+                    <h6>9-7</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H Dogs</h6>
-                    <h6>1-0</h6>
+                    <h6>DD HF</h6>
+                    <h6>8-6</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H vRvg</h6>
-                    <h6>3-1</h6>
+                    <h6>HvRvg</h6>
+                    <h6>3-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>Away</h6>
                     <h6>6-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
-                    <h6>1-2</h6>
+                    <h6>A Favs</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A wRvg</h6>
-                    <h6>1-1</h6>
+                    <h6>DD RF</h6>
+                    <h6>1-3</h6>
+                </div>
+                <div class="border-blue-solid-header-between-white-inside">
+                    <h6>AwRvg</h6>
+                    <h6>1-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>Before Div</h6>
-                    <h6>16-7</h6>
+                    <h6>Vs Top 16</h6>
+                    <h6></h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6>
-                    <h6>6-2</h6>
+                    <h6>Home</h6>
+                    <h6>8-16</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>After Div</h6>
-                    <h6>16-7</h6>
+                    <h6>Away</h6>
+                    <h6>8-3</h6>
+                </div>
+                <div class="border-blue-solid-header-between-white-inside">
+                    <h6>N Conf</h6>
+                    <h6>6-7</h6>
                 </div>
             </div>
         </div>

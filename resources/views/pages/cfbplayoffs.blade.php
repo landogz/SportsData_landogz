@@ -212,13 +212,13 @@
         <div class="row">
             <div class="col-xl-7 col-lg-7">
                 <div class="breadcrumb-content">
-                    <h2 class="sdexperts-text-air">CFBTouchDown</h2>
+                    <h2 class="sdexperts-text-air">CFB PLAYOFF</h2>
                     <ul>
                         <li>
                             <a href="{{url('home')}}">Home</a>
                         </li>
                         <li>
-                            CFBTouchDown
+                            CFB PLAYOFF
                         </li>
                     </ul>
                 </div>

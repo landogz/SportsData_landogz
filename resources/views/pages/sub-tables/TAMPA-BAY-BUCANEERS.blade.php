@@ -245,9 +245,12 @@
             </tr>
             <tr>
                 <td class="first-column">Buffalo T</td>
-                <td>10/26</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;8'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">42'</td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>

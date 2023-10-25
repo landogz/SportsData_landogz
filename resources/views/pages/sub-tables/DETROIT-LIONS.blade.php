@@ -246,9 +246,12 @@
             </tr>            
             <tr>
                 <td class="first-column">LAS VEGAS M</td>
-                <td>10/30</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-9</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'</td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>

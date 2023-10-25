@@ -247,9 +247,12 @@
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY •</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right" >10/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;8</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46</td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
