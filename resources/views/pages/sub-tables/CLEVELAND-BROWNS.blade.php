@@ -249,7 +249,7 @@
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td></td> 
                 <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">39'</td>
