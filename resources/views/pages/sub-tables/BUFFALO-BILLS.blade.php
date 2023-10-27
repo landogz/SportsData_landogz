@@ -246,7 +246,7 @@
                 <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">TAMPA BAY T</td>
+                <td class="first-column">@TAMPA BAY T</td>
                 <td class="categories-border-right" >10/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -262,7 +262,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">TAMPA BAY T</td>
+                <td class="first-column">@TAMPA BAY T</td>
                 <td>10/26</td>
                 <td colspan="3"></td>                
                 <td colspan="2">1-6 ATS Game 8</td>
