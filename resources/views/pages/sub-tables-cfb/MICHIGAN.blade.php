@@ -403,7 +403,7 @@
             </div>
         </div>
     </div>
-
+ 
     <div class="tendencies-red-yellow-wrapper">
         <div class="outline-tendencies w-100">
             <h6>WOLVERINES ATS RESULTS VS BIG10 FOES SINCE 2016</h6>

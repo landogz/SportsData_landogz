@@ -243,7 +243,7 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
-            </tr>       
+            </tr>        
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>

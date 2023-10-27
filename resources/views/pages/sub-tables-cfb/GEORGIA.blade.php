@@ -342,7 +342,7 @@
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>vs Conf</h6>
                 <h6>31-22</h6>
-            </div>
+            </div> 
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Vs NConf</h6>
                 <h6>13-7</h6>

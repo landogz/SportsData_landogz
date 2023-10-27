@@ -89,7 +89,7 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">46&emsp; OVR</td>
             </tr>            
-            <tr>
+            <tr> 
                 <td class="first-column">at Texas A&M •</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>

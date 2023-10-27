@@ -297,7 +297,7 @@
         </tbody>
     </table>
 </div>
-
+ 
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
