@@ -255,63 +255,108 @@
                 <td colspan="2">0-4 oU Game Six</td>
             </tr>
             <tr>
-                <td class="first-column">@Dallas •</td>
-                <td>11/12</td>
-                <td colspan="2">^1-3 L4</td>
+                <td class="first-column">at Wake Forest •</td>
+                <td>10/28</td>
+                <td colspan="3">0-3 L3 / 0-4 L4A</td>
+                <td colspan="2">1-3 ATS Game Seven</td>
             </tr>
             <tr>
-                <td class="first-column">@Washington •</td>
-                <td>11/19</td>
-                <td colspan="3">^4-1 L5 /8-2 A</td>
-                
-                <td colspan="2">1-7 oU Game 11</td>
+                <td class="first-column">at Pittsburgh •</td>
+                <td>11/4</td>                
+                <td colspan="2">7-2 Ou Game Eight</td>
             </tr>
             <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td>11/26</td>
+                <td class="first-column">MIAMI FLA •</td>
+                <td>11/11</td>
+                <td colspan="3">1-3 L4H</td>
+                <td colspan="2">1-3 oU Game Nine</td>
             </tr>
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
+                <td class="first-column">N ALABAMA</td>
+                <td>11/18</td>
+                <td colspan="2">3-0 ATS Game Ten</td>
             </tr>
             <tr>
-                <td class="first-column">GREEN BAY M</td>
-                <td>12/11</td>
+                <td class="first-column">at Florida</td>
+                <td>11/25</td>
+                <td colspan="3">1-3 L4 / 4-1 L5</td>
+                <td colspan="2">5-1 ATS Game</td>
             </tr>
             <tr>
-                <td class="first-column">@New Orleans</td>
-                <td>12/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 14</td>
+                <td class="first-column">ACC Championship</td>
             </tr>
-            <tr>
-                <td class="first-column">@Philadelphia • M</td>
-                <td>12/25</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="2">4-1 Ou Game 15</td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS</td>
-                <td>12/31</td>
-            </tr>
-            <tr>
-                <td class="first-column">PHILADELPHIA •</td>
-                <td>1/7</td>
-                <td colspan="3">^1-3 L4</td>
-                
-                <td colspan="2">0-2 oU Game 17</td>
-            </tr>
-
         </tbody>
     </table>
+    <div class="tendencies-blue-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-blue-wrapper-table-between">
+        <div class="tendecies-blue-wrapper-table-between-border">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>10-7</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>8-2</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Fav</h6>
+                <h6>18-11</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Dog</h6>
+                <h6>1-2</h6>
+            </div>
+        </div>
+        <div class="tendecies-blue-wrapper-table-between-border">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Off Win</h6>
+                <h6>18-11</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Off Loss</h6>
+                <h6>0-1</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>vs Conf</h6>
+                <h6>15-8</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>Vs NConf</h6>
+                <h6>4-5</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>8-2 away off SU Win</h6>
+                <h6>( 2-1 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>7-1 vs foe score 35 > w/ rvg</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>6-1 off DD win vs < 500 foe</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+            <div class="tendecies-blue-wrapper-table-between-inside">
+                <h6>9-0 OU vs < 500 foe</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">NY GIANTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-4 • FAVS: 0-2 • DOGS: 11-6</h6>
+        <h6 class="fourteen-px">SEMINOLES Q3 • ATS RESULTS GAMES 7-9 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 1-3 • FAVS: 5-2 • DOGS: 0-5 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -320,26 +365,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY GIANTS Q2 TENDENCIES</h6>
+                <h6>SEMINOLES Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-1 Away vs Foe off Loss</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>22-10 off Fav Role</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-8 vs Foe off Dog Win</h6>
+                <h6>6-0 DD Favs off ATS Loss</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU off DD Win</h6>
+                <h6>2-12 Away vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-8 vs Foe off Away</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-4 L5 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -347,7 +392,7 @@
 
     <div class="tendencies-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>NY GIANTS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>SEMINOLES ATS RESULTS VS BIG10 FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -355,108 +400,120 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-21</h6>
+                <h6>8-10</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-5</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-16</h6>
+                <h6>2-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>H Conf</h6>
-                <h6>9-17</h6>
+                <h6>H vRvg</h6>
+                <h6>2-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-16</h6>
+                <h6>8-8</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>1-3</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>21-13</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>A Conf</h6>
-                <h6>10-17</h6>
+                <h6>A wRv</h6>
+                <h6>3-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-13</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-5</h6>
+                <h6>3-4</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-9</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-6</h6>
+                <h6>3-1</h6>
             </div>
         </div>
     </div>
 
     <div class="border-blue-solid-header">
-        <h6>NY GIANTS DIVISION DATA SINCE 2019</h6>
+        <h6>SEMINOLES VS CFP TOP 16 SINCE 2014</h6>
         
 
         <div class="border-red-solid-header-between mt-2">
             <div class="border-red-solid-header-between-white">
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>H Favs</h6>
-                    <h6>1-2</h6>
+                    <h6>Home</h6>
+                    <h6>5-8</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>H Dogs</h6>
-                    <h6>5-5</h6>
+                    <h6>H Fav</h6>
+                    <h6>4-8</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>H vRvg</h6>
-                    <h6>4-6</h6>
+                    <h6>DD HF</h6>
+                    <h6>4-8</h6>
+                </div>
+                <div class="border-red-solid-header-between-white-inside">
+                    <h6>HvRvg</h6>
+                    <h6>5-8</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-red-solid-header-between-white">
                 <div class="border-red-solid-header-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>5-5</h6>
+                </div>
+                <div class="border-red-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-0</h6>
+                    <h6>4-5</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
-                    <h6>8-4</h6>
+                    <h6>DD RF</h6>
+                    <h6>2-5</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>A wRvg</h6>
-                    <h6>5-2</h6>
+                    <h6>AwRvg</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6>
-                    <h6>15-10</h6>
+                    <h6>Vs Top 16</h6>
+                    <h6></h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6>
-                    <h6>4-4</h6>
+                    <h6>Home</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>After Div</h6>
-                    <h6>9-13</h6>
+                    <h6>Away</h6>
+                    <h6>2-1</h6>
+                </div>
+                <div class="border-red-solid-header-between-white-inside">
+                    <h6>N Conf</h6>
+                    <h6>5-3</h6>
                 </div>
             </div>
         </div>

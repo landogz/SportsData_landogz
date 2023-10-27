@@ -246,13 +246,20 @@
                 <td class="categories-border-right">41&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">@TAMPA BAY T</td>
+                <td class="first-column">TAMPA BAY T</td>
                 <td class="categories-border-right" >10/26</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-8'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-18</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">43&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cincinnati</td>
+                <td>11/5</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -260,12 +267,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@TAMPA BAY T</td>
-                <td>10/26</td>
-                <td colspan="3"></td>                
-                <td colspan="2">1-6 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati</td>
@@ -339,7 +340,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 3-7 • FAVS: 3-12 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-7 • FAVS: 3-13 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -357,8 +358,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 vs Foe off SuATS Loss</h6>
-                <h6>( 0-2 )</h6>
+                <h6>1-10 vs Foe off SuATS Loss</h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -383,11 +384,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-18</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>18-15</h6>
+                <h6>18-16</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -421,7 +422,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -484,7 +485,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-17</h6>
+                    <h6>10-18</h6>
                 </div>
             </div>
         </div>
