@@ -177,6 +177,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
+                <th>(LD)</th>
                 <th>OU RESULTS</th>
 
             </tr>
@@ -190,6 +191,7 @@
                 <td>45-24</td>
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right">57&emsp;OVR</td>
             </tr>
             <tr>
@@ -199,6 +201,7 @@
                 <td>66-13</td>
                 <td style="text-align: center;">-33'</td>
                 <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right">54'&emsp;OVR</td>
             </tr>
             <tr>
@@ -207,6 +210,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-29</td>
                 <td style="text-align: center;">-15</td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">47'&emsp;OVR</td>
             </tr>
@@ -217,6 +221,7 @@
                 <td>31-24</td>
                 <td style="text-align: center;">-20</td>
                 <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right">56&emsp;UND</td>
             </tr>
             <tr>
@@ -225,6 +230,7 @@
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">53</td>
             </tr>
@@ -236,13 +242,14 @@
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
-            </tr>       
+                <td class="categories-border-right"></td>
+            </tr>        
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
 
-                <td colspan="2">GAME NO. MRT</td>
+                <td colspan="3">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">SYRACUSE •</td>
@@ -287,64 +294,64 @@
             </tr>
         </tbody>
     </table>
-    <div class="tendencies-blue-wrapper">
+    <div class="tendencies-red-wrapper">
         <div class="outline-tendencies w-100">
             <h6>MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
         </div>
     </div>
 
-    <div class="tendecies-blue-wrapper-table-between">
-        <div class="tendecies-blue-wrapper-table-between-border">
-            <div class="tendecies-blue-wrapper-table-between-inside">
+    <div class="tendecies-red-wrapper-table-between">
+        <div class="tendecies-red-wrapper-table-between-border">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
                 <h6>10-7</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
                 <h6>8-2</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Fav</h6>
                 <h6>18-11</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Dog</h6>
                 <h6>1-2</h6>
             </div>
         </div>
-        <div class="tendecies-blue-wrapper-table-between-border">
-            <div class="tendecies-blue-wrapper-table-between-inside">
+        <div class="tendecies-red-wrapper-table-between-border">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Off Win</h6>
                 <h6>18-11</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Off Loss</h6>
                 <h6>0-1</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>vs Conf</h6>
                 <h6>15-8</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Vs NConf</h6>
                 <h6>4-5</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>8-2 away off SU Win</h6>
                 <h6>( 2-1 )</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>7-1 vs foe score 35 > w/ rvg</h6>
                 <h6>( 2-0 )</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>6-1 off DD win vs < 500 foe</h6>
                 <h6>( 2-0 )</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
+            <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>9-0 OU vs < 500 foe</h6>
                 <h6>( 2-0 )</h6>
             </div>
