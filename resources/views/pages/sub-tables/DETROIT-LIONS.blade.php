@@ -197,7 +197,7 @@
                 <td>31-37</td>
                 <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">47&emsp;Und</td>
+                <td class="categories-border-right">47&emsp;Ovr</td>
             </tr>   
             <tr>
                 <td class="first-column">ATLANTA</td>

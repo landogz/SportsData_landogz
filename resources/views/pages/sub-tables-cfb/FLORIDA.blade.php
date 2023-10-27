@@ -151,20 +151,20 @@
 <div class="red-table">
     <div class="border-red-outline-header">
         <div>
-            <h6>RUSH: 146</h6>
-            <h6>OYPR: 4.9</h6>
-            <h6>PASS: 187</h6>
+            <h6>RUSH: 201</h6>
+            <h6>OYPR: 6.0</h6>
+            <h6>PASS: 346</h6>
         </div>
 
         <div>
-            <h6>NY GIANTS • NFC EAST</h6>
-            <small>2022 • 9-7 | 3rd • 2023 Win Total: 8.5</small>
+            <h6>FLORIDA ST SEMINOLES</h6>
+            <small>ACC • CFP RANK #4</small>
         </div>
 
         <div>
-            <h6>RUSH: 146</h6>
-            <h6>DYPR: 5.3</h6>
-            <h6>PASS: 213</h6>
+            <h6>RUSH: 108</h6>
+            <h6>DYPR: 3.0</h6>
+            <h6>PASS: 247</h6>
         </div>
     </div>
 
@@ -184,72 +184,59 @@
 
         <tbody>
             <tr>
-                <td class="first-column">DALLAS •</td>
-                <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>0-40</td>
-                <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">46'&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Arizona</td>
-                <td class="categories-border-right">9/17</td>
+                <td class="first-column">vs Lsu*</td>
+                <td class="categories-border-right">9/3</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>31-28</td>
-                <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">40&emsp;Und</td>
+                <td>45-24</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">57&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">@San Francisco T</td>
-                <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>12-30</td>
-                <td style="text-align: center;">&nbsp;10'</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">43&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">SEATTLE M</td>
-                <td class="categories-border-right">10/2</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>3-24</td>
-                <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">46&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Miami</td>
-                <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>16-31</td>
-                <td style="text-align: center;">&nbsp;12</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">48&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Buffalo</td>
-                <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>9-14</td>
-                <td style="text-align: center;">&nbsp;14'</td>
-                <td class="categories-border-right">RDW</td>
-                <td class="categories-border-right">43&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right">10/22</td>
+                <td class="first-column">SOUTHERN MISS</td>
+                <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>14-7</td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">37&emsp;Und</td>
-            </tr>            
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td>10/29</td>
+                <td>66-13</td>
+                <td style="text-align: center;">-33'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">54'&emsp;OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">at Boston Coll •</td>
+                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-29</td>
+                <td style="text-align: center;">-15</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47'&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Clemson •</td>
+                <td class="categories-border-right">9/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>31-24</td>
+                <td style="text-align: center;">-20</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">56&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">VIRGINIA TECH •</td>
+                <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">53</td>
+            </tr>
+            <tr>
+                <td class="first-column">SYRACUSE •</td>
+                <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+            </tr>       
             <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -258,14 +245,14 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">NY JETS</td>
-                <td>10/29</td>
+                <td class="first-column">SYRACUSE •</td>
+                <td>10/14</td>
             </tr>
             <tr>
-                <td class="first-column">@Las Vegas</td>
-                <td>11/5</td>
+                <td class="first-column">DUKE •</td>
+                <td>10/21</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 9</td>
+                <td colspan="2">0-4 oU Game Six</td>
             </tr>
             <tr>
                 <td class="first-column">@Dallas •</td>

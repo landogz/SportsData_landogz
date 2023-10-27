@@ -242,10 +242,10 @@
         </div> -->
 
         <!--BLUE TABLE COLOR-->
-        @include('pages.sub-tables-cfb.dallas-cowboys_cfb')
+        @include('pages.sub-tables-cfb.ALABAMA')
 
         <!--RED BLUE TABLE COLOR-->
-        @include('pages.sub-tables-cfb.ny-giants_cfb')
+        @include('pages.sub-tables-cfb.FLORIDA')
 
         
         <!--GREEN GREEN TABLE COLOR-->
