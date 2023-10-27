@@ -244,7 +244,7 @@
                 <td class="categories-border-right">37&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">Buffalo T</td>
+                <td class="first-column">@Buffalo T</td>
                 <td class="categories-border-right" >10/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -260,7 +260,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">Buffalo T</td>
+                <td class="first-column">@Buffalo T</td>
                 <td>10/26</td>
                 <td colspan="2"></td>                
                 <td colspan="2"></td>
