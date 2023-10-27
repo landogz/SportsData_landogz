@@ -249,10 +249,10 @@
 
         
         <!--GREEN GREEN TABLE COLOR-->
-        @include('pages.sub-tables-cfb.PHILADELPHIA-EAGLES_cfb')
+        @include('pages.sub-tables-cfb.GEORGIA')
 
         <!--RED YELLOW TABLE COLOR-->
-        @include('pages.sub-tables-cfb.WASHINGTON-COMMANDERS_cfb')
+        @include('pages.sub-tables-cfb.MICHIGAN')
 
          <!--#####################################################################-->
          <!-- <div class="column-span-every-division">
@@ -261,16 +261,16 @@
 
         
         <!--orange-violet TABLE COLOR-->
-        @include('pages.sub-tables-cfb.CHICAGO-BEARS_cfb')
+        @include('pages.sub-tables-cfb.MIAMI')
                    
         <!--sky-blue TABLE COLOR-->
-        @include('pages.sub-tables-cfb.DETROIT-LIONS_cfb')
+        @include('pages.sub-tables-cfb.OLE-MISS')
 
         <!--green-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.GREEN-BAY-PACKERS_cfb')
+        @include('pages.sub-tables-cfb.NORTH-CAROLINA')
 
         <!--purple-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.MINNESOTA-VIKINGS_cfb')
+        @include('pages.sub-tables-cfb.OHIO-STATE')
 
          <!--#####################################################################-->
          <!-- <div class="column-span-every-division">
@@ -278,16 +278,16 @@
          </div> -->
 
         <!--red-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.ATLANTA-FALCONS_cfb')
+        @include('pages.sub-tables-cfb.NOTRE-DAME')
         
         <!--sky-blue-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.CAROLINA-PANTHERS_cfb')
+        @include('pages.sub-tables-cfb.OKLAHOMA')
 
         <!--gold-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.NEW-ORLEANS-SAINTS_cfb')
+        @include('pages.sub-tables-cfb.OREGON')
 
         <!--red-brown TABLE COLOR-->
-        @include('pages.sub-tables-cfb.TAMPA-BAY-BUCANEERS_cfb')
+        @include('pages.sub-tables-cfb.PENN-ST')
 
         <!--#####################################################################-->
          <!-- <div class="column-span-every-division">
@@ -295,16 +295,30 @@
          </div> -->
 
         <!--light-gold-red TABLE COLOR-->
-        @include('pages.sub-tables-cfb.ARIZONA-CARDINALS_cfb')
+        @include('pages.sub-tables-cfb.OREGON-ST')
 
         <!--light-blue-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.LA-RAMS_cfb')
+        @include('pages.sub-tables-cfb.SOUTHERN-CAL')
 
         <!--dark-red-light-brown TABLE COLOR-->
-        @include('pages.sub-tables-cfb.SAN-FRANCISCO-49ERS_cfb')
+        @include('pages.sub-tables-cfb.LINCOLN-RILEY')
 
         <!--light-green-dark-blue TABLE COLOR-->
-        @include('pages.sub-tables-cfb.SEATTLE-SEAHAWKS_cfb')
+        @include('pages.sub-tables-cfb.TEXAS')
+
+        <!--#####################################################################-->
+         <!-- <div class="column-span-every-division">
+            @include('pages.sub-title-division.four-every-division')
+         </div> -->
+
+        <!--light-gold-red TABLE COLOR-->
+        @include('pages.sub-tables-cfb.WASHINGTON')
+
+        <!--light-blue-yellow TABLE COLOR-->
+        @include('pages.sub-tables-cfb.UTAH')
+
+        <!--dark-red-light-brown TABLE COLOR-->
+        @include('pages.sub-tables-cfb.WASHINGTON-ST')
 
     </div>
 
