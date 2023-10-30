@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>13-10</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right">RFT</td>
+                <td class="categories-border-right">34'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS M</td>
+                <td>11/6</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
@@ -261,19 +267,12 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@NY Giants</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">LA CHARGERS M</td>
                 <td>11/6</td>
-                <td colspan="3"></td>
-                
+                <td colspan="3"></td>                
                 <td colspan="2">0-5 ATS Game 8</td>
-
             </tr>
             <tr>
                 <td class="first-column">@Las Vegas*</td>
@@ -386,7 +385,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-19</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -405,7 +404,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>13-21</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>

@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;6</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>31-38</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">HDT</td>
+                <td class="categories-border-right">42'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New England</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -261,12 +267,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">PHILADELPHIA •</td>
-                <td>10/29</td>
-                <td colspan="3">^3-1-2 L6</td>                
-                <td colspan="2">1-4 oU Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">@New England</td>
                 <td>11/5</td>
@@ -381,7 +382,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-21</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>

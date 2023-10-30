@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-20</td>
                 <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE T</td>
+                <td>11/2</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -262,12 +268,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td>10/29</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">TENNESSEE T</td>
                 <td>11/2</td>
@@ -343,7 +344,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 6-3 • FAVS: 2-4 • DOGS: 9-2</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-3 • FAVS: 2-4 • DOGS: 9-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -356,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-0 +500 vs AFC Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>10-1 +500 vs AFC Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -366,13 +367,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs Foe w/ Rvng </h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-4 vs Foe w/ Rvng </h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-2 Dogs</h6>
-                <h6>( 2-0 )</h6>
+                <h6>12-3 Dogs</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -387,7 +388,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-16</h6>
+                <h6>19-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -395,11 +396,11 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>7-2</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -425,7 +426,7 @@
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-10</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

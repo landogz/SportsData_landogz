@@ -249,11 +249,18 @@
             <tr>
                 <td class="first-column">@Pittsburgh</td>
                 <td>10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-10</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">42</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">41&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td>11/5</td>
+                <td colspan="2"></td>                
+                <td colspan="2"></td>
+
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -262,12 +269,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Pittsburgh</td>
-                <td>10/29</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>11/5</td>
@@ -406,11 +408,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-19</h6>
+                <h6>20-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-1</h6>
+                <h6>5-1</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -418,7 +420,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-12</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -437,7 +439,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-7</h6>
+                <h6>4-7</h6>
             </div>
         </div>
     </div>

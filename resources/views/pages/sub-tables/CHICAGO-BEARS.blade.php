@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;9</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-30</td>
+                <td style="text-align: center;">9'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">46&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New Orleans</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
@@ -262,12 +268,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@LA Chargers</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2">4-1 Ou Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">@New Orleans</td>
                 <td>11/5</td>
@@ -364,8 +365,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 off DD SuATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-13 off DD SuATS Win</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -404,7 +405,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-24</h6>
+                <h6>12-25</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -412,7 +413,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-20</h6>
+                <h6>10-21</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -431,7 +432,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>8-19</h6>
+                <h6>8-20</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

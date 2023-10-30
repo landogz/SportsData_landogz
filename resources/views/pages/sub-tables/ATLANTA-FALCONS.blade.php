@@ -250,11 +250,17 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-28</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">36</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">35'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
@@ -263,12 +269,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Tennessee</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td>11/5</td>
@@ -402,11 +403,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-17</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-2</h6>
+                <h6>2-3</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -433,7 +434,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-6</h6>
+                <h6>3-7</h6>
             </div>
         </div>
     </div>
@@ -484,7 +485,7 @@
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-9</h6>
+                    <h6>13-10</h6>
                 </div>
             </div>
         </div>

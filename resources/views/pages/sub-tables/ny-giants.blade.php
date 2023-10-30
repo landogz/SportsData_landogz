@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">NY JETS</td>
                 <td class="categories-border-right" >10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-13</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right">HDT</td>
+                <td class="categories-border-right">34'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Las Vegas</td>
+                <td>11/5</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
@@ -262,10 +268,7 @@
 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td>10/29</td>
-            </tr>
+
             <tr>
                 <td class="first-column">@Las Vegas</td>
                 <td>11/5</td>
@@ -373,7 +376,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-21</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -392,7 +395,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-16</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>

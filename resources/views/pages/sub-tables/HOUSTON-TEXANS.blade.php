@@ -250,11 +250,18 @@
             <tr>
                 <td class="first-column">@Carolina</td>
                 <td  class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-15</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TAMPA BAY</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -263,12 +270,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Carolina</td>
-                <td>10/29</td>
-                <td colspan="3">0-3 L3</td>
-                <td colspan="2">0-4 ATS Game 7</td>
-            </tr>
+
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td>11/5</td>
@@ -344,7 +346,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-6 • FAVS: 2-2 • DOGS: 7-7</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-7 • FAVS: 2-3 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -362,18 +364,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 vs NFC Foe off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-7 vs NFC Foe off Su Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 off Su Dog Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-10 off Su Dog Win</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-15 vs Non Div off Away</h6>
-                <h6>( 2-0 )</h6>
+                <h6>6-16 vs Non Div off Away</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -407,11 +409,11 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-16</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>1-2</h6>
+                <h6>1-3</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -434,7 +436,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-10</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

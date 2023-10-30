@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">@ WASHINGTON •</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-31</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">RFT</td>
+                <td class="categories-border-right">42'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">DALLAS •</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -261,12 +267,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@ WASHINGTON •</td>
-                <td>10/29</td>
-                <td colspan="3">^1-3-2 L6</td>                
-                <td colspan="2">5-1 ATS Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">DALLAS •</td>
                 <td>11/5</td>
@@ -380,7 +381,7 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-18</h6>
+                <h6>TIE</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
