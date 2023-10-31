@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-27</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">CHICAGO</td>
+                <td>11/5</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -261,12 +267,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
-            <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2">7-1 ATS Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">CHICAGO</td>
                 <td>11/5</td>
@@ -339,7 +340,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-4 • FAVS: 5-7 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -362,8 +363,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-8 vs Foe off Loss ( 0-6 Favs )</h6>
-                <h6>( 0-2 )</h6>
+                <h6>4-8 vs Foe off Loss ( 1-6 Favs )</h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,11 +403,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>23-15</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-10</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -429,7 +430,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-8</h6>
+                <h6>14-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

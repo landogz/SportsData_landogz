@@ -249,11 +249,18 @@
             <tr>
                 <td class="first-column">CHICAGO</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-9</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">46'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-13</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">46&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY Jets M</td>
+                <td>11/6</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -262,12 +269,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">CHICAGO</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 7</td>
-            </tr>
+
             <tr>
                 <td class="first-column">NY Jets M</td>
                 <td>11/6</td>
@@ -343,7 +345,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 4-6 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-3 • FAVS: 5-6 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -387,11 +389,11 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-19</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-15</h6>
+                <h6>12-15</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -425,7 +427,7 @@
         <div class="">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-11</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -488,7 +490,7 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-14</h6>
+                    <h6>9-14</h6>
                 </div>
             </div>
         </div>

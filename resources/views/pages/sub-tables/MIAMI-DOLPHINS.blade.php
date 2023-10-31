@@ -250,11 +250,18 @@
             <tr>
                 <td class="first-column">NEW ENGLAND •</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">46&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">n Kansas City *</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
+
             </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
@@ -263,12 +270,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">NEW ENGLAND •</td>
-                <td>10/29</td>
-                <td colspan="3">^5-0 L5 / 8-2 H</td>
-                <td colspan="2">7-1 Ou Game 8</td>
-            </tr>
+ 
             <tr>
                 <td class="first-column">n Kansas City *</td>
                 <td>11/5</td>
@@ -388,11 +390,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-12</h6>
+                <h6>24-12</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-4</h6>
+                <h6>12-4</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -400,7 +402,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -426,7 +428,7 @@
         <div class="">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>15-7</h6>
+                <h6>16-7</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -451,7 +453,7 @@
             <div class="border-light-blue-orange-blue-green-solid-header-between-white">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-1</h6>
+                    <h6>4-1</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -459,7 +461,7 @@
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>5-2</h6>
+                    <h6>6-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

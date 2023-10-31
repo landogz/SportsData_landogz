@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">@Arizona</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-8'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-24</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">SEATTLE</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -260,12 +266,7 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-            <tr>
-                <td class="first-column">@Arizona</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">SEATTLE</td>
                 <td>11/5</td>
@@ -404,11 +405,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-13</h6>
+                <h6>24-14</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>15-9</h6>
+                <h6>15-10</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -431,7 +432,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-8</h6>
+                <h6>15-9</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

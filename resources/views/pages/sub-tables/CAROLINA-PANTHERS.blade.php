@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>15-13</td>
                 <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43'</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -262,12 +268,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>    
-            <tr>
-                <td class="first-column">HOUSTON</td>
-                <td>10/29</td>
-                <td colspan="2">3-0 L3</td>                
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td>11/5</td>
@@ -340,7 +341,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-5 • FAVS: 3-4 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-5 • FAVS: 3-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -353,8 +354,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Dogs off Away</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-2 Dogs off Away</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -384,7 +385,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-22</h6>
+                <h6>13-22</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -392,7 +393,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>7-10</h6>
+                <h6>8-10</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -422,7 +423,7 @@
         <div class="">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-15</h6>
+                <h6>9-15</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

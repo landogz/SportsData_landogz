@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">@Miami •</td>
                 <td class="categories-border-right" >10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">47</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-31</td>
+                <td style="text-align: center;">7'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">46&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">WASHINGTON</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -261,12 +267,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>    
-            <tr>
-                <td class="first-column">@Miami •</td>
-                <td>10/29</td>
-                <td colspan="3">^0-5 L5 / 2-8 A</td>
-                <td colspan="2">10-1 ATS Game 8</td>
-            </tr>
+
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td>11/5</td>
@@ -405,7 +406,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-14</h6>
+                <h6>22-15</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -413,11 +414,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-7</h6>
+                <h6>10-8</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-11</h6>
+                <h6>15-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -432,7 +433,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-8</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -468,11 +469,11 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>3-0</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-0</h6>
+                    <h6>3-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -483,11 +484,11 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>3-5</h6>
+                    <h6>3-6</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-12</h6>
+                    <h6>12-13</h6>
                 </div>
             </div>
         </div>

@@ -248,11 +248,17 @@
             <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right" >10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">43</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-24</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">41'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td>11/5</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
@@ -261,12 +267,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">MINNESOTA •</td>
-                <td>10/29</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td>11/5</td>
@@ -339,7 +340,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 8-4 • FAVS: 0-7 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 8-4 • FAVS: 0-8 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -383,11 +384,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-14</h6>
+                <h6>24-15</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>21-13</h6>
+                <h6>21-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -395,7 +396,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>20-9</h6>
+                <h6>20-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -421,7 +422,7 @@
         <div class="">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>16-8</h6>
+                <h6>16-9</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -446,7 +447,7 @@
             <div class="border-green-yellow-solid-header-between-white">
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>9-3</h6>
+                    <h6>9-4</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -454,7 +455,7 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>3-2</h6>
+                    <h6>3-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

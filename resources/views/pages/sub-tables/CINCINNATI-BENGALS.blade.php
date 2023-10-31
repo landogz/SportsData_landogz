@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">@San Francisco</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">BUFFALO</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
@@ -262,12 +268,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@San Francisco</td>
-                <td>10/29</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">BUFFALO</td>
                 <td>11/5</td>
@@ -343,7 +344,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 7-3 • FAVS: 5-3 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 8-3 • FAVS: 5-3 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -371,8 +372,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 Ou vs NFC Foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>16-5 Ou vs NFC Foes</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -406,7 +407,7 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>25-14</h6>
+                <h6>26-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -414,7 +415,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>17-8</h6>
+                <h6>18-8</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -433,7 +434,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-9</h6>
+                <h6>15-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

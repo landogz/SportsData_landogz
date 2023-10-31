@@ -249,11 +249,17 @@
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">39'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-20</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">38'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Baltimore</td>
+                <td>11/5</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
@@ -262,12 +268,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">CLEVELAND</td>
-                <td>10/29</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
-            </tr>
+
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td>11/5</td>
@@ -340,7 +341,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-4 • FAVS: 4-5 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 3-4 • FAVS: 5-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -368,8 +369,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 Home vs Foe w/ Rvng</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-7 Home vs Foe w/ Rvng</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -384,11 +385,11 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-19</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-16</h6>
+                <h6>14-16</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -426,7 +427,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -485,7 +486,7 @@
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-14</h6>
+                    <h6>10-14</h6>
                 </div>
             </div>
         </div>
