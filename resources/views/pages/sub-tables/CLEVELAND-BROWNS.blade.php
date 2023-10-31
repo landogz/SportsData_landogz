@@ -198,7 +198,7 @@
                 <td>22-26</td>
                 <td>-2'</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">39'&emsp;Und</td>
+                <td class="categories-border-right">39'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE</td>

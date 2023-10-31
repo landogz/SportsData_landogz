@@ -199,7 +199,7 @@
                 <td>26-22</td>
                 <td>&nbsp;2'</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">39'&emsp;Und</td>
+                <td class="categories-border-right">39'&emsp;Ovr</td>
             </tr>            
             <tr>
                 <td class="first-column">@Las Vegas</td>

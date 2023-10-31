@@ -244,7 +244,7 @@
                 <td>12-30</td>
                 <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">38'&emsp;Und</td>
+                <td class="categories-border-right">38'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit M</td>
