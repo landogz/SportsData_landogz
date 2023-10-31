@@ -247,24 +247,11 @@
             <tr>
                 <td class="first-column">LAS VEGAS M</td>
                 <td class="categories-border-right">10/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-9</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">45'</td>
-            </tr>
-            <tr style="background-color: #D3DAE4;color: #075C90;">
-                <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
-                
-                <td colspan="2">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">LAS VEGAS M</td>
-                <td>10/30</td>
-                <td colspan="3"></td>                
-                <td colspan="2">1-4 ATS Game 8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-14</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">46&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -273,6 +260,22 @@
                 
                 <td colspan="2"></td>
             </tr>
+            <tr>
+                <td class="first-column">@LA Chargers</td>
+                <td>11/12</td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
+            </tr>
+            <tr style="background-color: #D3DAE4;color: #075C90;">
+                <td class="first-column"></td>
+                <td>DATE</td>
+                <td colspan="3">ATS SERIES</td>
+                
+                <td colspan="2">GAME NO. MRT</td>
+            </tr>
+
+
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td>11/12</td>
@@ -373,7 +376,7 @@
 
     <div class="tendencies-sky-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LIONS ATS RESULTS VS ALL FOES SINCE 2019                    </h6>
+            <h6>LIONS ATS RESULTS VS ALL FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -381,11 +384,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-14</h6>
+                <h6>22-14</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -419,7 +422,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-12</h6>
+                <h6>14-12</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
