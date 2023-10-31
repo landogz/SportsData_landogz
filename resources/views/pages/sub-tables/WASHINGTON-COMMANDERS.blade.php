@@ -236,7 +236,7 @@
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">42&emsp;Und</td>
             </tr>
-            <tr>
+            <tr> 
                 <td class="first-column">@NY Giants •</td>
                 <td class="categories-border-right">10/22</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
