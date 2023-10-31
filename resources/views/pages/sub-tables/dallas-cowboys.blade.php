@@ -63,7 +63,7 @@
                 <td>16-28</td>
                 <td style="text-align: center;">-11</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">44&emsp; Und</td>
+                <td class="categories-border-right">44'&emsp; Und</td>
             </tr>            
             <tr>
                 <td class="first-column">NEW ENGLAND</td>

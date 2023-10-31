@@ -295,13 +295,76 @@
             </tr>
         </tbody>
     </table>
+        <div class="tendencies-orange-violet-wrapper">
+            <div class="outline-tendencies w-100">
+                <h6>MARIO CRISTOBAL HURRICANES ATS RESULTS 2019</h6>
+            </div>
+        </div>
+
+        <div class="tendecies-orange-violet-wrapper-table-between">
+            <div class="tendecies-orange-violet-wrapper-table-between-border">
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Home</h6>
+                    <h6>20-17</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Away</h6>
+                    <h6>13-13</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Fav</h6>
+                    <h6>30-27</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Dog</h6>
+                    <h6>4-7</h6>
+                </div>
+            </div>
+            <div class="tendecies-orange-violet-wrapper-table-between-border">
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Off Win</h6>
+                    <h6>25-23</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Off Loss</h6>
+                    <h6>5-9</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>vs Conf</h6>
+                    <h6>26-23</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>Vs NConf</h6>
+                    <h6>8-11</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>1-5 vs foe off SU loss w/ rvg</h6>
+                    <h6>( 0-0 )</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>2-8 ø DD ATS L vs foe ø Win</h6>
+                    <h6>( 0-0 )</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>3-9 DD fav off DD SUATS W</h6>
+                    <h6>( 1-1 )</h6>
+                </div>
+                <div class="tendecies-orange-violet-wrapper-table-between-inside">
+                    <h6>2-7 off Loss vs 500 > foe</h6>
+                    <h6>( 0-0 )</h6>
+                </div>
+            </div>
+        </div>
 </div>
  
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 0-3 • DOGS: 8-8</h6>
+        <h6 class="fourteen-px">HURRICANES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-4 • FAVS: 5-5 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -310,34 +373,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BEARS Q2 TENDENCIES</h6>
+                <h6>HURRICANES Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 -500 Favs</h6>
+                <h6>0</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 H vs Foe off SuATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6></h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 off DD SuATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6></h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 H vs -500 ( 7-2 A )</h6>
-                <h6>( 0-1 )</h6>
+                <h6></h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BEARS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>HURRICANES ATS RESULTS VS BIG10 FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -345,108 +408,120 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-22</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-9</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>8-13</h6>
+                <h6>1-3</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>H Conf</h6>
-                <h6>9-17</h6>
+                <h6>H vRvg</h6>
+                <h6>7-6</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-24</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-4</h6>
+                <h6>10-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-20</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>A Conf</h6>
-                <h6>8-19</h6>
+                <h6>AwRvg</h6>
+                <h6>4-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>H off Away</h6>
-                <h6>8-16</h6>
+                <h6>Hm off Away</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-3</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                <h6>A off Home</h6>
-                <h6>8-19</h6>
+                <h6>Aw off Home</h6>
+                <h6>9-10</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-4</h6>
+                <h6>3-2</h6>
             </div>
         </div>
     </div>
 
     <div class="border-orange-violet-solid-header">
-        <h6>BEARS DIVISION DATA SINCE 2019</h6>
+        <h6>HURRICANES COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
         
 
         <div class="border-orange-violet-solid-header-between mt-2">
             <div class="border-orange-violet-solid-header-between-white">
+            <div class="border-orange-violet-solid-header-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>4-3</h6>
+                </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>2-5</h6>
+                    <h6>12-8</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>H Dogs</h6>
-                    <h6>0-6</h6>
+                    <h6>DD HF</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>H vRvg</h6>
-                    <h6>1-4</h6>
+                    <h6>HvRvg</h6>
+                    <h6>2-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-orange-violet-solid-header-between-white">
                 <div class="border-orange-violet-solid-header-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>5-3</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-3</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
-                    <h6>3-6</h6>
+                    <h6>DD RF</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>A wRvg</h6>
-                    <h6>2-6</h6>
+                    <h6>AwRvg</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Before Div</h6>
-                    <h6>9-14</h6>
+                    <h6>Vs Top 16</h6>
+                    <h6></h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6>
-                    <h6>0-4</h6>
+                    <h6>Home</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>After Div</h6>
-                    <h6>7-15</h6>
+                    <h6>Away</h6>
+                    <h6>1-2</h6>
+                </div>
+                <div class="border-orange-violet-solid-header-between-white-inside">
+                    <h6>N Conf</h6>
+                    <h6>1-2</h6>
                 </div>
             </div>
         </div>

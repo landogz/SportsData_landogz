@@ -225,7 +225,7 @@
                 <td>21-31</td>
                 <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">42'&emsp;Und</td>
+                <td class="categories-border-right">42'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">@Kansas City • T</td>
