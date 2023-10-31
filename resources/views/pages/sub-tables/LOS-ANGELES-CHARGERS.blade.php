@@ -344,7 +344,7 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-3 • FAVS: 5-6 • DOGS: 2-4</h6>
     </div>
 
@@ -354,7 +354,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CHARGERS Q3 TENDENCIES</h6>
+                <h6>CHARGERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

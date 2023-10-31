@@ -176,7 +176,6 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>(LD)</th>
                 <th>OU RESULTS</th>
 
             </tr>
@@ -190,7 +189,7 @@
                 <td>30-3</td>
                 <td style="text-align: center;">-35'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">53' &emsp;Und</td>
             </tr>
             <tr>
@@ -200,7 +199,7 @@
                 <td>35-7</td>
                 <td style="text-align: center;">-38</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">57&emsp;Und</td>
             </tr>
             <tr>
@@ -210,7 +209,7 @@
                 <td>31-6</td>
                 <td style="text-align: center;">-40'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">53'&emsp;Und</td>
             </tr>
             <tr>
@@ -220,7 +219,7 @@
                 <td>31-7</td>
                 <td style="text-align: center;">-24'</td>
                 <td class="categories-border-right">HFT</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
             <tr>
@@ -230,7 +229,7 @@
                 <td>45-7</td>
                 <td style="text-align: center;">-17'</td>
                 <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">40&emsp;Ovr</td>
             </tr>
             <tr>
@@ -240,7 +239,7 @@
                 <td></td>
                 <td style="text-align: center;">-19'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">

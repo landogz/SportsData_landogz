@@ -340,7 +340,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-7 • FAVS: 3-13 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 7-4 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -353,23 +353,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 +500 off SuATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>13-2 vs Foe off Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 vs Foe off SuATS Loss</h6>
-                <h6>( 0-3 )</h6>
+                <h6>6-1 Road Favs</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs -500 off Away</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-9 Home vs Foe w/ rvg</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 vs Foe w/ Rvng</h6>
-                <h6>( 0-2 )</h6>
+                <h6>2-7 +500 Home vs +500</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

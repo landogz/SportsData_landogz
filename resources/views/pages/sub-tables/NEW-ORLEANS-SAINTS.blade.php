@@ -340,7 +340,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-4 • FAVS: 5-7 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-6 • DOGS: 7-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -353,23 +353,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-1 vs Foe off Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-0 off Su Fav Loss vs Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-2 vs +500 Non Div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>13-4 Away vs Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-8 vs Foe off Loss ( 1-6 Favs )</h6>
-                <h6>( 0-3 )</h6>
+                <h6>7-1 vs -500 off Su Fav Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>24-10 Ou Favs vs Foe w/ Rvng</h6>
-                <h6>( 1-1 )</h6>
+                <h6>1-6 -500 vs -500 off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

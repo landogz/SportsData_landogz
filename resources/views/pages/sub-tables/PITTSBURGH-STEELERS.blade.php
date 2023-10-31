@@ -343,7 +343,7 @@
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-3 • FAVS: 2-4 • DOGS: 9-3</h6>
     </div>
 
@@ -353,7 +353,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>STEELERS Q3 TENDENCIES</h6>
+                <h6>STEELERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

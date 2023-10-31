@@ -340,7 +340,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 8-8 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-5 • FAVS: 5-6 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -353,23 +353,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 off DD ATS Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-17 Away vs Foe w/ rvg</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 off SU Fav Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-14 off Win vs Foe off $ Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU vs Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-9 HF's vs Div Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-14 oU Favorites</h6>
-                <h6>( 0-2 )</h6>
+                <h6>1-9 oU Away w/ rvg vs -500</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

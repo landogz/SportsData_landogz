@@ -332,7 +332,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-4 • FAVS: 0-2 • DOGS: 11-6</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-4 • FAVS: 1-3 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -345,22 +345,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-1 Away vs Foe off Loss</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>22-10 off Fav Role</h6>
+                <h6>12-3 off Away Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 vs Foe off Dog Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-1 vs Foe off Fav Role</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU off DD Win</h6>
+                <h6>3-11 Away vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-6 -500 off SuATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

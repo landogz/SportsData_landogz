@@ -344,7 +344,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-4 • FAVS: 2-4 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 4-5 • FAVS: 0-2 • DOGS: 8-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -357,23 +357,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 Home vs Foe off Loss</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-10 off DD Win vs +500</h6>
+                <h6>9-3 HD's ( 6-17 HF's )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off DD Su Fav Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>0-8 vs Foe off Home</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 Home vs Foe off BB Losses</h6>
-                <h6>( 1-1 )</h6>
+                <h6>0-12 oU vs Foe off Fav Role</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>6-21 oU Dogs vs +500</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

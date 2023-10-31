@@ -345,7 +345,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 5-7</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-5 • FAVS: 0-1 • DOGS: 6-9</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -358,23 +358,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 off DD ATS Win vs +500</h6>
-                <h6>( 3-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-12 VS NFC Foes</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-9 HF's off Su Loss</h6>
+                <h6>7-1 +500 off Dog Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs Foe off Dog Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-11 Home w/ rvg</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-11 Dogs vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-9 Favs off DD Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

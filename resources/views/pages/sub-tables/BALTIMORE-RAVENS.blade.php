@@ -342,7 +342,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 4-3 • FAVS: 4-10 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 7-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -355,23 +355,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 +500 Favs</h6>
-                <h6>( 2-1 )</h6>
+                <h6>8-1 Home off Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 Favs vs Foe w/ Rvng</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-1 A vs Foe off BB Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 vs Foe off Home Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-2 vs Foe off Home Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-12 +500 off Non Div</h6>
-                <h6>( 2-0 )</h6>
+                <h6>1-8 off Fav vs Div off Fav Role</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

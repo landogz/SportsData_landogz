@@ -340,7 +340,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 6-3 • FAVS: 2-7 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-4 • FAVS: 3-2 • DOGS: 3-8</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -353,22 +353,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-3 w/ Rvng ( 2-7 vs )</h6>
-                <h6>( 1-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-10 off Away vs -500</h6>
+                <h6>1-7 off DD Non Div Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-13 +500 Favs</h6>
-                <h6>( 0-2 )</h6>
+                <h6>2-12 +500 vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 vs -500 w/ Rvng</h6>
+                <h6>3-13 Favs vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>13-13 Dogs vs +500 off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
