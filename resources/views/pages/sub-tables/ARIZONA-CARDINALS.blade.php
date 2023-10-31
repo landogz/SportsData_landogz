@@ -341,7 +341,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-5 • FAVS: 4-3 • DOGS: 8-5</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-2 • FAVS: 1-4 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -354,23 +354,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-4 vs Foe off Loss</h6>
-                <h6>( 0-3 )</h6>
+                <h6>6-1 Dogs vs -500</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 vs -500 Foe</h6>
-                <h6>( 0-2 )</h6>
+                <h6>8-2 off Win vs Foe off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-4 off DD Loss</h6>
-                <h6>( 1-3 )</h6>
+                <h6>3-11 vs Foe off Su$ Loss ( 0-8 H )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs Foe off SuATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>14-4 Ou Home Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

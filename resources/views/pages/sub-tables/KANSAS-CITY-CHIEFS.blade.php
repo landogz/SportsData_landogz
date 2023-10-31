@@ -343,7 +343,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-9 • AWAY: 6-1 • FAVS: 9-8 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 1-5 • FAVS: 7-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -356,23 +356,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 aft allow 35 vs +500</h6>
+                <h6>13-5 off SuATS Win vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-3 off Su Loss vs +500</h6>
+                <h6>10-4 off DD Win vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-6 +500 Away Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-17 Home off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 oU HF's vs -500 Foes</h6>
-                <h6>( 0-2 )</h6>
+                <h6>5-18 oU vs Non Div off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

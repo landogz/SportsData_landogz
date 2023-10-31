@@ -343,7 +343,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 6-5 • FAVS: 6-4 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-4 • FAVS: 2-6 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -356,22 +356,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 vs NFC off SuATS Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-3 off BB Losses vs Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 Favs off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-9 Home vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 vs Non Div off BB Losses</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-9 HF's vs -500 Foe</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 RD's off SuATS Win</h6>
+                <h6>7-17 vs Non Div ( 5-15 H )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

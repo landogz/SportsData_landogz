@@ -177,7 +177,6 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>(LD)</th>
                 <th>OU RESULTS</th>
 
             </tr>
@@ -191,7 +190,7 @@
                 <td>45-24</td>
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">57&emsp;OVR</td>
             </tr>
             <tr>
@@ -201,7 +200,7 @@
                 <td>66-13</td>
                 <td style="text-align: center;">-33'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">54'&emsp;OVR</td>
             </tr>
             <tr>
@@ -211,7 +210,7 @@
                 <td>31-29</td>
                 <td style="text-align: center;">-15</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">47'&emsp;OVR</td>
             </tr>
             <tr>
@@ -221,7 +220,7 @@
                 <td>31-24</td>
                 <td style="text-align: center;">-20</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">56&emsp;UND</td>
             </tr>
             <tr>
@@ -231,7 +230,7 @@
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">53</td>
             </tr>
             <tr>
@@ -241,7 +240,7 @@
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right"></td>
             </tr>        
             <tr class="site-foe">

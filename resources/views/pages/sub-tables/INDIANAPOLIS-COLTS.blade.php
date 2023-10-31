@@ -344,7 +344,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-4 • FAVS: 4-5 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-1 • FAVS: 4-4 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -357,23 +357,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 Dogs off DD Su Win</h6>
+                <h6>12-3 Away vs -500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off Div vs Foe off Loss</h6>
+                <h6>10-3 Away off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Away off Non Div</h6>
+                <h6>10-2 w/ rvg vs -500 Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-5 Ou Away Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-1 A off DD ATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

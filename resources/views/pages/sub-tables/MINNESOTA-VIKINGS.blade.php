@@ -340,7 +340,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 8-0 • FAVS: 8-5 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -353,23 +353,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-10 vs Foe off Win ( 11-1 Fav )</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>12-3 off BB Losses</h6>
+                <h6>7-1 off SuATS Loss vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-2 off Div vs Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-9 off Su Dog Win w/ rvg</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 -500 Dogs vs Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>22-4 Ou off Non Div</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>15-3 Ou -500 Home</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

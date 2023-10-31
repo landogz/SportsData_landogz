@@ -346,7 +346,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-3 • FAVS: 4-3 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 7-1 • AWAY: 3-4 • FAVS: 7-2 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -359,23 +359,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Home off DD Su Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-2 Favs vs Foe off Dog Role</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 HF's vs Foe w/ Rvng</h6>
-                <h6>( 2-0 )</h6>
+                <h6>10-2 w/ rvg vs +500 Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 off ATS Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-6 +500 A off Win vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 Ou Dogs aft Score 35 ></h6>
-                <h6>( 0-1 )</h6>
+                <h6>0-13 oU off DD ATS Win vs Ndiv</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

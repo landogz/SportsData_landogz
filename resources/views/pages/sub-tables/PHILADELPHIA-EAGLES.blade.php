@@ -337,7 +337,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-1 • AWAY: 4-7• FAVS: 7-4 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-6• FAVS: 4-5 • DOGS: 2-5</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -350,23 +350,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 HF's off Win</h6>
+                <h6>5-1 Favs vs +500 Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Home w/ Rvng</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-10 Away Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 500+ vs 500+ AFC</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-11 vs Foe off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 A vs Foe off SuATS Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>0-12 oU vs Foe off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

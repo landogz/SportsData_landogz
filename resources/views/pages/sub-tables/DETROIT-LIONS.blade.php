@@ -337,7 +337,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 6-5 • FAVS: 3-1 • DOGS: 5-10</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-3 • FAVS: 2-1 • DOGS: 9-3</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -350,23 +350,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 Dogs vs Foe off Dog Win</h6>
+                <h6>7-0 off Div vs -500 Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-8 +500 vs Non Div</h6>
-                <h6>( 2-1 )</h6>
+                <h6>7-1 Favorites</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 +500 w/ Rvng</h6>
-                <h6>( 1-1 )</h6>
+                <h6>8-2 Home vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 HF's off Su Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>13-4 vs -500 ( 6-1 vs Div )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

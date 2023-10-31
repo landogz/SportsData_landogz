@@ -32,7 +32,6 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>(LD)</th>
                 <th>OU RESULTS</th>
 
             </tr>
@@ -46,7 +45,7 @@
                 <td>56-7</td>
                 <td style="text-align: center;">-39</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">52'&emsp; OVR</td>
             </tr>
             <tr>
@@ -56,7 +55,7 @@
                 <td>24-34</td>
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">52'&emsp; OVR</td>
             </tr>            
             <tr>
@@ -66,7 +65,7 @@
                 <td>17-3</td>
                 <td style="text-align: center;">-34'</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">61&emsp; UND</td>
             </tr>            
             <tr>
@@ -76,7 +75,7 @@
                 <td>24-10</td>
                 <td style="text-align: center;">-7'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">57&emsp; Und</td>
             </tr>            
             <tr>
@@ -86,7 +85,7 @@
                 <td>40-17</td>
                 <td style="text-align: center;">16'</td>
                 <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">46&emsp; OVR</td>
             </tr>            
             <tr> 
@@ -96,7 +95,7 @@
                 <td></td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right"></td>
+
                 <td class="categories-border-right">54'</td>
             </tr>
             <tr class="site-foe">

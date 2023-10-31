@@ -176,7 +176,6 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>(LD)</th>
                 <th>OU RESULTS</th>
 
             </tr>
@@ -190,7 +189,7 @@
                 <td>45-7</td>
                 <td style="text-align: center;">NL</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">9</td>
+
                 <td class="categories-border-right"></td>
             </tr>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
             <tr>
@@ -200,7 +199,7 @@
                 <td>45-3</td>
                 <td style="text-align: center;">-42</td>
                 <td class="categories-border-right">HFT</td>
-                <td class="categories-border-right">26'</td>
+
                 <td class="categories-border-right">53&emsp;Und</td>
             </tr>
             <tr>
@@ -210,7 +209,7 @@
                 <td>25-14</td>
                 <td style="text-align: center;">-26</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">( 4' )</td>
+
                 <td class="categories-border-right">53&emsp;Und</td>
             </tr>
             <tr>
@@ -220,7 +219,7 @@
                 <td>49-21</td>
                 <td style="text-align: center;">-40</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">26</td>
+
                 <td class="categories-border-right">56'&emsp;Ovr</td>
             </tr>            
             <tr>
@@ -230,7 +229,7 @@
                 <td>27-20</td>
                 <td style="text-align: center;">-14'</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">20'</td>
+
                 <td class="categories-border-right">44'&emsp;Ovr</td>
             </tr>
             <tr>
@@ -240,7 +239,7 @@
                 <td>51-13</td>
                 <td style="text-align: center;">-14'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">9'</td>
+
                 <td class="categories-border-right">47'&emsp;Ovr</td>
             </tr>
             <tr>
@@ -250,7 +249,7 @@
                 <td></td>
                 <td style="text-align: center;">-32</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">(4')</td>
+
                 <td class="categories-border-right">56'</td>
             </tr>
             <tr>

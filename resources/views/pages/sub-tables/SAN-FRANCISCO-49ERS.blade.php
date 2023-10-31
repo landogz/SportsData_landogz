@@ -332,7 +332,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-7 • FAVS: 4-8 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-2 • FAVS: 6-4 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -345,23 +345,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 vs -500 Foe</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-10 Home off Loss</h6>
+                <h6>7-2 Dogs off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 Home Favorites</h6>
-                <h6>( 0-1 )</h6>
+                <h6>16-4 vs Foe off BB Wins</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-6 Ou vs Non Div ( 9-0 H )</h6>
-                <h6>( 1-2 )</h6>
+                <h6>6-14 vs Foe w/ rvg</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-12 oU off Ndiv L vs Foe off L</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

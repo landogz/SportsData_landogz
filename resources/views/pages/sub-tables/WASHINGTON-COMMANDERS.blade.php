@@ -338,7 +338,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q3 • ATS RESULTS GAMES 9-12  2019</h6>
-        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  5-4  • FAVS:  1-4  • DOGS:  6-7</h6>
+        <h6 class="fourteen-px">HOME:  5-1  • AWAY:  7-2  • FAVS:  3-1  • DOGS:  9-2</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -351,23 +351,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-15 off BB Losses</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-0 off Non Div Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 Home Favorites</h6>
-                <h6>( 0-1 )</h6>
+                <h6>10-1 vs Non Div Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 oU vs Non Div</h6>
-                <h6>( 1-1 )</h6>
+                <h6>7-1 Away Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-13 oU Away Games</h6>
-                <h6>( 0-2 )</h6>
+                <h6>7-0 w/ Revenge</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
