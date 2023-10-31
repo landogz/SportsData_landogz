@@ -339,7 +339,7 @@
 <!--### light-blue-yellow TABLE SOLID COLOR-->
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
-        <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">LA RAMS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 8-8 • DOGS: 1-2</h6>
     </div>
 
@@ -349,7 +349,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LA RAMS Q2 TENDENCIES</h6>
+                <h6>LA RAMS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

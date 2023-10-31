@@ -344,7 +344,7 @@
 <!--### golden-with-blue-green-black TABLE SOLID COLOR-->
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
-        <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">JAGUARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 5-7</h6>
     </div>
 
@@ -354,7 +354,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>JAGUARS Q2 TENDENCIES</h6>
+                <h6>JAGUARS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

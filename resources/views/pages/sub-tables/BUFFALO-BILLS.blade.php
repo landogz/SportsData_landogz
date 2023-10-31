@@ -339,7 +339,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-7 • FAVS: 3-13 • DOGS: 2-1</h6>
     </div>
 
@@ -349,7 +349,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BILLS Q2 TENDENCIES</h6>
+                <h6>BILLS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
