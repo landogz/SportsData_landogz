@@ -342,7 +342,7 @@
 <!--### dark-blue-light-red TABLE SOLID COLOR-->
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
-        <h6 class="fourteen-px">PATRIOTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">PATRIOTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-3 • FAVS: 7-6 • DOGS: 4-2</h6>
     </div>
 
@@ -352,7 +352,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PATRIOTS Q2 TENDENCIES</h6>
+                <h6>PATRIOTS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

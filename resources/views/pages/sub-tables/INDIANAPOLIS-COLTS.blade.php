@@ -343,7 +343,7 @@
 <!--### pure-slight-blue-with-slight-grey TABLE SOLID COLOR-->
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
-        <h6 class="fourteen-px">COLTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-4 • FAVS: 4-5 • DOGS: 6-3</h6>
     </div>
 
@@ -353,7 +353,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COLTS Q2 TENDENCIES</h6>
+                <h6>COLTS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

@@ -336,7 +336,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">TB BUCS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">TB BUCS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 2-9 • FAVS: 3-9 • DOGS: 2-5</h6>
     </div>
 
@@ -346,7 +346,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TB BUCS Q2 TENDENCIES</h6>
+                <h6>TB BUCS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

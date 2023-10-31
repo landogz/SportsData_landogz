@@ -339,7 +339,7 @@
 <!--### red-black TABLE SOLID COLOR-->
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">FALCONS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 1-7 • AWAY: 6-3 • FAVS: 2-7 • DOGS: 6-3</h6>
     </div>
 
@@ -349,7 +349,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>FALCONS Q2 TENDENCIES</h6>
+                <h6>FALCONS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

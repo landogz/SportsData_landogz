@@ -342,7 +342,7 @@
 <!--### crimson-yellow-crimson-red TABLE SOLID COLOR-->
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
-        <h6 class="fourteen-px">CHIEFS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">CHIEFS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-9 • AWAY: 6-1 • FAVS: 9-8 • DOGS: 0-2</h6>
     </div>
 
@@ -352,7 +352,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CHIEFS Q2 TENDENCIES</h6>
+                <h6>CHIEFS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

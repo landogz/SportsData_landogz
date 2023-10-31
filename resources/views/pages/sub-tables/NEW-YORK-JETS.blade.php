@@ -340,7 +340,7 @@
 <!--### medium-green TABLE SOLID COLOR-->
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
-        <h6 class="fourteen-px">NY JETS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">NY JETS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-6 • FAVS: 1-1 • DOGS: 6-10</h6>
     </div>
 
@@ -350,7 +350,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY JETS Q2 TENDENCIES</h6>
+                <h6>NY JETS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

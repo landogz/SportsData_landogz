@@ -337,7 +337,7 @@
 <!--### RED YELLOW TABLE SOLID COLOR-->
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
-        <h6 class="fourteen-px">COMMANDERS Q2 • ATS RESULTS GAMES 5-8  2019</h6>
+        <h6 class="fourteen-px">COMMANDERS Q3 • ATS RESULTS GAMES 9-12  2019</h6>
         <h6 class="fourteen-px">HOME:  3-7  • AWAY:  5-4  • FAVS:  1-4  • DOGS:  6-7</h6>
     </div>
 
@@ -347,7 +347,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COMMANDERS  Q2 TENDENCIES</h6>
+                <h6>COMMANDERS  Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

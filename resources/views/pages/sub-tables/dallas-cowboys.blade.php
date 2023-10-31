@@ -180,7 +180,7 @@
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">COWBOYS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-5 • FAVS: 8-5 • DOGS: 2-3</h6>
         
     </div>
@@ -191,7 +191,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COWBOYS Q2 TENDENCIES</h6>
+                <h6>COWBOYS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

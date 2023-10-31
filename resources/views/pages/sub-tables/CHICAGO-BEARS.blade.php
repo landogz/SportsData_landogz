@@ -341,7 +341,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 0-3 • DOGS: 8-8</h6>
     </div>
 
@@ -351,7 +351,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BEARS Q2 TENDENCIES</h6>
+                <h6>BEARS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

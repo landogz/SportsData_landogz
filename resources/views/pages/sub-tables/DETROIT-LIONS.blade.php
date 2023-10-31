@@ -336,7 +336,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">LIONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 2-6 • AWAY: 6-5 • FAVS: 3-1 • DOGS: 5-10</h6>
     </div>
 
@@ -346,7 +346,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LIONS Q2 TENDENCIES</h6>
+                <h6>LIONS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

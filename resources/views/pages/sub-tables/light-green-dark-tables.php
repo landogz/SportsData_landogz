@@ -321,7 +321,7 @@
         <!--### light-green-dark TABLE SOLID COLOR-->
         <div class="light-green-dark-blue-solid-table">
             <div class="border-light-green-dark-blue-solid-header">
-                <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+                <h6 class="fourteen-px">SEAHWAKS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
                 <h6 class="fourteen-px">HOME: 3-5 • AWAY: 7-2 • FAVS: 5-6 • DOGS: 5-1</h6>
             </div>
 
@@ -331,7 +331,7 @@
                 </div>
                 <div class="outline-tendencies-wrapper">
                     <div class="outline-tendencies">
-                        <h6>SEAHAWKS Q2 TENDENCIES</h6>
+                        <h6>SEAHAWKS Q3 TENDENCIES</h6>
                     </div>
 
                     <div class="tendecies-score-data-flex">

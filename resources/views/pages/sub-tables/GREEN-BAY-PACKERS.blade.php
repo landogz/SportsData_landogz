@@ -339,7 +339,7 @@
 <!--### green-yellow TABLE SOLID COLOR-->
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
-        <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">PACKERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 8-4 • FAVS: 0-8 • DOGS: 3-1</h6>
     </div>
 
@@ -349,7 +349,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PACKERS Q2 TENDENCIES</h6>
+                <h6>PACKERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

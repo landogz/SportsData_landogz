@@ -342,7 +342,7 @@
 <!--### blue-light-gray-with-darker TABLE SOLID COLOR-->
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
-        <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 6-5 • FAVS: 6-4 • DOGS: 6-2</h6>
     </div>
 
@@ -352,7 +352,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>RAIDERS Q2 TENDENCIES</h6>
+                <h6>RAIDERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
