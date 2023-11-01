@@ -270,103 +270,103 @@
                 <td class="first-column">vs Florida •*</td>
                 <td>10/28</td>
                 <td colspan="4"></td>                
-                <td colspan="2">5-1 ATS Game Eight</td>
+                <td colspan="2">5-1 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">MISSOURI •</td>
                 <td>11/4</td>
                 <td colspan="1"></td>
                 <td colspan="3">2-6 L8 / 1-4 L5H</td>                
-                <td colspan="2">4-1 ATS Game Nine</td>
+                <td colspan="2">4-1 ATS Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">OLE MISS •</td>
                 <td>11/11</td>
                 <td colspan="4"></td>                
-                <td colspan="2">4-1 ATS Game Ten</td>
+                <td colspan="2">4-1 ATS Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">at Tennessee •</td>
                 <td>11/18</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-0 L4 / 3-0 L3A</td>                
-                <td colspan="2">0-3 ATS Game Eleven</td>
+                <td colspan="2">0-3 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">at Georgia Tech</td>
                 <td>11/25</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-1 L5 / 5-0 L5A</td>                
-                <td colspan="2">4-1 ATS Game Twelve</td>
+                <td colspan="2">4-1 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>
             </tr>
         </tbody>
     </table>
-    <div class="tendencies-dark-light-green-wrapper">
+    <div class="tendencies-dark-light-green-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100">
-            <h6>KIBRY SMART BULLDOGS ATS RESULTS 2016</h6>
+            <h6 style="text-align:center;">KIBRY SMART BULLDOGS ATS RESULTS 2016</h6>
         </div>
     </div>
-
-    <div class="tendecies-dark-light-green-wrapper-table-between">
-        <div class="tendecies-dark-light-green-wrapper-table-between-border">
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Home</h6>
-                <h6>16-16</h6>
+    <div class="tendecies-blue-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">16-16</h6>
             </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Away</h6>
-                <h6>18-8</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">18-8</h6>
             </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Fav</h6>
-                <h6>37-25</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">37-25</h6>
             </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Dog</h6>
-                <h6>7-4</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">7-4</h6>
             </div>
-        </div>
-        <div class="tendecies-dark-light-green-wrapper-table-between-border">
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Off Win</h6>
-                <h6>33-23</h6>
-            </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Off Loss</h6>
-                <h6>7-5</h6>
-            </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>vs Conf</h6>
-                <h6>31-22</h6>
-            </div> 
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>Vs NConf</h6>
-                <h6>13-7</h6>
-            </div>
-        </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">33-23</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">7-5</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">31-22</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">13-7</h6>
+            </div>    
+        </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="">
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>7-0 RF w/ rvg</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>8-1 vs foe off SU dog Win</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>1-6 H off BB SUATS Wins</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-            <div class="tendecies-dark-light-green-wrapper-table-between-inside">
-                <h6>1-5 off DD SU Win vs < 500</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-        </div>
-    </div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">7-0 RF w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 1-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">8-1 vs foe off SU dog Win</h6>
+                <h6 style="margin-top:0px;">( 2-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">1-6 H off BB SUATS Wins</h6>
+                <h6 style="margin-top:0px;">( 0-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">1-5 off DD SU Win vs < 500</h6>
+                <h6 style="margin-top:0px;">( 1-1 )</h6>
+            </div> 
+        </div> 
+   </div>
+
 </div>
 
 <!--### GREEN GREEN TABLE SOLID COLOR-->
