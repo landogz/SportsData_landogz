@@ -250,44 +250,45 @@
                 <td class="first-column">at North Carolina •</td>
                 <td>10/21</td>
                 <td colspan="3">1-3 L4 / 1-4 L5A</td>
-                <td colspan="2">2-5 ATS Game Six</td>
+                <td colspan="2">2-5 ATS Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">CLEMSON •</td>
                 <td>10/28</td>
                 <td colspan="3">0-4 L4</td>
                 
-                <td colspan="2">1-7 ATS Game Seven</td>
+                <td colspan="2">1-7 ATS Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">VIRGINIA •</td>
                 <td>11/4</td>
                 <td colspan="3">0-3 L3 / 1-4 L5H</td>
-                <td colspan="2">3-1 ATS Game Eight</td>
+                <td colspan="2">3-1 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">at NC State •</td>
                 <td>11/11</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-5 oU Game Nine</td>
+                <td colspan="2">0-5 oU Game 9</td>
             </tr>
             <tr>
+                <td class="first-column">at Florida St •</td>
                 <td>11/18</td>
                 <td colspan="3">3-1 L4A</td>                
-                <td colspan="2">3-1 Ou Game Ten</td>
+                <td colspan="2">3-1 Ou Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">LOUISVILLE •</td>
                 <td>11/24</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">4-0 Ou Game Eleven</td>
+                <td colspan="2">4-0 Ou Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">at Boston College •</td>
                 <td>12/1</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game Twelve</td>
+                <td colspan="2">1-4 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
@@ -295,69 +296,68 @@
             </tr>
         </tbody>
     </table>
-        <div class="tendencies-orange-violet-wrapper">
-            <div class="outline-tendencies w-100">
-                <h6>MARIO CRISTOBAL HURRICANES ATS RESULTS 2019</h6>
-            </div>
+    <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100">
+            <h6 style="text-align:center;">MARIO CRISTOBAL HURRICANES ATS RESULTS 2019</h6>
         </div>
-
-        <div class="tendecies-orange-violet-wrapper-table-between">
-            <div class="tendecies-orange-violet-wrapper-table-between-border">
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Home</h6>
-                    <h6>20-17</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Away</h6>
-                    <h6>13-13</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Fav</h6>
-                    <h6>30-27</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Dog</h6>
-                    <h6>4-7</h6>
-                </div>
+    </div>
+    <div class="tendecies-blue-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Home</h6>
+                    <h6 style="margin-top:0px;">20-17</h6>
             </div>
-            <div class="tendecies-orange-violet-wrapper-table-between-border">
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Off Win</h6>
-                    <h6>25-23</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Off Loss</h6>
-                    <h6>5-9</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>vs Conf</h6>
-                    <h6>26-23</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>Vs NConf</h6>
-                    <h6>8-11</h6>
-                </div>
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Away</h6>
+                    <h6 style="margin-top:0px;">13-13</h6>
             </div>
-            <div class="vr-custom-for-table"></div>
-            <div class="">
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>1-5 vs foe off SU loss w/ rvg</h6>
-                    <h6>( 0-0 )</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>2-8 ø DD ATS L vs foe ø Win</h6>
-                    <h6>( 0-0 )</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>3-9 DD fav off DD SUATS W</h6>
-                    <h6>( 1-1 )</h6>
-                </div>
-                <div class="tendecies-orange-violet-wrapper-table-between-inside">
-                    <h6>2-7 off Loss vs 500 > foe</h6>
-                    <h6>( 0-0 )</h6>
-                </div>
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Fav</h6>
+                    <h6 style="margin-top:0px;">30-27</h6>
             </div>
-        </div>
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Dog</h6>
+                    <h6 style="margin-top:0px;">4-7</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Off Win</h6>
+                    <h6 style="margin-top:0px;">25-23</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Off Loss</h6>
+                    <h6 style="margin-top:0px;">5-9</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">vs Conf</h6>
+                    <h6 style="margin-top:0px;">26-23</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">Vs NConf</h6>
+                    <h6 style="margin-top:0px;">8-11</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">1-5 vs foe off SU loss w/ rvg</h6>
+                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">2-8 ø DD ATS L vs foe ø Win</h6>
+                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">3-9 DD fav off DD SUATS W</h6>
+                    <h6 style="margin-top:0px;">( 1-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                    <h6 style="margin-top:0px;">2-7 off Loss vs 500 > foe</h6>
+                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
  
 <!--### orange-violet TABLE SOLID COLOR-->

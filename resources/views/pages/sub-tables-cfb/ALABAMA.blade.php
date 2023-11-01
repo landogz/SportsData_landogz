@@ -109,47 +109,47 @@
                 <td class="first-column">at Texas A&M •</td>
                 <td>10/7</td>
                 <td colspan="3"></td>
-                <td colspan="3">7-1 SU Game Six</td>
+                <td colspan="3">7-1 SU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td>10/14</td>
                 <td colspan="3"></td>
-                <td colspan="3">8-2 ATS Game Seven</td>
+                <td colspan="3">8-2 ATS Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td >10/21</td>
                 <td colspan="1"></td>
                 <td colspan="2">5-2 L7</td>
-                <td colspan="3">6-0 ATS Game Eight</td>
+                <td colspan="3">6-0 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">LSU •</td>
                 <td>11/4</td>
                 <td colspan="1"></td>
                 <td colspan="2">1-3 L4 / 0-3 L3H</td>
-                <td colspan="3">1-3 ATS Game Nine</td>
+                <td colspan="3">1-3 ATS Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">at Kentucky •</td>
                 <td>11/11</td>   
                 <td colspan="3"></td>          
-                <td colspan="3">0-4 oU Game Ten</td>
+                <td colspan="3">0-4 oU Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">CHATTANOOGA</td>
                 <td>11/18</td>
                 <td colspan="1"></td>
                 <td colspan="2">0-4 L4</td>                
-                <td colspan="3">0-3 ATS Game Eleven</td>
+                <td colspan="3">0-3 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">at Auburn •</td>
                 <td>11/25</td>
                 <td colspan="1"></td>
                 <td colspan="2">0-3 L3A</td>                
-                <td colspan="3">1-3 ATS Game Twelve</td>
+                <td colspan="3">1-3 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>
@@ -157,69 +157,68 @@
             </tr>
         </tbody>
     </table>
-    <div class="tendencies-blue-wrapper">
+    <div class="tendencies-blue-wrapper" style="margin-top:10px;">
         <div class="outline-tendencies w-100">
-            <h6>ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2019</h6>
+            <h6 style="text-align:center;">ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2019</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-        <div class="tendecies-blue-wrapper-table-between-border">
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Home</h6>
-                <h6>18-9</h6>
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">18-9</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Away</h6>
-                <h6>9-12</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">9-12</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Fav</h6>
-                <h6>33-23</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">33-23</h6>
             </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Dog</h6>
-                <h6>0-0</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>
-        </div>
-
-        <div class="tendecies-blue-wrapper-table-between-border">
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Off Win</h6>
-                <h6>24-21</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Off Loss</h6>
-                <h6>4-2</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>vs Conf</h6>
-                <h6>22-19</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>Vs NConf</h6>
-                <h6>12-5</h6>
-            </div>
-        </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">24-21</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">4-2</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">22-19</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">12-5</h6>
+            </div>    
+        </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="">
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>6-1 vs Foe off DD Win vs Rvg</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>7-2 vs -500 w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>11-4 HF's vs Foe off Win</h6>
-                <h6>( 1-2 )</h6>
-            </div>
-            <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>1-6 RF's off Non Conf</h6>
-                <h6>( 1-2 )</h6>
-            </div>
-        </div>
-    </div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">6-1 vs Foe off DD Win vs Rvg</h6>
+                <h6 style="margin-top:0px;">( 1-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">7-2 vs -500 w/ Rvng</h6>
+                <h6 style="margin-top:0px;">( 0-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">11-4 HF's vs Foe off Win</h6>
+                <h6 style="margin-top:0px;">( 1-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">1-6 RF's off Non Conf</h6>
+                <h6 style="margin-top:0px;">( 1-2 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
 
 <!--### BLUE TABLE SOLID COLOR-->

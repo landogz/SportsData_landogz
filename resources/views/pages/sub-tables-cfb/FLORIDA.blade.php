@@ -258,104 +258,104 @@
                 <td class="first-column">DUKE •</td>
                 <td>10/21</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-4 oU Game Six</td>
+                <td colspan="2">0-4 oU Game 6</td>
             </tr>
             <tr>
                 <td class="first-column">at Wake Forest •</td>
                 <td>10/28</td>
                 <td colspan="3">0-3 L3 / 0-4 L4A</td>
-                <td colspan="2">1-3 ATS Game Seven</td>
+                <td colspan="2">1-3 ATS Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">at Pittsburgh •</td>
                 <td>11/4</td>                
-                <td colspan="2">7-2 Ou Game Eight</td>
+                <td colspan="2">7-2 Ou Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI FLA •</td>
                 <td>11/11</td>
                 <td colspan="3">1-3 L4H</td>
-                <td colspan="2">1-3 oU Game Nine</td>
+                <td colspan="2">1-3 oU Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">N ALABAMA</td>
                 <td>11/18</td>
-                <td colspan="2">3-0 ATS Game Ten</td>
+                <td colspan="2">3-0 ATS Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">at Florida</td>
                 <td>11/25</td>
                 <td colspan="3">1-3 L4 / 4-1 L5</td>
-                <td colspan="2">5-1 ATS Game</td>
+                <td colspan="2">5-1 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
             </tr>
         </tbody>
     </table>
-    <div class="tendencies-red-wrapper">
+   
+    <div class="tendencies-red-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100">
-            <h6>MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
+            <h6 style="text-align:center;">MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
         </div>
     </div>
-
-    <div class="tendecies-red-wrapper-table-between">
-        <div class="tendecies-red-wrapper-table-between-border">
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Home</h6>
-                <h6>10-7</h6>
+    <div class="tendecies-blue-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">10-7</h6>
             </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Away</h6>
-                <h6>8-2</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">8-2</h6>
             </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Fav</h6>
-                <h6>18-11</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">18-11</h6>
             </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Dog</h6>
-                <h6>1-2</h6>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">1-2</h6>
             </div>
-        </div>
-        <div class="tendecies-red-wrapper-table-between-border">
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Off Win</h6>
-                <h6>18-11</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Off Loss</h6>
-                <h6>0-1</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>vs Conf</h6>
-                <h6>15-8</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>Vs NConf</h6>
-                <h6>4-5</h6>
-            </div>
-        </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">18-11</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">0-1</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">15-8</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">4-5</h6>
+            </div>    
+        </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="">
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>8-2 away off SU Win</h6>
-                <h6>( 2-1 )</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>7-1 vs foe score 35 > w/ rvg</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>6-1 off DD win vs < 500 foe</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-            <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>9-0 OU vs < 500 foe</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-        </div>
-    </div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">8-2 away off SU Win</h6>
+                <h6 style="margin-top:0px;">( 2-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">7-1 vs foe score 35 > w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 2-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">6-1 off DD win vs < 500 foe</h6>
+                <h6 style="margin-top:0px;">( 2-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">9-0 OU vs < 500 foe</h6>
+                <h6 style="margin-top:0px;">( 2-0 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
 
 <!--### RED BLUE TABLE SOLID COLOR-->

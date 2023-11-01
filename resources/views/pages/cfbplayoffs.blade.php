@@ -200,6 +200,25 @@
          .bulk-various-color-table-wrapper table tr .first-column {
             color: white !important;
         }
+        
+        .blue-table {
+            grid-area: 2;
+        }
+        .red-table {
+            grid-area: 4;
+        }
+        .dark-light-green-table{
+            grid-area: 6;
+        }
+        .red-yellow-table {
+            grid-area: 8;
+        }
+        .orange-violet-table {
+            grid-area: 10;
+        }
+        .sky-blue-table {
+            grid-area: 12;
+        }
     }
     .categories-border-right{
         border-right: 1px solid black !important;
@@ -241,84 +260,13 @@
             @include('pages.sub-title-division.one-every-division')
         </div> -->
 
-        <!--BLUE TABLE COLOR-->
         @include('pages.sub-tables-cfb.ALABAMA')
-
-        <!--RED BLUE TABLE COLOR-->
         @include('pages.sub-tables-cfb.FLORIDA')
-
-        
-        <!--GREEN GREEN TABLE COLOR-->
         @include('pages.sub-tables-cfb.GEORGIA')
-
-        <!--RED YELLOW TABLE COLOR-->
         @include('pages.sub-tables-cfb.MICHIGAN')
-
-         <!--#####################################################################-->
-         <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division.two-every-division')
-         </div> -->
-
-        
-        <!--orange-violet TABLE COLOR-->
         @include('pages.sub-tables-cfb.MIAMI')
-                   
-        <!--sky-blue TABLE COLOR-->
         @include('pages.sub-tables-cfb.OLE-MISS')
 
-        <!--green-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.NORTH-CAROLINA')
-
-        <!--purple-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.OHIO-STATE')
-
-         <!--#####################################################################-->
-         <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division.three-every-division')
-         </div> -->
-
-        <!--red-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.NOTRE-DAME')
-        
-        <!--sky-blue-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.OKLAHOMA')
-
-        <!--gold-black TABLE COLOR-->
-        @include('pages.sub-tables-cfb.OREGON')
-
-        <!--red-brown TABLE COLOR-->
-        @include('pages.sub-tables-cfb.PENN-ST')
-
-        <!--#####################################################################-->
-         <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division.four-every-division')
-         </div> -->
-
-        <!--light-gold-red TABLE COLOR-->
-        @include('pages.sub-tables-cfb.OREGON-ST')
-
-        <!--light-blue-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.SOUTHERN-CAL')
-
-        <!--dark-red-light-brown TABLE COLOR-->
-        @include('pages.sub-tables-cfb.LINCOLN-RILEY')
-
-        <!--light-green-dark-blue TABLE COLOR-->
-        @include('pages.sub-tables-cfb.TEXAS')
-
-        <!--#####################################################################-->
-         <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division.four-every-division')
-         </div> -->
-
-        <!--light-gold-red TABLE COLOR-->
-        @include('pages.sub-tables-cfb.WASHINGTON')
-
-        <!--light-blue-yellow TABLE COLOR-->
-        @include('pages.sub-tables-cfb.UTAH')
-
-        <!--dark-red-light-brown TABLE COLOR-->
-        @include('pages.sub-tables-cfb.WASHINGTON-ST')
 
     </div>
 
