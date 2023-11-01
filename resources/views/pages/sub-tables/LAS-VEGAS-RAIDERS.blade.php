@@ -358,8 +358,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-13 off BB Losses vs Div</h6>
-                <h6>( 1-2 )</h6>
+                <h6>10-3 off BB Losses vs Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

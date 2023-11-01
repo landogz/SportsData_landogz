@@ -369,7 +369,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 +500 A off Win vs Foe off Loss</h6>
+                <h6>1-6 +500 A off Win vs Foe off L</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

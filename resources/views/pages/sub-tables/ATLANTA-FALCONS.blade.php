@@ -368,7 +368,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-13 Dogs vs +500 off Win</h6>
+                <h6>3-13 Dogs vs +500 off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
