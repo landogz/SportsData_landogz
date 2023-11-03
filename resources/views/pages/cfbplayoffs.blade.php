@@ -317,9 +317,6 @@
 
 
     </div>
-
-    <!--SPORTS DATA SCHEDULE TABLES-->
-    <!-- @include('pages.sub-sportsdata-schedule.sportsdata-schedule') -->
 </div>
 
 @endsection
