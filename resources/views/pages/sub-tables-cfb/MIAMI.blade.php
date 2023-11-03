@@ -215,7 +215,7 @@
                 <td class="categories-border-right">46'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">at Temple</td>
+                <td class="first-column">@Temple</td>
                 <td class="categories-border-right" >9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-7</td>
@@ -248,7 +248,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">at North Carolina •</td>
+                <td class="first-column">@North Carolina •</td>
                 <td>10/21</td>
                 <td colspan="3">1-3 L4 / 1-4 L5A</td>
                 <td colspan="2">2-5 ATS Game 6</td>
@@ -267,13 +267,13 @@
                 <td colspan="2">3-1 ATS Game 8</td>
             </tr>
             <tr>
-                <td class="first-column">at NC State •</td>
+                <td class="first-column">@NC State •</td>
                 <td>11/11</td>
                 <td colspan="3"></td>
                 <td colspan="2">0-5 oU Game 9</td>
             </tr>
             <tr>
-                <td class="first-column">at Florida St •</td>
+                <td class="first-column">@Florida St •</td>
                 <td>11/18</td>
                 <td colspan="3">3-1 L4A</td>                
                 <td colspan="2">3-1 Ou Game 10</td>
@@ -286,7 +286,7 @@
                 <td colspan="2">4-0 Ou Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Boston College •</td>
+                <td class="first-column">@Boston College •</td>
                 <td>12/1</td>
                 <td colspan="3"></td>
                 <td colspan="2">1-4 oU Game 12</td>

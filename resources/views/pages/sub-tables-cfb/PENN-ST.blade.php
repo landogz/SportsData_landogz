@@ -156,7 +156,7 @@
 
         <div>
             <h6>PENN ST NITTANY LIONS</h6>
-            <small>2022 • 8-9 | 1st • 2023 Win Total: 6.5</small>
+            <small>BIG 10 • CFP RANK #3</small>
         </div>
 
         <div>
@@ -182,73 +182,58 @@
 
         <tbody>
             <tr>
-                <td class="first-column">@Minnesota</td>
-                <td class="categories-border-right">9/10</td>
+                <td class="first-column">WEST VIRGINIA</td>
+                <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-17</td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">45'&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">CHICAGO</td>
-                <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right"  style="text-align: center !important;">W</td>
-                <td>27-17</td>
-                <td style="text-align: center;">-2'</td>
+                <td>38-15</td>
+                <td style="text-align: center;">-21</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">41'&emsp;Ovr</td>
+                <td class="categories-border-right">48&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">PHILADELPHIA M</td>
-                <td class="categories-border-right">9/25</td>
-                <td class="categories-border-right"  style="text-align: center !important;">L</td>
-                <td>11-25</td>
-                <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">44&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">@New Orleans •</td>
-                <td class="categories-border-right" >10/1</td>
+                <td class="first-column">DELAWARE</td>
+                <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
-                <td>26-9</td>
-                <td style="text-align: center;">&nbsp;4'</td>
-                <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">41&emsp;Und</td>
+                <td>63-7</td>
+                <td style="text-align: center;">NL</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">NL</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Illinois •</td>
+                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>30-13</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">47&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">IOWA •</td>
+                <td class="categories-border-right" >9/23</td>
+                <td class="categories-border-right"  style="text-align: center !important;">W</td>
+                <td>31-0</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">38&emsp;Und</td>
             </tr>            
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">10/8</td>
+                <td class="first-column">at Northwestern •</td>
+                <td class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-13</td>
+                <td style="text-align: center;">-26'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">47'&emsp;Ovr</td>
+            </tr>            
+            <tr>
+                <td class="first-column">UMASS</td>
+                <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
-            </tr>            
-            <tr>
-                <td class="first-column">DETROIT</td>
-                <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>6-20</td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">43'&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">ATLANTA •</td>
-                <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>13-16</td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">37&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">Buffalo T</td>
-                <td>10/26</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
@@ -258,62 +243,61 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">Buffalo T</td>
-                <td>10/26</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="first-column">UMASS</td>
+                <td>10/14</td>
+                <td colspan="3"></td>                
+                <td colspan="2">5-2 ATS Game 6</td>
             </tr>
             <tr>
-                <td class="first-column">@Houston</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
+                <td class="first-column">at Ohio St •</td>
+                <td>10/21</td>
+                <td colspan="3">6-1 L7 / 3-0 L3A</td>
                 
-                <td colspan="2">0-8 ATS Game 8</td>
+                <td colspan="2">6-1 SU Game 7</td>
             </tr>
             <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 9</td>
+                <td class="first-column">INDIANA •</td>
+                <td>10/28</td>
+                <td colspan="3">3-1 L4H</td>
+                <td colspan="2">7-0 ATS Game 8</td>
             </tr>
             <tr>
-                <td class="first-column">@San Francisco</td>
-                <td>11/19</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-5 oU Game 10</td>
+                <td class="first-column">at Maryland •</td>
+                <td>11/4</td>
+                <td colspan="3">6-1 L7 / 3-0 L3A</td>
+                <td colspan="2">5-1 Ou ATS Game 9</td>
             </tr>
             <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>11/26</td>
-                <td colspan="2"></td>
+                <td class="first-column">MICHIGAN •</td>
+                <td>11/11</td>
+                <td colspan="3">1-4 L5 / 1-3 L4H</td>
                 
-                <td colspan="2"></td>
+                <td colspan="2">1-4 oU Game 10</td>
             </tr>
             <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td>12/3</td>
-                <td colspan="3">5-1 L6</td>
+                <td class="first-column">RUTGERS •</td>
+                <td>11/18</td>
+                <td colspan="3">3-0 L3</td>
                 
-                <td colspan="2">1-9 oU Game 11</td>
+                <td colspan="2">3-0 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">@Atlanta •</td>
-                <td>12/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="first-column">at Michigan St •</td>
+                <td>11/24</td>
+                <td colspan="3"></td>
+                <td colspan="2">1-3 ATS Game Twelve</td>
             </tr>
             <tr>
-                <td class="first-column">Green Bay</td>
-                <td>12/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="first-column">BIG10 Championship</td>
+                <td>12/1</td>
+
             </tr>
 
         </tbody>
     </table>
      <div class="tendencies-red-brown-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">JAMES FRANKLIN LIONS ATS RESULTS 2019</h6>
         </div>
     </div>
     <div class="tendecies-red-brown-wrapper-table-between">
@@ -378,7 +362,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">TB BUCS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 1-9 • FAVS: 3-9 • DOGS: 1-5</h6>
     </div>
 
@@ -388,7 +372,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TB BUCS Q2 TENDENCIES</h6>
+                <h6>NITTANY LIONS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -415,7 +399,7 @@
 
     <div class="tendencies-red-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TB BUCS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>LIONS ATS RESULTS VS BIG10 FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -479,7 +463,7 @@
     </div>
 
     <div class="border-red-brown-solid-header">
-        <h6>TB BUCS DIVISION DATA SINCE 2019</h6>
+        <h6>LIONS COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
         
 
         <div class="border-red-brown-solid-header-between mt-2">
