@@ -2,7 +2,7 @@
     .border-light-gold-red-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #F5BC36;
+        border: 1px solid black;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -10,12 +10,13 @@
 
     .border-light-gold-red-outline-header h6 { 
         font-size: 10px;
-        color: #B21E3D;
+        color: #F15D22;
         font-weight: 800;
     }
 
     .border-light-gold-red-outline-header small { 
         font-size: 80% !important;
+        color: #F15D22;
     }
 
     .light-gold-red-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .light-gold-red-table thead tr { 
-        background-color: #D3DAE4;
+        background-color: black;
         border-bottom: 1px solid #000;
-        color: #000;
+        color: white;
     }
     .light-gold-red-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #B21E3D;
+        background-color: #F15D22;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-light-gold-red-solid-header { 
-        background-color: #B21E3D;
+        background-color: #F15D22;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -75,7 +76,7 @@
 
     .tendencies-light-gold-red-wrapper .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #F5BC36;
+        border: 2px solid black;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-light-gold-red-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #000;
+        color: #F15D22;
         font-weight: 800;
     }
 
@@ -157,7 +158,7 @@
         </div>
 
         <div>
-            <h6>ARIZONA CARDINALS • NFC WEST</h6>
+            <h6>OREGON ST BEAVERS</h6>
             <small>2022 • 4-13 | 4th • 2023 Win Total: 5.5</small>
         </div>
 
@@ -252,7 +253,7 @@
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
-            <tr style="background-color: #D3DAE4;">
+            <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
@@ -298,39 +299,72 @@
                 
                 <td colspan="2">1-4 ATS Game 13</td>
             </tr>
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 Ou Game 14</td>
-            </tr>
-            <tr>
-                <td class="first-column">SAN FRANCISCO•</td>
-                <td>12/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Chicago</td>
-                <td>12/24</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="2">0-6 oU Game 15</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Philadelphia</td>
-                <td>12/31</td>
-                <td colspan="2">5-1 L6</td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">SEATTLE •</td>
-                <td>1/7</td>
-                <td colspan="3">^0-3 L3 / 1-7 H</td>
-                <td colspan="2">0-2 ATS Game 17</td>
-            </tr>
 
         </tbody>
     </table>
+
+    <div class="tendencies-light-gold-red-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+        </div>
+    </div>
+    <div class="tendecies-light-gold-red-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">3-4</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">6-5</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">6-10</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">4-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-1 vs foe ø BB SU Wins</h6>
+                <h6 style="margin-top:0px;">( 3-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-2 vs foe off DD SU Win</h6>
+                <h6 style="margin-top:0px;">( 4-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-7 w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 2-3 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-6 home vs SEC foe</h6>
+                <h6 style="margin-top:0px;">( 2-2 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
 
 <!--### light-gold-red TABLE SOLID COLOR-->

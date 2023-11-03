@@ -248,7 +248,7 @@
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td class="categories-border-right">10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>13-10</td>
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">RFT</td>
@@ -256,9 +256,12 @@
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS M</td>
-                <td>11/6</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/6</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">40</td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>

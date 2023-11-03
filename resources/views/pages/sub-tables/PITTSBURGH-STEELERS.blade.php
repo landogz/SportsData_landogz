@@ -257,7 +257,16 @@
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE T</td>
-                <td>11/2</td>
+                <td class="categories-border-right">11/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-16</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">37&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">GREEN BAY</td>
+                <td>11/12</td>
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
@@ -267,15 +276,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="2">GAME NO. MRT</td>
-            </tr>
-
-            <tr>
-                <td class="first-column">TENNESSEE T</td>
-                <td>11/2</td>
-                <td colspan="3">3-0 L3</td>
-                
-                <td colspan="2"></td>
-
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
@@ -344,7 +344,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-3 • FAVS: 2-4 • DOGS: 9-3</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-3 • FAVS: 3-4 • DOGS: 9-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -357,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 +500 vs AFC Foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>11-1 +500 vs AFC Foes</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -367,8 +367,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 vs Foe w/ Rvng </h6>
-                <h6>( 1-1 )</h6>
+                <h6>13-4 vs Foe w/ Rvng </h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -388,11 +388,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-14</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -400,7 +400,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-11</h6>
+                <h6>16-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -430,7 +430,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>6-5</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>

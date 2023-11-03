@@ -257,9 +257,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Baltimore</td>
-                <td>11/5</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/5</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">6</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">44</td>
             </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>

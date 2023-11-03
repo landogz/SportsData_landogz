@@ -257,9 +257,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Cleveland</td>
-                <td>11/5</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/5</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">8</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">37</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>

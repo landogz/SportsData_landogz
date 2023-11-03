@@ -219,6 +219,42 @@
         .sky-blue-table {
             grid-area: 12;
         }
+        .green-yellow-table{
+            grid-area: 14;
+        }
+        .purple-yellow-table{
+            grid-area: 16;
+        }
+        .red-black-table{
+            grid-area: 18;
+        }
+        .sky-blue-black-table{
+            grid-area: 20;
+        }
+        .gold-black-table{
+            grid-area: 22;
+        }
+        .red-brown-table{
+            grid-area: 24;
+        }
+        .light-gold-red-table{
+            grid-area: 26;
+        }
+        .light-blue-yellow-table{
+            grid-area: 28;
+        }
+        .dark-red-light-brown-table{
+            grid-area: 30;
+        }
+        .light-green-dark-blue-table{
+            grid-area: 32;
+        }
+        .light-red-light-blue-table{
+            grid-area: 34;
+        }
+        .light-blue-orange-blue-green-table{
+            grid-area: 36;
+        }
     }
     .categories-border-right{
         border-right: 1px solid black !important;
@@ -266,12 +302,24 @@
         @include('pages.sub-tables-cfb.MICHIGAN')
         @include('pages.sub-tables-cfb.MIAMI')
         @include('pages.sub-tables-cfb.OLE-MISS')
+        @include('pages.sub-tables-cfb.NORTH-CAROLINA')
+        @include('pages.sub-tables-cfb.OHIO-STATE')
+        @include('pages.sub-tables-cfb.NOTRE-DAME')
+        @include('pages.sub-tables-cfb.OKLAHOMA')
+        @include('pages.sub-tables-cfb.OREGON')
+        @include('pages.sub-tables-cfb.PENN-ST')
+        @include('pages.sub-tables-cfb.OREGON-ST')
+        @include('pages.sub-tables-cfb.SOUTHERN-CAL')
+        @include('pages.sub-tables-cfb.TEXAS')        
+        @include('pages.sub-tables-cfb.WASHINGTON')
+        @include('pages.sub-tables-cfb.UTAH')
+        @include('pages.sub-tables-cfb.WASHINGTON-ST')
 
 
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
-    @include('pages.sub-sportsdata-schedule.sportsdata-schedule')
+    <!-- @include('pages.sub-sportsdata-schedule.sportsdata-schedule') -->
 </div>
 
 @endsection

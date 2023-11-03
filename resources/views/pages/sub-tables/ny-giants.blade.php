@@ -249,7 +249,7 @@
             <tr>
                 <td class="first-column">NY JETS</td>
                 <td class="categories-border-right" >10/29</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
                 <td>10-13</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDT</td>
@@ -258,8 +258,11 @@
             <tr>
                 <td class="first-column">@Las Vegas</td>
                 <td>11/5</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">37'</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>

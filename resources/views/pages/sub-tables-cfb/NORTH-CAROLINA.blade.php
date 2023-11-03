@@ -2,7 +2,7 @@
     .border-green-yellow-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #FFECBC;
+        border: 1px solid #6F1931;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -10,12 +10,13 @@
 
     .border-green-yellow-outline-header h6 { 
         font-size: 10px;
-        color: #005F40;
+        color: #5AA3D2;
         font-weight: 800;
     }
 
     .border-green-yellow-outline-header small { 
         font-size: 80% !important;
+        color: #5AA3D2;
     }
 
     .green-yellow-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .green-yellow-table thead tr { 
-        background-color: #FFECBC;
+        background-color: white;
         border-bottom: 1px solid #AFBFCE;
-        color: #005F40;
+        color: #5AA3D2;
 }
     .green-yellow-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #005F40;
+        background-color: #5AA3D2;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-green-yellow-solid-header { 
-        background-color: #005F40;
+        background-color: #5AA3D2;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -74,8 +75,8 @@
     }
 
     .tendencies-green-yellow-wrapper .outline-tendencies {
-        background-color: #D3DAE4;
-        border: 2px solid #FFECBC;
+        background-color: white;
+        border: 2px solid #6F1931;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-green-yellow-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #005F40;
+        color: #5AA3D2;
         font-weight: 800;
     }
 
@@ -156,7 +157,7 @@
         </div>
 
         <div>
-            <h6>GREEN BAY PACKERS • NFC NORTH</h6>
+            <h6>NORTH CAROLINA TAR HEELS</h6>
             <small>2022 • 8-9 | 3rd • 2023 Win Total: 7.5</small>
         </div>
 
@@ -228,15 +229,6 @@
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
-            </tr>
-            <tr>
                 <td class="first-column">@Denver</td>
                 <td class="categories-border-right">10/22</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
@@ -245,13 +237,7 @@
                 <td class="categories-border-right">RFL</td>
                 <td class="categories-border-right">44&emsp;Und</td>
             </tr>
-            <tr>
-                <td class="first-column">MINNESOTA •</td>
-                <td>10/29</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr style="background-color: #FFECBC;color: #005F40;">
+            <tr style="background-color: #5AA3D2;color: white;">
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
@@ -303,33 +289,71 @@
                 <td colspan="2"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">TAMPA BAY</td>
-                <td>12/17</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 14</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Carolina</td>
-                <td>12/24</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="2">4-1 ATS Game 15</td>
-            </tr>
-            <tr>
-                <td class="first-column">Minnesota •</td>
-                <td>12/31</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">CHICAGO •</td>
-                <td>1/7</td>
-                <td colspan="3">^8-0 L8 / 7-3 H</td>
-                <td colspan="2">0-2 ATS Game 17</td>
-            </tr>
 
         </tbody>
     </table>
+    <div class="tendencies-green-yellow-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+        </div>
+    </div>
+    <div class="tendecies-green-yellow-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">3-4</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">6-5</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">6-10</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">4-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-1 vs foe ø BB SU Wins</h6>
+                <h6 style="margin-top:0px;">( 3-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-2 vs foe off DD SU Win</h6>
+                <h6 style="margin-top:0px;">( 4-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-7 w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 2-3 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-6 home vs SEC foe</h6>
+                <h6 style="margin-top:0px;">( 2-2 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
 
 <!--### green-yellow TABLE SOLID COLOR-->

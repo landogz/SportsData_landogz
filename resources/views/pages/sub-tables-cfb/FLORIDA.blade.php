@@ -10,12 +10,13 @@
 
     .border-red-outline-header h6 { 
         font-size: 10px;
-        color: #B21E3D;
+        color: #6F1931;
         font-weight: 800;
     }
 
     .border-red-outline-header small { 
         font-size: 110% !important;
+        color : #6F1931;
     }
 
     .red-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .red-table thead tr,.site-foe { 
-        background-color: #1B3A6A;
-        border-bottom: 1px solid #AFBFCE;
+        background-color: #DCC699;
+        border-bottom: 1px solid #DCC699;
         color: white;
     }
     .red-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #B21E3D;
+        background-color: #6F1931;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-red-solid-header { 
-        background-color: #B21E3D;
+        background-color: #6F1931;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -74,8 +75,8 @@
     }
 
     .tendencies-red-wrapper .outline-tendencies {
-        background-color: #D3DAE4;
-        border: 1px solid #B21E3D;
+        background-color: white;
+        border: 1px solid #6F1931;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-red-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #B21E3D;
+        color: #DCC699;
         font-weight: 800;
     }
 
@@ -243,7 +244,7 @@
 
                 <td class="categories-border-right"></td>
             </tr>        
-            <tr class="site-foe">
+            <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
@@ -295,8 +296,8 @@
     </table>
    
     <div class="tendencies-red-wrapper"  style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
-            <h6 style="text-align:center;">MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;color:#6F1931">MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -360,7 +361,7 @@
 
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
-    <div class="border-blue-solid-header">
+    <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q3 • ATS RESULTS GAMES 7-9 2019</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 1-3 • FAVS: 5-2 • DOGS: 0-5 </h6>
     </div>
@@ -461,7 +462,7 @@
         </div>
     </div>
 
-    <div class="border-blue-solid-header">
+    <div class="border-red-solid-header">
         <h6>SEMINOLES VS CFP TOP 16 SINCE 2014</h6>
         
 

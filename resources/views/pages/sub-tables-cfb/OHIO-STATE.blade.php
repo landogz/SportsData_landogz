@@ -2,7 +2,7 @@
     .border-purple-yellow-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #F6AF25;
+        border: 1px solid #8AA1B8;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -10,12 +10,13 @@
 
     .border-purple-yellow-outline-header h6 { 
         font-size: 10px;
-        color: #3F2876;
+        color: #CD1446;
         font-weight: 800;
     }
 
     .border-purple-yellow-outline-header small { 
         font-size: 80% !important;
+        color: #CD1446;
     }
 
     .purple-yellow-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .purple-yellow-table thead tr { 
-        background-color: #F6AF25;
+        background-color: #D3DAE4;
         border-bottom: 1px solid #AFBFCE;
-        color: #fff;
+        color: black;
     }
     .purple-yellow-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #3F2876;
+        background-color: #CD1446;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-purple-yellow-solid-header { 
-        background-color: #3F2876;
+        background-color: #CD1446;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -75,7 +76,7 @@
 
     .tendencies-purple-yellow-wrapper .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #F6AF25;
+        border: 2px solid #8AA1B8;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-purple-yellow-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #3F2876;
+        color: #CD1446;
         font-weight: 800;
     }
 
@@ -157,7 +158,7 @@
         </div>
 
         <div>
-            <h6>MINNESOTA VIKINGS • NFC NORTH</h6>
+            <h6>OHIO STATE BUCKEYES</h6>
             <small>2022 • 13-4 | 1st • 2023 Win Total: 8.5</small>
         </div>
 
@@ -253,43 +254,47 @@
                 
                 <td colspan="2"></td>
             </tr>
-            <tr style="background-color: #F6AF25;color: #fff;">
-                <td class="first-column"></td>
+            <tr style="background-color: #CD1446;color: white;">
+            <td class="first-column"></td>
                 <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
-                
-                <td colspan="2">GAME NO. MRT</td>
+                <td>0WL</td>
+                <td colspan="2">ATS SERIES</td>
+                <td colspan="3">GAME NO. MRT</td>
+            
             </tr>
             <tr>
                 <td class="first-column">@Green Bay •</td>
                 <td>10/29</td>
-                <td colspan="2"></td>
-                
+                <td colspan="2"></td>                
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">Atlanta</td>
                 <td>11/5</td>
-                <td colspan="3">4-1 L5</td>
+                <td></td>
+                <td colspan="2">4-1 L5</td>
                 
                 <td colspan="2">5-1 ATS Game 9</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS</td>
                 <td>11/12</td>
-                <td colspan="3">1-3 L4</td>
+                <td></td>
+                <td colspan="2">1-3 L4</td>
                 <td colspan="2">4-1 Ou Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">@Denver</td>
                 <td>11/19</td>
-                <td colspan="3"></td>
+                <td></td>
+                <td colspan="2"></td>
                 <td colspan="2">5-1 Ou Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">CHICAGO • M</td>
                 <td>11/27</td>
-                <td colspan="3">^3-1 L4</td>                
+                <td></td>
+                <td colspan="2">^3-1 L4</td>                
                 <td colspan="2">1-4 ATS Game 12</td>
             </tr>
             <tr>
@@ -305,33 +310,71 @@
                 <td colspan="2"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">@Cincinnati S</td>
-                <td>12/16</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 Ou Game 14</td>
-            </tr>
-            <tr>
-                <td class="first-column">DETROIT •</td>
-                <td>12/24</td>
-                <td colspan="3">0-5 L5</td>
-                <td colspan="2">0-4 ATS Game 15</td>
-            </tr>
-            <tr>
-                <td class="first-column">GREEN BAY •</td>
-                <td>12/31</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 16</td>
-            </tr>
-            <tr>
-                <td class="first-column">Detroit •</td>
-                <td>1/7</td>
-                <td colspan="3">^0-5 L5</td>
-                <td colspan="2">2-0 ATS Game 17</td>
-            </tr>
 
         </tbody>
     </table>
+    <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+        </div>
+    </div>
+    <div class="tendecies-purple-yellow-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">3-4</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">6-5</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">6-10</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">4-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-1 vs foe ø BB SU Wins</h6>
+                <h6 style="margin-top:0px;">( 3-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-2 vs foe off DD SU Win</h6>
+                <h6 style="margin-top:0px;">( 4-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-7 w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 2-3 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-6 home vs SEC foe</h6>
+                <h6 style="margin-top:0px;">( 2-2 )</h6>
+            </div> 
+        </div> 
+   </div>
 </div>
 
 <!--### purple-yellow TABLE SOLID COLOR-->
@@ -437,7 +480,7 @@
         </div>
     </div>
 
-    <div class="border-purple-yellow-solid-header">
+    <div class="border-purple-yellow-solid-header" style="background-color:#8AA1B8;">
         <h6>VIKINGS DIVISION DATA SINCE 2019</h6>
         
 
