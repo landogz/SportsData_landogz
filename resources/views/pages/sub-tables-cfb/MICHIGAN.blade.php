@@ -2,19 +2,20 @@
     .border-red-yellow-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #913A3E;
+        border: 1px solid #002E5E;
         border-radius: 15px;
         padding: 0px 8px;
     }
 
     .border-red-yellow-outline-header h6 { 
         font-size: 10px;
-        color: #913A3E;
+        color: #002E5E;
         font-weight: 800;
     }
 
     .border-red-yellow-outline-header small { 
         font-size: 110% !important;
+        color: #002E5E;
     }
 
     .red-yellow-table th{ 
@@ -28,13 +29,13 @@
     }
 
     .red-yellow-table thead tr { 
-        background-color: #913A3E;
-        border-bottom: 1px solid #AFBFCE;
+        background-color: #FFCF01;
+        border-bottom: 1px solid #FFCF01;
         color: white;
     }
     .red-yellow-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #F5BC36;
+        background-color: #002E5E;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -52,7 +53,7 @@
     }
 
     .border-red-yellow-solid-header { 
-        background-color: #913A3E;
+        background-color: #002E5E;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -74,7 +75,7 @@
 
     .tendencies-red-yellow-wrapper .outline-tendencies {
         background-color: white;
-        border: 1px solid #F5BC36;
+        border: 1px solid #FFCF01;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -82,7 +83,7 @@
     .tendencies-red-yellow-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #913A3E;
+        color: #002E5E;
         font-weight: 800;
     }
 
@@ -242,7 +243,7 @@
 
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
-            <tr style="background-color: #913A3E;color: white;">
+            <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
@@ -301,7 +302,7 @@
         </tbody>
     </table>
     <div class="tendencies-red-yellow-wrapper"  style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">WOLVERINES ATS RESULTS VS BIG10 FOES SINCE 2016</h6>
         </div>
     </div>

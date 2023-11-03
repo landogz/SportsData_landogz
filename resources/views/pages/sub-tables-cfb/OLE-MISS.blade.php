@@ -2,7 +2,7 @@
     .border-sky-blue-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #075C90;
+        border: 1px solid #1B2B4C;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -10,12 +10,13 @@
 
     .border-sky-blue-outline-header h6 { 
         font-size: 10px;
-        color: #075C90;
+        color: #1B2B4C;
         font-weight: 800;
     }
 
     .border-sky-blue-outline-header small { 
         font-size: 80% !important;
+        color: #1B2B4C;
     }
 
     .sky-blue-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .sky-blue-table thead tr { 
-        background-color: #D3DAE4;
+        background-color: #C7302F;
         border-bottom: 1px solid #AFBFCE;
-        color: #075C90;
+        color: white;
     }
     .sky-blue-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #075C90;
+        background-color: #1B2B4C;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-sky-blue-solid-header { 
-        background-color: #075C90;
+        background-color: #1B2B4C;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -74,8 +75,8 @@
     }
 
     .tendencies-sky-blue-wrapper .outline-tendencies {
-        background-color: #D3DAE4;
-        border: 1px solid #075C90;
+        background-color: white;
+        border: 1px solid #1B2B4C;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-sky-blue-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #075C90;
+        color: #C7302F;
         font-weight: 800;
     }
 
@@ -235,7 +236,7 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right"></td>
             </tr>          
-            <tr style="background-color: #D3DAE4;color: #075C90;">
+            <tr style="background-color: #C7302F;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
@@ -287,7 +288,7 @@
         </tbody>
     </table>
     <div class="tendencies-sky-blue-wrapper"  style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
         </div>
     </div>

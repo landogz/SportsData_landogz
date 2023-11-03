@@ -256,9 +256,12 @@
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON</td>
-                <td>11/5</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/5</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">41</td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>

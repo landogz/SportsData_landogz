@@ -3,7 +3,7 @@
     .border-red-black-outline-header { 
         display: flex;
         justify-content: space-between;
-        border: 1px solid #000;
+        border: 1px solid #001641;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -11,12 +11,13 @@
 
     .border-red-black-outline-header h6 { 
         font-size: 10px;
-        color: #CF1F25;
+        color: #001641;
         font-weight: 800;
     }
 
     .border-red-black-outline-header small { 
         font-size: 80% !important;
+        color: #001641;
     }
 
     .red-black-table th{ 
@@ -30,13 +31,13 @@
     }
 
     .red-black-table thead tr { 
-        background-color: #000;
+        background-color: #AE8F3F;
         border-bottom: 1px solid #AFBFCE;
-        color: #fff;
+        color: white;
   }
     .red-black-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #CF1F25;
+        background-color: #001641;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -54,7 +55,7 @@
     }
 
     .border-red-black-solid-header { 
-        background-color: #000;
+        background-color: #001641;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -76,7 +77,7 @@
 
     .tendencies-red-black-wrapper .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #CF1F25;
+        border: 2px solid #001641;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -84,7 +85,7 @@
     .tendencies-red-black-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #000;
+        color: #AE8F3F;
         font-weight: 800;
     }
 
@@ -158,7 +159,7 @@
         </div>
 
         <div>
-            <h6>ATLANTA FALCONS • NFC SOUTH</h6>
+            <h6>NOTRE DAME FIGHTING IRISH</h6>
             <small>2022 • 7-10 | 2nd • 2023 Win Total: 7.5</small>
         </div>
 
@@ -253,7 +254,7 @@
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
-            <tr style="background-color: black;color:white;">
+            <tr style="background-color: #001641;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
@@ -303,33 +304,72 @@
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column">@Carolina • S</td>
-                <td>12/16</td>
-                <td colspan="3">^1-3 L4</td>
-                <td colspan="2">4-1 ATS Game 14</td>
-            </tr>
-            <tr>
-                <td class="first-column">INDIANAPOLIS</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="2">0-8 oU Game 15</td>
-            </tr>
-            <tr>
-                <td class="first-column">Chicago</td>
-                <td>12/31</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@New Orleans •</td>
-                <td>1/7</td>
-                <td colspan="3">^1-3 L4</td>
-                <td colspan="2">2-0 Ou Game 17</td>
-            </tr>
 
         </tbody>
     </table>
+    <div class="tendencies-red-black-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+        </div>
+    </div>
+    <div class="tendecies-red-black-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">3-4</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">6-5</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">5-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">6-10</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">4-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-1 vs foe ø BB SU Wins</h6>
+                <h6 style="margin-top:0px;">( 3-1 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">5-2 vs foe off DD SU Win</h6>
+                <h6 style="margin-top:0px;">( 4-2 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-7 w/ rvg</h6>
+                <h6 style="margin-top:0px;">( 2-3 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">3-6 home vs SEC foe</h6>
+                <h6 style="margin-top:0px;">( 2-2 )</h6>
+            </div> 
+        </div> 
+   </div>
+    
 </div>
 
 <!--### red-black TABLE SOLID COLOR-->
@@ -435,7 +475,7 @@
         </div>
     </div>
 
-    <div class="border-red-black-solid-header">
+    <div class="border-red-black-solid-header" style="background-color:#009448">
         <h6>FALCONS DIVISION DATA SINCE 2019</h6>
         
 

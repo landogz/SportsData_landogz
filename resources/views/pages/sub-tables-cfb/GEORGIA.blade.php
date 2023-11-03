@@ -9,12 +9,13 @@
 
     .border-dark-light-green-outline-header h6 { 
         font-size: 10px;
-        color: #2B6B6B;
+        color: #CD1735;
         font-weight: 800;
     }
 
     .border-dark-light-green-outline-header small { 
         font-size: 110% !important;
+        color: #CD1735;
     }
 
     .dark-light-green-table th{ 
@@ -28,12 +29,13 @@
     }
 
     .dark-light-green-table thead tr { 
-        background-color: #d3dae4;
-        border-bottom: 1px solid #AFBFCE;
+        background-color: black;
+        color:white;
+        border-bottom: 1px solid black;
     }
     .dark-light-green-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #2B6B6B;
+        background-color: #CD1735;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -51,7 +53,7 @@
     }
 
     .border-dark-light-green-solid-header { 
-        background-color: #2B6B6B;
+        background-color: #CD1735;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -73,7 +75,7 @@
 
     .tendencies-dark-light-green-wrapper .outline-tendencies {
         background-color: white;
-        border: 1px solid #2B6B6B;
+        border: 1px solid black;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -81,7 +83,7 @@
     .tendencies-dark-light-green-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #2B6B6B;
+        color: #CD1735;
         font-weight: 800;
     }
 
@@ -258,7 +260,7 @@
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
-            <tr style="background-color: #2B6B6B;color: white;">
+            <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
@@ -305,7 +307,7 @@
         </tbody>
     </table>
     <div class="tendencies-dark-light-green-wrapper"  style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">KIBRY SMART BULLDOGS ATS RESULTS 2016</h6>
         </div>
     </div>

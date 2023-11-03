@@ -10,12 +10,13 @@
 
     .border-orange-violet-outline-header h6 { 
         font-size: 10px;
-        color: #26445f;
+        color: #00502F;
         font-weight: 800;
     }
 
     .border-orange-violet-outline-header small { 
         font-size: 80% !important;
+        color: #00502F;
     }
 
     .orange-violet-table th{ 
@@ -29,13 +30,13 @@
     }
 
     .orange-violet-table thead tr { 
-        background-color: #26445f;
+        background-color: #00502F;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
     .orange-violet-table table tbody tr .first-column {
         padding: 3px;
-        background-color: #E56823;
+        background-color: #F47421;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -53,7 +54,7 @@
     }
 
     .border-orange-violet-solid-header { 
-        background-color: #26445f;
+        background-color: #00502F;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -74,8 +75,8 @@
     }
 
     .tendencies-orange-violet-wrapper .outline-tendencies {
-        background-color: #26445f;
-        border: 1px solid #E56823;
+        background-color: white;
+        border: 1px solid #F47421;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -83,7 +84,7 @@
     .tendencies-orange-violet-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: white;
+        color: #00502F;
         font-weight: 800;
     }
 
@@ -233,7 +234,7 @@
 
                 <td class="categories-border-right">60</td>
             </tr>            
-            <tr style="background-color: #26445f;color:white;">
+            <tr style="background-color: #00502F;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
@@ -297,7 +298,7 @@
         </tbody>
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">MARIO CRISTOBAL HURRICANES ATS RESULTS 2019</h6>
         </div>
     </div>

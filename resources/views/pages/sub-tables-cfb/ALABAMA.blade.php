@@ -3,6 +3,137 @@
         color: white !important;
     }
 
+    /********  Blue  **********/
+.border-blue-outline-header { 
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #1B3A6A;
+    border-radius: 15px;        
+    padding: 0px 8px;
+}
+
+.border-blue-outline-header h6 { 
+    font-size: 10px;
+    color: #9F1C34;
+    font-weight: 800;
+}
+
+.border-blue-outline-header small { 
+    font-size: 110% !important;
+    color: #9F1C34;
+}
+
+.blue-table th{ 
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.blue-table table { 
+    margin-top: 0.25rem;
+    border: 2px solid #000000;
+}
+
+.blue-table thead tr,.site-foe { 
+    background-color: #83898F;
+    border-bottom: 1px solid #83898F;
+    color: white;
+}
+
+.blue-table table tbody tr .first-column {
+    padding: 3px;
+    background-color: #9F1C34;
+    color: white;
+}
+
+.blue-table table tbody tr {
+    border-bottom: 1px solid #83898F;
+}
+
+.blue-table table tbody tr td {
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: center;
+padding: 0px 5px !important;
+}
+
+.border-blue-solid-header { 
+    background-color: #9F1C34;
+    border-radius: 10px;
+    padding: 6px;
+    color: white;
+    margin-inline: auto;
+}
+
+.blue-solid-table h6{
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tendencies-blue-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tendencies-blue-wrapper .outline-tendencies {
+    background-color: white;
+    border: 1px solid #9F1C34;
+    border-radius: 15px;
+    padding: 0.1rem 0.5rem;
+}
+
+.tendencies-blue-wrapper .outline-tendencies h6 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #9F1C34;
+    font-weight: 800;
+}
+
+.tendecies-score-data-flex { 
+    display: flex;
+    justify-content: space-between;
+}
+
+.tendecies-score-data-flex h6 {
+    font-size: 10px;
+    font-weight: 800;
+    color: #111705;
+    margin-top: 4px; 
+    white-space: nowrap;
+} 
+
+.tendecies-blue-wrapper-table-between { 
+    display: flex;
+    justify-content: center;
+    /* padding-inline: 20px; */
+    margin: 0.5rem 0 1rem;
+}
+
+.tendecies-blue-wrapper-table-between div{
+    padding-inline: 5px;
+}
+
+/* .tendecies-blue-wrapper-table-between-border { 
+    border-right: 1px solid #000;
+    padding-inline: .5rem;
+} */
+
+.tendecies-blue-wrapper-table-between-inside { 
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.tendecies-blue-wrapper-table-between-inside h6 {
+    font-size: 10px;
+    font-weight: 800;
+    text-align: left;
+}
+
+
     </style>
 <div class="blue-table">
     <div class="border-blue-outline-header">
@@ -98,7 +229,7 @@
 
                 <td class="categories-border-right">54'</td>
             </tr>
-            <tr class="site-foe">
+            <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td>0WL</td>
@@ -158,7 +289,7 @@
         </tbody>
     </table>
     <div class="tendencies-blue-wrapper" style="margin-top:10px;">
-        <div class="outline-tendencies w-100">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2019</h6>
         </div>
     </div>
