@@ -158,7 +158,7 @@
 
         <div>
             <h6>OREGON DUCKS</h6>
-            <small>2022 • 7-10 | 2nd • 2023 Win Total: 9.5</small>
+            <small>PAC 12 NORTH • CFP RANK #3</small>
         </div>
 
         <div>
@@ -184,73 +184,67 @@
 
         <tbody>
             <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td class="categories-border-right">9/10</td>
+                <td class="first-column">PORTLAND ST</td>
+                <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>16-15</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">41&emsp;Und</td>
+                <td>81-7</td>
+                <td style="text-align: center;">NL</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
-                <td class="first-column">@Carolina • M</td>
-                <td class="categories-border-right">9/18</td>
+                <td class="first-column">@Texas Tech</td>
+                <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>20-17</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">39'&emsp;Und</td>
+                <td>38-30</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">68'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">@Green Bay</td>
-                <td class="categories-border-right">9/24</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>17-18</td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">41'&emsp;Und</td>
+                <td class="first-column">HAWAII</td>
+                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>55-10</td>
+                <td style="text-align: center;">-38</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">68'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">TAMPA BAY •</td>
-                <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>9-26</td>
-                <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">41&emsp;Und</td>
+                <td class="first-column">COLORADO •</td>
+                <td class="categories-border-right">9/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-6</td>
+                <td style="text-align: center;">-22'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">71&emsp;Und</td>
             </tr>              
             <tr>
-                <td class="first-column">@New England</td>
-                <td class="categories-border-right">10/8</td>
+                <td class="first-column">@Stanford •</td>
+                <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>34-0</td>
-                <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">39&emsp;Und</td>
+                <td>42-6</td>
+                <td style="text-align: center;">-27</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">59&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">@Houston</td>
-                <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>13-20</td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">42'&emsp;Und</td>
+                <td class="first-column">@Washington •</td>
+                <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">69'&emsp;Und</td>
             </tr> 
             <tr>
-                <td class="first-column">JACKSONVILLE T</td>
-                <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>24-31</td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">41&emsp;Ovr</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="first-column">WASH ST •</td>
+                <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -261,55 +255,50 @@
                 <td colspan="2" >GAME NO. MRT</td>
             </tr>  
             <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>10/29</td>
-                <td></td>
+                <td class="first-column">WASH ST •</td>
+                <td>10/21</td>
+                <td colspan="1"></td>
+                <td colspan="2">2-8 L10 / 1-4 L5H</td>                
+                <td colspan="2"></td>
+            </tr>
+            <tr>
+                <td class="first-column">@Utah •</td>
+                <td>10/28</td>
+                <td colspan="1"></td>
                 <td colspan="2"></td>                
-                <td colspan="2">7-1 ATS Game 8</td>
+                <td colspan="2">1-4 ATS Game 8</td>
             </tr>
             <tr>
-                <td class="first-column">CHICAGO</td>
-                <td>11/5</td>
-                <td></td>
-                <td colspan="2">5-1 L6</td>
-                
+                <td class="first-column">CALIFORNIA •</td>
+                <td>11/4</td>
+                <td colspan="1"></td>
+                <td colspan="2">1-3 L4</td>                
+                <td colspan="2">5-0 ATS Game 9</td>
+            </tr>
+            <tr>
+                <td class="first-column">usc •</td>
+                <td>11/11</td>
+                <td colspan="1"></td>
+                <td colspan="2">3-1 L4</td>                
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">@Minnesota</td>
-                <td>11/12</td>
-                <td></td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
+                <td class="first-column">@Arizona St •</td>
+                <td>11/18</td>
+                <td colspan="1"></td>
+                <td colspan="2">0-3 L3</td>                
+                <td colspan="2">1-5 oU Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="first-column">Oregon St •</td>
+                <td>11/24</td>
+                <td colspan="1"></td>
+                <td colspan="2">1-3 L4</td>                
+                <td colspan="2">4-1 SU Game 12</td>
             </tr>
             <tr>
-                <td class="first-column">@Atlanta •</td>
-                <td>11/26</td>
-                <td></td>
-                <td colspan="2">1-3 L4</td>
-                
-                <td colspan="2">4-1 SU Game 11</td>
-            </tr>
-            <tr>
-                <td class="first-column">DETROIT</td>
+                <td class="first-column">PAC12 Championship</td>
                 <td>12/3</td>
-                <td></td>
-                <td colspan="2"></td>
-                
-                <td colspan="2">0-5 oU Game 12</td>
-            </tr>
-            <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td>12/10</td>
-                <td></td>
-                <td colspan="2">^1-3 L4</td>
-                <td colspan="2"></td>
             </tr>
 
         </tbody>
@@ -317,7 +306,7 @@
 
     <div class="tendencies-gold-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">MARIO CRISTIBAL DUCKS ATS RESULTS 2018</h6>
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
@@ -382,7 +371,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-12 2016</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-4 • FAVS: 4-7 • DOGS: 6-2</h6>
     </div>
 
@@ -392,7 +381,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SAINTS Q2 TENDENCIES</h6>
+                <h6>DUCKS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,7 +408,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SAINTS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>DUCKS ATS RESULTS VS PAC12 FOES SINCE 2016</h6>
         </div>
     </div>
 
@@ -483,7 +472,7 @@
     </div>
 
     <div class="border-gold-black-solid-header">
-        <h6>SAINTS DIVISION DATA SINCE 2019</h6>
+        <h6>DUCKS COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
         
 
         <div class="border-gold-black-solid-header-between mt-2">

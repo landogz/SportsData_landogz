@@ -224,7 +224,7 @@
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">at Nebraska •</td>
+                <td class="first-column">@Nebraska •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-7</td>
@@ -234,7 +234,7 @@
                 <td class="categories-border-right">40&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">at Minnesota •</td>
+                <td class="first-column">@Minnesota •</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -251,7 +251,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">at Minnesota •</td>
+                <td class="first-column">@Minnesota •</td>
                 <td>10/7</td>
                 <td colspan="4"></td>                
                 <td colspan="2">1-3 ATS Game 6</td>
@@ -263,7 +263,7 @@
                 <td colspan="2">4-0 ATS Game 7</td>
             </tr>
             <tr>
-                <td class="first-column">at Michigan St •</td>
+                <td class="first-column">@Michigan St •</td>
                 <td>10/21</td>
                 <td colspan="1"></td>
                 <td colspan="3">2-7-1 L10 / 1-3 L4A</td>
@@ -276,14 +276,14 @@
                 <td colspan="2">8-0 ATS Game 9</td>
             </tr>
             <tr>
-                <td class="first-column">at Penn St •</td>
+                <td class="first-column">@Penn St •</td>
                 <td>11/11</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-1 L5 / 3-1 L4A</td>                
                 <td colspan="2">3-0 ATS Game 10</td>
             </tr>
             <tr>
-                <td class="first-column">at Maryland •</td>
+                <td class="first-column">@Maryland •</td>
                 <td>11/18</td>
                 <td colspan="1"></td>
                 <td colspan="3">6-1 L7 / 4-0 L4A</td>

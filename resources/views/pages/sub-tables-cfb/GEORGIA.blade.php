@@ -225,7 +225,7 @@
                 <td class="categories-border-right">56'&emsp;Ovr</td>
             </tr>            
             <tr>
-                <td class="first-column">at Auburn •</td>
+                <td class="first-column">@Auburn •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>27-20</td>
@@ -245,7 +245,7 @@
                 <td class="categories-border-right">47'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">at Vanderbilt •</td>
+                <td class="first-column">@Vanderbilt •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td></td>
@@ -288,14 +288,14 @@
                 <td colspan="2">4-1 ATS Game 10</td>
             </tr>
             <tr>
-                <td class="first-column">at Tennessee •</td>
+                <td class="first-column">@Tennessee •</td>
                 <td>11/18</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-0 L4 / 3-0 L3A</td>                
                 <td colspan="2">0-3 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Georgia Tech</td>
+                <td class="first-column">@Georgia Tech</td>
                 <td>11/25</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-1 L5 / 5-0 L5A</td>                

@@ -190,7 +190,7 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">52'&emsp; OVR</td>
             </tr>            
             <tr>
-                <td class="first-column">at Usf</td>
+                <td class="first-column">@Usf</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-3</td>
@@ -210,7 +210,7 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">57&emsp; Und</td>
             </tr>            
             <tr>
-                <td class="first-column">at Mississippi St •</td>
+                <td class="first-column">@Mississippi St •</td>
                 <td class="categories-border-right" >9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-17</td>
@@ -220,7 +220,7 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">46&emsp; OVR</td>
             </tr>            
             <tr> 
-                <td class="first-column">at Texas A&M •</td>
+                <td class="first-column">@Texas A&M •</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -237,7 +237,7 @@ padding: 0px 5px !important;
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">at Texas A&M •</td>
+                <td class="first-column">@Texas A&M •</td>
                 <td>10/7</td>
                 <td colspan="3"></td>
                 <td colspan="3">7-1 SU Game 6</td>
@@ -263,7 +263,7 @@ padding: 0px 5px !important;
                 <td colspan="3">1-3 ATS Game 9</td>
             </tr>
             <tr>
-                <td class="first-column">at Kentucky •</td>
+                <td class="first-column">@Kentucky •</td>
                 <td>11/11</td>   
                 <td colspan="3"></td>          
                 <td colspan="3">0-4 oU Game 10</td>
@@ -276,7 +276,7 @@ padding: 0px 5px !important;
                 <td colspan="3">0-3 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Auburn •</td>
+                <td class="first-column">@Auburn •</td>
                 <td>11/25</td>
                 <td colspan="1"></td>
                 <td colspan="2">0-3 L3A</td>                

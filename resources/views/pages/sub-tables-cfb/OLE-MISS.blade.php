@@ -192,7 +192,7 @@
                 <td class="categories-border-right"></td>
             </tr>         
             <tr>
-                <td class="first-column">at Tulane</td>
+                <td class="first-column">@Tulane</td>
                 <td  class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>37-20</td>
@@ -210,7 +210,7 @@
                 <td class="categories-border-right">61'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">at Alabama •</td>
+                <td class="first-column">@Alabama •</td>
                 <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-24</td>
@@ -228,7 +228,7 @@
                 <td class="categories-border-right">66'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">at Auburn •</td>
+                <td class="first-column">@Auburn •</td>
                 <td class="categories-border-right">10/21</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -244,40 +244,40 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">at Auburn •</td>
+                <td class="first-column">@Auburn •</td>
                 <td>10/21</td>
                 <td colspan="3">0-3 L3</td>                
-                <td colspan="2">4-1 Ou Game Seven</td>
+                <td colspan="2">4-1 Ou Game 7</td>
             </tr>
             <tr>
                 <td class="first-column">VANDERBILT •</td>
                 <td>10/28</td>
                 <td colspan="3">3-1 L4</td>
-                <td colspan="2">0-6 ATS Game Eight</td>
+                <td colspan="2">0-6 ATS Game 8</td>
             </tr>
             <tr>
                 <td class="first-column">Texas A&M •</td>
                 <td>11/4</td>
                 <td colspan="3">1-3-1 L5</td>                
-                <td colspan="2">5-2 Ou Game Nine</td>
+                <td colspan="2">5-2 Ou Game 9</td>
             </tr>
             <tr>
-                <td class="first-column">at Georgia •</td>
+                <td class="first-column">@Georgia •</td>
                 <td>11/11</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-0 ATS Game Ten</td>
+                <td colspan="2">4-0 ATS Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">UL MONROE</td>
                 <td>11/18</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-5 ATS Game Eleven</td>
+                <td colspan="2">1-5 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Mississippi St •</td>
+                <td class="first-column">@Mississippi St •</td>
                 <td>11/23</td>
                 <td colspan="3">1-4 L5 / 3-1 L4A</td>                
-                <td colspan="2">0-5 oU Game Twelve</td>
+                <td colspan="2">0-5 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>

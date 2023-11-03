@@ -159,7 +159,7 @@
 
         <div>
             <h6>OREGON ST BEAVERS</h6>
-            <small>2022 • 4-13 | 4th • 2023 Win Total: 5.5</small>
+            <small>PAC 12 • CFP RANK #7</small>
         </div>
 
         <div>
@@ -185,74 +185,60 @@
 
         <tbody>
             <tr>
-                <td class="first-column">@Washington</td>
-                <td class="categories-border-right">9/10</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>16-20</td>
-                <td style="text-align: center;">7</td>
-                <td class="categories-border-right">RDW</td>
-                <td class="categories-border-right">38'&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">NY GIANTS</td>
-                <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>28-31</td>
-                <td style="text-align: center;">4'</td>
-                <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">39'&emsp;Ovr</td>
-            </tr>
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td class="categories-border-right">9/24</td>
+                <td class="first-column">at San Jose St</td>
+                <td class="categories-border-right">9/3</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>28-14</td>
-                <td style="text-align: center;">11</td>
-                <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">44&emsp;Und</td>
+                <td>42-17</td>
+                <td style="text-align: center;">-14'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">56'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">@San Francisco •</td>
-                <td class="categories-border-right" >10/1</td>
+                <td class="first-column">UC DAVIS</td>
+                <td class="categories-border-right">9/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>55-7</td>
+                <td style="text-align: center;">NL</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            <tr>
+                <td class="first-column">SAN DIEGO ST</td>
+                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-9</td>
+                <td style="text-align: center;">-24'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">48&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Washington St •</td>
+                <td class="categories-border-right" >9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>16-35</td>
-                <td style="text-align: center;">15'</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">44&emsp;Ovr</td>
+                <td>35-38</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">58'&emsp;Ovr</td>
             </tr>
             <tr>
-                <td class="first-column">CINCINNATI</td>
-                <td class="categories-border-right">10/8</td>           
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>20-34</td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">45'&emsp;Ovr</td> 
+                <td class="first-column">UTAH •</td>
+                <td class="categories-border-right">9/29</td>           
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-7</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">43&emsp;Und</td> 
             </tr>
             <tr>
-                <td class="first-column">@LA Rams •</td>
-                <td class="categories-border-right">10/15</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>9-26</td>
-                <td style="text-align: center;">7</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">47'&emsp;Und</td>
+                <td class="first-column">at California •</td>
+                <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">53'</td>
             </tr>
-            <tr>
-                <td class="first-column">@Seattle •</td>
-                <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>10-20</td>
-                <td style="text-align: center;">9'</td>
-                <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">43'&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">BALTIMORE</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
+
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -261,43 +247,56 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">BALTIMORE</td>
-                <td>10/29</td>
+                <td class="first-column">at California •</td>
+                <td>10/7</td>
+                <td colspan="3">3-1 L4 / 1-3 L4A</td>                
+                <td colspan="2">0-5 ATS Game 6</td>
+            </tr>
+            <tr>
+                <td class="first-column">UCLA •</td>
+                <td>10/14</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2">3-1 ATS Game 7</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Arizona •</td>
+                <td>10/28</td>
+                <td colspan="3"></td>
+                <td colspan="2">6-1 ATS Game 8</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Colorado •</td>
+                <td>11/4</td>
+                <td colspan="3">3-1 L4</td>
+                <td colspan="2">1-4 ATS Game 9</td>
+            </tr>
+            <tr>
+                <td class="first-column">STANFORD •</td>
+                <td>11/11</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2">6-1 Ou Game 10</td>
+            </tr>
+            <tr>
+                <td class="first-column">WASHINGTON •</td>
+                <td>11/18</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2">4-0 ATS Game 11</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Oregon •</td>
+                <td>11/24</td>
+                <td colspan="3">3-1 L4</td>
+                
+                <td colspan="2">1-4 SU Game 12</td>
+            </tr>
+            <tr>
+                <td class="first-column">PAC12 Championship</td>
+                <td>12/1</td>
                 <td colspan="3"></td>                
-                <td colspan="2">0-4 ATS Game 8</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Cleveland</td>
-                <td>11/5</td>
-                <td colspan="3">3-0 L3</td>
-                
-                <td colspan="2">4-0 Ou Game 9</td>
-            </tr>
-            <tr>
-                <td class="first-column">ATLANTA</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                <td colspan="2">7-1 Ou Game 10</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Houston</td>
-                <td>11/19</td>
                 <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">LA RAMS •</td>
-                <td>11/26</td>
-                <td colspan="2">1-3 L4</td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Pittsburgh</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">1-4 ATS Game 13</td>
             </tr>
 
         </tbody>
@@ -305,7 +304,7 @@
 
     <div class="tendencies-light-gold-red-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">JONATHAN SMITH BEAVERS ATS RESULTS 2020</h6>
         </div>
     </div>
     <div class="tendecies-light-gold-red-wrapper-table-between">
@@ -370,7 +369,7 @@
 <!--### light-gold-red TABLE SOLID COLOR-->
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">BEAVERS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
         <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-5 • FAVS: 4-3 • DOGS: 7-5</h6>
     </div>
 
@@ -380,7 +379,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CARDINALS Q2 TENDENCIES</h6>
+                <h6>BEAVERS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -407,7 +406,7 @@
 
     <div class="tendencies-light-gold-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>BEAVERS ATS RESULTS VS BIG10 FOES SINCE 2019</h6>
         </div>
     </div>
 
@@ -471,7 +470,7 @@
     </div>
 
     <div class="border-light-gold-red-solid-header">
-        <h6>CARDINALS DIVISION DATA SINCE 2019</h6>
+        <h6>BEAVERS VS CFP TOP 16 SINCE 2014</h6>
         
 
         <div class="border-light-gold-red-solid-header-between mt-2">

@@ -205,7 +205,7 @@
                 <td class="categories-border-right">54'&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">at Boston Coll •</td>
+                <td class="first-column">@Boston Coll •</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-29</td>
@@ -215,7 +215,7 @@
                 <td class="categories-border-right">47'&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">at Clemson •</td>
+                <td class="first-column">@Clemson •</td>
                 <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>31-24</td>
@@ -262,13 +262,13 @@
                 <td colspan="2">0-4 oU Game 6</td>
             </tr>
             <tr>
-                <td class="first-column">at Wake Forest •</td>
+                <td class="first-column">@Wake Forest •</td>
                 <td>10/28</td>
                 <td colspan="3">0-3 L3 / 0-4 L4A</td>
                 <td colspan="2">1-3 ATS Game 7</td>
             </tr>
             <tr>
-                <td class="first-column">at Pittsburgh •</td>
+                <td class="first-column">@Pittsburgh •</td>
                 <td>11/4</td>                
                 <td colspan="2">7-2 Ou Game 8</td>
             </tr>
@@ -284,7 +284,7 @@
                 <td colspan="2">3-0 ATS Game 10</td>
             </tr>
             <tr>
-                <td class="first-column">at Florida</td>
+                <td class="first-column">@Florida</td>
                 <td>11/25</td>
                 <td colspan="3">1-3 L4 / 4-1 L5</td>
                 <td colspan="2">5-1 ATS Game 11</td>
