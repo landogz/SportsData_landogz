@@ -343,7 +343,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-6 • DOGS: 7-2</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 7-2 • DOGS: 1-6</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
