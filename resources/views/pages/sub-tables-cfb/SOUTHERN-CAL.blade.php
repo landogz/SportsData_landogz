@@ -152,14 +152,14 @@
 <div class="light-blue-yellow-table">
     <div class="border-light-blue-yellow-outline-header">
         <div>
-            <h6>RUSH: 98</h6>
+            <h6>RUSH: 191</h6>
             <h6>OYPR: 4.0</h6>
             <h6>PASS: 183</h6>
         </div>
 
         <div>
             <h6>SOUTHERN CAL TROJANS</h6>
-            <small>2022 • 5-12 | 3rd • Win Total: 7.5</small>
+            <small>BIG 10 EAST • CFP RANK #7</small>
         </div>
 
         <div>
@@ -185,73 +185,58 @@
 
         <tbody>
             <tr>
-                <td class="first-column">@Seattle</td>
-                <td class="categories-border-right">9/10</td>
+                <td class="first-column">SAN JOSE ST</td>
+                <td class="categories-border-right">8/26</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>30-13</td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">44&emsp;Und</td>
+                <td>56-28</td>
+                <td style="text-align: center;">-31</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">66&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">SAN FRANCISCO•</td>
-                <td class="categories-border-right">9/17</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>23-30</td>
-                <td style="text-align: center;">&nbsp;7'</td>
-                <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">45'&emsp;Ovr</td>
+                <td class="first-column">NEVADA</td>
+                <td class="categories-border-right">9/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>66-14</td>
+                <td style="text-align: center;">-38</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">63'&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">@Cincinnati M</td>
-                <td class="categories-border-right" >9/25</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>16-19</td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right">RDT</td>
-                <td class="categories-border-right">45'&emsp;Und</td>
+                <td class="first-column">STANFORD •</td>
+                <td class="categories-border-right" >9/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-10</td>
+                <td style="text-align: center;">-28’</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">69’&emsp;UND</td>
             </tr>            
             <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td class="categories-border-right">10/1</td>
-                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
-                <td>29-23</td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">45&emsp;Ovr</td>
-            </tr>
-            <tr>
-                <td class="first-column">PHILADELPHIA</td>
-                <td class="categories-border-right">10/8</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>14-23</td>
-                <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">50&emsp;Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">ARIZONA •</td>
-                <td class="categories-border-right">10/15</td>
+                <td class="first-column">@&nbsp;Arizona St •</td>
+                <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>26-9</td>
-                <td style="text-align: center;">-7</td>
-                <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">47'&emsp;Und</td>
+                <td>42-28</td>
+                <td style="text-align: center;">-33’</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">62’&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">PITTSBURGH</td>
-                <td class="categories-border-right">10/22</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>17-24</td>
-                <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">43'&emsp;Und</td>
+                <td class="first-column">@&nbsp;Colorado •</td>
+                <td class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>48-41</td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">75&emsp;ovr</td>
             </tr>
             <tr>
-                <td class="first-column">@Dallas</td>
-                <td>10/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="first-column">&emsp;ARIZONA •</td>
+                <td class="categories-border-right">10/7</td>
+                <td  style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-21</td>
+                <td ></td>
+                <td class="categories-border-right">72'&emsp;</td>
             </tr>
             <tr style="background-color: #A30C33;color:white;">
                 <td class="first-column"></td>
@@ -261,17 +246,30 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">@Dallas</td>
-                <td>10/29</td>
+                <td class="first-column">&emsp;ARIZONA •</td>
+                <td>10/7</td>
                 <td colspan="3"></td>                
-                <td colspan="2">1-4 oU Game 8</td>
+                <td colspan="2">1-6 ou Game Six</td>
             </tr>
             <tr>
-                <td class="first-column">@Green Bay</td>
-                <td>11/5</td>
-                <td colspan="3">0-5 L5</td>
+                <td class="first-column">@&nbsp;Notre Dame</td>
+                <td>10/14</td>
+                <td colspan="3">3-1 L4 / 1-4 L5A</td>
                 
-                <td colspan="2">1-4 ATS Game 9</td>
+                <td colspan="2">1-3 SU Game Seven</td>
+            </tr>
+            <tr>
+                <td class="first-column">&emsp;UTAH •</td>
+                <td>10/21</td>
+                <td colspan="3"></td>                
+                <td colspan="2">0-5 ATS Game Eight</td>
+            </tr>
+            <tr>
+                <td class="first-column">@&nbsp;California •</td>
+                <td>10/28</td>
+                <td colspan="3">1-4 L5</td>
+                
+                <td colspan="2">0-3 ATS Game Nine</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -381,7 +379,7 @@
 
     <div class="tendencies-light-blue-yellow-wrapper">
         <div>
-            <img src="{{ asset('img/helmets/LA RAMS.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/usc.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

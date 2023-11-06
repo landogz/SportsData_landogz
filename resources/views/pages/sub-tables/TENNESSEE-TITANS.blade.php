@@ -345,8 +345,8 @@
 <!--### crimson-dark-bluey TABLE SOLID COLOR-->
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
-        <h6 class="fourteen-px">TITANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-5 • FAVS: 7-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 3-3 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -355,27 +355,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TITANS JETS Q2 TENDENCIES</h6>
+                <h6>TITANS JETS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>21-8 -500 vs Non Div</h6>
-                <h6>( 1-2 )</h6>
+                <h6>3-13 vs Foe off Away Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs +500 Foe</h6>
-                <h6>( 1-3 )</h6>
+                <h6>2-10 Dogs off Home Game</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 +500 W-L</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-9 vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 oU vs AFC off Su Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-1 Ou H vs Foe off ATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

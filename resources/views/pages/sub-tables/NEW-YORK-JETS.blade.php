@@ -262,6 +262,12 @@
                 <td style="text-align: center;">3'</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">40</td>
+            </tr> <tr>
+                <td class="first-column">@Las Vegas*</td>
+                <td></td>
+                <td colspan="2"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
@@ -271,12 +277,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">LA CHARGERS M</td>
-                <td>11/6</td>
-                <td colspan="3"></td>                
-                <td colspan="2">0-5 ATS Game 8</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@Las Vegas*</td>
                 <td>11/12</td>
@@ -343,8 +344,8 @@
 <!--### medium-green TABLE SOLID COLOR-->
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
-        <h6 class="fourteen-px">NY JETS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-6 • FAVS: 1-1 • DOGS: 6-10</h6>
+        <h6 class="fourteen-px">NY JETS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-3 • FAVS: 1-1 • DOGS: 8-6</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -353,27 +354,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY JETS Q2 TENDENCIES</h6>
+                <h6>NY JETS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 off DD Su Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-1 vs Non Div off ATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 Away off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 off Win vs Foe off Fav Role</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs -500 Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 off ATS Win vs Div Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 -500 off Non Div</h6>
-                <h6>( 1-1 )</h6>
+                <h6>3-11 off Su Fav Loss ( 0-7 A )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

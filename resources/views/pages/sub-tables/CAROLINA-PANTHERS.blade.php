@@ -258,11 +258,17 @@
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-20</td>
+                <td style="text-align: center;">1'</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">45'&emsp; Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Chicago T</td>
+                <td>11/9</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -272,13 +278,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>    
 
-            <tr>
-                <td class="first-column">INDIANAPOLIS</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">9-1 ATS Game 8</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@Chicago T</td>
                 <td>11/9</td>
@@ -343,8 +343,8 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">PANTHERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-5 • FAVS: 3-4 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">PANTHERS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -353,26 +353,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PANTHERS Q2 TENDENCIES</h6>
+                <h6>PANTHERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Dogs off Away</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>6-2 Away w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-7 off SuATS Loss vs -500</h6>
+                <h6>7-1 off Win vs Foe off DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-5 vs -500 Non Div Foe</h6>
+                <h6>2-12 vs +500 off Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-12 off Away Game</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>18-3 Ou off Loss vs +500 Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -388,7 +388,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-22</h6>
+                <h6>13-23</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -396,7 +396,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>8-10</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -430,7 +430,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>3-4</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
