@@ -257,11 +257,18 @@
             <tr>
                 <td class="first-column">SEATTLE</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-6</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">44</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>37-3</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">44'&emsp;Und</td>
+            </tr> 
+            <tr>
+                <td class="first-column">CLEVELAND •</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -269,15 +276,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-
-            <tr>
-                <td class="first-column">SEATTLE</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">4-0 Ou Game 9</td>
-
-            </tr>
             <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td>11/12</td>
@@ -345,7 +343,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 7-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-4 • FAVS: 8-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -389,11 +387,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-19</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-19</h6>
+                <h6>13-19</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -427,7 +425,7 @@
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -482,7 +480,7 @@
             <div class="">
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-9</h6>
+                    <h6>16-9</h6>
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

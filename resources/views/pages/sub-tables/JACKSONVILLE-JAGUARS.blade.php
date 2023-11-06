@@ -248,7 +248,7 @@
             
             <tr>
                 <td class="first-column">@Pittsburgh</td>
-                <td>10/29</td>
+                <td class="categories-border-right">10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-10</td>
                 <td style="text-align: center;">-2'</td>
@@ -257,10 +257,19 @@
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td>11/5</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/5</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right"></td>
+            </tr>
 
+            <tr>
+                <td class="first-column">SAN FRANCISCO</td>
+                <td>11/12</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -270,14 +279,6 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>11/5</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
-
-            </tr>
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td>11/12</td>

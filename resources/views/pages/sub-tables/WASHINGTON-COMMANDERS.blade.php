@@ -257,11 +257,18 @@
             <tr>
                 <td class="first-column">@New England</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">41</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
+                <td style="text-align: center;">2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">42&emsp;Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Seattle</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -271,13 +278,6 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@New England</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">1-4 oU Game 9</td>
-            </tr>
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td>11/12</td>
@@ -341,7 +341,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q3 • ATS RESULTS GAMES 9-12  2019</h6>
-        <h6 class="fourteen-px">HOME:  5-1  • AWAY:  7-2  • FAVS:  3-1  • DOGS:  9-2</h6>
+        <h6 class="fourteen-px">HOME:  5-1  • AWAY:  8-2  • FAVS:  3-1  • DOGS:  10-2</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -359,18 +359,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 vs Non Div Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-1 vs Non Div Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Away Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-1 Away Games</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 w/ Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-0 w/ Revenge</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -404,7 +404,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-16</h6>
+                <h6>19-16</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -412,7 +412,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -431,7 +431,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-13</h6>
+                <h6>17-13</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -486,7 +486,7 @@
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>6-15</h6>
+                    <h6>7-15</h6>
                 </div>
             </div>
         </div>
