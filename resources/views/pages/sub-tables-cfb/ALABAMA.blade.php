@@ -362,7 +362,7 @@ padding: 0px 5px !important;
 
     <div class="tendencies-blue-wrapper">
         <div>
-            <img src="{{ asset('img/helmets/helmet-grey.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/alabama.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

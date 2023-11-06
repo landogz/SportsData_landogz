@@ -257,11 +257,17 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-8</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-0</td>
+                <td style="text-align: center;">-13</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">38&emsp; Und</td>
+            </tr>  <tr>
+                <td class="first-column">@Baltimore •</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
@@ -271,14 +277,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
 
-            <tr>
-                <td class="first-column">ARIZONA</td>
-                <td>11/5</td>
-                <td colspan="3">0-3 L3</td>
-                
-                <td colspan="2">1-8 ATS Game 8</td>
-
-            </tr>
+         
             <tr>
                 <td class="first-column">@Baltimore •</td>
                 <td>11/12</td>
@@ -345,8 +344,8 @@
 <!--### pure-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BROWNS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 1-8 • FAVS: 1-8 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">BROWNS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 3-6 • FAVS: 4-3 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -355,27 +354,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BROWNS Q2 TENDENCIES</h6>
+                <h6>BROWNS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs NFC Foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>2-11 Dogs w/ revenge</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 RD's w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-10 off DD ATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 off SuATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-10 off Div vs +500 Foe</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 vs Non Div Foes</h6>
-                <h6>( 1-2 )</h6>
+                <h6>1-10 Off Loss w/ revenge</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -390,11 +389,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-19</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-15</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -428,7 +427,7 @@
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>5-13</h6>
+                <h6>6-13</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -483,7 +482,7 @@
             <div class="">
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

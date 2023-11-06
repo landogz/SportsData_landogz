@@ -255,11 +255,17 @@
             <tr>
                 <td class="first-column">@Houston</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>37-39</td>
                 <td style="text-align: center;">2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">40&emsp; Ovr</td>
+            </tr>  <tr>
+                <td class="first-column">@Houston</td>
+                <td>11/5</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
@@ -339,8 +345,8 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">TB BUCS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 2-9 • FAVS: 3-9 • DOGS: 2-5</h6>
+        <h6 class="fourteen-px">TB BUCS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-2 • FAVS: 6-6 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -349,26 +355,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TB BUCS Q2 TENDENCIES</h6>
+                <h6>TB BUCS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 vs Div Foe off Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-0 off Loss vs Foe off Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs Foe w/ Rvng</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-2 H vs Foe off BB Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 off Su Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>14-4 off Win vs -500 Foe</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-5 Ou Away off Dog Role</h6>
+                <h6>3-16 oU -500 off L vs Foe off L</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -403,7 +409,7 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-20</h6>
+                <h6>19-20</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -411,7 +417,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-6</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -434,7 +440,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-7</h6>
+                <h6>7-7</h6>
             </div>
         </div>
     </div>

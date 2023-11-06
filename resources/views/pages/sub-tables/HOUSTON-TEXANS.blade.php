@@ -259,12 +259,19 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>39-37</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">40</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">40&emsp; Ovr
+</td>
 
+            </tr>  <tr>
+                <td class="first-column">@Cincinnati</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -274,14 +281,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">TAMPA BAY</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">4-1 Ou Game 8</td>
-
-            </tr>
+          
             <tr>
                 <td class="first-column">@Cincinnati</td>
                 <td>11/12</td>
@@ -348,8 +348,8 @@
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-7 • FAVS: 2-3 • DOGS: 7-7</h6>
+        <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 3-3 • FAVS: 1-2 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -358,27 +358,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TEXANS Q2 TENDENCIES</h6>
+                <h6>TEXANS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 vs Foe off Fav Role</h6>
+                <h6>9-2 -500 sv Foe off H Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 vs NFC Foe off Su Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>5-1 Favs off DD Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 off Su Dog Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>1-6 HD's vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 vs Non Div off Away</h6>
-                <h6>( 2-1 )</h6>
+                <h6>1-12 oU Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -393,11 +393,11 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-21</h6>
+                <h6>16-22</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-9</h6>
+                <h6>3-10</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -431,7 +431,7 @@
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-17</h6>
+                <h6>7-18</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

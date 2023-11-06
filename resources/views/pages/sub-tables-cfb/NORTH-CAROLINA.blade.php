@@ -366,7 +366,7 @@
 
     <div class="tendencies-green-yellow-wrapper">
         <div>
-            <img src="{{ asset('img/helmets/GREEN BAY PACKERS.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/northcarolina.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

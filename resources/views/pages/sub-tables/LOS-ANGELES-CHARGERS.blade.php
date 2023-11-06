@@ -347,8 +347,8 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-3 • FAVS: 5-6 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-7 • FAVS: 0-8 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -357,26 +357,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CHARGERS Q2 TENDENCIES</h6>
+                <h6>CHARGERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 vs +500 NFC Foes</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-14 +500 vs Div ( 10-4 -500 )</h6>
+                <h6>4-14 vs -500 Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-6 -500 vs +500</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-14 off BB Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 off Su Win & Score 35 ></h6>
+                <h6>4-14 Home w/ revenge</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-20 Home ( 3-14 HF's )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
