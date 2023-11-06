@@ -257,11 +257,17 @@
             <tr>
                 <td class="first-column">@Cincinnati</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>18-24</td>
                 <td style="text-align: center;">2</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">49'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">51&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DENVER M</td>
+                <td>11/13</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -269,19 +275,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Cincinnati</td>
-                <td>11/5</td>
-                <td colspan="3">0-3 L3</td>
-                
-                <td colspan="2">6-1 Ou Game 9</td>
-            </tr>
-            <tr>
-                <td class="first-column">DENVER M</td>
-                <td>11/13</td>
-                <td colspan="3">4-0 L4</td>
-                <td colspan="2">6-0 Ou Game 10</td>
             </tr>
             <tr>
                 <td class="first-column">NY JETS •</td>
@@ -342,7 +335,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 7-4 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-2 • FAVS: 7-4 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -355,8 +348,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-2 vs Foe off Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-3 vs Foe off Dog Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -405,7 +398,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-17</h6>
+                <h6>20-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -413,11 +406,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-5</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -432,7 +425,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

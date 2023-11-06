@@ -259,11 +259,18 @@
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-4</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>28-31</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">39&emsp;Ovr</td>
+            </tr>
+
+            <tr>
+                <td class="first-column">@Arizona</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
@@ -273,12 +280,6 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">MINNESOTA</td>
-                <td>11/5</td>
-                <td colspan="3">1-4 L5</td>                
-                <td colspan="2">1-5 oU Game 9</td>
-            </tr>
             <tr>
                 <td class="first-column">@Arizona</td>
                 <td>11/12</td>
@@ -343,7 +344,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-4 • FAVS: 3-2 • DOGS: 3-8</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 3-4 • FAVS: 3-3 • DOGS: 3-8</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -387,11 +388,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-23</h6>
+                <h6>12-24</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-14</h6>
+                <h6>6-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -399,7 +400,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-18</h6>
+                <h6>8-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -425,7 +426,7 @@
         <div class="">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-16</h6>
+                <h6>8-17</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

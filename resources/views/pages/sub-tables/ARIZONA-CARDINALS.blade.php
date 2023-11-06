@@ -248,7 +248,7 @@
             </tr>
             <tr>
                 <td class="first-column">BALTIMORE</td>
-                <td>10/29</td>
+                <td class="categories-border-right" >10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>24-31</td>
                 <td style="text-align: center;">9'</td>
@@ -258,11 +258,17 @@
             <tr>
                 <td class="first-column">@Cleveland</td>
                 <td class="categories-border-right">11/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">8</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">37</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-27</td>
+                <td style="text-align: center;">13</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">38&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ATLANTA</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -272,13 +278,6 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@Cleveland</td>
-                <td>11/5</td>
-                <td colspan="3">3-0 L3</td>
-                
-                <td colspan="2">4-0 Ou Game 9</td>
-            </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td>11/12</td>
@@ -344,7 +343,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-2 • FAVS: 1-4 • DOGS: 8-4</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 8-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -367,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs Foe off Su$ Loss ( 0-8 H )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-12 vs Foe off Su$ Loss ( 0-8 H )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -407,7 +406,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -415,7 +414,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>18-11</h6>
+                <h6>18-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -434,7 +433,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
