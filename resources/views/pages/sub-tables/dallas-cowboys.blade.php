@@ -111,7 +111,7 @@
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>23-28</td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">46'&emsp; Ovr</td>
             </tr>
@@ -173,7 +173,7 @@
                 <td colspan="2">3-1 L4</td>
             </tr>
             <tr>
-                <td class="first-column">Washington •</td>
+                <td class="first-column">@Washington •</td>
                 <td>1/7</td>
                 <td colspan="2">^3-1 L4</td>
             </tr>

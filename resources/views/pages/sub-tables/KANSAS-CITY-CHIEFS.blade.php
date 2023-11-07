@@ -284,7 +284,7 @@
                 <td colspan="2">1-6 ATS Game 10</td>
             </tr>
             <tr>
-                <td class="first-column">Las Vegas •</td>
+                <td class="first-column">@Las Vegas •</td>
                 <td>11/26</td>
                 <td colspan="3">0-3 L3</td>
                 <td colspan="2">0-4 oU Game 11</td>

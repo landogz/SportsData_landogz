@@ -323,7 +323,7 @@
                 <td colspan="2">4-1 ATS Game 15</td>
             </tr>
             <tr>
-                <td class="first-column">Minnesota •</td>
+                <td class="first-column">@Minnesota •</td>
                 <td>12/31</td>
                 <td colspan="2"></td>
                 <td colspan="2"></td>

@@ -363,7 +363,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 1-9 • FAVS: 3-9 • DOGS: 1-5</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-4 • FAVS: 5-5 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -376,22 +376,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 vs Div Foe off Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>0</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Foe w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6></h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6></h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-5 Ou Away off Dog Role</h6>
+                <h6></h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -407,57 +407,57 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-20</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-16</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-4</h6>
+                <h6>1-3</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>H Conf</h6>
-                <h6>11-17</h6>
+                <h6>H vRvg</h6>
+                <h6>7-6</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-20</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-14</h6>
+                <h6>10-9</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-6</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>A Conf</h6>
-                <h6>13-15</h6>
+                <h6>AwRvg</h6>
+                <h6>4-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>H off Away</h6>
-                <h6>11-10</h6>
+                <h6>Hm off Away</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-8</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
-                <h6>A off Home</h6>
-                <h6>10-9</h6>
+                <h6>Aw off Home</h6>
+                <h6>9-10</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-7</h6>
+                <h6>3-2</h6>
             </div>
         </div>
     </div>

@@ -324,7 +324,7 @@
                 <td colspan="2">0-8 oU Game 15</td>
             </tr>
             <tr>
-                <td class="first-column">Chicago</td>
+                <td class="first-column">@Chicago</td>
                 <td>12/31</td>
                 <td colspan="3">1-3 L4</td>
                 <td colspan="2"></td>
