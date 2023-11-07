@@ -256,7 +256,7 @@
                 <td class="categories-border-right">41'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">Atlanta</td>
+                <td class="first-column">@Atlanta</td>
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-28</td>
@@ -328,7 +328,7 @@
                 <td colspan="2">1-4 ATS Game 16</td>
             </tr>
             <tr>
-                <td class="first-column">Detroit •</td>
+                <td class="first-column">@Detroit •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-5 L5</td>
                 <td colspan="2">2-0 ATS Game 17</td>

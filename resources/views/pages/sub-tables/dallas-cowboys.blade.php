@@ -173,7 +173,7 @@
                 <td colspan="2">3-1 L4</td>
             </tr>
             <tr>
-                <td class="first-column">Washington •</td>
+                <td class="first-column">@Washington •</td>
                 <td>1/7</td>
                 <td colspan="2">^3-1 L4</td>
             </tr>

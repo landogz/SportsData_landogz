@@ -320,7 +320,7 @@
                 <td colspan="2">1-6 ATS Game 15</td>
             </tr>
             <tr>
-                <td class="first-column">Dallas S</td>
+                <td class="first-column">@Dallas S</td>
                 <td>12/30</td>
                 <td colspan="3">1-3 L4</td>
                 <td colspan="2">5-1 ATS Game 16</td>

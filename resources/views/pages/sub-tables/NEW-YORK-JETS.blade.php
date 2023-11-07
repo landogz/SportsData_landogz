@@ -255,7 +255,7 @@
                 <td class="categories-border-right">34'&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">@LA CHARGERS M</td>
+                <td class="first-column">LA CHARGERS M</td>
                 <td class="categories-border-right">11/6</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>6-27</td>

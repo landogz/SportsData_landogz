@@ -274,7 +274,7 @@
             </tr>
 
             <tr>
-                <td class="first-column">NY Jets M</td>
+                <td class="first-column">@NY Jets M</td>
                 <td>11/6</td>
                 <td colspan="3"></td>
                 
