@@ -249,7 +249,7 @@
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS</td>
-                <td>10/29</td>
+                <td class="categories-border-right">10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>27-38</td>
                 <td style="text-align: center;">2</td>

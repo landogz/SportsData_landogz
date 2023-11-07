@@ -260,7 +260,7 @@
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>3-20</td>
-                <td style="text-align: center;">1'</td>
+                <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">HDL</td>
                 <td class="categories-border-right">45'&emsp; Und</td>
             </tr>

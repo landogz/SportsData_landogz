@@ -250,7 +250,7 @@
                 <td class="categories-border-right" >10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-9</td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;">&nbsp;6'</td>
                 <td class="categories-border-right">HDW</td>
                 <td class="categories-border-right">45'&emsp;Und</td>
             </tr>

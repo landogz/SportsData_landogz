@@ -259,7 +259,7 @@
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-17</td>
-                <td style="text-align: center;">2'</td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right">ADW</td>
                 <td class="categories-border-right">42&emsp;Und</td>
             </tr>

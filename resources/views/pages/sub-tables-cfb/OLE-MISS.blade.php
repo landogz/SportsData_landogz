@@ -184,7 +184,7 @@
         <tbody>
             <tr>
                 <td class="first-column">MERCER</td>
-                <td  class="categories-border-right">9/7</td>
+                <td  class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>73-7</td>
                 <td style="text-align: center;">NL</td>
@@ -219,13 +219,22 @@
                 <td class="categories-border-right">57&emsp;Und</td>
             </tr>
             <tr>
-                <td class="first-column">LSU •</td>
+                <td class="first-column">&emsp;LSU •</td>
                 <td class="categories-border-right" >9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>55-49</td>
                 <td style="text-align: center;">3</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">66'&emsp;Ovr</td>
+                <td class="categories-border-right">66’&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">&emsp;ARKANSAS •</td>
+                <td class="categories-border-right" >10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-20</td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">64'&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@Auburn •</td>

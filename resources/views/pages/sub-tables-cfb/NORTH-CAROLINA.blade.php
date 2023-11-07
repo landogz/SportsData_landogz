@@ -436,7 +436,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-10/h6>
+                <h6>13-10
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

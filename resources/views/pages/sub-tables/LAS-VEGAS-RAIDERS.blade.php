@@ -248,7 +248,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Detroit M</td>
-                <td>10/30</td>
+                <td class="categories-border-right">10/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>14-26</td>
                 <td style="text-align: center;">&nbsp;7</td>

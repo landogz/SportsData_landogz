@@ -89,7 +89,8 @@
     .tendecies-blue-light-gray-with-darker-wrapper-table-between-inside,
     .border-blue-light-gray-with-darker-solid-header-between-white-inside,
     .tendecies-yellow-orange-with-blueish-wrapper-table-between-inside,
-    .border-yellow-orange-with-blueish-solid-header-between-white-inside{
+    .border-yellow-orange-with-blueish-solid-header-between-white-inside,
+    .tendecies-pure-orange-with-dark-color-wrapper-table-between-inside{
         display: grid !important;
         grid-template-columns: 70px 1fr !important;
         /* gap: 10px !important; */

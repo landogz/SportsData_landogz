@@ -311,37 +311,37 @@
         <div class="col-sm-3" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">5-6</h6>
+                <h6 style="margin-top:0px;">4-4</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">3-4</h6>
+                <h6 style="margin-top:0px;">5-4</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">6-5</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Dog</h6>
-                <h6 style="margin-top:0px;">3-6</h6>
+                <h6 style="margin-top:0px;">5-5</h6>
             </div>
         </div> 
         <div class="col-sm-3"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">5-6</h6>
+                <h6 style="margin-top:0px;">5-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">4-3</h6>
+                <h6 style="margin-top:0px;">3-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">6-10</h6>
+                <h6 style="margin-top:0px;">7-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Vs NConf</h6>
-                <h6 style="margin-top:0px;">4-0</h6>
+                <h6 style="margin-top:0px;">2-0</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -370,7 +370,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">BEAVERS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-5 • FAVS: 4-3 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 2-5 • FAVS: 4-3 • DOGS: 1-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -383,23 +383,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-4 vs Foe off Loss</h6>
-                <h6>( 0-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>7-3 vs -500 Foe</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>6-4 off DD Loss</h6>
-                <h6>( 0-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Foe off SuATS Win</h6>
+                <h6>0</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -414,57 +414,57 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-20</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-12</h6>
+                <h6>4-10</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-8</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>H vRvg</h6>
+                <h6>7-7</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-4</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>18-11</h6>
+                <h6>4-9</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>A Conf</h6>
-                <h6>15-13</h6>
+                <h6>AwRvg</h6>
+                <h6>5-6</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>H off Away</h6>
-                <h6>11-11</h6>
+                <h6>Hm off Away</h6>
+                <h6>6-10</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-8</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
-                <h6>A off Home</h6>
-                <h6>15-10</h6>
+                <h6>Aw off Home</h6>
+                <h6>7-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-5</h6>
+                <h6>3-3</h6>
             </div>
         </div>
     </div>
@@ -476,46 +476,58 @@
         <div class="border-light-gold-red-solid-header-between mt-2">
             <div class="border-light-gold-red-solid-header-between-white">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>H Favs</h6>
-                    <h6>1-4</h6>
+                    <h6>Home</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>H Dogs</h6>
-                    <h6>2-4</h6>
+                    <h6>H Fav</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>H vRvg</h6>
-                    <h6>1-5</h6>
+                    <h6>DD HF</h6>
+                    <h6>1-1</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>HvRvg</h6>
+                    <h6>2-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-light-gold-red-solid-header-between-white">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>Away</h6>
+                    <h6>1-7</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>A Fav</h6>
+                    <h6>1-4</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>DD RF</h6>
                     <h6>0-1</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6>
-                    <h6>6-8</h6>
-                </div>
-                <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>A wRvg</h6>
-                    <h6>5-7</h6>
+                    <h6>AwRvg</h6>
+                    <h6>0-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6>
-                    <h6>17-9</h6>
+                    <h6>Vs Top 16</h6>
+                    <h6></h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6>
-                    <h6>6-3</h6>
+                    <h6>Home</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
-                    <h6>After Div</h6>
-                    <h6>15-9</h6>
+                    <h6>Away</h6>
+                    <h6>1-6</h6>
+                </div>
+                <div class="border-light-gold-red-solid-header-between-white-inside">
+                    <h6>N Conf</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
         </div>

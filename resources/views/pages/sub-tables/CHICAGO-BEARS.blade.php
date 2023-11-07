@@ -260,7 +260,7 @@
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>17-24</td>
-                <td style="text-align: center;">8</td>
+                <td style="text-align: center;">&nbsp;8</td>
                 <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">42&emsp;Und</td>
             </tr>

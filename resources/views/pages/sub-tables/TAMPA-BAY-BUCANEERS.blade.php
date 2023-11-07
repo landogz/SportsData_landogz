@@ -257,7 +257,7 @@
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>37-39</td>
-                <td style="text-align: center;">2'</td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">40&emsp; Ovr</td>
             </tr>  <tr>

@@ -476,7 +476,7 @@
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>12-8</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>DD HF</h6>
