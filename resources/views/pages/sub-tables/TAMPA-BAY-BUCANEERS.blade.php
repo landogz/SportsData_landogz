@@ -260,11 +260,11 @@
                 <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">40&emsp; Ovr</td>
-            </tr>  <tr>
-                <td class="first-column">@Houston</td>
-                <td>11/5</td>
+            </tr> 
+            <tr>
+                <td class="first-column">TENNESSEE</td>
+                <td>11/12</td>
                 <td colspan="3"></td>
-                
                 <td colspan="2"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -274,13 +274,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Houston</td>
-                <td>11/5</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-8 ATS Game 8</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td>11/12</td>
