@@ -345,7 +345,7 @@
 <!--### crimson-dark-bluey TABLE SOLID COLOR-->
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
-        <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 3-3 • DOGS: 5-4</h6>
     </div>
 

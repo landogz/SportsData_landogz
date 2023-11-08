@@ -265,6 +265,13 @@
                 <td class="categories-border-right">41&emsp; Und</td>
 
             </tr>
+            <tr>
+                <td class="first-column">DETROIT</td>
+                <td>11/12</td>
+                <td colspan="3"></td>
+                
+                <td colspan="2"></td>
+            </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -273,14 +280,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@NY Jets M</td>
-                <td>11/6</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">4-1 ATS Game 8</td>
-
-            </tr>
+          
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td>11/12</td>
@@ -347,7 +347,7 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-7 • FAVS: 0-8 • DOGS: 4-4</h6>
     </div>
 
