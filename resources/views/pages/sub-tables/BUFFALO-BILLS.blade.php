@@ -277,6 +277,12 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
+                <td class="first-column">DENVER M</td>
+                <td>11/13</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>11/19</td>
                 <td colspan="3"></td>

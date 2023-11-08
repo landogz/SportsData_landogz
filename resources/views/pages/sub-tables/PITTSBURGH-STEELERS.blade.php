@@ -343,7 +343,7 @@
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 5-8 2019</h6>
+        <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-2 • FAVS: 4-3 • DOGS: 4-3</h6>
     </div>
 

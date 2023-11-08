@@ -185,7 +185,7 @@ h4.interactive {
                 <p>
                     Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff strategies when preparing their teams to win games synthesizing our Winning Game Plan
                     <br><br>
-                    This perspective highlights the Second Quarter Team Tendencies in Games 5-8 dating back to 2019 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen
+                    This perspective highlights the Third Quarter Team Tendencies in Games 9-12 dating back to 2019 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen 
                     <br><br>
                     Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
                     <br><br>
