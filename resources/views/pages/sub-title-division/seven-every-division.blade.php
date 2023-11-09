@@ -149,12 +149,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC South</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0-0</h6>
-                    <h6>RF 3-0</h6>
+                    <h6>HF 0-1</h6>
+                    <h6>RF 2-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 2-1</h6>
-                    <h6>RD 2-1</h6>
+                    <h6>RD 3-0</h6>
                 </div>
             </div>
         </div>

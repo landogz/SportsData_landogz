@@ -267,9 +267,12 @@
 
             <tr>
                 <td class="first-column">NY JETS</td>
-                <td>11/12</td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">36&emsp;</td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>

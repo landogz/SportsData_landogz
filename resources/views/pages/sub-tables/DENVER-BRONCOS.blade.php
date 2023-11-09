@@ -267,8 +267,12 @@
             <tr>
                 <td class="first-column">@Buffalo M</td>
                 <td>11/13</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;7'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47</td>
+
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>

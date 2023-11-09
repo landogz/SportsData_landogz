@@ -266,9 +266,12 @@
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
-                <td>11/12</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">39&emsp;</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>

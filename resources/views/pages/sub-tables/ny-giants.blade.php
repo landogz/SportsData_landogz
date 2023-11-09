@@ -266,8 +266,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Dallas •</td>
-                <td>11/12</td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;17</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">38'&emsp;</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>

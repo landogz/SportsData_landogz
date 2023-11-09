@@ -265,10 +265,12 @@
                 <td class="categories-border-right">51&emsp; Und</td>
             </tr> <tr>
                 <td class="first-column">HOUSTON •</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">47'&emsp;</td>
             </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>

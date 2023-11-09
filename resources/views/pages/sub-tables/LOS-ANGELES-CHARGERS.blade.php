@@ -267,10 +267,12 @@
             </tr>
             <tr>
                 <td class="first-column">DETROIT</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">48'&emsp;</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>

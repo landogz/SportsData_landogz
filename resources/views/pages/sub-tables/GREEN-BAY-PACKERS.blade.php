@@ -265,9 +265,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">39&emsp;</td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>

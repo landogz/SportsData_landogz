@@ -264,10 +264,12 @@
                 <td class="categories-border-right">41&emsp; Und</td>
             </tr> <tr>
                 <td class="first-column">@Las Vegas*</td>
+                <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">36&emsp;</td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
