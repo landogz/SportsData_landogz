@@ -270,8 +270,14 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>13-16</td>
                 <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDW</td>
                 <td class="categories-border-right">38'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DALLAS</td>
+                <td>11/19</td>
+                <td colspan="2"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -282,12 +288,7 @@
             </tr>    
 
            
-            <tr>
-                <td class="first-column">@Chicago T</td>
-                <td>11/9</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 9</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td>11/19</td>

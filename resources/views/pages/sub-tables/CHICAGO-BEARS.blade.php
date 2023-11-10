@@ -270,7 +270,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>16-13</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">38'&emsp;Und&emsp;</td>
             </tr>
             <tr>
