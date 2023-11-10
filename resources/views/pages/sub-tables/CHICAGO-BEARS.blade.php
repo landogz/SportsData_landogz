@@ -267,11 +267,17 @@
             <tr>
                 <td class="first-column">CAROLINA T</td>
                 <td class="categories-border-right" >11/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-13</td>
+                <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'&emsp;</td>
+                <td class="categories-border-right">38'&emsp;Und&emsp;</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Detroit •</td>
+                <td>11/19</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
@@ -281,13 +287,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">CAROLINA T</td>
-                <td>11/9</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-4 ATS Game 10</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">@Detroit •</td>
                 <td>11/19</td>
@@ -347,7 +347,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 2-7 • FAVS: 1-6 • DOGS: 3-8</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 2-7 • FAVS: 1-7 • DOGS: 3-8</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -370,8 +370,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-19 vs Foe off Loss w/ rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-20 vs Foe off Loss w/ rvg</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -391,11 +391,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-22</h6>
+                <h6>13-23</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-9</h6>
+                <h6>4-10</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -403,7 +403,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-17</h6>
+                <h6>9-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -429,7 +429,7 @@
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-16</h6>
+                <h6>8-17</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -484,7 +484,7 @@
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-14</h6>
+                    <h6>9-15</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

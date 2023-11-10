@@ -267,11 +267,11 @@
             <tr>
                 <td class="first-column">@Chicago T</td>
                 <td class="categories-border-right">11/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-16</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'&emsp;</td>
+                <td class="categories-border-right">38'&emsp;Und</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -347,7 +347,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -410,7 +410,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -418,11 +418,11 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-16</h6>
+                <h6>16-16</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -437,7 +437,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
