@@ -369,7 +369,7 @@
 
     <div class="tendencies-sky-blue-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/mississippi.jpg') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/mississippi.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

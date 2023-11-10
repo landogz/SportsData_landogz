@@ -370,7 +370,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/miamifla.jpg') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/miamifla.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

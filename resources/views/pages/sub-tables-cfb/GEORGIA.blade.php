@@ -380,7 +380,7 @@
 
     <div class="tendencies-dark-light-green-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/georgia.jpg') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/georgia.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
