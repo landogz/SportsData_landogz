@@ -380,7 +380,7 @@
 
     <div class="tendencies-sky-blue-black-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/oklahoma.jpg') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/oklahoma.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

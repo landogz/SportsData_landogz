@@ -374,7 +374,7 @@
 
     <div class="tendencies-red-yellow-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/michigan.jpg') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/michigan.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
