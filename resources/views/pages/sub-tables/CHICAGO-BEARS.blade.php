@@ -251,7 +251,7 @@
                 <td class="categories-border-right">10/29</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>13-30</td>
-                <td style="text-align: center;">9'</td>
+                <td style="text-align: center;">&nbsp;9'</td>
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">46&emsp;Und</td>
             </tr>
