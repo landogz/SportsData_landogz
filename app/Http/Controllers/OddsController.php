@@ -432,7 +432,7 @@ class OddsController extends Controller
         
         $odds->where('leagues.active', 1);
         $odds->groupBy('odds.sportsbook', 'odds.rot');
-        $odds->orderBy('odds.event_id', 'asc');
+        $odds->orderBy('odds.event_datetime_input', 'asc');
         $odds->orderBy('odds.league_id', 'asc');
 
         return $odds->get();
