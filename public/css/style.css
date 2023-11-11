@@ -33,10 +33,9 @@ ul.ScoreCell__Competitors {
 	/*padding-bottom: 10px;*/
 }
 .ScoreCell__Truncate, .ScoreCell__Score  {
-<<<<<<< HEAD
 	font-size: 18px !important;
 }
-=======
+
 	font-size: 14px !important;
 }
 .ScoreCell__Item.loser {
@@ -45,7 +44,6 @@ ul.ScoreCell__Competitors {
 ul.ScoreCell__Competitors {
   margin-top: -78px !important;
 } 
->>>>>>> a2bb11be6a363b5db488ec0e190da679b54c2743
 /*  Toggle Switch  */
 
 .toggleSwitch span span {
