@@ -9,7 +9,7 @@
             <div class="container">
                <div class="column1" id="header_">
                   <div class="part-icon text-center">
-                     <img src="{{ asset($odd[0]->logo_one) }}" alt="NFL" height="70">
+                     <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="70">
                   </div>
                </div>
             </div>
@@ -41,12 +41,16 @@
                         <table id="first_table">
                            <tr style="font-size: 13px;padding-top: 10px;">
                               <th>
-                                 <p style="font-size: 10px;color: #ff6000;"><strong>{{ $odd[0]->time_input }}</strong></p>
+                                 <p style="font-size: 10px;color: #ff6000;">
+                                    <strong>{{ $odd[0]->time_input }}</strong>
+                                 </p>
                               </th>
-                              <th></th>
-                              <th>Side</th>
-                              <th>O | U</th>
-                              <th>MLine</th>
+                              <th>
+                                 <span>{{ $odd[0]->event_date_formatted }}</span>
+                              </th>
+                              <th>{{ (!is_null($odd[0]->away_rot) && !is_null($odd[0]->home_rot)) ? 'HT' : 'Side' }}</th>
+                              <th>{{ (!is_null($odd[0]->away_rot) && !is_null($odd[0]->home_rot)) ? 'FNL' : 'O | U' }}</th>
+                              <th>{{ (!is_null($odd[0]->away_rot) && !is_null($odd[0]->home_rot)) ? 'ATS' : 'MLine' }}</th>
                            </tr>
                            <tbody style="line-height: 3;">
                               @forelse ($odd as $odd_team_data)
@@ -64,17 +68,17 @@
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:16px; font-weight:600;">
-                                          42%
+                                          {{ (!is_null($odd_team_data->away_rot) && !is_null($odd_team_data->home_rot)) ? '' :  '42%' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:16px; font-weight:600;">
-                                          13%
+                                          {{ (!is_null($odd_team_data->away_rot) && !is_null($odd_team_data->home_rot)) ? '' :  '13%' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" >
-                                          22%
+                                          {{ (!is_null($odd_team_data->away_rot) && !is_null($odd_team_data->home_rot)) ? '' :  '22%' }}
                                        </span>
                                     </td>
                                  </tr>
@@ -182,9 +186,15 @@
                                  <p style="font-size: 10px;color: #ff6000;"><strong>{{ $odd[0]->time_input }}</strong></p>
                               </th>
                               <th></th>
-                              <th>Side</th>
-                              <th>O | U</th>
-                              <th>MLine</th>
+                              @if(!is_null($odd[0]->score_event_id))
+                                 <th>HT</th>
+                                 <th>FNL</th>
+                                 <th>ATS</th>
+                              @else
+                                 <th>Side</th>
+                                 <th>O | U</th>
+                                 <th>MLine</th>
+                              @endif
                            </tr>
                            <tbody style="line-height: 3;">
                               @forelse ($odd as $odd_team_data)
@@ -200,9 +210,15 @@
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
-                                    <td><span class="score-number" style="font-size:16px; font-weight:600;">42%</span></td>
-                                    <td><span class="score-number" style="font-size:16px; font-weight:600;">13%</span></td>
-                                    <td><span class="score-number" >22%</span></td>
+                                    @if(!is_null($odd[0]->score_event_id))
+                                       <th>{{ $odd_team_data->half_time_score }}</th>
+                                       <th>{{ $odd_team_data->final_score }}</th>
+                                       <th>{{ $odd_team_data->ats }}</th>
+                                    @else
+                                       <td><span class="score-number" style="font-size:16px; font-weight:600;">42%</span></td>
+                                       <td><span class="score-number" style="font-size:16px; font-weight:600;">13%</span></td>
+                                       <td><span class="score-number" >22%</span></td>
+                                    @endif
                                  </tr>
                                  @empty
                                    <tr colspan="5">

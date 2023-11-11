@@ -13,6 +13,8 @@ use App\Models\Leagues;
 use App\Models\Teams;
 use App\Models\Sports;
 
+use Carbon\Carbon;
+
 class OddsController extends Controller
 {
     public function __construct()
@@ -43,6 +45,322 @@ class OddsController extends Controller
 
         // Loop Odds details
         foreach( $odds as $odd):
+            // Added event date formatted for display
+            $event_date_formatted           = new Carbon($odd->event_datetime_input);
+            $odd['event_date_formatted']    = $event_date_formatted->format('l m/j');
+            $odd['final_score']             = 'N/A';
+            $odd['half_time_score']         = 'N/A';
+            $odd['ats']                     = 'N/A';
+            $odd['ot']                      = false;
+            $qt1 = 0;
+            $qt2 = 0;
+            $top1 = 0;
+            $top2 = 0;
+            $top3 = 0;
+            $top4 = 0;
+            $top5 = 0;
+            $bot1 = 0;
+            $bot2 = 0;
+            $bot3 = 0;
+            $bot4 = 0;
+            $bot5 = 0;
+            $cnt_gp = 0;
+            $gp1 = (int)$odds[0]->game_price ?? 0;
+            $gp2 = (int)$odds[1]->game_price ?? 0;
+            if(abs($gp1) > abs($gp2)):
+                $odds[0]['GP'] = true;
+                $odds[1]['GP'] = false;
+            else:
+                $odds[0]['GP'] = false;
+                $odds[1]['GP'] = true;
+            endif;
+
+            if(in_array((int)$odd->period_id, array(3, 4, 5, 25))):
+                $odd['ot'] = true;
+            endif;
+
+            // Score logic to get Half Time score, Final Score and ATS
+            if(!is_null($odd->away_rot) && !is_null($odd->home_rot)):
+                if(count($odd->period_summary) > 0):
+                    // Final Score
+                    if((int)$odd->period_id == 0 && $odd->period == 'FINAL'):
+                        $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
+                        $away_score = (int)$odd->away_score;
+                        $home_score = (int)$odd->home_score;
+                        $greater_score = (($away_score > $home_score) ? 'AWAY' : ($home_score > $away_score) ? 'HOME' : 'DRAW');
+
+                        if((int)$odd->league_id == 9):
+                            if($odd->money_line == '+0'):
+                                // if($odd->GP):
+                                // else:
+                                // endif;
+                                if($odd->side == 'AWAY'):
+                                    if($odd->side == $greater_score):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' W';
+                                    else:
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' L';
+                                    endif;
+                                else:
+                                    $total_score = ((int)$away_score + (int)$home_score);
+
+                                    if($total_score == 0):
+                                        $odd['ats'] = '';
+                                    else:
+                                        if($total_score == (float)$odd->total):
+                                            $odd['ats'] = 'Push '.$odd->total;
+                                        elseif($total_score > (float)$odd->total):
+                                            $odd['ats'] = 'Ovr '.$odd->total;
+                                        else:
+                                            $odd['ats'] = 'Und '.$odd->total;
+                                        endif;
+                                    endif;
+                                endif;
+                            else:
+
+                                if((float)$odd->money_line < 0):
+                                    $row_score = 0;
+                                    $other_score = 0;
+
+                                    if($odd->side == 'AWAY'):
+                                        $row_score = $away_score;
+                                        $other_score = $home_score;
+                                    else:
+                                        $row_score = $home_score;
+                                        $other_score = $away_score;
+                                    endif;
+
+                                    $diff_score = ((int)$row_score - abs((float)$odd->money_line));
+                                    if($diff_score > $other_score):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' W';
+                                    elseif($diff_score > $other_score):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' L';
+                                    else:
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' P';
+                                    endif;
+                                else:
+                                    $total_score = ((int)$away_score + (int)$home_score);
+
+                                    if($total_score == 0):
+                                        $odd['ats'] = '';
+                                    else:
+                                        if($total_score == (float)$odd->total):
+                                            $odd['ats'] = 'Push '.$odd->total;
+                                        elseif($total_score > (float)$odd->total):
+                                            $odd['ats'] = 'Ovr '.$odd->total;
+                                        else:
+                                            $odd['ats'] = 'Und '.$odd->total;
+                                        endif; 
+                                    endif;
+                                endif;
+
+                            endif;
+                        elseif(in_array((int)$odd->league_id, array(5, 7))):
+                            if((int)$odd->game < 0):
+                                $row_score = 0;
+                                $other_score = 0;
+
+                                if($odd->side == 'AWAY'):
+                                    $row_score = $away_score;
+                                    $other_score = $home_score;
+                                else:
+                                    $row_score = $home_score;
+                                    $other_score = $away_score;
+                                endif;
+
+                                $diff_score = ((int)$row_score - abs((int)$odd->game));
+                                if($diff_score > $other_score):
+                                    $odd['ats'] = substr($odd->team_name, 0, 3).' W';
+                                elseif($diff_score > $other_score):
+                                    $odd['ats'] = substr($odd->team_name, 0, 3).' L';
+                                else:
+                                    $odd['ats'] = substr($odd->team_name, 0, 3).' P';
+                                endif;
+                            else:
+                                $total_score = ((int)$away_score + (int)$home_score);
+
+                                if($total_score == 0):
+                                    $odd['ats'] = '';
+                                else:
+                                    if($total_score == (float)$odd->total):
+                                        $odd['ats'] = 'Push '.$odd->total;
+                                    elseif($total_score > (float)$odd->total):
+                                        $odd['ats'] = 'Ovr '.$odd->total;
+                                    else:
+                                        $odd['ats'] = 'Und '.$odd->total;
+                                    endif; 
+                                endif;
+                            endif;
+
+                            if($odd->ot):
+                                $odd['final_score'] = $odd->final_score.'ot';
+                            endif;
+                        else:
+                            if((int)$odd->league_id == 5 || (int)$odd->league_id == 7):
+                                $current = ((int)$odd->game > 0) ? substr($odd->ov_un, 1) : $odd->money_line;
+                            elseif((int)$odd->league_id == 9):
+                                $current = $odd->game;
+                            elseif((int)$odd->league_id == 10):
+                                $current = $odd->matchup;
+                            elseif((int)$odd->league_id == 11):
+                                $current = ((int)$odd->strokes > 0) ? substr(explode(" ", $odd->draw)[0], 1) : $odd->strokes;
+                            elseif((int)$odd->league_id == 14):
+                                $current = $odd->to_win;
+                            else:
+                                $current = ((int)$odd->game > 0) ? substr($odd->ov_un, 1) : $odd->game;
+                            endif;
+
+                            if((float)$current < 0):
+                                if($odd->side == $greater_score):
+                                    $diff_score = 0;
+                                    if($greater_score == 'AWAY'):
+                                        $diff_score = ($away_score - $home_score);
+                                    else:
+                                        $diff_score = ($home_score - $away_score);
+                                    endif;
+
+                                    if($diff_score == abs((float)$current)):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' P';
+                                    elseif($diff_score < abs((float)$current)):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' L';
+                                    else:
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' W';
+                                    endif;
+                                else:
+                                    $odd['ats'] = substr($odd->team_name, 0, 3).' L';
+                                endif;
+                            else:
+                                $total_score = ((int)$away_score + (int)$home_score);
+
+                                if($total_score == 0):
+                                    $odd['ats'] = '';
+                                else:
+                                    if($total_score > (float)$odd->total):
+                                        $odd['ats'] = 'Ovr '.$odd->total;
+                                    else:
+                                        $odd['ats'] = 'Und '.$odd->total;
+                                    endif; 
+                                endif;
+
+                                if($odd->ot):
+                                    $odd['final_score'] = $odd->final_score.'ot';
+                                endif;
+
+                            endif;
+                        endif;
+                        // End of Final Score
+                    else:
+                        // 1st Half Scrores
+                        foreach($odd->period_summary as $game_period):
+                            if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
+                                if((int)$game_period->period_id == 176):
+                                    if($odd->rot == $odd->away_rot):
+                                        $odd['half_time_score'] = $game_period->away_score;
+                                    else:
+                                        $odd['half_time_score'] = $game_period->home_score;
+                                    endif;
+                                endif;
+                            elseif((int)$odd->league_id == 5):
+
+                                if($odd->side == 'AWAY'):
+                                    switch (strtoupper($game_period->name)):
+                                        case 'TOP 1ST':
+                                                $top1 = $game_period->away_score;
+                                            break;
+                                        case 'TOP 2ND':
+                                                $top3 = $game_period->away_score;
+                                            break;
+                                        case 'TOP 3RD':
+                                                $top3 = $game_period->away_score;
+                                            break;
+                                        case 'TOP 4TH':
+                                                $top4 = $game_period->away_score;
+                                            break;
+                                        case 'TOP 5TH':
+                                                $top5 = $game_period->away_score;
+                                            break;
+                                    endswitch;
+
+                                else:
+                                    switch (strtoupper($game_period->name)):
+                                        case 'BOT 1ST':
+                                                $bot1 = $game_period->home_score;
+                                            break;
+                                        case 'BOT 2ND':
+                                                $bot3 = $game_period->home_score;
+                                            break;
+                                        case 'BOT 3RD':
+                                                $bot3 = $game_period->home_score;
+                                            break;
+                                        case 'BOT 4TH':
+                                                $bot4 = $game_period->home_score;
+                                            break;
+                                        case 'BOT 5TH':
+                                                $bot5 = $game_period->home_score;
+                                            break;
+                                    endswitch;
+                                endif;
+
+                            elseif(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
+
+                                if(strtoupper($game_period->name) == '1ST Q'):
+
+                                    if($odd->side == 'AWAY'):
+                                        $qt1 = $game_period->away_score;
+                                    else:
+                                        $qt1 = $game_period->home_score;
+                                    endif;
+
+                                elseif(strtoupper($game_period->name) == '2ND Q'):
+
+                                    if($odd->side == 'AWAY'):
+                                        $qt2 = $game_period->away_score;
+                                    else:
+                                        $qt2 = $game_period->home_score;
+                                    endif;
+
+                                endif;
+
+                            elseif((int)$odd->league_id == 7):
+
+                                if((int)$game_period->period_id == 230):
+                                    if($odd->rot == $odd->away_rot):
+                                        $odd['half_time_score'] = $game_period->away_score;
+                                    else:
+                                        $odd['half_time_score'] = $game_period->home_score;
+                                    endif;
+                                endif;
+
+                            elseif(in_array((int)$odd->league_id, array(9, 10, 14))):
+
+                                if((int)$game_period->period_id == 240):
+                                    if($odd->rot == $odd->away_rot):
+                                        $odd['half_time_score'] = $game_period->away_score;
+                                    else:
+                                        $odd['half_time_score'] = $game_period->home_score;
+                                    endif;
+                                endif;
+
+                            endif;
+
+                        endforeach;
+
+                        if((int)$odd->league_id == 5):
+                            if($odd->side == 'AWAY'):
+                                $odd['half_time_score'] = ((int)$top1 + (int)$top2 + (int)$top3 + (int)$top4 + (int)$top5);
+                            else:
+                                $odd['half_time_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5);
+                            endif;
+                        endif;
+
+                        if(in_array((int)$odd->league_id, array(7, 2, 3, 8, 18))):
+                            $odd['half_time_score'] = ((int)$qt1 + (int)$qt2);
+                        endif;
+                    endif;
+                    // End of 1st Half Scrores
+                endif;
+
+            endif;
+
             array_push($odd_arr, $odd);
             $count++;
             if($count == 2):
@@ -76,6 +394,7 @@ class OddsController extends Controller
                             scores.period as score_period,
                             scores.period_id as score_period_id,
                             scores.period_summary,
+                            scores.event_id as score_event_id,
                             sports_book.sportsbook_id,
                             sports_book.name,
                             sports_book.abbreviation_one,
@@ -113,7 +432,8 @@ class OddsController extends Controller
         
         $odds->where('leagues.active', 1);
         $odds->groupBy('odds.sportsbook', 'odds.rot');
-        $odds->orderBy('odds.league_id', 'asc');
+        // $odds->orderBy('odds.rot', 'asc');
+        // $odds->orderBy('odds.league_id', 'asc');
 
         return $odds->get();
     }
@@ -313,8 +633,6 @@ class OddsController extends Controller
         $sport_id = $request->sport_id ?? null;
         
         $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
-        // dd($request->default);
-        // dd($odds[0]);
         return view('pages.odds.details', 
             [
                 'odds' => $odds
