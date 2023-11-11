@@ -87,7 +87,7 @@ class OddsController extends Controller
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
-                        $greater_score = (($away_score > $home_score) ? 'AWAY' : ($home_score > $away_score) ? 'HOME' : 'DRAW');
+                        $greater_score = ((($away_score > $home_score) ? 'AWAY' : ($home_score > $away_score)) ? 'HOME' : 'DRAW');
 
                         if((int)$odd->league_id == 9):
                             if($odd->money_line == '+0'):
