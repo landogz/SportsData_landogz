@@ -111,7 +111,7 @@
                 <td class="categories-border-right">44'&emsp; Und</td>
             </tr>
             <tr>
-                <td class="first-column">@Philadelphia</td>
+                <td class="first-column">@Philadelphia •</td>
                 <td class="categories-border-right">11/5</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>23-28</td>
