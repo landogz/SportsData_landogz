@@ -81,7 +81,7 @@ class OddsController extends Controller
 
             // Score logic to get Half Time score, Final Score and ATS
             if(!is_null($odd->score_event_id)):
-                if(count(json_encode($odd->period_summary)) > 0):
+                if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->period_id == 0 && $odd->period == 'FINAL'):
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
