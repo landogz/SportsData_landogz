@@ -80,8 +80,8 @@ class OddsController extends Controller
             endif;
 
             // Score logic to get Half Time score, Final Score and ATS
-            if(!is_null($odd->away_rot) && !is_null($odd->home_rot)):
-                if(count($odd->period_summary) > 0):
+            if(!is_null($odd->score_event_id)):
+                if(count(json_encode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->period_id == 0 && $odd->period == 'FINAL'):
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
@@ -250,7 +250,7 @@ class OddsController extends Controller
                         // End of Final Score
                     else:
                         // 1st Half Scrores
-                        foreach($odd->period_summary as $game_period):
+                        foreach(json_decode($odd->period_summary) as $game_period):
                             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
                                 if((int)$game_period->period_id == 176):
                                     if($odd->rot == $odd->away_rot):
@@ -407,11 +407,7 @@ class OddsController extends Controller
                             $join->on('open_odds.event_id', '=', 'odds.event_id');
                             $join->on('open_odds.rot', '=', 'odds.rot');
                         })
-                        ->leftJoin('scores', function($join){
-                            $join->on('scores.event_id', '=', 'odds.event_id')
-                                ->where('scores.away_rot', '=', 'odds.rot')
-                                ->orWhere('scores.home_rot', '=', 'odds.rot');
-                        })
+                        ->leftJoin('scores','scores.event_id', 'odds.event_id')
                         ->leftJoin('teams', 'teams.team_id', 'odds.team_id')
                         ->leftJoin('sports_book', 'sports_book.sportsbook_id', 'odds.sportsbook')
                         ->join('leagues', 'leagues.league_id', 'odds.league_id');
