@@ -268,11 +268,20 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-34</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">44'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE •</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">45</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -282,13 +291,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">SAN FRANCISCO</td>
-                <td>11/12</td>
-                <td colspan="3">0-3 L3.</td>
-                
-                <td colspan="2">0-4 oU Game 9</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td>11/19</td>
@@ -349,7 +352,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-5 • FAVS: 0-1 • DOGS: 6-9</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-5 • FAVS: 0-1 • DOGS: 6-10</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -367,13 +370,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 Home w/ rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-12 Home w/ rvg</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 Dogs vs Foe off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-12 Dogs vs Foe off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,7 +396,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -401,7 +404,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -431,7 +434,7 @@
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -486,7 +489,7 @@
             <div class="">
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-14</h6>
+                    <h6>9-15</h6>
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

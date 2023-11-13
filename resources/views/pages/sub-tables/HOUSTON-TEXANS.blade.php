@@ -269,11 +269,20 @@
             </tr>  <tr>
                 <td class="first-column">@Cincinnati</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-27</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">45'&emsp;Ovr
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">47'&emsp;
+                <td class="categories-border-right">&emsp;
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -284,13 +293,7 @@
             </tr>
 
           
-            <tr>
-                <td class="first-column">@Cincinnati</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-6 oU Game 9</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>11/19</td>
@@ -351,7 +354,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 3-3 • FAVS: 1-2 • DOGS: 5-8</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 1-2 • DOGS: 6-8</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -364,8 +367,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 -500 sv Foe off H Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-2 -500 sv Foe off H Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,8 +382,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 oU Dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-12 oU Dogs</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -414,7 +417,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-17</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -422,11 +425,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-14</h6>
+                <h6>17-14</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-12</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -441,7 +444,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-11</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

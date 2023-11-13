@@ -266,11 +266,20 @@
             <tr>
                 <td class="first-column">@Minnesota</td>
                 <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-27</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">41&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">41&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -279,12 +288,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
-            <tr>
-                <td class="first-column">@Minnesota</td>
-                <td>11/12</td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>11/19</td>
@@ -344,7 +348,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-3 • FAVS: 7-3 • DOGS: 1-6</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 7-4 • DOGS: 1-6</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -407,11 +411,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-15</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-10</h6>
+                <h6>12-11</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -419,7 +423,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -434,7 +438,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-8</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -481,7 +485,7 @@
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-11</h6>
+                    <h6>14-12</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

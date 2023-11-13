@@ -264,11 +264,20 @@
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-3</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">44'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TAMPA BAY</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">45&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -279,12 +288,7 @@
             </tr>
 
 
-            <tr>
-                <td class="first-column">@Jacksonville</td>
-                <td>11/12</td>
-                <td colspan="2">3-0 L3</td>
-                <td colspan="2"></td>
-            </tr>
+          
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td>11/19</td>
@@ -344,7 +348,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-2 • FAVS: 6-4 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-2 • FAVS: 7-4 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -362,13 +366,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 vs Foe off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>17-4 vs Foe off BB Wins</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-14 vs Foe w/ rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-14 vs Foe w/ rvg</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -407,11 +411,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-17</h6>
+                <h6>24-17</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -434,7 +438,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-9</h6>
+                <h6>12-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

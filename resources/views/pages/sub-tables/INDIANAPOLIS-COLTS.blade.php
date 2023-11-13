@@ -268,11 +268,20 @@
             <tr>
                 <td class="first-column">n New England *</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>10-6</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">42&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">43&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -281,13 +290,7 @@
                 
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">n New England *</td>
-                <td>11/12</td>
-                <td colspan="3">0-4 L4A</td>
-                
-                <td colspan="2">7-1 ATS Game 10</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>11/19</td>
@@ -348,7 +351,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 6-1 • FAVS: 5-4 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 7-1 • FAVS: 6-4 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -361,8 +364,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-3 Away vs -500</h6>
-                <h6>( 1-0 )</h6>
+                <h6>14-3 Away vs -500</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -371,8 +374,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 w/ rvg vs -500 Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-2 w/ rvg vs -500 Foe</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -411,11 +414,11 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-16</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-5</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -423,7 +426,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -442,7 +445,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-3</h6>
+                <h6>8-3</h6>
             </div>
         </div>
     </div>

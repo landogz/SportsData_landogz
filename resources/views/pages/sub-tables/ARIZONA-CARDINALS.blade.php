@@ -267,11 +267,20 @@
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>25-23</td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right">HDW</td>
+                <td class="categories-border-right">43'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">43&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -281,12 +290,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">ATLANTA</td>
-                <td>11/12</td>
-                <td colspan="3"></td>
-                <td colspan="2">7-1 Ou Game 10</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">@Houston</td>
                 <td>11/19</td>
@@ -346,7 +350,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 8-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 9-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -359,8 +363,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Dogs vs -500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 Dogs vs -500</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -369,13 +373,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 vs Foe off Su$ Loss ( 0-8 H )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-12 vs Foe off Su$ Loss ( 1-8 H )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 Ou Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>15-4 Ou Home Games</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -390,7 +394,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-20</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -398,11 +402,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-8</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -428,7 +432,7 @@
         <div class="">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-11</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
