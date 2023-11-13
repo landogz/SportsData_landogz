@@ -83,7 +83,7 @@ class OddsController extends Controller
             if(!is_null($odd->score_event_id)):
                 if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
-                    if((int)$odd->period_id == 0 && $odd->period == 'FINAL'):
+                    if((int)$odd->score_period_id == 0 && $odd->score_period == 'FINAL'):
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
