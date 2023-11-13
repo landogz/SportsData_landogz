@@ -267,11 +267,20 @@
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>26-29</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">44&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS •</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">44'&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -281,12 +290,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@Seattle</td>
-                <td>11/12</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="2">7-1 Ou Game 10</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">NY GIANTS •</td>
                 <td>11/19</td>
@@ -344,7 +348,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q3 • ATS RESULTS GAMES 9-12  2019</h6>
-        <h6 class="fourteen-px">HOME:  5-1  • AWAY:  8-2  • FAVS:  3-1  • DOGS:  10-2</h6>
+        <h6 class="fourteen-px">HOME:  5-1  • AWAY:  9-2  • FAVS:  3-1  • DOGS:  11-2</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -357,18 +361,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-0 off Non Div Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>11-1 vs Non Div Foes</h6>
+                <h6>11-0 off Non Div Foes</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Away Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-1 vs Non Div Foes</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>9-1 Away Games</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -407,7 +411,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-16</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -415,11 +419,11 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-12</h6>
+                <h6>16-12</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-11</h6>
+                <h6>14-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -438,7 +442,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-7</h6>
+                <h6>5-7</h6>
             </div>
         </div>
     </div>
@@ -481,7 +485,7 @@
             <div class="">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-13</h6>
+                    <h6>10-13</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

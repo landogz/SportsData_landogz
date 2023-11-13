@@ -268,11 +268,20 @@
             <tr>
                 <td class="first-column">@Tampa Bay</td>
                 <td class="categories-border-right">11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-20</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">39'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Jacksonville •</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">38'&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
@@ -282,13 +291,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">@Tampa Bay</td>
-                <td>11/12</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
-            </tr>
+         
             <tr>
                 <td class="first-column">@Jacksonville •</td>
                 <td>11/19</td>
@@ -349,7 +352,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 3-3 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 3-3 • DOGS: 5-5</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -412,7 +415,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-19</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -420,7 +423,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-11</h6>
+                <h6>14-12</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -443,7 +446,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-3</h6>
+                <h6>9-4</h6>
             </div>
         </div>
     </div>
@@ -486,7 +489,7 @@
             <div class="">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-10</h6>
+                    <h6>14-11</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

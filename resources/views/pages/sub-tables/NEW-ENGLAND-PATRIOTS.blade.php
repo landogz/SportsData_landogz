@@ -266,11 +266,20 @@
             <tr>
                 <td class="first-column">n INDIANAPOLIS *</td>
                 <td class="categories-border-right" >11/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-10</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">43&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -280,13 +289,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>    
 
-            <tr>
-                <td class="first-column">n INDIANAPOLIS *</td>
-                <td>11/12</td>
-                <td colspan="3">4-0 L4H</td>
-                
-                <td colspan="2">1-7 oU Game 10</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>11/19</td>
@@ -347,7 +350,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-4 • FAVS: 7-5 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-5 • FAVS: 7-5 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -375,8 +378,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs -500 Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-3 vs -500 Foe</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -410,7 +413,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -418,11 +421,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-8</h6>
+                <h6>10-9</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -437,7 +440,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-9</h6>
+                <h6>13-10</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

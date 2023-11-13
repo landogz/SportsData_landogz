@@ -275,9 +275,12 @@
             </tr>
             <tr>
                 <td class="first-column">@Detroit •</td>
-                <td>11/19</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
