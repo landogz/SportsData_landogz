@@ -427,7 +427,12 @@ class OddsController extends Controller
         endif;
 
         if($default):
-            $odds->where('leagues.default', 1);
+            $odds->where('odds.sport_id', function($q)
+            {
+                $q->from('leagues')
+                    ->selectRaw('sport_id')
+                    ->where('default', 1);
+            });
         endif;
         
         $odds->where('leagues.active', 1);
