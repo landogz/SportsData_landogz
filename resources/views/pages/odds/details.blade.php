@@ -39,7 +39,7 @@
                   <div class="single-sport-box">
                      <div class="part-team center-vertical">
                         <table id="first_table">
-                           <tr style="font-size: 13px;padding-top: 10px;">
+                           <tr style="font-size: 13px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
                                  <p style="font-size: 10px;color: #ff6000;">
                                     <strong>{{ $odd[0]->time_input }}</strong>
