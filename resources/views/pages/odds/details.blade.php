@@ -185,7 +185,7 @@
                               <th>
                                  <p style="font-size: 10px;color: #ff6000;"><strong>{{ $odd[0]->time_input }}</strong></p>
                               </th>
-                              <th></th>
+                              <th data-scoreEID="{{$odd[0]->score_event_id}}"></th>
                               @if(!is_null($odd[0]->score_event_id))
                                  <th>HT</th>
                                  <th>FNL</th>
