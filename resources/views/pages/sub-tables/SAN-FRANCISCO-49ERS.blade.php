@@ -267,7 +267,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-3</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">RFW</td>
                 <td class="categories-border-right">44'&emsp;Und</td>
             </tr>
             <tr>

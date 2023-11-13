@@ -264,7 +264,7 @@
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">51&emsp; Und</td>
             </tr> <tr>
-                <td class="first-column">HOUSTON •</td>
+                <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">11/12</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>27-30</td>
