@@ -35,6 +35,7 @@
         color: #5AA3D2;
 }
     .green-yellow-table table tbody tr .first-column {
+        font-size:9px;
         padding: 3px;
         background-color: #5AA3D2;
         border-bottom: 1px solid #AFBFCE;
@@ -46,7 +47,7 @@
     }
 
     .green-yellow-table table tbody tr td {
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 800;
         white-space: nowrap;
         text-align: center;

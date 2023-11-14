@@ -300,20 +300,17 @@
         @include('pages.sub-tables-cfb.FLORIDA')
         @include('pages.sub-tables-cfb.GEORGIA')
         @include('pages.sub-tables-cfb.MICHIGAN')
-        @include('pages.sub-tables-cfb.MIAMI')
+        @include('pages.sub-tables-cfb.LOUISVILLE')
         @include('pages.sub-tables-cfb.OLE-MISS')
-        @include('pages.sub-tables-cfb.NORTH-CAROLINA')
+        @include('pages.sub-tables-cfb.MISSOURI')
         @include('pages.sub-tables-cfb.OHIO-STATE')
-        @include('pages.sub-tables-cfb.NOTRE-DAME')
         @include('pages.sub-tables-cfb.OKLAHOMA')
         @include('pages.sub-tables-cfb.OREGON')
         @include('pages.sub-tables-cfb.PENN-ST')
         @include('pages.sub-tables-cfb.OREGON-ST')
-        @include('pages.sub-tables-cfb.SOUTHERN-CAL')
-        @include('pages.sub-tables-cfb.TEXAS')        
-        @include('pages.sub-tables-cfb.WASHINGTON')
-        @include('pages.sub-tables-cfb.UTAH')
+        @include('pages.sub-tables-cfb.TEXAS')    
         @include('pages.sub-tables-cfb.WASHINGTON-ST')
+
 
 
     </div>
