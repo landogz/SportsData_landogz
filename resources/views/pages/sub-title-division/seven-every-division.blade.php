@@ -92,11 +92,11 @@
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 0-1</h6>
-                    <h6>RF 3-1</h6>
+                    <h6>RF 4-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 6-3</h6>
-                    <h6>RD 5-4</h6>
+                    <h6>HD 6-4</h6>
+                    <h6>RD 6-5</h6>
                 </div>
             </div>
         </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>17-16</h6>
+                    <h6>19-18</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>19-14</h6>
+                    <h6>21-26</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>11-17</h6>
+                    <h6>12-20</h6>
                 </div>
                 
             </div>
@@ -124,7 +124,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 5
+                    Rank 4
                 </h6>
             </div>
         </div>
@@ -140,7 +140,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 3-0</h6>
-                    <h6>RD 1-4</h6>
+                    <h6>RD 2-4</h6>
                 </div>
             </div>
 
@@ -154,7 +154,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 2-1</h6>
-                    <h6>RD 3-0</h6>
+                    <h6>RD 3-1</h6>
                 </div>
             </div>
         </div>

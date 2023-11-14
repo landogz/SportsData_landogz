@@ -267,12 +267,21 @@
             <tr>
                 <td class="first-column">@Buffalo M</td>
                 <td class="categories-border-right">11/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-22</td>
+                <td style="text-align: center;">&nbsp;7'</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">47'&emsp;Und</td>
+
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA</td>
+                <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;7'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">47</td>
-
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -281,13 +290,7 @@
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Buffalo M</td>
-                <td>11/13</td>
-                <td colspan="3">0-4 L4</td>
-                
-                <td colspan="2">1-4 Ou Game 9</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td>11/19</td>
@@ -348,7 +351,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 4-5 • FAVS: 0-2 • DOGS: 8-6</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-5 • FAVS: 0-2 • DOGS: 9-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -376,8 +379,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-21 oU Dogs vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-22 oU Dogs vs +500</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -411,7 +414,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-19</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -419,11 +422,11 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-14</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-4</h6>
+                <h6>12-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -438,7 +441,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-12</h6>
+                <h6>10-12</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -493,7 +496,7 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-9</h6>
+                    <h6>14-9</h6>
                 </div>
             </div>
         </div>
