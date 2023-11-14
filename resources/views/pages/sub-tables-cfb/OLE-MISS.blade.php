@@ -35,6 +35,7 @@
         color: white;
     }
     .sky-blue-table table tbody tr .first-column {
+        font-size:9px;
         padding: 3px;
         background-color: #1B2B4C;
         border-bottom: 1px solid #AFBFCE;
@@ -46,7 +47,7 @@
     }
 
     .sky-blue-table table tbody tr td {
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 800;
         white-space: nowrap;
         text-align: center;
@@ -363,8 +364,8 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS Q4 • ATS RESULTS GAMES 10-12 2016</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 2-4 • FAVS: 3-4 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">REBELS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 1-4 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">

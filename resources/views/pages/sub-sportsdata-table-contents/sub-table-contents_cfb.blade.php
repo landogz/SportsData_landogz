@@ -208,34 +208,25 @@ h4.interactive {
                         <h6>Table of Contents / Abbreviations Legend</h6>
                     </div> --}}
                     <div class="in-this-issue-below-row">
-                        <a href="#division_1"><h6>Alabama | Auburn</h6></a>
+                        <a href="#division_1"><h6>Ohio St | Georgia</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_2"><h6>Baylor | Cincinnati</h6></a>
+                        <a href="#division_2"><h6>Michigan | Florida St</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_3"><h6>Georgia | Iowa</h6></a>
+                        <a href="#division_3"><h6>Washington | Oregon</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_4"> <h6>Michigan | Mich State</h6></a>
+                        <a href="#division_4"> <h6>Texas | Alabama</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_5"><h6>Mississippi | Oklahoma</h6></a>
+                        <a href="#division_5"><h6>Louisville | Oregon St</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_6"> <h6>Ohio State | Pittsburgh</h6></a>
+                        <a href="#division_6"> <h6>Missouri | Penn St</h6></a>
                     </div>
                     <div class="in-this-issue-below-row">
-                        <a href="#division_7">  <h6>Ok State | Oregon</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_8"> <h6>Texas A&M | Wake Forest</h6></a></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#schedule"> <h6>College Football 3rd Quarter Active Trends</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#overtime">   <h6>College Football Playoff Weekly Schedule & Lines</h6></a>
+                        <a href="#division_7">  <h6>Oklahoma | Mississippi</h6></a>
                     </div>
                 </div>
             </div>

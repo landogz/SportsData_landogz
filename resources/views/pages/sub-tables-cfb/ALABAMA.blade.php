@@ -40,6 +40,7 @@
 }
 
 .blue-table table tbody tr .first-column {
+    font-size:9px;
     padding: 3px;
     background-color: #9F1C34;
     color: white;
@@ -50,7 +51,7 @@
 }
 
 .blue-table table tbody tr td {
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     white-space: nowrap;
     text-align: center;
@@ -352,7 +353,7 @@ padding: 0px 5px !important;
         <div class="col-sm-6"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">9-1 H vs Foe off SuATS Win</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>0
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">9-3 vs -500 Foe</h6>
