@@ -283,27 +283,27 @@ padding: 0px 5px !important;
            
             <tr>
                 <td class="first-column">@Kentucky •</td>
-                <td>11/11</td>   
+                <td class="categories-border-right">11/11</td>   
                 <td colspan="3"></td>          
-                <td colspan="3">0-4 oU Game 10</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">CHATTANOOGA</td>
-                <td>11/18</td>
+                <td class="categories-border-right">11/18</td>
                 <td colspan="1"></td>
-                <td colspan="2">0-4 L4</td>                
+                <td colspan="2"></td>                
                 <td colspan="3">0-3 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Auburn •</td>
-                <td>11/25</td>
+                <td class="categories-border-right">11/25</td>
                 <td colspan="1"></td>
                 <td colspan="2">0-3 L3A</td>                
                 <td colspan="3">1-3 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>
-                <td>12/4</td>
+                <td class="categories-border-right">12/4</td>
             </tr>
         </tbody>
     </table>
@@ -495,7 +495,7 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>3-1</h6>
+                    <h6>0-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
