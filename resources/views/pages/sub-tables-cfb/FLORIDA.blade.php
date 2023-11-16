@@ -254,41 +254,42 @@
             </tr>
             <tr>
                 <td class="first-column">SYRACUSE •</td>
-                <td>10/14</td>
+                <td class="categories-border-right">10/14</td>
             </tr>
             <tr>
                 <td class="first-column">DUKE •</td>
-                <td>10/21</td>
+                <td class="categories-border-right">10/21</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-4 oU Game 6</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Wake Forest •</td>
-                <td>10/28</td>
+                <td class="categories-border-right">10/28</td>
                 <td colspan="3">0-3 L3 / 0-4 L4A</td>
-                <td colspan="2">1-3 ATS Game 7</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh •</td>
-                <td>11/4</td>                
-                <td colspan="2">7-2 Ou Game 8</td>
+                <td class="categories-border-right">11/4</td>                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI FLA •</td>
-                <td>11/11</td>
+                <td class="categories-border-right">11/11</td>
                 <td colspan="3">1-3 L4H</td>
-                <td colspan="2">1-3 oU Game 9</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">N ALABAMA</td>
-                <td>11/18</td>
-                <td colspan="2">3-0 ATS Game 10</td>
+                <td class="categories-border-right">11/18</td>
+                <td colspan="3"></td>
+                <td colspan="2">5-1 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Florida</td>
-                <td>11/25</td>
+                <td class="categories-border-right">11/25</td>
                 <td colspan="3">1-3 L4 / 4-1 L5</td>
-                <td colspan="2">5-1 ATS Game 11</td>
+                <td colspan="2">1-3 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
@@ -369,7 +370,7 @@
 
     <div class="tendencies-red-wrapper">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/floridastate.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/Florida1.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

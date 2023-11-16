@@ -253,52 +253,52 @@
             </tr>
             <tr>
                 <td class="first-column">@Minnesota •</td>
-                <td>10/7</td>
+                <td class="categories-border-right">10/7</td>
                 <td colspan="4"></td>                
-                <td colspan="2">1-3 ATS Game 6</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">INDIANA •</td>
-                <td>10/14</td>
+                <td class="categories-border-right">10/14</td>
                 <td colspan="4"></td>
-                <td colspan="2">4-0 ATS Game 7</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Michigan St •</td>
-                <td>10/21</td>
+                <td class="categories-border-right">10/21</td>
                 <td colspan="1"></td>
-                <td colspan="3">2-7-1 L10 / 1-3 L4A</td>
-                <td colspan="2">0-3 ATS Game 8</td>
+                <td colspan="3"></td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">PURDUE •</td>
-                <td>11/4</td>
+                <td class="categories-border-right">11/4</td>
                 <td colspan="4"></td>                
-                <td colspan="2">8-0 ATS Game 9</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Penn St •</td>
-                <td>11/11</td>
+                <td class="categories-border-right">11/11</td>
                 <td colspan="1"></td>
-                <td colspan="3">4-1 L5 / 3-1 L4A</td>                
-                <td colspan="2">3-0 ATS Game 10</td>
+                <td colspan="3"></td>                
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Maryland •</td>
-                <td>11/18</td>
+                <td class="categories-border-right">11/18</td>
                 <td colspan="1"></td>
                 <td colspan="3">6-1 L7 / 4-0 L4A</td>
                 <td colspan="2">1-5 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">Ohio St •</td>
-                <td>11/25</td>
+                <td class="categories-border-right">11/25</td>
                 <td colspan="4"></td>
                 <td colspan="2">9-0 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>
-                <td>12/4</td>
+                <td class="categories-border-right">12/4</td>
             </tr>
         </tbody>
     </table>

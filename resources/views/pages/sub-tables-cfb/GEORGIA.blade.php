@@ -273,37 +273,38 @@
                 <td class="first-column">vs Florida •*</td>
                 <td>10/28</td>
                 <td colspan="4"></td>                
-                <td colspan="2">5-1 ATS Game 8</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">MISSOURI •</td>
-                <td>11/4</td>
+                <td class="categories-border-right">11/4</td>
                 <td colspan="1"></td>
                 <td colspan="3">2-6 L8 / 1-4 L5H</td>                
-                <td colspan="2">4-1 ATS Game 9</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">OLE MISS •</td>
-                <td>11/11</td>
+                <td class="categories-border-right">11/11</td>
                 <td colspan="4"></td>                
-                <td colspan="2">4-1 ATS Game 10</td>
+                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee •</td>
-                <td>11/18</td>
+                <td class="categories-border-right">11/18</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-0 L4 / 3-0 L3A</td>                
                 <td colspan="2">0-3 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Georgia Tech</td>
-                <td>11/25</td>
+                <td class="categories-border-right">11/25</td>
                 <td colspan="1"></td>
                 <td colspan="3">4-1 L5 / 5-0 L5A</td>                
                 <td colspan="2">4-1 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>
+                <td class="categories-border-right"></td>
             </tr>
         </tbody>
     </table>

@@ -154,6 +154,7 @@ border-radius: 50%;
 
 .container-max-width-custom { 
     max-width: 1630px !important;
+    margin-bottom:20px;
 }
 
 .sports-data-table-contents-wrapper { 
@@ -252,6 +253,7 @@ b.text-danger {
 }
 
 .abbreviations-legend-flex { 
+    margin-bottom:20px;
     display: flex;
     justify-content: space-between;
     padding: 1.3rem;

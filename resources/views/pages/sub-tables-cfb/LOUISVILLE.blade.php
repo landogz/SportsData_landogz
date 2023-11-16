@@ -254,44 +254,44 @@
             </tr>
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
-                <td>10/14</td>
+                <td class="categories-border-right">10/14</td>
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">DUKE •</td>
-                <td>10/28</td>
+                <td class="categories-border-right">10/28</td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">VIRGINIA TECH •</td>
-                <td>11/4</td>
+                <td class="categories-border-right">11/4</td>
                 <td colspan="3"></td>
                 
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">VIRGINIA •</td>
-                <td>11/9</td>
+                <td class="categories-border-right">11/9</td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@ Miami Fla •</td>
-                <td>11/18</td>
+                <td class="categories-border-right">11/18</td>
                 <td colspan="3"></td>
                 <td colspan="2">4-0 ATS Game Eleven</td>
             </tr>
             <tr>
                 <td class="first-column">Kentucky</td>
-                <td>11/25</td>
+                <td class="categories-border-right">11/25</td>
                 <td colspan="3">0-4 L4 / 0-4 L4H</td>                
                 <td colspan="2">0-4 ATS Game Twelve</td>
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
-                <td></td>
+                <td class="categories-border-right"></td>
                 <td colspan="3"></td>
                 
                 <td colspan="2"></td>

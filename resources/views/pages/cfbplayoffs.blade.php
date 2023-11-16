@@ -295,21 +295,29 @@
         <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division.one-every-division')
         </div> -->
-
-        @include('pages.sub-tables-cfb.ALABAMA')
-        @include('pages.sub-tables-cfb.FLORIDA')
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb.one-every-division-cfb')
+        </div>
         @include('pages.sub-tables-cfb.GEORGIA')
-        @include('pages.sub-tables-cfb.MICHIGAN')
-        @include('pages.sub-tables-cfb.LOUISVILLE')
-        @include('pages.sub-tables-cfb.OLE-MISS')
-        @include('pages.sub-tables-cfb.MISSOURI')
         @include('pages.sub-tables-cfb.OHIO-STATE')
-        @include('pages.sub-tables-cfb.OKLAHOMA')
+        @include('pages.sub-tables-cfb.MICHIGAN')
+        @include('pages.sub-tables-cfb.FLORIDA')
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb.two-every-division-cfb')
+        </div>
+        @include('pages.sub-tables-cfb.WASHINGTON')
         @include('pages.sub-tables-cfb.OREGON')
-        @include('pages.sub-tables-cfb.PENN-ST')
-        @include('pages.sub-tables-cfb.OREGON-ST')
         @include('pages.sub-tables-cfb.TEXAS')    
-        @include('pages.sub-tables-cfb.WASHINGTON-ST')
+        @include('pages.sub-tables-cfb.ALABAMA')
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb.three-every-division-cfb')
+        </div>
+        @include('pages.sub-tables-cfb.MISSOURI')
+        @include('pages.sub-tables-cfb.LOUISVILLE')
+        @include('pages.sub-tables-cfb.OREGON-ST')
+        @include('pages.sub-tables-cfb.PENN-ST')
+       
+       
 
 
 
