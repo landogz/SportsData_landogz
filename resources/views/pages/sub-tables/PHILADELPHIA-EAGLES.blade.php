@@ -273,6 +273,15 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">&emsp;</td>
             </tr>
+            <tr>
+                <td class="first-column">@Kansas City M</td>
+                <td class="categories-border-right">11/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">45'&emsp;</td>
+            </tr>
             <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
