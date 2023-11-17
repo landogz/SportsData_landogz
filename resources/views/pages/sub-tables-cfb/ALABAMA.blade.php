@@ -134,6 +134,11 @@ padding: 0px 5px !important;
     text-align: left;
 }
 
+@media only screen and (max-width: 767px){
+.bulk-various-color-table-wrapper .blue-table table tr .first-column {
+    color: white !important;
+}
+}
 
     </style>
 <div class="blue-table">
@@ -272,10 +277,10 @@ padding: 0px 5px !important;
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
-                <td>DATE</td>
-                <td>0WL</td>
-                <td colspan="2">ATS SERIES</td>
-                <td colspan="3">GAME NO. MRT</td>
+                <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">0WL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
           
           
