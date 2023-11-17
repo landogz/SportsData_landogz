@@ -189,10 +189,10 @@
                 <td  class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-3</td>
-                <td style="text-align: center;">-35'</td>
+                <td style="text-align: center;">-35.5'</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">53' &emsp;Und</td>
+                <td class="categories-border-right">53.5'&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">UNLV</td>
@@ -209,27 +209,27 @@
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-6</td>
-                <td style="text-align: center;">-40'</td>
+                <td style="text-align: center;">-40.5</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">53'&emsp;Und</td>
+                <td class="categories-border-right">53.5&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">RUTGERS •</td>
                 <td class="categories-border-right" >9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-7</td>
-                <td style="text-align: center;">-24'</td>
+                <td style="text-align: center;">-24</td>
                 <td class="categories-border-right">HFT</td>
 
-                <td class="categories-border-right">44'&emsp;Und</td>
+                <td class="categories-border-right">44.5&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Nebraska •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-7</td>
-                <td style="text-align: center;">-17'</td>
+                <td style="text-align: center;">-17.5</td>
                 <td class="categories-border-right">RFW</td>
 
                 <td class="categories-border-right">40&emsp;Ovr</td>
@@ -237,12 +237,62 @@
             <tr>
                 <td class="first-column">@Minnesota •</td>
                 <td class="categories-border-right">10/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-19'</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-10</td>
+                <td style="text-align: center;">-19.5</td>
                 <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">44'</td>
+                <td class="categories-border-right">46&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANA •</td>
+                <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-7</td>
+                <td style="text-align: center;">-32</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">45&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Michigan St •</td>
+                <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>49-0</td>
+                <td style="text-align: center;">-25.5</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">46.5&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">PURDUE •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-13</td>
+                <td style="text-align: center;">-32</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">53.5&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Penn St •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-15</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">44&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Maryland •</td>
+                <td class="categories-border-right">11/18</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">50&emsp;</td>
             </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
@@ -250,38 +300,6 @@
                 <td style="color: white !important;">0WL</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@Minnesota •</td>
-                <td class="categories-border-right">10/7</td>
-                <td colspan="4"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">INDIANA •</td>
-                <td class="categories-border-right">10/14</td>
-                <td colspan="4"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Michigan St •</td>
-                <td class="categories-border-right">10/21</td>
-                <td colspan="1"></td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">PURDUE •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="4"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Penn St •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="1"></td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Maryland •</td>

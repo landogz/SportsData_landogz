@@ -1,6 +1,14 @@
 @extends('layouts.default')
 @section('content')
 <!-- betting begin -->
+<style>
+/* .container {
+    max-width: 1300px;
+}
+#odds-details {
+    width: 55vw;
+} */
+</style>
 <div class="betting" id="in_play">
    <div class="container">
       <div class="betting-table">

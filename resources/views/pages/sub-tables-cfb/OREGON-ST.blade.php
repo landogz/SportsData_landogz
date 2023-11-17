@@ -242,10 +242,9 @@
 
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
-                <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
-                
-                <td colspan="2">GAME NO. MRT</td>
+                <td style="color:white !important;">DATE</td>
+                <td colspan="3" style="color:white !important;">ATS SERIES</td>                
+                <td colspan="2" style="color:white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">at California •</td>

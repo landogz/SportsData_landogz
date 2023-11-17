@@ -189,8 +189,8 @@
                 <td class="first-column">UT MARTIN</td>
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>45-7</td>
-                <td style="text-align: center;">NL</td>
+                <td>48-7</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
 
                 <td class="categories-border-right"></td>
@@ -209,11 +209,11 @@
                 <td class="first-column">S Carolina •</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>25-14</td>
+                <td>24-14</td>
                 <td style="text-align: center;">-26</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">53&emsp;Und</td>
+                <td class="categories-border-right">54&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">UAB</td>
@@ -223,7 +223,7 @@
                 <td style="text-align: center;">-40</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">56'&emsp;Ovr</td>
+                <td class="categories-border-right">56.5'&emsp;Ovr</td>
             </tr>            
             <tr>
                 <td class="first-column">@Auburn •</td>
@@ -233,34 +233,69 @@
                 <td style="text-align: center;">-14'</td>
                 <td class="categories-border-right">RFL</td>
 
-                <td class="categories-border-right">44'&emsp;Ovr</td>
+                <td class="categories-border-right">44.5'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">KENTUCKY •</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>51-13</td>
-                <td style="text-align: center;">-14'</td>
+                <td style="text-align: center;">-14.5'</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">47'&emsp;Ovr</td>
+                <td class="categories-border-right">47.5'&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">@Vanderbilt •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td></td>
-                <td style="text-align: center;">-32</td>
-                <td class="categories-border-right">( 4’ )</td>
+                <td>37-20</td>
+                <td style="text-align: center;">-33</td>
+                <td class="categories-border-right">( 4' )</td>
 
-                <td class="categories-border-right">56'</td>
+                <td class="categories-border-right">55&emsp;Ovr</td>
             </tr>
             <tr>
                 <td class="first-column">vs Florida •*</td>
-                <td>10/28</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>43-20</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">49.5&emsp;Ovr</td>
             </tr>
+            <tr>
+                <td class="first-column">MISSOURI •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-21</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">55&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">MISSISSIPPI</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-17</td>
+                <td style="text-align: center;">-11.5</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">59&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee •</td>
+                <td class="categories-border-right">11/18</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">58.5&emsp;</td>
+            </tr>
+
             <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -268,25 +303,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">vs Florida •*</td>
-                <td>10/28</td>
-                <td colspan="4"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">MISSOURI •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="1"></td>
-                <td colspan="3">2-6 L8 / 1-4 L5H</td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">OLE MISS •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="4"></td>                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee •</td>

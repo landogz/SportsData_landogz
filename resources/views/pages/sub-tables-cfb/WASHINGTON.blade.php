@@ -30,7 +30,7 @@
     }
 
     .light-blue-orange-blue-green-table thead tr { 
-        background-color: #B9A076;
+        background-color: #E8D3A2;
         border-bottom: 1px solid #000;
         color: white;
     }
@@ -55,7 +55,7 @@
     }
 
     .border-light-blue-orange-blue-green-solid-header { 
-        background-color: #B9A076;
+        background-color: #E8D3A2;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -85,7 +85,7 @@
     .tendencies-light-blue-orange-blue-green-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #B9A076;
+        color: #E8D3A2;
         font-weight: 800;
     }
 

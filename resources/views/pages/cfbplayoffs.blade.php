@@ -201,60 +201,47 @@
             color: white !important;
         }
         
-        .blue-table {
+        .dark-light-green-table {
             grid-area: 2;
         }
-        .red-table {
+        .purple-yellow-table {
             grid-area: 4;
         }
-        .dark-light-green-table{
+        .red-yellow-table{
             grid-area: 6;
         }
-        .red-yellow-table {
+        .red-table {
             grid-area: 8;
         }
-        .orange-violet-table {
-            grid-area: 10;
+
+
+        .light-blue-orange-blue-green-table {
+            grid-area: 11;
         }
-        .sky-blue-table {
-            grid-area: 12;
-        }
-        .green-yellow-table{
-            grid-area: 14;
-        }
-        .purple-yellow-table{
-            grid-area: 16;
-        }
-        .red-black-table{
-            grid-area: 18;
-        }
-        .sky-blue-black-table{
-            grid-area: 20;
-        }
-        .gold-black-table{
-            grid-area: 22;
-        }
-        .red-brown-table{
-            grid-area: 24;
-        }
-        .light-gold-red-table{
-            grid-area: 26;
-        }
-        .light-blue-yellow-table{
-            grid-area: 28;
+        .gold-black-table {
+            grid-area: 13;
         }
         .dark-red-light-brown-table{
-            grid-area: 30;
+            grid-area: 15;
         }
-        .light-green-dark-blue-table{
-            grid-area: 32;
+        .blue-table{
+            grid-area: 17;
         }
-        .light-red-light-blue-table{
-            grid-area: 34;
+
+
+        .orange-violet-table-misso{
+            grid-area: 20;
         }
-        .light-blue-orange-blue-green-table{
-            grid-area: 36;
+        .orange-violet-table{
+            grid-area: 22;
         }
+        .light-gold-red-table{
+            grid-area: 24;
+        }
+        .red-brown-table{
+            grid-area: 26;
+        }
+       
     }
     .categories-border-right{
         border-right: 1px solid black !important;
