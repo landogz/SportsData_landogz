@@ -190,7 +190,7 @@
                 <td class="categories-border-right">9/3</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-24</td>
-                <td style="text-align: center;">-14</td>
+                <td style="text-align: center;">&nbsp;1.5</td>
                 <td class="categories-border-right">AFL</td>
 
                 <td class="categories-border-right">57&emsp;OVR</td>
@@ -200,27 +200,27 @@
                 <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>66-13</td>
-                <td style="text-align: center;">-33'</td>
+                <td style="text-align: center;">-30.5</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">54'&emsp;OVR</td>
+                <td class="categories-border-right">54.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Boston Coll •</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-29</td>
-                <td style="text-align: center;">-15</td>
+                <td style="text-align: center;">-25.5</td>
                 <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">47'&emsp;OVR</td>
+                <td class="categories-border-right">47.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Clemson •</td>
                 <td class="categories-border-right">9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-24</td>
-                <td style="text-align: center;">-20</td>
+                <td style="text-align: center;">-1</td>
                 <td class="categories-border-right"></td>
 
                 <td class="categories-border-right">56&emsp;UND</td>
@@ -228,23 +228,74 @@
             <tr>
                 <td class="first-column">VIRGINIA TECH •</td>
                 <td class="categories-border-right">10/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-25’</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>39-17</td>
+                <td style="text-align: center;">-24</td>
                 <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">53</td>
+                <td class="categories-border-right">52.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">SYRACUSE •</td>
                 <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-3</td>
+                <td style="text-align: center;">-18.5</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">53.5&emsp;UND</td>
+            </tr>        
+           
+            <tr>
+                <td class="first-column">DUKE •</td>
+                <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-20</td>
+                <td style="text-align: center;">-13.5</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">49&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Wake Forest •</td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-16</td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">53&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh •</td>
+                <td class="categories-border-right">11/4</td>                
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-7</td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">50&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">MIAMI FLA •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-20</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right"></td>
+
+                <td class="categories-border-right">50.5&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">ZN ALABAMA</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
 
-                <td class="categories-border-right"></td>
-            </tr>        
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -252,34 +303,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">SYRACUSE •</td>
-                <td class="categories-border-right">10/14</td>
-            </tr>
-            <tr>
-                <td class="first-column">DUKE •</td>
-                <td class="categories-border-right">10/21</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Wake Forest •</td>
-                <td class="categories-border-right">10/28</td>
-                <td colspan="3">0-3 L3 / 0-4 L4A</td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Pittsburgh •</td>
-                <td class="categories-border-right">11/4</td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">MIAMI FLA •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="3">1-3 L4H</td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">N ALABAMA</td>
+                <td class="first-column">ZN ALABAMA</td>
                 <td class="categories-border-right">11/18</td>
                 <td colspan="3"></td>
                 <td colspan="2">5-1 ATS Game 11</td>

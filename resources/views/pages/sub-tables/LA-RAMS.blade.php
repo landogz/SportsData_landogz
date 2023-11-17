@@ -273,6 +273,15 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">&emsp;</td>
             </tr>
+            <tr>
+                <td class="first-column">SEATTLE •</td>
+                <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">46'&emsp;</td>
+            </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

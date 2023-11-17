@@ -275,9 +275,12 @@
             </tr>
             <tr>
                 <td class="first-column">DALLAS</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;10'</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">42'&emsp;</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>

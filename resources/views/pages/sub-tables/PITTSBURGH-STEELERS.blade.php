@@ -278,9 +278,9 @@
                 <td class="categories-border-right">11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right">32'&emsp;</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
