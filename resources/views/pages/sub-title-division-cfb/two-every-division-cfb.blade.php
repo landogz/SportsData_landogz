@@ -1,10 +1,10 @@
 <style>
-    .every-division-wrapper {
+    /* .every-division-wrapper {
         display: grid;
         grid-template-columns: 1fr 45rem 1fr;
         align-items: center;
         gap: 20px;
-    }
+    } */
 
     .every-division-wrapper h6 {
         font-weight: 600;
@@ -72,37 +72,56 @@
 </style>
 
 <div class="every-division-wrapper"  id="division_2">
-    <div class="every-division-column-left">
-    </div>
-
-    <div class="every-division-column-middle">
-        <div class="d-flex justify-content-center align-items-center custom-gap-division">
-            <div class="su-ats-ou">
-                <div class="py-1">
-                    <h6 class="h6-border-right-white">SU</h6>
-                    <h6>22-11</h6>
+    <div class="every-division-column-left every-division-column-middle">
+    <div class="d-flex justify-content-evenly align-items-center">
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>Favs 20-17</h6>
+                    <h6>DD HF 8-8</h6>
                 </div>
-                <div class="py-1">
-                    <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>19-13</h6>
+                <div class="d-flex-col-one-inside">
+                    <h6>Hfavs 11-11</h6>
+                    <h6>Hdogs 0-0</h6>
                 </div>
-                <div class="py-1">
-                    <h6>OU</h6>
-                    <h6>8-19</h6>
-                </div>
-                
-            </div>
-
-            <h3>Best Of The Rest</h3>
-
-            <div class="text-center">
-                <h6>
-                    Rank 9 - 12
-                </h6>
             </div>
         </div>
     </div>
 
-    <div class="every-division-column-right">
+    <div class="every-division-column-middle">
+        <div class="d-flex justify-content-center align-items-center custom-gap-division">   
+                <h3>CFB Playoffs Knockin On the Door</h3>            
+            </div>
+            <div class="d-flex justify-content-center align-items-center custom-gap-division">
+                    <div class="su-ats-ou">
+                        <div class="py-1">
+                            <h6 class="h6-border-right-white">SU</h6>
+                            <h6>37-3</h6>
+                        </div>
+                        <div class="py-1">
+                            <h6 class="h6-border-right-white">ATS</h6>
+                            <h6>22-17</h6>
+                        </div>
+                        <div class="py-1">
+                            <h6>OU</h6>
+                            <h6>20-17</h6>
+                        </div>
+                        
+                    </div>     
+            </div>
+    </div>
+
+    <div class="every-division-column-right every-division-column-middle">
+    <div class="d-flex justify-content-evenly align-items-center">
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>Dogs 2-0</h6>
+                    <h6>DD RF 5-5</h6>
+                </div>
+                <div class="d-flex-col-one-inside">
+                    <h6>R Dogs 2-0</h6>
+                    <h6>Rfavs 9-6</h6>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

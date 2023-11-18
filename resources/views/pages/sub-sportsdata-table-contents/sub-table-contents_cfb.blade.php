@@ -202,33 +202,16 @@ h4.interactive {
 
             <div class="table-contents-issue-bg">
                 <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">FIRST FOUR</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">1) GEORGIA • 2) OHIO ST • 3) MICHIGAN • 4) FLORIDA ST</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">KNOCKIN ON THE DOOR</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">5) WASHINGTON • 6) OREGON • 7) TEXAS • 8) ALABAMA</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">BEST OF THE REST</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) MISSOURI • 10) OREGON ST • 11) LOUISVILLE • 12) PENN ST</h6>
+                <h6 style="margin-bottom:10px;text-align:center;font-size: 13px;">COMING SOON</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">THE DIRTY DOZEN</h6>
 
-                <div class="in-this-issue-below">
-                    {{-- <div class="in-this-issue-below-row">
-                        <h6>Table of Contents / Abbreviations Legend</h6>
-                    </div> --}}
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_1"><h6>Ohio St | Georgia</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_2"><h6>Michigan | Florida St</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_3"><h6>Washington | Oregon</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_4"> <h6>Texas | Alabama</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_5"><h6>Louisville | Oregon St</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_6"> <h6>Missouri | Penn St</h6></a>
-                    </div>
-                    <div class="in-this-issue-below-row">
-                        <a href="#division_7">  <h6>Oklahoma | Mississippi</h6></a>
-                    </div>
-                </div>
+               
             </div>
         </div>
 

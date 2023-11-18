@@ -186,97 +186,109 @@
 
         <tbody>
             <tr>
-                <td class="first-column">at San Jose St</td>
-                <td class="categories-border-right">9/3</td>
+                <td class="first-column">@ San Jose St</td>
+                <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>42-17</td>
-                <td style="text-align: center;">-14'</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">56'&emsp;Ovr</td>
+                <td style="text-align: center;">-14.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">56.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">UC DAVIS</td>
                 <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>55-7</td>
-                <td style="text-align: center;">NL</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">&nbsp;0</td>
+                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right">0&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">SAN DIEGO ST</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>26-9</td>
-                <td style="text-align: center;">-24'</td>
+                <td style="text-align: center;">-24.5</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">48&emsp;Und</td>
+                <td class="categories-border-right">48&emsp;UND</td>
             </tr>
             <tr>
-                <td class="first-column">at Washington St •</td>
+                <td class="first-column">@ Washington St •</td>
                 <td class="categories-border-right" >9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>35-38</td>
-                <td style="text-align: center;">-4</td>
-                <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">58'&emsp;Ovr</td>
+                <td style="text-align: center;">-2.5</td>
+                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">58.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">UTAH •</td>
                 <td class="categories-border-right">9/29</td>           
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>21-7</td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">43&emsp;Und</td> 
+                <td class="categories-border-right">43&emsp;UND</td> 
             </tr>
             <tr>
-                <td class="first-column">at California •</td>
+                <td class="first-column">@ California •</td>
                 <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-40</td>
+                <td style="text-align: center;">-7.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">51&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">UCLA •</td>
+                <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-24</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">53&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Arizona •</td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-27</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">57.5&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-19</td>
+                <td style="text-align: center;">-12</td>
+                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">60&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">STANFORD •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>62-17</td>
+                <td style="text-align: center;">-22</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">52&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">WASHINGTON •</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9'</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">53'</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">HDZ</td>
+                <td class="categories-border-right">64&emsp;</td>
             </tr>
-
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
                 <td style="color:white !important;">DATE</td>
                 <td colspan="3" style="color:white !important;">ATS SERIES</td>                
                 <td colspan="2" style="color:white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">at California •</td>
-                <td class="categories-border-right">10/7</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">UCLA •</td>
-                <td class="categories-border-right">10/14</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">at Arizona •</td>
-                <td class="categories-border-right">10/28</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">at Colorado •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">STANFORD •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON •</td>
@@ -286,7 +298,7 @@
                 <td colspan="2">4-0 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Oregon •</td>
+                <td class="first-column">@ Oregon •</td>
                 <td class="categories-border-right">11/24</td>
                 <td colspan="3">3-1 L4</td>
                 
@@ -370,7 +382,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">BEAVERS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-0 • AWAY: 3-1 • FAVS: 4-1 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 6-0 • AWAY: 3-1 • FAVS: 5-0 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">

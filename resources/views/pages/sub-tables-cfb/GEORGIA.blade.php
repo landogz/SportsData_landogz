@@ -186,12 +186,12 @@
 
         <tbody>
             <tr>
-                <td class="first-column">UT MARTIN</td>
+                <td class="first-column">ZTENNESSEE MARTIN</td>
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>48-7</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">0</td>
+                <td class="categories-border-right">HZZ</td>
 
                 <td class="categories-border-right"></td>
             </tr>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
@@ -208,7 +208,7 @@
             <tr>
                 <td class="first-column">S Carolina •</td>
                 <td class="categories-border-right">9/16</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>24-14</td>
                 <td style="text-align: center;">-26</td>
                 <td class="categories-border-right">HFL</td>
@@ -218,7 +218,7 @@
             <tr>
                 <td class="first-column">UAB</td>
                 <td class="categories-border-right" >9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>49-21</td>
                 <td style="text-align: center;">-40</td>
                 <td class="categories-border-right">HFL</td>
@@ -228,10 +228,10 @@
             <tr>
                 <td class="first-column">@Auburn •</td>
                 <td class="categories-border-right">9/30</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>27-20</td>
                 <td style="text-align: center;">-14'</td>
-                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">AFL</td>
 
                 <td class="categories-border-right">44.5'&emsp;Ovr</td>
             </tr>
@@ -248,10 +248,10 @@
             <tr>
                 <td class="first-column">@Vanderbilt •</td>
                 <td class="categories-border-right">10/14</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>37-20</td>
                 <td style="text-align: center;">-33</td>
-                <td class="categories-border-right">( 4' )</td>
+                <td class="categories-border-right">AFL</td>
 
                 <td class="categories-border-right">55&emsp;Ovr</td>
             </tr>
@@ -261,7 +261,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>43-20</td>
                 <td style="text-align: center;">-14</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">NFW</td>
 
                 <td class="categories-border-right">49.5&emsp;Ovr</td>
             </tr>
@@ -271,7 +271,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-21</td>
                 <td style="text-align: center;">-14</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
 
                 <td class="categories-border-right">55&emsp;Und</td>
             </tr>
@@ -281,7 +281,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>52-17</td>
                 <td style="text-align: center;">-11.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
 
                 <td class="categories-border-right">59&emsp;Ovr</td>
             </tr>
@@ -289,9 +289,9 @@
                 <td class="first-column">@Tennessee •</td>
                 <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td>0-0</td>
                 <td style="text-align: center;">-10</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFZ</td>
 
                 <td class="categories-border-right">58.5&emsp;</td>
             </tr>
@@ -393,7 +393,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q4 • ATS RESULTS GAMES 10-12 2016</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 6-1 • FAVS: 6-6 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 5-2• FAVS: 6-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">

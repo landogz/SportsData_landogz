@@ -242,7 +242,7 @@
             </tr>
        
            
-            <tr style="background-color: transparent;color: black;">
+            <tr style="background-color: transparent;color: ;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
@@ -253,47 +253,47 @@
            
             <tr>
                 <td class="first-column">OREGON •</td>
-                <td class="categories-border-right">10/14</td>
+                <td>10/14</td>
                 <td colspan="3">1-3 L4 / 1-4 L5H</td>
                 
                 <td colspan="2">0-4 ATS Game Six</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA ST •</td>
-                <td class="categories-border-right">10/21</td>
+                <td>10/21</td>
                 <td colspan="3">1-7 L8 / 1-3 L4H</td>
                 <td colspan="2">1-15 ATS Game Seven</td>
             </tr>
             <tr>
                 <td class="first-column">@ Stanford •</td>
-                <td class="categories-border-right">10/28</td>
+                <td>10/28</td>
                 <td colspan="3"></td>
                 <td colspan="2">1-3 ATS Game Eight</td>
             </tr>
             <tr>
                 <td class="first-column">@ Usc •</td>
-                <td class="categories-border-right">11/4</td>
+                <td>11/4</td>
                 <td colspan="3"></td>
                 
                 <td colspan="2">0-4 ATS Game Nine</td>
             </tr>
             <tr>
                 <td class="first-column">UTAH •</td>
-                <td class="categories-border-right">11/11</td>
+                <td>11/11</td>
                 <td colspan="3">2-5 L7 / 0-4 L4H</td>
                 
                 <td colspan="2">3-0 ATS Game Ten</td>
             </tr>
             <tr>
-                <td class="first-column">at Oregon St •</td>
-                <td class="categories-border-right">11/18</td>
+                <td class="first-column">@ Oregon St •</td>
+                <td>11/18</td>
                 <td colspan="3"></td>
                 
                 <td colspan="2">1-5 ATS Game Eleven</td>
             </tr>
             <tr>
                 <td class="first-column">Wash St •</td>
-                <td class="categories-border-right">11/25</td>
+                <td>11/25</td>
                 <td colspan="3">7-1 L8 / 3-1 L4H</td>
                 
                 <td colspan="2">7-1 ATS Game Twelve</td>

@@ -1,7 +1,7 @@
 <style>
     .every-division-wrapper {
         display: grid;
-        grid-template-columns: 1fr 90% 1fr !important;
+        grid-template-columns: 400px 1fr 400px  !important;
         align-items: center;
         gap: 20px;
     }
@@ -28,7 +28,8 @@
 
     .every-division-column-middle {
         background-image: url('/img/division.png');
-        background-size: cover;
+        background-size: cover;        
+    background-repeat: no-repeat;
         padding: 2rem 0;
     }
 
@@ -71,37 +72,56 @@
 </style>
 
 <div class="every-division-wrapper" id="division_1">
-    <div class="every-division-column-left">
-    </div>
-
-    <div class="every-division-column-middle">
-        <div class="d-flex justify-content-center align-items-center custom-gap-division">
-            <div class="su-ats-ou">
-                <div class="py-1">
-                    <h6 class="h6-border-right-white">SU</h6>
-                    <h6>22-11</h6>
+    <div class="every-division-column-left every-division-column-middle">
+        <div class="d-flex justify-content-evenly align-items-center">
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>Favs 18-16</h6>
+                    <h6>DD&nbsp;HF 9-9</h6>
                 </div>
-                <div class="py-1">
-                    <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>19-13</h6>
+                <div class="d-flex-col-one-inside">
+                    <h6>H&nbsp;favs 10-9</h6>
+                    <h6>H&nbsp;dogs 1-0</h6>
                 </div>
-                <div class="py-1">
-                    <h6>OU</h6>
-                    <h6>8-19</h6>
-                </div>
-                
-            </div>
-
-            <h3>CFB Playoffs First Four</h3>
-
-            <div class="text-center">
-                <h6>
-                    Rank 1 - 4
-                </h6>
             </div>
         </div>
     </div>
 
-    <div class="every-division-column-right">
-    </div>
+        <div class="every-division-column-middle">
+            <div class="d-flex justify-content-center align-items-center custom-gap-division">   
+                <h3>CFB Playoffs First Four</h3>            
+            </div>
+            <div class="d-flex justify-content-center align-items-center custom-gap-division">
+                    <div class="su-ats-ou">
+                        <div class="py-1">
+                            <h6 class="h6-border-right-white">SU</h6>
+                            <h6>40-0</h6>
+                        </div>
+                        <div class="py-1">
+                            <h6 class="h6-border-right-white">ATS</h6>
+                            <h6>19-16</h6>
+                        </div>
+                        <div class="py-1">
+                            <h6>OU</h6>
+                            <h6>21-19</h6>
+                        </div>
+                        
+                    </div>     
+            </div>
+        </div>
+
+    <div class="every-division-column-right every-division-column-middle">
+        <div class="d-flex justify-content-evenly align-items-center">
+                <div class="d-flex-col-one">
+                    <div class="d-flex-col-one-inside">
+                        <h6>Dogs 1-0</h6>
+                        <h6>DD&nbsp;RF 6-6</h6>
+                    </div>
+                    <div class="d-flex-col-one-inside">
+                        <h6>R&nbsp;Dogs 0-0</h6>
+                        <h6>Rfavs 8-7</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
 </div>
