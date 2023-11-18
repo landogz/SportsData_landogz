@@ -292,7 +292,7 @@
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb.two-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb.WASHINGTON')
+        @include('pages.sub-tables-cfb.WASHINGTON HUSKIES')
         @include('pages.sub-tables-cfb.OREGON')
         @include('pages.sub-tables-cfb.TEXAS')    
         @include('pages.sub-tables-cfb.ALABAMA')

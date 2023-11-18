@@ -189,9 +189,9 @@
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>81-7</td>
-                <td style="text-align: center;">NL</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">&nbsp;0</td>
+                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right"> &emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Texas Tech</td>
@@ -199,8 +199,8 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-30</td>
                 <td style="text-align: center;">-4</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">68'&emsp;Und</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">68.5&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">HAWAII</td>
@@ -209,16 +209,16 @@
                 <td>55-10</td>
                 <td style="text-align: center;">-38</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">68'&emsp;Und</td>
+                <td class="categories-border-right">68.5&emsp;Und</td>
             </tr>
             <tr>
                 <td class="first-column">COLORADO •</td>
                 <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>42-6</td>
-                <td style="text-align: center;">-22'</td>
+                <td style="text-align: center;">-22</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">71&emsp;Und</td>
+                <td class="categories-border-right">71&emsp;UND</td>
             </tr>              
             <tr>
                 <td class="first-column">@Stanford •</td>
@@ -226,26 +226,62 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>42-6</td>
                 <td style="text-align: center;">-27</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">59&emsp;Und</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">59&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@Washington •</td>
                 <td class="categories-border-right">10/14</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">69'&emsp;Und</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>33-36</td>
+                <td style="text-align: center;">&nbsp;3.5</td>
+                <td class="categories-border-right">ADW</td>
+                <td class="categories-border-right">67&emsp;OVR</td>
             </tr> 
             <tr>
                 <td class="first-column">WASH ST •</td>
                 <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-24</td>
+                <td style="text-align: center;">&nbsp;19.5</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">61&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Utah •</td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-6</td>
+                <td style="text-align: center;">-6.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">48&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">CALIFORNIA •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>63-19</td>
+                <td style="text-align: center;">-26.5</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">62&emsp;;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">usc •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-27</td>
+                <td style="text-align: center;">-16.5</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">78&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Arizona St •</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">-22</td>
+                <td class="categories-border-right">AFZ</td>
+                <td class="categories-border-right">54&emsp;</td>
             </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -254,35 +290,7 @@
                 <td colspan="2">ATS SERIES</td>
                 
                 <td colspan="2" >GAME NO. MRT</td>
-            </tr>  
-            <tr>
-                <td class="first-column">WASH ST •</td>
-                <td class="categories-border-right">10/21</td>
-                <td colspan="1"></td>
-                <td colspan="2">2-8 L10 / 1-4 L5H</td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">@Utah •</td>
-                <td class="categories-border-right">10/28</td>
-                <td colspan="1"></td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">CALIFORNIA •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="1"></td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">usc •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="1"></td>
-                <td colspan="2"></td>                
-                <td colspan="2"></td>
-            </tr>
+            </tr> 
             <tr>
                 <td class="first-column">@Arizona St •</td>
                 <td class="categories-border-right">11/18</td>
@@ -373,7 +381,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 0-3 • FAVS: 3-3 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 0-3 • FAVS: 3-4 • DOGS: 0-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">

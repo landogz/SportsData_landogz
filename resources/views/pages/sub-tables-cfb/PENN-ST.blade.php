@@ -189,25 +189,25 @@
                 <td>38-15</td>
                 <td style="text-align: center;">-21</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">48&emsp;Ovr</td>
+                <td class="categories-border-right">48&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">DELAWARE</td>
                 <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>63-7</td>
-                <td style="text-align: center;">NL</td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">NL</td>
+                <td style="text-align: center;">0</td>
+                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right">0&emsp;OVR</td>
             </tr>
             <tr>
-                <td class="first-column">at Illinois •</td>
+                <td class="first-column">@ Illinois •</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>30-13</td>
                 <td style="text-align: center;">-14</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">47&emsp;Und</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">47&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">IOWA •</td>
@@ -216,25 +216,71 @@
                 <td>31-0</td>
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">38&emsp;Und</td>
+                <td class="categories-border-right">38&emsp;UND</td>
             </tr>            
             <tr>
-                <td class="first-column">at Northwestern •</td>
+                <td class="first-column">@ Northwestern •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-13</td>
-                <td style="text-align: center;">-26'</td>
-                <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">47'&emsp;Ovr</td>
+                <td style="text-align: center;">-26.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">47.5&emsp;OVR</td>
             </tr>            
             <tr>
-                <td class="first-column">UMASS</td>
+                <td class="first-column">MASSACHUSETTS</td>
                 <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>63-0</td>
+                <td style="text-align: center;">42.5</td>
+                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">55&emsp;OVR</td>
+            </tr>
+         
+            <tr>
+                <td class="first-column">@ Ohio St •</td>
+                <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-20</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">ADL</td>
+                <td class="categories-border-right">46.5&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANA •</td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-24</td>
+                <td style="text-align: center;">-31</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">45&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Maryland •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>51-15</td>
+                <td style="text-align: center;">-7.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">49.5&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">MICHIGAN •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>15-24</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">HDL</td>
+                <td class="categories-border-right">44&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">RUTGERS •</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td>0-0</td>
+                <td style="text-align: center;">-19</td>
+                <td class="categories-border-right">HFZ</td>
+                <td class="categories-border-right">0&emsp;</td>
             </tr>
             <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
@@ -244,38 +290,6 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">UMASS</td>
-                <td class="categories-border-right">10/14</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">at Ohio St •</td>
-                <td class="categories-border-right">10/21</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">INDIANA •</td>
-                <td class="categories-border-right">10/28</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">at Maryland •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">MICHIGAN •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
                 <td class="first-column">RUTGERS •</td>
                 <td class="categories-border-right">11/18</td>
                 <td colspan="3">3-0 L3</td>
@@ -283,7 +297,7 @@
                 <td colspan="2">3-0 ATS Game 11</td>
             </tr>
             <tr>
-                <td class="first-column">at Michigan St •</td>
+                <td class="first-column">@ Michigan St •</td>
                 <td class="categories-border-right">11/24</td>
                 <td colspan="3"></td>
                 <td colspan="2">1-3 ATS Game Twelve</td>

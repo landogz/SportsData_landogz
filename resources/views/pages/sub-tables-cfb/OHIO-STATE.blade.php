@@ -198,7 +198,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>23-3</td>
                 <td style="text-align: center;">-30</td>
-                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">AFL</td>
                 <td class="categories-border-right">59.5'&emsp;Und</td>
             </tr>
             <tr>
@@ -206,9 +206,9 @@
                 <td class="categories-border-right">9-9</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>35-7</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">0</td>
+                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right">0&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">W KENTUCKY</td>
@@ -225,7 +225,7 @@
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>17-14</td>
                 <td style="text-align: center;">-3.5</td>
-                <td class="categories-border-right">RFL</td>
+                <td class="categories-border-right">AFL</td>
                 <td class="categories-border-right">55.5&emsp;Und</td>
             </tr>
             <tr>
@@ -243,7 +243,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-7</td>
                 <td style="text-align: center;">-17</td>
-                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">AFW</td>
                 <td class="categories-border-right">53&emsp;Und</td>
             </tr>
             <tr>
@@ -252,7 +252,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-12</td>
                 <td style="text-align: center;">-4</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 <td class="categories-border-right">46.5&emsp;Und</td>
             </tr>
            
@@ -262,7 +262,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-10</td>
                 <td style="text-align: center;">-14.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFL</td>
                 <td class="categories-border-right">48&emsp;Und</td>
             </tr>
             <tr>
@@ -271,7 +271,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>35-16</td>
                 <td style="text-align: center;">-19</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFT</td>
                 <td class="categories-border-right">44.5&emsp;Ovr</td>
             </tr>
             <tr>
@@ -280,7 +280,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-3</td>
                 <td style="text-align: center;">-33</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">49&emsp;Und</td>
             </tr>
             <tr>
@@ -289,7 +289,7 @@
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">-28</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFZ</td>
                 <td class="categories-border-right">49&emsp;</td>
             </tr>
             <tr style="background-color: #CD1446;color: white;">
@@ -389,7 +389,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-3 • FAVS: 4-5 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-3 • FAVS: 5-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">

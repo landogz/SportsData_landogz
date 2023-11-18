@@ -191,7 +191,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-24</td>
                 <td style="text-align: center;">&nbsp;1.5</td>
-                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">HDW</td>
 
                 <td class="categories-border-right">57&emsp;OVR</td>
             </tr>
@@ -201,7 +201,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>66-13</td>
                 <td style="text-align: center;">-30.5</td>
-                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">HFW</td>
 
                 <td class="categories-border-right">54.5&emsp;OVR</td>
             </tr>
@@ -211,7 +211,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-29</td>
                 <td style="text-align: center;">-25.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFL</td>
 
                 <td class="categories-border-right">47.5&emsp;OVR</td>
             </tr>
@@ -221,7 +221,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-24</td>
                 <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">56&emsp;UND</td>
             </tr>
@@ -231,7 +231,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>39-17</td>
                 <td style="text-align: center;">-24</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
 
                 <td class="categories-border-right">52.5&emsp;OVR</td>
             </tr>
@@ -241,7 +241,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-3</td>
                 <td style="text-align: center;">-18.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
 
                 <td class="categories-border-right">53.5&emsp;UND</td>
             </tr>        
@@ -252,7 +252,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-20</td>
                 <td style="text-align: center;">-13.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
 
                 <td class="categories-border-right">49&emsp;OVR</td>
             </tr>
@@ -262,7 +262,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-16</td>
                 <td style="text-align: center;">-21</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">53&emsp;OVR</td>
             </tr>
@@ -272,7 +272,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-7</td>
                 <td style="text-align: center;">-21</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFL</td>
 
                 <td class="categories-border-right">50&emsp;UND</td>
             </tr>
@@ -282,7 +282,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>27-20</td>
                 <td style="text-align: center;">-14</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
 
                 <td class="categories-border-right">50.5&emsp;UND</td>
             </tr>
@@ -292,7 +292,7 @@
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HZZ</td>
 
                 <td class="categories-border-right">&emsp;</td>
             </tr>
@@ -388,7 +388,7 @@
 <div class="red-solid-table">
     <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-1 • FAVS: 2-2 • DOGS: 4-1 </h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-1 • FAVS: 2-3 • DOGS: 4-1 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -397,7 +397,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SEMINOLES Q3 TRENDS</h6>
+                <h6>SEMINOLES Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

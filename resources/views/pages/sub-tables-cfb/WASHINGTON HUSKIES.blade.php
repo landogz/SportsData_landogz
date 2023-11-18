@@ -200,17 +200,17 @@
                 <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>43-10</td>
-                <td>&nbsp;-33'</td>
+                <td>&nbsp;-33.5</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">64'&emsp;UND</td>
+                <td class="categories-border-right">64.5&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@ Michigan St</td>
                 <td class="categories-border-right" >41/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>70-20</td>
+                <td>41-7</td>
                 <td>-15</td>
-                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">AFW</td>
                 <td class="categories-border-right">57&emsp;UND</td>
             </tr>
             <tr>
@@ -220,69 +220,79 @@
                 <td>59-32</td>
                 <td>-20</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">55'&emsp;OVR</td>
+                <td class="categories-border-right">55.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Arizona •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-24</td>
-                <td style="text-align: center;">-21</td>
-                <td class="categories-border-right">RFL</td>
+                <td style="text-align: center;">-20</td>
+                <td class="categories-border-right">AFL</td>
                 <td class="categories-border-right">65&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">OREGON •</td>
                 <td class="categories-border-right">10/14</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-33</td>
+                <td style="text-align: center;">-3.5</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">67&emsp;OVR</td>
             </tr>
        
-           
-            <tr style="background-color: transparent;color: black;">
-                <td class="first-column"></td>
-                <td style="color: black !important;">DATE</td>
-                <td colspan="3" style="color: black !important;">ATS SERIES</td>
-                
-                <td colspan="2" style="color: black !important;">GAME NO. MRT</td>
-            </tr>
- 
-           
-            <tr>
-                <td class="first-column">OREGON •</td>
-                <td class="categories-border-right">10/14</td>
-                <td colspan="3">1-3 L4 / 1-4 L5H</td>
-                
-                <td colspan="2">0-4 ATS Game Six</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">ARIZONA ST •</td>
                 <td class="categories-border-right">10/21</td>
-                <td colspan="3">1-7 L8 / 1-3 L4H</td>
-                <td colspan="2">1-15 ATS Game Seven</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>15-7</td>
+                <td style="text-align: center;">-27.5</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">59.5&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">@ Stanford •</td>
                 <td class="categories-border-right">10/28</td>
-                <td colspan="3"></td>
-                <td colspan="2">1-3 ATS Game Eight</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-33</td>
+                <td style="text-align: center;">-28</td>
+                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right">62&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Usc •</td>
                 <td class="categories-border-right">11/4</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-4 ATS Game Nine</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-42</td>
+                <td style="text-align: center;">-2.5</td>
+                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">76.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">UTAH •</td>
                 <td class="categories-border-right">11/11</td>
-                <td colspan="3">2-5 L7 / 0-4 L4H</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-28</td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">49&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">at Oregon St •</td>
+                <td class="categories-border-right">11/18</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">AFZ</td>
+                <td class="categories-border-right">64&emsp;</td>
+            </tr>
+            <tr style="background-color: transparent;color: black;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="2">3-0 ATS Game Ten</td>
+                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">at Oregon St •</td>
@@ -370,7 +380,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-4 • FAVS: 8-6 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-2 • FAVS: 4-3 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">

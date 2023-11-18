@@ -185,114 +185,124 @@
         </thead>
 
         <tbody>
-            <tr>
-                <td class="first-column">SOUTH</td>
-                <td class="categories-border-right">8/31</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>42-10</td>
-                <td style="text-align: center;">-32</td>
-                <td class="categories-border-right">HFT</td>
-
-                <td class="categories-border-right">61&emsp;UND&nbsp;(9)</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">DAKOTA</td>
-                <td class="categories-border-right">9/9</td>
+                <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>41-16</td>
-                <td style="text-align: center;">NL&nbsp;</td>
-                <td class="categories-border-right">-</td>
+                <td>35-10</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right">HZZ</td>
 
-                <td class="categories-border-right">58&emsp;UND&nbsp;-</td>
+                <td class="categories-border-right">0&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">MIDDLE TENN</td>
-                <td class="categories-border-right">9/16</td>
+                <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>35-14</td>
-                <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right">HFW</td>
+                <td>23-19</td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">62'&emsp;UND&nbsp;(13')</td>
+                <td class="categories-border-right">47.5&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS ST</td>
-                <td class="categories-border-right" >9/23</td>
+                <td class="categories-border-right" >9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>37-17</td>
-                <td style="text-align: center;">3'</td>
-                <td class="categories-border-right">AFW</td>
+                <td>30-27</td>
+                <td style="text-align: center;">&nbsp;3.5</td>
+                <td class="categories-border-right">HDW</td>
 
-                <td class="categories-border-right">70&emsp;UND&nbsp;(16)</td>
+                <td class="categories-border-right">48.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">vs Memphis*</td>
-                <td class="categories-border-right">9/30</td>
+                <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>37-34</td>
-                <td style="text-align: center;">-7</td>
-                <td class="categories-border-right">HFL</td>
+                <td>34-27</td>
+                <td style="text-align: center;">-6.5</td>
+                <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">64&emsp;OVR&emsp;7</td>
+                <td class="categories-border-right">52.5&emsp;OVR</td>
             </tr>
               <tr>
                 <td class="first-column">@ Vanderbilt •</td>
-                <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>40-37</td>
-                <td style="text-align: center;">-6</td>
-                <td class="categories-border-right">AFL</td>
+                <td>38-21</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">58&emsp;OVR&emsp;18'</td>
+                <td class="categories-border-right">54&emsp;OVR</td>
             </tr>   
             <tr>
                 <td class="first-column">LSU •</td>
-                <td class="categories-border-right">10/14</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>70-56</td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>39-49</td>
+                <td style="text-align: center;">&nbsp;6.5</td>
+                <td class="categories-border-right">HDL</td>
 
-                <td class="categories-border-right">54&emsp;OVR&emsp;62</td>
+                <td class="categories-border-right">63.5&emsp;OVR</td>
             </tr>  
             <tr>
-                <td class="first-column">at Kentucky •</td>
-                <td class="categories-border-right">10/21</td>
+                <td class="first-column">@ Kentucky •</td>
+                <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>45-7</td>
-                <td style="text-align: center;">-16</td>
-                <td class="categories-border-right">HFW</td>
+                <td>38-21</td>
+                <td style="text-align: center;">&nbsp;1.5</td>
+                <td class="categories-border-right">ADW</td>
 
-                <td class="categories-border-right">72&emsp;UND&emsp;(19)</td>
+                <td class="categories-border-right">51&emsp;OVR</td>
             </tr>   
             <tr>
                 <td class="first-column">S Carolina •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-12</td>
+                <td style="text-align: center;">-7.5</td>
+                <td class="categories-border-right">HFW</td>
+
+                <td class="categories-border-right">57.5&emsp;UND</td>
+            </tr>         
+          
+            <tr>
+                <td class="first-column">@ Georgia •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-30</td>
+                <td style="text-align: center;">&nbsp;14</td>
+                <td class="categories-border-right">ADW</td>
+
+                <td class="categories-border-right">55&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">Tennessee •</td>
+                <td class="categories-border-right">11/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-7</td>
+                <td style="text-align: center;">&nbsp;2.5</td>
+                <td class="categories-border-right">HDW</td>
+
+                <td class="categories-border-right">58&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">florida •</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right">HFZ</td>
 
-                <td class="categories-border-right"></td>
-            </tr>         
+                <td class="categories-border-right">59&emsp;</td>
+            </tr>
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
                 <td colspan="3" style="color: black !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">at Georgia •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">Tennessee •</td>
-                <td class="categories-border-right">11/11</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">florida •</td>
@@ -302,7 +312,7 @@
                 <td colspan="2">4-1 ATS Game Eleven</td>
             </tr>
             <tr>
-                <td class="first-column">at Arkansas •</td>
+                <td class="first-column">@ Arkansas •</td>
                 <td class="categories-border-right">11/24</td>
                 <td colspan="3">1-3 L4 / 0-4 L4A</td>
                 <td colspan="2"></td>
@@ -397,7 +407,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
         <h6 class="fourteen-px">TIGERS Q4 • ATS RESULTS GAMES 10-12 2016</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 0-3 • FAVS: 1-2 • DOGS: 2-3 </h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 0-3 • FAVS: 1-2 • DOGS: 3-3 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

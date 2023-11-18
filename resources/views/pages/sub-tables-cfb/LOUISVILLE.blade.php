@@ -188,94 +188,120 @@
             <tr>
                 <td class="first-column">vs Georgia Tech •*</td>
                 <td class="categories-border-right">9/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>39-34</td>
+                <td style="text-align: center;">-7.5</td>
+                <td class="categories-border-right">AFL</td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right">50&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">MURRAY ST</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-0</td>
+                <td style="text-align: center;">&nbsp;0</td>
+                <td class="categories-border-right">HZZ</td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right">0&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">vs Indiana**</td>
                 <td class="categories-border-right">9/16</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-14</td>
+                <td style="text-align: center;">-10.5</td>
+                <td class="categories-border-right">AFL</td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right">50.5&emsp;UND</td>
             </tr>
             <tr>
                 <td class="first-column">BOSTON COLL •</td>
                 <td class="categories-border-right" >9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-28</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td class="categories-border-right">53.5&emsp;OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ NC State •</td>
                 <td class="categories-border-right">9/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>13-10</td>
+                <td style="text-align: center;">-3.5</td>
+                <td class="categories-border-right">AFL</td>
 
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">56.5&emsp;UND</td>
             </tr>
               <tr>
                 <td class="first-column">NOTRE DAME</td>
                 <td class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-20</td>
+                <td style="text-align: center;">&nbsp;6.5</td>
+                <td class="categories-border-right">HDW</td>
+
+                <td class="categories-border-right">53.5&emsp;UND</td>
+            </tr>             
+           
+            <tr>
+                <td class="first-column">@ Pittsburgh •</td>
+                <td class="categories-border-right">10/14</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-38</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">AFL</td>
+
+                <td class="categories-border-right">45&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">DUKE •</td>
+                <td class="categories-border-right">10/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-0</td>
+                <td style="text-align: center;">-4.5</td>
+                <td class="categories-border-right">HFW</td>
+
+                <td class="categories-border-right">47&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">VIRGINIA TECH •</td>
+                <td class="categories-border-right">11/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-3</td>
+                <td style="text-align: center;">-9</td>
+                <td class="categories-border-right">HFW</td>
+
+                <td class="categories-border-right">46.5&emsp;UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">VIRGINIA •</td>
+                <td class="categories-border-right">11/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-24</td>
+                <td style="text-align: center;">-20</td>
+                <td class="categories-border-right">HFL</td>
+
+                <td class="categories-border-right">49.5&emsp;OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Miami Fla •</td>
+                <td class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td style="text-align: center;">-1.5</td>
+                <td class="categories-border-right">AFZ</td>
 
-                <td class="categories-border-right"></td>
-            </tr>             
+                <td class="categories-border-right">47.5&emsp;</td>
+            </tr>
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
                 <td colspan="3" style="color: black !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">@ Pittsburgh •</td>
-                <td class="categories-border-right">10/14</td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">DUKE •</td>
-                <td class="categories-border-right">10/28</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">VIRGINIA TECH •</td>
-                <td class="categories-border-right">11/4</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column">VIRGINIA •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3"></td>
-                <td colspan="2"></td>
             </tr>
             <tr>
                 <td class="first-column">@ Miami Fla •</td>
@@ -367,7 +393,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 2-4 • FAVS: 6-2 • DOGS: 0-3 </h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-4 • FAVS: 6-3 • DOGS: 0-3 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

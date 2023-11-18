@@ -230,7 +230,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-7</td>
                 <td style="text-align: center;">-17.5</td>
-                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">40&emsp;Ovr</td>
             </tr>
@@ -240,7 +240,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>52-10</td>
                 <td style="text-align: center;">-19.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">46&emsp;Ovr</td>
             </tr>
@@ -250,7 +250,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>52-7</td>
                 <td style="text-align: center;">-32</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
 
                 <td class="categories-border-right">45&emsp;Ovr</td>
             </tr>
@@ -260,7 +260,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>49-0</td>
                 <td style="text-align: center;">-25.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">46.5&emsp;Ovr</td>
             </tr>
@@ -270,7 +270,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-13</td>
                 <td style="text-align: center;">-32</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
 
                 <td class="categories-border-right">53.5&emsp;Ovr</td>
             </tr>
@@ -280,7 +280,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-15</td>
                 <td style="text-align: center;">-4</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFW</td>
 
                 <td class="categories-border-right">44&emsp;Und</td>
             </tr>
@@ -290,7 +290,7 @@
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">-21</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">AFZ</td>
 
                 <td class="categories-border-right">50&emsp;</td>
             </tr>
@@ -388,7 +388,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">WOLVERINES Q4 • ATS RESULTS GAMES 10-12 2016</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-0 • FAVS: 5-1 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 5-0 • FAVS: 6-1 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
