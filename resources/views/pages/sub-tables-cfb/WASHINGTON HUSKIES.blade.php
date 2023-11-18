@@ -289,10 +289,10 @@
             </tr>
             <tr style="background-color: transparent;color: black;">
                 <td class="first-column"></td>
-                <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td style="color: black !important;">DATE</td>
+                <td colspan="3" style="color: black !important;">ATS SERIES</td>
                 
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="2" style="color: black !important;">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">at Oregon St •</td>
