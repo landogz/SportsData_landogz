@@ -194,7 +194,7 @@
                 <td class="categories-border-right">HZZ</td>
 
                 <td class="categories-border-right"></td>
-            </tr>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+            </tr>                                                                                                                                                                                                           
             <tr>
                 <td class="first-column">BALL ST</td>
                 <td class="categories-border-right">9/9</td>
@@ -208,7 +208,7 @@
             <tr>
                 <td class="first-column">S Carolina •</td>
                 <td class="categories-border-right">9/16</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-14</td>
                 <td style="text-align: center;">-26</td>
                 <td class="categories-border-right">HFL</td>
@@ -218,7 +218,7 @@
             <tr>
                 <td class="first-column">UAB</td>
                 <td class="categories-border-right" >9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>49-21</td>
                 <td style="text-align: center;">-40</td>
                 <td class="categories-border-right">HFL</td>
@@ -228,7 +228,7 @@
             <tr>
                 <td class="first-column">@Auburn •</td>
                 <td class="categories-border-right">9/30</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>27-20</td>
                 <td style="text-align: center;">-14'</td>
                 <td class="categories-border-right">AFL</td>
@@ -248,7 +248,7 @@
             <tr>
                 <td class="first-column">@Vanderbilt •</td>
                 <td class="categories-border-right">10/14</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>37-20</td>
                 <td style="text-align: center;">-33</td>
                 <td class="categories-border-right">AFL</td>
