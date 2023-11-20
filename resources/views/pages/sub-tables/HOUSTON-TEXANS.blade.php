@@ -278,11 +278,20 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-16</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">48&emsp;Und
+            </tr>
+            <tr>
+                <td class="first-column">JACKSONVILLE •</td>
+                <td class="categories-border-right">11/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">48&emsp;
+                <td class="categories-border-right">&emsp;
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -294,13 +303,7 @@
 
           
            
-            <tr>
-                <td class="first-column">ARIZONA</td>
-                <td>11/19</td>
-                <td colspan="3"></td>
-                
-                <td colspan="2">0-4 oU Game 10</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td>11/26</td>
@@ -354,7 +357,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 1-2 • DOGS: 6-8</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 6-8</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -398,11 +401,11 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-22</h6>
+                <h6>16-23</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-10</h6>
+                <h6>3-11</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -436,7 +439,7 @@
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-18</h6>
+                <h6>7-19</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -491,7 +494,7 @@
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>7-15</h6>
+                    <h6>7-16</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

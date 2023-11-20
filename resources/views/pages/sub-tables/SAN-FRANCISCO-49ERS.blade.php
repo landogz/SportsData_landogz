@@ -273,11 +273,20 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-14</td>
+                <td style="text-align: center;">-13'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">42&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Seattle • T</td>
+                <td class="categories-border-right">11/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-12</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">41'&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -289,12 +298,7 @@
 
 
           
-            <tr>
-                <td class="first-column">TAMPA BAY</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@Seattle • T</td>
                 <td>11/23</td>
@@ -348,7 +352,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-2 • FAVS: 7-4 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-2 • FAVS: 7-5 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -371,8 +375,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-14 vs Foe w/ rvg</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-15 vs Foe w/ rvg</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -392,11 +396,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-15</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-13</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -404,7 +408,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>20-19</h6>
+                <h6>20-20</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -430,7 +434,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-11</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -485,7 +489,7 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-15</h6>
+                    <h6>11-16</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

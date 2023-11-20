@@ -169,7 +169,7 @@ padding: 0px 5px !important;
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -183,7 +183,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-39</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">52.5&emsp; OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">TEXAS</td>
@@ -193,17 +194,19 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">52.5&emsp; OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr>
                 <td class="first-column">S FLORIDA</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-3</td>
-                <td style="text-align: center;">-34.5</td>
+                <td style="text-align: center;">-34'</td>
                 <td class="categories-border-right">AFL</td>
 
-                <td class="categories-border-right">61&emsp; UND</td>
+                <td>61</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">MISSISSIPPI</td>
@@ -213,17 +216,19 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">57&emsp; UND</td>
+                <td>57</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">@Mississippi St •</td>
                 <td class="categories-border-right" >9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-17</td>
-                <td style="text-align: center;">16.5</td>
+                <td style="text-align: center;">16'</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">46&emsp; OVR</td>
+                <td>46</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr> 
                 <td class="first-column">@Texas A&M •</td>
@@ -233,17 +238,20 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-2.5</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">45.5&emsp;OVR</td>
+                <td>45'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-21</td>
-                <td style="text-align: center;">-18.5</td>
+                <td style="text-align: center;">-18'</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">45.5&emsp;UND</td>
+                <td>45'</td>
+                <td class="categories-border-right">Und</td>
+                
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE •</td>
@@ -253,7 +261,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-8</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">47.5&emsp;OVR</td>
+                <td>47'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">LSU •</td>
@@ -263,7 +272,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">61&emsp;OVR</td>
+                <td>61</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Kentucky •</td>
@@ -273,17 +283,19 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-10.5</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">46.5&emsp;OVR</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">CHATTANOOGA</td>
                 <td class="categories-border-right">11/18</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>0-0</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>66-10</td>
                 <td style="text-align: center;">&nbsp;0</td>
-                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
@@ -326,11 +338,11 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">9-12</h6>
+                <h6 style="margin-top:0px;">17-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">35-23</h6>
+                <h6 style="margin-top:0px;">36-23</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Dog</h6>
@@ -348,7 +360,7 @@ padding: 0px 5px !important;
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">24-19</h6>
+                <h6 style="margin-top:0px;">25-19</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Vs NConf</h6>
@@ -370,7 +382,7 @@ padding: 0px 5px !important;
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">10-2 Ou Away off DD Win</h6>
+                <h6 style="margin-top:0px;">11-2 Ou Away off DD Win</h6>
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
         </div> 
@@ -395,22 +407,22 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-0 Home vs Foe off home</h6>
+                <h6>0-6 vs Foe off 1 Loss Exact</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Home vs Foe off DD Win</h6>
+                <h6>4-14 vs +500 Foe w/Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs foe off SuATS Win</h6>
+                <h6>1-8 vs +500  off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs - 500 foe ( 3-0 A )</h6>
+                <h6>8-2 Ou DD Favs off Ncon</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -445,11 +457,11 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>10-12</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>9-11</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -464,7 +476,7 @@ padding: 0px 5px !important;
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -472,7 +484,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>6-8</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

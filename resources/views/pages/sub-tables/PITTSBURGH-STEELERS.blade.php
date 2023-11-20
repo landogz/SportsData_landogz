@@ -276,11 +276,20 @@
             <tr>
                 <td class="first-column">@Cleveland •</td>
                 <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-13</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">34'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cincinnati •</td>
+                <td class="categories-border-right">11/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">32'&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -290,13 +299,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Cleveland •</td>
-                <td>11/19</td>
-                <td colspan="3">^5-2 L7</td>
-                
-                <td colspan="2"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>11/26</td>
@@ -350,7 +353,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-2 • FAVS: 5-3 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-3 • FAVS: 5-3 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -413,7 +416,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-16</h6>
+                <h6>21-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -421,11 +424,11 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-11</h6>
+                <h6>16-12</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -440,7 +443,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-8</h6>
+                <h6>15-9</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -476,7 +479,7 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>6-3</h6>
+                    <h6>6-4</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
@@ -487,7 +490,7 @@
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-10</h6>
+                    <h6>15-11</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

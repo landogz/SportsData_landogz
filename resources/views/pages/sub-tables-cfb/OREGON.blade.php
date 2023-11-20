@@ -178,7 +178,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -190,8 +190,9 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>81-7</td>
                 <td style="text-align: center;">&nbsp;0</td>
-                <td class="categories-border-right">HZZ</td>
-                <td class="categories-border-right"> &emsp;OVR</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Texas Tech</td>
@@ -200,7 +201,8 @@
                 <td>38-30</td>
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">68.5&emsp;UND</td>
+                <td>68'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">HAWAII</td>
@@ -209,7 +211,8 @@
                 <td>55-10</td>
                 <td style="text-align: center;">-38</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">68.5&emsp;Und</td>
+                <td>68'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">COLORADO •</td>
@@ -218,7 +221,8 @@
                 <td>42-6</td>
                 <td style="text-align: center;">-22</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">71&emsp;UND</td>
+                <td>71</td>
+                <td class="categories-border-right">Und</td>
             </tr>              
             <tr>
                 <td class="first-column">@Stanford •</td>
@@ -227,52 +231,58 @@
                 <td>42-6</td>
                 <td style="text-align: center;">-27</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">59&emsp;UND</td>
+                <td>59</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Washington •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>33-36</td>
-                <td style="text-align: center;">&nbsp;3.5</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">67&emsp;OVR</td>
+                <td>67</td>
+                <td class="categories-border-right">OVR</td>
             </tr> 
             <tr>
                 <td class="first-column">WASH ST •</td>
                 <td class="categories-border-right">10/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-24</td>
-                <td style="text-align: center;">&nbsp;19.5</td>
+                <td style="text-align: center;">&nbsp;19'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">61&emsp;OVR</td>
+                <td>61</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Utah •</td>
                 <td class="categories-border-right">10/28</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>35-6</td>
-                <td style="text-align: center;">-6.5</td>
+                <td style="text-align: center;">-6'</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">48&emsp;UND</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">CALIFORNIA •</td>
                 <td class="categories-border-right">11/4</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>63-19</td>
-                <td style="text-align: center;">-26.5</td>
+                <td style="text-align: center;">-26'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">62&emsp;;OVR</td>
+                <td>62</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">usc •</td>
                 <td class="categories-border-right">11/11</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>36-27</td>
-                <td style="text-align: center;">-16.5</td>
+                <td style="text-align: center;">-16'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">78&emsp;UND</td>
+                <td>78</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona St •</td>
@@ -281,7 +291,8 @@
                 <td></td>
                 <td style="text-align: center;">-22</td>
                 <td class="categories-border-right">AFZ</td>
-                <td class="categories-border-right">54&emsp;</td>
+                <td>54</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>

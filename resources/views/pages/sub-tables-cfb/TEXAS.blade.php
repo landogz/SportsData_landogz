@@ -176,7 +176,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -187,9 +187,10 @@
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>37-10</td>
-                <td>-35.5</td>
+                <td>-35'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">59&emsp;UND</td>
+                <td>59</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@ Alabama</td>
@@ -198,16 +199,18 @@
                 <td>34-24</td>
                 <td>&nbsp;7</td>
                 <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">52.5&emsp;OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr>
                 <td class="first-column">WYOMING</td>
                 <td class="categories-border-right" >9/16</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>31-10</td>
-                <td>-30.5</td>
+                <td>-30'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">48.5&emsp;UND</td>
+                <td>48'</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">@ Baylor •</td>
@@ -216,25 +219,28 @@
                 <td>38-6</td>
                 <td>-18</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">49.5&emsp;UND</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-14</td>
-                <td style="text-align: center;">-15.5</td>
+                <td style="text-align: center;">-15'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">60.5&emsp;UND</td>
+                <td>60'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">vs Oklahoma •*</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>30-34</td>
-                <td style="text-align: center;">-4.5</td>
+                <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right">NFL</td>
-                <td class="categories-border-right">61&emsp;OVR</td>
+                <td>61</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Houston •</td>
@@ -243,25 +249,28 @@
                 <td>31-24</td>
                 <td style="text-align: center;">-24</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">60.5&emsp;UND</td>
+                <td>60'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">BYU •</td>
                 <td class="categories-border-right">10/28</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>35-6</td>
-                <td style="text-align: center;">-20.5</td>
+                <td style="text-align: center;">-20'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">49.5&emsp;UND</td>
+                <td>49'</td>
+                <td class="categories-border-right">;Und</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS ST •</td>
                 <td class="categories-border-right">11/4</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>33-30</td>
-                <td style="text-align: center;">-3.5</td>
+                <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">49&emsp;OVR</td>
+                <td>49</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Tcu •</td>
@@ -270,7 +279,8 @@
                 <td>29-26</td>
                 <td style="text-align: center;">-13</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">56.5&emsp;UND</td>
+                <td>56'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
                 <tr>
                 <td class="first-column">@ Iowa St •</td>
@@ -279,7 +289,8 @@
                 <td></td>
                 <td style="text-align: center;">-8</td>
                 <td class="categories-border-right">AFZ</td>
-                <td class="categories-border-right">48.5&emsp;</td>
+                <td>48'</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column">SITE/ FOE </td>

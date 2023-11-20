@@ -281,6 +281,15 @@
                 <td class="categories-border-right">HFW</td>
                 <td class="categories-border-right">46&emsp;Ovr</td>
             </tr>
+            <tr>
+                <td class="first-column">@LA Chargers</td>
+                <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -288,13 +297,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
           
-            <tr>
-                <td class="first-column">CINCINNATI • T</td>
-                <td>11/16</td>
-                <td colspan="2">^1-3-1 L5</td>
-                
-                <td colspan="2"></td>
-            </tr>
+          
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td>11/26</td>

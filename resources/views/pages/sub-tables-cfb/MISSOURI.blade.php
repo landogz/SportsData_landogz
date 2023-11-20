@@ -179,7 +179,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -192,9 +192,10 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>35-10</td>
                 <td style="text-align: center;"></td>
-                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">0&emsp;OVR</td>
+                <td>0</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">MIDDLE TENN</td>
@@ -204,27 +205,30 @@
                 <td style="text-align: center;">-21</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">47.5&emsp;UND</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS ST</td>
                 <td class="categories-border-right" >9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>30-27</td>
-                <td style="text-align: center;">&nbsp;3.5</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">HDW</td>
 
-                <td class="categories-border-right">48.5&emsp;OVR</td>
+                <td>48'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">vs Memphis*</td>
                 <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-27</td>
-                <td style="text-align: center;">-6.5</td>
+                <td style="text-align: center;">-6'</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">52.5&emsp;OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
               <tr>
                 <td class="first-column">@ Vanderbilt •</td>
@@ -234,37 +238,41 @@
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">54&emsp;OVR</td>
+                <td>54</td>
+                <td class="categories-border-right">OVR</td>
             </tr>   
             <tr>
                 <td class="first-column">LSU •</td>
                 <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>39-49</td>
-                <td style="text-align: center;">&nbsp;6.5</td>
+                <td style="text-align: center;">&nbsp;6'</td>
                 <td class="categories-border-right">HDL</td>
 
-                <td class="categories-border-right">63.5&emsp;OVR</td>
+                <td>63'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>  
             <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>38-21</td>
-                <td style="text-align: center;">&nbsp;1.5</td>
+                <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">ADW</td>
 
-                <td class="categories-border-right">51&emsp;OVR</td>
+                <td>51</td>
+                <td class="categories-border-right">OVR</td>
             </tr>   
             <tr>
                 <td class="first-column">S Carolina •</td>
                 <td class="categories-border-right">10/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-12</td>
-                <td style="text-align: center;">-7.5</td>
+                <td style="text-align: center;">-7'</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">57.5&emsp;UND</td>
+                <td>57'</td>
+                <td class="categories-border-right">Und</td>
             </tr>         
           
             <tr>
@@ -275,17 +283,19 @@
                 <td style="text-align: center;">&nbsp;14</td>
                 <td class="categories-border-right">ADW</td>
 
-                <td class="categories-border-right">55&emsp;UND</td>
+                <td>55</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">Tennessee •</td>
                 <td class="categories-border-right">11/11</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>36-7</td>
-                <td style="text-align: center;">&nbsp;2.5</td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right">HDW</td>
 
-                <td class="categories-border-right">58&emsp;UND</td>
+                <td>58</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">florida •</td>
@@ -295,7 +305,8 @@
                 <td style="text-align: center;">-11</td>
                 <td class="categories-border-right">HFZ</td>
 
-                <td class="categories-border-right">59&emsp;</td>
+                <td>59</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>

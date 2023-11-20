@@ -89,7 +89,7 @@
 
     <div class="every-division-column-middle">
         <div class="d-flex justify-content-center align-items-center custom-gap-division">   
-                <h3>CFB Playoffs Knockin On the Door</h3>            
+                <h3>Knockin On the Door</h3>            
             </div>
             <div class="d-flex justify-content-center align-items-center custom-gap-division">
                     <div class="su-ats-ou">
