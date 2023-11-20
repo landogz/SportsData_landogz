@@ -325,7 +325,7 @@
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">DABOER HUSKIES ATS RESULTS 2019</h6>
+            <h6 style="text-align:center;">DABOER HUSKIES ATS RESULTS 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between">
@@ -390,7 +390,7 @@
 <!--### light-blue-orange-blue-green TABLE SOLID COLOR-->
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
-        <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
+        <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-2 • FAVS: 4-3 • DOGS: 3-1</h6>
     </div>
 
@@ -427,7 +427,7 @@
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>HUSKIES ATS RESULTS VS ALL FOES SINCE 2016</h6>
+            <h6>HUSKIES ATS RESULTS VS PAC12 FOES SINCE 2019</h6>
         </div>
     </div>
 

@@ -31,7 +31,7 @@ h4.interactive {
 
     <div class="sports-data-division-wrapper">
         <div class="sports-data-header">
-            <h2>SportsData CFP Insight</h2>
+            <h2>SportsData CFB Playoff</h2>
         </div>
         <div class="box-lightblue-top box-top-3"  style="display: none;">
             <div class="row">
@@ -64,7 +64,7 @@ h4.interactive {
                         <div class="box-lightblue-small mt-2">
                           <ul class="list-unstyled">
                             <li><h6>COACHES DATA</h6></li>
-                            <li><h6>TEAM DATA</h6></li>
+                            <li><h6>CONFERENCE DATA</h6></li>
                           </ul>
                         </div>
                       </div>
@@ -119,7 +119,7 @@ h4.interactive {
                       <div class="box-lightblue-small mt-4">
                         <ul class="list-unstyled">
                           <li><h6>EMERGING TRENDS</h6></li>
-                          <li><h6>CONFERENCE TRENDS</h6></li>
+                          <li><h6>COACHES TRENDS</h6></li>
                         </ul>
                       </div>
                   </div>
@@ -161,10 +161,10 @@ h4.interactive {
 
                 <div class="box-lightblue-col-bottom bottom">
                   <ul class="list-unstyled">
-                    <li><h4 class="interactive">3RD QUARTER REPORT</h4></li>
-                    <li><h4 class="interactive">TRENDING THIS WEEK</h4></li>
+                    <li><h4 class="interactive">4TH QUARTER REPORT</h4></li>
+                    <li><h4 class="interactive">4CORE TEAM TENDENCIES</h4></li>
                     <li><h4 class="interactive">YTD SEASON SCHEDULES</h4></li>
-                    <li><h4 class="interactive">TOP 20 TEAMS INSIDE</h4></li>
+                    <li><h4 class="interactive">COLLEGE PLAYOFF SPOTLIGHT</h4></li>
                   </ul>
                 </div>
             </div>
@@ -175,7 +175,7 @@ h4.interactive {
     
     <div class="table-contents-wrapper">
         <div class="sports-data-header table-contents-header">
-            <h2>Table of Contents</h2>
+            <h2>Introduction</h2>
         </div>
         <div class="table-of-contents-grid">
 
