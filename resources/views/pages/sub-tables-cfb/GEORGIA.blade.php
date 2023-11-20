@@ -198,7 +198,6 @@
                 <td style="text-align: center;">0</td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td></td>
                 <td class="categories-border-right"></td>
             </tr>                                                                                                                                                                                                           
             <tr>

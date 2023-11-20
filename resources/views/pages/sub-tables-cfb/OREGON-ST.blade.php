@@ -327,7 +327,7 @@
 
     <div class="tendencies-light-gold-red-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">JONATHAN SMITH BEAVERS ATS RESULTS 2019</h6>
+            <h6 style="text-align:center;">JONATHAN SMITH ATS RESULTS 2019</h6>
         </div>
     </div>
     <div class="tendecies-light-gold-red-wrapper-table-between">
