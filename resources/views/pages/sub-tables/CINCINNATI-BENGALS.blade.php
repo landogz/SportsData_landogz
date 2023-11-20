@@ -281,6 +281,16 @@
                 <td class="categories-border-right">RDL</td>
                 <td class="categories-border-right">46&emsp;Ovr</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">PITTSBURGH •</td>
+                <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -291,13 +301,7 @@
 
           
           
-            <tr>
-                <td class="first-column">@Baltimore • T</td>
-                <td>11/16</td>
-                <td colspan="3">^3-1-1 L5</td>
-                
-                <td colspan="2">5-1 ATS Game 10</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td>11/26</td>

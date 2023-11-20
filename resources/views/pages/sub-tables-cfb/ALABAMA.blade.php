@@ -169,7 +169,7 @@ padding: 0px 5px !important;
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -183,7 +183,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-39</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">52.5&emsp; OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">TEXAS</td>
@@ -193,17 +194,19 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">52.5&emsp; OVR</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr>
                 <td class="first-column">S FLORIDA</td>
                 <td class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>17-3</td>
-                <td style="text-align: center;">-34.5</td>
+                <td style="text-align: center;">-34'</td>
                 <td class="categories-border-right">AFL</td>
 
-                <td class="categories-border-right">61&emsp; UND</td>
+                <td>61</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">MISSISSIPPI</td>
@@ -213,17 +216,19 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">57&emsp; UND</td>
+                <td>57</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">@Mississippi St •</td>
                 <td class="categories-border-right" >9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-17</td>
-                <td style="text-align: center;">16.5</td>
+                <td style="text-align: center;">16'</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">46&emsp; OVR</td>
+                <td>46</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr> 
                 <td class="first-column">@Texas A&M •</td>
@@ -233,17 +238,20 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-2.5</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">45.5&emsp;OVR</td>
+                <td>45'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-21</td>
-                <td style="text-align: center;">-18.5</td>
+                <td style="text-align: center;">-18'</td>
                 <td class="categories-border-right">HFL</td>
 
-                <td class="categories-border-right">45.5&emsp;UND</td>
+                <td>45'</td>
+                <td class="categories-border-right">Und</td>
+                
             </tr>
             <tr>
                 <td class="first-column">TENNESSEE •</td>
@@ -253,7 +261,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-8</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">47.5&emsp;OVR</td>
+                <td>47'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">LSU •</td>
@@ -263,7 +272,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">HFW</td>
 
-                <td class="categories-border-right">61&emsp;OVR</td>
+                <td>61</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Kentucky •</td>
@@ -273,7 +283,8 @@ padding: 0px 5px !important;
                 <td style="text-align: center;">-10.5</td>
                 <td class="categories-border-right">AFW</td>
 
-                <td class="categories-border-right">46.5&emsp;OVR</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">CHATTANOOGA</td>
@@ -281,9 +292,10 @@ padding: 0px 5px !important;
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td>0-0</td>
                 <td style="text-align: center;">&nbsp;0</td>
-                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right"></td>
 
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>

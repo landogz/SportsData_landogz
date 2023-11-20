@@ -274,11 +274,20 @@
             <tr>
                 <td class="first-column">CHICAGO •</td>
                 <td class="categories-border-right" >11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-26</td>
+                <td style="text-align: center;">-8'</td>
+                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">47'&emsp;Ovr</td>
+            </tr>
+            <tr>
+                <td class="first-column">GREEN BAY • T</td>
+                <td class="categories-border-right">11/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-7'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">48&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
@@ -290,12 +299,7 @@
 
 
          
-            <tr>
-                <td class="first-column">CHICAGO •</td>
-                <td>11/19</td>
-                <td colspan="2">3-0 L3</td>
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">GREEN BAY • T</td>
                 <td>11/23</td>
@@ -347,7 +351,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-3 • FAVS: 3-1 • DOGS: 9-3</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-3 • FAVS: 3-2 • DOGS: 9-3</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -365,8 +369,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Favorites</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-2 Favorites</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -375,8 +379,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 vs -500 ( 6-1 vs Div )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-5 vs -500 ( 6-2 vs Div )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -391,11 +395,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-14</h6>
+                <h6>22-15</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-4</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -403,7 +407,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-10</h6>
+                <h6>17-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -429,7 +433,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -454,7 +458,7 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -462,7 +466,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>8-2</h6>
+                    <h6>8-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -484,7 +488,7 @@
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-11</h6>
+                    <h6>14-12</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

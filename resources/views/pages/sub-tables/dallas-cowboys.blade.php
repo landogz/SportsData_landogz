@@ -131,11 +131,20 @@
             <tr>
                 <td class="first-column">@Carolina</td>
                 <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-10</td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right">RFW</td>
+                <td class="categories-border-right">42'&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">WASHINGTON•T</td>
+                <td>11/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-10</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">42'&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
@@ -145,12 +154,7 @@
             </tr>
            
           
-            <tr>
-                <td class="first-column">@Carolina</td>
-                <td>11/19</td>
-                <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 10</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">WASHINGTON•T</td>
                 <td>11/23</td>
@@ -199,7 +203,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-3 • FAVS: 7-6 • DOGS: 3-2</h6>
         
     </div>
 
@@ -263,11 +267,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-19</h6>
+                <h6>22-19</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>14-10</h6>
+                <h6>15-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -275,7 +279,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-15</h6>
+                <h6>15-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -290,7 +294,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>10-14</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -337,7 +341,7 @@
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>17-8</h6>
+                    <h6>18-8</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -345,7 +349,7 @@
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-7</h6>
+                    <h6>18-7</h6>
                 </div>
             </div>
         </div>

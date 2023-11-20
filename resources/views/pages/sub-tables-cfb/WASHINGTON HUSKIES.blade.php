@@ -179,7 +179,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -192,7 +192,8 @@
                 <td>56-19</td>
                 <td>-14</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">58&emsp;OVR</td>
+                <td>58</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             
             <tr>
@@ -200,9 +201,10 @@
                 <td class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>43-10</td>
-                <td>&nbsp;-33.5</td>
+                <td>&nbsp;-33'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">64.5&emsp;UND</td>
+                <td>64'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@ Michigan St</td>
@@ -211,7 +213,8 @@
                 <td>41-7</td>
                 <td>-15</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">57&emsp;UND</td>
+                <td>57</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">CALIFORNIA •</td>
@@ -220,7 +223,8 @@
                 <td>59-32</td>
                 <td>-20</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">55.5&emsp;OVR</td>
+                <td>55'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Arizona •</td>
@@ -229,7 +233,8 @@
                 <td>31-24</td>
                 <td style="text-align: center;">-20</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">65&emsp;UND</td>
+                <td>65</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">OREGON •</td>
@@ -238,7 +243,8 @@
                 <td>36-33</td>
                 <td style="text-align: center;">-3.5</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">67&emsp;OVR</td>
+                <td>67</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
        
           
@@ -247,9 +253,10 @@
                 <td class="categories-border-right">10/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>15-7</td>
-                <td style="text-align: center;">-27.5</td>
+                <td style="text-align: center;">-27'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">59.5&emsp;UND</td>
+                <td>59'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@ Stanford •</td>
@@ -258,16 +265,18 @@
                 <td>42-33</td>
                 <td style="text-align: center;">-28</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">62&emsp;OVR</td>
+                <td>62</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Usc •</td>
                 <td class="categories-border-right">11/4</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>52-42</td>
-                <td style="text-align: center;">-2.5</td>
+                <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">76.5&emsp;OVR</td>
+                <td>76'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">UTAH •</td>
@@ -276,7 +285,8 @@
                 <td>35-28</td>
                 <td style="text-align: center;">-10</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">49&emsp;OVR</td>
+                <td>49</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">at Oregon St •</td>
@@ -285,7 +295,8 @@
                 <td></td>
                 <td style="text-align: center;">-1</td>
                 <td class="categories-border-right">AFZ</td>
-                <td class="categories-border-right">64&emsp;</td>
+                <td>64</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: transparent;color: black;">
                 <td class="first-column"></td>

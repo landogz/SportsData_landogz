@@ -176,7 +176,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -189,7 +189,8 @@
                 <td>38-15</td>
                 <td style="text-align: center;">-21</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">48&emsp;OVR</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">DELAWARE</td>
@@ -197,8 +198,9 @@
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>63-7</td>
                 <td style="text-align: center;">0</td>
-                <td class="categories-border-right">HZZ</td>
-                <td class="categories-border-right">0&emsp;OVR</td>
+                <td class="categories-border-right"></td>
+                <td>0</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Illinois •</td>
@@ -207,7 +209,8 @@
                 <td>30-13</td>
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">47&emsp;UND</td>
+                <td>47</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">IOWA •</td>
@@ -216,25 +219,28 @@
                 <td>31-0</td>
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">38&emsp;UND</td>
+                <td>38</td>
+                <td class="categories-border-right">Und</td>
             </tr>            
             <tr>
                 <td class="first-column">@ Northwestern •</td>
                 <td class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>41-13</td>
-                <td style="text-align: center;">-26.5</td>
+                <td style="text-align: center;">-26'</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">47.5&emsp;OVR</td>
+                <td>47'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>            
             <tr>
                 <td class="first-column">MASSACHUSETTS</td>
                 <td class="categories-border-right">10/14</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>63-0</td>
-                <td style="text-align: center;">42.5</td>
+                <td style="text-align: center;">42'</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">55&emsp;OVR</td>
+                <td>55</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
          
             <tr>
@@ -244,7 +250,8 @@
                 <td>12-20</td>
                 <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">ADL</td>
-                <td class="categories-border-right">46.5&emsp;UND</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">INDIANA •</td>
@@ -253,16 +260,18 @@
                 <td>33-24</td>
                 <td style="text-align: center;">-31</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">45&emsp;OVR</td>
+                <td>45</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@ Maryland •</td>
                 <td class="categories-border-right">11/4</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>51-15</td>
-                <td style="text-align: center;">-7.5</td>
+                <td style="text-align: center;">-7'</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">49.5&emsp;OVR</td>
+                <td>49'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">MICHIGAN •</td>
@@ -271,7 +280,8 @@
                 <td>15-24</td>
                 <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">44&emsp;UND</td>
+                <td>44</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">RUTGERS •</td>
@@ -280,7 +290,8 @@
                 <td>0-0</td>
                 <td style="text-align: center;">-19</td>
                 <td class="categories-border-right">HFZ</td>
-                <td class="categories-border-right">0&emsp;</td>
+                <td>0</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>

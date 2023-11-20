@@ -276,11 +276,20 @@
             <tr>
                 <td class="first-column">@Houston</td>
                 <td class="categories-border-right">11/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-21</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">RDW</td>
+                <td class="categories-border-right">48&emsp;Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS •</td>
+                <td class="categories-border-right">11/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">48&emsp;</td>
+                <td class="categories-border-right">&emsp;</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -291,12 +300,7 @@
             </tr>
 
           
-            <tr>
-                <td class="first-column">@Houston</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td>11/26</td>
@@ -350,7 +354,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 1-4 • DOGS: 9-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 10-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -368,8 +372,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 off Win vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 off Win vs Foe off Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -413,7 +417,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-16</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -421,7 +425,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>18-12</h6>
+                <h6>19-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -440,7 +444,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-11</h6>
+                <h6>16-11</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -487,7 +491,7 @@
             <div class="">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>17-9</h6>
+                    <h6>18-9</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

@@ -186,7 +186,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -199,7 +199,8 @@
                 <td>23-3</td>
                 <td style="text-align: center;">-30</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">59.5'&emsp;Und</td>
+                <td>59'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">Y’NGSTOWN ST</td>
@@ -208,7 +209,8 @@
                 <td>35-7</td>
                 <td style="text-align: center;">0</td>
                 <td class="categories-border-right">HZZ</td>
-                <td class="categories-border-right">0&emsp;OVR</td>
+                <td>0</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">W KENTUCKY</td>
@@ -217,16 +219,18 @@
                 <td>63-10</td>
                 <td style="text-align: center;">-30</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">65&emsp;Ovr</td>
+                <td>65</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Notre Dame</td>
                 <td class="categories-border-right">9/23</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>17-14</td>
-                <td style="text-align: center;">-3.5</td>
+                <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">55.5&emsp;Und</td>
+                <td>55'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">MARYLAND •</td>
@@ -235,7 +239,8 @@
                 <td>37-17</td>
                 <td style="text-align: center;">-17</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">56.5'&emsp;Und</td>
+                <td>56'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Purdue •</td>
@@ -244,7 +249,8 @@
                 <td>41-7</td>
                 <td style="text-align: center;">-17</td>
                 <td class="categories-border-right">AFW</td>
-                <td class="categories-border-right">53&emsp;Und</td>
+                <td>53</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">PENN ST •</td>
@@ -253,7 +259,8 @@
                 <td>20-12</td>
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">46.5&emsp;Und</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
            
             <tr>
@@ -261,9 +268,10 @@
                 <td class="categories-border-right">10/28</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>24-10</td>
-                <td style="text-align: center;">-14.5</td>
+                <td style="text-align: center;">-14'</td>
                 <td class="categories-border-right">AFL</td>
-                <td class="categories-border-right">48&emsp;Und</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Rutgers •</td>
@@ -272,8 +280,8 @@
                 <td>35-16</td>
                 <td style="text-align: center;">-19</td>
                 <td class="categories-border-right">AFT</td>
-                <td class="categories-border-right">44.5&emsp;Ovr</td>
-            </tr>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
             <tr>
                 <td class="first-column">MICHIGAN ST •</td>
                 <td class="categories-border-right">11/11</td>
@@ -281,7 +289,8 @@
                 <td>38-3</td>
                 <td style="text-align: center;">-33</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">49&emsp;Und</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA •</td>
@@ -290,7 +299,8 @@
                 <td></td>
                 <td style="text-align: center;">-28</td>
                 <td class="categories-border-right">HFZ</td>
-                <td class="categories-border-right">49&emsp;</td>
+                <td>49</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
