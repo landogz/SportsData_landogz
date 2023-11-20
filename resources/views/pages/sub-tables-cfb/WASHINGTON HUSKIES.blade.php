@@ -391,7 +391,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-2 • FAVS: 4-3 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-2 • FAVS: 4-3 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -404,22 +404,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 vs foe allowed 35 > pts</h6>
+                <h6>6-1 off Win < 10 Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 off DD ATS win</h6>
+                <h6>5-1 vs +500 off Fav Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 vs foe allowed 35 ></h6>
+                <h6>11-3 off Dog Role vs Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 favs (( 5-0 vs 500 > ))</h6>
+                <h6>1-5 off A vs Foe off DD Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

@@ -289,8 +289,8 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">CHATTANOOGA</td>
                 <td class="categories-border-right">11/18</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>0-0</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>66-10</td>
                 <td style="text-align: center;">&nbsp;0</td>
                 <td class="categories-border-right"></td>
 
@@ -338,11 +338,11 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">9-12</h6>
+                <h6 style="margin-top:0px;">17-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">35-23</h6>
+                <h6 style="margin-top:0px;">36-23</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Dog</h6>
@@ -360,7 +360,7 @@ padding: 0px 5px !important;
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">24-19</h6>
+                <h6 style="margin-top:0px;">25-19</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Vs NConf</h6>
@@ -382,7 +382,7 @@ padding: 0px 5px !important;
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">10-2 Ou Away off DD Win</h6>
+                <h6 style="margin-top:0px;">11-2 Ou Away off DD Win</h6>
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
         </div> 
@@ -407,22 +407,22 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-0 Home vs Foe off home</h6>
+                <h6>0-6 vs Foe off 1 Loss Exact</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Home vs Foe off DD Win</h6>
+                <h6>4-14 vs +500 Foe w/Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs foe off SuATS Win</h6>
+                <h6>1-8 vs +500  off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs - 500 foe ( 3-0 A )</h6>
+                <h6>8-2 Ou DD Favs off Ncon</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -457,11 +457,11 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>10-12</h6>
+                <h6>11-12</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>9-11</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -476,7 +476,7 @@ padding: 0px 5px !important;
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -484,7 +484,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>6-8</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
