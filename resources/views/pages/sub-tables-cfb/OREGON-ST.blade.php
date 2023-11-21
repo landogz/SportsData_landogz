@@ -15,7 +15,7 @@
     }
 
     .border-light-gold-red-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #F15D22;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--light-gold-red TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>OREGON ST BEAVERS</h6>
-            <small>PAC 12 • CFP RANK #11</small>
+            <h6 class="team_name">OREGON ST BEAVERS</h6>
+            <small class="team_rank">PAC 12 • CFP RANK #11</small>
         </div>
 
         <div>

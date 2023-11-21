@@ -15,7 +15,7 @@
     }
 
     .border-light-blue-yellow-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #A30C33;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--light-blue-yellow TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>SOUTHERN CAL TROJANS</h6>
-            <small>BIG 10 EAST • CFP RANK #7</small>
+            <h6 class="team_name">SOUTHERN CAL TROJANS</h6>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #7</small>
         </div>
 
         <div>

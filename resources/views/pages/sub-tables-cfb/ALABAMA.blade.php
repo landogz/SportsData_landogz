@@ -19,7 +19,7 @@
 }
 
 .border-blue-outline-header small { 
-    font-size: 110% !important;
+    /* font-size: 110% !important; */
     color: #9F1C34;
 }
 
@@ -140,6 +140,13 @@ padding: 0px 5px !important;
 }
 }
 
+.team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
+
     </style>
 <div class="blue-table">
     <div class="border-blue-outline-header">
@@ -150,8 +157,8 @@ padding: 0px 5px !important;
         </div>
 
         <div>
-            <h6>ALABAMA CRIMSON TIDE</h6>
-            <small>SEC WEST • CFP RANK #8</small>
+            <h6 class="team_name">ALABAMA CRIMSON TIDE</h6>
+            <small class="team_rank">SEC WEST • CFP RANK #8</small>
         </div>
 
         <div>

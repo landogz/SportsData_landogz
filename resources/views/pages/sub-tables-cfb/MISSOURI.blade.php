@@ -15,7 +15,7 @@
     }
 
     .border-orange-violet-outline-header-misso small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #BD8927;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--orange-violet TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>MISSOURI TIGERS</h6>
-            <small>SEC • CFP RANK #9</small>
+            <h6 class="team_name">MISSOURI TIGERS</h6>
+            <small class="team_rank">SEC • CFP RANK #9</small>
         </div>
 
         <div>

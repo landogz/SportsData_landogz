@@ -15,7 +15,7 @@
     }
 
     .border-sky-blue-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #1B2B4C;
     }
 
@@ -146,6 +146,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--sky-blue TABLE OUTLINE COLOR-->
@@ -158,8 +165,8 @@
         </div>
 
         <div>
-            <h6>OLE MISS REBELS</h6>
-            <small>SEC WEST • CFP RANK #9</small>
+            <h6 class="team_name">OLE MISS REBELS</h6>
+            <small class="team_rank">SEC WEST • CFP RANK #9</small>
         </div>
 
         <div>

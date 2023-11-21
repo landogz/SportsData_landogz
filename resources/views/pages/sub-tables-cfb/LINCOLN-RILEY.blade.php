@@ -14,7 +14,7 @@
     }
 
     .border-dark-red-light-brown-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
     }
 
     .dark-red-light-brown-table th{ 
@@ -143,6 +143,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -155,8 +162,8 @@
         </div>
 
         <div>
-            <h6>SAN FRANCISCO 49ERS • NFC WEST</h6>
-            <small>2022 • 13-4 | 1st • Win Total: 11.5</small>
+            <h6 class="team_name">SAN FRANCISCO 49ERS • NFC WEST</h6>
+            <small class="team_rank">2022 • 13-4 | 1st • Win Total: 11.5</small>
         </div>
 
         <div>

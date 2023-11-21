@@ -16,7 +16,7 @@
     }
 
     .border-red-black-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #001641;
     }
 
@@ -148,6 +148,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--red-black TABLE OUTLINE COLOR-->
@@ -160,8 +167,8 @@
         </div>
 
         <div>
-            <h6>NOTRE DAME FIGHTING IRISH</h6>
-            <small>INDEPENDENT • CFP RANK #8</small>
+            <h6 class="team_name">NOTRE DAME FIGHTING IRISH</h6>
+            <small class="team_rank">INDEPENDENT • CFP RANK #8</small>
         </div>
 
         <div>

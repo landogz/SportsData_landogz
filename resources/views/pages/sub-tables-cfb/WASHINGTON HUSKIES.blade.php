@@ -15,7 +15,7 @@
     }
 
     .border-light-blue-orange-blue-green-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #37246A;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--light-blue-orange-blue-green TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>WASHINGTON HUSKIES</h6>
-            <small>PAC 12 • CFP RANK #5</small>
+            <h6 class="team_name">WASHINGTON HUSKIES</h6>
+            <small class="team_rank">PAC 12 • CFP RANK #5</small>
         </div>
 
         <div>
