@@ -80,8 +80,8 @@
                     <h6>DD HF 8-8</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Hfavs 11-11</h6>
-                    <h6>Hdogs 0-0</h6>
+                    <h6>H Favs 11-11</h6>
+                    <h6>H Dogs 0-0</h6>
                 </div>
             </div>
         </div>
@@ -119,7 +119,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dogs 2-0</h6>
-                    <h6>Rfavs 9-6</h6>
+                    <h6>R Favs 9-6</h6>
                 </div>
             </div>
         </div>
