@@ -45,7 +45,7 @@
 
 </style>
 <!-- preloader end -->
-  @include('layouts.score')
+  <!-- @include('layouts.score') -->
 <!-- header begin -->
 <div class="header">
     <div class="header-top">

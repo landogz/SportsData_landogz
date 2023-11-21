@@ -307,18 +307,24 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@Florida</td>
+                <td class="categories-border-right">11/25</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">ZN ALABAMA</td>
-                <td class="categories-border-right">11/18</td>
-                <td colspan="3"></td>
-                <td colspan="2">5-1 ATS Game 11</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Florida</td>
                 <td class="categories-border-right">11/25</td>

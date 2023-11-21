@@ -283,6 +283,16 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">&emsp;</td>
             </tr>
+            <tr>
+                <td class="first-column">TAMPA BAY</td>
+                <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
+            </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
                 <td>DATE</td>
@@ -291,13 +301,7 @@
                 <td colspan="2">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td>11/26</td>

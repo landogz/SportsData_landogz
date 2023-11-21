@@ -77,12 +77,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC North</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0-2</h6>
+                    <h6>HF 2-2</h6>
                     <h6>RF 1-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 3-1</h6>
-                    <h6>RD 2-0</h6>
+                    <h6>RD 2-2</h6>
                 </div>
             </div>
 
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>24-13</h6>
+                    <h6>26-15</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>21-15</h6>
+                    <h6>23-17</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>11-19</h6>
+                    <h6>12-20</h6>
                 </div>
                 
             </div>

@@ -281,6 +281,15 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">&emsp;</td>
             </tr>
+            <tr>
+                <td class="first-column">@NY Giants</td>
+                <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -290,13 +299,7 @@
             </tr>    
 
          
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td>11/26</td>

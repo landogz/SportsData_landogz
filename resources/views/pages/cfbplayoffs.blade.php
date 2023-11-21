@@ -111,7 +111,7 @@
     .border-crimson-orange-with-darky-blue-solid-header .fourteen-px,
     .border-crimson-yellow-crimson-red-solid-header .fourteen-px,
     .border-blue-light-gray-with-darker-solid-header .fourteen-px,
-    .border-yellow-orange-with-blueish-solid-header .fourteen-px{
+    .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px{
         font-size: 14px !important;
     }
 
@@ -303,6 +303,8 @@
         @include('pages.sub-tables-cfb.LOUISVILLE')
         @include('pages.sub-tables-cfb.OREGON-ST')
         @include('pages.sub-tables-cfb.PENN-ST')
+        
+        <!-- @include('pages.sub-tables-cfb.OREGON') -->
        
        
 
