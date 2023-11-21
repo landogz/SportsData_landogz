@@ -95,8 +95,8 @@
                     <h6>RF 1-4</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-4</h6>
-                    <h6>RD 6-6</h6>
+                    <h6>HD 1-5</h6>
+                    <h6>RD 7-6</h6>
                 </div>
             </div>
         </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>14-24</h6>
+                    <h6>14-26</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>13-25</h6>
+                    <h6>14-26</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>12-22</h6>
+                    <h6>12-24</h6>
                 </div>
                 
             </div>

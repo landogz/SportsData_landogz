@@ -171,7 +171,7 @@ h4.interactive {
     
     <div class="table-contents-wrapper">
         <div class="sports-data-header table-contents-header">
-            <h2>Table of Contents</h2>
+            <h2>Introduction</h2>
         </div>
         <div class="table-of-contents-grid">
 

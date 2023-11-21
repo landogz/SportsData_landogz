@@ -281,6 +281,15 @@
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right">&emsp;</td>
             </tr>
+            <tr>
+                <td class="first-column">@Atlanta •</td>
+                <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right">&emsp;</td>
+            </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -289,12 +298,7 @@
                 <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
         
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>11/19</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@Atlanta •</td>
                 <td>11/26</td>

@@ -72,8 +72,8 @@
 </style>
 
 <div class="every-division-wrapper"  id="division_3">
-    <div class="every-division-column-left every-division-column-middle">
-    <div class="d-flex justify-content-evenly align-items-center">
+    <div class="every-division-column-left every-division-column-middle" style="height: 100%;">
+    <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs 17-11</h6>
@@ -110,8 +110,8 @@
             </div>
     </div>
 
-    <div class="every-division-column-right every-division-column-middle">
-    <div class="d-flex justify-content-evenly align-items-center">
+    <div class="every-division-column-right every-division-column-middle" style="height: 100%;">
+    <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs 5-3</h6>

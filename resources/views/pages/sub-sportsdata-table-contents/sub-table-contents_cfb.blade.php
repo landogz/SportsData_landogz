@@ -183,31 +183,37 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2021 SportsData College Football Playoff Interactive for the final season ending Championship run.
+                        elcome to the 2023 SportsData College Football Playoffs for the season ending Championship stampede.
                     </p>
                 </div>
                 <p>
-                    Between the pages you’ll find unique CFP information carefully designed to help you reach the winner’s circle each week.
+                On the pages you will discover unique College Football 4th Quarter information carefully designed to help you reach the winner’s circle.
+
                     <br><br>
-                    Inside highlighting team tendencies while facing their conference foes in the heart of their season schedule.
+                    The Quarterly Trends report includes the 4-Core Home | Away | Fav | Dog results plus 4 Tendencies highlighting each teams Games 10-12 profile.
                     <br><br>
-                    The Quarterly Trends report includes the 4-core tendencies and 4 Trends during their 3rd quarter portion of the schedule (Gm 7-9)
+                    A Spotlight on the Top Playoff Teams Conference prowess in the most pivotal time of their season analyzed since 2019 season.
                     <br><br>
-                    The Coaches Corner reveals the prowess of the coaching influence while they are roaming the sidelines since their inception ( or 2016 )
+                    The Coaches Corner reveals the HC's influence while roaming the sidelines since the 2019 ( or their inception ) campaign.
                     <br><br>
-                    Best of all .... Thanks for joining SportsData and choosing to add the 2021 CFP Interactive this week ... May The Ball Bounce Our Way !!
+                    Best of all .... Thanks for joining SportsData and choosing the 2023 CFB Playoffs Spotlight for winning information ... May The Ball Bounce Our Way !! 
                     <br><br>
                 </p>
             </div>
 
             <div class="table-contents-issue-bg">
+                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
+                <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">FIRST FOUR</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">1) GEORGIA • 2) OHIO ST • 3) MICHIGAN • 4) FLORIDA ST</h6>
+                <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">KNOCKIN ON THE DOOR</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">5) WASHINGTON • 6) OREGON • 7) TEXAS • 8) ALABAMA</h6>
+                <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">BEST OF THE REST</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) MISSOURI • 10) OREGON ST • 11) LOUISVILLE • 12) PENN ST</h6>
+                <br>
                 <h6 style="margin-bottom:10px;text-align:center;font-size: 13px;">COMING SOON</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">THE DIRTY DOZEN</h6>
 
