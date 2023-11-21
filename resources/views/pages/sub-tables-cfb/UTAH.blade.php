@@ -15,7 +15,7 @@
     }
 
     .border-light-red-light-blue-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #C41230;
     }
 
@@ -146,6 +146,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--light-red-light-blue TABLE OUTLINE COLOR-->
@@ -158,8 +165,8 @@
         </div>
 
         <div>
-            <h6>UTAH UTES</h6>
-            <small>2022 • 13-3 | 1st • 2023 Win Total: 10.5</small>
+            <h6 class="team_name">UTAH UTES</h6>
+            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 10.5</small>
         </div>
 
         <div>

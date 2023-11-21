@@ -15,7 +15,7 @@
     }
 
     .border-red-outline-header small { 
-        font-size: 110% !important;
+        /* font-size: 110% !important; */
         color : #6F1931;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--RED BLUE TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>FLORIDA ST SEMINOLES</h6>
-            <small>ACC • CFP RANK #4</small>
+            <h6 class="team_name">FLORIDA ST SEMINOLES</h6>
+            <small class="team_rank">ACC • CFP RANK #4</small>
         </div>
 
         <div>

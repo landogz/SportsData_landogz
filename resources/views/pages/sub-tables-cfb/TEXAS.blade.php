@@ -14,7 +14,7 @@
     }
 
     .border-dark-red-light-brown-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #C55E18;
     }
 
@@ -144,6 +144,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
@@ -156,8 +163,8 @@
         </div>
 
         <div>
-            <h6>TEXAS LONGHORNS</h6>
-            <small>BIG 12 • CFP RANK #7</small>
+            <h6 class="team_name">TEXAS LONGHORNS</h6>
+            <small class="team_rank">BIG 12 • CFP RANK #7</small>
         </div>
 
         <div>

@@ -15,7 +15,7 @@
     }
 
     .border-red-brown-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #00325B;
     }
 
@@ -144,6 +144,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--red-brown TABLE OUTLINE COLOR-->
@@ -156,8 +163,8 @@
         </div>
 
         <div>
-            <h6>PENN ST NITTANY LIONS</h6>
-            <small>BIG 10 • CFP RANK #12</small>
+            <h6 class="team_name">PENN ST NITTANY LIONS</h6>
+            <small class="team_rank">BIG 10 • CFP RANK #12</small>
         </div>
 
         <div>

@@ -15,7 +15,7 @@
     }
 
     .border-sky-blue-black-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #A90533;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--sky-blue-black TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>OKLAHOMA SOONERS</h6>
-            <small>BIG 12 • CFP RANK #15</small>
+            <h6 class="team_name">OKLAHOMA SOONERS</h6>
+            <small class="team_rank">BIG 12 • CFP RANK #15</small>
         </div>
 
         <div>

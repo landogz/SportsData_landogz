@@ -15,7 +15,7 @@
     }
 
     .border-orange-violet-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #00502F;
     }
 
@@ -147,6 +147,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--orange-violet TABLE OUTLINE COLOR-->
@@ -159,8 +166,8 @@
         </div>
 
         <div>
-            <h6>MIAMI FL HURRICANES</h6>
-            <small>ACC • CFP RANK #3</small>
+            <h6 class="team_name">MIAMI FL HURRICANES</h6>
+            <small class="team_rank">ACC • CFP RANK #3</small>
         </div>
 
         <div>

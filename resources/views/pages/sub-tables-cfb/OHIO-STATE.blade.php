@@ -15,7 +15,7 @@
     }
 
     .border-purple-yellow-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #CD1446;
     }
 
@@ -154,6 +154,13 @@
     /* padding-inline: 20px; */
     margin: 0.5rem 0 1rem;
 }
+
+.team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--purple-yellow TABLE OUTLINE COLOR-->
@@ -166,8 +173,8 @@
         </div>
 
         <div>
-            <h6>OHIO STATE BUCKEYES</h6>
-            <small>BIG 10 EAST • CFP RANK #2</small>
+            <h6 class="team_name">OHIO STATE BUCKEYES</h6>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #2</small>
         </div>
 
         <div>

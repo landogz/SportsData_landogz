@@ -15,7 +15,7 @@
     }
 
     .border-gold-black-outline-header small { 
-        font-size: 80% !important;
+        /* font-size: 80% !important; */
         color: #104735;
     }
 
@@ -146,6 +146,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--GREEN GREEN TABLE OUTLINE COLOR-->
@@ -158,8 +165,8 @@
         </div>
 
         <div>
-            <h6>OREGON DUCKS</h6>
-            <small>PAC 12 NORTH • CFP RANK #6</small>
+            <h6 class="team_name">OREGON DUCKS</h6>
+            <small class="team_rank">PAC 12 NORTH • CFP RANK #6</small>
         </div>
 
         <div>

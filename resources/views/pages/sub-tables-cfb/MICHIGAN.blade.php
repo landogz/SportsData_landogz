@@ -14,7 +14,7 @@
     }
 
     .border-red-yellow-outline-header small { 
-        font-size: 110% !important;
+        /* font-size: 110% !important; */
         color: #002E5E;
     }
 
@@ -146,6 +146,13 @@
         font-weight: 800;
         color: white;
     }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
 </style>
 
 <!--RED YELLOW TABLE OUTLINE COLOR-->
@@ -158,8 +165,8 @@
         </div>
 
         <div>
-            <h6>MICHIGAN WOLVERINES</h6>
-            <small>BIG 10 EAST • CFP RANK #3</small>
+            <h6 class="team_name">MICHIGAN WOLVERINES</h6>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #3</small>
         </div>
 
         <div>
