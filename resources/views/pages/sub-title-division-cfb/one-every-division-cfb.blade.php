@@ -3,7 +3,7 @@
         display: grid;
         grid-template-columns: 400px 1fr 400px  !important;
         align-items: center;
-        gap: 20px;
+        gap: 0px !important;
     }
 
     .every-division-wrapper h6 {
@@ -80,8 +80,8 @@
                     <h6>DD&nbsp;HF 9-9</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>H&nbsp;favs 10-9</h6>
-                    <h6>H&nbsp;dogs 1-0</h6>
+                    <h6>H&nbsp;Favs 10-9</h6>
+                    <h6>H&nbsp;Dogs 1-0</h6>
                 </div>
             </div>
         </div>
@@ -95,15 +95,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>40-0</h6>
+                            <h6>44-0</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>19-16</h6>
+                            <h6>21-17</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>21-19</h6>
+                            <h6>22-21</h6>
                         </div>
                         
                     </div>     
@@ -119,7 +119,7 @@
                     </div>
                     <div class="d-flex-col-one-inside">
                         <h6>R&nbsp;Dogs 0-0</h6>
-                        <h6>Rfavs 8-7</h6>
+                        <h6>R&nbsp;Favs 8-7</h6>
                     </div>
                 </div>
             </div>

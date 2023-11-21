@@ -80,8 +80,8 @@
                     <h6>DD HF 5-4</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Hfavs 11-4</h6>
-                    <h6>Hdogs 3-2</h6>
+                    <h6>H Favs 11-4</h6>
+                    <h6>H Dogs 3-2</h6>
                 </div>
             </div>
         </div>
@@ -95,15 +95,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>33-7</h6>
+                            <h6>36-8</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>22-14</h6>
+                            <h6>25-15</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>23-17</h6>
+                            <h6>25-19</h6>
                         </div>
                         
                     </div>     
@@ -119,7 +119,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dogs 2-1</h6>
-                    <h6>Rfavs 6-7</h6>
+                    <h6>R Favs 6-7</h6>
                 </div>
             </div>
         </div>
