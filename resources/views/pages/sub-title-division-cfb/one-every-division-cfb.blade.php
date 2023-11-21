@@ -95,15 +95,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>40-0</h6>
+                            <h6>44-0</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>19-16</h6>
+                            <h6>21-17</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>21-19</h6>
+                            <h6>22-21</h6>
                         </div>
                         
                     </div>     
