@@ -157,7 +157,7 @@
 
         <div>
             <h6>PENN ST NITTANY LIONS</h6>
-            <small>BIG 10 • CFP RANK #10</small>
+            <small>BIG 10 • CFP RANK #12</small>
         </div>
 
         <div>
@@ -392,7 +392,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 10-12 2019</h6>
+        <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 2-1 • FAVS: 5-3 • DOGS: 1-2</h6>
     </div>
 

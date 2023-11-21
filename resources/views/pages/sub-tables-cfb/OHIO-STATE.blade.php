@@ -167,7 +167,7 @@
 
         <div>
             <h6>OHIO STATE BUCKEYES</h6>
-            <small>BIG 10 EAST • CFP RANK #4</small>
+            <small>BIG 10 EAST • CFP RANK #2</small>
         </div>
 
         <div>
@@ -208,7 +208,7 @@
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>35-7</td>
                 <td style="text-align: center;">0</td>
-                <td class="categories-border-right">HZZ</td>
+                <td class="categories-border-right"></td>
                 <td>0</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
@@ -402,7 +402,7 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">BUCKEYES Q4 • ATS RESULTS GAMES 10-12 2019</h6>
+        <h6 class="fourteen-px">BUCKEYES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 1-3 • FAVS: 6-5 • DOGS: 0-0</h6>
     </div>
 

@@ -160,7 +160,7 @@
 
         <div>
             <h6>MISSOURI TIGERS</h6>
-            <small>SEC • CFP RANK #14</small>
+            <small>SEC • CFP RANK #9</small>
         </div>
 
         <div>
@@ -422,7 +422,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
-        <h6 class="fourteen-px">TIGERS Q4 • ATS RESULTS GAMES 10-12 2016</h6>
+        <h6 class="fourteen-px">TIGERS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
         <h6 class="fourteen-px">HOME: 5-3 • AWAY: 0-3 • FAVS: 1-3 • DOGS: 3-3 </h6>
     </div>
 

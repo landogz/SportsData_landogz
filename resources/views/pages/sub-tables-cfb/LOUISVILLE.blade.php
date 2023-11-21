@@ -160,7 +160,7 @@
 
         <div>
             <h6>LOUISVILLE CARDINALS</h6>
-            <small>ACC • CFP RANK #11</small>
+            <small>ACC • CFP RANK #10</small>
         </div>
 
         <div>
