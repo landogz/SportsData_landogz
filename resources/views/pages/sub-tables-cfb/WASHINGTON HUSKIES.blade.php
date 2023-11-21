@@ -160,7 +160,7 @@
 
         <div>
             <h6>WASHINGTON HUSKIES</h6>
-            <small>PAC 12 • CFP RANK #8</small>
+            <small>PAC 12 • CFP RANK #5</small>
         </div>
 
         <div>

@@ -160,7 +160,7 @@
 
         <div>
             <h6>OREGON ST BEAVERS</h6>
-            <small>PAC 12 • CFP RANK #12</small>
+            <small>PAC 12 • CFP RANK #11</small>
         </div>
 
         <div>
