@@ -346,7 +346,7 @@
    
     <div class="tendencies-red-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;color:#6F1931">MIKE NORVELL SEMINOLES ATS RESULTS 2019</h6>
+            <h6 style="text-align:center;color:#6F1931">MIKE NORVELL ATS RESULTS 2019</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -448,7 +448,7 @@
 
     <div class="tendencies-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SEMINOLES ATS RESULTS VS BIG10 FOES SINCE 2019</h6>
+            <h6>SEMINOLES ATS RESULTS VS ACC FOES SINCE 2019</h6>
         </div>
     </div>
 
