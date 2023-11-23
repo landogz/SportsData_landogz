@@ -176,7 +176,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -327,15 +327,15 @@
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
             <tr>
                 <td class="first-column">Ohio St •</td>
                 <td class="categories-border-right">11/25</td>
-                <td colspan="4"></td>
-                <td colspan="2">9-0 Ou Game 12</td>
+                <td colspan="3"></td>
+                <td colspan="3">9-0 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>

@@ -307,7 +307,7 @@
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
-                <td colspan="2">GAME NO. MRT</td>
+                <td colspan="3">GAME NO. MRT</td>
             </tr>
 
            

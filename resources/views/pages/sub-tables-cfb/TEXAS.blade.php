@@ -174,7 +174,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -321,19 +321,19 @@
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/24</td>
                 <td colspan="3"></td>
-                <td colspan="2">3-0 ATS GameTwelve</td>
+                <td colspan="3">3-0 ATS GameTwelve</td>
             </tr>
             <tr>
                 <td class="first-column">BIG 12 Championship</td>
                 <td class="categories-border-right">12/2</td>
                 <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">TEXAS TECH</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
 
         </tbody>

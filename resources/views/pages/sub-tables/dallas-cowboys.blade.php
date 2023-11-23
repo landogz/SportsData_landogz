@@ -3,7 +3,8 @@
         color: white !important;
     }
     .table_ou tr td:nth-child(7) {
-    text-align: center !important;
+    text-align: center !important;    
+    padding: 0px !important;
 }
     </style>
 <div class="blue-table">

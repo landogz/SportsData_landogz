@@ -258,6 +258,11 @@
 
 }
 }
+
+  .table_ou tr td:nth-child(7) {
+    text-align: left !important;    
+    padding: 0px 10px !important;
+}
 </style>
 
 <!-- breadcrumb begin -->

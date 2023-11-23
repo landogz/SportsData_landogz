@@ -146,7 +146,7 @@ padding: 0px 5px !important;
     .team_rank{
         font-size:12px !important;
     }
-
+  
     </style>
 <div class="blue-table">
     <div class="border-blue-outline-header">
@@ -167,7 +167,7 @@ padding: 0px 5px !important;
             <h6>PASS: 226</h6>
         </div>
     </div>
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>

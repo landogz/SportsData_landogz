@@ -177,7 +177,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -337,14 +337,14 @@
                 <td class="first-column">Kentucky</td>
                 <td class="categories-border-right">11/25</td>
                 <td colspan="3">0-4 L4 / 0-4 L4H</td>                
-                <td colspan="2">0-4 ATS Game Twelve</td>
+                <td colspan="3">0-4 ATS Game Twelve</td>
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
                 <td class="categories-border-right">12/2</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
         
         </tbody>

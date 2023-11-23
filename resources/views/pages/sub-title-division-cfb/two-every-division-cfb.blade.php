@@ -73,25 +73,41 @@
 
 <div class="every-division-wrapper"  id="division_2">
     <div class="every-division-column-left every-division-column-middle"  style="height: 100%;">
-    <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
-            <div class="d-flex-col-one">
-                <div class="d-flex-col-one-inside">
-                    <h6>Favs 23-15</h6>
-                    <h6>DD HF 9-7</h6>
-                </div>
-                <div class="d-flex-col-one-inside">
-                    <h6>H Favs 12-9</h6>
-                    <h6>H Dogs 1-0</h6>
-                </div>
-            </div>
-        </div>
+    
+        <div class="row equal_left_side">
+                                <div class="row col-6">
+                                    <div class="col-6">Favs
+                                    </div>
+                                    <div class="col-6">23-15
+                                    </div>
+                                </div>
+                                <div class="row col-6">
+                                    <div class="col-6">DD HF
+                                    </div>
+                                    <div class="col-6">9-7
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row equal_left_side">
+                                <div class="row col-6">
+                                    <div class="col-6">H Favs
+                                    </div>
+                                    <div class="col-6">12-9
+                                    </div>
+                                    </div>
+                                <div class="row col-6">
+                                    <div class="col-6">H Dogs
+                                    </div>
+                                    <div class="col-6">1-0
+                                    </div>
+                                </div>
+                            </div>
+
     </div>
 
-    <div class="every-division-column-middle">
-        <div class="d-flex justify-content-center align-items-center custom-gap-division">   
-                <h3>Knockin On The Door</h3>            
-            </div>
-            <div class="d-flex justify-content-center align-items-center custom-gap-division">
+    <div class="every-division-column-middle" style="height: 100%;">
+            <div class="d-flex justify-content-center align-items-center custom-gap-division"  style="margin-top: 10px;">
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
@@ -105,23 +121,44 @@
                             <h6>OU</h6>
                             <h6>22-21</h6>
                         </div>
+                        <div class="py-1">
+                        <h3>Knockin On The Door</h3>     
+                        </div>
                         
                     </div>     
             </div>
     </div>
 
     <div class="every-division-column-right every-division-column-middle"  style="height: 100%;">
-    <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
-            <div class="d-flex-col-one">
-                <div class="d-flex-col-one-inside">
-                    <h6>Dogs 3-0</h6>
-                    <h6>DD RF 6-5</h6>
-                </div>
-                <div class="d-flex-col-one-inside">
-                    <h6>R Dogs 2-0</h6>
-                    <h6>R Favs 11-5</h6>
-                </div>
-            </div>
-        </div>
+        <div class="row equal_left_side">
+                                <div class="row col-6">
+                                    <div class="col-6">Dogs
+                                    </div>
+                                    <div class="col-6">3-0
+                                    </div>
+                                </div>
+                                <div class="row col-6">
+                                    <div class="col-6">DD RF 
+                                    </div>
+                                    <div class="col-6">6-5
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row equal_left_side">
+                                <div class="row col-6">
+                                    <div class="col-6">R Dogs
+                                    </div>
+                                    <div class="col-6">2-0
+                                    </div>
+                                    </div>
+                                <div class="row col-6">
+                                    <div class="col-6">R Favs
+                                    </div>
+                                    <div class="col-6">11-5
+                                    </div>
+                                </div>
+                            </div>
+
     </div>
 </div>

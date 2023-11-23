@@ -38,6 +38,7 @@
         background-color: #0D6953;
         border-bottom: 1px solid #AFBFCE;
         color: white;
+        font-size:9px;
     }
 
     .medium-green-table table tbody tr {
@@ -146,7 +147,6 @@
     }
 </style>
 
-<!--medium-green TABLE OUTLINE COLOR-->
 <div class="medium-green-table">
     <div class="border-medium-green-outline-header">
         <div>
@@ -176,12 +176,12 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
 
-        <tbody>
+        <tbody class="table_ou">
             <tr>
                 <td class="first-column">BUFFALO • M</td>
                 <td class="categories-border-right">9/11</td>
@@ -189,7 +189,8 @@
                 <td>22-16</td>
                 <td>&nbsp;2'</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">46'&emsp;Und</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Dallas</td>
@@ -198,7 +199,8 @@
                 <td>10-30</td>
                 <td>&nbsp;8</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">38'&emsp;Ovr</td>
+                <td>38'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ENGLAND •</td>
@@ -207,7 +209,8 @@
                 <td>10-15</td>
                 <td>&nbsp;2'</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">35'&emsp;Und</td>
+                <td>35'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY</td>
@@ -216,7 +219,8 @@
                 <td>20-23</td>
                 <td>&nbsp;7'</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">41&emsp;Ovr</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Denver</td>
@@ -225,7 +229,8 @@
                 <td>31-21</td>
                 <td style="text-align: center;">&nbsp;2</td>
                 <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">42'&emsp;Ovr</td>
+                <td>42'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
@@ -234,7 +239,8 @@
                 <td>20-14</td>
                 <td style="text-align: center;">&nbsp;6'</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">43'&emsp;Und</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -243,6 +249,7 @@
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr>
@@ -252,7 +259,8 @@
                 <td>13-10</td>
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">RFT</td>
-                <td class="categories-border-right">34'&emsp;Und</td>
+                <td>34'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS M</td>
@@ -261,7 +269,8 @@
                 <td>6-27</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">41&emsp; Und</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
             </tr> <tr>
                 <td class="first-column">@Las Vegas*</td>
                 <td class="categories-border-right" >11/12</td>
@@ -269,7 +278,8 @@
                 <td>12-16</td>
                 <td style="text-align: center;">-1'</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">36&emsp;Und</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Buffalo •</td>
@@ -278,7 +288,8 @@
                 <td>6-32</td>
                 <td style="text-align: center;">&nbsp;8</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">39&emsp;Und</td>
+                <td>39</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI • F</td>
@@ -287,14 +298,15 @@
                 <td></td>
                 <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
            

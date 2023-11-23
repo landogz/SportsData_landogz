@@ -177,7 +177,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -320,7 +320,7 @@
                 <td style="color: black !important;">DATE</td>
                 <td colspan="3" style="color: black !important;">ATS SERIES</td>
                 
-                <td colspan="2" style="color: black !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
             </tr>
           
             <tr>
@@ -328,7 +328,7 @@
                 <td class="categories-border-right">11/25</td>
                 <td colspan="3">7-1 L8 / 3-1 L4H</td>
                 
-                <td colspan="2">7-1 ATS Game Twelve</td>
+                <td colspan="3">7-1 ATS Game Twelve</td>
             </tr>
             <tr>
                 <td class="first-column">Pac 12 Championship</td>

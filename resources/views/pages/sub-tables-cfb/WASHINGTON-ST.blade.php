@@ -170,7 +170,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -285,7 +285,7 @@
                 <td colspan="2">3-0 ATS Game Ten</td>
             </tr>
             <tr>
-                <td class="first-column">@ Oregon St •</td>
+                <td class="first-column">at Oregon St •</td>
                 <td>11/18</td>
                 <td colspan="3"></td>
                 

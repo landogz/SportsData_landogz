@@ -176,12 +176,12 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
 
-        <tbody>
+        <tbody class="table_ou">
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td class="categories-border-right">9/10</td>
@@ -189,7 +189,8 @@
                 <td>20-25</td>
                 <td>&nbsp;3'</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">44&emsp;Ovr</td>
+                <td>44</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI •</td>
@@ -198,7 +199,8 @@
                 <td>17-24</td>
                 <td>-3'</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">46'&emsp;Und</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@NY Jets •</td>
@@ -207,7 +209,8 @@
                 <td>15-10</td>
                 <td>-2'</td>
                 <td class="categories-border-right">RFW</td>
-                <td class="categories-border-right">35'&emsp;Und</td>
+                <td>35'</td>
+                <td class="categories-border-right">Und</td>
             </tr>   
             <tr>
                 <td class="first-column">@Dallas</td>
@@ -216,7 +219,8 @@
                 <td>3-38</td>
                 <td>&nbsp;6</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">43&emsp;Und</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS</td>
@@ -225,7 +229,8 @@
                 <td>0-34</td>
                 <td style="text-align: center;">-2</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">39&emsp;Und</td>
+                <td>39</td>
+                <td class="categories-border-right">Und</td>
             </tr>  
             <tr>
                 <td class="first-column">@Las Vegas</td>
@@ -234,7 +239,8 @@
                 <td>17-21</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">42'&emsp;Und</td>
+                <td>42'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">BUFFALO •</td>
@@ -243,7 +249,8 @@
                 <td>29-25</td>
                 <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">41&emsp;Ovr</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami •</td>
@@ -252,7 +259,8 @@
                 <td>17-31</td>
                 <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">46&emsp;Ovr</td>
+                <td>46</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON</td>
@@ -261,7 +269,8 @@
                 <td>17-20</td>
                 <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">40'&emsp;Und</td>
+                <td>40'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">n INDIANAPOLIS *</td>
@@ -270,7 +279,8 @@
                 <td>6-10</td>
                 <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">42'&emsp;Und</td>
+                <td>42'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -279,7 +289,8 @@
                 <td></td>
                 <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr>
                 <td class="first-column">@NY Giants</td>
@@ -288,14 +299,15 @@
                 <td></td>
                 <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
-                <td colspan="2">GAME NO. MRT</td>
+                <td colspan="3">GAME NO. MRT</td>
             </tr>    
 
          
