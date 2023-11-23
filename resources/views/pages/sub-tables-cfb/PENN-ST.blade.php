@@ -164,7 +164,7 @@
 
         <div>
             <h6 class="team_name">PENN ST NITTANY LIONS</h6>
-            <small class="team_rank">BIG 10 • CFP RANK #12</small>
+            <small class="team_rank">BIG 10 • CFP RANK #11</small>
         </div>
 
         <div>
@@ -305,9 +305,9 @@
                 <td class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-21</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>43</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #00325B;color:white;">
@@ -326,7 +326,7 @@
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>
-                <td class="categories-border-right">12/1</td>
+                <td class="categories-border-right">12/2</td>
 
             </tr>
 

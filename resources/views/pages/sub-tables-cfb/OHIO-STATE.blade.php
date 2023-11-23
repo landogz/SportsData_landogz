@@ -214,7 +214,7 @@
                 <td class="categories-border-right">9-9</td>
                 <td class="categories-border-right"  style="text-align: center !important;">W</td>
                 <td>35-7</td>
-                <td style="text-align: center;">0</td>
+                <td style="text-align: center;">&nbsp;0</td>
                 <td class="categories-border-right"></td>
                 <td>0</td>
                 <td class="categories-border-right">OVR</td>
@@ -314,9 +314,9 @@
                 <td class="categories-border-right">11/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>46</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #CD1446;color: white;">
@@ -337,7 +337,7 @@
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>
-                <td class="categories-border-right">12/4</td>
+                <td class="categories-border-right">12/2</td>
             </tr>
 
         </tbody>

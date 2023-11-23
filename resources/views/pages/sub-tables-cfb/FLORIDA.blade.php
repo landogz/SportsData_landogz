@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">FLORIDA ST SEMINOLES</h6>
-            <small class="team_rank">ACC • CFP RANK #4</small>
+            <small class="team_rank">ACC • CFP RANK #5</small>
         </div>
 
         <div>
@@ -319,10 +319,10 @@
                 <td class="categories-border-right">11/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-6'</td>
                 <td class="categories-border-right"></td>
 
-                <td></td>
+                <td>49'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
@@ -340,6 +340,7 @@
             </tr>
             <tr>
                 <td class="first-column">ACC Championship</td>
+                <td class="categories-border-right">12/2</td>
             </tr>
         </tbody>
     </table>

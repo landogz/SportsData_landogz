@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">OREGON ST BEAVERS</h6>
-            <small class="team_rank">PAC 12 • CFP RANK #11</small>
+            <small class="team_rank">PAC 12 • CFP RANK #16</small>
         </div>
 
         <div>
@@ -307,9 +307,9 @@
                 <td class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;14</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>62'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F15D22;color:white;">
@@ -328,7 +328,7 @@
             </tr>
             <tr>
                 <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right">12/1</td>
+                <td class="categories-border-right">12/2</td>
                 <td colspan="3"></td>                
                 <td colspan="2"></td>
             </tr>

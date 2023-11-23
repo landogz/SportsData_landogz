@@ -310,9 +310,9 @@
                 <td class="categories-border-right">11/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-16'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>68</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: transparent;color: black;">
@@ -329,6 +329,11 @@
                 <td colspan="3">7-1 L8 / 3-1 L4H</td>
                 
                 <td colspan="2">7-1 ATS Game Twelve</td>
+            </tr>
+            <tr>
+                <td class="first-column">Pac 12 Championship</td>
+                <td class="categories-border-right">12/1</td>
+           
             </tr>
 
         </tbody>

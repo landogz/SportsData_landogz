@@ -167,7 +167,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -176,12 +176,12 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
 
-        <tbody>
+        <tbody class="table_ou">
             <tr>
                 <td class="first-column">@Chicago •</td>
                 <td class="categories-border-right">9/10</td>
@@ -189,7 +189,8 @@
                 <td>38-20</td>
                 <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">ADW</td>
-                <td class="categories-border-right">41&emsp;Ovr</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta</td>
@@ -198,7 +199,8 @@
                 <td>24-25</td>
                 <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">RDW</td>
-                <td class="categories-border-right">40&emsp;Ovr</td>
+                <td>40</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS</td>
@@ -207,7 +209,8 @@
                 <td>18-17</td>
                 <td style="text-align: center;">&nbsp;1</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">41'&emsp;Und</td>
+                <td>41'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT • T</td>
@@ -216,7 +219,8 @@
                 <td>20-34</td>
                 <td style="text-align: center;">&nbsp;2</td>
                 <td class="categories-border-right">HDL</td>
-                <td class="categories-border-right">45&emsp;Ovr</td>
+                <td>45</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column">@Las Vegas M</td>
@@ -225,7 +229,8 @@
                 <td>13-17</td>
                 <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">44'&emsp;Und</td>
+                <td>44'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -234,6 +239,7 @@
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr>
@@ -243,7 +249,8 @@
                 <td>17-19</td>
                 <td style="text-align: center;">-1</td>
                 <td class="categories-border-right">RFL</td>
-                <td class="categories-border-right">44&emsp;Und</td>
+                <td>44</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA •</td>
@@ -252,7 +259,8 @@
                 <td>10-24</td>
                 <td style="text-align: center;">-1</td>
                 <td class="categories-border-right">HFL</td>
-                <td class="categories-border-right">41'&emsp;Und</td>
+                <td>41'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS</td>
@@ -261,7 +269,8 @@
                 <td>20-3</td>
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">HFW</td>
-                <td class="categories-border-right">37'&emsp;Und</td>
+                <td>37'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh</td>
@@ -270,16 +279,18 @@
                 <td>19-23</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">RDL</td>
-                <td class="categories-border-right">38&emsp;Ovr</td>
+                <td>38</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">LA CHARGERS</td>
+                <td class="first-column">LA CHARGERS</td> 0259
                 <td class="categories-border-right" >11/19</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>23-20</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDW</td>
-                <td class="categories-border-right">44&emsp;Und</td>
+                <td>44</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit • T</td>
@@ -288,7 +299,8 @@
                 <td></td>
                 <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right">&emsp;</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>

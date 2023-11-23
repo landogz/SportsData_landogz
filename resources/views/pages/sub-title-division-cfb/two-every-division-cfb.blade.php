@@ -76,12 +76,12 @@
     <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
-                    <h6>Favs 20-17</h6>
-                    <h6>DD HF 8-8</h6>
+                    <h6>Favs 23-15</h6>
+                    <h6>DD HF 9-7</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>H Favs 11-11</h6>
-                    <h6>H Dogs 0-0</h6>
+                    <h6>H Favs 12-9</h6>
+                    <h6>H Dogs 1-0</h6>
                 </div>
             </div>
         </div>
@@ -99,11 +99,11 @@
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>25-17</h6>
+                            <h6>26-15</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>21-19</h6>
+                            <h6>22-21</h6>
                         </div>
                         
                     </div>     
@@ -114,12 +114,12 @@
     <div class="d-flex justify-content-evenly align-items-center"  style="margin-top: 21px;">
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
-                    <h6>Dogs 2-0</h6>
-                    <h6>DD RF 5-5</h6>
+                    <h6>Dogs 3-0</h6>
+                    <h6>DD RF 6-5</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dogs 2-0</h6>
-                    <h6>R Favs 9-6</h6>
+                    <h6>R Favs 11-5</h6>
                 </div>
             </div>
         </div>
