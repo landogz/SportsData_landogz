@@ -175,7 +175,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -314,16 +314,16 @@
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
             <tr>
                 <td class="first-column">@Georgia Tech</td>
                 <td class="categories-border-right">11/25</td>
                 <td colspan="1"></td>
-                <td colspan="3">4-1 L5 / 5-0 L5A</td>                
-                <td colspan="2">4-1 ATS Game 12</td>
+                <td colspan="2">4-1 L5 / 5-0 L5A</td>                
+                <td colspan="3">4-1 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEC Championship</td>

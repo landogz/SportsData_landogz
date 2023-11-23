@@ -184,7 +184,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -333,7 +333,7 @@
                 <td class="categories-border-right">11/25</td>
                 <td colspan="1"></td>
                 <td colspan="2"></td>                
-                <td colspan="2">9-0 Ou Game Twelve</td>
+                <td colspan="3">9-0 Ou Game Twelve</td>
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>

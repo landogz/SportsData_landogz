@@ -174,7 +174,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="table_ou">
         <thead>
             <tr>
                 <th>SITE/FOE</th>
@@ -322,7 +322,7 @@
                 <td class="first-column">@ Michigan St •</td>
                 <td class="categories-border-right">11/24</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-3 ATS Game Twelve</td>
+                <td colspan="3">1-3 ATS Game Twelve</td>
             </tr>
             <tr>
                 <td class="first-column">BIG10 Championship</td>
