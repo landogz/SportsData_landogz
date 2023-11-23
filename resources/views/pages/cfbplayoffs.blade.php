@@ -201,45 +201,48 @@
             color: white !important;
         }
         
-        .dark-light-green-table {
+        .dark-light-green-solid-table {
             grid-area: 2;
         }
+        .dark-light-green-table{
+            grid-area: 3;
+        }
         .purple-yellow-table {
-            grid-area: 4;
+            grid-area: 5;
         }
         .red-yellow-table{
-            grid-area: 6;
+            grid-area: 7;
         }
         .red-table {
-            grid-area: 8;
+            grid-area: 9;
         }
 
 
         .light-blue-orange-blue-green-table {
-            grid-area: 11;
+            grid-area: 12;
         }
         .gold-black-table {
-            grid-area: 13;
+            grid-area: 14;
         }
         .dark-red-light-brown-table{
-            grid-area: 15;
+            grid-area: 16;
         }
         .blue-table{
-            grid-area: 17;
+            grid-area: 18;
         }
 
 
         .orange-violet-table-misso{
-            grid-area: 20;
+            grid-area: 21;
         }
         .orange-violet-table{
-            grid-area: 22;
+            grid-area: 23;
         }
         .light-gold-red-table{
-            grid-area: 24;
+            grid-area: 25;
         }
         .red-brown-table{
-            grid-area: 26;
+            grid-area: 27;
         }
        
     }

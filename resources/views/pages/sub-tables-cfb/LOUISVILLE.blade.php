@@ -517,7 +517,7 @@
     </div>
 
     <div class="border-orange-violet-solid-header">
-        <h6>HURRICANES COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
+        <h6>CARDINALS COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
         
 
         <div class="border-orange-violet-solid-header-between mt-2">
