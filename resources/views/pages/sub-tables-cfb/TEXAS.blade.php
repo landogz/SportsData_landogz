@@ -267,7 +267,7 @@
                 <td style="text-align: center;">-20'</td>
                 <td class="categories-border-right">HFW</td>
                 <td>49'</td>
-                <td class="categories-border-right">;Und</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS ST •</td>
@@ -314,7 +314,7 @@
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
             <tr>
@@ -330,7 +330,7 @@
                 <td colspan="2"></td>
             </tr>
             <tr>
-                <td class="first-column">ship</td>
+                <td class="first-column">TEXAS TECH</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>

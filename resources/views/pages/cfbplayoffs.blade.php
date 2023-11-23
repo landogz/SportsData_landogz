@@ -249,6 +249,12 @@
     .categories-border-right{
         border-right: 1px solid black !important;
     }
+
+    @media only screen and (max-width: 425px){
+.every-division-column-middle {
+    background-size: cover !important;
+}
+}
 </style>
 
 <!-- breadcrumb begin -->

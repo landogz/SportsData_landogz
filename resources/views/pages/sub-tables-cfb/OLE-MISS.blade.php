@@ -25,7 +25,7 @@
     }
 
     .sky-blue-table table { 
-        margin-top: 0.25rem;
+    margin: 20px 0px;
         border: 2px solid #000000;
     }
 

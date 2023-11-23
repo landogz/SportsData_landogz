@@ -25,7 +25,7 @@
     }
 
     .red-brown-table table { 
-        margin-top: 0.25rem;
+    margin: 20px 0px;
         border: 2px solid #000000;
     }
 
@@ -315,7 +315,7 @@
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
             <tr>
