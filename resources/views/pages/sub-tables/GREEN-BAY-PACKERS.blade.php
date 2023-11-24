@@ -302,6 +302,16 @@
                 <td>47</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
@@ -313,13 +323,7 @@
            
         
        
-            <tr>
-                <td class="first-column">@Detroit • T</td>
-                <td>11/23</td>
-                <td colspan="3">^0-3 L3</td>
-                
-                <td colspan="3">1-4 ATS Game 11</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td>12/3</td>

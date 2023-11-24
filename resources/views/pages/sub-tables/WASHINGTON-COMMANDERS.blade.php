@@ -303,6 +303,16 @@
                 <td>47'</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">MIAMI</td>
+                <td class="categories-border-right">11/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -313,13 +323,7 @@
 
           
            
-            <tr>
-                <td class="first-column">@Dallas • T</td>
-                <td>11/23</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="3">4-0 ATS Game 12</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td>11/30</td>

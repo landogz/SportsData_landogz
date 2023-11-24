@@ -302,7 +302,7 @@
                 <td></td>
                 <td style="text-align: center;">-9</td>
                 <td class="categories-border-right"></td>
-                <td>47'</td>
+                <td>40'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
