@@ -319,44 +319,44 @@
                 <td class="first-column">CHICAGO • M</td>
                 <td>11/27</td>
                 <td colspan="3">^3-1 L4</td>                
-                <td colspan="2">1-4 ATS Game 12</td>
+                <td colspan="3">1-4 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Las Vegas</td>
                 <td>12/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati S</td>
                 <td>12/16</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 Ou Game 14</td>
+                <td colspan="3">4-1 Ou Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT •</td>
                 <td>12/24</td>
                 <td colspan="3">0-5 L5</td>
-                <td colspan="2">0-4 ATS Game 15</td>
+                <td colspan="3">0-4 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY •</td>
                 <td>12/31</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 16</td>
+                <td colspan="3">1-4 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@Detroit •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-5 L5</td>
-                <td colspan="2">2-0 ATS Game 17</td>
+                <td colspan="3">2-0 ATS Game 17</td>
             </tr>
 
         </tbody>

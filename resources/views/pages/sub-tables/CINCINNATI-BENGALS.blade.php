@@ -318,45 +318,45 @@
                 <td class="first-column">PITTSBURGH •</td>
                 <td>11/26</td>
                 <td colspan="3">4-1 L5</td>
-                <td colspan="2">4-1 ATS Game 11</td>
+                <td colspan="3">4-1 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville M</td>
                 <td>12/4</td>
                 <td colspan="3">1-3 L4</td>
-                <td colspan="2">1-4 oU Game 12</td>
+                <td colspan="3">1-4 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">1-5 oU Game 13</td>
+                <td colspan="3">1-5 oU Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA S</td>
                 <td>12/16</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 14</td>
+                <td colspan="3">4-1 ATS Game 14</td>
             </tr>
             
             <tr>
                 <td class="first-column">@Pittsburgh • S</td>
                 <td>12/23</td>
                 <td colspan="3">^4-1 L5</td>
-                <td colspan="2">12-1 ATS Game 15</td>
+                <td colspan="3">12-1 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@Kansas City</td>
                 <td>12/31</td>
                 <td colspan="3">3-1 L4</td>
-                <td colspan="2">5-1 ATS Game 16</td>
+                <td colspan="3">5-1 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-2 L7</td>
-                <td colspan="2">0-2 ATS Game 17</td>
+                <td colspan="3">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>

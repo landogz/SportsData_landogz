@@ -61,6 +61,13 @@
         .every-division-wrapper {
             grid-template-columns: 1fr !important;
         }
+        .equal_left_side h6{
+    font-size:10px;
+}
+.every-division-column-middle{
+    
+    padding: 28px 0px !important;
+}
     }
 
  .d-flex-col-one h6 {
@@ -70,7 +77,13 @@
     margin: 0px 10px;
 }
 .equal_left_side{
-    color: white;justify-content: center;align-items: center;font-weight: 600;margin-top:6px;margin-left:10px;
+    color: white;justify-content: center;align-items: center;font-weight: 600;margin-top:8px;margin-left:42px;
+}
+.equal_left_side h6{
+    font-size:12px;
+}
+.col-6{
+    padding:0px 0px !important;
 }
 </style>
 
@@ -78,30 +91,30 @@
     <div class="every-division-column-left every-division-column-middle" style="height: 100%;">
                             <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">Favs
+                                    <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6">19-19
+                                    <div class="col-6"><h6>19-19</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
-                                    <div class="col-6">DD&nbsp;HF
+                                    <div class="col-6"><h6>DD HF</h6>
                                     </div>
-                                    <div class="col-6">9-10
+                                    <div class="col-6"><h6>9-10</h6>
                                     </div>
                                 </div>
                             </div>
             
                             <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">H&nbsp;Favs
+                                    <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6">10-11
+                                    <div class="col-6"><h6>10-11</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
-                                    <div class="col-6">H&nbsp;Dogs
+                                    <div class="col-6"><h6>H Dogs</h6>
                                     </div>
-                                    <div class="col-6">0-0
+                                    <div class="col-6"><h6>0-0</h6>
                                     </div>
                                 </div>
                             </div>
@@ -134,30 +147,30 @@
     <div class="every-division-column-right every-division-column-middle" style="height: 100%;">
     <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">Dogs
+                                    <div class="col-6"><h6>Dogs</h6>
                                     </div>
-                                    <div class="col-6">1-0
+                                    <div class="col-6"><h6>1-0</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
-                                    <div class="col-6">DD&nbsp;RF
+                                    <div class="col-6"><h6>DD RF</h6>
                                     </div>
-                                    <div class="col-6">5-7
+                                    <div class="col-6"><h6>5-7</h6>
                                     </div>
                                 </div>
                             </div>
             
                             <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">R&nbsp;Dog
+                                    <div class="col-6"><h6>R Dog</h6>
                                     </div>
-                                    <div class="col-6">1-0
+                                    <div class="col-6"><h6>1-0</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
-                                    <div class="col-6">R&nbsp;Favs
+                                    <div class="col-6"><h6>R Favs</h6>
                                     </div>
-                                    <div class="col-6">8-8
+                                    <div class="col-6"><h6>8-8</h6>
                                     </div>
                                 </div>
                             </div>

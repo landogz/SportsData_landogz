@@ -317,45 +317,45 @@
                 <td class="first-column">@Minnesota • M</td>
                 <td>11/27</td>
                 <td colspan="3">^1-3 L4</td>
-                <td colspan="2">1-15 ATS Game 12</td>
+                <td colspan="3">1-15 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT •</td>
                 <td>12/10</td>
-                <td colspan="2">^0-3 L3</td>
+                <td colspan="3">^0-3 L3</td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cleveland S</td>
                 <td>12/16</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-5 oU Game 14</td>
+                <td colspan="3">1-5 oU Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/24</td>
-                <td colspan="2">0-3 L3</td>
-                <td colspan="2"></td>
+                <td colspan="3">0-3 L3</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td>12/31</td>
-                <td colspan="2">3-1 L4</td>
-                <td colspan="2"></td>
+                <td colspan="3">3-1 L4</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Green Bay •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-8L8 / 3-7 A</td>
-                <td colspan="2">2-0 ATS Game 17</td>
+                <td colspan="3">2-0 ATS Game 17</td>
             </tr>
 
         </tbody>

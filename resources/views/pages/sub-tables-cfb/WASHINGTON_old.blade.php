@@ -25,7 +25,7 @@
     }
 
     .light-green-dark-blue-table table { 
-        margin-top: 0.25rem;
+    margin: 20px auto;
         border: 2px solid #000000;
     }
 

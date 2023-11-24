@@ -307,53 +307,53 @@
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
-                <td colspan="2" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
           
           
             <tr>
                 <td class="first-column">@LA Chargers</td>
                 <td>11/26</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 13</td>
+                <td colspan="3">1-4 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">4-1 Ou Game 14</td>
+                <td colspan="3">4-1 Ou Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td>12/17</td>
-                <td colspan="2">1-4-1 L6</td>
-                <td colspan="2"></td>
+                <td colspan="3">1-4-1 L6</td>
+                <td colspan="3"></td>
             </tr>
             
             <tr>
                 <td class="first-column">@San Francisco M</td>
                 <td>12/25</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-6 oU Game 15</td>
+                <td colspan="3">0-6 oU Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td>12/31</td>
-                <td colspan="2">6-2 L8</td>
-                <td colspan="2"></td>
+                <td colspan="3">6-2 L8</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td>1/7</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-2 ATS Game 17</td>
+                <td colspan="3">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>

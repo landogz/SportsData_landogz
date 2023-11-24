@@ -314,45 +314,45 @@
           
             <tr>
                 <td class="first-column">BUFFALO</td>
-                <td>11/26</td>
+                <td colspan="7">11/26</td>
             </tr>
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td>12/3</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="6">3-1 L4</td>
             </tr>
             <tr>
                 <td class="first-column">@DALLAS •</td>
                 <td>12/10</td>
                 <td colspan="3">^1-4 L5 /3-7 A</td>
                 
-                <td colspan="2">6-1 Ou Game 13</td>
+                <td colspan="3">6-1 Ou Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td>12/17</td>
                 <td colspan="3">1-5 L6</td>
                 
-                <td colspan="2">12-1Ou Game 14</td>
+                <td colspan="3">12-1Ou Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">NY GIANTS • M</td>
                 <td>12/25</td>
                 <td colspan="3">3-1 L4</td>
                 
-                <td colspan="2">8-2 Ou Game 15</td>
+                <td colspan="3">8-2 Ou Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/31</td>
                 <td colspan="3">1-5 L6</td>
                 
-                <td colspan="2">1-6 oU Game 16</td>
+                <td colspan="3">1-6 oU Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@NY Giants •</td>
                 <td>1/7</td>
-                <td colspan="2">^3-1 L4</td>
+                <td colspan="6">^3-1 L4</td>
             </tr>
 
         </tbody>

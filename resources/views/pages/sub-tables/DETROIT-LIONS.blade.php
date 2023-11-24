@@ -316,43 +316,43 @@
                 <td class="first-column">GREEN BAY • T</td>
                 <td>11/23</td>
                 <td colspan="3">^3-0 L3 / 8-2 H</td>
-                <td colspan="2">1-4 ATS Game 11</td>
+                <td colspan="3">1-4 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans</td>
                 <td>12/3</td>
                 <td colspan="3"></td>                
-                <td colspan="2">9-2 oU Game 12</td>
+                <td colspan="3">9-2 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">@Chicago •</td>
                 <td>12/10</td>
-                <td colspan="2">^3-0 L3</td>                
-                <td colspan="2"></td>
+                <td colspan="3">^3-0 L3</td>                
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">DENVER S</td>
                 <td>12/16</td>
-                <td colspan="2">0-3 L3</td>
-                <td colspan="2"></td>
+                <td colspan="3">0-3 L3</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Minnesota •</td>
                 <td>12/24</td>
                 <td colspan="3">5-0 L5</td>
-                <td colspan="2">1-6 ATS Game 15</td>
+                <td colspan="3">1-6 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@Dallas S</td>
                 <td>12/30</td>
                 <td colspan="3">1-3 L4</td>
-                <td colspan="2">5-1 ATS Game 16</td>
+                <td colspan="3">5-1 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
-                <td colspan="2">2-0 ATS Game 17</td>
+                <td colspan="3">2-0 ATS Game 17</td>
             </tr>
 
         </tbody>

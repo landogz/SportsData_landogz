@@ -315,45 +315,45 @@
                 <td class="first-column">MIAMI • F</td>
                 <td>11/24</td>
                 <td colspan="3">2-8 L10</td>
-                <td colspan="2">1-4 oU Game 11</td>
+                <td colspan="3">1-4 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">6-1 Ou Game 12</td>
+                <td colspan="3">6-1 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">0-4 oU Game 13</td>
+                <td colspan="3">0-4 oU Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami •</td>
                 <td>12/17</td>
-                <td colspan="2">^2-8 L10</td>
-                <td colspan="2"></td>
+                <td colspan="3">^2-8 L10</td>
+                <td colspan="3"></td>
             </tr>
             
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td>12/24</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cleveland T</td>
                 <td>12/28</td>
-                <td colspan="2">6-2 L8 / 3-1 L4A</td>
-                <td colspan="2"></td>
+                <td colspan="3">6-2 L8 / 3-1 L4A</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@New England •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
-                <td colspan="2">0-2 ATS Game 17</td>
+                <td colspan="3">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>

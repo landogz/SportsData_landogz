@@ -317,46 +317,46 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td>11/26</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td>12/3</td>
                 <td colspan="3">1-5 L6</td>
                 
-                <td colspan="2">4-0 Ou Game 12</td>
+                <td colspan="3">4-0 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans •</td>
                 <td>12/10</td>
                 <td colspan="3">^3-1 L4</td>
-                <td colspan="2">1-4 ATS Game 13</td>
+                <td colspan="3">1-4 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">ATLANTA • S</td>
                 <td>12/16</td>
-                <td colspan="2">^3-1 L4</td>
-                <td colspan="2"></td>
+                <td colspan="3">^3-1 L4</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>12/24</td>
                 <td colspan="3">3-1 L4</td>
-                <td colspan="2">1-9 oU Game 15</td>
+                <td colspan="3">1-9 oU Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td>12/31</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-4 ATS Game 16</td>
+                <td colspan="3">0-4 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td>1/7</td>
-                <td colspan="2">^1-5 L6</td>
-                <td colspan="2"></td>
+                <td colspan="3">^1-5 L6</td>
+                <td colspan="3"></td>
             </tr>
 
         </tbody>

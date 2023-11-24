@@ -314,39 +314,39 @@
           
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
-                <td>11/26</td>
+                <td colspan="7">11/26</td>
             </tr>
             <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
+                <td colspan="7">12/3</td>
             </tr>
             <tr>
                 <td class="first-column">GREEN BAY M</td>
-                <td>12/11</td>
+                <td colspan="7">12/11</td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans</td>
                 <td>12/17</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 14</td>
+                <td colspan="3">1-4 oU Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">@Philadelphia • M</td>
                 <td>12/25</td>
                 <td colspan="3">1-3 L4</td>
                 
-                <td colspan="2">4-1 Ou Game 15</td>
+                <td colspan="3">4-1 Ou Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS</td>
-                <td>12/31</td>
+                <td colspan="7">12/31</td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-3 L4</td>
                 
-                <td colspan="2">0-2 oU Game 17</td>
+                <td colspan="3">0-2 oU Game 17</td>
             </tr>
 
         </tbody>

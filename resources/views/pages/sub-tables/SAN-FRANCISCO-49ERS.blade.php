@@ -316,44 +316,44 @@
                 <td>11/23</td>
                 <td colspan="3">3-0 L3 / 3-7 A</td>
                 
-                <td colspan="2">4-0 ATS Game 11</td>
+                <td colspan="3">4-0 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Philadelphia</td>
                 <td>12/3</td>
                 <td colspan="3">1-3 L4</td>
                 
-                <td colspan="2">4-1 Ou Game 12</td>
+                <td colspan="3">4-1 Ou Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td>12/10</td>
                 <td colspan="3">^3-0 L3</td>
-                <td colspan="2">5-1 ATS Game 13</td>
+                <td colspan="3">5-1 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona •</td>
                 <td>12/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">BALTIMORE M</td>
                 <td>12/25</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Washington</td>
                 <td>12/31</td>
                 <td colspan="3"></td>
-                <td colspan="2">5-1 Ou Game 16</td>
+                <td colspan="3">5-1 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td>1/7</td>
                 <td colspan="3">^7-0 L7 / 7-3 H</td>
-                <td colspan="2">2-0 ATS Game 17</td>
+                <td colspan="3">2-0 ATS Game 17</td>
             </tr>
 
         </tbody>

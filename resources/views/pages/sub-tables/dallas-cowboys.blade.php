@@ -175,39 +175,39 @@
                 <td>11/23</td>
                 <td colspan="3">3-1 L4</td>
                 
-                <td colspan="2">4-1 Ou Game 11</td>
+                <td colspan="3">4-1 Ou Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">SEATTLE T</td>
                 <td>11/30</td>
                 <td colspan="3">0-4 L4</td>
                 
-                <td colspan="2">6-2 SU Game 12</td>
+                <td colspan="3">6-2 SU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td>12/10</td>
                 <td colspan="3">^4-1 L5 / 7-3 H</td>
                 
-                <td colspan="2">5-1 SU Game 13</td>
+                <td colspan="3">5-1 SU Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">@Buffalo</td>
-                <td>12/17</td>
+                <td colspan="7">12/17</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami</td>
-                <td>12/24</td>
+                <td colspan="7">12/24</td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT S</td>
                 <td>12/30</td>
-                <td colspan="2">3-1 L4</td>
+                <td colspan="6">3-1 L4</td>
             </tr>
             <tr>
                 <td class="first-column">@Washington •</td>
                 <td>1/7</td>
-                <td colspan="2">^3-1 L4</td>
+                <td colspan="6">^3-1 L4</td>
             </tr>
 
         </tbody>

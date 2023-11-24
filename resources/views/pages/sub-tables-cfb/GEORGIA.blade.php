@@ -24,7 +24,7 @@
     }
 
     .dark-light-green-table table { 
-    margin: 20px 0px;
+    margin: 20px auto;
         border: 2px solid #000000;
     }
 
@@ -34,7 +34,7 @@
         border-bottom: 1px solid black;
     }
     .dark-light-green-table table tbody tr .first-column {
-        font-size:9px;
+        /* font-size:9px; */
         padding: 3px;
         background-color: #CD1735;
         border-bottom: 1px solid #AFBFCE;
@@ -46,7 +46,7 @@
     }
 
     .dark-light-green-table table tbody tr td {
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 800;
         white-space: nowrap;
         text-align: center;

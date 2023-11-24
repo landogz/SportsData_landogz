@@ -316,45 +316,45 @@
                 <td class="first-column">@NY Giants</td>
                 <td>11/26</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 oU Game 11</td>
+                <td colspan="3">1-4 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td>12/3</td>
-                <td colspan="2">5-0 L5</td>
-                <td colspan="2"></td>
+                <td colspan="3">5-0 L5</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Pittsburgh T</td>
                 <td>12/7</td>
-                <td colspan="2">4-1-3 L8</td>
+                <td colspan="3">4-1-3 L8</td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">KANSAS CITY M</td>
                 <td>12/18</td>
                 <td colspan="3">1-4 L5</td>
-                <td colspan="2">1-4 ATS Game 14</td>
+                <td colspan="3">1-4 ATS Game 14</td>
             </tr>
             
             <tr>
                 <td class="first-column">@Denver</td>
                 <td>12/24</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 15</td>
+                <td colspan="3">1-4 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@Buffalo •</td>
                 <td>12/31</td>
                 <td colspan="3">^0-4 L4</td>
-                <td colspan="2">4-0 Ou Game 16</td>
+                <td colspan="3">4-0 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
-                <td colspan="2">0-2 ATS Game 17</td>
+                <td colspan="3">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>
