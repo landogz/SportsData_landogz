@@ -78,13 +78,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>17-11</h6>
+                                    <div class="col-6"><h6>18-13</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>DD HF</h6>
                                     </div>
-                                    <div class="col-6"><h6>5-4</h6>
+                                    <div class="col-6"><h6>6-5</h6>
                                     </div>
                                 </div>
                             </div>
@@ -93,7 +93,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>11-4</h6>
+                                    <div class="col-6"><h6>12-8</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
@@ -114,7 +114,7 @@
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>25-15</h6>
+                            <h6>24-16</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
@@ -133,7 +133,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>5-3</h6>
+                                    <div class="col-6"><h6>6-3</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
@@ -148,7 +148,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>R Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>2-1</h6>
+                                    <div class="col-6"><h6>3-1</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
