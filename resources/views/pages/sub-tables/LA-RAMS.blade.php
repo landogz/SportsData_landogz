@@ -318,44 +318,44 @@
                 <td>11/26</td>
                 <td colspan="3">^3-1 L4 / 8-2 LA</td>
                 
-                <td colspan="2">0-5 ATS Game 11</td>
+                <td colspan="3">0-5 ATS Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
                 
-                <td colspan="2">6-0 ATS Game 12</td>
+                <td colspan="3">6-0 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td>12/10</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-0 ATS Game 13</td>
+                <td colspan="3">4-0 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td>12/17</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-4 ATS Game 14</td>
+                <td colspan="3">1-4 ATS Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS T</td>
                 <td>12/21</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 15</td>
+                <td colspan="3">4-1 ATS Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td>12/31</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 SU Game 16</td>
+                <td colspan="3">4-1 SU Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco •</td>
                 <td>1/7</td>
-                <td colspan="3 ">^0-7 L7 / 3-7 A</td>
-                <td colspan="2">0-2 SU Gam 17</td>
+                <td colspan="3">^0-7 L7 / 3-7 A</td>
+                <td colspan="3">0-2 SU Gam 17</td>
             </tr>
 
         </tbody>

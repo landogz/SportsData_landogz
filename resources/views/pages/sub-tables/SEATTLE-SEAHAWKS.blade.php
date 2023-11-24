@@ -317,46 +317,46 @@
             <tr>
                 <td class="first-column">SAN FRAN • T</td>
                 <td>11/23</td>
-                <td colspan="2">0-3 L3 / 7-3 H</td>
+                <td colspan="3">0-3 L3 / 7-3 H</td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Dallas T</td>
                 <td>11/30</td>
                 <td colspan="3">4-0 L4</td>
                 
-                <td colspan="2">12-2 ATS Game 12</td>
+                <td colspan="3">12-2 ATS Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco •</td>
                 <td>12/10</td>
-                <td colspan="2">^0-3 L3</td>
-                <td colspan="2"></td>
+                <td colspan="3">^0-3 L3</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td>12/17</td>
                 <td colspan="3">5-1 L6</td>
-                <td colspan="2">0-5 ATS Game 14</td>
+                <td colspan="3">0-5 ATS Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td>12/24</td>
-                <td colspan="2">0-3 L3</td>
-                <td colspan="2"></td>
+                <td colspan="3">0-3 L3</td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td>12/31</td>
                 <td colspan="3">3-0 L3</td>
-                <td colspan="2">5-1 Ou Game 16</td>
+                <td colspan="3">5-1 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@Arizona •</td>
                 <td>1/7</td>
                 <td colspan="3">^3-0 L3 / 7-1 A</td>
-                <td colspan="2">2-0 SU Game 17</td>
+                <td colspan="3">2-0 SU Game 17</td>
             </tr>
 
         </tbody>

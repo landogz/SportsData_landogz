@@ -313,46 +313,46 @@
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td>11/26</td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td>12/3</td>
                 <td colspan="3">5-1 L6</td>
                 
-                <td colspan="2">1-9 oU Game 11</td>
+                <td colspan="3">1-9 oU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@Atlanta •</td>
                 <td>12/10</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">Green Bay</td>
                 <td>12/17</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td>12/24</td>
                 <td colspan="3"></td>
-                <td colspan="2">0-6 oU Game 15</td>
+                <td colspan="3">0-6 oU Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">NEW ORLEANS •</td>
                 <td>12/31</td>
                 <td colspan="3">^1-3 L4</td>
-                <td colspan="2">6-0 Ou Game 16</td>
+                <td colspan="3">6-0 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@Carolina •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-1 L6</td>
-                <td colspan="2">2-0 Ou Game 17</td>
+                <td colspan="3">2-0 Ou Game 17</td>
             </tr>
 
         </tbody>

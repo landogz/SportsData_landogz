@@ -23,7 +23,7 @@
     }
 
     .dark-red-light-brown-table table { 
-    margin: 20px 0px;
+    margin: 20px auto;
         border: 2px solid #000000;
     }
     .dark-red-light-brown-table thead tr { 

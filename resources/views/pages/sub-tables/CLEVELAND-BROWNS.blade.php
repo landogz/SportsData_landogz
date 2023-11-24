@@ -316,45 +316,45 @@
                 <td class="first-column">@Denver</td>
                 <td>11/26</td>
                 <td colspan="3"></td>
-                <td colspan="2">5-0 SU Game 11</td>
+                <td colspan="3">5-0 SU Game 11</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Rams</td>
                 <td>12/3</td>
                 <td colspan="3"></td>
-                <td colspan="2">1-8 oU Game 12</td>
+                <td colspan="3">1-8 oU Game 12</td>
             </tr>
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td>12/10</td>
-                <td colspan="2">0-4 L4</td>
+                <td colspan="3">0-4 L4</td>
                 
-                <td colspan="2"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">CHICAGO S</td>
                 <td>12/16</td>
                 <td colspan="3"></td>
-                <td colspan="2">4-1 ATS Game 14</td>
+                <td colspan="3">4-1 ATS Game 14</td>
             </tr>
             
             <tr>
                 <td class="first-column">@Houston</td>
                 <td>12/24</td>
                 <td colspan="3">1-5 L6</td>
-                <td colspan="2">2-18 oU Game 15</td>
+                <td colspan="3">2-18 oU Game 15</td>
             </tr>
             <tr>
                 <td class="first-column">NY JETS T</td>
                 <td>12/28</td>
-                <td colspan="2"></td>
-                <td colspan="2"></td>
+                <td colspan="3"></td>
+                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>1/7</td>
                 <td colspan="3">^2-5 L7 / 3-7</td>
-                <td colspan="2">0-2 ATS Game 17</td>
+                <td colspan="3">0-2 ATS Game 17</td>
             </tr>
 
         </tbody>

@@ -76,30 +76,30 @@
 
         <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">Favs
+                                    <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6">17-11
+                                    <div class="col-6"><h6>17-11</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
-                                    <div class="col-6">DD HF
+                                    <div class="col-6"><h6>DD HF</h6>
                                     </div>
-                                    <div class="col-6">5-4
+                                    <div class="col-6"><h6>5-4</h6>
                                     </div>
                                 </div>
                             </div>
             
                             <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">H Favs
+                                    <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6">11-4
+                                    <div class="col-6"><h6>11-4</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
-                                    <div class="col-6">H Dogs
+                                    <div class="col-6"><h6>H Dogs</h6>
                                     </div>
-                                    <div class="col-6">3-2
+                                    <div class="col-6"><h6>3-2</h6>
                                     </div>
                                 </div>
                             </div>
@@ -131,30 +131,30 @@
     <div class="every-division-column-right every-division-column-middle" style="height: 100%;">
         <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">Dogs
+                                    <div class="col-6"><h6>Dogs</h6>
                                     </div>
-                                    <div class="col-6">5-3
+                                    <div class="col-6"><h6>5-3</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
-                                    <div class="col-6">DD RF 
+                                    <div class="col-6"><h6>DD RF </h6>
                                     </div>
-                                    <div class="col-6">4-2
+                                    <div class="col-6"><h6>4-2</h6>
                                     </div>
                                 </div>
                             </div>
             
                             <div class="row equal_left_side">
                                 <div class="row col-6">
-                                    <div class="col-6">R Dogs
+                                    <div class="col-6"><h6>R Dogs</h6>
                                     </div>
-                                    <div class="col-6">2-1
+                                    <div class="col-6"><h6>2-1</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
-                                    <div class="col-6">R Favs
+                                    <div class="col-6"><h6>R Favs</h6>
                                     </div>
-                                    <div class="col-6">6-7
+                                    <div class="col-6"><h6>6-7</h6>
                                     </div>
                                 </div>
                             </div>

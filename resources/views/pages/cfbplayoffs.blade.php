@@ -213,12 +213,12 @@
         .red-yellow-table{
             grid-area: 7;
         }
-        .red-table {
+        .light-blue-orange-blue-green-table {
             grid-area: 9;
         }
 
 
-        .light-blue-orange-blue-green-table {
+        .red-table {
             grid-area: 12;
         }
         .gold-black-table {
@@ -238,10 +238,10 @@
         .orange-violet-table{
             grid-area: 23;
         }
-        .light-gold-red-table{
+        .red-brown-table{
             grid-area: 25;
         }
-        .red-brown-table{
+        .light-gold-red-table{
             grid-area: 27;
         }
        
