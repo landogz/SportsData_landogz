@@ -67,7 +67,7 @@
                 <div class="useful-links">
                     <h3>Useful links</h3>
                     <ul>
-                        <li>
+                        <!-- <li>
                             <a href="{{url('odds')}}">ODDS</a>
                         </li>
                         <li>
@@ -81,7 +81,13 @@
                         </li>
                         <li>
                             <a href="#">STANDINGS</a>
-                        </li>
+                        </li> -->
+                        <li>
+                                    <a  href="{{url('cfbplayoffs')}}">CFB PLAYOFFS</a>
+                                </li>
+                                <li>
+                                    <a href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
+                                </li>
                     </ul>
                 </div>
                 <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
