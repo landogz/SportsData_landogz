@@ -307,7 +307,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-24</td>
                 <td style="text-align: center;">-17'</td>
-                <td class="categories-border-right">AFW</td>
+                <td class="categories-border-right">AFL</td>
 
                 <td>52</td>
                 <td class="categories-border-right">OVR</td>
