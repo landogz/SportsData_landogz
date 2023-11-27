@@ -295,11 +295,21 @@
             <tr>
                 <td class="first-column">@Atlanta •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>15-24</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">RFL</td>
+                <td>42</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DETROIT</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #827136;color:white;">
@@ -311,13 +321,7 @@
             </tr>  
         
            
-            <tr>
-                <td class="first-column">@Atlanta •</td>
-                <td>11/26</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="3">4-1 SU Game 11</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td>12/3</td>
@@ -364,7 +368,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 7-4 • DOGS: 1-6</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-5 • FAVS: 7-5 • DOGS: 1-6</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -377,18 +381,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 off Su Fav Loss vs Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 off Su Fav Loss vs Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 Away vs Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-5 Away vs Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs -500 off Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 vs -500 off Su Fav Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -427,11 +431,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-16</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -439,7 +443,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -458,7 +462,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-5</h6>
+                <h6>9-6</h6>
             </div>
         </div>
     </div>
@@ -486,7 +490,7 @@
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>6-4</h6>
+                    <h6>6-5</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

@@ -298,11 +298,21 @@
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-24</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">HDL</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DENVER</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-texas">
@@ -316,12 +326,7 @@
           
            
            
-            <tr>
-                <td class="first-column">JACKSONVILLE •</td>
-                <td>11/26</td>
-                <td colspan="3">^3-1 L4</td>
-                <td colspan="3">2-8 oU Game 11</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">DENVER</td>
                 <td>12/3</td>
@@ -369,7 +374,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 6-8</h6>
+        <h6 class="fourteen-px">HOME: 2-8 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 6-9</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -397,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU Dogs</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-13 oU Dogs</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -413,7 +418,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-23</h6>
+                <h6>16-24</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -421,11 +426,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-15</h6>
+                <h6>12-16</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
@@ -455,7 +460,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>6-3</h6>
+                <h6>6-4</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -480,11 +485,11 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>4-5</h6>
+                    <h6>4-6</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-4</h6>
+                    <h6>2-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

@@ -302,12 +302,12 @@
             <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-13</td>
-                <td class="categories-border-right"></td>
-                <td>52'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>57-7</td>
+                <td style="text-align: center;">-16</td>
+                <td class="categories-border-right">HFW</td>
+                <td>54</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column">SITE/ FOE </td>
@@ -317,12 +317,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-            <tr>
-                <td class="first-column">TEXAS TECH •</td>
-                <td class="categories-border-right">11/24</td>
-                <td colspan="3"></td>
-                <td colspan="3">3-0 ATS GameTwelve</td>
-            </tr>
             <tr>
                 <td class="first-column">BIG 12 Championship</td>
                 <td class="categories-border-right">12/2</td>
@@ -348,7 +342,7 @@
         <div class="col-sm-3" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-7</h6>
+                <h6 style="margin-top:0px;">12-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
@@ -356,7 +350,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">16-14</h6>
+                <h6 style="margin-top:0px;">17-14</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Dog</h6>
@@ -366,7 +360,7 @@
         <div class="col-sm-3"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">10-11</h6>
+                <h6 style="margin-top:0px;">11-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -374,7 +368,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">12-14</h6>
+                <h6 style="margin-top:0px;">13-14</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Vs NConf</h6>
@@ -388,12 +382,12 @@
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">1-4 w/ Rvg off BB Wins</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">2-4 w/ Rvg off BB Wins</h6>
+                <h6 style="margin-top:0px;">( 1-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">1-7 oU Home off Away</h6>
-                <h6 style="margin-top:0px;">( 1-1 )</h6>
+                <h6 style="margin-top:0px;">2-7 oU Home off Away</h6>
+                <h6 style="margin-top:0px;">( 2-1 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">1-5 oU vs Foe off Fav $ATS L</h6>
@@ -407,7 +401,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-3 • FAVS: 6-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 4-3 • FAVS: 7-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -451,11 +445,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>7-12</h6>
+                <h6>8-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-12</h6>
+                <h6>8-12</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -489,7 +483,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>6-10</h6>
+                <h6>7-10</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

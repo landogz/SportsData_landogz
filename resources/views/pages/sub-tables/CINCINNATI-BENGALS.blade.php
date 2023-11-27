@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-16</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Jacksonville M</td>
+                <td class="categories-border-right">12/4</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>35'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -314,12 +324,7 @@
           
           
         
-            <tr>
-                <td class="first-column">PITTSBURGH •</td>
-                <td>11/26</td>
-                <td colspan="3">4-1 L5</td>
-                <td colspan="3">4-1 ATS Game 11</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@Jacksonville M</td>
                 <td>12/4</td>
@@ -367,7 +372,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-4 • FAVS: 5-3 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-4 • FAVS: 5-3 • DOGS: 4-6</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -411,7 +416,7 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-15</h6>
+                <h6>19-16</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -419,11 +424,11 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-8</h6>
+                <h6>9-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -449,7 +454,7 @@
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-9</h6>
+                <h6>13-10</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -478,11 +483,11 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>3-2</h6>
+                    <h6>3-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-4</h6>
+                    <h6>4-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -508,11 +513,11 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>0-2</h6>
+                    <h6>0-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-10</h6>
+                    <h6>14-11</h6>
                 </div>
             </div>
         </div>

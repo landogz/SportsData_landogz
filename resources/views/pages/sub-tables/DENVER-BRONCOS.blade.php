@@ -297,11 +297,21 @@
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>29-12</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">HFW</td>
+                <td>37'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
@@ -313,12 +323,7 @@
             </tr>
            
            
-            <tr>
-                <td class="first-column">CLEVELAND</td>
-                <td>11/26</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-5 oU Game 11</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@Houston</td>
                 <td>12/3</td>
@@ -366,7 +371,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-5 • FAVS: 0-3 • DOGS: 9-6</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-5 • FAVS: 1-3 • DOGS: 9-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -384,13 +389,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-9 vs Foe off Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-9 vs Foe off Home</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-12 oU vs Foe off Fav Role</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-12 oU vs Foe off Fav Role</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -410,11 +415,11 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-20</h6>
+                <h6>20-20</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-14</h6>
+                <h6>7-14</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -422,7 +427,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-15</h6>
+                <h6>13-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -452,7 +457,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-6</h6>
+                <h6>6-6</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>

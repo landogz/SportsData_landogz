@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-37</td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right">HDL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>44'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
@@ -313,13 +323,7 @@
 
           
            
-            <tr>
-                <td class="first-column">LA RAMS •</td>
-                <td>11/26</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="3"></td>
-            </tr>
+         
             <tr>
                 <td class="first-column">@Pittsburgh</td>
                 <td>12/3</td>
@@ -366,7 +370,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 10-5</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 10-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -379,8 +383,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Dogs vs -500</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-2 Dogs vs -500</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -394,7 +398,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-4 Ou Home Games</h6>
+                <h6>16-4 Ou Home Games</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -410,7 +414,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-20</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -418,11 +422,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>12-8</h6>
+                <h6>12-9</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +452,7 @@
         <div class="">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -477,7 +481,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>2-4</h6>
+                    <h6>2-5</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

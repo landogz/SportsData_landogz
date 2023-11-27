@@ -298,11 +298,21 @@
             <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-31</td>
+                <td style="text-align: center;">&nbsp;9'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>43</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;8'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -315,12 +325,7 @@
 
         
            
-            <tr>
-                <td class="first-column">KANSAS CITY •</td>
-                <td>11/26</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="3"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
@@ -368,7 +373,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 7-6 • FAVS: 3-6 • DOGS: 8-3</h6>
+        <h6 class="fourteen-px">HOME: 6-6 • AWAY: 7-6 • FAVS: 3-6 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -412,7 +417,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-17</h6>
+                <h6>20-18</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -420,11 +425,11 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-8</h6>
+                <h6>10-9</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -450,7 +455,7 @@
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -479,7 +484,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>5-3</h6>
+                    <h6>5-4</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

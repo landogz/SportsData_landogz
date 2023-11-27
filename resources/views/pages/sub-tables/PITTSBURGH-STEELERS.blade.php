@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-10</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>35'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-pitts">
@@ -312,12 +322,7 @@
             </tr>
          
         
-            <tr>
-                <td class="first-column">@Cincinnati •</td>
-                <td>11/26</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="3">1-4 ATS Game 11</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/3</td>
@@ -365,7 +370,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-3 • FAVS: 5-3 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-3 • FAVS: 6-3 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -428,11 +433,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-16</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-5</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -440,7 +445,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -459,7 +464,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-7</h6>
+                <h6>3-7</h6>
             </div>
         </div>
     </div>
@@ -487,7 +492,7 @@
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-2</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -495,7 +500,7 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>4-2</h6>
+                    <h6>5-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -506,11 +511,11 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>4-1</h6>
+                    <h6>5-1</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-8</h6>
+                    <h6>14-8</h6>
                 </div>
             </div>
         </div>

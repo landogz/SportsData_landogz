@@ -250,52 +250,72 @@
             <div class="card p-3">
                 <div class="d-flex justify-content-between">
                     <div class="">
-                        <h5 class="text-center"><strong>LAL</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <h5 class="text-center mb-3"><strong>503</strong></h5>
+                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
-                    <div class=" text-center">
-                        <div class="d-flex justify-content-center text-center">
-                            <div class="mx-1 mx-sm-3">
+                    <div class="">
+                        <h5 class="text-center"><strong>SU</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h5 class="text-center mt-3"><strong>ATS</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h5 class="text-center mt-3"><strong>OU</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                    </div>
+                     <div class=" text-center">
+                     <h5 class="d-block mt-2">Friday 11/25</h5>
+                    <h5 class="d-block mt-2 mb-3">8:30 PM EST</h5>
+                        <div class="d-flex justify-content-center text-center mt-3">
+                            <!-- <div class="mx-1 mx-sm-3">
                                 <div class="border-dotted">
                                     <h5 class="dashed-number"> -4.5</h5>
                                 </div>
                                 <h5 class="text-center mt-2 number-below-dashed"><strong>504</strong></h5>
-                            </div>
+                            </div> -->
 
-                            <div class="mx-1">
+                            <!-- <div class="mx-1">
                                 <small><b>Side</b></small>
                                 <small class="d-block">42%</small>
                                 <small class="d-block">58%</small>
+                            </div> -->
+
+                            <div class="mx-1">
+                                <small><b>MEM Next</b></small>
+                                <small class="d-block">@Brk</small>
+                                <small class="d-block">12/09</small>
                             </div>
 
                             <div class="mx-1">
-                                <small><b>OIU</b></small>
-                                <small class="d-block">42%</small>
-                                <small class="d-block">58%</small>
+                                <small><b>LAL Next</b></small>
+                                <small class="d-block">vs LAC</small>
+                                <small class="d-block">12/12</small>
                             </div>
 
-                            <div class="mx-1">
-                                <small><b>MLine</b></small>
-                                <small class="d-block">42%</small>
-                                <small class="d-block">58%</small>
-                            </div>
-
-                            <div class="mx-1 mx-sm-3">
+                            <!-- <div class="mx-1 mx-sm-3">
                                 <div class="border-dotted">
                                     <h5 class="dashed-number"> 219</h5>
                                 </div>
                                 <h5 class="text-center mt-2 number-below-dashed"><strong>503</strong></h5>
-                            </div>
+                            </div> -->
 
                         </div>
                         
-                        <span class="text-uppercase smaller-text d-block mt-2">FRIDAY APRIL 27 | 8:30PM EST</span>
+                        <!-- <span class="text-uppercase smaller-text d-block mt-2">FRIDAY APRIL 27 | 8:30PM EST</span>
                         <span class="text-uppercase d-block last-nba-font-size mt-2"><b>Last Mtg: 04/26/23</b></span>
-                        <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span>
+                        <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span> -->
                     </div>
-                    <div class=""> 
-                        <h5 class="text-center"><strong>MEM</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                    <div class="">
+                        <h5 class="text-center"><strong>SU</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h5 class="text-center mt-3"><strong>ATS</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h5 class="text-center mt-3"><strong>OU</strong></h5>
+                        <h6 class="text-center"><strong>99.99</strong></h6>
+                    </div>
+                    <div class="">
+                        <h5 class="text-center mb-3"><strong>503</strong></h5>
+                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
                 </div>
             </div>
@@ -303,31 +323,99 @@
             <div class="row justify-content-center mx-0">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="custom-control custom-checkbox">
+                        <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
                             <label class="custom-control-label" for="customCheck1"></label>
-                        </div>
+                        </div> -->
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
-                            <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Home</b></span>
+                            <!-- <div class="d-flex justify-content-between"> -->
+                            <!-- <span class="d-block">
+                                    <div class="custom-control custom-checkbox" style="padding-left:0px !important">
+                                        <b>Home</b>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
+                                </div>
+                            </span> -->
+                                <!-- <span class="d-block"><b>Home</b></span>
                                 <div class="custom-control custom-switch text-left d-flex justify-content-end">
-                                    <!-- <input type="checkbox" class="custom-control-input" id="customSwitch1">
-                                    <label class="custom-control-label" for="customSwitch1"></label> -->
                                     <label class="switch" for="customSwitch1">
                                         <input type="checkbox" class="custom-control-input" id="customSwitch1">
                                         <span class="slider"></span>
                                     </label>
+                                </div> -->
+                            <!-- </div> -->
+                            <div class="d-flex justify-content-between align-items-end">
+                            <span class="d-block">
+                                        <b style="padding-left: 7px;">Off Home</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
+                                </div>
+                            </span>
+                                <div class="">
+                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                </div>
+                                <span class="d-block">
+                                        <b style="padding-left: 7px;">Away</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
+                                </div>
+                            </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div class="">
+                                    <span class="d-block">14-29 (33%)</span>
+                                    <span class="d-block">19-23 (45%)</span>
+                                </div>
+                                <div class="">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="">
+                                    <span class="d-block">23-21 (52%)</span>
+                                    <span class="d-block">18-24 (43%)</span>
                                 </div>
                             </div>
-                            <div class="d-flex justify-content-between align-items-end">
-                                <div class="">
-                                    <span class="d-block">OU</span>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                    <div class="d-flex">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="d-block">
+                                        <b style="padding-left: 7px;">Home</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
                                 </div>
+                            </span>
                                 <div class="">
                                     <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
                                 </div>
+                                <span class="d-block">
+                                        <b style="padding-left: 7px;">Off Home</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
+                                </div>
+                            </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div class="">
+                                    <span class="d-block">14-29 (33%)</span>
+                                    <span class="d-block">19-23 (45%)</span>
+                                </div>
                                 <div class="">
-                                    
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="">
                                     <span class="d-block">23-21 (52%)</span>
                                     <span class="d-block">18-24 (43%)</span>
                                 </div>
@@ -338,34 +426,40 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="customCheck2">
-                            <label class="custom-control-label" for="customCheck2"></label>
-                        </div>
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
-                            <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Away</b></span>
-                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
-                                    <!-- <input type="checkbox" class="custom-control-input" id="customSwitch2">
-                                    <label class="custom-control-label" for="customSwitch2"></label> -->
-                                    <label class="switch" for="customSwitch2">
-                                        <input type="checkbox" class="custom-control-input" id="customSwitch2">
-                                        <span class="slider"></span>
-                                    </label>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="d-block">
+                                        <b style="padding-left: 7px;">Off Favs</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
                                 </div>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-end">
-                                <div class="">
-                                    <span class="d-block">OU</span>
-                                </div>
+                            </span>
                                 <div class="">
                                     <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
                                 </div>
-                                <div class="">
-                                    
+                                <span class="d-block">
+                                        <b style="padding-left: 7px;">Dogs</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
+                                </div>
+                            </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div class="">
                                     <span class="d-block">14-29 (33%)</span>
                                     <span class="d-block">19-23 (45%)</span>
                                 </div>
+                                <div class="">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="">
+                                    <span class="d-block">23-21 (52%)</span>
+                                    <span class="d-block">18-24 (43%)</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -373,68 +467,39 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="customCheck3">
-                            <label class="custom-control-label" for="customCheck3"></label>
-                        </div>
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
-                            <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Favs</b></span>
-                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
-                                    <!-- <input type="checkbox" class="custom-control-input" id="customSwitch3">
-                                    <label class="custom-control-label" for="customSwitch3"></label> -->
-                                    <label class="switch" for="customSwitch3">
-                                        <input type="checkbox" class="custom-control-input" id="customSwitch3">
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-end">
-                                <div class="">
-                                    <span class="d-block">OU</span>
+                            <span class="d-block">
+                                        <b style="padding-left: 7px;">Favs</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
                                 </div>
+                            </span>
                                 <div class="">
                                     <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
                                 </div>
-                                <div class="">
-                                    
-                                    <span class="d-block">12-13 (48%)</span>
-                                    <span class="d-block">11-14 (44%)</span>
+                                <span class="d-block">
+                                        <b style="padding-left: 7px;">Off Favs</b>
+                                    <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                    <label class="custom-control-label" for="customCheck1"></label>
                                 </div>
+                            </span>
                             </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
-                    <div class="d-flex">
-                        <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="customCheck4">
-                            <label class="custom-control-label" for="customCheck4"></label>
-                        </div>
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
-                            <div class="d-flex justify-content-between">
-                                <span class="d-block"><b>Dogs</b></span>
-                                <div class="custom-control custom-switch text-left d-flex justify-content-end">
-                                    <!-- <input type="checkbox" class="custom-control-input" id="customSwitch4">
-                                    <label class="custom-control-label" for="customSwitch4"></label> -->
-                                    <label class="switch" for="customSwitch4">
-                                        <input type="checkbox" class="custom-control-input" id="customSwitch4">
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-end">
-                                <div class="">
-                                    <span class="d-block">OU</span>
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                            <div class="">
+                                    <span class="d-block">14-29 (33%)</span>
+                                    <span class="d-block">19-23 (45%)</span>
                                 </div>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div class="">
-                                    
-                                    <span class="d-block">2-16 (11%)</span>
-                                    <span class="d-block">9-9 (50%)</span>
+                                    <span class="d-block">23-21 (52%)</span>
+                                    <span class="d-block">18-24 (43%)</span>
                                 </div>
                             </div>
                         </div>

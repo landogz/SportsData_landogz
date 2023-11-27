@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>10-7</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>44</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe">
@@ -312,10 +322,7 @@
             </tr>
           
           
-            <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td colspan="7">11/26</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td colspan="7">12/3</td>
@@ -357,7 +364,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-6 • FAVS: 1-3 • DOGS: 9-6</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-6 • FAVS: 1-3 • DOGS: 10-6</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -370,8 +377,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 off Away Game</h6>
-                <h6>( 1-1 )</h6>
+                <h6>14-4 off Away Game</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -385,8 +392,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 -500 off SuATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 -500 off SuATS Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -401,7 +408,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-21</h6>
+                <h6>16-21</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -409,7 +416,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-16</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -439,7 +446,7 @@
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -502,7 +509,7 @@
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-13</h6>
+                    <h6>11-13</h6>
                 </div>
             </div>
         </div>
