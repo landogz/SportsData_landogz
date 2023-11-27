@@ -293,11 +293,21 @@
             <tr>
                 <td class="first-column">@Indianapolis</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-27</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">CAROLINA •</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>44'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -310,13 +320,7 @@
            
             
          
-            <tr>
-                <td class="first-column">@Indianapolis</td>
-                <td>11/26</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
-            </tr>
+      
             <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td>12/3</td>
@@ -363,7 +367,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-2 • FAVS: 7-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 7-6 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -426,7 +430,7 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-20</h6>
+                <h6>20-21</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -434,7 +438,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-6</h6>
+                <h6>9-7</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -457,7 +461,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-7</h6>
+                <h6>7-8</h6>
             </div>
         </div>
     </div>
@@ -500,7 +504,7 @@
             <div class="">
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-17</h6>
+                    <h6>8-18</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

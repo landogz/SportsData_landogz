@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-17</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tampa Bay •</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
@@ -314,13 +324,7 @@
            
         
         
-            <tr>
-                <td class="first-column">@Tennessee</td>
-                <td>11/26</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td>12/3</td>
@@ -367,7 +371,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -430,7 +434,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-19</h6>
+                <h6>18-20</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -438,7 +442,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-16</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -457,7 +461,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -504,7 +508,7 @@
             <div class="">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-17</h6>
+                    <h6>8-18</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

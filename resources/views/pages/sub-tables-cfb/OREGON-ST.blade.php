@@ -305,12 +305,12 @@
             <tr>
                 <td class="first-column">@ Oregon •</td>
                 <td class="categories-border-right">11/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-31</td>
                 <td style="text-align: center;">&nbsp;14</td>
-                <td class="categories-border-right"></td>
-                <td>62'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
+                <td>61'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
@@ -319,13 +319,7 @@
                 <td colspan="3" style="color:white !important;">GAME NO. MRT</td>
             </tr>
           
-            <tr>
-                <td class="first-column">@ Oregon •</td>
-                <td class="categories-border-right">11/24</td>
-                <td colspan="3">3-1 L4</td>
-                
-                <td colspan="2">1-4 SU Game 12</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">PAC12 Championship</td>
                 <td class="categories-border-right">12/2</td>
@@ -349,7 +343,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">15-11</h6>
+                <h6 style="margin-top:0px;">15-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Fav</h6>
@@ -357,7 +351,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Dog</h6>
-                <h6 style="margin-top:0px;">18-8</h6>
+                <h6 style="margin-top:0px;">18-9</h6>
             </div>
         </div> 
         <div class="col-sm-3"  style="width:25%;">
@@ -367,11 +361,11 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">12-7</h6>
+                <h6 style="margin-top:0px;">12-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">27-15</h6>
+                <h6 style="margin-top:0px;">27-16</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Vs NConf</h6>
@@ -385,16 +379,16 @@
                 <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">8-3 Dogs off Su Loss</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">8-4 Dogs off Su Loss</h6>
+                <h6 style="margin-top:0px;">( 0-1 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">11-3 RD's </h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">11-4 RD's </h6>
+                <h6 style="margin-top:0px;">( 0-1 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">1-4 vs Foe off DD Win w/Rvg</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">1-5 vs Foe off DD Win w/Rvg</h6>
+                <h6 style="margin-top:0px;">( 0-1 )</h6>
             </div> 
         </div> 
    </div>
@@ -404,7 +398,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">BEAVERS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 3-1 • FAVS: 5-1 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-1 • FAVS: 5-1 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -467,7 +461,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-9</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -475,7 +469,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-2</h6>
+                <h6>9-3</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -494,7 +488,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>9-6</h6>
+                <h6>9-7</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

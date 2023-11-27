@@ -297,11 +297,21 @@
               <tr>
                 <td class="first-column">BALTIMORE</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-20</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>48'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New England</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
@@ -315,12 +325,7 @@
           
          
             
-            <tr>
-                <td class="first-column">BALTIMORE</td>
-                <td>11/26</td>
-                <td colspan="3"></td>
-                <td colspan="3">0-4 ATS Game 11</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@New England</td>
                 <td>12/3</td>
@@ -368,7 +373,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 1-8 • FAVS: 0-9 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 1-8 • FAVS: 0-9 • DOGS: 4-6</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -386,18 +391,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 off BB Losses</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-15 Home w/ revenge</h6>
+                <h6>4-15 off BB Losses</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-21 Home ( 3-14 HF's )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-16 Home w/ revenge</h6>
+                <h6>( 0-2 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-22 Home ( 3-14 HF's )</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -412,7 +417,7 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-19</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -420,11 +425,11 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-13</h6>
+                <h6>11-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -450,7 +455,7 @@
         <div class="">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

@@ -78,13 +78,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>23-15</h6>
+                                    <div class="col-6"><h6>20-17</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>DD HF</h6>
                                     </div>
-                                    <div class="col-6"><h6>9-7</h6>
+                                    <div class="col-6"><h6>8-8</h6>
                                     </div>
                                 </div>
                             </div>
@@ -93,13 +93,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>12-9</h6>
+                                    <div class="col-6"><h6>11-11</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>1-0</h6>
+                                    <div class="col-6"><h6>0-0</h6>
                                     </div>
                                 </div>
                             </div>
@@ -111,15 +111,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>41-3</h6>
+                            <h6>37-3</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>26-15</h6>
+                            <h6>22-17</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>22-21</h6>
+                            <h6>20-17</h6>
                         </div>
                         <div class="py-1">
                         <h3>Knockin On The Door</h3>     
@@ -134,13 +134,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>3-0</h6>
+                                    <div class="col-6"><h6>2-0</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>DD RF </h6>
                                     </div>
-                                    <div class="col-6"><h6>6-5</h6>
+                                    <div class="col-6"><h6>5-5</h6>
                                     </div>
                                 </div>
                             </div>
@@ -155,7 +155,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>R Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>11-5</h6>
+                                    <div class="col-6"><h6>9-6</h6>
                                     </div>
                                 </div>
                             </div>

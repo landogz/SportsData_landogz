@@ -297,11 +297,21 @@
               <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">11/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-20</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANAPOLIS •</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -314,12 +324,7 @@
 
          
            
-            <tr>
-                <td class="first-column">CAROLINA</td>
-                <td>11/26</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-3 ATS Game 11</td>
-            </tr>
+            
             <tr>
                 <td class="first-column">INDIANAPOLIS •</td>
                 <td>12/3</td>
@@ -367,7 +372,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-5 • FAVS: 3-3 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-5 • FAVS: 4-3 • DOGS: 5-6</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -390,13 +395,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 vs Foe off DD Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-10 vs Foe off DD Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 Ou H vs Foe off ATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-2 Ou H vs Foe off ATS Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -411,11 +416,11 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-18</h6>
+                <h6>20-18</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-13</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -449,7 +454,7 @@
         <div class="">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-11</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -504,7 +509,7 @@
             <div class="">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-11</h6>
+                    <h6>15-11</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -512,7 +517,7 @@
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-12</h6>
+                    <h6>12-12</h6>
                 </div>
             </div>
         </div>
