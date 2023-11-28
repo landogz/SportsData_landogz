@@ -296,11 +296,21 @@
             <tr>
                 <td class="first-column">@Minnesota • M</td>
                 <td class="categories-border-right">11/27</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>12-10</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">ADW</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
@@ -313,12 +323,7 @@
 
          
             
-            <tr>
-                <td class="first-column">@Minnesota • M</td>
-                <td>11/27</td>
-                <td colspan="3">^1-3 L4</td>
-                <td colspan="3">1-15 ATS Game 12</td>
-            </tr>
+      
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
@@ -366,7 +371,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 3-7 • FAVS: 1-7 • DOGS: 4-8</h6>
+        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 4-7 • FAVS: 1-7 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -394,8 +399,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 Away vs Div Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-12 Away vs Div Foes</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -429,7 +434,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>14-25</h6>
+                <h6>15-25</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -437,11 +442,11 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-21</h6>
+                <h6>13-21</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-19</h6>
+                <h6>11-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -460,7 +465,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-4</h6>
+                <h6>5-4</h6>
             </div>
         </div>
     </div>
@@ -492,26 +497,26 @@
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-6</h6>
+                    <h6>5-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-6</h6>
+                    <h6>4-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>0-4</h6>
+                    <h6>1-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>7-15</h6>
+                    <h6>8-15</h6>
                 </div>
             </div>
         </div>

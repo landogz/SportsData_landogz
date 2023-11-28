@@ -298,11 +298,21 @@
             <tr>
                 <td class="first-column">CHICAGO • M</td>
                 <td class="categories-border-right">11/27</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-12</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFL</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
@@ -315,12 +325,7 @@
 
           
           
-            <tr>
-                <td class="first-column">CHICAGO • M</td>
-                <td>11/27</td>
-                <td colspan="3">^3-1 L4</td>                
-                <td colspan="3">1-4 ATS Game 12</td>
-            </tr>
+      
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/3</td>
@@ -367,7 +372,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-4 • FAVS: 3-6 • DOGS: 7-3</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 6-4 • FAVS: 3-7 • DOGS: 7-3</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -390,8 +395,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-5 Ou off Non Div</h6>
-                <h6>( 1-1 )</h6>
+                <h6>23-6 Ou off Non Div</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -411,11 +416,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-19</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -423,7 +428,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-15</h6>
+                <h6>15-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -449,7 +454,7 @@
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -474,7 +479,7 @@
             <div class="border-purple-yellow-solid-header-between-white">
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -482,7 +487,7 @@
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-3</h6>
+                    <h6>2-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
