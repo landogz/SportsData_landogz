@@ -369,8 +369,8 @@
 <!--### light-gold-red TABLE SOLID COLOR-->
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-3 • FAVS: 1-4 • DOGS: 10-6</h6>
+        <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-5 • FAVS: 2-5 • DOGS: 5-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -379,27 +379,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CARDINALS Q3 TENDENCIES</h6>
+                <h6>CARDINALS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Dogs vs -500</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-1 Home off Loss vs -500</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 off Win vs Foe off Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-1 A vs Foe off SuATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 vs Foe off Su$ Loss ( 1-8 H )</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-2 off BB SuATS Losses</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 Ou Home Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-2 Ou -500 vs Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

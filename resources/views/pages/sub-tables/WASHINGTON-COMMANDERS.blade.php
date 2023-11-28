@@ -366,8 +366,8 @@
 <!--### RED YELLOW TABLE SOLID COLOR-->
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
-        <h6 class="fourteen-px">COMMANDERS Q3 • ATS RESULTS GAMES 9-12  2019</h6>
-        <h6 class="fourteen-px">HOME:  5-2  • AWAY:  9-3  • FAVS:  3-2  • DOGS:  11-3</h6>
+        <h6 class="fourteen-px">COMMANDERS Q4 • ATS RESULTS GAMES 13-17  2019</h6>
+        <h6 class="fourteen-px">HOME:  3-6  • AWAY:  2-4  • FAVS:  1-3  • DOGS:  5-7</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COMMANDERS  Q3 TENDENCIES</h6>
+                <h6>COMMANDERS  Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 off Non Div Foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>9-2 off Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-1 vs Non Div Foes</h6>
-                <h6>( 2-0 )</h6>
+                <h6>8-2 vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Away Games</h6>
-                <h6>( 2-1 )</h6>
+                <h6>8-1 off Win vs Non Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 w/ Revenge</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-9 vs Div off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
