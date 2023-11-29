@@ -433,22 +433,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs ACC Foes</h6>
+                <h6>15-6 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Favs off DD Win</h6>
+                <h6>11-3 vs ACC Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Favs vs Foe off Win</h6>
+                <h6>6-1 Favs 3 < Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 vs -500 Foes</h6>
+                <h6>1-6 off Win 10 < vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

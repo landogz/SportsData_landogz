@@ -423,22 +423,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 off Win < 10 Pts</h6>
+                <h6>12-4 Dogs 7 > Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs +500 off Fav Role</h6>
+                <h6>12-2 vs Foe off BB SuATS Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 off Dog Role vs Rvg</h6>
+                <h6>9-2 off Home vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off A vs Foe off DD Win</h6>
+                <h6>4-1 off Su Win < 4 Pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

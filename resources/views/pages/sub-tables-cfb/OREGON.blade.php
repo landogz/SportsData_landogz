@@ -421,22 +421,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-19 Favs vs +500</h6>
+                <h6>3-12 Favs off Win 20 > vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 vs +500 off Su Fav Loss</h6>
+                <h6>2-14 vs +500 off ATS Loss ( 1-7 oU )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Home w/ Rvg</h6>
+                <h6>1-6 Favs 9 > vs Foe off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 Favs vs +500 off Home</h6>
+                <h6>6-1 Ou off BB Wins & Scored 35 > </h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

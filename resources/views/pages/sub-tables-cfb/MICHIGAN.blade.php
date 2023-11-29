@@ -431,22 +431,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 H Both Off Fav Role</h6>
+                <h6>4-0 vs Foe off Dog Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 off Win vs Foe off Home</h6>
+                <h6>8-1 vs Foe w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 Home off Away Fav Loss</h6>
+                <h6>10-2 off Win 7< Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 HF's aft Score < 35</h6>
+                <h6>6-1 Ou DD Favs vs Foe off ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

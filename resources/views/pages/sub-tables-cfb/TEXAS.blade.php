@@ -419,22 +419,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 vs Big12 off BB Wins</h6>
+                <h6>12-3 Favs vs Foe off ATS Loss w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off Win & Scored < 30</h6>
+                <h6>0-7 Away aft Score > 45 Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 oU vs Foe off Fav Role</h6>
+                <h6>2-11 oU off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 off $ATS W vs Foe off Win</h6>
+                <h6>1-5 oU vs Foe w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
