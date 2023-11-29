@@ -174,7 +174,7 @@
 
         <div>
             <h6 class="team_name">OHIO STATE BUCKEYES</h6>
-            <small class="team_rank">BIG 10 EAST • CFP RANK #2</small>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #6</small>
         </div>
 
         <div>

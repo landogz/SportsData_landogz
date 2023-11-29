@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">LOUISVILLE CARDINALS</h6>
-            <small class="team_rank">ACC • CFP RANK #10</small>
+            <small class="team_rank">ACC • CFP RANK #11</small>
         </div>
 
         <div>
@@ -346,7 +346,7 @@
          
          
             <tr>
-                <td class="first-column">  IDLE </td>
+                <td class="first-column">ACC Championship  </td>
                 <td>12/2</td>
                 <td colspan="3">5-2 L7</td>                
                 <td colspan="3">2-6 oU Game 13</td>

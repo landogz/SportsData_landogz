@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">MICHIGAN WOLVERINES</h6>
-            <small class="team_rank">BIG 10 EAST • CFP RANK #3</small>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #2</small>
         </div>
 
         <div>

@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">PAC 12 NORTH • CFP RANK #6</small>
+            <small class="team_rank">PAC 12 NORTH • CFP RANK #5</small>
         </div>
 
         <div>
