@@ -311,19 +311,30 @@
                 <td>61</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">vs Washington</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right"></td>
+                <td>66'</td>
+                <td class="categories-border-right"></td>           
+            </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
                 <td >DATE</td>
                 <td></td>
-                <td colspan="2">ATS SERIES</td>
-                
+                <td colspan="2">ATS SERIES</td>                
                 <td colspan="3" >GAME NO. MRT</td>
-            </tr> 
-         
-        
+            </tr>          
             <tr>
                 <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td>12/2</td>
+                <td></td>
+                <td colspan="2">4-1 L5</td>                
+                <td colspan="3" >1-5 ATS Game 13</td>
             </tr>
 
         </tbody>

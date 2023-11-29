@@ -319,6 +319,7 @@
                 <td>46</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            
             <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -330,7 +331,8 @@
           
          
             <tr>
-                <td class="first-column">BIG10 Championship</td>
+                <!-- <td class="first-column">BIG10 Championship</td> -->
+                <td class="first-column">Idle</td>
                 <td class="categories-border-right">12/2</td>
             </tr>
 

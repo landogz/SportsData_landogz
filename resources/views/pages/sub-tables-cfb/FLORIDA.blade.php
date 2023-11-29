@@ -321,9 +321,19 @@
                 <td>24-15</td>
                 <td style="text-align: center;">-6</td>
                 <td class="categories-border-right">RFW</td>
-
                 <td>49</td>
                 <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">vs Louisville</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right"></td>
+                <td>48</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
@@ -336,6 +346,8 @@
             <tr>
                 <td class="first-column">ACC Championship</td>
                 <td class="categories-border-right">12/2</td>
+                <td colspan="3">2-5 L7</td>
+                <td colspan="3">4-1 Ou Game 13</td>
             </tr>
         </tbody>
     </table>

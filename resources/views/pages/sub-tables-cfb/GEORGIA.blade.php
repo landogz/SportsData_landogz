@@ -310,6 +310,16 @@
                 <td>60</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">vs Alabama</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right"></td>
+                <td>54</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -317,11 +327,13 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-       
-        
+            
             <tr>
                 <td class="first-column">SEC Championship</td>
                 <td class="categories-border-right">12/2</td>
+                <td style="color: white !important;"></td>
+                <td colspan="2">4-1 L5 N</td>                
+                <td colspan="3">6-2 ATS Game 13</td>
             </tr>
         </tbody>
     </table>

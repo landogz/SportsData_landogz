@@ -325,6 +325,17 @@
                 <td>48</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">vs Florida St</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right"></td>
+                <td>48</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
@@ -336,10 +347,9 @@
          
             <tr>
                 <td class="first-column">ACC Championship</td>
-                <td class="categories-border-right">12/2</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
+                <td>12/2</td>
+                <td colspan="3">5-2 L7</td>                
+                <td colspan="3">2-6 oU Game 13</td>
             </tr>
         
         </tbody>
