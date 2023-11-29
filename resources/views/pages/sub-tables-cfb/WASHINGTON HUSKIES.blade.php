@@ -332,7 +332,7 @@
                 <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">Pac 12 Championship</td>
+                <td class="first-column">PAC12 Championship</td>
                 <td >12/1</td>
                 <td colspan="3">1-4 L5</td>                
                 <td colspan="3">8-1 ATS Game 13</td>
@@ -409,7 +409,7 @@
 <!--### light-blue-orange-blue-green TABLE SOLID COLOR-->
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
-        <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-2 • FAVS: 4-4 • DOGS: 3-1</h6>
     </div>
 

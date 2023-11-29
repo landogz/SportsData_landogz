@@ -419,7 +419,7 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-red-solid-header">
-        <h6 class="fourteen-px">SEMINOLES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">SEMINOLES Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-1 • FAVS: 3-3 • DOGS: 4-1 </h6>
     </div>
 

@@ -321,7 +321,7 @@
           
           
             <tr>
-                <td class="first-column">PAC12 Championship</td>
+                <td class="first-column">IDLE</td>
                 <td class="categories-border-right">12/2</td>
                 <td colspan="3"></td>                
                 <td colspan="2"></td>

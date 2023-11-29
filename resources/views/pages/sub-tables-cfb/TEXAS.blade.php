@@ -333,12 +333,7 @@
                 <td colspan="3" style="color: white !important;">1-4 L5</td>                
                 <td colspan="3" style="color: white !important;">1-8 oU Game 13</td>
             </tr>
-            <tr>
-                <td class="first-column">TEXAS TECH</td>
-                <td class="categories-border-right"></td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+        
 
         </tbody>
     </table>
@@ -410,7 +405,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">LONGHORNS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">LONGHORNS Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 4-3 • FAVS: 7-3 • DOGS: 1-2</h6>
     </div>
 
