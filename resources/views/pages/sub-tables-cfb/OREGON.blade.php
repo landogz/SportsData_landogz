@@ -407,7 +407,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 5-3 • AWAY: 1-3 • FAVS: 5-4 • DOGS: 0-2</h6>
     </div>
 

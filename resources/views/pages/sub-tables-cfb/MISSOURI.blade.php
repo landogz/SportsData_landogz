@@ -337,7 +337,7 @@
           
        
             <tr>
-                <td class="first-column">Idle</td>
+                <td class="first-column">IDLE</td>
                 <!-- <td class="first-column">SEC Championship </td> -->
                 <td>12/2</td>
                 <td colspan="3"></td>

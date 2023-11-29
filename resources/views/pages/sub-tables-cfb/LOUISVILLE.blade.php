@@ -346,7 +346,7 @@
          
          
             <tr>
-                <td class="first-column">ACC Championship</td>
+                <td class="first-column">  IDLE </td>
                 <td>12/2</td>
                 <td colspan="3">5-2 L7</td>                
                 <td colspan="3">2-6 oU Game 13</td>
@@ -421,7 +421,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-4 • FAVS: 6-4 • DOGS: 1-3 </h6>
     </div>
 

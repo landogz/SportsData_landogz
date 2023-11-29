@@ -408,7 +408,7 @@ padding: 0px 5px !important;
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">ROLL TIDE Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
+        <h6 class="fourteen-px">ROLL TIDE Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
         <h6 class="fourteen-px">HOME: 2-1 • AWAY: 2-6 • FAVS: 4-7 • DOGS: 0-0</h6>
         
     </div>
