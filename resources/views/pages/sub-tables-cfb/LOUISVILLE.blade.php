@@ -435,22 +435,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 Home off ATS Win</h6>
+                <h6>4-0 off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 Home off BB Wins</h6>
+                <h6>5-1 off Loss vs Foe off ATS Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Dogs</h6>
+                <h6>10-4 +500 Away vs Foe off Away</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Ou Favs vs Foe off Away</h6>
+                <h6>1-6 Dogs off Loss vs Foe off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

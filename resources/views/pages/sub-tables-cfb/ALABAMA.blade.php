@@ -423,22 +423,22 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 vs Foe off 1 Loss Exact</h6>
+                <h6>7-0 Su off Away vs Foe off Away</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 vs +500 Foe w/Rvg</h6>
+                <h6>8-2 w/ Rvn off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 vs +500  off Loss</h6>
+                <h6>4-12 +500 vs +500 off ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Ou DD Favs off Ncon</h6>
+                <h6>2-6 oU off Win 7 < Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

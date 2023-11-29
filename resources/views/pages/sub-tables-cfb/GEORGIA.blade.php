@@ -419,22 +419,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 off ATS Win vs Rvng</h6>
-                <h6>( 2-0 )</h6>
+                <h6>19-5 vs Foe off ATS Loss</h6>
+                <h6>( 4-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off DD Win SEC off H</h6>
+                <h6>0-6 off Away Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> 7-2 vs Foe off Away Loss</h6>
+                <h6>3-10 Favs off Win 7 < vs +500</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> 3-12 oU vs Foe off Home</h6>
+                <h6>8-0 Ou off ATS Loss vs Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
