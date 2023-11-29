@@ -201,27 +201,31 @@
             color: white !important;
         }
         
-        .dark-light-green-solid-table {
+        /* .dark-light-green-solid-table {
             grid-area: 2;
-        }
+        } */
+
+        
         .dark-light-green-table{
             grid-area: 3;
         }
-        .purple-yellow-table {
+        
+        .red-yellow-table{
             grid-area: 5;
         }
-        .red-yellow-table{
+        .light-blue-orange-blue-green-table {
             grid-area: 7;
         }
-        .light-blue-orange-blue-green-table {
+        .red-table {
             grid-area: 9;
         }
 
 
-        .red-table {
+
+        .gold-black-table {
             grid-area: 12;
         }
-        .gold-black-table {
+        .purple-yellow-table {
             grid-area: 14;
         }
         .dark-red-light-brown-table{
@@ -235,10 +239,10 @@
         .orange-violet-table-misso{
             grid-area: 21;
         }
-        .orange-violet-table{
+        .red-brown-table{
             grid-area: 23;
         }
-        .red-brown-table{
+        .orange-violet-table{
             grid-area: 25;
         }
         .light-gold-red-table{
@@ -306,20 +310,28 @@
         @include('pages.sub-tables-cfb.MICHIGAN')
         @include('pages.sub-tables-cfb.WASHINGTON HUSKIES')
         @include('pages.sub-tables-cfb.FLORIDA')
+
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb.two-every-division-cfb')
         </div>
+
+
         @include('pages.sub-tables-cfb.OREGON')
         @include('pages.sub-tables-cfb.OHIO-STATE')
         @include('pages.sub-tables-cfb.TEXAS')    
         @include('pages.sub-tables-cfb.ALABAMA')
+
+
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb.three-every-division-cfb')
         </div>
+
         @include('pages.sub-tables-cfb.MISSOURI')
         @include('pages.sub-tables-cfb.PENN-ST')
         @include('pages.sub-tables-cfb.LOUISVILLE')
         @include('pages.sub-tables-cfb.OREGON-ST')
+       
        
 
      
