@@ -323,18 +323,30 @@
                 <td>46</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">vs Iowa</td>
+                <td class="categories-border-right">12/02</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-23</td>
+                <td class="categories-border-right"></td>
+                <td>35</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-         
+            </tr>       
         
             <tr>
                 <td class="first-column">BIG10 Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td >12/2</td>
+                <td style="color: white !important;"></td>
+                <td colspan="2">3-0 L3</td>
+                <td colspan="3">6-1 Ou Game 13</td>
             </tr>
         </tbody>
     </table>

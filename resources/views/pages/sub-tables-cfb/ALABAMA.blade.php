@@ -231,7 +231,7 @@ padding: 0px 5px !important;
                 <td class="categories-border-right" >9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>40-17</td>
-                <td style="text-align: center;">16'</td>
+                <td style="text-align: center;">&nbsp;16'</td>
                 <td class="categories-border-right">AFW</td>
 
                 <td>46</td>
@@ -314,6 +314,16 @@ padding: 0px 5px !important;
 
                 <td>47'</td>
                 <td class="categories-border-right">OVR</td>
+            </tr>            
+            <tr>
+                <td class="first-column">vs Georgia</td>
+                <td class="categories-border-right">12/02</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right"></td>
+                <td>54</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
@@ -322,12 +332,12 @@ padding: 0px 5px !important;
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-          
-         
-       
             <tr>
                 <td class="first-column">SEC Championship</td>
                 <td class="categories-border-right">12/2</td>
+                <td style="color: white !important;"></td>
+                <td colspan="2">1-4 L5 N</td>
+                <td colspan="3">4-0 ATS Game 13</td>
             </tr>
         </tbody>
     </table>

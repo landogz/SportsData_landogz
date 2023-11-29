@@ -326,6 +326,7 @@
                 <td>53'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
@@ -336,25 +337,12 @@
           
        
             <tr>
-                <td class="first-column">SEC Championship </td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">Idle</td>
+                <!-- <td class="first-column">SEC Championship </td> -->
+                <td>12/2</td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
-            <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3"></td>                
-                <td colspan="2"></td>
-            </tr>
-            <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3"></td>
-                
-                <td colspan="2"></td>
-            </tr>
-        
         </tbody>
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">

@@ -309,19 +309,29 @@
                 <td>54</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">vs Oklahoma St</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-14'</td>
+                <td class="categories-border-right"></td>
+                <td>55</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
-                
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
             <tr>
                 <td class="first-column">BIG 12 Championship</td>
                 <td class="categories-border-right">12/2</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
+                <td colspan="3" style="color: white !important;">1-4 L5</td>                
+                <td colspan="3" style="color: white !important;">1-8 oU Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">TEXAS TECH</td>
