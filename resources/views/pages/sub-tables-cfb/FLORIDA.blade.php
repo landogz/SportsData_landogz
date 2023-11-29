@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">FLORIDA ST SEMINOLES</h6>
-            <small class="team_rank">ACC • CFP RANK #5</small>
+            <small class="team_rank">ACC • CFP RANK #4</small>
         </div>
 
         <div>

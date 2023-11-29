@@ -164,7 +164,7 @@
 
         <div>
             <h6 class="team_name">PENN ST NITTANY LIONS</h6>
-            <small class="team_rank">BIG 10 • CFP RANK #11</small>
+            <small class="team_rank">BIG 10 • CFP RANK #10</small>
         </div>
 
         <div>
