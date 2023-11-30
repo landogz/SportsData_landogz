@@ -428,13 +428,13 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 w/ Rvn off Win</h6>
+                <h6>8-2 w/ Rvg off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
                 <h6>4-12 +500 vs +500 off ATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
