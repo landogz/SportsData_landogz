@@ -420,7 +420,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-1 w/Rvg vs +500</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
