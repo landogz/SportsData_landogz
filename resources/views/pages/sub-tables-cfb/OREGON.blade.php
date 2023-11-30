@@ -422,12 +422,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>3-12 Favs off Win 20 > vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-14 vs +500 off ATS Loss ( 1-7 oU )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

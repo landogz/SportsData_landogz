@@ -434,7 +434,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>9-2 off Home vs +500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

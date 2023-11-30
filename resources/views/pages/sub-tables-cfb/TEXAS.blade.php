@@ -435,7 +435,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 oU vs Foe w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
