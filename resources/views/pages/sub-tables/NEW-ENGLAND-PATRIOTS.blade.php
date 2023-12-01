@@ -369,7 +369,7 @@
 <!--### dark-blue-light-red TABLE SOLID COLOR-->
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
-        <h6 class="fourteen-px">PATRIOTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-6 • FAVS: 7-6 • DOGS: 3-3</h6>
     </div>
 
@@ -379,7 +379,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PATRIOTS Q3 TENDENCIES</h6>
+                <h6>PATRIOTS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -389,17 +389,17 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>10-3 vs Foe off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>10-4 Home Games</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>8-4 vs -500 Foe</h6>
-                <h6>( 0-3 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

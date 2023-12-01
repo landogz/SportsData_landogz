@@ -1,6 +1,9 @@
 @extends('layouts.default')
 @section('content')
 <style>
+    .matchup-padding {
+    padding-top: 43px !important;
+}
     .dashed-number { 
         color: #ff6000;
         border: 2px dotted #ff6000;
@@ -170,8 +173,8 @@
 <div class="container">
 <div class="row matchup-padding-row">
     <div class="filter-menu">
-    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 10px;margin: 7px;">
-            <div class="row sport-content-title" style="">
+    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 10px;margin: 7px;margin-bottom: 70px !important;">
+            <div class="row sport-content-title">
                         <div class="col-xl-2 col-lg-6 " style="text-align: left !important;">
                            <div class="part-icon text-center">
                      <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="70">
@@ -308,7 +311,7 @@
             <div class="row justify-content-center mx-0">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 35px !important;
+    margin-bottom: 15px !important;
 ">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
@@ -373,7 +376,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 35px !important;
+    margin-bottom: 15px !important;
 " >
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
@@ -590,7 +593,7 @@
             <div class="row justify-content-center mx-0">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 35px !important;
+    margin-bottom: 15px !important;
 ">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
@@ -655,7 +658,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 35px !important;
+    margin-bottom: 15px !important;
 ">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">

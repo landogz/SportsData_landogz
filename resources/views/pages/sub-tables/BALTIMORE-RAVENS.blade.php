@@ -369,7 +369,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-4 • FAVS: 10-9 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-2 • FAVS: 8-2 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -382,22 +382,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Home off Div</h6>
+                <h6>10-1 vs +500 Foe off Away</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 A vs Foe off BB Losses</h6>
+                <h6>9-2 off Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Foe off Home Loss</h6>
+                <h6>8-2 vs Foe w/ Rvg</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 RF's off DD Win</h6>
+                <h6>7-0 vs Non Div Foe</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

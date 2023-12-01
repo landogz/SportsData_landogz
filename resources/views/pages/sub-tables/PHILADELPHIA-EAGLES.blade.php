@@ -368,7 +368,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">EAGLES Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 6-4 • AWAY: 2-6• FAVS: 5-5 • DOGS: 3-5</h6>
     </div>
 
@@ -378,27 +378,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>EAGLES Q3 TENDENCIES</h6>
+                <h6>EAGLES Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>6-1 Favs vs +500 Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-10 Away Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>5-11 vs Foe off Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-13 oU vs Foe off Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

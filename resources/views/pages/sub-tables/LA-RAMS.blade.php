@@ -368,7 +368,7 @@
 <!--### light-blue-yellow TABLE SOLID COLOR-->
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
-        <h6 class="fourteen-px">LA RAMS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-6 • FAVS: 6-7 • DOGS: 2-4</h6>
     </div>
 
@@ -378,12 +378,12 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LA RAMS Q3 TENDENCIES</h6>
+                <h6>LA RAMS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>8-17 Away vs Foe w/ rvg</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,12 +393,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-10 HF's vs Div Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-10 oU Away w/ rvg vs -500</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

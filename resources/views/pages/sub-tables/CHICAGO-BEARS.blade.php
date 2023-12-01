@@ -371,7 +371,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 4-7 • FAVS: 1-7 • DOGS: 5-8</h6>
+        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 3-5 • FAVS: 2-2 • DOGS: 5-9</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -384,22 +384,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 off DD Loss vs Foe off Win</h6>
+                <h6>3-13 off Ndiv Loss ( 1-7 DD )</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 off Su Dog Win w/ rvg</h6>
+                <h6>1-7 vs Foe off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-20 vs Foe off Loss w/ rvg</h6>
+                <h6>1-6 aft allow 35 > Pts</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 Away vs Div Foes</h6>
+                <h6>4-16 vs Foe off Fav Loss ( 1-10 A )</h6>
                 <h6>( 2-0 )</h6>
             </div>
         </div>

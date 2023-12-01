@@ -373,7 +373,7 @@
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6 class="fourteen-px">TEXANS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">TEXANS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 2-8 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 6-9</h6>
     </div>
 
@@ -383,12 +383,12 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TEXANS Q3 TENDENCIES</h6>
+                <h6>TEXANS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>10-2 -500 sv Foe off H Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -403,7 +403,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-13 oU Dogs</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
