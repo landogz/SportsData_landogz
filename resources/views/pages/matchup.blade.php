@@ -170,38 +170,22 @@
 <div class="container">
 <div class="row matchup-padding-row">
     <div class="filter-menu">
-    <div class="row select-row-padding">
-        <div class="col-xl-4 col-lg-4 col-md-4">
-            <div class="form-group">
-                <div class="form-control select-rolan">
-                        <p style="padding-top:13px;"><a href="#">TODAY</a> | <a href="#">TOMMOROW</a></p>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-4 col-lg-4 col-md-4">
-            <div class="form-group">
-                <div class="form-control select-rolan">
-                        <p style="padding-top:13px;" class="">CHOOSE SPORTS</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-4 col-lg-4 col-md-4">
-            <div class="form-group">
-                <select class="form-control select-rolan">
-                    <option>CHOOSE LEAGUE</option>
-                    <option>All Leagues</option>
-                    <option>Football</option>
-                    <option>NFL, NCAAF, CFL, USFL</option>
-                    <option>Basketball</option>
-                    <option>NBA, NCAAB, WNBA</option>
-                    <option>Baseball, MLB</option>
-                    <option>Hockey, NHL</option>
-                    <option>Fifa</option>
-                    <option>EPL, Champions, La Liga, MLS, Primera (MX)</option>
-                </select>
-            </div>
-        </div>
-    </div>
+    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 10px;margin: 7px;">
+            <div class="row sport-content-title" style="">
+                        <div class="col-xl-2 col-lg-6 " style="text-align: left !important;">
+                           <div class="part-icon text-center">
+                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="70">
+                  </div>
+                        </div>
+                        <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
+                           <h3>NBA Matchups</h3>
+                        </div><div class="col-xl-3 col-lg-6 d-flex" id="spor" style="align-items: center;justify-content: center; ">
+                        <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
+                           <a href="#">SATURDAY </a> | <a href="#">DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           </span>
+                        </div>
+                     </div>
+         </h4>
     <!-- <div class="row">
         <div class="col-xl-4 col-lg-4 col-md-4">
             <div class="bet-btn bet-btn-base text-uppercase m-3">
@@ -324,7 +308,7 @@
             <div class="row justify-content-center mx-0">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 63px !important;
+    margin-bottom: 35px !important;
 ">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
@@ -389,7 +373,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 63px !important;
+    margin-bottom: 35px !important;
 " >
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
@@ -606,7 +590,7 @@
             <div class="row justify-content-center mx-0">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 63px !important;
+    margin-bottom: 35px !important;
 ">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
@@ -671,7 +655,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
     margin-top: 43px !important;
-    margin-bottom: 63px !important;
+    margin-bottom: 35px !important;
 ">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
