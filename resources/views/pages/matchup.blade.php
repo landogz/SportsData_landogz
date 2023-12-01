@@ -322,7 +322,10 @@
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
+    margin-top: 43px !important;
+    margin-bottom: 63px !important;
+">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
@@ -384,7 +387,10 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
+    margin-top: 43px !important;
+    margin-bottom: 63px !important;
+" >
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-end">
@@ -598,7 +604,10 @@
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
+    margin-top: 43px !important;
+    margin-bottom: 63px !important;
+">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
@@ -660,7 +669,10 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
+    margin-top: 43px !important;
+    margin-bottom: 63px !important;
+">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-end">
