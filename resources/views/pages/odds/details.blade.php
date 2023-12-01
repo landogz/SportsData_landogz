@@ -56,7 +56,7 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td>
-                                       <span class="team-name" style="font-size:15 px; font-weight:600;">
+                                       <span class="team-name" style="font-size:13px; font-weight:600;">
                                           <strong>{{ $odd_team_data->rot }}</strong> 
                                        </span>
                                     </td>
