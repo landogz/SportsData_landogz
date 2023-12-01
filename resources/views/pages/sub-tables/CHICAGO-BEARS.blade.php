@@ -370,7 +370,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 1-6 • AWAY: 3-5 • FAVS: 2-2 • DOGS: 5-9</h6>
     </div>
 

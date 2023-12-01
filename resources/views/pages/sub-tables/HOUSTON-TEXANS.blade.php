@@ -373,7 +373,7 @@
 <!--### pure-dark-purple-with-crimson-red TABLE SOLID COLOR-->
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6 class="fourteen-px">TEXANS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">TEXANS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 2-8 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 6-9</h6>
     </div>
 

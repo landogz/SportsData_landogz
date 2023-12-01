@@ -369,7 +369,7 @@
 <!--### green-yellow TABLE SOLID COLOR-->
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
-        <h6 class="fourteen-px">PACKERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">PACKERS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 7-2 • AWAY: 3-7 • FAVS: 5-5 • DOGS: 5-4</h6>
     </div>
 

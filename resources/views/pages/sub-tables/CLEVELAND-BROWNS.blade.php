@@ -369,7 +369,7 @@
 <!--### pure-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BROWNS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">BROWNS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 4-7 • FAVS: 5-3 • DOGS: 4-5</h6>
     </div>
 

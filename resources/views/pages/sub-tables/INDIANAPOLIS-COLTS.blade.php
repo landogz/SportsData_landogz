@@ -370,7 +370,7 @@
 <!--### pure-slight-blue-with-slight-grey TABLE SOLID COLOR-->
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
-        <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 5-6 • AWAY: 7-1 • FAVS: 7-4 • DOGS: 4-3</h6>
     </div>
 
