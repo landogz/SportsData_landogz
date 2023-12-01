@@ -5556,7 +5556,7 @@ input:checked + .slider:before {
 #odds-details {
     display: table-cell;
     height: 60vh;
-    width: 50vw;
+    width: 100vw;
     text-align: center;
     vertical-align: middle;
 }

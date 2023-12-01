@@ -62,7 +62,7 @@
                                     </td>
                                     <td>
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;">
-                                       <span class="score-number" style="font-size:16px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number" style="font-size:14px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
