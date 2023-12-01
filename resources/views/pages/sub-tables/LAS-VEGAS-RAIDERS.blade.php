@@ -372,7 +372,7 @@
 <!--### blue-light-gray-with-darker TABLE SOLID COLOR-->
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
-        <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-5 • FAVS: 1-5 • DOGS: 7-5</h6>
     </div>
 

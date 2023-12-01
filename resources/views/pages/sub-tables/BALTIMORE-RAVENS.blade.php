@@ -368,7 +368,7 @@
 <!--### light-brown-light-purple TABLE SOLID COLOR-->
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
-        <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-2 • FAVS: 8-2 • DOGS: 5-2</h6>
     </div>
 

@@ -368,7 +368,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-2 • FAVS: 7-2 • DOGS: 3-4</h6>
     </div>
 

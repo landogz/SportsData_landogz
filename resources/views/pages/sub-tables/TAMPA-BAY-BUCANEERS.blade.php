@@ -366,7 +366,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-3 • FAVS: 7-6 • DOGS: 3-2</h6>
     </div>
 

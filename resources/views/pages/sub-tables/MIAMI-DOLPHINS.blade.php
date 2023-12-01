@@ -369,7 +369,7 @@
 <!--### light-blue-orange-blue-green TABLE SOLID COLOR-->
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
-        <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 7-2 • AWAY: 4-5 • FAVS: 8-3 • DOGS: 4-4</h6>
     </div>
 

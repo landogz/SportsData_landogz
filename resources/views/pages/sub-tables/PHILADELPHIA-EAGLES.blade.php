@@ -368,7 +368,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 9-12 2019</h6>
         <h6 class="fourteen-px">HOME: 6-4 • AWAY: 2-6• FAVS: 5-5 • DOGS: 3-5</h6>
     </div>
 
