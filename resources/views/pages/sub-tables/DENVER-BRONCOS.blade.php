@@ -370,7 +370,7 @@
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-5 • FAVS: 1-3 • DOGS: 9-6</h6>
     </div>
 
@@ -380,7 +380,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BRONCOS Q3 TENDENCIES</h6>
+                <h6>BRONCOS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -390,17 +390,17 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-9 vs Foe off Home</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-12 oU vs Foe off Fav Role</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>6-22 oU Dogs vs +500</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

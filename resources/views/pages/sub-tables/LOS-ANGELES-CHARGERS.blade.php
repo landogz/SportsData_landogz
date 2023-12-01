@@ -372,7 +372,7 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">CHARGERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 2-6 • AWAY: 1-8 • FAVS: 0-9 • DOGS: 4-6</h6>
     </div>
 
@@ -382,27 +382,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CHARGERS Q3 TENDENCIES</h6>
+                <h6>CHARGERS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-15 vs -500 Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-15 off BB Losses</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-16 Home w/ revenge</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>5-22 Home ( 3-14 HF's )</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

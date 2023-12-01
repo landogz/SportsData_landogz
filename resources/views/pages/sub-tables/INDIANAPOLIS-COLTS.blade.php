@@ -370,7 +370,7 @@
 <!--### pure-slight-blue-with-slight-grey TABLE SOLID COLOR-->
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
-        <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 2019</h6>
+        <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-6 • AWAY: 7-1 • FAVS: 7-4 • DOGS: 4-3</h6>
     </div>
 
@@ -380,22 +380,22 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COLTS Q3 TENDENCIES</h6>
+                <h6>COLTS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>14-3 Away vs -500</h6>
-                <h6>( 2-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>11-3 Away off Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>12-2 w/ rvg vs -500 Foe</h6>
-                <h6>( 2-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
