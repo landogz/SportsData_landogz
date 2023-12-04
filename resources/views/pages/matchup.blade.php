@@ -151,6 +151,16 @@
         .last-nba-font-size { 
             font-size: 13px;
         }
+        .sports-data-header h2 {
+            font-size: 20px !important;
+        }
+
+        .spor{
+            justify-content: center !important;
+        }
+        .part-icon{
+            text-align:center !important;
+        }
     }
     @media only screen and (max-width: 767px) {
         .row.matchup-padding-row {
@@ -166,29 +176,50 @@
             flex-wrap: wrap !important;
             align-items: center !important;
         } */
+
+      
     }
+    .sports-data-header {
+    background-image: url(/img/helmets/matchup.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 0;
+}
+.sports-data-header h2 {
+    color: white;
+    text-align: center;
+    padding-top: 0px;
+    font-size: 40px;
+    margin:10px 0px;
+}
 </style>
 
 <div class="matchup-padding">
 <div class="container">
 <div class="row matchup-padding-row">
     <div class="filter-menu">
-    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 10px;margin: 7px;margin-bottom: 70px !important;">
+    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 5px 10px;margin: 7px;">
             <div class="row sport-content-title">
-                        <div class="col-xl-2 col-lg-6 " style="text-align: left !important;">
-                           <div class="part-icon text-center">
-                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="70">
+                        <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
+                           <div class="part-icon">
+                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="30">
                   </div>
                         </div>
                         <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
-                           <h3>NBA Matchups</h3>
-                        </div><div class="col-xl-3 col-lg-6 d-flex" id="spor" style="align-items: center;justify-content: center; ">
+                           
+                        </div><div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
                         <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
-                           <a href="#">SATURDAY </a> | <a href="#">DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
                            </span>
                         </div>
                      </div>
          </h4>
+         <div class="sports-data-division-wrapper" id="overtime">
+            <div class="sports-data-header">
+                <h2>NBA MATCHUPS</h2>
+            </div>
+        </div>
     <!-- <div class="row">
         <div class="col-xl-4 col-lg-4 col-md-4">
             <div class="bet-btn bet-btn-base text-uppercase m-3">
@@ -309,10 +340,7 @@
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
-    margin-top: 43px !important;
-    margin-bottom: 15px !important;
-">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="margin-top: 43px !important;margin-bottom: 15px !important;">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
