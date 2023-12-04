@@ -151,6 +151,12 @@
         .last-nba-font-size { 
             font-size: 13px;
         }
+
+        .sports-data-header {
+        padding: 1.5rem 0 !important;
+}
+
+
         .sports-data-header h2 {
             font-size: 20px !important;
         }
@@ -160,6 +166,30 @@
         }
         .part-icon{
             text-align:center !important;
+            margin-bottom: 12px;
+        }
+        .lines h5{
+            font-size: 15px;
+        }
+
+        .lines h6{
+            font-size: 13px;
+        }
+        .lines{
+            padding: 0px 10px;
+        }
+        .nbalogo-custom{
+            width:50px;
+        }
+        .sched h5{
+            font-size: 18px;
+        }
+        .btn {
+            font-size: 11px;
+            padding: 6px 13px;
+        }
+        .teams h5{
+            font-size: 15px;
         }
     }
     @media only screen and (max-width: 767px) {
@@ -176,7 +206,49 @@
             flex-wrap: wrap !important;
             align-items: center !important;
         } */
+        .sports-data-header {
+        padding: 1.5rem 0 !important;
+}
 
+
+        .sports-data-header h2 {
+            font-size: 20px !important;
+        }
+
+        .spor{
+            justify-content: center !important;
+        }
+        .part-icon{
+            text-align:center !important;
+            margin-bottom: 12px;
+        }
+        .lines h5{
+            font-size: 15px;
+        }
+
+        .lines h6{
+            font-size: 13px;
+        }
+        .lines{
+            padding: 0px 10px;
+        }
+        .nbalogo-custom{
+            width:50px;
+        }
+        .p-3 {
+            padding: 10px !important;
+        }
+
+        .sched h5{
+            font-size: 18px;
+        }
+        .btn {
+            font-size: 11px;
+            padding: 6px 13px;
+        }
+        .teams h5{
+            font-size: 15px;
+        }
       
     }
     .sports-data-header {
@@ -199,11 +271,11 @@
 <div class="container">
 <div class="row matchup-padding-row">
     <div class="filter-menu">
-    <h4 class="title text-center" style="background: white;border: 1px solid;padding: 5px 10px;margin: 7px;">
+    <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;">
             <div class="row sport-content-title">
                         <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
                            <div class="part-icon">
-                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="30">
+                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
                   </div>
                         </div>
                         <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
@@ -268,12 +340,12 @@
         <div class="col-12 col-sm-12 col-md-12 col-lg-6">
             <div class="card p-3">
                 <div class="d-flex justify-content-between">
-                    <div class="">
+                    <div class="teams">
                         <h5 class="text-center mb-3"><strong>503</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/795.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
-                    <div class="">
+                    <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
@@ -281,7 +353,7 @@
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                     </div>
-                     <div class=" text-center">
+                     <div class="sched text-center">
                      <h5 class="d-block mt-2">Friday 11/25</h5>
                     <h5 class="d-block mt-2 mb-3">8:30 PM EST</h5>
                         <div class="d-flex justify-content-center text-center mt-3">
@@ -323,7 +395,7 @@
                         <span class="text-uppercase d-block last-nba-font-size mt-2"><b>Last Mtg: 04/26/23</b></span>
                         <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span> -->
                     </div>
-                    <div class="">
+                    <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
@@ -331,9 +403,9 @@
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                     </div>
-                    <div class="">
+                    <div class="teams">
                         <h5 class="text-center mb-3"><strong>504</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>-14.5</strong></h5>
                     </div>
                 </div>
@@ -402,10 +474,7 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
-    margin-top: 43px !important;
-    margin-bottom: 15px !important;
-" >
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="margin-top: 43px !important;margin-bottom: 15px !important;" >
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-end">
@@ -530,15 +599,11 @@
             </div>
 
             <div class="d-flex justify-content-center mb-5">
-                <div class="mx-3">
-                    <button class="btn card">Apply Filters</button>
-                </div>
                 <div class="d-flex">
+                    <button class="btn card">Apply Filters</button>
                     <button class="btn card border-red">YTD</button>
                     <button class="btn card">1st H</button>
                     <button class="btn card">Series</button>
-                </div>
-                <div class="mx-3">
                     <button class="btn card">Clear</button>
                 </div>
             </div>
@@ -547,12 +612,12 @@
         <div class="col-12 col-sm-12 col-md-12 col-lg-6">
             <div class="card p-3">
                 <div class="d-flex justify-content-between">
-                    <div class="">
+                    <div class="teams">
                         <h5 class="text-center mb-3"><strong>503</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/795.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
-                    <div class="">
+                    <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
@@ -560,7 +625,7 @@
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                     </div>
-                     <div class=" text-center">
+                     <div class="sched text-center">
                      <h5 class="d-block mt-2">Friday 11/25</h5>
                     <h5 class="d-block mt-2 mb-3">8:30 PM EST</h5>
                         <div class="d-flex justify-content-center text-center mt-3">
@@ -602,7 +667,7 @@
                         <span class="text-uppercase d-block last-nba-font-size mt-2"><b>Last Mtg: 04/26/23</b></span>
                         <span class="text-uppercase d-block last-nba-font-size"><b>MEM 116 vs LAL 99 MEM -4.5 || Und 223</b></span> -->
                     </div>
-                    <div class="">
+                    <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
@@ -610,19 +675,16 @@
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
                         <h6 class="text-center"><strong>99.99</strong></h6>
                     </div>
-                    <div class="">
+                    <div class="teams">
                         <h5 class="text-center mb-3"><strong>504</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="100" height="100" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>-14.5</strong></h5>
                     </div>
                 </div>
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
-    margin-top: 43px !important;
-    margin-bottom: 15px !important;
-">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="margin-top: 43px !important;margin-bottom: 15px !important;">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
@@ -684,10 +746,7 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="
-    margin-top: 43px !important;
-    margin-bottom: 15px !important;
-">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1"style="margin-top: 43px !important;margin-bottom: 15px !important;">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-end">
@@ -812,15 +871,11 @@
             </div>
 
             <div class="d-flex justify-content-center mb-5">
-                <div class="mx-3">
-                    <button class="btn card">Apply Filters</button>
-                </div>
                 <div class="d-flex">
+                    <button class="btn card">Apply Filters</button>
                     <button class="btn card border-red">YTD</button>
                     <button class="btn card">1st H</button>
                     <button class="btn card">Series</button>
-                </div>
-                <div class="mx-3">
                     <button class="btn card">Clear</button>
                 </div>
             </div>
