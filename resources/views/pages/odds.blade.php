@@ -2,9 +2,10 @@
 @section('content')
 <!-- betting begin -->
 <style>
-/* .container {
+.container {
     max-width: 1300px;
 }
+/* 
 #odds-details {
     width: 55vw;
 } */
