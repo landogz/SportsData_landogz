@@ -77,7 +77,7 @@
                                        </span>
                                     </td>
                                     <td>
-                                       <span class="score-number" >
+                                       <span class="score-number" style="font-size:13px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->ats :  '22%' }}
                                        </span>
                                     </td>
