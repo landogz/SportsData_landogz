@@ -67,12 +67,12 @@
                                        </span>
                                     </td>
                                     <td>
-                                       <span class="score-number" style="font-size:16px; font-weight:600;">
+                                       <span class="score-number" style="font-size:13px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  '42%' }}
                                        </span>
                                     </td>
                                     <td>
-                                       <span class="score-number" style="font-size:16px; font-weight:600;">
+                                       <span class="score-number" style="font-size:13px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->final_score :  '13%' }}
                                        </span>
                                     </td>
