@@ -313,6 +313,16 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@&nbsp;Kansas City</td>
+                <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -323,13 +333,7 @@
         
        
        
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">Kansas City</td>
                 <td>12/10</td>
@@ -368,7 +372,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">BILLS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-2 • FAVS: 7-2 • DOGS: 3-4</h6>
     </div>
 
@@ -378,12 +382,12 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BILLS Q3 TENDENCIES</h6>
+                <h6>BILLS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>10-2 off Non Div</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,7 +397,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-1 vs -500 off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

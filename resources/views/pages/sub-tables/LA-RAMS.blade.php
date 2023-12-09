@@ -307,11 +307,21 @@
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-19</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>39</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Baltimore</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
@@ -323,13 +333,7 @@
             </tr>
 
         
-            <tr>
-                <td class="first-column">CLEVELAND</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">6-0 ATS Game 12</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td>12/10</td>
@@ -368,8 +372,8 @@
 <!--### light-blue-yellow TABLE SOLID COLOR-->
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
-        <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-6 • FAVS: 6-7 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 4-5 • FAVS: 6-4 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -382,22 +386,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-17 Away vs Foe w/ rvg</h6>
+                <h6>9-2 vs Division Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 off Win vs Foe off $ Win</h6>
+                <h6>8-2 Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 HF's vs Div Foes</h6>
+                <h6>1-8 +500 vs NDiv off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU Away w/ rvg vs -500</h6>
+                <h6>2-11 oU Away -500 vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -413,11 +417,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-20</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-17</h6>
+                <h6>15-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -451,7 +455,7 @@
         <div class="">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -514,7 +518,7 @@
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-15</h6>
+                    <h6>15-15</h6>
                 </div>
             </div>
         </div>

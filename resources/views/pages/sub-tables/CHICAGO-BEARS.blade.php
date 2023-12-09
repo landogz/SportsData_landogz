@@ -313,6 +313,16 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">DETROIT •</td>
+                <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -324,13 +334,7 @@
          
             
       
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
-            </tr>
+         
             <tr>
                 <td class="first-column">DETROIT •</td>
                 <td>12/10</td>
@@ -370,7 +374,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">BEARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 1-6 • AWAY: 3-5 • FAVS: 2-2 • DOGS: 5-9</h6>
     </div>
 
@@ -380,12 +384,12 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BEARS Q3 TENDENCIES</h6>
+                <h6>BEARS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-13 off Ndiv Loss ( 1-7 DD )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -395,12 +399,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-6 aft allow 35 > Pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-16 vs Foe off Fav Loss ( 1-10 A )</h6>
-                <h6>( 2-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

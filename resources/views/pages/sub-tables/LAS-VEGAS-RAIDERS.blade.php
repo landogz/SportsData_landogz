@@ -315,6 +315,16 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">MINNESOTA</td>
+                <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -326,12 +336,7 @@
         
            
            
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+          
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td>12/10</td>
@@ -372,7 +377,7 @@
 <!--### blue-light-gray-with-darker TABLE SOLID COLOR-->
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
-        <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">RAIDERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-5 • FAVS: 1-5 • DOGS: 7-5</h6>
     </div>
 
@@ -382,7 +387,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>RAIDERS Q3 TENDENCIES</h6>
+                <h6>RAIDERS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -392,17 +397,17 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-18 -500 off ATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-11 A vs Foe off BB Wins</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-9 -500 off Su Dog Win</h6>
-                <h6>( 3-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

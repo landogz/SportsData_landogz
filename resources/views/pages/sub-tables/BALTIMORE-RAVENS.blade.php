@@ -313,6 +313,16 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -322,12 +332,7 @@
           
           
          
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 ATS Game 13</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td>12/10</td>
@@ -368,7 +373,7 @@
 <!--### light-brown-light-purple TABLE SOLID COLOR-->
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
-        <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
         <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-2 • FAVS: 8-2 • DOGS: 5-2</h6>
     </div>
 
@@ -378,27 +383,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>RAVENS Q3 TENDENCIES</h6>
+                <h6>RAVENS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>10-1 vs +500 Foe off Away</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>9-2 off Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>8-2 vs Foe w/ Rvg</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>7-0 vs Non Div Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

@@ -306,11 +306,21 @@
             <tr>
                 <td class="first-column">@Pittsburgh</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-10</td>
+                <td style="text-align: center;">&nbsp;6'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
@@ -324,13 +334,7 @@
           
            
          
-            <tr>
-                <td class="first-column">@Pittsburgh</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">1-4 ATS Game 13</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td>12/10</td>
@@ -370,7 +374,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-5 • FAVS: 2-5 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-5 • FAVS: 2-5 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -388,8 +392,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 A vs Foe off SuATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-1 A vs Foe off SuATS Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -398,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Ou -500 vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-3 Ou -500 vs Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -433,7 +437,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-16</h6>
+                <h6>24-16</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -441,7 +445,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>19-12</h6>
+                <h6>20-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -460,7 +464,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-11</h6>
+                <h6>17-11</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -507,7 +511,7 @@
             <div class="">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>18-9</h6>
+                    <h6>19-9</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -515,7 +519,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-9</h6>
+                    <h6>17-9</h6>
                 </div>
             </div>
         </div>

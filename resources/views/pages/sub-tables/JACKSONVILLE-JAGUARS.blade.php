@@ -307,11 +307,21 @@
             <tr>
                 <td class="first-column">CINCINNATI M</td>
                 <td class="categories-border-right">12/4</td>
+                <td class="categories-border-right" style="text-align: center !important;">L&nbsp;OT</td>
+                <td>31-34</td>
+                <td style="text-align: center;">-9</td>
+                <td class="categories-border-right">HFL</td>
+                <td>38'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Cleveland</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-8'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>38</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-jaguars">
@@ -324,13 +334,7 @@
 
           
         
-         
-            <tr>
-                <td class="first-column">CINCINNATI M</td>
-                <td>12/4</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="3">1-5 oU Game 12</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Cleveland</td>
                 <td>12/10</td>
@@ -371,8 +375,8 @@
 <!--### golden-with-blue-green-black TABLE SOLID COLOR-->
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
-        <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-6 • FAVS: 1-2 • DOGS: 6-10</h6>
+        <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-5 • FAVS: 1-2 • DOGS: 7-8</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -385,22 +389,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 +500 off Dog Role</h6>
+                <h6>8-1 Favs off Non Div vs -500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 Home w/ rvg</h6>
+                <h6>2-12 vs Foe off Fav Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 Dogs vs Foe off Loss</h6>
+                <h6>2-9 RD's vs -500 Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 Favs off DD Win</h6>
+                <h6>0-9 Away vs Foe off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -416,11 +420,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-21</h6>
+                <h6>15-22</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-7</h6>
+                <h6>3-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -428,7 +432,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -454,7 +458,7 @@
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-16</h6>
+                <h6>10-17</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -517,7 +521,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-14</h6>
+                    <h6>11-15</h6>
                 </div>
             </div>
         </div>

@@ -307,11 +307,21 @@
             <tr>
                 <td class="first-column">INDIANAPOLIS •</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L&nbsp;OT</td>
+                <td>28-31</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">HDL</td>
+                <td>42</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Miami M</td>
+                <td class="categories-border-right">12/11</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -325,12 +335,7 @@
          
            
             
-            <tr>
-                <td class="first-column">INDIANAPOLIS •</td>
-                <td>12/3</td>
-                <td colspan="3">^5-0 L5</td>
-                <td colspan="3">8-1 oU Game 12</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Miami M</td>
                 <td>12/11</td>
@@ -371,8 +376,8 @@
 <!--### crimson-dark-bluey TABLE SOLID COLOR-->
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
-        <h6 class="fourteen-px">TITANS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-5 • FAVS: 4-3 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">TITANS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-4 • FAVS: 6-5 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -385,22 +390,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 vs Foe off Away Win</h6>
+                <h6>6-1 Favs vs Foe off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 Dogs off Home Game</h6>
+                <h6>1-7 off Non Div & BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs Foe off DD Loss</h6>
+                <h6>2-11 -500 Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Ou H vs Foe off ATS Loss</h6>
+                <h6>6-16 vs Foe off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -416,7 +421,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-18</h6>
+                <h6>20-19</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -424,11 +429,11 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-4</h6>
+                <h6>9-5</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -458,7 +463,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-5</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -483,7 +488,7 @@
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-0</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
