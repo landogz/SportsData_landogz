@@ -306,11 +306,21 @@
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td class="categories-border-right">11/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>15-45</td>
+                <td style="text-align: center;">&nbsp;8</td>
+                <td class="categories-border-right">HDL</td>
+                <td>49</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
@@ -324,12 +334,7 @@
           
            
           
-            <tr>
-                <td class="first-column">MIAMI</td>
-                <td>11/30</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 oU Game 13</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td colspan="7">12/10</td>
@@ -367,7 +372,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q4 • ATS RESULTS GAMES 13-17  2019</h6>
-        <h6 class="fourteen-px">HOME:  3-6  • AWAY:  2-4  • FAVS:  1-3  • DOGS:  5-7</h6>
+        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  2-4  • FAVS:  1-3  • DOGS:  5-8</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -411,7 +416,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-22</h6>
+                <h6>14-23</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -419,7 +424,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-13</h6>
+                <h6>10-14</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -449,7 +454,7 @@
         <div class="">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -512,7 +517,7 @@
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>7-16</h6>
+                    <h6>7-17</h6>
                 </div>
             </div>
         </div>

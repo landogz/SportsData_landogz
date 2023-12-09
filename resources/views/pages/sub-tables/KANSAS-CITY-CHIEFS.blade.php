@@ -305,11 +305,21 @@
             <tr>
                 <td class="first-column">@Green Bay</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-27</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">RFL</td>
+                <td>44</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">BUFFALO</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -321,12 +331,7 @@
             </tr>
          
         
-            <tr>
-                <td class="first-column">@Green Bay</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                <td colspan="3">0-4 oU Game 12</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">BUFFALO</td>
                 <td>12/10</td>
@@ -367,8 +372,8 @@
 <!--### crimson-yellow-crimson-red TABLE SOLID COLOR-->
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
-        <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 2-5 • FAVS: 9-9 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-5 • FAVS: 8-7 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -381,22 +386,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-6 off SuATS Win vs +500</h6>
+                <h6>7-0 vs Division off DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 off DD Win vs +500</h6>
+                <h6>7-2 HF's off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-17 Home off Loss</h6>
+                <h6>4-15 vs Foe off Div w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-20 oU vs Non Div off Win</h6>
+                <h6>12-3 Ou RF's</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -431,11 +436,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-19</h6>
+                <h6>18-20</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>16-18</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -462,7 +467,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-5</h6>
+                <h6>6-6</h6>
             </div>
         </div>
     </div>
@@ -513,7 +518,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>18-8</h6>
+                    <h6>18-9</h6>
                 </div>
             </div>
         </div>

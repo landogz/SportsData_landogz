@@ -306,11 +306,31 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-24</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NEW ENGLAND T</td>
+                <td class="categories-border-right">12/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>18-21</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>30'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Indianapolis S</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-pitts">
@@ -323,19 +343,8 @@
          
         
          
-            <tr>
-                <td class="first-column">ARIZONA</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                <td colspan="3">0-4 oU Game 12</td>
-            </tr>
-            <tr>
-                <td class="first-column">NEW ENGLAND T</td>
-                <td>12/7</td>
-                <td colspan="3">1-4-3 L8</td>
-                
-                <td colspan="3">1-5 ATS Game 13</td>
-            </tr>
+       
+      
             <tr>
                 <td class="first-column">@Indianapolis S</td>
                 <td>12/16</td>
@@ -369,8 +378,8 @@
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6 class="fourteen-px">STEELERS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-3 • FAVS: 6-3 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">STEELERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 5-6 • FAVS: 4-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -383,22 +392,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Win-Loss -500</h6>
+                <h6>10-0 Dogs vs Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 off DD Loss</h6>
+                <h6>9-2 Home off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-17 +500 vs -500 Non Div</h6>
+                <h6>9-2 off H vs NDiv off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 oU vs -500</h6>
+                <h6>1-7 oU vs Foe off HD Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -414,11 +423,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-17</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-14</h6>
+                <h6>12-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -426,7 +435,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-11</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -452,11 +461,11 @@
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -515,7 +524,7 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-8</h6>
+                    <h6>14-9</h6>
                 </div>
             </div>
         </div>

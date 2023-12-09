@@ -307,11 +307,21 @@
             <tr>
                 <td class="first-column">@Houston</td>
                 <td class="categories-border-right">12/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-22</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDL</td>
+                <td>47</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA CHARGERS •</td>
+                <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
@@ -324,12 +334,7 @@
            
            
        
-            <tr>
-                <td class="first-column">@Houston</td>
-                <td>12/3</td>
-                <td colspan="3"></td>
-                <td colspan="3">13-2 ATS Game 12</td>
-            </tr>
+      
             <tr>
                 <td class="first-column">@LA CHARGERS •</td>
                 <td>12/10</td>
@@ -370,8 +375,8 @@
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 9-12 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-5 • FAVS: 1-3 • DOGS: 9-6</h6>
+        <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-5 • FAVS: 3-5 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -384,22 +389,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 HD's ( 6-18 HF's )</h6>
+                <h6>8-1 off Div Loss vs Non Div</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 vs Foe off Home</h6>
+                <h6>1-12 off Win vs Foe off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 oU vs Foe off Fav Role</h6>
+                <h6>3-21 off Non Div vs Foe off A</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-22 oU Dogs vs +500</h6>
+                <h6>8-1 Ou RD's off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -434,7 +439,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-19</h6>
+                <h6>16-20</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -442,11 +447,11 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-4</h6>
+                <h6>12-5</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -461,7 +466,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-12</h6>
+                <h6>10-13</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -508,7 +513,7 @@
             <div class="">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-16</h6>
+                    <h6>9-17</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
