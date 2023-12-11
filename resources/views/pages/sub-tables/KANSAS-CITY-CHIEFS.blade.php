@@ -315,11 +315,21 @@
             <tr>
                 <td class="first-column">BUFFALO</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">HFL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New England M</td>
+                <td class="categories-border-right">12/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-1</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -329,16 +339,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-         
-        
        
-            <tr>
-                <td class="first-column">BUFFALO</td>
-                <td>12/10</td>
-                <td colspan="3">4-1 L5</td>
-                
-                <td colspan="3">4-1 Ou Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">@New England M</td>
                 <td>12/18</td>
@@ -373,7 +374,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-5 • FAVS: 8-7 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-5 • FAVS: 8-8 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -391,8 +392,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 HF's off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 HF's off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -417,11 +418,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-24</h6>
+                <h6>23-25</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>23-20</h6>
+                <h6>23-21</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -429,7 +430,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-16</h6>
+                <h6>19-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

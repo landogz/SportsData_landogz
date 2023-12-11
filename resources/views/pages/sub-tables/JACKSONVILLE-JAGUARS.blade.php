@@ -317,11 +317,22 @@
             <tr>
                 <td class="first-column">@Cleveland</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>27-31</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+
+            <tr>
+                <td class="first-column">BALTIMORE</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>33'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-jaguars">
@@ -332,16 +343,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-          
-        
-        
-            <tr>
-                <td class="first-column">@Cleveland</td>
-                <td>12/10</td>
-                <td colspan="3">4-0 L4</td>
-                
-                <td colspan="3">1-4 ATS Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">BALTIMORE</td>
                 <td>12/17</td>
@@ -376,7 +377,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-5 • FAVS: 1-2 • DOGS: 7-8</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-6 • FAVS: 1-2 • DOGS: 7-9</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -439,7 +440,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-19</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -447,11 +448,11 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-18</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-12</h6>
+                <h6>17-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +467,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-8</h6>
+                <h6>16-9</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

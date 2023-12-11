@@ -316,13 +316,25 @@
             <tr>
                 <td class="first-column">@Dallas •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-33</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>52'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Seattle</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>51'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
             <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -330,16 +342,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
-          
        
-            <tr>
-                <td class="first-column">@Dallas •</td>
-                <td>12/10</td>
-                <td colspan="3">^1-4 L5 /3-7 A</td>
-                
-                <td colspan="3">6-1 Ou Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td>12/17</td>
@@ -375,7 +378,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-5• FAVS: 5-6 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-6 • FAVS: 5-6 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -388,23 +391,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 off Non Div SuATS Loss</h6>
+                <h6>2-11 off Non Div SuATS Loss</h6>
+                <h6>( 0-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-12 off NDiv vs Div ( 1-7 H )</h6>
+                <h6>( 0-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>12-2 Ou Away vs Foe off NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 off NDiv vs Div ( 1-7 H )</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>12-1 Ou Away vs Foe off NDiv</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou Away vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 Ou Away vs Foe off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -501,7 +504,7 @@
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>0-3</h6>
+                    <h6>0-4</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

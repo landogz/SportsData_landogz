@@ -318,11 +318,21 @@
             <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-3</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS T</td>
+                <td class="categories-border-right">12/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -331,18 +341,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-
-        
-           
-           
-          
-            <tr>
-                <td class="first-column">MINNESOTA</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">0-4 ATS Game 13</td>
             </tr>
             <tr>
                 <td class="first-column">LA CHARGERS T</td>

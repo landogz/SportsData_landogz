@@ -314,11 +314,22 @@
             <tr>
                 <td class="first-column">@Chicago •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-28</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFL</td>
+                <td>45</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">DENVER S</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
@@ -329,16 +340,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-
-         
-          
-      
-            <tr>
-                <td class="first-column">@Chicago •</td>
-                <td>12/10</td>
-                <td colspan="3">^3-0 L3</td>                
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">DENVER S</td>
                 <td>12/16</td>
@@ -372,7 +373,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 3-6 • FAVS: 2-1 • DOGS: 8-7</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 3-7 • FAVS: 2-2 • DOGS: 8-7</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -385,8 +386,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 vs Division</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 vs Division</h6>
+                <h6>( 0-1)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,8 +401,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou Away vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 Ou Away vs Foe off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -435,11 +436,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-18</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-3</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -447,7 +448,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +467,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-5</h6>
+                <h6>5-6</h6>
             </div>
         </div>
     </div>
@@ -494,7 +495,7 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-0</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
