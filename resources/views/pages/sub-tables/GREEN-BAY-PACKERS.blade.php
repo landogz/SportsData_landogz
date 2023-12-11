@@ -329,11 +329,6 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-
-           
-        
-       
-        
          
             <tr>
                 <td class="first-column">@NY Giants M</td>

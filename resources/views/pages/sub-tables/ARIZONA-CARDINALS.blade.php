@@ -323,6 +323,15 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">SAN FRANCISCO•</td>
+                <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+            </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -331,16 +340,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-          
-           
-         
-        
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 Ou Game 14</td>
-            </tr>
+    
             <tr>
                 <td class="first-column">SAN FRANCISCO•</td>
                 <td>12/17</td>

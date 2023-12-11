@@ -174,11 +174,22 @@
             <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-13</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>52</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Buffalo</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>51'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe">
@@ -187,17 +198,7 @@
                 <td colspan="3">ATS SERIES</td>
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-           
-          
          
-         
-            <tr>
-                <td class="first-column">PHILADELPHIA •</td>
-                <td>12/10</td>
-                <td colspan="3">^4-1 L5 / 7-3 H</td>
-                
-                <td colspan="3">5-1 SU Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">@Buffalo</td>
                 <td colspan="7">12/17</td>
@@ -225,7 +226,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-5 • FAVS: 8-7 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-5 • FAVS: 9-7 • DOGS: 3-0</h6>
         
     </div>
 
@@ -239,13 +240,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs Div ( 5-0 H )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 vs Div ( 6-0 H )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 HF's w/ Rvg ( 0-9 vs NDiv )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 HF's w/ Rvg ( 0-9 vs NDiv )</h6>
+                <h6>( 1-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
@@ -270,11 +271,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-15</h6>
+                <h6>25-15</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>19-14</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -282,7 +283,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>18-11</h6>
+                <h6>19-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -333,7 +334,7 @@
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>10-3</h6>
+                    <h6>11-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

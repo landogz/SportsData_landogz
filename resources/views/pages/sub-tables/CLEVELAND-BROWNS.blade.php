@@ -314,33 +314,32 @@
             <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-27</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">CHICAGO S</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>33'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>     
-
-         
-          
-            
-       
-           
-            <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td>12/10</td>
-                <td colspan="3">0-4 L4</td>
-                
-                <td colspan="3"></td>
             </tr>
+
             <tr>
                 <td class="first-column">CHICAGO S</td>
                 <td>12/16</td>
@@ -375,7 +374,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-6 • FAVS: 3-8 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-6 • FAVS: 4-8 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -398,8 +397,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 vs Foe w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 vs Foe w/ Rvg</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,11 +418,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-19</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-15</h6>
+                <h6>13-15</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -431,7 +430,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +456,7 @@
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-13</h6>
+                <h6>8-13</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

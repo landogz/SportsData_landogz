@@ -317,11 +317,21 @@
             <tr>
                 <td class="first-column">@Cincinnati</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-34</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH S•</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>44</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-colts">
@@ -332,16 +342,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-        
-          
-         
-            <tr>
-                <td class="first-column">@Cincinnati</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">PITTSBURGH S•</td>
                 <td>12/16</td>
@@ -376,7 +376,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-6 • FAVS: 4-6 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-7 • FAVS: 4-6 • DOGS: 2-5</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -439,7 +439,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-16</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -447,11 +447,11 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-9</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-13</h6>
+                <h6>17-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -470,7 +470,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>8-3</h6>
+                <h6>8-4</h6>
             </div>
         </div>
     </div>
@@ -521,7 +521,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-7</h6>
+                    <h6>17-8</h6>
                 </div>
             </div>
         </div>

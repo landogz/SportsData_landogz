@@ -313,11 +313,21 @@
             <tr>
                 <td class="first-column">@Atlanta •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>29-25</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">Green Bay</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>39'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -327,17 +337,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-           
-            
-         
       
-      
-            <tr>
-                <td class="first-column">@Atlanta •</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">Green Bay</td>
                 <td>12/17</td>
@@ -371,7 +371,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-5 • FAVS: 8-5 • DOGS: 0-3</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-5 • FAVS: 8-5 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -434,7 +434,7 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-21</h6>
+                <h6>21-21</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -442,11 +442,11 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-7</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-15</h6>
+                <h6>15-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -461,7 +461,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-9</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -497,11 +497,11 @@
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-3</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-3</h6>
+                    <h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -512,11 +512,11 @@
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>4-2</h6>
+                    <h6>5-2</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-14</h6>
+                    <h6>12-14</h6>
                 </div>
             </div>
         </div>

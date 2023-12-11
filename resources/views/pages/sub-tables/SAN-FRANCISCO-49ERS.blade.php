@@ -313,11 +313,22 @@
             <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-16</td>
+                <td style="text-align: center;">-15'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>44</td>
+                <td class="categories-border-right">TIE</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Arizona •</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-13</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #891829;color:white;">
@@ -328,17 +339,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-
-          
-           
-        
-          
-            <tr>
-                <td class="first-column">SEATTLE •</td>
-                <td>12/10</td>
-                <td colspan="3">^3-0 L3</td>
-                <td colspan="3">5-1 ATS Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">@Arizona •</td>
                 <td>12/17</td>
@@ -372,7 +372,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 6-3 • FAVS: 8-6 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 6-3 • FAVS: 8-7 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -385,13 +385,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-5 off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-6 off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-5 Home Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -416,11 +416,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-16</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-14</h6>
+                <h6>20-15</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -428,7 +428,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>20-20</h6>
+                <h6>20-21</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -479,7 +479,7 @@
             <div class="border-dark-red-light-brown-solid-header-between-white">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>5-5</h6>
+                    <h6>5-6</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -487,7 +487,7 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -509,7 +509,7 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-16</h6>
+                    <h6>12-17</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

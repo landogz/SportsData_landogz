@@ -316,11 +316,22 @@
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>36-31</td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>42</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Jacksonville</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-7'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-baltimore">
@@ -330,16 +341,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
           
-          
-         
-         
-            <tr>
-                <td class="first-column">LA RAMS</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">4-1 Ou Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td>12/17</td>
@@ -374,7 +375,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-2 • FAVS: 8-2 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-2 • FAVS: 8-3 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -392,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 vs Non Div Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-0 vs Non Div Foe</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -418,11 +419,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-20</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-20</h6>
+                <h6>15-20</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -456,7 +457,7 @@
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

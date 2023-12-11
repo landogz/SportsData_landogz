@@ -318,13 +318,25 @@
             <tr>
                 <td class="first-column">@Las Vegas</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>3-0</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFT</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Cincinnati S</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -333,16 +345,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-          
-          
-      
-        
-            <tr>
-                <td class="first-column">@Las Vegas</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">@Cincinnati S</td>
                 <td>12/16</td>

@@ -318,13 +318,25 @@
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td class="categories-border-right">12/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>25-29</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Carolina • S</td>
+                <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>39'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
             <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -332,16 +344,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
-           
-        
-       
-            <tr>
-                <td class="first-column">TAMPA BAY •</td>
-                <td>12/10</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+            
             <tr>
                 <td class="first-column">@Carolina • S</td>
                 <td>12/16</td>
@@ -375,7 +378,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-4 • FAVS: 3-2 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-4 • FAVS: 3-3 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -419,11 +422,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-24</h6>
+                <h6>13-25</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-15</h6>
+                <h6>6-16</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -431,7 +434,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-19</h6>
+                <h6>9-20</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +460,7 @@
         <div class="">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>9-17</h6>
+                <h6>9-18</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -482,7 +485,7 @@
             <div class="border-red-black-solid-header-between-white">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-4</h6>
+                    <h6>3-5</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -490,7 +493,7 @@
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-2</h6>
+                    <h6>2-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -512,7 +515,7 @@
             <div class="">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-14</h6>
+                    <h6>10-15</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

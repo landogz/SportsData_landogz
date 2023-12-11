@@ -323,6 +323,17 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            
+            <tr>
+                <td class="first-column">@LA Rams</td>
+                <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -330,15 +341,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
           
-           
-          
-          
-            <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td colspan="7">12/10</td>
-            </tr>
             <tr>
                 <td class="first-column">@LA Rams</td>
                 <td colspan="7">12/17</td>
