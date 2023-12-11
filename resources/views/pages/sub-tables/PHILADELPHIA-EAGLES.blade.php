@@ -314,7 +314,7 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">@DALLAS •</td>
+                <td class="first-column">@Dallas •</td>
                 <td class="categories-border-right">12/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -334,7 +334,7 @@
           
        
             <tr>
-                <td class="first-column">@DALLAS •</td>
+                <td class="first-column">@Dallas •</td>
                 <td>12/10</td>
                 <td colspan="3">^1-4 L5 /3-7 A</td>
                 
