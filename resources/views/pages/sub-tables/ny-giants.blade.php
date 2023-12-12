@@ -316,11 +316,22 @@
             <tr>
                 <td class="first-column">GREEN BAY M</td>
                 <td class="categories-border-right">12/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-22</td>
+                <td style="text-align: center;">&nbsp;6'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>37'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@New Orleans</td>
+                <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe">
@@ -330,14 +341,7 @@
 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-          
-          
-       
          
-            <tr>
-                <td class="first-column">GREEN BAY M</td>
-                <td colspan="7">12/11</td>
-            </tr>
             <tr>
                 <td class="first-column">@New Orleans</td>
                 <td>12/17</td>
@@ -371,7 +375,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-4 • FAVS: 3-0 • DOGS: 5-10</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-4 • FAVS: 3-0 • DOGS: 6-10</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -394,13 +398,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 -500 W-L%</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 -500 W-L%</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Dogs vs Foe w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 Dogs vs Foe w/ Rvg</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -415,7 +419,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-21</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -423,11 +427,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-16</h6>
+                <h6>12-16</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-17</h6>
+                <h6>10-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +461,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-5</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>

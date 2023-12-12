@@ -318,12 +318,12 @@
             <tr>
                 <td class="first-column">TENNESSEE M</td>
                 <td class="categories-border-right">12/11</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-13</td>
-                <td class="categories-border-right"></td>
-                <td>46</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>27-28</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">HFL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
@@ -375,7 +375,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-5 • FAVS: 3-5 • DOGS: 8-2</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-5 • FAVS: 3-6 • DOGS: 8-2</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -393,13 +393,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 +500 HF's</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-7 +500 HF's</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 vs NDiv  off Loss ( 1-8 Fav )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 vs NDiv  off Loss ( 1-9 Fav )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,11 +419,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-13</h6>
+                <h6>24-14</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-5</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -431,7 +431,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-10</h6>
+                <h6>17-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +457,7 @@
         <div class="">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>16-8</h6>
+                <h6>16-9</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -512,7 +512,7 @@
             <div class="">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-11</h6>
+                    <h6>15-12</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
