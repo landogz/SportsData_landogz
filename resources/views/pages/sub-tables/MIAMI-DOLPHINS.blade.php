@@ -325,6 +325,19 @@
                 <td>44'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+      
+          
+            <tr>
+                <td class="first-column">NY JETS •</td>
+                <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -334,13 +347,6 @@
             </tr>
       
           
-            <tr>
-                <td class="first-column">TENNESSEE M</td>
-                <td>12/11</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">6-1 ATS Game 13</td>
-            </tr>
             <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>12/17</td>
