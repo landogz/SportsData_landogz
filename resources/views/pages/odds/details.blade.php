@@ -1,6 +1,6 @@
 <style>
    td {
-    width: 22%;
+    width: 0%;
 }
    </style>
 @php
@@ -71,7 +71,7 @@
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
-                                    <td>
+                                    <td style="padding-left: 40px !important;">
                                        <span class="score-number" style="font-size:13px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  '42%' }}
                                        </span>
