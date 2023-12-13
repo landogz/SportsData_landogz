@@ -303,7 +303,6 @@ span.score-pipe-lines {
 
 #first_table td:nth-child(1) {
    /*background: linear-gradient(160deg, #ff6000, #ff3c00);*/
-   width: 1px;
    text-align: left;
    padding: 0px 30px 0px 30px;
 }
