@@ -1,3 +1,8 @@
+<style>
+   td {
+    width: 22%;
+}
+   </style>
 @php
    $current_league = 0;
 @endphp
@@ -60,9 +65,9 @@
                                           <strong>{{ $odd_team_data->rot }}</strong> 
                                        </span>
                                     </td>
-                                    <td>
+                                    <td style="padding-left: 8px !important;">
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;">
-                                       <span class="score-number" style="font-size:14px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number" style="font-size:12px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
