@@ -2,6 +2,12 @@
    td {
     width: 0%;
 }
+#first_table td:nth-child(4) span {
+    padding: 0px 27px 0px 34px;
+}
+#first_table td:nth-child(5) span {
+    padding: 0px 27px 0px 34px;
+}
    </style>
 @php
    $current_league = 0;
@@ -41,7 +47,7 @@
             </thead>
             <tr>
                <td>
-                  <div class="single-sport-box">
+                  <div class="single-sport-box" style="width: 570px;">
                      <div class="part-team center-vertical">
                         <table id="first_table">
                            <tr style="font-size: 13px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
@@ -53,7 +59,7 @@
                               <th>
                                  <span>{{ $odd[0]->event_date_formatted }}</span>
                               </th>
-                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'Side' }}</th>
+                              <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'Side' }}</th>
                               <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'O | U' }}</th>
                               <th>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'MLine' }}</th>
                            </tr>
