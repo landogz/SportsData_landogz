@@ -91,7 +91,7 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 11-3</h6>
+                    <h6>HF 11-5</h6>
                     <h6>RF 3-4</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
