@@ -327,9 +327,9 @@
                 <td class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>48</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">

@@ -327,9 +327,9 @@
                 <td class="categories-border-right">12/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;9</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>37</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -339,10 +339,6 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
-
-         
-           
-        
      
          
             <tr>
