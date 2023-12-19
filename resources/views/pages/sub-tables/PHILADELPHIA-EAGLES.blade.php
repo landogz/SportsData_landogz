@@ -327,11 +327,21 @@
             <tr>
                 <td class="first-column">@Seattle</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">RFL</td>
+                <td>46</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS • M</td>
+                <td class="categories-border-right">12/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -343,13 +353,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-            <tr>
-                <td class="first-column">@Seattle</td>
-                <td>12/17</td>
-                <td colspan="3">1-5 L6</td>
-                
-                <td colspan="3">12-1Ou Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">NY GIANTS • M</td>
                 <td>12/25</td>
@@ -378,7 +381,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-6 • FAVS: 5-6 • DOGS: 2-4</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-7 • FAVS: 5-7 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -441,11 +444,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-17</h6>
+                <h6>21-18</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>9-13</h6>
+                <h6>9-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -453,7 +456,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -472,7 +475,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-7</h6>
+                <h6>3-8</h6>
             </div>
         </div>
     </div>
@@ -515,7 +518,7 @@
             <div class="">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-14</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -523,7 +526,7 @@
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-12</h6>
+                    <h6>13-13</h6>
                 </div>
             </div>
         </div>
