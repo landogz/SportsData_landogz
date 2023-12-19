@@ -50,7 +50,7 @@
                   <div class="single-sport-box" style="width: 570px;">
                      <div class="part-team center-vertical">
                         <table id="first_table">
-                           <tr style="font-size: 13px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
+                           <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
                                  <p style="font-size: 10px;color: #ff6000;">
                                     <strong>{{ $odd[0]->time_input }}</strong>
@@ -67,28 +67,28 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td>
-                                       <span class="team-name" style="font-size:13px; font-weight:600;">
+                                       <span class="team-name" style="font-size:15px; font-weight:600;">
                                           <strong>{{ $odd_team_data->rot }}</strong> 
                                        </span>
                                     </td>
                                     <td style="padding-left: 8px !important;">
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number" style="font-size:13px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
                                     <td style="padding-left: 40px !important;">
-                                       <span class="score-number" style="font-size:13px; font-weight:600;">
+                                       <span class="score-number" style="font-size:15px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  '42%' }}
                                        </span>
                                     </td>
                                     <td>
-                                       <span class="score-number" style="font-size:13px; font-weight:600;">
+                                       <span class="score-number" style="font-size:15px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->final_score :  '13%' }}
                                        </span>
                                     </td>
                                     <td>
-                                       <span class="score-number" style="font-size:13px; font-weight:600;">
+                                       <span class="score-number" style="font-size:15px; font-weight:600;">
                                           {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->ats :  '22%' }}
                                        </span>
                                     </td>
