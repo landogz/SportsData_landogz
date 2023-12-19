@@ -327,12 +327,12 @@
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td class="categories-border-right">12/17</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2</td>
-                <td class="categories-border-right"></td>
-                <td>36'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">HDW</td>
+                <td>46</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
@@ -375,7 +375,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q4 • ATS RESULTS GAMES 13-17  2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-5 • FAVS: 4-6 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 3-5 • FAVS: 4-6 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -393,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs Non Div Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 vs Non Div Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,7 +419,7 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-21</h6>
+                <h6>20-21</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -427,11 +427,11 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-4</h6>
+                <h6>6-4</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-17</h6>
+                <h6>14-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +457,7 @@
         <div class="">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-15</h6>
+                <h6>13-15</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -520,7 +520,7 @@
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-15</h6>
+                    <h6>12-15</h6>
                 </div>
             </div>
         </div>

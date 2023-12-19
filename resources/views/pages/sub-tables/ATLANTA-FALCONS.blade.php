@@ -332,7 +332,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>7-9</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">RDL</td>
+                <td class="categories-border-right">RFL</td>
                 <td>32'</td>
                 <td class="categories-border-right">Und</td>
             </tr>

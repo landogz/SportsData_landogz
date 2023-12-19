@@ -321,7 +321,7 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">Green Bay</td>
+                <td class="first-column">@Green Bay</td>
                 <td class="categories-border-right">12/17</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-20</td>

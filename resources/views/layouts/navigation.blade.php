@@ -54,10 +54,10 @@
                                 </li> --}}
                                 <!-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('cfbplayoffs')}}">CFB PLAYOFFS</a>
-                                </li>
+                                </li>-->
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
-                                </li> -->
+                                </li> 
                             </ul>
                         </div>
                       </nav>
