@@ -20,7 +20,7 @@
                      <li class="nav-item">
                         <a class="nav-link selected-sport" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
                         <i class="fa-solid fa-medal"></i>
-                        <span class="text"> all sports </span>
+                        <span class="text"> TODAY </span>
                         </a>
                      </li>
                      @foreach ($sports as $sport)
