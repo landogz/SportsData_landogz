@@ -327,11 +327,21 @@
             <tr>
                 <td class="first-column">@Jacksonville</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-7</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>41'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>   
+            <tr>
+                <td class="first-column">@San Francisco M</td>
+                <td class="categories-border-right">12/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-baltimore">
@@ -340,14 +350,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-          
-            <tr>
-                <td class="first-column">@Jacksonville</td>
-                <td>12/17</td>
-                <td colspan="3">1-4-1 L6</td>
-                <td colspan="3"></td>
-            </tr>
-            
             <tr>
                 <td class="first-column">@San Francisco M</td>
                 <td>12/25</td>
@@ -375,7 +377,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-2 • FAVS: 8-3 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 7-2 • FAVS: 9-3 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -388,13 +390,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 vs +500 Foe off Away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-1 vs +500 Foe off Away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 off Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>10-3 off Win</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -403,8 +405,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs Non Div Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-1 vs Non Div Foe</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -438,11 +440,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>25-14</h6>
+                <h6>26-14</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>16-10</h6>
+                <h6>17-10</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -450,7 +452,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>20-10</h6>
+                <h6>21-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -465,7 +467,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

@@ -324,11 +324,21 @@
             <tr>
                 <td class="first-column">CHICAGO S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFT</td>
+                <td>38'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>38</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -339,14 +349,6 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
-            <tr>
-                <td class="first-column">CHICAGO S</td>
-                <td>12/16</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 ATS Game 14</td>
-            </tr>
-            
             <tr>
                 <td class="first-column">@Houston</td>
                 <td>12/24</td>

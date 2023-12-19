@@ -325,11 +325,21 @@
             <tr>
                 <td class="first-column">@Miami •</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-30</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">RDL</td>
+                <td>35'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">WASHINGTON</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -340,14 +350,6 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-
-            <tr>
-                <td class="first-column">@Miami •</td>
-                <td>12/17</td>
-                <td colspan="3">^2-8 L10</td>
-                <td colspan="3"></td>
-            </tr>
-            
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td>12/24</td>
@@ -375,7 +377,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-6 • FAVS: 2-4 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-7 • FAVS: 2-4 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -393,13 +395,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 off Home ( 2-9 A )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-13 off Home ( 2-10 A )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU off Dog vs +500 Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-12 oU off Dog vs +500 Foe</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -438,7 +440,7 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>13-23</h6>
+                <h6>13-24</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -446,11 +448,11 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-20</h6>
+                <h6>11-21</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-17</h6>
+                <h6>10-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -465,7 +467,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-16</h6>
+                <h6>10-17</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -501,11 +503,11 @@
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>3-8</h6>
+                    <h6>3-9</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-5</h6>
+                    <h6>3-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

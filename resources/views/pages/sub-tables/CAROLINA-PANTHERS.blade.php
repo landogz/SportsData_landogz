@@ -327,13 +327,23 @@
             <tr>
                 <td class="first-column">ATLANTA • S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>9-7</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>32'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>         
+         <tr>
+             <td class="first-column">GREEN BAY</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>33'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+         </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -342,12 +352,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
          
-            <tr>
-                <td class="first-column">ATLANTA • S</td>
-                <td>12/16</td>
-                <td colspan="3">^3-1 L4</td>
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td>12/24</td>
@@ -375,7 +379,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 4-6 • FAVS: 6-4 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 4-6 • FAVS: 6-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -398,13 +402,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs -500 Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-11 vs -500 Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 vs Division ( 1-6 H )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-12 vs Division ( 2-6 H )</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -419,7 +423,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-24</h6>
+                <h6>14-24</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -427,11 +431,11 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>8-12</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-18</h6>
+                <h6>9-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -457,7 +461,7 @@
         <div class="">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>9-16</h6>
+                <h6>10-16</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -486,7 +490,7 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>5-4</h6>
+                    <h6>6-4</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
@@ -516,11 +520,11 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>3-5</h6>
+                    <h6>4-5</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-11</h6>
+                    <h6>11-11</h6>
                 </div>
             </div>
         </div>

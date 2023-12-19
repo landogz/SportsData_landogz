@@ -326,11 +326,21 @@
             <tr>
                 <td class="first-column">NY GIANTS</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-6</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">HFW</td>
+                <td>39'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Rams T</td>
+                <td class="categories-border-right">12/21</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>39</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #827136;color:white;">
@@ -341,12 +351,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
          
-            <tr>
-                <td class="first-column">NY GIANTS</td>
-                <td>12/17</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 oU Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">@LA Rams T</td>
                 <td>12/21</td>
@@ -374,7 +378,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 9-1 • FAVS: 9-4 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 9-1 • FAVS: 10-4 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -418,11 +422,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-24</h6>
+                <h6>16-24</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-18</h6>
+                <h6>13-18</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -430,7 +434,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-16</h6>
+                <h6>14-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -460,7 +464,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-8</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -519,7 +523,7 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-12</h6>
+                    <h6>12-13</h6>
                 </div>
             </div>
         </div>

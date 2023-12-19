@@ -328,13 +328,23 @@
            <tr>
                <td class="first-column">@Detroit S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-42</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>49</td>
+                <td class="categories-border-right">OVR</td>
+           </tr>
+            <tr>
+                <td class="first-column">NEW ENGLAND</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;4'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-           </tr>
+            </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -343,12 +353,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
            
-            <tr>
-                <td class="first-column">@Detroit S</td>
-                <td>12/16</td>
-                <td colspan="3">3-0L3</td>
-                <td colspan="3">1-4 ATS Game 14</td>
-            </tr>
             
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
@@ -377,7 +381,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-5 • FAVS: 3-5 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-6 • FAVS: 3-5 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -440,7 +444,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-20</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -448,7 +452,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-15</h6>
+                <h6>15-16</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -471,7 +475,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-4</h6>
+                <h6>6-5</h6>
             </div>
         </div>
     </div>
@@ -522,7 +526,7 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
             </div>
         </div>

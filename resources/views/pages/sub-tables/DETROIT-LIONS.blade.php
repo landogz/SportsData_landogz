@@ -325,11 +325,21 @@
             <tr>
                 <td class="first-column">DENVER S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-17</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>49</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Minnesota •</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-4'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
@@ -340,12 +350,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
 
-            <tr>
-                <td class="first-column">DENVER S</td>
-                <td>12/16</td>
-                <td colspan="3">0-3 L3</td>
-                <td colspan="3"></td>
-            </tr>
             <tr>
                 <td class="first-column">@Minnesota •</td>
                 <td>12/24</td>
@@ -373,7 +377,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 3-7 • FAVS: 2-2 • DOGS: 8-7</h6>
+        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 3-7 • FAVS: 3-2 • DOGS: 8-7</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -417,11 +421,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-16</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-6</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -455,7 +459,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -510,7 +514,7 @@
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-12</h6>
+                    <h6>16-12</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -518,7 +522,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-11</h6>
+                    <h6>13-11</h6>
                 </div>
             </div>
         </div>

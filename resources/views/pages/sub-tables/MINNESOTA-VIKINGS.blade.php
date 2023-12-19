@@ -329,11 +329,21 @@
             <tr>
                 <td class="first-column">@Cincinnati S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>24-27</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDT</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">DETROIT •</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -343,13 +353,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-
-            <tr>
-                <td class="first-column">@Cincinnati S</td>
-                <td>12/16</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 Ou Game 14</td>
             </tr>
             <tr>
                 <td class="first-column">DETROIT •</td>

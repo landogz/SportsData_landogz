@@ -325,11 +325,21 @@
             <tr>
                 <td class="first-column">@New England M</td>
                 <td class="categories-border-right">12/18</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-17</td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right">RFT</td>
+                <td>39'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">LAS VEGAS • M</td>
+                <td class="categories-border-right">12/25</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>37</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -338,13 +348,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-       
-            <tr>
-                <td class="first-column">@New England M</td>
-                <td>12/18</td>
-                <td colspan="3">^3-1 L4 / 7-3 H</td>
-                <td colspan="3">4-1 Ou Game 14</td>
             </tr>
             
             <tr>
