@@ -326,11 +326,21 @@
             <tr>
                 <td class="first-column">MINNESOTA S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>27-24</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Pittsburgh • S</td>
+                <td class="categories-border-right">12/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -339,13 +349,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-
-            <tr>
-                <td class="first-column">MINNESOTA S</td>
-                <td>12/16</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 ATS Game 14</td>
             </tr>
             
             <tr>

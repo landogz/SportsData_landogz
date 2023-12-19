@@ -185,11 +185,21 @@
             <tr>
                 <td class="first-column">@Buffalo</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-31</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>         
+            <tr>
+                <td class="first-column">@Miami</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe">
@@ -199,10 +209,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Buffalo</td>
-                <td colspan="7">12/17</td>
-            </tr>
             <tr>
                 <td class="first-column">@Miami</td>
                 <td colspan="7">12/24</td>
@@ -226,7 +232,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-5 • FAVS: 9-7 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-6 • FAVS: 9-7 • DOGS: 3-1</h6>
         
     </div>
 
@@ -250,13 +256,13 @@
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 vs Foe off Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 vs Foe off Dog Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU vs A vs Foe off Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 oU vs A vs Foe off Ndiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -290,7 +296,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-19</h6>
+                <h6>22-20</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -298,7 +304,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-8</h6>
+                <h6>7-9</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -317,7 +323,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -372,7 +378,7 @@
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>18-8</h6>
+                    <h6>18-9</h6>
                 </div>
             </div>
         </div>

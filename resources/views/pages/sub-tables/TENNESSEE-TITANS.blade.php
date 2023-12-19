@@ -328,11 +328,22 @@
             <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>16-19</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFL</td>
+                <td>38'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">SEATTLE</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>37</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -341,12 +352,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">HOUSTON •</td>
-                <td>12/17</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="3">1-4 oU Game 14</td>
             </tr>
             
             <tr>
@@ -376,7 +381,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-4 • FAVS: 6-5 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-4 • FAVS: 6-6 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -404,8 +409,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 vs Foe off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-17 vs Foe off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -420,11 +425,11 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-19</h6>
+                <h6>20-20</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-13</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -432,7 +437,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -458,7 +463,7 @@
         <div class="">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>15-11</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -483,7 +488,7 @@
             <div class="border-crimson-dark-bluey-solid-header-between-white">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>5-6</h6>
+                    <h6>5-7</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

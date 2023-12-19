@@ -327,11 +327,21 @@
             <tr>
                 <td class="first-column">@Cleveland S</td>
                 <td class="categories-border-right">12/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDT</td>
+                <td>38'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>38</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #26445f;color:white;">
@@ -342,12 +352,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">@Cleveland S</td>
-                <td>12/16</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-5 oU Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td>12/24</td>

@@ -325,11 +325,21 @@
             <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-34</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Carolina</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
@@ -340,12 +350,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">TAMPA BAY</td>
-                <td>12/17</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 oU Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">@Carolina</td>
                 <td>12/24</td>
@@ -373,7 +377,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-5 • FAVS: 8-9 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-5 • FAVS: 8-10 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -386,13 +390,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 off Su Fav Loss vs NFC</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 off Su Fav Loss vs NFC</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 off Non Div Foes</h6>
-                <h6>( 0-1)</h6>
+                <h6>7-3 off Non Div Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -417,11 +421,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>27-15</h6>
+                <h6>27-16</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>22-14</h6>
+                <h6>22-15</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -429,7 +433,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>21-10</h6>
+                <h6>21-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -455,7 +459,7 @@
         <div class="">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>18-9</h6>
+                <h6>18-10</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

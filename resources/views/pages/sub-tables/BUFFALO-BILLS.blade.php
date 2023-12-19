@@ -327,26 +327,29 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td class="categories-border-right">12/17</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-10</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Chargers S</td>
+                <td class="categories-border-right">12/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
             <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td>12/17</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers S</td>
@@ -375,7 +378,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-2 • FAVS: 7-2 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-2 • FAVS: 8-2 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -388,8 +391,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 off Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-2 off Non Div</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -403,8 +406,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 vs Foe off DD Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-11 vs Foe off DD Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -419,11 +422,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-20</h6>
+                <h6>23-20</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -457,7 +460,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
