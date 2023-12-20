@@ -30,7 +30,7 @@
             </div>
          </h4>
       @endif
-      @if ($loopCounter < 3)   
+      @if ($loopCounter < 1)   
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -175,6 +175,8 @@
                </td>
             </tr>
          </table>
+         <button data-sportsid="{{$odd[0]->sport_id}}" style="display:flex;font-size: 1.5rem;margin: 0 auto;border: 0;font-weight: 700;margin-top: 1rem;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #025bff;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 0 auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
+     
 
          <!-- Table for 1st Half -->
          <table class="table table-striped" id="data_half_all" style="display: none;">
@@ -350,6 +352,7 @@
             </tr>
          </table>
       </div>
+     
       @php
          $loopCounter++;
       @endphp
