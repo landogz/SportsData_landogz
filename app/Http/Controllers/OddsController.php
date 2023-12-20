@@ -537,7 +537,7 @@ class OddsController extends Controller
             ]
         );
         }
-        else{
+        elseif ($sport_id !== 0) {
             $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
             return view('pages.odds.details_old', 
             [
