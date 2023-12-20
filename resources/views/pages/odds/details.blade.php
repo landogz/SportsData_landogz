@@ -47,7 +47,7 @@
             </thead>
             <tr>
                <td>
-                  <div class="single-sport-box" style="width: 570px;">
+                  <div class="single-sport-box" style="width: 650px;">
                      <div class="part-team center-vertical">
                         <table id="first_table">
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
