@@ -18,7 +18,7 @@
                <div class="bett-menu">
                   <ul class="nav nav-tabs" id="myTab" role="tablist">
                      <li class="nav-item">
-                        <a class="nav-link selected-sport" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
+                        <a class="nav-link selected-sport-all" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
                         <i class="fa-solid fa-medal"></i>
                         <span class="text"> TODAY </span>
                         </a>
@@ -47,6 +47,9 @@
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
                         </div>
+                     </div>
+                     <div class="sports-list" id="odds-details-all">
+                        
                      </div>
                      <div class="sports-list" id="odds-details">
                         
