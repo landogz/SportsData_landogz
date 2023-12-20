@@ -18,7 +18,7 @@
       @if ($odd[0]->league_id != $current_league)
          <h4 class="title text-center">
             <div class="container">
-               <div class="column1" id="header_">
+               <div class="column1" id="header_{{ $odd[0]->sport_id }}">
                   <div class="part-icon text-center">
                      <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="70">
                   </div>
