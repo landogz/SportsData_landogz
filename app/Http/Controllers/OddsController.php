@@ -309,9 +309,20 @@ class OddsController extends Controller
         if(!is_null($league_id)):
             $odds->where('odds.league_id', $league_id);
         endif;
-        if(!is_null($sport_id) && $sport_id != 0):
-            $odds->where('odds.sport_id', $sport_id);
-        endif;
+        // if(!is_null($sport_id) && $sport_id != 0):
+        //     $odds->where('odds.sport_id', $sport_id);
+        // endif;
+           // Add the conditional check for $sport_id
+            if (!is_null($sport_id)) {
+                if ($sport_id != 0) {
+                    $odds->where('odds.sport_id', $sport_id);
+                } else {
+                    // Handle the case when $sport_id is 0
+                    $odds->where('odds.sport_id', 0);
+                    $odds->take(4); // Limit to 4 results when $sport_id is 0
+                }
+            }
+        
         if(!is_null($sportsbook_id)):
             $odds->where('odds.sportsbook', $sportsbook_id);
         endif;
