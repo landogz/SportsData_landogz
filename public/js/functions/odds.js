@@ -16,6 +16,7 @@ $(document).ready(function(){
     $(document).on('click', '.selected-sport', function(e){
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
+        alert(sport_id);
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
