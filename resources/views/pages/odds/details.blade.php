@@ -11,14 +11,18 @@
    </style>
 @php
    $current_league = 0;
+   $loopCounter = 0;
 @endphp
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
       @if ($odd[0]->league_id != $current_league)
+      @php
+         $loopCounter = 0;
+      @endphp      
          <h4 class="title text-center">
             <div class="container">
-               <div class="column1" id="header_{{ $odd[0]->sport_id }}">
+               <div class="column1" id="header_">
                   <div class="part-icon text-center">
                      <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="70">
                   </div>
@@ -26,6 +30,7 @@
             </div>
          </h4>
       @endif
+      @if ($loopCounter < 3)   
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -345,6 +350,10 @@
             </tr>
          </table>
       </div>
+      @php
+         $loopCounter++;
+      @endphp
+      @endif
       @php
          $current_league = $odd[0]->league_id;
       @endphp
