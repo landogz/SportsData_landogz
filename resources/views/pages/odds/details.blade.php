@@ -11,12 +11,11 @@
    </style>
 @php
    $current_league = 0;
-   $loopCounts = [];
 @endphp
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
-      @if (!isset($loopCounts[$odd[0]->league_id]) || $loopCounts[$odd[0]->league_id] < 3)
+      @if ($odd[0]->league_id != $current_league)
          <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
@@ -348,7 +347,6 @@
       </div>
       @php
          $current_league = $odd[0]->league_id;
-         $loopCounts[$current_league] = isset($loopCounts[$current_league]) ? $loopCounts[$current_league] + 1 : 1;
       @endphp
    @endif
 @empty
