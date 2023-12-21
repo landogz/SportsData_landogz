@@ -403,7 +403,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 +500 vs NDiv off Loss</h6>
+                <h6>1-7 off NDiv & BB Wins vs +500</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

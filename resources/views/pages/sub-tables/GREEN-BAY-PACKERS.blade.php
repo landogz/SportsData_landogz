@@ -396,7 +396,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-3 off Non Div Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

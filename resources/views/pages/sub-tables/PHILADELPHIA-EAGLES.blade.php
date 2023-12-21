@@ -394,22 +394,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 off Non Div SuATS Loss</h6>
+                <h6>0-6 Home vs Foe w/ Rvg</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 off NDiv vs Div ( 1-7 H )</h6>
+                <h6>2-10 off Ndiv SuATS Loss</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-2 Ou Away vs Foe off NDiv</h6>
+                <h6>2-9 +500 vs Foe off Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Ou Away vs Foe off Win</h6>
+                <h6>3-11 off Ndiv vs Div ( 1-7 H )</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

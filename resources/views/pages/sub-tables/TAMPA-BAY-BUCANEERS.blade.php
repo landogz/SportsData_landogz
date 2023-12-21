@@ -393,17 +393,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 off Non Div vs Non Div</h6>
+                <h6>2-10 off SuATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Non Div Foes off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-8 Dogs vs Non Div</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 -500 vs +500 off Loss</h6>
+                <h6>3-11 -500 off L vs Foe off L</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

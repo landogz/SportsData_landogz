@@ -395,7 +395,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 A vs Foe off SuATS Win</h6>
+                <h6>7-2 vs NDIv off Win ( 5-10 / L )</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
