@@ -13,7 +13,6 @@
    $current_league = 0;
    $current_sport_id = 0;
    $loopCounter = 0;
-   $eventsPerSport = 0;
 @endphp
 
 @forelse ($odds as $odd)
@@ -21,9 +20,10 @@
       @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
-            $eventsPerSport = 0; // Reset events counter for each new sport
          @endphp      
-         
+         @if ($current_sport_id != 0)
+         <button data-sportid="{{$current_sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
+         @endif
          <!-- <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
@@ -363,14 +363,9 @@
                </td>
             </tr>
          </table>
-
-         @if ($current_sport_id != 0 && $eventsPerSport < 3 && $odd[0]->league_id == $current_league)
-         <button data-sportid="{{$current_sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
-         @endif
       </div>
      
       @php
-         $eventsPerSport++;
          $loopCounter++;
       @endphp
       @endif
