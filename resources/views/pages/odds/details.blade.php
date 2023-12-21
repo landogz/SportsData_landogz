@@ -11,6 +11,7 @@
    </style>
 @php
    $current_league = 0;
+   $current_sport_id = 0;
    $loopCounter = 0;
 @endphp
 
@@ -20,6 +21,9 @@
          @php
             $loopCounter = 0;
          @endphp      
+         @if ($current_sport_id != 0)
+         <button data-sportid="{{$current_sport_id}}" style="display:flex;font-size: 1.5rem;margin: 0 auto;border: 0;font-weight: 700;margin-bottom: 1rem;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 0 auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
+         @endif
          <!-- <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
@@ -369,6 +373,7 @@
       @endif
       @php
          $current_league = $odd[0]->league_id;
+         $current_sport_id = $odd[0]->sport_id;
       @endphp
    @endif
 @empty
