@@ -388,17 +388,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
+                <h6>1-8 off Win vs -500 Foes</h6>
+                <h6>( 1-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-9 500+ W-L %</h6>
+                <h6>( 1-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
                 <h6>3-12 vs Foe off Win</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-11 vs Non Div Foes</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-9 +500 W-L%</h6>
                 <h6>( 1-0 )</h6>
             </div>
 

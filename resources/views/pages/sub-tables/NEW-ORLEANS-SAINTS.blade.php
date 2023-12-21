@@ -391,22 +391,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 off Non Div Foes</h6>
+                <h6>10-1 off Non Div Games</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 aft Score 35 > vs Div Foes</h6>
+                <h6>9-1 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off Dog Win vs -500 Foes</h6>
+                <h6>10-2 Road Dogs off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU off DD Loss</h6>
+                <h6>16-4 vs Foe off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

@@ -390,12 +390,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 vs Division</h6>
+                <h6>9-1 vs Foe w/ Rvg</h6>
                 <h6>( 0-1)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Dogs < 8 or Favs off NDiv</h6>
+                <h6>10-2 Dogs < 8 or Favs off Ndiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

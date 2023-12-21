@@ -394,12 +394,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 vs Div Foe off Loss</h6>
+                <h6>1-7 off Non Div Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off Non Div Foe</h6>
+                <h6>1-6 Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

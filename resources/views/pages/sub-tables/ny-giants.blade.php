@@ -392,22 +392,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Favs vs -500 Foe</h6>
+                <h6>11-1 Dogs vs Foe off ATS Fav L</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 A vs Foe off Fav Role</h6>
+                <h6>2-10 -500 W-L %</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 -500 W-L%</h6>
+                <h6>0-7 Dogs 6 > off Loss</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 Dogs vs Foe w/ Rvg</h6>
+                <h6>3-11 vs Foe off ATS Dog L</h6>
                 <h6>( 1-1 )</h6>
             </div>
         </div>
