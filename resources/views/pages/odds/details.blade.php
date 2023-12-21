@@ -20,7 +20,7 @@
       @php
          $loopCounter = 0;
       @endphp      
-         <h4 class="title text-center">
+         <!-- <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
                   <div class="part-icon text-center">
@@ -28,9 +28,9 @@
                   </div>
                </div>
             </div>
-         </h4>
+         </h4> -->
       @endif
-      @if ($loopCounter < 1)   
+      @if ($loopCounter < 3)   
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -38,7 +38,12 @@
                <tr id="header_" style="width: 970px;">
                   <th width="380">
                      <div class="row">
-                        <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                        <div class="col-7 center-vertical" id="rot" style="display: flex;">
+                           ROT | TIME
+                           <div class="text-left" style="margin-left: 20px;">
+                              <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
+                           </div>
+                     </div>
                         <div class="col-5 center-vertical" id="gam">Game Scores</div>
                      </div>
                   </th>
@@ -175,8 +180,9 @@
                </td>
             </tr>
          </table>
+         @if ($odd[0]->league_id != $current_league)
          <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;font-size: 1.5rem;margin: 0 auto;border: 0;font-weight: 700;margin-top: 1rem;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 0 auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
-     
+         @endif
 
          <!-- Table for 1st Half -->
          <table class="table table-striped" id="data_half_all" style="display: none;">
