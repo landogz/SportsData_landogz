@@ -59,9 +59,9 @@
                               <th>
                                  <span>{{ $odd[0]->event_date_formatted }}</span>
                               </th>
-                              <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'Side' }}</th>
-                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'O | U' }}</th>
-                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'MLine' }}</th>
+                              <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
+                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</th>
+                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</th>
                            </tr>
                            <tbody style="line-height: 3;">
                               @forelse ($odd as $odd_team_data)
@@ -79,17 +79,17 @@
                                     </td>
                                     <td style="padding-left: 40px !important;">
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  '42%' }}
+                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  'N/A' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->final_score :  '13%' }}
+                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->final_score :  'N/A' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->ats :  '22%' }}
+                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->ats :  'N/A' }}
                                        </span>
                                     </td>
                                  </tr>
