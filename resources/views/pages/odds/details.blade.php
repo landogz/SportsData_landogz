@@ -50,7 +50,7 @@
                         <div class="col-7 center-vertical" id="rot" style="display: flex;">
                            ROT | TIME
                            <div class="text-left" style="margin-left: 20px;">
-                              <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
+                              <img class="$odd[0]->league_id" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
                            </div>
                      </div>
                         <div class="col-5 center-vertical" id="gam">Game Scores</div>
