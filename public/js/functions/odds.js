@@ -16,7 +16,20 @@ $(document).ready(function(){
     $(document).on('click', '.selected-sport', function(e){
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
+        var ariaControls = $(this).attr('aria-controls');
         // alert(sport_id);
+        
+        
+                // Remove the 'active' class from all tabs
+                $('.nav-item a').removeClass('active');
+        
+                 // Add the 'active' class to the tab with the corresponding aria-controls
+      $('.nav-item a[aria-controls="' + ariaControls + '"]').addClass('active');
+
+      // Trigger the tab switch
+      $('#' + ariaControls).addClass('active show');
+                
+                
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
@@ -31,5 +44,7 @@ $(document).ready(function(){
         });
 
     });
+
+
 
 });
