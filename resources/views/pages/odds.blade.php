@@ -40,9 +40,9 @@
                   <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
                      <div class="row sport-content-title">
                         <div class="col-xl-8 col-lg-6 ">
-                           <h3><span class="sport-content-conter"></span></h3>
+                           <!-- <h3><span class="sport-content-conter"></span></h3> -->
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;">
+                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;margin-bottom: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
                            </span>
