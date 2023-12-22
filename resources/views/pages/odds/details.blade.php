@@ -44,7 +44,7 @@
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
       @endphp
-      @if ($eventDate->isToday())
+      @if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3)
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
