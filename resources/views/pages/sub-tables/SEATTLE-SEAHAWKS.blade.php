@@ -334,6 +334,17 @@
                 <td>46</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">@Tennessee</td>
+                <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -342,12 +353,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">PHILADELPHIA</td>
-                <td>12/17</td>
-                <td colspan="3">5-1 L6</td>
-                <td colspan="3">0-5 ATS Game 14</td>
-            </tr>
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td>12/24</td>
