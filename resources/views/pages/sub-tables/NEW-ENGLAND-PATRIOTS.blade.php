@@ -325,11 +325,21 @@
             <tr>
                 <td class="first-column">KANSAS CITY M</td>
                 <td class="categories-border-right">12/18</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-27</td>
+                <td style="text-align: center;">&nbsp;10</td>
+                <td class="categories-border-right">HDT</td>
+                <td>39'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Denver</td>
+                <td class="categories-border-right">12/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;9</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>37</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -339,21 +349,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
-     
-         
-            <tr>
-                <td class="first-column">KANSAS CITY M</td>
-                <td>12/18</td>
-                <td colspan="3">1-4 L5</td>
-                <td colspan="3">1-4 ATS Game 14</td>
-            </tr>
             
-            <tr>
-                <td class="first-column">@Denver</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 ATS Game 15</td>
-            </tr>
             <tr>
                 <td class="first-column">@Buffalo •</td>
                 <td>12/31</td>
