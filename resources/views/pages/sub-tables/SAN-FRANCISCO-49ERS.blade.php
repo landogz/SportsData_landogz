@@ -334,6 +334,16 @@
             <tr>
                 <td class="first-column">BALTIMORE M</td>
                 <td class="categories-border-right">12/25</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-33</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Washington</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -348,12 +358,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">BALTIMORE M</td>
-                <td>12/25</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@Washington</td>
                 <td>12/31</td>
@@ -375,7 +380,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-3 • FAVS: 9-7 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 6-3 • FAVS: 9-8 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -388,18 +393,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-6 off Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>14-7 off Win</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 Home Games</h6>
+                <h6>10-6 Home Games</h6>
+                <h6>( 0-2 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>9-3 vs +500 Foes off Win</h6>
                 <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>9-2 vs +500 Foes off Win</h6>
-                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,11 +424,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-17</h6>
+                <h6>23-18</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-15</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -457,7 +462,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -520,7 +525,7 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>18-8</h6>
+                    <h6>18-9</h6>
                 </div>
             </div>
         </div>

@@ -78,10 +78,10 @@
                 <h6>Vs NFC NORTH</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 0-5</h6>
-                    <h6>RF 2-1</h6>
+                    <h6>RF 3-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-2</h6>
+                    <h6>HD 1-3</h6>
                     <h6>RD 5-0</h6>
                 </div>
             </div>
@@ -91,8 +91,8 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 6-6</h6>
-                    <h6>RF 4-2</h6>
+                    <h6>HF 7-6</h6>
+                    <h6>RF 4-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 5-1</h6>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>28-28</h6>
+                    <h6>31-29</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>30-22</h6>
+                    <h6>32-24</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>24-24</h6>
+                    <h6>27-24</h6>
                 </div>
                 
             </div>
@@ -124,7 +124,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 5
+                    Rank 2
                 </h6>
             </div>
         </div>
@@ -136,7 +136,7 @@
                 <h6>Vs NFC South</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 2-4</h6>
-                    <h6>RF 3-0</h6>
+                    <h6>RF 3-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 1-0</h6>

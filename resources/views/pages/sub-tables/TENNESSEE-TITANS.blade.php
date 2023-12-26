@@ -339,6 +339,16 @@
             <tr>
                 <td class="first-column">SEATTLE</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>42</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Houston •</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -354,12 +364,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">SEATTLE</td>
-                <td>12/24</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="3">2-11 ATS Game 15</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Houston •</td>
                 <td>12/31</td>

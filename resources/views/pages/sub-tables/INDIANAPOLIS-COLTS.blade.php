@@ -337,6 +337,16 @@
             <tr>
                 <td class="first-column">@Atlanta</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-29</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">RDL</td>
+                <td>44</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LAS VEGAS</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -352,12 +362,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">@Atlanta</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-3 oU Game 15</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td>12/31</td>
@@ -379,7 +384,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-7 • FAVS: 5-6 • DOGS: 2-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-8 • FAVS: 5-6 • DOGS: 2-6</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -397,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 +500 2nd BB Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-14 +500 2nd BB Non Div</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -442,7 +447,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-17</h6>
+                <h6>23-18</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -450,7 +455,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -469,7 +474,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-9</h6>
+                <h6>16-10</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

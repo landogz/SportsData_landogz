@@ -336,6 +336,16 @@
             <tr>
                 <td class="first-column">@LA Rams T</td>
                 <td class="categories-border-right">12/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>22-30</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">RDL</td>
+                <td>45'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tampa Bay •</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -351,12 +361,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
          
-            <tr>
-                <td class="first-column">@LA Rams T</td>
-                <td>12/21</td>
-                <td colspan="3">0-3 L3A</td>
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@Tampa Bay •</td>
                 <td>12/31</td>
@@ -378,7 +383,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 9-1 • FAVS: 10-4 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 9-2 • FAVS: 10-4 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -391,18 +396,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 off Non Div Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>10-2 off Non Div Games</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Away Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 Away Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Road Dogs off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 Road Dogs off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,7 +446,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-17</h6>
+                <h6>23-18</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -449,11 +454,11 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-5</h6>
+                <h6>12-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -468,7 +473,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-9</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -515,7 +520,7 @@
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-13</h6>
+                    <h6>14-14</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

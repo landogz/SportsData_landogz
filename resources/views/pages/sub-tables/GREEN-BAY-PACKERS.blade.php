@@ -335,6 +335,16 @@
             <tr>
                 <td class="first-column">@Carolina</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-30</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>39'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Minnesota •</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -350,12 +360,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Carolina</td>
-                <td>12/24</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="3">4-1 ATS Game 15</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">@Minnesota •</td>
                 <td>12/31</td>
@@ -377,7 +382,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-5 • FAVS: 8-10 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-6 • FAVS: 8-11 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -390,13 +395,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 off Su Fav Loss vs NFC</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-2 off Su Fav Loss vs NFC</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 off Non Div Foes</h6>
-                <h6>( 0-2 )</h6>
+                <h6>7-4 off Non Div Foes</h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -405,8 +410,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Ou Away w/ Rvg</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-2 Ou Away w/ Rvg</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -440,11 +445,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-18</h6>
+                <h6>22-19</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-11</h6>
+                <h6>8-12</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -452,7 +457,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-12</h6>
+                <h6>16-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -467,7 +472,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -514,7 +519,7 @@
             <div class="">
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>17-7</h6>
+                    <h6>17-8</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

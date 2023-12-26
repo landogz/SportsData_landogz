@@ -338,6 +338,16 @@
             <tr>
                 <td class="first-column">@Tampa Bay</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-30</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">CAROLINA</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -353,12 +363,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">@Tampa Bay</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">CAROLINA</td>
                 <td>12/31</td>
@@ -380,7 +385,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-6 • FAVS: 1-2 • DOGS: 7-10</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-7 • FAVS: 1-3 • DOGS: 7-10</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -408,8 +413,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-9 Away vs Foe off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-10 Away vs Foe off BB Wins</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -443,11 +448,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-20</h6>
+                <h6>21-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-1</h6>
+                <h6>6-2</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -470,7 +475,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-9</h6>
+                <h6>16-10</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
