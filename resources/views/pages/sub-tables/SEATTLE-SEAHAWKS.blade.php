@@ -338,6 +338,16 @@
             <tr>
                 <td class="first-column">@Tennessee</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFT</td>
+                <td>42</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -353,12 +363,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Tennessee</td>
-                <td>12/24</td>
-                <td colspan="3">0-3 L3</td>
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td>12/31</td>

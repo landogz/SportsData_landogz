@@ -337,6 +337,16 @@
             <tr>
                 <td class="first-column">@San Francisco M</td>
                 <td class="categories-border-right">12/25</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>33-19</td>
+                <td style="text-align: center;">&nbsp;6'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">MIAMI</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -350,12 +360,7 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-            <tr>
-                <td class="first-column">@San Francisco M</td>
-                <td>12/25</td>
-                <td colspan="3"></td>
-                <td colspan="3">0-6 oU Game 15</td>
-            </tr>
+      
             <tr>
                 <td class="first-column">MIAMI</td>
                 <td>12/31</td>
@@ -377,7 +382,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 7-2 • FAVS: 9-3 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 8-2 • FAVS: 9-3 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -390,23 +395,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 vs +500 Foe off Away</h6>
+                <h6>12-1 vs +500 Foe off Away</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>11-3 off Win</h6>
+                <h6>( 2-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>9-2 vs Foe w/ Rvg</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 off Win</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>8-2 vs Foe w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>8-1 vs Non Div Foe</h6>
-                <h6>( 1-1 )</h6>
+                <h6>9-1 vs Non Div Foe</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -440,7 +445,7 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>26-14</h6>
+                <h6>27-14</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -448,7 +453,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-4</h6>
+                <h6>10-4</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -471,7 +476,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-4</h6>
+                <h6>8-4</h6>
             </div>
         </div>
     </div>

@@ -336,6 +336,16 @@
             <tr>
                 <td class="first-column">@Chicago</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-27</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>42</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Philadelphia</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -350,12 +360,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@Chicago</td>
-                <td>12/24</td>
-                <td colspan="3">3-0 L3</td>
-                <td colspan="3">0-6 oU Game 15</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">@Philadelphia</td>
                 <td>12/31</td>
@@ -377,7 +382,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 5-5 • FAVS: 2-5 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 5-6 • FAVS: 2-5 • DOGS: 6-8</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -405,8 +410,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou -500 vs Non Div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-4 Ou -500 vs Non Div</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -421,7 +426,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-22</h6>
+                <h6>24-17</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -429,11 +434,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>12-10</h6>
+                <h6>20-13</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-15</h6>
+                <h6>15-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -467,7 +472,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>17-11</h6>
+                <h6>17-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

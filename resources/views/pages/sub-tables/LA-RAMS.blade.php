@@ -338,6 +338,16 @@
             <tr>
                 <td class="first-column">NEW ORLEANS T</td>
                 <td class="categories-border-right">12/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-22</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>45'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@NY Giants</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -353,12 +363,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">NEW ORLEANS T</td>
-                <td>12/21</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 ATS Game 15</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td>12/31</td>
@@ -380,7 +385,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 5-5 • FAVS: 8-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 9-2 • AWAY: 5-5 • FAVS: 9-4 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -398,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Home Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>10-2 Home Games</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -424,11 +429,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-20</h6>
+                <h6>23-20</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>16-17</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -436,7 +441,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-14</h6>
+                <h6>18-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +471,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>12-17</h6>
+                <h6>13-17</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>

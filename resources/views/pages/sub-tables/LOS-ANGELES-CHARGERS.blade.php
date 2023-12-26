@@ -337,6 +337,16 @@
             <tr>
                 <td class="first-column">BUFFALO S</td>
                 <td class="categories-border-right">12/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>22-24</td>
+                <td style="text-align: center;">&nbsp;13</td>
+                <td class="categories-border-right">HDW</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Denver •</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -351,12 +361,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">BUFFALO S</td>
-                <td>12/23</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="3">1-7 oU Game 15</td>
-            </tr>
+    
             <tr>
                 <td class="first-column">@Denver •</td>
                 <td>12/31</td>
@@ -378,7 +383,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-4 • FAVS: 8-4 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 5-4 • FAVS: 8-4 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -406,8 +411,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 oU Home off Division</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-12 oU Home off Division</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -422,7 +427,7 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-21</h6>
+                <h6>18-21</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -430,11 +435,11 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-6</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-15</h6>
+                <h6>12-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -460,7 +465,7 @@
         <div class="">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -515,7 +520,7 @@
             <div class="">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-11</h6>
+                    <h6>15-11</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -523,7 +528,7 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-15</h6>
+                    <h6>10-15</h6>
                 </div>
             </div>
         </div>

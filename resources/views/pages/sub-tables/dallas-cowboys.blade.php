@@ -195,6 +195,16 @@
             <tr>
                 <td class="first-column">@Miami</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-22</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DETROIT S</td>
+                <td class="categories-border-right">12/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -209,10 +219,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Miami</td>
-                <td colspan="7">12/24</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">DETROIT S</td>
                 <td>12/30</td>
@@ -232,7 +239,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-6 • FAVS: 9-7 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-7 • FAVS: 9-7 • DOGS: 3-2</h6>
         
     </div>
 
@@ -296,7 +303,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-20</h6>
+                <h6>22-21</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -304,7 +311,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-9</h6>
+                <h6>7-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -327,7 +334,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-4</h6>
+                <h6>9-5</h6>
             </div>
         </div>
     </div>

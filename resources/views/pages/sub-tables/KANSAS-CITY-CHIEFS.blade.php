@@ -335,6 +335,16 @@
             <tr>
                 <td class="first-column">LAS VEGAS • M</td>
                 <td class="categories-border-right">12/25</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-20</td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right">HFL</td>
+                <td>40'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">CINCINNATI</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -350,12 +360,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">LAS VEGAS • M</td>
-                <td>12/25</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="3"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">CINCINNATI</td>
                 <td>12/31</td>
@@ -377,7 +382,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-5 • FAVS: 8-8 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-5 • FAVS: 8-9 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -390,8 +395,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 vs Division off DD Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 vs Division off DD Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,8 +405,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 vs Foe off Div w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-16 vs Foe off Div w/ Rvg</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -421,11 +426,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-25</h6>
+                <h6>23-26</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>23-21</h6>
+                <h6>23-22</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -433,7 +438,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-17</h6>
+                <h6>19-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -459,7 +464,7 @@
         <div class="">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -484,7 +489,7 @@
             <div class="border-crimson-yellow-crimson-red-solid-header-between-white">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>7-6</h6>
+                    <h6>7-7</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -492,7 +497,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>7-6</h6>
+                    <h6>7-7</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

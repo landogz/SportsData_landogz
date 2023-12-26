@@ -338,6 +338,16 @@
             <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-26</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFL</td>
+                <td>37'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS •</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -354,12 +364,7 @@
             </tr>
            
             
-            <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-8 ATS Game 15</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td>12/31</td>
@@ -381,7 +386,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-6 • FAVS: 3-5 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-6 • FAVS: 3-6 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -425,11 +430,11 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-20</h6>
+                <h6>20-21</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-14</h6>
+                <h6>7-15</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -437,7 +442,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -463,7 +468,7 @@
         <div class="">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -518,7 +523,7 @@
             <div class="">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-17</h6>
+                    <h6>9-18</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

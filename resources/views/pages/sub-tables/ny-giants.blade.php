@@ -337,6 +337,16 @@
             <tr>
                 <td class="first-column">@Philadelphia • M</td>
                 <td class="categories-border-right">12/25</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>25-33</td>
+                <td style="text-align: center;">&nbsp;14</td>
+                <td class="categories-border-right">RDW</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -352,13 +362,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">@Philadelphia • M</td>
-                <td>12/25</td>
-                <td colspan="3">1-3 L4</td>
-                
-                <td colspan="3">4-1 Ou Game 15</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">LA RAMS</td>
                 <td colspan="7">12/31</td>
@@ -379,7 +383,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-5 • FAVS: 3-0 • DOGS: 6-11</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 6-5 • FAVS: 3-0 • DOGS: 7-11</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -392,18 +396,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 Dogs vs Foe off ATS Fav L</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-1 Dogs vs Foe off ATS Fav L</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 -500 W-L %</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-7 Dogs 6 > off Loss</h6>
+                <h6>3-10 -500 W-L %</h6>
                 <h6>( 1-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>=1-7 Dogs 6 > off Loss</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -442,7 +446,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-19</h6>
+                <h6>24-19</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -450,11 +454,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>22-16</h6>
+                <h6>23-16</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-19</h6>
+                <h6>12-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -473,7 +477,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-7</h6>
+                <h6>8-7</h6>
             </div>
         </div>
     </div>
@@ -505,11 +509,11 @@
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>9-5</h6>
+                    <h6>10-5</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-3</h6>
+                    <h6>6-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

@@ -340,6 +340,16 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td class="categories-border-right">12/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>22-20</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Baltimore</td>
+                <td class="categories-border-right">12/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -354,12 +364,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td>12/24</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@Baltimore</td>
                 <td>12/31</td>
@@ -381,7 +386,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-5 • FAVS: 4-6 • DOGS: 8-2</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 5-5 • FAVS: 5-6 • DOGS: 8-2</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -399,13 +404,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 +500 HF's</h6>
-                <h6>( 1-1 )</h6>
+                <h6>3-7 +500 HF's</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 vs NDiv  off Loss ( 1-9 Fav )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-11 vs NDiv  off Loss ( 2-9 Fav )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -425,11 +430,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>25-14</h6>
+                <h6>26-14</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-6</h6>
+                <h6>14-6</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -467,7 +472,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-3</h6>
+                <h6>9-3</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -526,7 +531,7 @@
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-9</h6>
+                    <h6>16-9</h6>
                 </div>
             </div>
         </div>
