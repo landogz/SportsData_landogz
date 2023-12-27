@@ -18,14 +18,15 @@
                <div class="bett-menu">
                   <ul class="nav nav-tabs" id="myTab" role="tablist">
                      <li class="nav-item">
-                        <a class="nav-link selected-sport" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
+                        <a class="nav-link selected-sport active" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
                         <i class="fa-solid fa-medal"></i>
                         <span class="text"> TODAY </span>
                         </a>
                      </li>
                      @foreach ($sports as $sport)
                         <li class="nav-item selected-sport" data-sportid="{{ $sport->sport_id }}">
-                           <a class="nav-link {{ ($sport->sport_id == $default_sport[0]->sport_id ? 'active' : null)}}" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true">
+                        <!-- <a class="nav-link {{ ($sport->sport_id == $default_sport[0]->sport_id ? 'active' : null)}}" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true"> -->
+                           <a class="nav-link" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true">
                               <i class="{{ $sport->icon }}"></i>
                               <span class="text"> {{ $sport->sport_name }} </span>
                            </a>

@@ -3,7 +3,7 @@ $(document).ready(function(){
     $.ajax({
         url: 'odds/get-odds',
         type: 'POST',
-        data: { sport_id: null, default: 1},
+        data: { sport_id: 0, default: 0},
         // dataType: 'JSON', 
         success:function(response){
             $('#odds-details').html(response);
@@ -20,14 +20,14 @@ $(document).ready(function(){
         // alert(sport_id);
         
         
-                // Remove the 'active' class from all tabs
-                $('.nav-item a').removeClass('active');
+    //             // Remove the 'active' class from all tabs
+    //             $('.nav-item a').removeClass('active');
         
-                 // Add the 'active' class to the tab with the corresponding aria-controls
-      $('.nav-item a[aria-controls="' + ariaControls + '"]').addClass('active');
+    //              // Add the 'active' class to the tab with the corresponding aria-controls
+    //   $('.nav-item a[aria-controls="' + ariaControls + '"]').addClass('active');
 
-      // Trigger the tab switch
-      $('#' + ariaControls).addClass('active show');
+    //   // Trigger the tab switch
+    //   $('#' + ariaControls).addClass('active show');
                 
                 
         $.ajax({
