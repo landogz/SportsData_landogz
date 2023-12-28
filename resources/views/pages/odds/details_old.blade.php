@@ -56,7 +56,7 @@
                                     <strong>{{ $odd[0]->time_input }}</strong>
                                  </p>
                               </th>
-                              <th style="text-align:left !important;">
+                              <th style="text-align:left !important;padding-left: 64px !important;">
                                  <span>{{ $odd[0]->event_date_formatted }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
