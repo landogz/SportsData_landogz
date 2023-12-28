@@ -3,7 +3,7 @@ $(document).ready(function(){
     $.ajax({
         url: 'odds/get-odds',
         type: 'POST',
-        data: { sport_id: 0, default: 1},
+        data: { sport_id: 0, default: 0},
         // dataType: 'JSON', 
         success:function(response){
             $('#odds-details').html(response);
