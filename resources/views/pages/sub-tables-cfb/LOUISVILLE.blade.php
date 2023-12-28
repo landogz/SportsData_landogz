@@ -337,30 +337,29 @@
                 <td class="categories-border-right">Und</td>
             </tr>
             <tr>
-                <td class="first-column">ACC Championship  </td>
-                <td class="categories-border-right">12/2</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">vs USC</td>
+                <td class="categories-border-right">12/27</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>28-42</td>
+                <td style="text-align: center;">-5</td>
+                <td class="categories-border-right">NFL</td>
+                <td>58'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
-            <tr style="background-color: transparent;color:black !important;">
+            <!-- <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
                 <td colspan="3" style="color: black !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
-            </tr>
-         
-         
+            </tr> -->
+<!--          
             <tr>
                 <td class="first-column">ACC Championship  </td>
                 <td class="categories-border-right">12/2</td>
                 <td colspan="3">5-2 L7</td>                
                 <td colspan="3">2-6 oU Game 13</td>
-            </tr>
+            </tr> -->
         
         </tbody>
     </table>

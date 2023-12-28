@@ -323,8 +323,8 @@
                 <td class="categories-border-right">Und</td>           
             </tr>
             <tr>
-                <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">vs Liberty</td>
+                <td class="categories-border-right">1/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -340,11 +340,11 @@
                 <td colspan="3" >GAME NO. MRT</td>
             </tr>          
             <tr>
-                <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">Fiesta Bowl</td>
+                <td class="categories-border-right">1/1</td>
                 <td></td>
-                <td colspan="2">4-1 L5</td>                
-                <td colspan="3" >1-5 ATS Game 13</td>
+                <td colspan="2"></td>                
+                <td colspan="3" >4-0 Ou Game 14</td>
             </tr>
 
         </tbody>

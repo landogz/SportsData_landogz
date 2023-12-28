@@ -321,8 +321,8 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">BIG 12 Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">vs Washington</td>
+                <td class="categories-border-right">1/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -338,10 +338,10 @@
             </tr>
        
             <tr>
-                <td class="first-column">BIG 12 Championship</td>
-                <td class="categories-border-right">12/2</td>
-                <td colspan="3" style="color: white !important;">1-4 L5</td>                
-                <td colspan="3" style="color: white !important;">1-8 oU Game 13</td>
+                <td class="first-column">CFB Playoff</td>
+                <td class="categories-border-right">1/1</td>
+                <td colspan="3" style="color: white !important;"></td>                
+                <td colspan="3" style="color: white !important;"></td>
             </tr>
         
 

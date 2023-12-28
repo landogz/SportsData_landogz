@@ -313,8 +313,8 @@
                 <td class="categories-border-right">Und</td>
             </tr>
             <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">vs Notre Dame</td>
+                <td class="categories-border-right">12/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -331,10 +331,10 @@
           
           
             <tr>
-                <td class="first-column">IDLE</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">Sun Bowl</td>
+                <td class="categories-border-right">12/29</td>
                 <td colspan="3"></td>                
-                <td colspan="2"></td>
+                <td colspan="2">0-3 oU Game 13</td>
             </tr>
 
         </tbody>

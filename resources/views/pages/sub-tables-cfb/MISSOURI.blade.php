@@ -327,9 +327,9 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">IDLE</td>
+                <td class="first-column">vs Ohio St</td>
                 <!-- <td class="first-column">SEC Championship </td> -->
-                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right">12/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -349,11 +349,12 @@
           
        
             <tr>
-                <td class="first-column">IDLE</td>
+                <td class="first-column">Cotton Bowl</td>
                 <!-- <td class="first-column">SEC Championship </td> -->
-                <td class="categories-border-right">12/2</td>
-                <td colspan="3"></td>
+                <td class="categories-border-right">12/29</td>
+                <td style="color: white !important;"></td>
                 <td colspan="2"></td>
+                <td colspan="3">2-9 Game 13</td>
             </tr>
         </tbody>
     </table>

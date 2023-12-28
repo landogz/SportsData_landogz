@@ -326,8 +326,8 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">Und</td>
             </tr>
             <tr>
-                <td class="first-column">SEC Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">vs Michigan</td>
+                <td class="categories-border-right">1/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -343,11 +343,11 @@ padding: 0px 5px !important;
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">SEC Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">CFB Playoff</td>
+                <td class="categories-border-right">1/1</td>
                 <td style="color: white !important;"></td>
-                <td colspan="2">1-4 L5 N</td>
-                <td colspan="3">4-0 ATS Game 13</td>
+                <td colspan="2"></td>
+                <td colspan="3">1-4 oU Game 14</td>
             </tr>
         </tbody>
     </table>

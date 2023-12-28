@@ -336,8 +336,8 @@
                 <td class="categories-border-right">Und</td>
             </tr>
             <tr>
-                <td class="first-column">ACC Championship</td>
-                <td class="categories-border-right">12/2</td>
+                <td class="first-column">vs Georgia</td>
+                <td class="categories-border-right">12/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -354,10 +354,10 @@
         
            
             <tr>
-                <td class="first-column">ACC Championship</td>
-                <td class="categories-border-right">12/2</td>
-                <td colspan="3">2-5 L7</td>
-                <td colspan="3">4-1 Ou Game 13</td>
+                <td class="first-column">Orange Bowl</td>
+                <td class="categories-border-right">12/30</td>
+                <td colspan="3"></td>
+                <td colspan="3">1-4 oU Game 14</td>
             </tr>
         </tbody>
     </table>
