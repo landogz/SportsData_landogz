@@ -206,32 +206,32 @@
         } */
 
         
-        .dark-light-green-table{
+        .red-yellow-table{
             grid-area: 3;
         }
         
-        .red-yellow-table{
+        .light-blue-orange-blue-green-table{
             grid-area: 5;
         }
-        .light-blue-orange-blue-green-table {
+        .dark-red-light-brown-table {
             grid-area: 7;
         }
-        .red-table {
+        .blue-table {
             grid-area: 9;
         }
 
 
 
-        .gold-black-table {
+        .dark-light-green-table {
             grid-area: 12;
         }
-        .purple-yellow-table {
+        .red-table {
             grid-area: 14;
         }
-        .dark-red-light-brown-table{
+        .purple-yellow-table{
             grid-area: 16;
         }
-        .blue-table{
+        .gold-black-table{
             grid-area: 18;
         }
 
