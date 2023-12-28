@@ -206,13 +206,13 @@ h4.interactive {
                 <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">FIRST FOUR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">1) GEORGIA • 2) MICHIGAN • 3) WASHINGTON  • 4) FLORIDA ST</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">1) MICHIGAN • 2) WASHINGTON  • 3) TEXAS  • 4) ALABAMA</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">KNOCKIN ON THE DOOR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">5) OREGON  • 6) OHIO ST  • 7) TEXAS  • 8) ALABAMA</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">5) GEORGIA • 6) FLORIDA 7) OHIO ST  • 8) OREGON  • </h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">BEST OF THE REST</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) MISSOURI  • 10) PENN ST • 11) LOUISVILLE  • 20) OREGON ST  </h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) MISSOURI  • 10) PENN ST • 15) LOUISVILLE  • 19) OREGON ST  </h6>
                 <br>
                 <h6 style="margin-bottom:10px;text-align:center;font-size: 13px;">COMING SOON</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">THE DIRTY DOZEN</h6>

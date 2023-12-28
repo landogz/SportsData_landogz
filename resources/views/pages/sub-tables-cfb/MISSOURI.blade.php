@@ -326,6 +326,18 @@
                 <td>53'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">IDLE</td>
+                <!-- <td class="first-column">SEC Championship </td> -->
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             
             <tr style="background-color: transparent;color:black !important;">
                 <td class="first-column"></td>
@@ -339,7 +351,7 @@
             <tr>
                 <td class="first-column">IDLE</td>
                 <!-- <td class="first-column">SEC Championship </td> -->
-                <td>12/2</td>
+                <td class="categories-border-right">12/2</td>
                 <td colspan="3"></td>
                 <td colspan="2"></td>
             </tr>
@@ -413,7 +425,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
         <h6 class="fourteen-px">TIGERS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 1-3 • FAVS: 2-3 • DOGS: 3-3 </h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 8-11 • FAVS: 3-7 • DOGS: 5-4 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -426,22 +438,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 A after Score 30 > Pts</h6>
+                <h6>2-7 off Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 vs -500 off Win</h6>
+                <h6>0-4 oU vs Foe off 1-Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Away vs Foe off Win</h6>
+                <h6>1-5 Favs off Win</h6>
                 <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 RF's</h6>
+                <h6>0-4 Favs vs 690+ Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

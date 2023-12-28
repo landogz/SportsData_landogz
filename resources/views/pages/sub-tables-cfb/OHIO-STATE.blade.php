@@ -174,7 +174,7 @@
 
         <div>
             <h6 class="team_name">OHIO STATE BUCKEYES</h6>
-            <small class="team_rank">BIG 10 EAST • CFP RANK #6</small>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #7</small>
         </div>
 
         <div>
@@ -319,6 +319,17 @@
                 <td>46</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <!-- <td class="first-column">BIG10 Championship</td> -->
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             
             <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
@@ -406,7 +417,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 1-4 • FAVS: 6-5 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 19-22 • FAVS: 8-11 • DOGS: 10-10</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -419,22 +430,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 w/Rvg vs +500</h6>
+                <h6>8-2 Dogs vs Foe off BB Wins</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 Dogs ( 5-1 Foe off W )</h6>
+                <h6>5-1 vs Foe off Away Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs Foe off Away Win</h6>
+                <h6>7-3 Ou vs Foe off DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 Ou Away Games</h6>
+                <h6>11-1 Ou off Dog vs Foe off W</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
