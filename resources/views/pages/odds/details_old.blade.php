@@ -79,17 +79,17 @@
                                     </td>
                                     <td style="padding-left: 40px !important;">
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->half_time_score :  '' }}
+                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : '' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->final_score :  '' }}
+                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : '' }}
                                        </span>
                                     </td>
                                     <td>
                                        <span class="score-number" style="font-size:15px; font-weight:600;">
-                                          {{ (!is_null($odd_team_data->score_event_id)) ? $odd_team_data->ats :  '' }}
+                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : '' }}
                                        </span>
                                     </td>
                                  </tr>
