@@ -450,12 +450,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-1 Favs vs Foe off Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 Favs 3 > & < 12 Pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

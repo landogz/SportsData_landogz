@@ -339,12 +339,12 @@
                 <td class="categories-border-right"></td>
             </tr>
             
-            <tr style="background-color: transparent;color:black !important;">
+            <tr style="background-color: #BD8927;color:white !important;">
                 <td class="first-column"></td>
-                <td style="color: black !important;">DATE</td>
-                <td colspan="3" style="color: black !important;">ATS SERIES</td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
           
        
@@ -440,7 +440,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-7 off Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -450,7 +450,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 Favs off Win</h6>
-                <h6>( 2-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

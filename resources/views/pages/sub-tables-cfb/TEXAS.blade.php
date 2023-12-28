@@ -445,7 +445,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-9 Favs off DD Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

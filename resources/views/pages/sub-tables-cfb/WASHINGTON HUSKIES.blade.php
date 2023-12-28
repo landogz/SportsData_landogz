@@ -336,7 +336,7 @@
                 <td class="categories-border-right"></td>  
            
             </tr>
-            <tr style="background-color: transparent;color: black;">
+            <tr style="background-color: #37246A;color: white;">
                 <td class="first-column"></td>
                 <td style="color: black !important;">DATE</td>
                 <td colspan="3" style="color: black !important;">ATS SERIES</td>                
@@ -445,12 +445,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>0-4 vs Foe Scored 40 > Pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-4 oU L5 Bowls</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
