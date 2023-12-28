@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">FLORIDA ST SEMINOLES</h6>
-            <small class="team_rank">ACC • CFP RANK #4</small>
+            <small class="team_rank">ACC • CFP RANK #6</small>
         </div>
 
         <div>
@@ -328,11 +328,21 @@
             <tr>
                 <td class="first-column">vs Louisville</td>
                 <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-6</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">NDW</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ACC Championship</td>
+                <td class="categories-border-right">12/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
@@ -420,7 +430,7 @@
 <div class="red-solid-table">
     <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-1 • FAVS: 3-3 • DOGS: 4-1 </h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 24-14 • FAVS: 15-10 • DOGS: 9-4 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -433,22 +443,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-6 Favorites</h6>
+                <h6>1-0 vs Foe off Loss</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs ACC Foes</h6>
+                <h6>0-2 Dogs 3 > Pts</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Favs 3 < Pts</h6>
+                <h6>0-2 off SuATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 off Win 10 < vs +500</h6>
+                <h6>1-4 oU 500+ W-L%</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -483,11 +493,11 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>10-9</h6>
+                <h6>10-10</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -495,7 +505,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A wRv</h6>
-                <h6>4-4</h6>
+                <h6>5-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

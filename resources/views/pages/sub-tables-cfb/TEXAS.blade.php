@@ -164,7 +164,7 @@
 
         <div>
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">BIG 12 • CFP RANK #7</small>
+            <small class="team_rank">BIG 12 • CFP RANK #3</small>
         </div>
 
         <div>
@@ -313,11 +313,21 @@
             <tr>
                 <td class="first-column">vs Oklahoma St</td>
                 <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>49-21</td>
+                <td style="text-align: center;">-14'</td>
+                <td class="categories-border-right">NFW</td>
+                <td>57'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">BIG 12 Championship</td>
+                <td class="categories-border-right">12/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-14'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>55</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #C55E18;color:white;">
@@ -406,7 +416,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 4-3 • FAVS: 7-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 13-19 • FAVS: 5-12 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -419,22 +429,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 Favs vs Foe off ATS Loss w/ Rvg</h6>
+                <h6>4-1 aft Score 35 > Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 Away aft Score > 45 Pts</h6>
+                <h6>4-1 off DD ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU off BB Wins</h6>
+                <h6>3-11 off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 oU vs Foe w/ Rvg</h6>
+                <h6>2-9 Favs off DD Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -469,11 +479,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>

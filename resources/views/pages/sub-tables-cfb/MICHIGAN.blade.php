@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">MICHIGAN WOLVERINES</h6>
-            <small class="team_rank">BIG 10 EAST • CFP RANK #2</small>
+            <small class="team_rank">BIG 10 EAST • CFP RANK #1</small>
         </div>
 
         <div>
@@ -326,11 +326,21 @@
             <tr>
                 <td class="first-column">vs Iowa</td>
                 <td class="categories-border-right">12/02</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-0</td>
+                <td style="text-align: center;">-21'</td>
+                <td class="categories-border-right">NFW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">BIG10 Championship</td>
+                <td class="categories-border-right">12/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-23</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>35</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #002E5E;color: white;">
@@ -343,7 +353,7 @@
         
             <tr>
                 <td class="first-column">BIG10 Championship</td>
-                <td >12/2</td>
+                <td  class="categories-border-right">12/2</td>
                 <td style="color: white !important;"></td>
                 <td colspan="2">3-0 L3</td>
                 <td colspan="3">6-1 Ou Game 13</td>
@@ -418,7 +428,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">WOLVERINES Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 5-1 • FAVS: 7-2 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 16-20 • FAVS: 8-10 • DOGS: 8-10</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -431,22 +441,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 vs Foe off Dog Role</h6>
+                <h6>0-7 off SuATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 vs Foe w/ Rvg</h6>
+                <h6>6-16 off Big10 Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off Win 7< Pts</h6>
+                <h6>3-7 off DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Ou DD Favs vs Foe off ATS Win</h6>
+                <h6>9-1 Ou Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -481,11 +491,11 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-7</h6>
+                <h6>16-7</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-6</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>

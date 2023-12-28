@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">PAC 12 NORTH • CFP RANK #5</small>
+            <small class="team_rank">PAC 12 NORTH • CFP RANK #8</small>
         </div>
 
         <div>
@@ -315,12 +315,22 @@
             <tr>
                 <td class="first-column">vs Washington</td>
                 <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>31-34</td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right">NFL</td>
+                <td>65'</td>
+                <td class="categories-border-right">Und</td>           
+            </tr>
+            <tr>
+                <td class="first-column">PAC12 Championship</td>
+                <td class="categories-border-right">12/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>66'</td>
-                <td class="categories-border-right"></td>           
+                <td></td>
+                <td class="categories-border-right"></td>  
             </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -331,7 +341,7 @@
             </tr>          
             <tr>
                 <td class="first-column">PAC12 Championship</td>
-                <td>12/2</td>
+                <td class="categories-border-right">12/2</td>
                 <td></td>
                 <td colspan="2">4-1 L5</td>                
                 <td colspan="3" >1-5 ATS Game 13</td>
@@ -408,7 +418,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 1-3 • FAVS: 5-4 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 12-18 • FAVS: 6-12 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -421,22 +431,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 Favs off Win 20 > vs +500</h6>
+                <h6>1-7 L8 Bowls</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-14 vs +500 off ATS Loss ( 1-7 oU )</h6>
+                <h6>3-9 Favs 5 > Pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Favs 9 > vs Foe off BB Wins</h6>
+                <h6>2-5 off Loss ( 0-3 Favs )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Ou off BB Wins & Scored 35 > </h6>
+                <h6>2-6 off DD ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -471,11 +481,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-7</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-4</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -483,7 +493,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Aconf</h6>
-                <h6>2-0</h6>
+                <h6>2-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

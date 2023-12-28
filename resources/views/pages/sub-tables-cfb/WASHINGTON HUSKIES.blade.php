@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">WASHINGTON HUSKIES</h6>
-            <small class="team_rank">PAC 12 • CFP RANK #3</small>
+            <small class="team_rank">PAC 12 • CFP RANK #2</small>
         </div>
 
         <div>
@@ -318,12 +318,23 @@
             <tr>
                 <td class="first-column">vs Oregon</td>
                 <td class="categories-border-right">12/01</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-31</td>
+                <td style="text-align: center;">&nbsp;10</td>
+                <td class="categories-border-right">NDW</td>
+                <td>65</td>
+                <td class="categories-border-right">Und</td>           
+            </tr>
+            <tr>
+                <td class="first-column">PAC12 Championship</td>
+                <td class="categories-border-right" >12/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>66'</td>
-                <td class="categories-border-right"></td>           
+                <td></td>
+                <td class="categories-border-right"></td>  
+           
             </tr>
             <tr style="background-color: transparent;color: black;">
                 <td class="first-column"></td>
@@ -333,7 +344,7 @@
             </tr>
             <tr>
                 <td class="first-column">PAC12 Championship</td>
-                <td >12/1</td>
+                <td class="categories-border-right">12/1</td>
                 <td colspan="3">1-4 L5</td>                
                 <td colspan="3">8-1 ATS Game 13</td>
            
@@ -410,7 +421,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">HUSKIES Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-2 • FAVS: 4-4 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 16-14 • FAVS: 9-5 • DOGS: 7-8</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -423,22 +434,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 Dogs 7 > Pts</h6>
+                <h6>1-6 off Win < 8 Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-2 vs Foe off BB SuATS Wins</h6>
+                <h6>1-5 vs Foe off Win 20 ></h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 off Home vs +500</h6>
+                <h6>0-4 vs Foe Scored 40 > Pts</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 off Su Win < 4 Pts</h6>
+                <h6>1-4 oU L5 Bowls</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -473,7 +484,7 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>7-9</h6>
+                <h6>8-9</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -481,7 +492,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>3-1</h6>
+                <h6>4-1</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Aconf</h6>

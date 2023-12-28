@@ -167,7 +167,7 @@
 
         <div>
             <h6 class="team_name">OREGON ST BEAVERS</h6>
-            <small class="team_rank">PAC 12 • CFP RANK #20</small>
+            <small class="team_rank">PAC 12 • CFP RANK #19</small>
         </div>
 
         <div>
@@ -312,6 +312,16 @@
                 <td>61'</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
                 <td style="color:white !important;">DATE</td>
@@ -398,7 +408,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">BEAVERS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-1 • FAVS: 5-1 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 7-6 • FAVS: 7-6 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -411,22 +421,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Pac12</h6>
+                <h6>2-0 off BB Losses</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-2 off Fav Role</h6>
+                <h6>5-1 off P12 vs Foe off DD W</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 +500 off ATS Loss</h6>
+                <h6>0-3 oU Bowls</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs Foe off Away Game</h6>
+                <h6>1-5 oU vs Foe Scored 35 ></h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

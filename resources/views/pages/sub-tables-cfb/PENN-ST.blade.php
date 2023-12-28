@@ -310,6 +310,17 @@
                 <td>43</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">IDLE</td>
+                <!-- <td class="first-column">BIG10 Championship</td> -->
+                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -322,7 +333,7 @@
             <tr>
                 <td class="first-column">IDLE</td>
                 <!-- <td class="first-column">BIG10 Championship</td> -->
-                <td>12/2</td>
+                <td class="categories-border-right">12/2</td>
             </tr>
 
         </tbody>
@@ -395,7 +406,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 10-12 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-1 • FAVS: 6-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 21-13 • FAVS: 11-3 • DOGS: 8-9</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -408,22 +419,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 vs -400 or Less Foe</h6>
+                <h6>14-7 vs Foe off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-9 favs -8 > ( 6-1 A )</h6>
+                <h6>11-3 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 off HFW</h6>
+                <h6>10-4 aft allow 17 < Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou Aft Allow 7 < Pts</h6>
+                <h6>7-2 off Win vs SEC</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

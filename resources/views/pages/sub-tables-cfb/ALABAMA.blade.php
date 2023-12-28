@@ -158,7 +158,7 @@ padding: 0px 5px !important;
 
         <div>
             <h6 class="team_name">ALABAMA CRIMSON TIDE</h6>
-            <small class="team_rank">SEC WEST • CFP RANK #8</small>
+            <small class="team_rank">SEC WEST • CFP RANK #4</small>
         </div>
 
         <div>
@@ -318,11 +318,21 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">vs Georgia</td>
                 <td class="categories-border-right">12/02</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-24</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">NDW</td>
+                <td>51'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">SEC Championship</td>
+                <td class="categories-border-right">12/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>54</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
@@ -409,7 +419,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q4 • ATS RESULTS GAMES 10-13 • 2019</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 2-6 • FAVS: 4-7 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 23-21 • FAVS: 18-17 • DOGS: 5-4</h6>
         
     </div>
 
@@ -423,22 +433,22 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 Su off Away vs Foe off Away</h6>
+                <h6>2-0 off Su Dog Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 w/ Rvg off Win</h6>
+                <h6>3-7 Favs vs Foe off SuATS W</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 +500 vs +500 off ATS Loss</h6>
+                <h6>2-7 vs Foe off DD Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 oU off Win 7 < Pts</h6>
+                <h6>1-7 Favs < 10 or Any Dog</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -473,7 +483,7 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -481,7 +491,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-1</h6>
+                <h6>2-1</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
