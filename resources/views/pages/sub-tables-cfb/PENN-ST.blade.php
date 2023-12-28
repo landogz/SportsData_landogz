@@ -311,9 +311,9 @@
                 <td class="categories-border-right">Und</td>
             </tr>
             <tr>
-                <td class="first-column">IDLE</td>
+                <td class="first-column">vs Ole Miss</td>
                 <!-- <td class="first-column">BIG10 Championship</td> -->
-                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right">12/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -331,9 +331,12 @@
        
          
             <tr>
-                <td class="first-column">IDLE</td>
+                <td class="first-column">Peach Bowl</td>
                 <!-- <td class="first-column">BIG10 Championship</td> -->
-                <td class="categories-border-right">12/2</td>
+                <td class="categories-border-right">12/30</td>
+                <td></td>
+                <td colspan="2"></td>                
+                <td colspan="3" >5-1 Ou Game 13</td>
             </tr>
 
         </tbody>

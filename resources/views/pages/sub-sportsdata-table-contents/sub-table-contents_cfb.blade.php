@@ -161,7 +161,7 @@ h4.interactive {
 
                 <div class="box-lightblue-col-bottom bottom">
                   <ul class="list-unstyled">
-                    <li><h4 class="interactive">4TH QUARTER REPORT</h4></li>
+                    <li><h4 class="interactive">CHAMPIONSHIP REPORT</h4></li>
                     <li><h4 class="interactive">4CORE TEAM TENDENCIES</h4></li>
                     <li><h4 class="interactive">YTD SEASON SCHEDULES</h4></li>
                     <li><h4 class="interactive">COLLEGE PLAYOFF SPOTLIGHT</h4></li>

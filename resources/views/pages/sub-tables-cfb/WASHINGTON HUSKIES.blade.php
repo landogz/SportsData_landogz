@@ -326,8 +326,8 @@
                 <td class="categories-border-right">Und</td>           
             </tr>
             <tr>
-                <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right" >12/1</td>
+                <td class="first-column">vs Texas</td>
+                <td class="categories-border-right" >1/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -343,10 +343,10 @@
                 <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
             </tr>
             <tr>
-                <td class="first-column">PAC12 Championship</td>
-                <td class="categories-border-right">12/1</td>
-                <td colspan="3">1-4 L5</td>                
-                <td colspan="3">8-1 ATS Game 13</td>
+                <td class="first-column">CFB Playoff</td>
+                <td class="categories-border-right">1/1</td>
+                <td colspan="3"></td>                
+                <td colspan="3">0-3  Game 14</td>
            
             </tr>
 
