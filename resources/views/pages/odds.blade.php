@@ -5,6 +5,7 @@
 .container {
     max-width: 1400px;
 }
+
 /* 
 #odds-details {
     width: 55vw;
