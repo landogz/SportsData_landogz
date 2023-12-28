@@ -432,12 +432,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-7 L8 Bowls</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-9 Favs 5 > Pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
