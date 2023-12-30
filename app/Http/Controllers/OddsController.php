@@ -537,6 +537,13 @@ class OddsController extends Controller
             ]
         );
         }
+        else if ($sport_id === '1') {
+            return view('pages.odds.details_football', 
+            [
+                'odds' => $odds
+            ]
+        );
+        }
         else{
             return view('pages.odds.details_old', 
             [
