@@ -17,6 +17,11 @@ $(document).ready(function(){
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var ariaControls = $(this).attr('aria-controls');
+
+        if (sport_id === 1) {
+            $('#leagues').html('<a href="#nfl" class="sport-content-conter">NFL</a><a href="#ncaaf" class="sport-content-conter">NCAAF</a><a href="#cfl" class="sport-content-conter">CFL</a>');
+        }
+        
         // alert(sport_id);
         
         
