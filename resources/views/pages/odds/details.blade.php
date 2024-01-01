@@ -14,7 +14,17 @@
    $current_sport_id = 0;
    $loopCounter = 0;
    $leagueCounters = [];
+   $loopNFL = 0;
 @endphp
+
+
+@forelse ($odds as $oddss)
+   @if ($oddss[0]->sportsbook_id == 52)   
+      @if ($oddss[0]->league_id == 1 )
+         $loopNFL++;
+      @endif
+   @endif
+@endforelse
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
@@ -370,7 +380,7 @@
          </table>
       </div>
 
-      @if ( $leagueCounters[$odd[0]->league_id] == 0 && $odd[0]->league_id == 1 )
+      @if ( $loopNFL == 1 )
             <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
       @endif
 
