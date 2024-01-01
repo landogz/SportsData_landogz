@@ -21,6 +21,9 @@ $(document).ready(function(){
         if (sport_id === 1) {
             $('#leagues').html('<a href="#nfl" class="sport-content-conter">NFL</a><a href="#ncaaf" class="sport-content-conter">NCAAF</a><a href="#cfl" class="sport-content-conter">CFL</a>');
         }
+        else if (sport_id === 2) {
+            $('#leagues').html('<a href="#nba" class="sport-content-conter">NBA</a><a href="#ncaab" class="sport-content-conter">NCAAB</a>');
+        }
         
         // alert(sport_id);
         
