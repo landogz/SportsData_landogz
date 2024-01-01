@@ -58,7 +58,6 @@ $(document).ready(function(){
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var league = $(this).data('league');
-        
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
