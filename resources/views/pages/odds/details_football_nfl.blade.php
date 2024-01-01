@@ -45,7 +45,6 @@
          $today = \Carbon\Carbon::now();
       @endphp
       @if ($odd[0]->league_id == 1 || $odd[0]->league_id == 2 )
-      @if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3 )
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -371,21 +370,12 @@
          </table>
       </div>
 
-      @if ( $leagueCounters[$odd[0]->league_id] == 0 && $odd[0]->league_id == 1 )
-            <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
-      @endif
-
-      @if ($leagueCounters[$odd[0]->league_id] >= 2 || (count($odds) == 1 && $leagueCounters[$odd[0]->league_id] == 0))
-            <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport">More Odds</button>
-      @endif
      
       @php
          $loopCounter++;
          $leagueCounters[$odd[0]->league_id]++;
       @endphp
 
-      
-      @endif
       @endif
       @php
          $current_league = $odd[0]->league_id;
