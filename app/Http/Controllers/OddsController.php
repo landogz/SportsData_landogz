@@ -528,17 +528,25 @@ class OddsController extends Controller
      **/
     public function getOddsData(Request $request){
         $sport_id = $request->sport_id ?? null;
+        $league = $request->league ?? null;
         
         $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
-        if ($sport_id === '0') {
+        if ($sport_id === '0'  && $league === null) {
             return view('pages.odds.details', 
             [
                 'odds' => $odds
             ]
         );
         }
-        else if ($sport_id === '1') {
+        else if ($sport_id === '1' && $league === null) {
             return view('pages.odds.details_football', 
+            [
+                'odds' => $odds
+            ]
+        );
+        }
+        else if ($sport_id === '1'  && $league === 'NFL') {
+            return view('pages.odds.details_football_nfl', 
             [
                 'odds' => $odds
             ]
