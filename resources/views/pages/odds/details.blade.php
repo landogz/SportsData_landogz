@@ -18,13 +18,6 @@
 @endphp
 
 
-@forelse ($odds as $oddss)
-   @if ($oddss[0]->sportsbook_id == 52)   
-      @if ($oddss[0]->league_id == 1 )
-         $loopNFL++;
-      @endif
-   @endif
-@endforelse
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
