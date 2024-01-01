@@ -78,7 +78,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>20-14</h6>
+                                    <div class="col-6"><h6>20-15</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
@@ -110,15 +110,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>38-10</h6>
+                            <h6>38-11</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>26-18</h6>
+                            <h6>26-19</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>27-21</h6>
+                            <h6>27-22</h6>
                         </div>
                         <div class="py-1">
                             <h3>Best Of The Rest</h3>  

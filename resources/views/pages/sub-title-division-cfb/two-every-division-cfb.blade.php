@@ -78,13 +78,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>26-15</h6>
+                                    <div class="col-6"><h6>24-17</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>DD HF</h6>
                                     </div>
-                                    <div class="col-6"><h6>12-5</h6>
+                                    <div class="col-6"><h6>13-7</h6>
                                     </div>
                                 </div>
                             </div>
@@ -93,13 +93,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>16-7</h6>
+                                    <div class="col-6"><h6>14-7</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>0-0</h6>
+                                    <div class="col-6"><h6>1-0</h6>
                                     </div>
                                 </div>
                             </div>
@@ -111,15 +111,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>44-4</h6>
+                            <h6>47-4</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>28-16</h6>
+                            <h6>27-18</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>21-26</h6>
+                            <h6>23-28</h6>
                         </div>
                         <div class="py-1">
                         <h3>Knockin On The Door</h3>     
@@ -134,13 +134,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>2-1</h6>
+                                    <div class="col-6"><h6>3-1</h6>
                                     </div>
                                 </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>DD RF </h6>
                                     </div>
-                                    <div class="col-6"><h6>6-6</h6>
+                                    <div class="col-6"><h6>4-7</h6>
                                     </div>
                                 </div>
                             </div>
@@ -149,13 +149,13 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>R Dogs</h6>
                                     </div>
-                                    <div class="col-6"><h6>2-1</h6>
+                                    <div class="col-6"><h6>1-1</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">
                                     <div class="col-6"><h6>R Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>10-7</h6>
+                                    <div class="col-6"><h6>9-8</h6>
                                     </div>
                                 </div>
                             </div>
