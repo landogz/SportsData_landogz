@@ -344,6 +344,16 @@
             <tr>
                 <td class="first-column">@Washington</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-10</td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right">RFW</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -357,13 +367,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-       
-            <tr>
-                <td class="first-column">@Washington</td>
-                <td>12/31</td>
-                <td colspan="3"></td>
-                <td colspan="3">5-1 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">LA RAMS •</td>
@@ -380,7 +383,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 6-3 • FAVS: 9-8 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 7-3 • FAVS: 10-8 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -443,11 +446,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>27-17</h6>
+                <h6>28-18</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>15-13</h6>
+                <h6>16-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -455,7 +458,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>19-13</h6>
+                <h6>20-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -470,7 +473,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-9</h6>
+                <h6>15-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -517,7 +520,7 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-17</h6>
+                    <h6>13-17</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
