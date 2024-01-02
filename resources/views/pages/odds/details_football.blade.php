@@ -395,3 +395,8 @@
 @empty
     <p>No data found!</p>
 @endforelse
+
+
+@if ($loopCounter === 0)
+<p>No data found!</p>
+@endif
