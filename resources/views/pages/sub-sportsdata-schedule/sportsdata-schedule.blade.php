@@ -1381,13 +1381,13 @@ padding: 0px;
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
-                        <li><h6>Last Week Home: 8-7</h6></li>
-                        <li><h6>YTD Home: 112-113</h6></li>
+                        <li><h6>Last Week Home: 8-8</h6></li>
+                        <li><h6>YTD Home: 120-121</h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
-                        <li><h6>Last Week HF’s: 4-5</h6></li>
-                        <li><h6>YTD Home Favs: 67-74</h6></li>
+                        <li><h6>Last Week HF’s: 7-7</h6></li>
+                        <li><h6>YTD Home Favs: 77-76</h6></li>
                       </ul>
                     </div>
                   </div>
@@ -1415,13 +1415,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week Dogs: 9-6</h6></li>
-                      <li><h6>YTD Dogs: 112-118</h6></li>
+                      <li><h6>Last Week Dogs: 8-8</h6></li>
+                      <li><h6>YTD Dogs: 120-126</h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week HD’s: 4-2</h6></li>
-                      <li><h6>YTD Home Dogs: 42-44</h6></li>
+                      <li><h6>Last Week HD’s: 1-1</h6></li>
+                      <li><h6>YTD Home Dogs: 43-45</h6></li>
                     </ul>
                   </div>
               </div>
@@ -1447,13 +1447,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week SuFL:	1-2</h6></li>
-                      <li><h6>YTD Su Fav Loss:	33-37</h6></li>
+                      <li><h6>Last Week SuFL:	4-1</h6></li>
+                      <li><h6>YTD Su Fav Loss:	37-38</h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week SuDW:	2-1</h6></li>
-                      <li><h6>YTD Su Dog Win:	36-33</h6></li>
+                      <li><h6>Last Week SuDW:	4-1</h6></li>
+                      <li><h6>YTD Su Dog Win:	40-34</h6></li>
                     </ul>
                   </div>
               </div>
