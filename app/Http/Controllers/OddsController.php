@@ -552,6 +552,13 @@ class OddsController extends Controller
             ]
         );
         }
+        else if ($sport_id === '1'  && $league === 'NCAAF') {
+            return view('pages.odds.details_football_ncaaf', 
+            [
+                'odds' => $odds
+            ]
+        );
+        }
         else if ($sport_id === '2') {
             return view('pages.odds.details_basketball', 
             [
