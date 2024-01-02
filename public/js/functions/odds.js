@@ -25,11 +25,11 @@ $(document).ready(function(){
         else if (sport_id === 2) {
             $('#leagues').html('<a href="#nba" class="sport-content-conter">NBA</a><a href="#ncaab" class="sport-content-conter">NCAAB</a>');
         }
-                
+        
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
-            data: { sport_id: sport_id, default: 0, league: 0},
+            data: { sport_id: sport_id, default: 0, league: null},
             // dataType: 'JSON', 
             success:function(response){
                 $('#odds-details').html(response);
