@@ -8,6 +8,9 @@
 #first_table td:nth-child(5) span {
     padding: 0px 27px 0px 34px;
 }
+#odds-details {
+    height: 33vh;
+}
    </style>
 @php
    $current_league = 0;
