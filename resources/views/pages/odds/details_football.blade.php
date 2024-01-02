@@ -398,5 +398,5 @@
 
 
 @if ($loopCounter === 0)
-<p>No data found!</p>
+<p>No Games for Today!</p>
 @endif
