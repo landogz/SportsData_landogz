@@ -1674,7 +1674,6 @@ ul {
         #first_table td:nth-child(3) span{
     border-right: 1px solid #ddd !important;
     width: 40px;
-    padding-right: -3px;
   }
 
     #second_table .part-team {
