@@ -348,6 +348,16 @@
             <tr>
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-0</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>38'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Tennessee •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -361,14 +371,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            
-        
-            <tr>
-                <td class="first-column">CAROLINA</td>
-                <td>12/31</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Tennessee •</td>
@@ -385,7 +387,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-7 • FAVS: 1-3 • DOGS: 7-10</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-7 • FAVS: 2-3 • DOGS: 7-10</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -398,8 +400,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 Favs off Non Div vs -500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-1 Favs off Non Div vs -500</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -429,11 +431,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-23</h6>
+                <h6>16-23</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-8</h6>
+                <h6>4-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -467,7 +469,7 @@
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-18</h6>
+                <h6>11-18</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -522,7 +524,7 @@
             <div class="">
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

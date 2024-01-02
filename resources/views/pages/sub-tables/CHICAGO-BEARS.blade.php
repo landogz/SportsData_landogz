@@ -347,6 +347,16 @@
             <tr>
                 <td class="first-column">ATLANTA</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>37-17</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>39</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Green Bay •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -358,16 +368,7 @@
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
-                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            
-        
-            <tr>
-                <td class="first-column">ATLANTA</td>
-                <td>12/31</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@Green Bay •</td>
@@ -384,7 +385,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-5 • FAVS: 3-2 • DOGS: 6-9</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-5 • FAVS: 4-2 • DOGS: 6-9</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -402,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs Foe off Home</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-7 vs Foe off Home</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -432,7 +433,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-10</h6>
+                <h6>6-10</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -440,7 +441,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-18</h6>
+                <h6>12-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -470,7 +471,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -521,7 +522,7 @@
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-15</h6>
+                    <h6>12-15</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

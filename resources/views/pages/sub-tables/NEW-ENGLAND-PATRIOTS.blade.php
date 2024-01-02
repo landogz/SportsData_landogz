@@ -345,6 +345,16 @@
             <tr>
                 <td class="first-column">@Buffalo •</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-27</td>
+                <td style="text-align: center;">&nbsp;14'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>40</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY JETS •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -359,13 +369,6 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
-            
-            <tr>
-                <td class="first-column">@Buffalo •</td>
-                <td>12/31</td>
-                <td colspan="3">^0-4 L4</td>
-                <td colspan="3">4-0 Ou Game 16</td>
-            </tr>
             <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>1/7</td>
@@ -381,7 +384,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-6 • FAVS: 5-6 • DOGS: 2-6</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-6 • FAVS: 5-6 • DOGS: 3-6</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -399,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 off Non Div</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-7 off Non Div</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -444,7 +447,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-18</h6>
+                <h6>23-19</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -452,11 +455,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-13</h6>
+                <h6>17-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -475,7 +478,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-5</h6>
+                <h6>10-5</h6>
             </div>
         </div>
     </div>
@@ -507,7 +510,7 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>3-1</h6>
+                    <h6>4-1</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
@@ -518,7 +521,7 @@
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-11</h6>
+                    <h6>17-11</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

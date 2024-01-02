@@ -348,6 +348,16 @@
             <tr>
                 <td class="first-column">@NY Giants</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-25</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>43'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@San Francisco •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -362,13 +372,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-         
-            <tr>
-                <td class="first-column">@NY Giants</td>
-                <td>12/31</td>
-                <td colspan="3"></td>
-                <td colspan="3">4-1 SU Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@San Francisco •</td>
@@ -385,7 +388,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 9-2 • AWAY: 5-5 • FAVS: 9-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 9-2 • AWAY: 5-6 • FAVS: 9-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -448,11 +451,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-19</h6>
+                <h6>22-20</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -460,7 +463,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>19-11</h6>
+                <h6>19-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -475,7 +478,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-10</h6>
+                <h6>16-11</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -522,7 +525,7 @@
             <div class="">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-16</h6>
+                    <h6>12-17</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

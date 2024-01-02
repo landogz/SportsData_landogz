@@ -349,6 +349,16 @@
             <tr>
                 <td class="first-column">@Houston •</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-26</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">RDL</td>
+                <td>44</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">JACKSONVILLE •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -362,14 +372,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            
-        
-            <tr>
-                <td class="first-column">@Houston •</td>
-                <td>12/31</td>
-                <td colspan="3">^1-4 L5 / 3-7 A</td>
-                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
@@ -386,7 +388,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-4 • FAVS: 6-6 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-5 • FAVS: 6-6 • DOGS: 3-5</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -409,13 +411,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 -500 Dogs</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-12 -500 Dogs</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-17 vs Foe off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-18 vs Foe off Loss</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -449,7 +451,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-21</h6>
+                <h6>22-22</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -457,11 +459,11 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-15</h6>
+                <h6>16-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -476,7 +478,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -512,18 +514,18 @@
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-1</h6>
+                    <h6>4-2</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>4-2</h6>
+                    <h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-11</h6>
+                    <h6>16-12</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

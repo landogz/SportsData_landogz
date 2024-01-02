@@ -347,6 +347,16 @@
             <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-20</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>42'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">HOUSTON •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -360,14 +370,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-            
-       
-            <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td>12/31</td>
-                <td colspan="3">0-3 L3H</td>
-                <td colspan="3">0-4 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">HOUSTON •</td>
@@ -384,7 +386,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-8 • FAVS: 5-6 • DOGS: 2-6</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-8 • FAVS: 5-7 • DOGS: 2-6</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -402,8 +404,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-14 +500 2nd BB Non Div</h6>
-                <h6>( 1-1 )</h6>
+                <h6>3-15 +500 2nd BB Non Div</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -428,11 +430,11 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-22</h6>
+                <h6>18-23</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -440,7 +442,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-17</h6>
+                <h6>11-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +468,7 @@
         <div class="">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -521,7 +523,7 @@
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-11</h6>
+                    <h6>15-12</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

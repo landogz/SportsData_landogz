@@ -205,6 +205,17 @@
             <tr>
                 <td class="first-column">DETROIT S</td>
                 <td class="categories-border-right">12/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-20</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>53</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+            <tr>
+                <td class="first-column">@Washington •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -219,12 +230,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-       
-            <tr>
-                <td class="first-column">DETROIT S</td>
-                <td>12/30</td>
-                <td colspan="6">3-1 L4</td>
-            </tr>
             <tr>
                 <td class="first-column">@Washington •</td>
                 <td>1/7</td>
@@ -239,7 +244,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-7 • FAVS: 9-7 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-7 • FAVS: 9-8 • DOGS: 3-2</h6>
         
     </div>
 
@@ -258,17 +263,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 HF's w/ Rvg ( 0-9 vs NDiv )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-12 Non Div HF's</h6>
+                <h6>( 0-1 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs Foe off Dog Win</h6>
+                <h6>2-10 vs Foe off H & BB Loss</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU vs A vs Foe off Ndiv</h6>
+                <h6>1-7 oU Away vs Foe off Ndiv</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>
@@ -284,11 +289,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>25-15</h6>
+                <h6>25-16</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-14</h6>
+                <h6>20-15</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -296,7 +301,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-11</h6>
+                <h6>19-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -322,7 +327,7 @@
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>16-9</h6>
+                <h6>16-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -377,7 +382,7 @@
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>18-9</h6>
+                    <h6>18-10</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

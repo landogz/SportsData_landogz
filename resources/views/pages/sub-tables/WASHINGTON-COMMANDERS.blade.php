@@ -347,6 +347,16 @@
             <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">12/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-27</td>
+                <td style="text-align: center;">&nbsp;14</td>
+                <td class="categories-border-right">HDL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">DALLAS •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -360,14 +370,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-          
-            <tr>
-                <td class="first-column">SAN FRANCISCO</td>
-                <td>12/30</td>
-                <td colspan="3"></td>
-                
-                <td colspan="3">1-5 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">DALLAS •</td>
@@ -384,7 +386,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q4 • ATS RESULTS GAMES 13-17  2019</h6>
-        <h6 class="fourteen-px">HOME:  3-7  • AWAY:  3-4  • FAVS:  1-3  • DOGS:  6-9</h6>
+        <h6 class="fourteen-px">HOME:  3-8  • AWAY:  3-4  • FAVS:  1-3  • DOGS:  6-10</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -402,8 +404,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Foe off DD Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-3 vs Foe off DD Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -428,7 +430,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-23</h6>
+                <h6>14-24</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -436,11 +438,11 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-14</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-15</h6>
+                <h6>12-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +468,7 @@
         <div class="">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-16</h6>
+                <h6>11-17</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -521,7 +523,7 @@
             <div class="">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-14</h6>
+                    <h6>10-15</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

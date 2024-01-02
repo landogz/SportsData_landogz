@@ -349,6 +349,16 @@
             <tr>
                 <td class="first-column">@Chicago</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-37</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>39</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@New Orleans •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -363,14 +373,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            
-      
-            <tr>
-                <td class="first-column">@Chicago</td>
-                <td>12/31</td>
-                <td colspan="3">1-3 L4</td>
-                <td colspan="3"></td>
             </tr>
             <tr>
                 <td class="first-column">@New Orleans •</td>
@@ -387,7 +389,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-5 • FAVS: 4-4 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-6 • FAVS: 4-4 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -410,8 +412,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off Win 2nd BB Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-9 off Win 2nd BB Non Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -450,19 +452,19 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>4-6</h6>
+                <h6>19-20</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-4</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-16</h6>
+                <h6>16-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-13</h6>
+                <h6>15-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -477,7 +479,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -524,7 +526,7 @@
             <div class="">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>10-16</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

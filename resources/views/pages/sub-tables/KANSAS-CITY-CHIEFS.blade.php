@@ -345,6 +345,16 @@
             <tr>
                 <td class="first-column">CINCINNATI</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>25-17</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFW</td>
+                <td>45'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@LA Chargers •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -358,14 +368,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-            
-        
-            <tr>
-                <td class="first-column">CINCINNATI</td>
-                <td>12/31</td>
-                <td colspan="3">^1-5 L6 / 7-2 A</td>
-                <td colspan="3">6-1 Ou Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@LA Chargers •</td>
@@ -382,7 +384,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-5 • FAVS: 8-9 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-5 • FAVS: 9-9 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -400,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 HF's off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-3 HF's off Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -426,11 +428,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-26</h6>
+                <h6>24-26</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>23-22</h6>
+                <h6>24-22</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -438,7 +440,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-18</h6>
+                <h6>20-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -468,7 +470,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>10-9</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -519,7 +521,7 @@
             <div class="">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-11</h6>
+                    <h6>17-11</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

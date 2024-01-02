@@ -346,6 +346,16 @@
             <tr>
                 <td class="first-column">@Kansas City</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-25</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">RDL</td>
+                <td>45'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">CLEVELAND •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -359,14 +369,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            
-          
-            <tr>
-                <td class="first-column">@Kansas City</td>
-                <td>12/31</td>
-                <td colspan="3">3-1 L4</td>
-                <td colspan="3">5-1 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">CLEVELAND •</td>
@@ -383,7 +385,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-2 • FAVS: 5-2 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-3 • FAVS: 5-2 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -401,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-6 Away Games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>16-7 Away Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -411,8 +413,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU Away vs +500 Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 oU Away vs +500 Foe</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -446,7 +448,7 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>27-16</h6>
+                <h6>27-17</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -454,11 +456,11 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>19-9</h6>
+                <h6>19-10</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>20-13</h6>
+                <h6>20-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -477,7 +479,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-4</h6>
+                <h6>9-5</h6>
             </div>
         </div>
     </div>
@@ -520,7 +522,7 @@
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-9</h6>
+                    <h6>16-10</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

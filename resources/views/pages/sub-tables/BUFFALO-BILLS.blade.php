@@ -347,6 +347,16 @@
             <tr>
                 <td class="first-column">NEW ENGLAND •</td>
                 <td class="categories-border-right">12/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-21</td>
+                <td style="text-align: center;">-14'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>40</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@Miami •</td>
+                <td class="categories-border-right">1/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -360,13 +370,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        
-            <tr>
-                <td class="first-column">NEW ENGLAND •</td>
-                <td>12/31</td>
-                <td colspan="3">^4-0 L4</td>
-                <td colspan="3">4-1 ATS Game 16</td>
             </tr>
             <tr>
                 <td class="first-column">@Miami •</td>
@@ -383,7 +386,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-3 • FAVS: 8-3 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 6-3 • FAVS: 8-4 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -396,13 +399,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 off Non Div</h6>
-                <h6>( 2-1 )</h6>
+                <h6>12-4 off Non Div</h6>
+                <h6>( 2-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 +500 Favs vs -500 Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-2 +500 Favs vs -500 Foe</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -427,11 +430,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-20</h6>
+                <h6>23-21</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-17</h6>
+                <h6>21-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -439,7 +442,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -465,7 +468,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-14</h6>
+                <h6>12-15</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -490,7 +493,7 @@
             <div class="border-light-red-light-blue-solid-header-between-white">
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>6-6</h6>
+                    <h6>6-7</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -520,7 +523,7 @@
             <div class="">
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-13</h6>
+                    <h6>13-14</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
