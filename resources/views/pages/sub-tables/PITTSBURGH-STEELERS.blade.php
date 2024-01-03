@@ -356,7 +356,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Baltimore •</td>
-                <td class="categories-border-right">1/7</td>
+                <td class="categories-border-right">1/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -373,7 +373,7 @@
             </tr>
             <tr>
                 <td class="first-column">@Baltimore •</td>
-                <td>1/7</td>
+                <td>1/6</td>
                 <td colspan="3"></td>
                 <td colspan="3"></td>
             </tr>

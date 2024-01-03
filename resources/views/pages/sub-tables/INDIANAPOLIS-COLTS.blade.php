@@ -356,7 +356,7 @@
             </tr>
             <tr>
                 <td class="first-column">HOUSTON •</td>
-                <td class="categories-border-right">1/7</td>
+                <td class="categories-border-right">1/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -373,7 +373,7 @@
             </tr>
             <tr>
                 <td class="first-column">HOUSTON •</td>
-                <td>1/7</td>
+                <td>1/6</td>
                 <td colspan="3">^7-3 L10</td>
                 <td colspan="3">0-2 ATS Game 17</td>
             </tr>

@@ -411,7 +411,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>=1-7 Dogs 6 > off Loss</h6>
+                <h6>1-7 Dogs 6 > off Loss</h6>
                 <h6>( 2-1 )</h6>
             </div>
 
