@@ -674,7 +674,7 @@ class OddsController extends Controller
                     endif;
                 endif;
 
-            elseif(in_array((int)$odd->league_id, array(9, 10, 14))):
+            elseif(in_array((int)$odd->league_id, array(9, 10, 14))): 
 
                 if((int)$game_period->period_id == 240):
                     if($odd->rot == $odd->away_rot):
