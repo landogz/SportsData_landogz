@@ -437,8 +437,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-4 vs Foe Scored 40 > Pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 vs Foe Scored 40 > Pts</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

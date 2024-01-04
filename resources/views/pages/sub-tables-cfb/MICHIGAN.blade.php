@@ -440,8 +440,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-16 off Big10 Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-2 off Big10 Foes</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
