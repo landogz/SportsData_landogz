@@ -315,12 +315,12 @@
             <tr>
                 <td class="first-column">vs Notre Dame</td>
                 <td class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>8-40</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">NDL</td>
+                <td>40'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #F15D22;color:white;">
                 <td class="first-column"></td>
@@ -330,12 +330,7 @@
             </tr>
           
           
-            <tr>
-                <td class="first-column">Sun Bowl</td>
-                <td class="categories-border-right">12/29</td>
-                <td colspan="3"></td>                
-                <td colspan="2">0-3 oU Game 13</td>
-            </tr>
+          
 
         </tbody>
     </table>

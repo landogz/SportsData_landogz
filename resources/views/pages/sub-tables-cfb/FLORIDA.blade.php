@@ -338,12 +338,12 @@
             <tr>
                 <td class="first-column">vs Georgia</td>
                 <td class="categories-border-right">12/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-36</td>
+                <td style="text-align: center;">&nbsp;23'</td>
+                <td class="categories-border-right">NDL</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
@@ -353,12 +353,7 @@
             </tr>
         
            
-            <tr>
-                <td class="first-column">Orange Bowl</td>
-                <td class="categories-border-right">12/30</td>
-                <td colspan="3"></td>
-                <td colspan="3">1-4 oU Game 14</td>
-            </tr>
+           
         </tbody>
     </table>
    

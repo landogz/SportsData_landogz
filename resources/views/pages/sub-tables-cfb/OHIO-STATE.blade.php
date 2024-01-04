@@ -323,12 +323,12 @@
                 <!-- <td class="first-column">BIG10 Championship</td> -->
                 <td class="first-column">vs Missouri</td>
                 <td class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-14</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">NFL</td>
+                <td>51</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             
             <tr style="background-color: #CD1446;color: white;">
@@ -341,14 +341,7 @@
             </tr>
           
          
-            <tr>
-                <!-- <td class="first-column">BIG10 Championship</td> -->
-                <td class="first-column">Cotton Bowl</td>
-                <td class="categories-border-right">12/29</td>
-                <td style="color: white !important;"></td>
-                <td colspan="2"></td>
-                <td colspan="3">3-1 Game 13</td>
-            </tr>
+          
 
         </tbody>
     </table>

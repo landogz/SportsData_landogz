@@ -323,12 +323,12 @@
             <tr>
                 <td class="first-column">vs Florida St</td>
                 <td class="categories-border-right">12/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>63-3</td>
+                <td style="text-align: center;">-23'</td>
+                <td class="categories-border-right">NFW</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
@@ -338,13 +338,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-            <tr>
-                <td class="first-column">Orange Bowl</td>
-                <td class="categories-border-right">12/30</td>
-                <td style="color: white !important;"></td>
-                <td colspan="2"></td>                
-                <td colspan="3">1-3 oU Game 14</td>
-            </tr>
+        
         </tbody>
     </table>
     <div class="tendencies-dark-light-green-wrapper"  style="margin-top:10px;">

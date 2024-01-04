@@ -328,12 +328,12 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">vs Michigan</td>
                 <td class="categories-border-right">1/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L&nbsp;OT</td>
+                <td>20-27</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">NDL</td>
+                <td>45'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
@@ -342,13 +342,7 @@ padding: 0px 5px !important;
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">CFB Playoff</td>
-                <td class="categories-border-right">1/1</td>
-                <td style="color: white !important;"></td>
-                <td colspan="2"></td>
-                <td colspan="3">1-4 oU Game 14</td>
-            </tr>
+        
         </tbody>
     </table>
     <div class="tendencies-blue-wrapper" style="margin-top:10px;">
