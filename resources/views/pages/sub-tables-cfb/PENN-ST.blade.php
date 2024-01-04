@@ -314,12 +314,12 @@
                 <td class="first-column">vs Ole Miss</td>
                 <!-- <td class="first-column">BIG10 Championship</td> -->
                 <td class="categories-border-right">12/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>25-38</td>
+                <td style="text-align: center;">-5</td>
+                <td class="categories-border-right">NFL</td>
+                <td>53</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
@@ -330,14 +330,7 @@
             </tr>
        
          
-            <tr>
-                <td class="first-column">Peach Bowl</td>
-                <!-- <td class="first-column">BIG10 Championship</td> -->
-                <td class="categories-border-right">12/30</td>
-                <td></td>
-                <td colspan="2"></td>                
-                <td colspan="3" >5-1 Ou Game 13</td>
-            </tr>
+          
 
         </tbody>
     </table>

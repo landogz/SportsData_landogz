@@ -325,12 +325,12 @@
             <tr>
                 <td class="first-column">vs Liberty</td>
                 <td class="categories-border-right">1/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>  
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>45-6</td>
+                <td style="text-align: center;">-18</td>
+                <td class="categories-border-right">NFW</td>
+                <td>70'</td>
+                <td class="categories-border-right">Und</td>  
             </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -339,13 +339,7 @@
                 <td colspan="2">ATS SERIES</td>                
                 <td colspan="3" >GAME NO. MRT</td>
             </tr>          
-            <tr>
-                <td class="first-column">Fiesta Bowl</td>
-                <td class="categories-border-right">1/1</td>
-                <td></td>
-                <td colspan="2"></td>                
-                <td colspan="3" >4-0 Ou Game 14</td>
-            </tr>
+          
 
         </tbody>
     </table>

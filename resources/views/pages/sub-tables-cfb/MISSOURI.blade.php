@@ -330,13 +330,13 @@
                 <td class="first-column">vs Ohio St</td>
                 <!-- <td class="first-column">SEC Championship </td> -->
                 <td class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>14-3</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">NDW</td>
 
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td>51</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             
             <tr style="background-color: #BD8927;color:white !important;">
@@ -348,14 +348,6 @@
             </tr>
           
        
-            <tr>
-                <td class="first-column">Cotton Bowl</td>
-                <!-- <td class="first-column">SEC Championship </td> -->
-                <td class="categories-border-right">12/29</td>
-                <td style="color: white !important;"></td>
-                <td colspan="2"></td>
-                <td colspan="3">2-9 Game 13</td>
-            </tr>
         </tbody>
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">

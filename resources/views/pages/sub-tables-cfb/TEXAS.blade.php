@@ -323,12 +323,12 @@
             <tr>
                 <td class="first-column">vs Washington</td>
                 <td class="categories-border-right">1/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>31-37</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">NFL</td>
+                <td>61</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column">SITE/ FOE </td>
@@ -337,12 +337,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-            <tr>
-                <td class="first-column">CFB Playoff</td>
-                <td class="categories-border-right">1/1</td>
-                <td colspan="3" style="color: white !important;"></td>                
-                <td colspan="3" style="color: white !important;"></td>
-            </tr>
+          
         
 
         </tbody>
