@@ -20,10 +20,10 @@ $(document).ready(function(){
         var ariaControls = $(this).attr('aria-controls');
         $('#leagues').html('');
         if (sport_id === 1) {
-            $('#leagues').html('<a href="" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >NFL</a><a href="" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF">NCAAF</a><a href="" class="sport-content-conter" data-sportid="1" data-league="CFL">CFL</a>');
+            $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF">NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL">CFL</a>');
         }
         else if (sport_id === 2) {
-            $('#leagues').html('<a href="" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA">NBA</a><a href="" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB">NCAAB</a>');
+            $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA">NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB">NCAAB</a>');
         }
         
         $.ajax({
