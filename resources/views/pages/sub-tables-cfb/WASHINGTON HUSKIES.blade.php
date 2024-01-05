@@ -336,11 +336,33 @@
                 <td class="categories-border-right">OVR</td>  
            
             </tr>
+            <tr>
+                <td class="first-column">vs Michigan</td>
+                <td class="categories-border-right" >1/8</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right"></td>
+                <td>56'</td>
+                <td class="categories-border-right"></td>  
+           
+            </tr>
             <tr style="background-color: #37246A;color: white;">
                 <td class="first-column"></td>
-                <td style="color: black !important;">DATE</td>
-                <td colspan="3" style="color: black !important;">ATS SERIES</td>                
-                <td colspan="3" style="color: black !important;">GAME NO. MRT</td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+            <tr>
+                <td class="first-column">Championship</td>
+                <td class="categories-border-right" >1/8</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>  
+           
             </tr>
      
         </tbody>
@@ -539,16 +561,16 @@
             <div class="vr-custom-for-table"></div>
             <div class="border-light-blue-orange-blue-green-solid-header-between-white">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
-                    <h6>Awa</h6>
-                    <h6>7-3</h6>
+                    <h6>Away</h6>
+                    <h6>8-3</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>A Fav</h6>
                     <h6>6-2</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
-                    <h6>DD RF</h6>
-                    <h6>1-1</h6>
+                    <h6>Adogs</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
