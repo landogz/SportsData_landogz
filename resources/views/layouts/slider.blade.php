@@ -37,7 +37,7 @@
         <!-- banner end -->
 
         <script>
-            document.getElementById("oddsButton").addEventListener("click", function(event) {
-                event.preventDefault(); // Prevent the default click behavior
-            });
+            // document.getElementById("oddsButton").addEventListener("click", function(event) {
+            //     event.preventDefault(); // Prevent the default click behavior
+            // });
         </script>
