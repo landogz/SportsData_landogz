@@ -12,20 +12,40 @@
 @php
    $current_league = 0;
    $current_sport_id = 0;
-   $loopCounter = 0;
-   $loopCounter_inside = 0;
+   $loopCounter_outside_1 = 0;
+   $loopCounter_inside_1 = 0;
+   $loopCounter_outside_2 = 0;
+   $loopCounter_inside_2 = 0;
    $leagueCounters = [];
 @endphp
 
-@forelse ($odds as $odd)
-    @if ($odd[0]->league_id == 1)
-        @php
-            $loopCounter++; 
-        @endphp
-    @endif
+@forelse ($odds as $odd_league1)
+@if ($odd_league1[0]->sportsbook_id == 52)   
+      @php  
+         $eventDate = \Carbon\Carbon::parse($odd_league1[0]->event_date_formatted);
+         $today = \Carbon\Carbon::now();
+
+         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
+
+      @endphp
+
+   @if ($isAfterToday)
+      @if ($odd_league1[0]->league_id == 1)
+         @php
+               $loopCounter_outside_1++; 
+         @endphp
+      @endif
+      @if ($odd_league1[0]->league_id == 2)
+         @php
+               $loopCounter_outside_2++; 
+         @endphp
+      @endif
+   @endif
+@endif
 @empty
          @php
-            $loopCounter = 0 ;
+            $loopCounter_outside_1 = 0 ;
+            $loopCounter_outside_2 = 0 ;
          @endphp
 @endforelse
 
@@ -53,20 +73,15 @@
             $leagueCounters[$odd[0]->league_id] = 0;
          @endphp
       @endif
-      @if ($odd[0]->league_id == 1)
-         @php
-               $loopCounter_inside++; 
-         @endphp
-      @endif
+      
       @php
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
 
-         // Check if the event date is today or any day after today up to next Monday
-      $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
+         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
 
       @endphp
-      @if ($odd[0]->league_id == 1)
+      @if ($odd[0]->league_id == 1 || $odd[0]->league_id == 2)
       @if ($isAfterToday)
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
@@ -392,17 +407,31 @@
             </tr>
          </table>
       </div>
-
-      <!-- @if ( $leagueCounters[$odd[0]->league_id] == 0 && $odd[0]->league_id == 1 )
-            <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
-      @endif -->
-
-      @if ($loopCounter == $loopCounter_inside && $odd[0]->league_id == 1)
-            <button data-sportid="{{$odd[0]->sport_id}}" data-league="{{ ($odd[0]->league_id == 1) ? 'NFL' : 'NCAAF' }}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
+   
+      @if ($odd[0]->league_id == 1)
+         @php
+               $loopCounter_inside_1++; 
+         @endphp
       @endif
-     
+      @if ($odd[0]->league_id == 2)
+         @php
+               $loopCounter_inside_2++; 
+         @endphp
+      @endif
+
+      @if ($odd[0]->league_id == 1)
+         @if ($loopCounter_outside_1 == $loopCounter_inside_1)
+               <button data-sportid="{{$odd[0]->sport_id}}" data-league="{{ ($odd[0]->league_id == 1) ? 'NFL' : 'NCAAF' }}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
+         @endif
+      @endif
+
+      @if ($odd[0]->league_id == 2)
+         @if ($loopCounter_outside_2 == $loopCounter_inside_2)
+               <button data-sportid="{{$odd[0]->sport_id}}" data-league="{{ ($odd[0]->league_id == 1) ? 'NFL' : 'NCAAF' }}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
+         @endif
+      @endif
+
       @php
-         $loopCounter++;
          $leagueCounters[$odd[0]->league_id]++;
       @endphp
 
@@ -417,8 +446,3 @@
 @empty
     <p>No data found!</p>
 @endforelse
-
-
-@if ($loopCounter === 0)
-<p>No Games for Today!</p>
-@endif
