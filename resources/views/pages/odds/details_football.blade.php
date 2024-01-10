@@ -13,8 +13,21 @@
    $current_league = 0;
    $current_sport_id = 0;
    $loopCounter = 0;
+   $loopCounter_inside = 0;
    $leagueCounters = [];
 @endphp
+
+@forelse ($odds as $odd)
+    @if ($odd[0]->league_id == 1)
+        @php
+            $loopCounter++; 
+        @endphp
+    @endif
+@empty
+         @php
+            $loopCounter = 0 ;
+         @endphp
+@endforelse
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
@@ -38,6 +51,11 @@
       @if (!isset($leagueCounters[$odd[0]->league_id]))
          @php
             $leagueCounters[$odd[0]->league_id] = 0;
+         @endphp
+      @endif
+      @if ($odd[0]->league_id == 1)
+         @php
+               $loopCounter_inside++; 
          @endphp
       @endif
       @php
@@ -379,7 +397,7 @@
             <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
       @endif -->
 
-      @if ($odd[0]->league_id != $current_league)
+      @if ($loopCounter == $loopCounter_inside && $odd[0]->league_id == 1)
             <button data-sportid="{{$odd[0]->sport_id}}" data-league="{{ ($odd[0]->league_id == 1) ? 'NFL' : 'NCAAF' }}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league">More Odds</button>
       @endif
      
