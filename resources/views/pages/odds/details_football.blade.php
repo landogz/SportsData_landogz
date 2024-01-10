@@ -25,7 +25,7 @@
          $eventDate = \Carbon\Carbon::parse($odd_league1[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
 
-         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
+         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::TUESDAY)));
 
       @endphp
 
@@ -78,7 +78,7 @@
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
 
-         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
+         $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::TUESDAY)));
 
       @endphp
       @if ($odd[0]->league_id == 1 || $odd[0]->league_id == 2)
