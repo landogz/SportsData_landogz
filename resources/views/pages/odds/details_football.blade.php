@@ -66,7 +66,7 @@
       $isAfterToday = $eventDate->isToday() || ($eventDate->isAfter($today) && $eventDate->isBefore($today->copy()->next(\Carbon\Carbon::MONDAY)));
 
       @endphp
-      @if ($odd[0]->league_id == 1 || $odd[0]->league_id == 2 )
+      @if ($odd[0]->league_id == 1)
       @if ($isAfterToday)
       <div style="overflow-x:scroll;">           
          <!-- table for Game Tab -->
