@@ -14,7 +14,7 @@
    overflow: scroll;
   }
   .single-sport-box{
-   width: 432px;
+   width: 490px !important;
   }
 }
 /* 
