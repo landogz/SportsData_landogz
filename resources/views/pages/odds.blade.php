@@ -13,6 +13,9 @@
    width: 439px;
    overflow: scroll;
   }
+  .single-sport-box{
+   width: 432px;
+  }
 }
 /* 
 #odds-details {
