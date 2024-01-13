@@ -5,7 +5,15 @@
 .container {
     max-width: 1400px;
 }
-
+@media only screen and (max-width: 600px) {
+  .hide-mobile{
+   display:none !important;
+  }
+  .events{
+   width: 439px;
+   overflow: scroll;
+  }
+}
 /* 
 #odds-details {
     width: 55vw;
