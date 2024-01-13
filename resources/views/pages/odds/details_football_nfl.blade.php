@@ -45,7 +45,7 @@
          $today = \Carbon\Carbon::now();
       @endphp
       @if ($odd[0]->league_id == 1)
-      <div style="overflow-x:scroll;">           
+      <div class="events">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
             <thead class="center-vertical">
@@ -97,7 +97,7 @@
                                     </td>
                                     <td style="padding-left: 8px !important;">
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>

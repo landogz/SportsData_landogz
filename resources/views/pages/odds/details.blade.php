@@ -8,6 +8,15 @@
 #first_table td:nth-child(5) span {
     padding: 0px 27px 0px 34px;
 }
+@media only screen and (max-width: 600px) {
+  .hide-mobile{
+   display:none !important;
+  }
+  .events{
+   width: 439px;
+   overflow: scroll;
+  }
+}
    </style>
 @php
    $current_league = 0;
@@ -34,7 +43,7 @@
       @if ($odd[0]->league_id == 1)
       @if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3)
       
-      <div style="overflow-x:scroll;">           
+      <div class="events">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
             <thead class="center-vertical">
@@ -86,7 +95,7 @@
                                     </td>
                                     <td style="padding-left: 8px !important;">
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
@@ -376,7 +385,7 @@
    @endif
  
 @empty
-    <p>No data found!</p>
+
 @endforelse
 
 @if ($loopCounter !=0)
@@ -439,7 +448,7 @@
          $league_print = '';
          @endphp
       @endif
-      <div style="overflow-x:scroll;">           
+      <div class="events">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
             <thead class="center-vertical">
@@ -491,7 +500,7 @@
                                     </td>
                                     <td style="padding-left: 8px !important;">
                                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number  hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
