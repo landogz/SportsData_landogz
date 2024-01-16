@@ -508,7 +508,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -550,7 +550,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -591,7 +591,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -632,7 +632,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -666,7 +666,7 @@
                 <div class="d-flex">
                     <button class="btn card">Apply Filters</button>
                     <button class="btn card border-red">YTD</button>
-                    <button class="btn card">1st H</button>
+                    <!-- <button class="btn card">1st H</button> -->
                     <button class="btn card">Series</button>
                     <button class="btn card">Clear</button>
                 </div>
@@ -807,7 +807,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -849,7 +849,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -890,7 +890,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -931,7 +931,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="60" height="50" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -965,7 +965,7 @@
                 <div class="d-flex">
                     <button class="btn card">Apply Filters</button>
                     <button class="btn card border-red">YTD</button>
-                    <button class="btn card">1st H</button>
+                    <!-- <button class="btn card">1st H</button> -->
                     <button class="btn card">Series</button>
                     <button class="btn card">Clear</button>
                 </div>
