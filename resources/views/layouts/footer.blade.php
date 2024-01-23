@@ -176,7 +176,7 @@
                 <div class="useful-links">
                     <h3>GRAPHICS</h3>
                     <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
-                        <img id="image_landogz" src="http://127.0.0.1:8000/img/landogz.png" alt="Landogz Web Solutions" style="width: 70%;">
+                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                         <p>HTML Designs by <br> 'ROLAN'</p>
                     </div>
                     <div class="support" style="margin-top:20px;margin-bottom:20px">
