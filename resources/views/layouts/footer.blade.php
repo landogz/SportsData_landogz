@@ -21,6 +21,9 @@
                     <div class="social">
                         <ul>
                             <li>
+                            <a href="https://spoutible.com/SportsData" target="_blank" class="social-icon">
+                                    <i class="fab fa-times"></i>
+                                </a>
                                 <a href="https://www.facebook.com/Sportsdata4D" target="_blank" class="social-icon">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
