@@ -53,7 +53,7 @@
                                 </span>
                                 <span class="text">
                                     <span class="title">Mail Us</span>
-                                    <a href="mailto:info@sportsdata.com"><span class="descr">info@sportsdata.com</span></a>
+                                    <a href="mailto:mjr@sportsdata.com"><span class="descr">mjr@sportsdata.com</span></a>
                                 </span>
                             </li>
                             <li>
@@ -96,7 +96,7 @@
                                 </li>
                     </ul>
                 </div>
-                <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
+                <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                     <p>HTML Designs by <br> 'ROLAN'</p>
                 </div>
@@ -117,7 +117,7 @@
                                 </span>
                             </li>
                         </ul>
-                    </div>
+                    </div> -->
             </div>
             <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">
@@ -170,6 +170,34 @@
                             <a href="#">TENNIS</a>
                         </li>
                     </ul>
+                </div>
+            </div>
+            <div class="col-xl-2 col-lg-2 col-md-3">
+                <div class="useful-links">
+                    <h3>GRAPHICS</h3>
+                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
+                        <img id="image_landogz" src="http://127.0.0.1:8000/img/landogz.png" alt="Landogz Web Solutions" style="width: 70%;">
+                        <p>HTML Designs by <br> 'ROLAN'</p>
+                    </div>
+                    <div class="support" style="margin-top:20px;margin-bottom:20px">
+                        <ul>
+                            <li>
+                                <span class="icon">
+                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
+                                </span>
+                                <span class="text">
+                                    <span class="title" style="font-size: 16px;
+                                    font-weight: 500;
+                                    color: #bbb;
+                                    opacity: .9;">Get In Touch</span>
+                                  
+                                </span>
+                            </li>
+                            <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
+                                  font-size: 14px;
+                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -236,7 +264,7 @@
         <div class="row justify-content-between">
             <div class="col-xl-5 col-md-6 col-lg-6 d-lg-flex d-lg-flex d-block align-items-center">
                 <p class="copyright-text">
-                    <a href="#">Sportsdata Odds</a> © 2023. PRIVACY POLICY
+                    <a href="#">Sportsdata Odds</a> © 2024. PRIVACY POLICY
                 </p>
             </div>
             <div class="text-right col-md-6 col-xl-4 col-lg-6 d-xl-flex d-lg-flex d-block align-items-center">
