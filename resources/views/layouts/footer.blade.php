@@ -22,7 +22,7 @@
                         <ul>
                             <li>
                             <a href="https://spoutible.com/SportsData" target="_blank" class="social-icon">
-                                    <i class="fab fa-times"></i>
+                                    <img src="{{ asset('img/logos/twitter.png') }}" alt="">
                                 </a>
                                 <a href="https://www.facebook.com/Sportsdata4D" target="_blank" class="social-icon">
                                     <i class="fab fa-facebook-f"></i>
