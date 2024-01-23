@@ -22,13 +22,13 @@
                         <ul>
                             <li>
                             <a href="https://spoutible.com/SportsData" target="_blank" class="social-icon">
-                                    <img src="{{ asset('img/logos/twitter.png') }}" alt="">
+                                    <img src="{{ asset('img/logos/spoutible.png') }}" alt="">
                                 </a>
                                 <a href="https://www.facebook.com/Sportsdata4D" target="_blank" class="social-icon">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
                                 <a href="https://twitter.com/sporstsdataq" target="_blank" class="social-icon">
-                                    <i class="fab fa-twitter"></i>
+                                <img src="{{ asset('img/logos/twitter.png') }}" alt="">
                                 </a>
                                 <a href="#" class="social-icon">
                                     <i class="fab fa-instagram"></i>
