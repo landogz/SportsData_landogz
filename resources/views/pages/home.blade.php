@@ -919,11 +919,26 @@
         </div>
 	<!-- news letter end -->
 
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
 <script>
     if (window.innerWidth <= 767) {
         var ballHeading = document.getElementById("ball-heading");
         ballHeading.innerHTML = ballHeading.innerHTML.replace("Ball", "Ball<br>");
     }
+
+	$(document).ready(function(){
+		$.ajax({
+		    url: 'http://18.235.249.51/sportsdata-experts/api/get_featured?req_from=odds',
+		    type: 'GET',
+		    success: function(data, status) {
+		        alert("Data: " + data + "\nStatus: " + status);
+		    },
+		    error: function(xhr, status, error) {
+		        alert("Error: " + error + "\nStatus: " + status);
+		    }
+		});
+	});
+	
 </script>
 
 @endsection
