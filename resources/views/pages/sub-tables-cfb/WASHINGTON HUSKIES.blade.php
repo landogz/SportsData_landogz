@@ -339,12 +339,12 @@
             <tr>
                 <td class="first-column">vs Michigan</td>
                 <td class="categories-border-right" >1/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4'</td>
-                <td class="categories-border-right"></td>
-                <td>56'</td>
-                <td class="categories-border-right"></td>  
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-34</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">NDL</td>
+                <td>55</td>
+                <td class="categories-border-right">Und</td>  
            
             </tr>
             <tr style="background-color: #37246A;color: white;">
@@ -353,7 +353,7 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">Championship</td>
                 <td class="categories-border-right" >1/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
@@ -363,7 +363,7 @@
                 <td></td>
                 <td class="categories-border-right"></td>  
            
-            </tr>
+            </tr> -->
      
         </tbody>
     </table>
