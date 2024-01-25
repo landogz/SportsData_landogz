@@ -355,12 +355,12 @@
             <tr>
                 <td class="first-column">@LA Chargers •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>13-12</td>
                 <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">ADW</td>
                 <td>35'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -369,12 +369,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@LA Chargers •</td>
                 <td>1/7</td>
                 <td colspan="3">1-5 L6H</td>
                 <td colspan="3">2-0 Ou Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

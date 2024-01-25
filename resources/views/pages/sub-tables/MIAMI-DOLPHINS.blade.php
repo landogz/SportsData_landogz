@@ -360,12 +360,12 @@
             <tr>
                 <td class="first-column">BUFFALO •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-21</td>
                 <td style="text-align: center;">2'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
                 <td>48</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
@@ -374,12 +374,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">BUFFALO •</td>
                 <td>1/7</td>
                 <td colspan="3">^3-0 L3</td>
                 <td colspan="3">2-0 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

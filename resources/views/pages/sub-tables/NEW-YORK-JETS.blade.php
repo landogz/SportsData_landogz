@@ -356,12 +356,12 @@
             <tr>
                 <td class="first-column">@New England •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right"></td>
-                <td>30'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-3</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>28'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
 
             <tr style="background-color: #0D6953;color: white;">
@@ -372,12 +372,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@New England •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

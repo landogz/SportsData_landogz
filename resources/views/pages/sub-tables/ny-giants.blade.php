@@ -358,12 +358,12 @@
             <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right"></td>
-                <td>42</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-10</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">HDW</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
@@ -372,13 +372,13 @@
 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-3 L4</td>
                 
                 <td colspan="3">0-2 oU Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

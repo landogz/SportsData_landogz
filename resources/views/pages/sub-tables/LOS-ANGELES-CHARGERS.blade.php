@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>12-13</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 <td>35'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -371,12 +371,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-1 L6 / 7-2 H</td>
                 <td colspan="3">2-0 Ou Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

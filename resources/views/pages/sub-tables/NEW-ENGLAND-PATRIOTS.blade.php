@@ -355,12 +355,12 @@
             <tr>
                 <td class="first-column">NY JETS •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-17</td>
                 <td style="text-align: center;">-2</td>
-                <td class="categories-border-right"></td>
-                <td>30'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
+                <td>28'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -369,12 +369,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
-            <tr>
+            <!-- <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

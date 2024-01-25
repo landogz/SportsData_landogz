@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-9</td>
                 <td style="text-align: center;">&nbsp;4'</td>
-                <td class="categories-border-right"></td>
-                <td>37'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -371,12 +371,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>    
-            <tr>
+            <!-- <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-5 L6</td>
                 <td colspan="3"></td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

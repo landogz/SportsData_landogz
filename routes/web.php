@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Https\Controller\nfltouchdownController;
+use App\Http\Controllers\ProxyController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,5 +37,7 @@ Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
+
+Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 
 // Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');

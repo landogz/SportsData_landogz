@@ -354,12 +354,12 @@
             <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-4</td>
-                <td class="categories-border-right"></td>
-                <td>41</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-21</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>40'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -368,12 +368,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td>1/7</td>
                 <td colspan="3">^7-0 L7 / 7-3 H</td>
                 <td colspan="3">2-0 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

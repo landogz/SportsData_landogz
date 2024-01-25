@@ -353,12 +353,12 @@
             <tr>
                 <td class="first-column">@Carolina •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>9-0</td>
                 <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right"></td>
-                <td>37'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
@@ -367,12 +367,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Carolina •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-1 L6</td>
                 <td colspan="3">2-0 Ou Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

@@ -356,12 +356,12 @@
             <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-21</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td>47'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDW</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -370,12 +370,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-3 L3 / 1-7 H</td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

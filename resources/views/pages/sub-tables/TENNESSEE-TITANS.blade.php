@@ -359,12 +359,12 @@
             <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-20</td>
                 <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDW</td>
                 <td>41</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
@@ -373,12 +373,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td>1/7</td>
                 <td colspan="3">^4-1 L5</td>
                 <td colspan="3"></td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

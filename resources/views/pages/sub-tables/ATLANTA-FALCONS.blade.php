@@ -359,12 +359,12 @@
             <tr>
                 <td class="first-column">@New Orleans •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-48</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
                 <td>41'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
 
             <tr style="background-color: black;color:white;">
@@ -374,12 +374,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@New Orleans •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-3 L4</td>
                 <td colspan="3">2-0 Ou Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>
