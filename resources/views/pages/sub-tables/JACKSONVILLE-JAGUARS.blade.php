@@ -358,12 +358,12 @@
             <tr>
                 <td class="first-column">@Tennessee •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-28</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFL</td>
                 <td>41</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -372,12 +372,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Tennessee •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-4 L5</td>
                 <td colspan="3">0-2 oU Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

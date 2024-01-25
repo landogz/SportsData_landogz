@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">@Baltimore •</td>
                 <td class="categories-border-right">1/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-10</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>35</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
+                <td>34</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -371,12 +371,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Baltimore •</td>
                 <td>1/6</td>
                 <td colspan="3"></td>
                 <td colspan="3"></td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

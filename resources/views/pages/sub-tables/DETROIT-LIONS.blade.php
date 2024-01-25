@@ -355,12 +355,12 @@
             <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-20</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
@@ -369,12 +369,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-0 L5</td>
                 <td colspan="3">2-0 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

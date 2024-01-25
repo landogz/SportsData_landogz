@@ -359,12 +359,12 @@
             <tr>
                 <td class="first-column">@Detroit •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-30</td>
                 <td style="text-align: center;">&nbsp;3'</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
 
             <tr style="background-color: #F6AF25;color: #fff;">
@@ -374,12 +374,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Detroit •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-5 L5</td>
                 <td colspan="3">2-0 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

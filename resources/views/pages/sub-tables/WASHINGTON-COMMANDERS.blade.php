@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">DALLAS •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-38</td>
                 <td style="text-align: center;">&nbsp;13</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
                 <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -371,12 +371,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">DALLAS •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-3L4</td>
                 <td colspan="3">0-2 ATS Game 17 </td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

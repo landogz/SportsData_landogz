@@ -216,12 +216,12 @@
             <tr>
                 <td class="first-column">@Washington •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-10</td>
                 <td style="text-align: center;">-13</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
                 <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr class="site-foe">
                 <td class="first-column"></td>
@@ -230,11 +230,11 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Washington •</td>
                 <td>1/7</td>
                 <td colspan="6">^3-1 L4</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

@@ -360,12 +360,12 @@
             <tr>
                 <td class="first-column">@Indianapolis •</td>
                 <td class="categories-border-right">1/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-19</td>
                 <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -374,12 +374,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Indianapolis •</td>
                 <td>1/6</td>
                 <td colspan="3">^3-7 L10</td>
                 <td colspan="3">2-0 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

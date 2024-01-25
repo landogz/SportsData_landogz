@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td class="categories-border-right">1/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-23</td>
                 <td style="text-align: center;">&nbsp;1'</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -371,12 +371,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td>1/6</td>
                 <td colspan="3">^7-3 L10</td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

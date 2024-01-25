@@ -356,12 +356,12 @@
             <tr>
                 <td class="first-column">ATLANTA •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>48-17</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 <td>41'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -370,12 +370,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
-            <tr>
+            <!-- <tr>
                 <td class="first-column">ATLANTA •</td>
                 <td>1/7</td>
                 <td colspan="3">^1-3 L4</td>
                 <td colspan="3"></td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

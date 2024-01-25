@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">@NY Giants •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
-                <td>42</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-27</td>
+                <td style="text-align: center;">-5</td>
+                <td class="categories-border-right">RFL</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
             </tr>
 
             <tr style="background-color: #2B6B6B;color: white;">
@@ -372,11 +372,11 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@NY Giants •</td>
                 <td>1/7</td>
                 <td colspan="6">^3-1 L4</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

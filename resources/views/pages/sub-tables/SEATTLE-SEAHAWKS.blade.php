@@ -358,12 +358,12 @@
             <tr>
                 <td class="first-column">@Arizona •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-20</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>47'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFL</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
@@ -372,12 +372,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@Arizona •</td>
                 <td>1/7</td>
                 <td colspan="3">^3-0 L3 / 7-1 A</td>
                 <td colspan="3">2-0 SU Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

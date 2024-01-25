@@ -356,12 +356,12 @@
             <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-14</td>
                 <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
-                <td>37'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
@@ -370,12 +370,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td>1/7</td>
                 <td colspan="3">^5-2 L7</td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

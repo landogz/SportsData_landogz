@@ -357,12 +357,12 @@
             <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td class="categories-border-right">1/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-17</td>
                 <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td>35</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
+                <td>34</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -370,12 +370,12 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>     
-            <tr>
+            <!-- <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td>1/6</td>
                 <td colspan="3"></td>
                 <td colspan="3">0-2 ATS Game 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>

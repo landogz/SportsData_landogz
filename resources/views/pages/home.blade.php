@@ -1,7 +1,7 @@
+
 @extends('layouts.default')
 @section('content')
 @include('layouts.slider')
-	
 
 	<!-- about begin -->
 	<div class="about">
@@ -256,7 +256,7 @@
 	                            <div class="logo">
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="">
 	                            </div>
-	                            <span class="team-name">ROCKETS</span>
+	                            <span class="team-name" id="home1">test</span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -275,7 +275,7 @@
 	                            <div class="logo">
 	                                <img src="{{ asset('img/nbalogo/58419c20a6515b1e0ad75a5c.png') }}" alt="">
 	                            </div>
-	                            <span class="team-name">THUNDER</span>
+	                            <span class="team-name"  id="away1">test</span>
 	                        </div>
 	                    </div>
 	                    {{-- <span class="to-begin-time">
@@ -919,7 +919,7 @@
         </div>
 	<!-- news letter end -->
 
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
+	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 <script>
     if (window.innerWidth <= 767) {
         var ballHeading = document.getElementById("ball-heading");
@@ -928,17 +928,23 @@
 
 	$(document).ready(function(){
 		$.ajax({
-		    url: 'http://18.235.249.51/sportsdata-experts/api/get_featured?req_from=odds',
+		    url: '/fetch-data',
 		    type: 'GET',
-		    success: function(data, status) {
-		        alert("Data: " + data + "\nStatus: " + status);
+    		dataType: 'json', // expected data type of the response
+		    success: function(response) {
+				var res = JSON.parse(response);
+				alert(res);
+		    	$('#home1').text(response.home);
+        		$('#away1').text(response.away);
 		    },
 		    error: function(xhr, status, error) {
-		        alert("Error: " + error + "\nStatus: " + status);
-		    }
+        // Handle error response
+        console.error(xhr.responseText); // Log the error response to the console
+        // You can display an error message or take other actions as needed
+    }
 		});
 	});
-	
+
 </script>
 
 @endsection

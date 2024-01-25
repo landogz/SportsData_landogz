@@ -358,12 +358,12 @@
             <tr>
                 <td class="first-column">@San Francisco •</td>
                 <td class="categories-border-right">1/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td>41</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-20</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>40'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
 
             <tr style="background-color: #2E3988;color:white;">
@@ -373,12 +373,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            <!-- <tr>
                 <td class="first-column">@San Francisco •</td>
                 <td>1/7</td>
                 <td colspan="3">^0-7 L7 / 3-7 A</td>
                 <td colspan="3">0-2 SU Gam 17</td>
-            </tr>
+            </tr> -->
 
         </tbody>
     </table>
