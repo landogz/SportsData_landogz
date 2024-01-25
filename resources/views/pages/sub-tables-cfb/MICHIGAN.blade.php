@@ -346,12 +346,12 @@
             <tr>
                 <td class="first-column">vs Washignton</td>
                 <td class="categories-border-right">1/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right"></td>
-                <td>56'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-13</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">NFW</td>
+                <td>55</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
@@ -360,7 +360,7 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr> 
-            <tr>
+            <!-- <tr>
                 <td class="first-column">Championship</td>
                 <td class="categories-border-right">1/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
@@ -369,7 +369,7 @@
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
-            </tr>      
+            </tr>       -->
         
         
         </tbody>
