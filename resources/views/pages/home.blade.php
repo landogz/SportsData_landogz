@@ -245,7 +245,7 @@
 							</div>
 							<div class="col-md-10">
 								
-									<h5 class="match-title mt-3 mt-md-0">NBA Tuesday 'Play-in' OVER/<br>UNDER from King Creole</h5>
+									<h5 class="match-title mt-3 mt-md-0" id="short-desc">NBA Tuesday 'Play-in' OVER/<br>UNDER from King Creole</h5>
 									{{-- <span class="match-venue">Venue : Sher-e-Bangla National Stadium. Mirpur, Dhaka</span> --}}
 								</div>
 							</div>
@@ -254,7 +254,7 @@
 						<div class="part-team">
 	                        <div class="single-team">
 	                            <div class="logo">
-	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="">
+	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
 	                            </div>
 	                            <span class="team-name" id="home1">test</span>
 	                        </div>
@@ -273,7 +273,7 @@
 	                        </div>
 	                        <div class="single-team">
 	                            <div class="logo">
-	                                <img src="{{ asset('img/nbalogo/58419c20a6515b1e0ad75a5c.png') }}" alt="">
+	                                <img src="{{ asset('img/nbalogo/58419c20a6515b1e0ad75a5c.png') }}" alt=""  id="teamaway">
 	                            </div>
 	                            <span class="team-name"  id="away1">test</span>
 	                        </div>
@@ -311,10 +311,10 @@
 	                        <div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419b7da6515b1e0ad75a51.png') }}" alt="">
+										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419b7da6515b1e0ad75a51.png') }}" alt=""  id="teamhome2">
 									</div>
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="home2">
 											MAGIC
 										</span>
 									</div>
@@ -326,8 +326,8 @@
 									<div class="px-0">
 										<div class="d-flex flex-column">
 											<a href="https://www.playbooksports.com/Brian-Bitler">
-												<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/bitler.png') }}" alt="" style="width: 80% !important;">
-												<small><span class="title">Brian Bitler</span></small>
+												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/bitler.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image2">
+												<small><span class="title" id="EcapersName2">Brian Bitler</span></small>
 											</a>
 										</div>
 									</div>
@@ -346,12 +346,12 @@
 							<div class="col">
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="away2">
 											BULLS
 										</span>
 									</div>
 									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419cf6a6515b1e0ad75a6b.png') }}" alt="" >
+										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419cf6a6515b1e0ad75a6b.png') }}" alt=""  id="teamaway2">
 									</div>
 								</div>
 							</div>
@@ -360,10 +360,10 @@
 	                        <div class="col">
 								<div class="row align-items-center">
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419bc5a6515b1e0ad75a56.png') }}" alt="">
+										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419bc5a6515b1e0ad75a56.png') }}" alt=""  id="teamhome3">
 									</div>
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="home3">
 											TIMBERWOLVES
 										</span>
 									</div>
@@ -375,8 +375,8 @@
 									<div class="px-0">
 										<div class="d-flex flex-column">
 											<a href="https://www.playbooksports.com/James-Patrick">
-												<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/jamesp.png') }}" alt="" style="width: 80% !important;">
-												<small><span class="title">James Patrick</span></small>
+												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jamesp.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image3">
+												<small><span class="title" id="EcapersName3">James Patrick</span></small>
 											</a>
 										</div>
 									</div>
@@ -395,12 +395,12 @@
 							<div class="col">
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="away3">
 											WARRIORS
 										</span>
 									</div>
 									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ce2a6515b1e0ad75a69.png') }}" alt="">
+										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ce2a6515b1e0ad75a69.png') }}" alt=""  id="teamaway3">
 									</div>
 								</div>
 							</div>
@@ -409,10 +409,10 @@
 							<div class="col">
 								<div class="row align-items-center">
 									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="78" height="78" src="{{ asset('img/nbalogo/58419cc8a6515b1e0ad75a67.png') }}" alt="">
+										<img class="logo-team-img-fluid" width="78" height="78" src="{{ asset('img/nbalogo/58419cc8a6515b1e0ad75a67.png') }}" alt=""  id="teamhome4">
 									</div>
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="home4">
 											KNICKS
 										</span>
 									</div>
@@ -424,8 +424,8 @@
 									<div class="px-0">
 										<div class="d-flex flex-column">
 											<a href="https://www.playbooksports.com/Jim-Feist">
-												<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/jf_sm.png') }}" alt="" style="width: 80% !important;">
-												<small><span class="title">Jim Feist</span></small>
+												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jf_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image4">
+												<small><span class="title" id="EcapersName4">Jim Feist</span></small>
 											</a>
 										</div>
 									</div>
@@ -442,12 +442,12 @@
 							<div class="col">
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="away4">
 										   SPURS
 										</span>
 									</div>
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60 " src="{{ asset('img/nbalogo/58419cbca6515b1e0ad75a66.png') }}" alt="">
+										 <img class="logo-team-img-fluid" width="60" height="60 " src="{{ asset('img/nbalogo/58419cbca6515b1e0ad75a66.png') }}" alt=""  id="teamaway4">
 									</div>
 								</div>
 							</div>
@@ -456,10 +456,10 @@
 	                        <div class="col">
 								<div class="row align-items-center">
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt="">
+										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt=""  id="teamaway5">
 									</div>
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="home5">
 											76ERS
 										</span>
 									</div>
@@ -471,8 +471,8 @@
 									<div class="px-0">
 										<div class="d-flex flex-column">
 											<a href="https://www.playbooksports.com/Joe-D'Amico">
-												<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/Nellys_sm.png') }}" alt="" style="width: 80% !important;">
-												<small><span class="title">Joe D'Amico</span></small>
+												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/Nellys_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image5">
+												<small><span class="title" id="EcapersName5">Joe D'Amico</span></small>
 											</a>
 										</div>
 									</div>
@@ -491,12 +491,12 @@
 	                        <div class="col">
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size">
+										<span class="team-name team-name-custom-font-size" id="away5">
 										   PISTON
 										</span>
 									</div>
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="78" height="70" src="{{ asset('img/nbalogo/58419c4ca6515b1e0ad75a5f.png') }}" alt="">
+										 <img class="logo-team-img-fluid" width="78" height="70" src="{{ asset('img/nbalogo/58419c4ca6515b1e0ad75a5f.png') }}" alt=""  id="teamaway5">
 									</div>
 								</div>
 							</div>
@@ -936,36 +936,80 @@
 				var data = response[0];
 
 				var id = data.id;
+				var short_desc = data.short_desc;
+				var league = data.league;
 				var home = data.home;
 				var away = data.away;
+				var home2 = data.event1_home;
+				var away2 = data.event1_away;
+				var home3 = data.event2_home;
+				var away3 = data.event2_away;
+				var home4 = data.event3_home;
+				var away4 = data.event3_away;
+				var home5 = data.event4_home;
+				var away5 = data.event5_away;
 				var paw = data.paw;
 				var prepaid = data.prepaid;
 				var yday = data.yday;
 				var streak = data.streak;
 				var EcapersName = data.EcapersName;
+				var EcapersName2 = data.EcapersName1;
+				var EcapersName3 = data.EcapersName2;
+				var EcapersName4 = data.EcapersName3;
+				var EcapersName5 = data.EcapersName4;
         		var maincapperImage = data.maincapperimage; 
-				var eventDate = data.eventdate;
+        		var maincapperImage2 = data.avatar1image; 
+        		var maincapperImage3 = data.avatar2image; 
+        		var maincapperImage4 = data.avatar3image; 
+        		var maincapperImage5 = data.avatar4image; 
+				var eventDate = new Date(data.eventdate);
 
 				 // Format the date as "FRI 09 OCT 2019"
-				 var formattedDate = formatDate(eventDate, "ddd DD MMM YYYY");
-        console.log(formattedDate);
+				 var formattedDate = formatDate(eventDate, 'ddd DD MMM YYYY');
+				console.log(formattedDate);
 
-        // Format the time as "09:00 AM"
-        var formattedTime = formatDate(eventDate, "hh:mm A");
-        console.log(formattedTime);
+				// Format the time as "09:00 AM"
+				var formattedTime = formatDate(eventDate, 'hh:mm A');
+				console.log(formattedTime);
 
+
+		    	$('#short-desc').text(league + ' -  ' + short_desc);
 		    	$('#home1').text(home);
         		$('#away1').text(away);
+		    	$('#home2').text(home2);
+        		$('#away2').text(away2);
+		    	$('#home3').text(home3);
+        		$('#away3').text(away3);
+		    	$('#home4').text(home4);
+        		$('#away4').text(away4);
+		    	$('#home5').text(home5);
+        		$('#away5').text(away5);
         		$('#paw').text('$' + paw);
         		$('#prepaid').text('$' + prepaid);
         		$('#yday').text(yday);
         		$('#streak').text(streak);
         		$('#EcapersName').text(EcapersName);
+        		$('#EcapersName2').text(EcapersName2);
+        		$('#EcapersName3').text(EcapersName3);
+        		$('#EcapersName4').text(EcapersName4);
+        		$('#EcapersName5').text(EcapersName5);
         		$('#dateevent').text(formattedDate);
         		$('#timeevent').text(formattedTime);
 
 				$('#maincapper-image').attr('src', maincapperImage).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage);
+        });
+		$('#maincapper-image2').attr('src', maincapperImage).on('error', function() {
+            console.error('Error loading maincapper image:', maincapperImage2);
+        });
+		$('#maincapper-image3').attr('src', maincapperImage).on('error', function() {
+            console.error('Error loading maincapper image:', maincapperImage3);
+        });
+		$('#maincapper-image4').attr('src', maincapperImage).on('error', function() {
+            console.error('Error loading maincapper image:', maincapperImage4);
+        });
+		$('#maincapper-image5').attr('src', maincapperImage).on('error', function() {
+            console.error('Error loading maincapper image:', maincapperImage5);
         });
 		    },
 		    error: function(xhr, status, error) {
@@ -980,39 +1024,38 @@
 
 	});
 
-// Function to format the date
-function formatDate(dateString, format) {
+// Function to format the date and time
+function formatDate(date, format) {
     var options = {
-        year: "numeric",
-        month: "short",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
     };
 
-    var formattedDate = new Date(dateString).toLocaleDateString("en-US", options);
-
-    if (format) {
-        formattedDate = formattedDate.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
-            switch (match) {
-                case "YYYY":
-                    return new Date(dateString).getFullYear();
-                case "MMM":
-                    return new Date(dateString).toLocaleDateString("en-US", { month: "short" });
-                case "DD":
-                    return new Date(dateString).toLocaleDateString("en-US", { day: "2-digit" });
-                case "ddd":
-                    return new Date(dateString).toLocaleDateString("en-US", { weekday: "short" });
-                case "hh":
-                    return new Date(dateString).toLocaleTimeString("en-US", { hour: "2-digit" });
-                case "mm":
- }
-        });
-    }
-
-    return formattedDate;
-}
+    return format.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
+      switch (match) {
+        case 'YYYY':
+          return date.getFullYear();
+        case 'MMM':
+          return date.toLocaleDateString('en-US', { month: 'short' });
+        case 'DD':
+          return ('0' + date.getDate()).slice(-2); // Pad with leading zero if needed
+        case 'ddd':
+          return date.toLocaleDateString('en-US', { weekday: 'short' });
+        case 'hh':
+          return ('0' + date.getHours()).slice(-2); // Pad with leading zero if needed
+        case 'mm':
+          return ('0' + date.getMinutes()).slice(-2); // Pad with leading zero if needed
+        case 'A':
+          return date.toLocaleTimeString('en-US', { hour12: true }).split(' ')[1];
+        default:
+          return match;
+      }
+    });
+  }
 
 </script>
 
