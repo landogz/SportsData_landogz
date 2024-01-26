@@ -260,12 +260,12 @@
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
-	                                <span class="date">Fri 09 Oct 2019</span>
-	                                <span class="time">09:00 am</span>
+	                                <span class="date" id="dateevent">Fri 09 Oct 2019</span>
+	                                <span class="time" id="timeevent">09:00 am</span>
 	                            </div>
 	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle w-50 d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="">
-									<a href="https://www.playbooksports.com/Docs-Sports" class="title my-4">Doc Sports</a>
+									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50">
+									<a href="https://www.playbooksports.com/Docs-Sports" class="title my-4" id="EcapersName">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light">buy ticket</a>
@@ -284,22 +284,22 @@
 	                    <div class="part-timer timer" data-date="22 February 2023 9:56:00 GMT+01:00">
 	                        <div class="single-time">
 	                            <span class="title"><b>PAW</b></span>
-	                            <span class="number"><b>$25</b></span>
+	                            <span class="number" id="paw"><b>$25</b></span>
 	                            {{-- <span class="number day"><b>$25</b></span> --}}
 	                        </div>
 	                        <div class="single-time">
 	                            <span class="title"><b>Pre-Paid</b></span>
-	                            <span class="number"><b>$20</b></span>
+	                            <span class="number" id="prepaid"><b>$20</b></span>
 	                            {{-- <span class="number hour"><b>$20</b></span> --}}
 	                        </div>
 	                        <div class="single-time">
 	                            <span class="title"><b>Y Day</b></span>
-	                            <span class="number"><b>3-0</b></span>
+	                            <span class="number" id="yday"><b>3-0</b></span>
 	                            {{-- <span class="number minute"><b>3-0</b></span> --}}
 	                        </div>
 	                        <div class="single-time">
 	                            <span class="title"><b>Streak</b></span>
-	                            <span class="number"><b>8-1</b></span>
+	                            <span class="number" id="streak"><b>8-1</b></span>
 	                            {{-- <span class="number second"><b>8-1</b></span> --}}
 	                        </div>
 	                    </div>
@@ -932,10 +932,41 @@
 		    type: 'GET',
     		dataType: 'json', // expected data type of the response
 		    success: function(response) {
-				var res = JSON.parse(response);
-				alert(res);
-		    	$('#home1').text(response.home);
-        		$('#away1').text(response.away);
+				// Assuming response is an array with one item
+				var data = response[0];
+
+				var id = data.id;
+				var home = data.home;
+				var away = data.away;
+				var paw = data.paw;
+				var prepaid = data.prepaid;
+				var yday = data.yday;
+				var streak = data.streak;
+				var EcapersName = data.EcapersName;
+        		var maincapperImage = data.maincapperimage; 
+				var eventDate = data.eventdate;
+
+				 // Format the date as "FRI 09 OCT 2019"
+				 var formattedDate = formatDate(eventDate, "ddd DD MMM YYYY");
+        console.log(formattedDate);
+
+        // Format the time as "09:00 AM"
+        var formattedTime = formatDate(eventDate, "hh:mm A");
+        console.log(formattedTime);
+
+		    	$('#home1').text(home);
+        		$('#away1').text(away);
+        		$('#paw').text('$' + paw);
+        		$('#prepaid').text('$' + prepaid);
+        		$('#yday').text(yday);
+        		$('#streak').text(streak);
+        		$('#EcapersName').text(EcapersName);
+        		$('#dateevent').text(formattedDate);
+        		$('#timeevent').text(formattedTime);
+
+				$('#maincapper-image').attr('src', maincapperImage).on('error', function() {
+            console.error('Error loading maincapper image:', maincapperImage);
+        });
 		    },
 		    error: function(xhr, status, error) {
         // Handle error response
@@ -943,7 +974,45 @@
         // You can display an error message or take other actions as needed
     }
 		});
+
+
+
+
 	});
+
+// Function to format the date
+function formatDate(dateString, format) {
+    var options = {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+    };
+
+    var formattedDate = new Date(dateString).toLocaleDateString("en-US", options);
+
+    if (format) {
+        formattedDate = formattedDate.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
+            switch (match) {
+                case "YYYY":
+                    return new Date(dateString).getFullYear();
+                case "MMM":
+                    return new Date(dateString).toLocaleDateString("en-US", { month: "short" });
+                case "DD":
+                    return new Date(dateString).toLocaleDateString("en-US", { day: "2-digit" });
+                case "ddd":
+                    return new Date(dateString).toLocaleDateString("en-US", { weekday: "short" });
+                case "hh":
+                    return new Date(dateString).toLocaleTimeString("en-US", { hour: "2-digit" });
+                case "mm":
+ }
+        });
+    }
+
+    return formattedDate;
+}
 
 </script>
 
