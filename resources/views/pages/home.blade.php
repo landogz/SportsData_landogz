@@ -963,12 +963,12 @@
         		var maincapperImage3 = data.avatar2image; 
         		var maincapperImage4 = data.avatar3image; 
         		var maincapperImage5 = data.avatar4image; 
-        		var teamhome = data.homeimage; 
+        		var teamhome = data.Apihomeimage; 
         		var teamhome2 = '/img/nbalogo/' + data.team1homeImage; 
         		var teamhome3 = '/img/nbalogo/' + data.team2homeImage; 
         		var teamhome4 = '/img/nbalogo/' + data.team3homeImage; 
         		var teamhome5 = '/img/nbalogo/' + data.team4homeImage; 
-        		var teamaway = data.awayimage; 
+        		var teamaway = data.Apiawayimage; 
         		var teamaway2 =  '/img/nbalogo/' + data.team1awayImage; 
         		var teamaway3 =  '/img/nbalogo/' + data.team2awayImage; 
         		var teamaway4 =  '/img/nbalogo/' + data.team3awayImage; 
