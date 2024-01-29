@@ -240,7 +240,7 @@
 						<div class="row align-items-center">
 							<div class="col-md-2 pr-0">
 								<div style="overflow: hidden;">
-									<img width="100" height="auto" class="" style="" src="{{ asset('img/logos/nba.png') }}" alt="">
+									<img width="100" height="auto" class="" style="" src="{{ asset('img/logos/nba.png') }}" alt="" id="league_img">
 								</div>
 							</div>
 							<div class="col-md-10">
@@ -265,7 +265,7 @@
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50">
-									<a href="https://www.playbooksports.com/Docs-Sports" class="title my-4" id="EcapersName">Doc Sports</a>
+									<a href="#" class="title my-4" id="EcapersName">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light">buy ticket</a>
@@ -325,7 +325,7 @@
 								<div class="d-flex align-items-center black-border-data">
 									<div class="px-0">
 										<div class="d-flex flex-column">
-											<a href="https://www.playbooksports.com/Brian-Bitler">
+											<a href="#">
 												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/bitler.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image2">
 												<small><span class="title" id="EcapersName2">Brian Bitler</span></small>
 											</a>
@@ -374,7 +374,7 @@
 								<div class="d-flex align-items-center black-border-data">
 									<div class="px-0">
 										<div class="d-flex flex-column">
-											<a href="https://www.playbooksports.com/James-Patrick">
+											<a href="#">
 												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jamesp.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image3">
 												<small><span class="title" id="EcapersName3">James Patrick</span></small>
 											</a>
@@ -423,7 +423,7 @@
 								<div class="d-flex align-items-center black-border-data evenly-col">
 									<div class="px-0">
 										<div class="d-flex flex-column">
-											<a href="https://www.playbooksports.com/Jim-Feist">
+											<a href="#">
 												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jf_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image4">
 												<small><span class="title" id="EcapersName4">Jim Feist</span></small>
 											</a>
@@ -456,7 +456,7 @@
 	                        <div class="col">
 								<div class="row align-items-center">
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt=""  id="teamaway5">
+										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt=""  id="teamhome5">
 									</div>
 									<div class="col-md-6">
 										<span class="team-name team-name-custom-font-size" id="home5">
@@ -470,7 +470,7 @@
 								<div class="d-flex align-items-center black-border-data">
 									<div class="px-0">
 										<div class="d-flex flex-column">
-											<a href="https://www.playbooksports.com/Joe-D'Amico">
+											<a href="#">
 												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/Nellys_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image5">
 												<small><span class="title" id="EcapersName5">Joe D'Amico</span></small>
 											</a>
@@ -496,7 +496,7 @@
 										</span>
 									</div>
 									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="78" height="70" src="{{ asset('img/nbalogo/58419c4ca6515b1e0ad75a5f.png') }}" alt=""  id="teamaway5">
+										 <img class="logo-team-img-fluid" width="78" height="70" alt=""  id="teamaway5">
 									</div>
 								</div>
 							</div>
@@ -938,6 +938,7 @@
 				var id = data.id;
 				var short_desc = data.short_desc;
 				var league = data.league;
+				var league_img = data.leagueImage;
 				var home = data.home;
 				var away = data.away;
 				var home2 = data.event1_home;
@@ -962,6 +963,16 @@
         		var maincapperImage3 = data.avatar2image; 
         		var maincapperImage4 = data.avatar3image; 
         		var maincapperImage5 = data.avatar4image; 
+        		var teamhome = data.homeimage; 
+        		var teamhome2 = data.homeevent1; 
+        		var teamhome3 = data.homeevent2; 
+        		var teamhome4 = data.homeevent3; 
+        		var teamhome5 = data.homeevent4; 
+        		var teamaway = data.awayimage; 
+        		var teamaway2 = data.awayevent1; 
+        		var teamaway3 = data.awayevent2; 
+        		var teamaway4 = data.awayevent3; 
+        		var teamaway5 = data.awayevent4; 
 				var eventDate = new Date(data.eventdate);
 
 				 // Format the date as "FRI 09 OCT 2019"
@@ -999,17 +1010,50 @@
 				$('#maincapper-image').attr('src', maincapperImage).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage);
         });
-		$('#maincapper-image2').attr('src', maincapperImage).on('error', function() {
+		$('#maincapper-image2').attr('src', maincapperImage2).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage2);
         });
-		$('#maincapper-image3').attr('src', maincapperImage).on('error', function() {
+		$('#maincapper-image3').attr('src', maincapperImage3).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage3);
         });
-		$('#maincapper-image4').attr('src', maincapperImage).on('error', function() {
+		$('#maincapper-image4').attr('src', maincapperImage4).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage4);
         });
-		$('#maincapper-image5').attr('src', maincapperImage).on('error', function() {
+		$('#maincapper-image5').attr('src', maincapperImage5).on('error', function() {
             console.error('Error loading maincapper image:', maincapperImage5);
+        });
+		$('#league_img').attr('src', league_img).on('error', function() {
+            console.error('Error loading maincapper image:', league_img);
+        });
+		$('#teamhome').attr('src', teamhome).on('error', function() {
+            console.error('Error loading maincapper image:', teamhome);
+        });
+		$('#teamhome2').attr('src', teamhome2).on('error', function() {
+            console.error('Error loading maincapper image:', teamhome2);
+        });
+		$('#teamhome3').attr('src', teamhome3).on('error', function() {
+            console.error('Error loading maincapper image:', teamhome3);
+        });
+		$('#teamhome4').attr('src', teamhome4).on('error', function() {
+            console.error('Error loading maincapper image:', teamhome4);
+        });
+		$('#teamhome5').attr('src', teamhome5).on('error', function() {
+            console.error('Error loading maincapper image:', teamhome5);
+        });
+		$('#teamaway').attr('src', teamaway).on('error', function() {
+            console.error('Error loading maincapper image:', teamaway);
+        });
+		$('#teamaway2').attr('src', teamaway2).on('error', function() {
+            console.error('Error loading maincapper image:', teamaway2);
+        });
+		$('#teamaway3').attr('src', teamaway3).on('error', function() {
+            console.error('Error loading maincapper image:', teamaway3);
+        });
+		$('#teamaway4').attr('src', teamaway4).on('error', function() {
+            console.error('Error loading maincapper image:', teamaway4);
+        });
+		$('#teamaway5').attr('src', teamaway5).on('error', function() {
+            console.error('Error loading maincapper image:', teamaway5);
         });
 		    },
 		    error: function(xhr, status, error) {
