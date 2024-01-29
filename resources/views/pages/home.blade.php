@@ -938,7 +938,7 @@
 				var id = data.id;
 				var short_desc = data.short_desc;
 				var league = data.league;
-				var league_img = data.leagueImage;
+				var league_img ='/img/logos/' +  data.sport_image;
 				var home = data.home;
 				var away = data.away;
 				var home2 = data.event1_home;
@@ -964,15 +964,15 @@
         		var maincapperImage4 = data.avatar3image; 
         		var maincapperImage5 = data.avatar4image; 
         		var teamhome = data.homeimage; 
-        		var teamhome2 = data.homeevent1; 
-        		var teamhome3 = data.homeevent2; 
-        		var teamhome4 = data.homeevent3; 
-        		var teamhome5 = data.homeevent4; 
+        		var teamhome2 = '/img/nbalogo/' + data.team1homeImage; 
+        		var teamhome3 = '/img/nbalogo/' + data.team2homeImage; 
+        		var teamhome4 = '/img/nbalogo/' + data.team3homeImage; 
+        		var teamhome5 = '/img/nbalogo/' + data.team4homeImage; 
         		var teamaway = data.awayimage; 
-        		var teamaway2 = data.awayevent1; 
-        		var teamaway3 = data.awayevent2; 
-        		var teamaway4 = data.awayevent3; 
-        		var teamaway5 = data.awayevent4; 
+        		var teamaway2 =  '/img/nbalogo/' + data.team1awayImage; 
+        		var teamaway3 =  '/img/nbalogo/' + data.team2awayImage; 
+        		var teamaway4 =  '/img/nbalogo/' + data.team3awayImage; 
+        		var teamaway5 =  '/img/nbalogo/' + data.team4awayImage; 
 				var eventDate = new Date(data.eventdate);
 
 				 // Format the date as "FRI 09 OCT 2019"
