@@ -2,35 +2,98 @@
 @extends('layouts.default')
 @section('content')
 @include('layouts.slider')
+<style>
+.white-background {
+    background-color: white;
+    border: 2px solid gray;
+}
+.white-background span {
+    color: orange !important;
+}
+.upcoming-match{
+	margin-top: 30px ;
+}
+	.container {
+							max-width: 1360px !important; 
+							}
 
-	<!-- about begin -->
-	<div class="about">
-	    <div class="container">
-	        <div class="row no-gutters">
-	            <div class="col-xl-8 col-lg-8">
-	                <div class="part-img">
-	                    <img src="{{ asset('img/about2.jpg') }}" alt="">
-	                </div>
-					<!-- <div class="text-right">
-						<a href="{{url('odds')}}" class="about-btn">Predict Now</a>
-					</div> -->
-	            </div>
-	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
-	                <div>
-	                    <div class="part-text">
-	                       <h2 id="ball-heading">May The Ball Bounce Our Way</h2>
-	                        <p>
-								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
-							</p>
-	                    </div>
-	                    <!-- <a href="{{url('odds')}}" class="about-btn">Predict Now</a> -->
-	                </div>
-	            </div>
-	        </div>
-	    </div>
-	</div>
-	
-	<!-- about end -->
+							.part-head-custom { 
+								background-image: none !important;
+							}
+
+							.part-head-custom::after{ 
+								background: linear-gradient(160deg, #ffffff, #ffffff) !important;
+								border: 6px solid rgb(255, 68, 0) !important;
+							}
+
+							.box-shadow-none { 
+								box-shadow: none !important;
+							}
+
+							.part-head-custom h5{ 
+								color: black !important
+							}
+
+							.part-head-none h5 { 
+								color: black !important;
+							}
+
+							.black__border h6 { 
+								font-size: 12px !important;
+							}
+
+							.black__border { 
+								width: 100px;
+								padding: .5rem;
+								background-color: #222222;
+								color: white;
+								border: 2px solid white;
+							}
+
+							.hr-black-border { 
+								display: block;
+								margin-inline: auto !important;
+								border-top: 1px solid rgb(255 255 255);
+							}
+
+							.team-name-custom-font-size { 
+								font-size: 12px !important;
+							}
+
+							.evenly-col { 
+								justify-content: space-between !important;
+							}
+
+							@media only screen and (max-width: 767px) { 
+								.upcoming-match .upcoming-match-list .single-upcoming-match {		
+									margin-inline: auto !important;
+									width: 30rem;
+									height: unset !important;
+								}
+
+								.upcoming-match-list { 
+									overflow-x: scroll !important
+								}
+
+								.single-upcoming-match { 
+									overflow: unset !important;
+								}
+
+								.custom-reverse-mobile { 
+									flex-direction: column-reverse !important;
+								}
+
+								.logo-team-img-fluid {
+									max-width: 100% !important;
+									height: auto !important;
+								}
+
+								.scroll-custom-mobile {
+									
+								}
+							}
+</style>
+
 
 	<!-- cta begin -->
 	<!-- <div class="cta">
@@ -142,100 +205,6 @@
 			<div class="row">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
 	                <div class="single-match box-shadow-none">
-						<style>
-							/* .part-head-brown::after{ 
-								background: linear-gradient(160deg, #c6a97e, #c6a97e) !important;
-							}
-
-							.part-head-black::after{ 
-								background: linear-gradient(160deg, #000000, #000000) !important;
-							}
-
-							.part-head-white::after{ 
-								background: linear-gradient(160deg, #ffffff, #ffffff) !important;
-							} */
-
-							.container {
-							max-width: 1360px !important; 
-							}
-
-							.part-head-custom { 
-								background-image: none !important;
-							}
-
-							.part-head-custom::after{ 
-								background: linear-gradient(160deg, #ffffff, #ffffff) !important;
-								border: 6px solid rgb(255, 68, 0) !important;
-							}
-
-							.box-shadow-none { 
-								box-shadow: none !important;
-							}
-
-							.part-head-custom h5{ 
-								color: black !important
-							}
-
-							.part-head-none h5 { 
-								color: black !important;
-							}
-
-							.black__border h6 { 
-								font-size: 12px !important;
-							}
-
-							.black__border { 
-								width: 100px;
-								padding: .5rem;
-								background-color: #222222;
-								color: white;
-								border: 2px solid white;
-							}
-
-							.hr-black-border { 
-								display: block;
-								margin-inline: auto !important;
-								border-top: 1px solid rgb(255 255 255);
-							}
-
-							.team-name-custom-font-size { 
-								font-size: 12px !important;
-							}
-
-							.evenly-col { 
-								justify-content: space-between !important;
-							}
-
-							@media only screen and (max-width: 767px) { 
-								.upcoming-match .upcoming-match-list .single-upcoming-match {		
-									margin-inline: auto !important;
-									width: 30rem;
-									height: unset !important;
-								}
-
-								.upcoming-match-list { 
-									overflow-x: scroll !important
-								}
-
-								.single-upcoming-match { 
-									overflow: unset !important;
-								}
-
-								.custom-reverse-mobile { 
-									flex-direction: column-reverse !important;
-								}
-
-								.logo-team-img-fluid {
-									max-width: 100% !important;
-									height: auto !important;
-								}
-
-								.scroll-custom-mobile {
-									
-								}
-							}
-						</style>
-
 						<div class="part-head part-head-custom">
 						<div class="row align-items-center">
 							<div class="col-md-2 pr-0">
@@ -253,10 +222,11 @@
 						</div>
 						<div class="part-team">
 	                        <div class="single-team">
+	                            <span class="team-name" id="home1">undefined</span>
 	                            <div class="logo">
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
 	                            </div>
-	                            <span class="team-name" id="home1">test</span>
+	                            <span class="team-name" id="home1">undefined</span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -268,11 +238,12 @@
 									<a href="#" class="title my-4" id="EcapersName">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
-	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light">buy ticket</a>
+	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:orange !important">buy ticket</a>
 	                            </div>
 	                        </div>
 	                        <div class="single-team">
 	                            <div class="logo">
+	                            <span class="team-name"  id="away1">test</span>
 	                                <img src="{{ asset('img/nbalogo/58419c20a6515b1e0ad75a5c.png') }}" alt=""  id="teamaway">
 	                            </div>
 	                            <span class="team-name"  id="away1">test</span>
@@ -287,7 +258,7 @@
 	                            <span class="number" id="paw"><b>$25</b></span>
 	                            {{-- <span class="number day"><b>$25</b></span> --}}
 	                        </div>
-	                        <div class="single-time">
+	                        <div class="single-time white-background">
 	                            <span class="title"><b>Pre-Paid</b></span>
 	                            <span class="number" id="prepaid"><b>$20</b></span>
 	                            {{-- <span class="number hour"><b>$20</b></span> --}}
@@ -307,196 +278,235 @@
 	            </div>
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6 scroll-custom-mobile">
 	                <div class="upcoming-match-list">
-	                    <div class="single-upcoming-match">
-	                        <div class="col">
+						<!-- new layout 1stbox -->
+						<div class="single-upcoming-match">
+							<div class="col">
 								<div class="row align-items-center align-items-center">
-									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419b7da6515b1e0ad75a51.png') }}" alt=""  id="teamhome2">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home2">Charlotte</span>
 									</div>
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="home2">
-											MAGIC
-										</span>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2">
 									</div>
-								</div>
-							</div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="col">
-								<div class="d-flex align-items-center black-border-data">
-									<div class="px-0">
-										<div class="d-flex flex-column">
-											<a href="#">
-												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/bitler.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image2">
-												<small><span class="title" id="EcapersName2">Brian Bitler</span></small>
-											</a>
-										</div>
-									</div>
-									<div class="mx-2 px-0">
-										<div class="black__border">
-											<h6>
-												<b>17-9<br>
-													<hr class="my-1 hr-black-border">
-													L26
-												</b>
-											</h6>
-										</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home2">undefined</span>
 									</div>
 								</div>
 							</div>
 							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image2">
+									</div>
+								</div>
+							</div>
+							<div>
+								<div class="align-items-center custom-reverse-mobile">
+									<div class="col-md-12 py-0">
+										<span class="team-name" id="home2" style="
+										font-size: 18px;
+										font-weight: bold;
+										">100% ATS NBA BUD - Monday</span>
+									</div>
+								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="away2">
-											BULLS
-										</span>
+									<div class="col-md-4 py-3">
+										<span class="team-name team-name-custom-font-size" id="EcapersName2"><b>James Coyne</b></span>
 									</div>
-									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419cf6a6515b1e0ad75a6b.png') }}" alt=""  id="teamaway2">
+									<div class="col-md-4 py-3">
+										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
+									</div>
+									<div class="col-md-4 py-3" style="
+										">
+										<span class="team-name" id="home2"><b>STREAK<br>9-1 L10<b></b></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away2">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway2">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home2">undefined</span>
 									</div>
 								</div>
 							</div>
 	                    </div>
-	                    <div class="single-upcoming-match">
-	                        <div class="col">
-								<div class="row align-items-center">
-									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419bc5a6515b1e0ad75a56.png') }}" alt=""  id="teamhome3">
-									</div>
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="home3">
-											TIMBERWOLVES
-										</span>
-									</div>
-								</div>
-							</div>
-	                        {{-- <span class="versase">vs</span> --}}
+						<!-- new layout 2ndbox -->
+						<div class="single-upcoming-match">
 							<div class="col">
-								<div class="d-flex align-items-center black-border-data">
-									<div class="px-0">
-										<div class="d-flex flex-column">
-											<a href="#">
-												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jamesp.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image3">
-												<small><span class="title" id="EcapersName3">James Patrick</span></small>
-											</a>
-										</div>
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home3">Charlotte</span>
 									</div>
-									<div class="mx-2 px-0">
-										<div class="black__border">
-											<h6>
-												<b>3 of 4<br>
-													<hr class="my-1 hr-black-border">
-													Plus Days
-												</b>
-											</h6>
-										</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home3">undefined</span>
 									</div>
 								</div>
 							</div>
 							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image3">
+									</div>
+								</div>
+							</div>
+							<div>
+								<div class="align-items-center custom-reverse-mobile">
+									<div class="col-md-12 py-0">
+										<span class="team-name" id="home3" style="
+										font-size: 18px;
+										font-weight: bold;
+										">100% ATS NBA BUD - Monday</span>
+									</div>
+								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="away3">
-											WARRIORS
-										</span>
+									<div class="col-md-4 py-3">
+										<span class="team-name team-name-custom-font-size" id="EcapersName3"><b>James Coyne</b></span>
 									</div>
-									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ce2a6515b1e0ad75a69.png') }}" alt=""  id="teamaway3">
+									<div class="col-md-4 py-3">
+										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
+									</div>
+									<div class="col-md-4 py-3" style="
+										">
+										<span class="team-name" id="home3"><b>STREAK<br>9-1 L10<b></b></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away3">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway3">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home3">undefined</span>
 									</div>
 								</div>
 							</div>
 	                    </div>
-	                    <div class="single-upcoming-match">
+						<!-- new layout 3rdbox -->
+						<div class="single-upcoming-match">
 							<div class="col">
-								<div class="row align-items-center">
-									<div class="col-md-6 py-3">
-										<img class="logo-team-img-fluid" width="78" height="78" src="{{ asset('img/nbalogo/58419cc8a6515b1e0ad75a67.png') }}" alt=""  id="teamhome4">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home4">Charlotte</span>
 									</div>
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="home4">
-											KNICKS
-										</span>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4">
 									</div>
-								</div>
-							</div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="col">
-								<div class="d-flex align-items-center black-border-data evenly-col">
-									<div class="px-0">
-										<div class="d-flex flex-column">
-											<a href="#">
-												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/jf_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image4">
-												<small><span class="title" id="EcapersName4">Jim Feist</span></small>
-											</a>
-										</div>
-									</div>
-									<div class="mx-2 px-0">
-										<div class="black__border">
-											<h6>
-												<b>4-0-L4
-												</b>
-											</h6>
-										</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home4">undefined</span>
 									</div>
 								</div>
 							</div>
 							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
+									</div>
+								</div>
+							</div>
+							<div>
+								<div class="align-items-center custom-reverse-mobile">
+									<div class="col-md-12 py-0">
+										<span class="team-name" id="home4" style="
+										font-size: 18px;
+										font-weight: bold;
+										">100% ATS NBA BUD - Monday</span>
+									</div>
+								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="away4">
-										   SPURS
-										</span>
+									<div class="col-md-4 py-3">
+										<span class="team-name team-name-custom-font-size" id="EcapersName4"><b>James Coyne</b></span>
 									</div>
-									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60 " src="{{ asset('img/nbalogo/58419cbca6515b1e0ad75a66.png') }}" alt=""  id="teamaway4">
+									<div class="col-md-4 py-3">
+										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
+									</div>
+									<div class="col-md-4 py-3" style="
+										">
+										<span class="team-name" id="home4"><b>STREAK<br>9-1 L10<b></b></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away4">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway4">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home4">undefined</span>
 									</div>
 								</div>
 							</div>
 	                    </div>
-	                    <div class="single-upcoming-match">
-	                        <div class="col">
-								<div class="row align-items-center">
-									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="60" height="60" src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt=""  id="teamhome5">
-									</div>
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="home5">
-											76ERS
-										</span>
-									</div>
-								</div>
-							</div>
-	                        {{-- <span class="versase">vs</span> --}}
+						
+						<!-- new layout 4thbox -->
+						<div class="single-upcoming-match">
 							<div class="col">
-								<div class="d-flex align-items-center black-border-data">
-									<div class="px-0">
-										<div class="d-flex flex-column">
-											<a href="#">
-												<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="{{ asset('img/headshots/Nellys_sm.png') }}" alt="" style="width: 50px !important;"  id="maincapper-image5">
-												<small><span class="title" id="EcapersName5">Joe D'Amico</span></small>
-											</a>
-										</div>
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home5">Charlotte</span>
 									</div>
-									<div class="mx-2 px-0">
-										<div class="black__border" style="width: 130% !important;">
-											<h6>
-												<b>3 Winning<br>
-													<hr class="my-1 hr-black-border">
-													Weeks
-												</b>
-											</h6>
-										</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home5">undefined</span>
 									</div>
 								</div>
 							</div>
-	                        <div class="col">
-								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-6">
-										<span class="team-name team-name-custom-font-size" id="away5">
-										   PISTON
-										</span>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image5">
 									</div>
-									<div class="col-md-6 py-3">
-										 <img class="logo-team-img-fluid" width="78" height="70" alt=""  id="teamaway5">
+								</div>
+							</div>
+							<div>
+								<div class="align-items-center custom-reverse-mobile">
+									<div class="col-md-12 py-0">
+										<span class="team-name" id="home5" style="
+										font-size: 18px;
+										font-weight: bold;
+										">100% ATS NBA BUD - Monday</span>
+									</div>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-4 py-3">
+										<span class="team-name team-name-custom-font-size" id="EcapersName5"><b>James Coyne</b></span>
+									</div>
+									<div class="col-md-4 py-3">
+										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
+									</div>
+									<div class="col-md-4 py-3" style="
+										">
+										<span class="team-name" id="home5"><b>STREAK<br>9-1 L10<b></b></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away5">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway5">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home5">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -505,238 +515,6 @@
 	            </div>
 	        </div>
 
-	        <!--<div class="row">
-	            <div class="col-xl-6 col-lg-6">
-	                <div class="single-match">
-	                    <div class="part-head">
-							<div class="row align-items-center black-border-data">
-								<div class="col-md-2">
-									<img class="img-fluid" src="{{ asset('img/logos/nba-logo-transparent.png') }}" alt="">
-								</div>
-								<div class="col-md-10">
-									<h5 class="match-title mt-3 mt-md-0">NBA Tuesday 'Play-in' OVER/<br>UNDER from King Creole</h5>
-	                        		{{-- <span class="match-venue">Venue : Sher-e-Bangla National Stadium. Mirpur, Dhaka</span> --}}
-								</div>
-							</div>
-	                    </div>
-	                    <div class="part-team">
-	                        <div class="single-team">
-	                            <div class="logo">
-	                                <img src="{{ asset('img/NHLTEAM/Arizona 2.png') }}" alt="">
-	                            </div>
-	                            <span class="team-name">Arizona</span>
-	                        </div>
-	                        <div class="match-details">
-	                            <div class="match-time">
-	                                <span class="date">Fri 09 Oct 2019</span>
-	                                <span class="time">09:00 am</span>
-	                            </div>
-	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle w-50 d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="">
-									<a href="https://www.playbooksports.com/Docs-Sports" class="title my-4">Doc Sports</a>
-							   </div>
-	                            <div class="buttons">
-	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light">buy ticket</a>
-	                            </div>
-	                        </div>
-	                        <div class="single-team">
-	                            <div class="logo">
-	                                <img src="{{ asset('img/NHLTEAM/Baltimore 1.png') }}" alt="">
-	                            </div>
-	                            <span class="team-name">Baltimore</span>
-	                        </div>
-	                    </div>
-	                    {{-- <span class="to-begin-time">
-	                        Starting on
-	                    </span> --}}
-	                    <div class="part-timer timer" data-date="22 February 2023 9:56:00 GMT+01:00">
-	                        <div class="single-time">
-	                            <span class="title"><b>PAW</b></span>
-	                            <span class="number"><b>$25</b></span>
-	                            {{-- <span class="number day"><b>$25</b></span> --}}
-	                        </div>
-	                        <div class="single-time">
-	                            <span class="title"><b>Pre-Paid</b></span>
-	                            <span class="number"><b>$20</b></span>
-	                            {{-- <span class="number hour"><b>$20</b></span> --}}
-	                        </div>
-	                        <div class="single-time">
-	                            <span class="title"><b>Y Day</b></span>
-	                            <span class="number"><b>3-0</b></span>
-	                            {{-- <span class="number minute"><b>3-0</b></span> --}}
-	                        </div>
-	                        <div class="single-time">
-	                            <span class="title"><b>Streak</b></span>
-	                            <span class="number"><b>8-1</b></span>
-	                            {{-- <span class="number second"><b>8-1</b></span> --}}
-	                        </div>
-	                    </div>
-	                </div>
-	            </div>
-	            <div class="col-xl-6 col-lg-6">
-	                <div class="upcoming-match-list">
-	                    <div class="single-upcoming-match">
-	                        <div class="single-team">
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419b7da6515b1e0ad75a51.png') }}" alt="">
-	                            </div>
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                    MAGIC
-	                                </span>
-	                            </div>
-	                        </div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="d-flex align-items-center black-border-data">
-								<div class="col-md-6 px-0">
-									<div class="d-flex flex-column">
-										<a href="https://www.playbooksports.com/Brian-Bitler">
-											<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/bitler.png') }}" alt="">
-											<small><span class="title">Brian Bitler</span></small>
-										</a>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<h6>
-										<b>17-9<br>
-											L26
-										</b>
-									</h6>
-								</div>
-							</div>
-	                        <div class="single-team">
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                	BULLS
-	                                </span>
-	                            </div>
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419cf6a6515b1e0ad75a6b.png') }}" alt="">
-	                            </div>
-	                        </div>
-	                    </div>
-	                    <div class="single-upcoming-match">
-	                        <div class="single-team">
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419bc5a6515b1e0ad75a56.png') }}" alt="">
-	                            </div>
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                    TIMBERWOLVES
-	                                </span>
-	                            </div>
-	                        </div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="d-flex align-items-center black-border-data">
-								<div class="col-md-6 px-0">
-									<div class="d-flex flex-column">
-										<a href="https://www.playbooksports.com/James-Patrick">
-											<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/jamesp.png') }}" alt="">
-											<small><span class="title">James Patrick</span></small>
-										</a>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<h6>
-										<b>3 of 4<br>
-											Plus Days
-										</b>
-									</h6>
-								</div>
-							</div>
-	                        <div class="single-team">
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                    WARRIORS
-	                                </span>
-	                            </div>
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419ce2a6515b1e0ad75a69.png') }}" alt="">
-	                            </div>
-	                        </div>
-	                    </div>
-	                    <div class="single-upcoming-match">
-	                        <div class="single-team">
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419cc8a6515b1e0ad75a67.png') }}" alt="">
-	                            </div>
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                    KNICKS
-	                                </span>
-	                            </div>
-	                        </div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="d-flex align-items-center black-border-data">
-								<div class="col-md-6 px-0">
-									<div class="d-flex flex-column">
-										<a href="https://www.playbooksports.com/Jim-Feist">
-											<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/jf_sm.png') }}" alt="">
-											<small><span class="title">Jim Feist</span></small>
-										</a>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<h6>
-										<b>4-0-L4
-										</b>
-									</h6>
-								</div>
-							</div>
-	                        <div class="single-team">
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                   SPURS
-	                                </span>
-	                            </div>
-	                            <div class="part-logo">
-	                                 <img class="img-fluid" src="{{ asset('img/nbalogo/58419cbca6515b1e0ad75a66.png') }}" alt="">
-	                            </div>
-	                        </div>
-	                    </div>
-	                    <div class="single-upcoming-match">
-	                        <div class="single-team">
-	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/nbalogo/58419ca3a6515b1e0ad75a64.png') }}" alt="">
-	                            </div>
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                    76ERS
-	                                </span>
-	                            </div>
-	                        </div>
-	                        {{-- <span class="versase">vs</span> --}}
-							<div class="d-flex align-items-center black-border-data">
-								<div class="col-md-6 px-0">
-									<div class="d-flex flex-column">
-										<a href="https://www.playbooksports.com/Joe-D'Amico">
-											<img class="img-fluid d-block mx-auto w-50 rounded-circle mb-2" src="{{ asset('img/headshots/Nellys_sm.png') }}" alt="">
-											<small><span class="title">Joe D'Amico</span></small>
-										</a>
-									</div>
-								</div>
-								<div class="col-md-6">
-									<h6>
-										<b>3 Winning<br>
-											Weeks
-										</b>
-									</h6>
-								</div>
-							</div>
-	                        <div class="single-team">
-	                            <div class="part-text">
-	                                <span class="team-name">
-	                                   PISTON
-	                                </span>
-	                            </div>
-	                            <div class="part-logo">
-	                                 <img src="{{ asset('img/nbalogo/58419c4ca6515b1e0ad75a5f.png') }}" alt="">
-	                            </div>
-	                        </div>
-	                    </div>
-	                </div>
-	            </div>
-	        </div>-->
 	        <div class="text-center">
 	            <a href="https://www.picksite.com/picks" class="vew-more-news bet-btn bet-btn-dark-light">
 	                <i class="fas fa-redo"></i> See More match
@@ -752,6 +530,36 @@
 	    </div>
 	</div>
 	<!-- upcoming match end -->
+
+
+		<!-- about begin -->
+	<div class="about">
+	    <div class="container">
+	        <div class="row no-gutters">
+	            <div class="col-xl-8 col-lg-8">
+	                <div class="part-img">
+	                    <img src="{{ asset('img/about2.jpg') }}" alt="">
+	                </div>
+					<!-- <div class="text-right">
+						<a href="{{url('odds')}}" class="about-btn">Predict Now</a>
+					</div> -->
+	            </div>
+	            <div class="col-xl-4 col-lg-4 d-xl-flex d-lg-flex d-block align-items-center">
+	                <div>
+	                    <div class="part-text">
+	                       <h2 id="ball-heading">May The Ball Bounce Our Way</h2>
+	                        <p>
+								Your Winning Experience Starts Here With Real-Time Game Day Odds Covering The Major Sports Events Daily.  Lets Make Winning A Habit!!
+							</p>
+	                    </div>
+	                    <!-- <a href="{{url('odds')}}" class="about-btn">Predict Now</a> -->
+	                </div>
+	            </div>
+	        </div>
+	    </div>
+	</div>
+	
+	<!-- about end -->
 
 	<!-- statics begin -->
 <!-- 	<div class="statics">
@@ -948,7 +756,7 @@
 				var home4 = data.event3_home;
 				var away4 = data.event3_away;
 				var home5 = data.event4_home;
-				var away5 = data.event5_away;
+				var away5 = data.event4_away;
 				var paw = data.paw;
 				var prepaid = data.prepaid;
 				var yday = data.yday;
