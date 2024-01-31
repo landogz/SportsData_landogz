@@ -75,7 +75,7 @@
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
                                  <p style="font-size: 10px;color: #ff6000;">
-                                    <strong>{{ $odd[0]->time_input }}</strong>
+                                    <strong>{{ str_replace('PM', '', $odd[0]->time_input) }}</strong>
                                  </p>
                               </th>
                               <th style="text-align:left !important;">
@@ -480,13 +480,13 @@
                         <table id="first_table">
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
-                                 <p style="font-size: 10px;color: #ff6000;">
-                                    <strong>{{ $odd[0]->time_input }}</strong>
+                                 <p style="font-size: 10px;color: #ff6000;padding-right: 34px;">
+                                    <strong>{{ str_replace('PM', '', $odd[0]->time_input) }}</strong>
                                  </p>
                               </th>
                               <th style="text-align:left !important;">
                               <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
-                                 <span style="padding-left:20px;">{{ str_replace('PM', '', $odd[0]->event_date_formatted) }}</span>
+                                 <span style="padding-left:20px;">{{ $odd[0]->event_date_formatted }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
                               <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</th>
