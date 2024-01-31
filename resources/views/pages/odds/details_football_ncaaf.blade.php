@@ -11,6 +11,9 @@
 #odds-details {
     height: 33vh;
 }
+#odds-details {
+    height: 31vh;
+}
    </style>
 @php
    $current_league = 0;
