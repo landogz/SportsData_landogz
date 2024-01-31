@@ -80,7 +80,7 @@
                               </th>
                               <th style="text-align:left !important;">
                               <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
-                                 <span style="padding-left:20px;">{{ $odd[0]->event_date_formatted }}</span>
+                                 <span style="padding-left:20px;">{{ str_replace('PM', '', $odd[0]->event_date_formatted) }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
                               <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</th>
