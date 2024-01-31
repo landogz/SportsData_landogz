@@ -480,7 +480,7 @@
                         <table id="first_table">
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
-                                 <p style="font-size: 10px;color: #ff6000;padding-right: 34px;">
+                                 <p style="font-size: 10px;color: #ff6000;">
                                     <strong>{{ str_replace('PM', '', $odd[0]->time_input) }}</strong>
                                  </p>
                               </th>
