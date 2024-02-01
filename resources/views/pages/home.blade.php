@@ -16,12 +16,12 @@
 
 .white-background:hover {
     background-color: white; /* Change background color on hover */
-    border-color: orange; /* Change border color on hover */
+    border-color: rgb(255, 68, 0); /* Change border color on hover */
 	border: 2px solid gray;
 }
 
 .white-background:hover span {
-    color: orange !important; /* Change text color of spans inside .white-background on hover */
+    color: rgb(255, 68, 0) !important; /* Change text color of spans inside .white-background on hover */
 }
 	.container {
 							max-width: 1360px !important; 
@@ -29,7 +29,7 @@
 
 							.part-head-custom { 
 								background-image: none !important;
-								border: 5px solid orange;
+								border: 5px solid #333333;
 							}
 
 							.part-head-custom::after{ 
@@ -233,23 +233,23 @@
 						</div>
 						<div class="part-team">
 	                        <div class="single-team">
-	                            <span class="team-name" id="home1">undefined</span>
+	                            <span class="team-name" id="home1_test">CLEVELAND</span>
 	                            <div class="logo">
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
 	                            </div>
-	                            <span class="team-name" id="home1">undefined</span>
+	                            <span class="team-name" id="home1_test">CAVALIERS</span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
 	                                <span class="date" id="dateevent">Fri 09 Oct 2019</span>
-	                                <span class="time" id="timeevent" style="color:orange !important">09:00 am</span>
+	                                <span class="time" id="timeevent">09:00 am</span>
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
 									<a href="#" class="title my-4" id="EcapersName">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
-	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:orange !important">buy ticket</a>
+	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important">buy ticket</a>
 	                            </div>
 	                        </div>
 	                        <div class="single-team">
