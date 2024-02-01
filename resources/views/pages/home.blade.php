@@ -3,15 +3,25 @@
 @section('content')
 @include('layouts.slider')
 <style>
-.white-background {
+/* .white-background {
     background-color: white;
     border: 2px solid gray;
 }
 .white-background span {
     color: orange !important;
-}
+} */
 .upcoming-match{
 	margin-top: 30px ;
+}
+
+.white-background:hover {
+    background-color: white; /* Change background color on hover */
+    border-color: orange; /* Change border color on hover */
+	border: 2px solid gray;
+}
+
+.white-background:hover span {
+    color: orange !important; /* Change text color of spans inside .white-background on hover */
 }
 	.container {
 							max-width: 1360px !important; 
@@ -234,7 +244,7 @@
 	                                <span class="time" id="timeevent">09:00 am</span>
 	                            </div>
 	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50">
+									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
 									<a href="#" class="title my-4" id="EcapersName">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
@@ -253,7 +263,7 @@
 	                        Starting on
 	                    </span> --}}
 	                    <div class="part-timer timer" data-date="22 February 2023 9:56:00 GMT+01:00">
-	                        <div class="single-time">
+	                        <div class="single-time white-background">
 	                            <span class="title"><b>PAW</b></span>
 	                            <span class="number" id="paw"><b>$25</b></span>
 	                            {{-- <span class="number day"><b>$25</b></span> --}}
@@ -263,12 +273,12 @@
 	                            <span class="number" id="prepaid"><b>$20</b></span>
 	                            {{-- <span class="number hour"><b>$20</b></span> --}}
 	                        </div>
-	                        <div class="single-time">
+	                        <div class="single-time white-background">
 	                            <span class="title"><b>Y Day</b></span>
 	                            <span class="number" id="yday"><b>3-0</b></span>
 	                            {{-- <span class="number minute"><b>3-0</b></span> --}}
 	                        </div>
-	                        <div class="single-time">
+	                        <div class="single-time white-background">
 	                            <span class="title"><b>Streak</b></span>
 	                            <span class="number" id="streak"><b>8-1</b></span>
 	                            {{-- <span class="number second"><b>8-1</b></span> --}}
