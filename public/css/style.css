@@ -1792,7 +1792,7 @@ ul {
     .upcoming-match .single-match .part-head {
       text-align: center;
       padding: 25px 25px;
-      border-radius: 0 0 10px 10px;
+      border-radius: 30px;
       background: url("../img/upcoming-match-bg.jpg") center center no-repeat;
       background-size: cover;
       position: relative;
@@ -1804,9 +1804,9 @@ ul {
         left: 0;
         top: 0;
         width: 100%;
-        background: -webkit-linear-gradient(290deg, #ff6000, #ff3c00);
+        /* background: -webkit-linear-gradient(290deg, #ff6000, #ff3c00);
         background: -o-linear-gradient(290deg, #ff6000, #ff3c00);
-        background: linear-gradient(160deg, #ff6000, #ff3c00);
+        background: linear-gradient(160deg, #ff6000, #ff3c00); */
         height: 100%;
         z-index: -1;
         opacity: .78; }

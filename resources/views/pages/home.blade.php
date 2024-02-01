@@ -29,11 +29,12 @@
 
 							.part-head-custom { 
 								background-image: none !important;
+								border: 5px solid orange;
 							}
 
 							.part-head-custom::after{ 
-								background: linear-gradient(160deg, #ffffff, #ffffff) !important;
-								border: 6px solid rgb(255, 68, 0) !important;
+								/* background: linear-gradient(160deg, #ffffff, #ffffff) !important;
+								border: 6px solid rgb(255, 68, 0) !important; */
 							}
 
 							.box-shadow-none { 
@@ -241,7 +242,7 @@
 	                        <div class="match-details">
 	                            <div class="match-time">
 	                                <span class="date" id="dateevent">Fri 09 Oct 2019</span>
-	                                <span class="time" id="timeevent">09:00 am</span>
+	                                <span class="time" id="timeevent" style="color:orange !important">09:00 am</span>
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
