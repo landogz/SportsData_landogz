@@ -17,6 +17,9 @@
    overflow: scroll;
   }
 }
+.image_team{
+   display:none !important;
+}
    </style>
 @php
    $current_league = 0;
@@ -95,7 +98,7 @@
                                        </span>
                                     </td>
                                     <td style="padding-left: 8px !important;">
-                                       <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
+                                       <img class="image_team" src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
                                        <span class="score-number hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
@@ -485,7 +488,7 @@
                                  </p>
                               </th>
                               <th style="text-align:left !important;">
-                              <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
+                              <img class="{{ $odd[0]->league_id }} " src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
                                  <span style="padding-left:20px;">{{ $odd[0]->event_date_formatted }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
@@ -501,7 +504,7 @@
                                        </span>
                                     </td>
                                     <td style="padding-left: 8px !important;">
-                                       <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
+                                       <img class="image_team" src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
                                        <span class="score-number  hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
