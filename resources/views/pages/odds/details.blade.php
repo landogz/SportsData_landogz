@@ -16,6 +16,9 @@
    width: 439px;
    overflow: scroll;
   }
+  .image_team{
+   display:inline !important;
+}
 }
 .image_team{
    display:none !important;
@@ -77,7 +80,7 @@
                         <table id="first_table">
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
-                                 <p style="font-size: 10px;color: #ff6000;">
+                                 <p style="font-size: 10px;color: #ff6000;text-align: left;padding-left: 14px;">
                                     <strong>{{ str_replace('PM', '', $odd[0]->time_input) }}</strong>
                                  </p>
                               </th>
@@ -483,12 +486,12 @@
                         <table id="first_table">
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
-                                 <p style="font-size: 10px;color: #ff6000;">
+                                 <p style="font-size: 10px;color: #ff6000;text-align: left;padding-left: 14px;">
                                     <strong>{{ str_replace('PM', '', $odd[0]->time_input) }}</strong>
                                  </p>
                               </th>
                               <th style="text-align:left !important;">
-                              <img class="{{ $odd[0]->league_id }} " src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
+                              <img class="{{ $odd[0]->league_id }} " src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30" style="margin-left: -25px !important;">
                                  <span style="padding-left:20px;">{{ $odd[0]->event_date_formatted }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
@@ -505,7 +508,7 @@
                                     </td>
                                     <td style="padding-left: 8px !important;">
                                        <img class="image_team" src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number  hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
+                                       <span class="score-number  hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;margin-left: -33px !important;">
                                           {{ $odd_team_data->team_name }} 
                                        </span>
                                     </td>
