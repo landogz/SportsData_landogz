@@ -1,4 +1,8 @@
 <style>
+#first_table td
+{
+  width: 5%;
+}
    td {
     width: 0%;
 }
