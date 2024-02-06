@@ -102,6 +102,24 @@
 								.scroll-custom-mobile {
 									
 								}
+								.custom-reverse-mobile {
+									flex-direction: row !important;
+								}
+								.col-md-4{
+									width:33% !important;
+								}
+								.team-name{
+									font-size:12px !important;
+								}
+								#short-desc{
+									font-size:15px !important;
+								}
+								#league_img{
+									width:50px !important;
+								}
+								.upcoming-match .upcoming-match-list .single-upcoming-match {
+								width: 40rem !important;
+							}
 							}
 </style>
 
@@ -911,7 +929,7 @@
 
 	});
 
-// Function to format the date and time
+// Function to format the date and time in Eastern Standard Time (EST)
 function formatDate(date, format) {
     var options = {
       year: 'numeric',
@@ -920,30 +938,30 @@ function formatDate(date, format) {
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
+      timeZone: 'America/New_York' // Set the time zone to Eastern Standard Time (EST)
     };
 
     return format.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
       switch (match) {
         case 'YYYY':
-          return date.getFullYear();
+          return date.toLocaleDateString('en-US', options).split(',')[2];
         case 'MMM':
-          return date.toLocaleDateString('en-US', { month: 'short' });
+          return date.toLocaleDateString('en-US', options).split(' ')[0];
         case 'DD':
           return ('0' + date.getDate()).slice(-2); // Pad with leading zero if needed
         case 'ddd':
-          return date.toLocaleDateString('en-US', { weekday: 'short' });
+          return date.toLocaleDateString('en-US', options).split(',')[0];
         case 'hh':
           return ('0' + date.getHours()).slice(-2); // Pad with leading zero if needed
         case 'mm':
           return ('0' + date.getMinutes()).slice(-2); // Pad with leading zero if needed
         case 'A':
-          return date.toLocaleTimeString('en-US', { hour12: true }).split(' ')[1];
+          return date.toLocaleTimeString('en-US', options).split(' ')[1];
         default:
           return match;
       }
     });
   }
-
 </script>
 
 @endsection
