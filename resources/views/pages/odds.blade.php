@@ -58,7 +58,7 @@
                         </div>
                         <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;margin-bottom: 15px;">
                         <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a>
+                           <!-- <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a> -->
                            </span>
                         </div>
                      </div>
