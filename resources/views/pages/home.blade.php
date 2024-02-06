@@ -233,11 +233,11 @@
 						</div>
 						<div class="part-team">
 	                        <div class="single-team">
-	                            <span class="team-name" id="home1_test">CLEVELAND</span>
+	                            <span class="team-name" id="homelocation">CLEVELAND</span>
 	                            <div class="logo">
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
 	                            </div>
-	                            <span class="team-name" id="home1_test">CAVALIERS</span>
+	                            <span class="team-name" id="homenickname">CAVALIERS</span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -254,10 +254,10 @@
 	                        </div>
 	                        <div class="single-team">
 	                            <div class="logo">
-	                            <span class="team-name"  id="away1">test</span>
+	                            <span class="team-name"  id="awaylocation">test</span>
 	                                <img src="{{ asset('img/nbalogo/58419c20a6515b1e0ad75a5c.png') }}" alt=""  id="teamaway">
 	                            </div>
-	                            <span class="team-name"  id="away1">test</span>
+	                            <span class="team-name"  id="awaynickname">test</span>
 	                        </div>
 	                    </div>
 	                    {{-- <span class="to-begin-time">
@@ -294,16 +294,16 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="home1location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="home1nickname">undefined</span>
 									</div>
 								</div>
-							</div>
+							</div  style="width: 55%;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12">
@@ -314,15 +314,12 @@
 							<div>
 								<div class="align-items-center custom-reverse-mobile">
 									<div class="col-md-12 py-0">
-										<span class="team-name" id="home2" style="
-										font-size: 18px;
-										font-weight: bold;
-										">100% ATS NBA BUD - Monday</span>
+										<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 									</div>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size" id="EcapersName2"><b>James Coyne</b></span>
+										<span class="team-name team-name-custom-font-size"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span>
 									</div>
 									<div class="col-md-4 py-3">
 										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
@@ -336,13 +333,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="away1location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="away1nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -352,13 +349,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="home2location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="home2nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -369,18 +366,15 @@
 									</div>
 								</div>
 							</div>
-							<div>
+							<div  style="width: 55%;">
 								<div class="align-items-center custom-reverse-mobile">
 									<div class="col-md-12 py-0">
-										<span class="team-name" id="home3" style="
-										font-size: 18px;
-										font-weight: bold;
-										">100% ATS NBA BUD - Monday</span>
+										<span class="team-name" id="sdx2_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 									</div>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size" id="EcapersName3"><b>James Coyne</b></span>
+										<span class="team-name team-name-custom-font-size"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span>
 									</div>
 									<div class="col-md-4 py-3">
 										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
@@ -394,13 +388,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="away2location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="away2nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -410,13 +404,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="home3location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="home3nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -427,18 +421,15 @@
 									</div>
 								</div>
 							</div>
-							<div>
+							<div  style="width: 55%;">
 								<div class="align-items-center custom-reverse-mobile">
 									<div class="col-md-12 py-0">
-										<span class="team-name" id="home4" style="
-										font-size: 18px;
-										font-weight: bold;
-										">100% ATS NBA BUD - Monday</span>
+										<span class="team-name" id="sdx3_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 									</div>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size" id="EcapersName4"><b>James Coyne</b></span>
+										<span class="team-name team-name-custom-font-size"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span>
 									</div>
 									<div class="col-md-4 py-3">
 										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
@@ -452,13 +443,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="away3location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="away3nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -469,13 +460,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home5">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="home4location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home5">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="home4nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -486,18 +477,15 @@
 									</div>
 								</div>
 							</div>
-							<div>
+							<div style="width: 55%;">
 								<div class="align-items-center custom-reverse-mobile">
 									<div class="col-md-12 py-0">
-										<span class="team-name" id="home5" style="
-										font-size: 18px;
-										font-weight: bold;
-										">100% ATS NBA BUD - Monday</span>
+										<span class="team-name" id="sdx4_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 									</div>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
 									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size" id="EcapersName5"><b>James Coyne</b></span>
+										<span class="team-name team-name-custom-font-size"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span>
 									</div>
 									<div class="col-md-4 py-3">
 										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
@@ -511,13 +499,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away5">Charlotte</span>
+										<span class="team-name team-name-custom-font-size" id="away4location">Charlotte</span>
 									</div>
 									<div class="col-md-12 py-0">
 										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home5">undefined</span>
+										<span class="team-name team-name-custom-font-size" id="away4nickname">undefined</span>
 									</div>
 								</div>
 							</div>
@@ -758,25 +746,43 @@
 				var short_desc = data.short_desc;
 				var league = data.league;
 				var league_img ='/img/logos/' +  data.sport_image;
-				var home = data.home;
-				var away = data.away;
-				var home2 = data.event1_home;
-				var away2 = data.event1_away;
-				var home3 = data.event2_home;
-				var away3 = data.event2_away;
-				var home4 = data.event3_home;
-				var away4 = data.event3_away;
-				var home5 = data.event4_home;
-				var away5 = data.event4_away;
+				var homelocation = data.homelocation;
+				var homenickname = data.homenickname;
+				var awaylocation = data.awaylocation;
+				var awaynickname = data.awaynickname;
+				var home1location = data.home1location;
+				var home1nickname = data.home1nickname;
+				var away1location = data.away1location;
+				var away1nickname = data.away1nickname;
+				var home2location = data.home2location;
+				var home2nickname = data.home2nickname;
+				var away2location = data.away2location;
+				var away2nickname = data.away2nickname;
+				var home3location = data.home3location;
+				var home3nickname = data.home3nickname;
+				var away3location = data.away3location;
+				var away3nickname = data.away3nickname;
+				var home4location = data.home4location;
+				var home4nickname = data.home4nickname;
+				var away4location = data.away4location;
+				var away4nickname = data.away4nickname;
+				var sdx1_position = data.sdx1_position;
+				var sdx2_position = data.sdx2_position;
+				var sdx3_position = data.sdx3_position;
+				var sdx4_position = data.sdx4_position;
 				var paw = data.paw;
 				var prepaid = data.prepaid;
 				var yday = data.yday;
 				var streak = data.streak;
 				var EcapersName = data.EcapersName;
-				var EcapersName2 = data.EcapersName1;
-				var EcapersName3 = data.EcapersName2;
-				var EcapersName4 = data.EcapersName3;
-				var EcapersName5 = data.EcapersName4;
+				var sdx1FirstName = data.sdx1FirstName;
+				var sdx1LastName = data.sdx1LastName;
+				var sdx2FirstName = data.sdx2FirstName;
+				var sdx2LastName = data.sdx2LastName;
+				var sdx3FirstName = data.sdx3FirstName;
+				var sdx3LastName = data.sdx3LastName;
+				var sdx4FirstName = data.sdx4FirstName;
+				var sdx4LastName = data.sdx4LastName;
         		var maincapperImage = '/img/headshots/' + data.mainecapperAvatar; 
         		var maincapperImage2 = '/img/headshots/' + data.EcapersName1Avatar; 
         		var maincapperImage3 = '/img/headshots/' + data.EcapersName2Avatar; 
@@ -804,25 +810,43 @@
 
 
 		    	$('#short-desc').text(league + ' -  ' + short_desc);
-		    	$('#home1').text(home);
-        		$('#away1').text(away);
-		    	$('#home2').text(home2);
-        		$('#away2').text(away2);
-		    	$('#home3').text(home3);
-        		$('#away3').text(away3);
-		    	$('#home4').text(home4);
-        		$('#away4').text(away4);
-		    	$('#home5').text(home5);
-        		$('#away5').text(away5);
+		    	$('#homelocation').text(homelocation);
+        		$('#homenickname').text(homenickname);
+		    	$('#awaylocation').text(awaylocation);
+        		$('#awaynickname').text(awaynickname);
+		    	$('#home1location').text(home1location);
+        		$('#home1nickname').text(home1nickname);
+		    	$('#away1location').text(away1location);
+        		$('#away1nickname').text(away1nickname);
+		    	$('#home2location').text(home2location);
+        		$('#home2nickname').text(home2nickname);
+		    	$('#away2location').text(away2location);
+        		$('#away2nickname').text(away2nickname);
+		    	$('#home3location').text(home3location);
+        		$('#home3nickname').text(home3nickname);
+		    	$('#away3location').text(away3location);
+        		$('#away3nickname').text(away3nickname);
+		    	$('#home4location').text(home4location);
+        		$('#home4nickname').text(home4nickname);
+		    	$('#away4location').text(away4location);
+        		$('#away4nickname').text(away4nickname);
+        		$('#sdx1_position').text(sdx1_position);
+        		$('#sdx2_position').text(sdx2_position);
+        		$('#sdx3_position').text(sdx3_position);
+        		$('#sdx4_position').text(sdx4_position);
         		$('#paw').text('$' + paw);
         		$('#prepaid').text('$' + prepaid);
         		$('#yday').text(yday);
         		$('#streak').text(streak);
         		$('#EcapersName').text(EcapersName);
-        		$('#EcapersName2').text(EcapersName2);
-        		$('#EcapersName3').text(EcapersName3);
-        		$('#EcapersName4').text(EcapersName4);
-        		$('#EcapersName5').text(EcapersName5);
+        		$('#sdx1FirstName').text(sdx1FirstName);
+        		$('#sdx1LastName').text(sdx1LastName);
+        		$('#sdx2FirstName').text(sdx2FirstName);
+        		$('#sdx2LastName').text(sdx2LastName);
+        		$('#sdx3FirstName').text(sdx3FirstName);
+        		$('#sdx3LastName').text(sdx3LastName);
+        		$('#sdx4FirstName').text(sdx4FirstName);
+        		$('#sdx4LastName').text(sdx4LastName);
         		$('#dateevent').text(formattedDate);
         		$('#timeevent').text(formattedTime);
 
