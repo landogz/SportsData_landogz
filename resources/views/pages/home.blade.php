@@ -311,7 +311,7 @@
 									</div>
 								</div>
 							</div>
-							<div>
+							<div style="width:55%;">
 								<div class="align-items-center custom-reverse-mobile">
 									<div class="col-md-12 py-0">
 										<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
