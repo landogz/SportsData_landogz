@@ -27,7 +27,7 @@
                         </div>
                         <div class="col-xl-5 col-lg-4">
                             <div class="banner-img">
-                                <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
+                                <img src="{{ asset('img/newsletter-img.png') }}" alt="">
                             </div>
                         </div>
                     </div>
