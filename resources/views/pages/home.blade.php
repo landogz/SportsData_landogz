@@ -19,9 +19,14 @@
     border-color: rgb(255, 68, 0); /* Change border color on hover */
 	border: 2px solid gray;
 }
-
+.logo-team-img-fluid{
+	margin: 10px 0px !important;
+}
 .white-background:hover span {
     color: rgb(255, 68, 0) !important; /* Change text color of spans inside .white-background on hover */
+}
+.center-box{
+	width: 55%;border-left: 1px solid lightgray;border-right: 1px solid lightgray;padding: 0px 14px;
 }
 	.container {
 							max-width: 1360px !important; 
@@ -105,8 +110,8 @@
 								.custom-reverse-mobile {
 									flex-direction: row !important;
 								}
-								.col-md-4{
-									width:33% !important;
+								.col-md-3{
+									width:25% !important;
 								}
 								.team-name{
 									font-size:12px !important;
@@ -264,7 +269,7 @@
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('img/headshots/doc-sports.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
-									<a href="#" class="title my-4" id="EcapersName">Doc Sports</a>
+									<a href="#" class="title my-4" id="mainCapperUrl">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important">buy ticket</a>
@@ -321,29 +326,22 @@
 										<span class="team-name team-name-custom-font-size" id="home1nickname">undefined</span>
 									</div>
 								</div>
-							</div  style="width: 55%;">
-							<div class="col">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image2">
-									</div>
-								</div>
 							</div>
-							<div style="width:55%;">
+							<div  class="center-box">
 								<div class="align-items-center custom-reverse-mobile">
-									<div class="col-md-12 py-0">
-										<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
-									</div>
+									<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span>
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 70px !important;" id="maincapper-image2">
 									</div>
-									<div class="col-md-4 py-3">
+									<div class="col-md-3">
+										<a href="#" id="CapperUrl1"><span class="team-name team-name-custom-font-size"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span></a>
+									</div>
+									<div class="col-md-3">
 										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
 									</div>
-									<div class="col-md-4 py-3" style="
-										">
+									<div class="col-md-3">
 										<span class="team-name" id="home2"><b>STREAK<br>9-1 L10<b></b></b></span>
 									</div>
 								</div>
@@ -377,28 +375,21 @@
 									</div>
 								</div>
 							</div>
-							<div class="col">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image3">
-									</div>
-								</div>
-							</div>
-							<div  style="width: 55%;">
+							<div  class="center-box">
 								<div class="align-items-center custom-reverse-mobile">
-									<div class="col-md-12 py-0">
-										<span class="team-name" id="sdx2_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
-									</div>
+									<span class="team-name" id="sdx2_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span>
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image3">
 									</div>
-									<div class="col-md-4 py-3">
+									<div class="col-md-3">
+									<a href="#" id="CapperUrl2"><span class="team-name team-name-custom-font-size"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span></a>
+									</div>
+									<div class="col-md-3">
 										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
 									</div>
-									<div class="col-md-4 py-3" style="
-										">
+									<div class="col-md-3">
 										<span class="team-name" id="home3"><b>STREAK<br>9-1 L10<b></b></b></span>
 									</div>
 								</div>
@@ -432,28 +423,21 @@
 									</div>
 								</div>
 							</div>
-							<div class="col">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
-									</div>
-								</div>
-							</div>
-							<div  style="width: 55%;">
+							<div  class="center-box">
 								<div class="align-items-center custom-reverse-mobile">
-									<div class="col-md-12 py-0">
-										<span class="team-name" id="sdx3_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
-									</div>
+								<span class="team-name" id="sdx3_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span>
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
 									</div>
-									<div class="col-md-4 py-3">
+									<div class="col-md-3">
+										<a href="#" id="CapperUrl3"><span class="team-name team-name-custom-font-size"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span></a>
+									</div>
+									<div class="col-md-3">
 										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
 									</div>
-									<div class="col-md-4 py-3" style="
-										">
+									<div class="col-md-3">
 										<span class="team-name" id="home4"><b>STREAK<br>9-1 L10<b></b></b></span>
 									</div>
 								</div>
@@ -488,28 +472,21 @@
 									</div>
 								</div>
 							</div>
-							<div class="col">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12">
-										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image5">
-									</div>
-								</div>
-							</div>
-							<div style="width: 55%;">
+							<div  class="center-box">
 								<div class="align-items-center custom-reverse-mobile">
-									<div class="col-md-12 py-0">
-										<span class="team-name" id="sdx4_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
-									</div>
+									<span class="team-name" id="sdx4_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
 								</div>
 								<div class="row align-items-center custom-reverse-mobile">
-									<div class="col-md-4 py-3">
-										<span class="team-name team-name-custom-font-size"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span>
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image5">
 									</div>
-									<div class="col-md-4 py-3">
+									<div class="col-md-3">
+									<a href="#" id="CapperUrl4"><span class="team-name team-name-custom-font-size"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span></a>
+									</div>
+									<div class="col-md-3">
 										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
 									</div>
-									<div class="col-md-4 py-3" style="
-										">
+									<div class="col-md-3">
 										<span class="team-name" id="home5"><b>STREAK<br>9-1 L10<b></b></b></span>
 									</div>
 								</div>
@@ -800,7 +777,12 @@
 				var sdx3FirstName = data.sdx3FirstName;
 				var sdx3LastName = data.sdx3LastName;
 				var sdx4FirstName = data.sdx4FirstName;
-				var sdx4LastName = data.sdx4LastName;
+				var sdx4LastName = data.sdx4LastName;				
+				var mainCapperUrl = data.mainCapperUrl;
+				var CapperUrl1 = data.CapperUrl1;
+				var CapperUrl2 = data.CapperUrl2;
+				var CapperUrl3 = data.CapperUrl3;
+				var CapperUrl4 = data.CapperUrl4;
         		var maincapperImage = '/img/headshots/' + data.mainecapperAvatar; 
         		var maincapperImage2 = '/img/headshots/' + data.EcapersName1Avatar; 
         		var maincapperImage3 = '/img/headshots/' + data.EcapersName2Avatar; 
@@ -816,15 +798,8 @@
         		var teamaway3 =  '/img/nbalogo/' + data.team2awayImage; 
         		var teamaway4 =  '/img/nbalogo/' + data.team3awayImage; 
         		var teamaway5 =  '/img/nbalogo/' + data.team4awayImage; 
-				var eventDate = new Date(data.eventdate);
-
-				 // Format the date as "FRI 09 OCT 2019"
-				 var formattedDate = formatDate(eventDate, 'ddd DD MMM YYYY');
-				console.log(formattedDate);
-
-				// Format the time as "09:00 AM"
-				var formattedTime = formatDate(eventDate, 'hh:mm A');
-				console.log(formattedTime);
+				 var formattedDate = data.NYTime1; 
+				var formattedTime = data.NYTime2; 
 
 
 		    	$('#short-desc').text(league + ' -  ' + short_desc);
@@ -865,6 +840,11 @@
         		$('#sdx3LastName').text(sdx3LastName);
         		$('#sdx4FirstName').text(sdx4FirstName);
         		$('#sdx4LastName').text(sdx4LastName);
+				$('#mainCapperUrl').attr('href', mainCapperUrl);
+				$('#CapperUrl1').attr('href', CapperUrl1);
+				$('#CapperUrl2').attr('href', CapperUrl2);
+				$('#CapperUrl3').attr('href', CapperUrl3);
+				$('#CapperUrl4').attr('href', CapperUrl4);
         		$('#dateevent').text(formattedDate);
         		$('#timeevent').text(formattedTime);
 
@@ -929,7 +909,7 @@
 
 	});
 
-// Function to format the date and time in Eastern Standard Time (EST)
+// Function to format the date and time
 function formatDate(date, format) {
     var options = {
       year: 'numeric',
@@ -938,25 +918,24 @@ function formatDate(date, format) {
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
-      timeZone: 'America/New_York' // Set the time zone to Eastern Standard Time (EST)
     };
 
     return format.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
       switch (match) {
         case 'YYYY':
-          return date.toLocaleDateString('en-US', options).split(',')[2];
+          return date.getFullYear();
         case 'MMM':
-          return date.toLocaleDateString('en-US', options).split(' ')[0];
+          return date.toLocaleDateString('en-US', { month: 'short' });
         case 'DD':
           return ('0' + date.getDate()).slice(-2); // Pad with leading zero if needed
         case 'ddd':
-          return date.toLocaleDateString('en-US', options).split(',')[0];
+          return date.toLocaleDateString('en-US', { weekday: 'short' });
         case 'hh':
           return ('0' + date.getHours()).slice(-2); // Pad with leading zero if needed
         case 'mm':
           return ('0' + date.getMinutes()).slice(-2); // Pad with leading zero if needed
         case 'A':
-          return date.toLocaleTimeString('en-US', options).split(' ')[1];
+          return date.toLocaleTimeString('en-US', { hour12: true }).split(' ')[1];
         default:
           return match;
       }
