@@ -744,168 +744,104 @@
 				var data = response[0];
 
 				var id = data.id;
-				var short_desc = data.short_desc;
-				var league = data.league;
-				var league_img ='/img/logos/' +  data.sport_image;
-				var homelocation = data.homelocation;
-				var homenickname = data.homenickname;
-				var awaylocation = data.awaylocation;
-				var awaynickname = data.awaynickname;
-				var home1location = data.home1location;
-				var home1nickname = data.home1nickname;
-				var away1location = data.away1location;
-				var away1nickname = data.away1nickname;
-				var home2location = data.home2location;
-				var home2nickname = data.home2nickname;
-				var away2location = data.away2location;
-				var away2nickname = data.away2nickname;
-				var home3location = data.home3location;
-				var home3nickname = data.home3nickname;
-				var away3location = data.away3location;
-				var away3nickname = data.away3nickname;
-				var home4location = data.home4location;
-				var home4nickname = data.home4nickname;
-				var away4location = data.away4location;
-				var away4nickname = data.away4nickname;
-				var sdx1_position = data.sdx1_position;
-				var sdx2_position = data.sdx2_position;
-				var sdx3_position = data.sdx3_position;
-				var sdx4_position = data.sdx4_position;
-				var paw = data.paw;
-				var prepaid = data.prepaid;
-				var yday = data.yday;
-				var streak = data.streak;
-				var EcapersName = data.EcapersName;
-				var sdx1FirstName = data.sdx1FirstName;
-				var sdx1LastName = data.sdx1LastName;
-				var sdx2FirstName = data.sdx2FirstName;
-				var sdx2LastName = data.sdx2LastName;
-				var sdx3FirstName = data.sdx3FirstName;
-				var sdx3LastName = data.sdx3LastName;
-				var sdx4FirstName = data.sdx4FirstName;
-				var sdx4LastName = data.sdx4LastName;				
-				var mainCapperUrl = data.mainCapperUrl;
-				var CapperUrl1 = data.CapperUrl1;
-				var CapperUrl2 = data.CapperUrl2;
-				var CapperUrl3 = data.CapperUrl3;
-				var CapperUrl4 = data.CapperUrl4;
-        		var maincapperImage = '/img/headshots/' + data.mainecapperAvatar; 
-        		var maincapperImage2 = '/img/headshots/' + data.EcapersName1Avatar; 
-        		var maincapperImage3 = '/img/headshots/' + data.EcapersName2Avatar; 
-        		var maincapperImage4 = '/img/headshots/' + data.EcapersName3Avatar; 
-        		var maincapperImage5 = '/img/headshots/' + data.EcapersName4Avatar; 
-        		var teamhome = '/img/nbalogo/' +data.homeImage; 
-        		var teamhome2 = '/img/nbalogo/' + data.team1homeImage; 
-        		var teamhome3 = '/img/nbalogo/' + data.team2homeImage; 
-        		var teamhome4 = '/img/nbalogo/' + data.team3homeImage; 
-        		var teamhome5 = '/img/nbalogo/' + data.team4homeImage; 
-        		var teamaway = '/img/nbalogo/' + data.awayImage; 
-        		var teamaway2 =  '/img/nbalogo/' + data.team1awayImage; 
-        		var teamaway3 =  '/img/nbalogo/' + data.team2awayImage; 
-        		var teamaway4 =  '/img/nbalogo/' + data.team3awayImage; 
-        		var teamaway5 =  '/img/nbalogo/' + data.team4awayImage; 
-				 var formattedDate = data.NYTime1; 
-				var formattedTime = data.NYTime2; 
-
-
-		    	$('#short-desc').text(league + ' -  ' + short_desc);
-		    	$('#homelocation').text(homelocation);
-        		$('#homenickname').text(homenickname);
-		    	$('#awaylocation').text(awaylocation);
-        		$('#awaynickname').text(awaynickname);
-		    	$('#home1location').text(home1location);
-        		$('#home1nickname').text(home1nickname);
-		    	$('#away1location').text(away1location);
-        		$('#away1nickname').text(away1nickname);
-		    	$('#home2location').text(home2location);
-        		$('#home2nickname').text(home2nickname);
-		    	$('#away2location').text(away2location);
-        		$('#away2nickname').text(away2nickname);
-		    	$('#home3location').text(home3location);
-        		$('#home3nickname').text(home3nickname);
-		    	$('#away3location').text(away3location);
-        		$('#away3nickname').text(away3nickname);
-		    	$('#home4location').text(home4location);
-        		$('#home4nickname').text(home4nickname);
-		    	$('#away4location').text(away4location);
-        		$('#away4nickname').text(away4nickname);
-        		$('#sdx1_position').text(sdx1_position);
-        		$('#sdx2_position').text(sdx2_position);
-        		$('#sdx3_position').text(sdx3_position);
-        		$('#sdx4_position').text(sdx4_position);
+		    	$('#short-desc').text(data.league + ' -  ' + data.short_desc);
+		    	$('#homelocation').text(data.homelocation);
+        		$('#homenickname').text(data.homenickname);
+		    	$('#awaylocation').text(data.awaylocation);
+        		$('#awaynickname').text(data.awaynickname);
+		    	$('#home1location').text(data.home1location);
+        		$('#home1nickname').text(data.home1nickname);
+		    	$('#away1location').text(data.away1location);
+        		$('#away1nickname').text(data.away1nickname);
+		    	$('#home2location').text(data.home2location);
+        		$('#home2nickname').text(data.home2nickname);
+		    	$('#away2location').text(data.away2location);
+        		$('#away2nickname').text(data.away2nickname);
+		    	$('#home3location').text(data.home3location);
+        		$('#home3nickname').text(data.home3nickname);
+		    	$('#away3location').text(data.away3location);
+        		$('#away3nickname').text(data.away3nickname);
+		    	$('#home4location').text(data.home4location);
+        		$('#home4nickname').text(data.home4nickname);
+		    	$('#away4location').text(data.away4location);
+        		$('#away4nickname').text(data.away4nickname);
+        		$('#sdx1_position').text(data.sdx1_position);
+        		$('#sdx2_position').text(data.sdx2_position);
+        		$('#sdx3_position').text(data.sdx3_position);
+        		$('#sdx4_position').text(data.sdx4_position);
         		$('#sdx1streak').text(data.sdx1streak);
         		$('#sdx2streak').text(data.sdx2streak);
         		$('#sdx3streak').text(data.sdx3streak);
         		$('#sdx4streak').text(data.sdx4streak);
-        		$('#paw').text('$' + paw);
-        		$('#prepaid').text('$' + prepaid);
-        		$('#yday').text(yday);
-        		$('#streak').text(streak);
-        		$('#mainCapperUrl').text(EcapersName);
-        		$('#sdx1FirstName').text(sdx1FirstName);
-        		$('#sdx1LastName').text(sdx1LastName);
-        		$('#sdx2FirstName').text(sdx2FirstName);
-        		$('#sdx2LastName').text(sdx2LastName);
-        		$('#sdx3FirstName').text(sdx3FirstName);
-        		$('#sdx3LastName').text(sdx3LastName);
-        		$('#sdx4FirstName').text(sdx4FirstName);
-        		$('#sdx4LastName').text(sdx4LastName);
-				$('#mainCapperUrl').attr('href', mainCapperUrl);
-				$('#CapperUrl1').attr('href', CapperUrl1);
-				$('#CapperUrl2').attr('href', CapperUrl2);
-				$('#CapperUrl3').attr('href', CapperUrl3);
-				$('#CapperUrl4').attr('href', CapperUrl4);
-        		$('#dateevent').text(formattedDate);
-        		$('#timeevent').text(formattedTime);
+        		$('#paw').text('$' + data.paw);
+        		$('#prepaid').text('$' + data.prepaid);
+        		$('#yday').text(data.yday);
+        		$('#streak').text(data.streak);
+        		$('#mainCapperUrl').text(data.EcapersName);
+        		$('#sdx1FirstName').text(data.sdx1FirstName);
+        		$('#sdx1LastName').text(data.sdx1LastName);
+        		$('#sdx2FirstName').text(data.sdx2FirstName);
+        		$('#sdx2LastName').text(data.sdx2LastName);
+        		$('#sdx3FirstName').text(data.sdx3FirstName);
+        		$('#sdx3LastName').text(data.sdx3LastName);
+        		$('#sdx4FirstName').text(data.sdx4FirstName);
+        		$('#sdx4LastName').text(data.sdx4LastName);
+				$('#mainCapperUrl').attr('href', data.mainCapperUrl);
+				$('#CapperUrl1').attr('href', data.CapperUrl1);
+				$('#CapperUrl2').attr('href', data.CapperUrl2);
+				$('#CapperUrl3').attr('href', data.CapperUrl3);
+				$('#CapperUrl4').attr('href', data.CapperUrl4);
+        		$('#dateevent').text(data.NYTime1);
+        		$('#timeevent').text(data.NYTime2);
 
-				$('#maincapper-image').attr('src', maincapperImage).on('error', function() {
-            console.error('Error loading maincapper image:', maincapperImage);
-        });
-		$('#maincapper-image2').attr('src', maincapperImage2).on('error', function() {
-            console.error('Error loading maincapper image:', maincapperImage2);
-        });
-		$('#maincapper-image3').attr('src', maincapperImage3).on('error', function() {
-            console.error('Error loading maincapper image:', maincapperImage3);
-        });
-		$('#maincapper-image4').attr('src', maincapperImage4).on('error', function() {
-            console.error('Error loading maincapper image:', maincapperImage4);
-        });
-		$('#maincapper-image5').attr('src', maincapperImage5).on('error', function() {
-            console.error('Error loading maincapper image:', maincapperImage5);
-        });
-		$('#league_img').attr('src', league_img).on('error', function() {
-            console.error('Error loading maincapper image:', league_img);
-        });
-		$('#teamhome').attr('src', teamhome).on('error', function() {
-            console.error('Error loading maincapper image:', teamhome);
-        });
-		$('#teamhome2').attr('src', teamhome2).on('error', function() {
-            console.error('Error loading maincapper image:', teamhome2);
-        });
-		$('#teamhome3').attr('src', teamhome3).on('error', function() {
-            console.error('Error loading maincapper image:', teamhome3);
-        });
-		$('#teamhome4').attr('src', teamhome4).on('error', function() {
-            console.error('Error loading maincapper image:', teamhome4);
-        });
-		$('#teamhome5').attr('src', teamhome5).on('error', function() {
-            console.error('Error loading maincapper image:', teamhome5);
-        });
-		$('#teamaway').attr('src', teamaway).on('error', function() {
-            console.error('Error loading maincapper image:', teamaway);
-        });
-		$('#teamaway2').attr('src', teamaway2).on('error', function() {
-            console.error('Error loading maincapper image:', teamaway2);
-        });
-		$('#teamaway3').attr('src', teamaway3).on('error', function() {
-            console.error('Error loading maincapper image:', teamaway3);
-        });
-		$('#teamaway4').attr('src', teamaway4).on('error', function() {
-            console.error('Error loading maincapper image:', teamaway4);
-        });
-		$('#teamaway5').attr('src', teamaway5).on('error', function() {
-            console.error('Error loading maincapper image:', teamaway5);
-        });
+				$('#maincapper-image').attr('src', '/img/headshots/' + data.mainecapperAvatar).on('error', function() {
+            		console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
+				});
+				$('#maincapper-image2').attr('src', '/img/headshots/' + data.EcapersName1Avatar).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName1Avatar);
+				});
+				$('#maincapper-image3').attr('src', '/img/headshots/' + data.EcapersName2Avatar).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName2Avatar);
+				});
+				$('#maincapper-image4').attr('src', '/img/headshots/' + data.EcapersName3Avatar).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName3Avatar);
+				});
+				$('#maincapper-image5').attr('src', '/img/headshots/' + data.EcapersName4Avatar).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/headshots/' + data.EcapersName4Avatar);
+				});
+				$('#league_img').attr('src', '/img/logos/' +  data.sport_image).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/logos/' +  data.sport_image);
+				});
+				$('#teamhome').attr('src', '/img/nbalogo/' +data.homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' +data.homeImage);
+				});
+				$('#teamhome2').attr('src', '/img/nbalogo/' + data.team1homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team1homeImage);
+				});
+				$('#teamhome3').attr('src', '/img/nbalogo/' + data.team2homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team2homeImage);
+				});
+				$('#teamhome4').attr('src', '/img/nbalogo/' + data.team3homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team3homeImage);
+				});
+				$('#teamhome5').attr('src', '/img/nbalogo/' + data.team4homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team4homeImage);
+				});
+				$('#teamaway').attr('src', '/img/nbalogo/' + data.awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.awayImage);
+				});
+				$('#teamaway2').attr('src', '/img/nbalogo/' + data.team1awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team1awayImage);
+				});
+				$('#teamaway3').attr('src', '/img/nbalogo/' + data.team2awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team2awayImage);
+				});
+				$('#teamaway4').attr('src', '/img/nbalogo/' + data.team3awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team3awayImage);
+				});
+				$('#teamaway5').attr('src', '/img/nbalogo/' + data.team4awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team4awayImage);
+				});
 		    },
 		    error: function(xhr, status, error) {
         // Handle error response
