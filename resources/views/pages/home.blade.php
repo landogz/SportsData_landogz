@@ -281,7 +281,7 @@
 									<a href="#" class="title my-4" id="mainCapperUrl">Doc Sports</a>
 							   </div>
 	                            <div class="buttons">
-	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important">buy ticket</a>
+	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
 	                            </div>
 	                        </div>
 	                        <div class="single-team">
@@ -790,6 +790,7 @@
         		$('#sdx4FirstName').text(data.sdx4FirstName);
         		$('#sdx4LastName').text(data.sdx4LastName);
 				$('#mainCapperUrl').attr('href', data.mainCapperUrl);
+				$('#buyticket').attr('href', data.mainCapperUrl);
 				$('#CapperUrl1').attr('href', data.CapperUrl1);
 				$('#CapperUrl2').attr('href', data.CapperUrl2);
 				$('#CapperUrl3').attr('href', data.CapperUrl3);
