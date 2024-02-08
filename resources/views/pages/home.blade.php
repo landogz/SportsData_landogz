@@ -10,6 +10,9 @@
 .white-background span {
     color: orange !important;
 } */
+.container {
+    max-width: 1600px !important;
+}
 .upcoming-match{
 	margin-top: 30px ;
 }
