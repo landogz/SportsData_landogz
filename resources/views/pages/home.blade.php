@@ -26,7 +26,13 @@
     color: rgb(255, 68, 0) !important; /* Change text color of spans inside .white-background on hover */
 }
 .center-box{
-	width: 55%;border-left: 1px solid lightgray;border-right: 1px solid lightgray;padding: 0px 14px;
+	width: 55%;border-left: 1px solid lightgray;border-right: 1px solid lightgray;padding: 0px 10px;
+}
+.upcoming-match .upcoming-match-list .single-upcoming-match{
+	margin-bottom: 44px !important;
+}
+.upcoming-match .single-match .part-team{
+	padding: 92px 60px !important;
 }
 	.container {
 							max-width: 1360px !important; 
@@ -342,7 +348,7 @@
 										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home2"><b>STREAK<br>9-1 L10<b></b></b></span>
+										<span class="team-name"><b>STREAK<br><p id="sdx1streak">9-1 L10</p></b></span>
 									</div>
 								</div>
 							</div>
@@ -390,7 +396,7 @@
 										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home3"><b>STREAK<br>9-1 L10<b></b></b></span>
+										<span class="team-name"><b>STREAK<br><p id="sdx2streak">9-1 L10</p></b></span>
 									</div>
 								</div>
 							</div>
@@ -438,7 +444,7 @@
 										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home4"><b>STREAK<br>9-1 L10<b></b></b></span>
+										<span class="team-name"><b>STREAK<br><p id="sdx3streak">9-1 L10</p></b></span>
 									</div>
 								</div>
 							</div>
@@ -487,7 +493,7 @@
 										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home5"><b>STREAK<br>9-1 L10<b></b></b></span>
+										<span class="team-name"><b>STREAK<br><p id="sdx4streak">9-1 L10</p></b></span>
 									</div>
 								</div>
 							</div>
@@ -827,11 +833,15 @@
         		$('#sdx2_position').text(sdx2_position);
         		$('#sdx3_position').text(sdx3_position);
         		$('#sdx4_position').text(sdx4_position);
+        		$('#sdx1streak').text(data.sdx1streak);
+        		$('#sdx2streak').text(data.sdx2streak);
+        		$('#sdx3streak').text(data.sdx3streak);
+        		$('#sdx4streak').text(data.sdx4streak);
         		$('#paw').text('$' + paw);
         		$('#prepaid').text('$' + prepaid);
         		$('#yday').text(yday);
         		$('#streak').text(streak);
-        		$('#EcapersName').text(EcapersName);
+        		$('#mainCapperUrl').text(EcapersName);
         		$('#sdx1FirstName').text(sdx1FirstName);
         		$('#sdx1LastName').text(sdx1LastName);
         		$('#sdx2FirstName').text(sdx2FirstName);
