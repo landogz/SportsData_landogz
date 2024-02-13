@@ -234,7 +234,7 @@
 	<!-- feature end -->
 
 	<!-- upcoming match begin -->
-	<div class="upcoming-match" id="upcoming_match">
+	<div class="upcoming-match" id="spotlight">
 	    <div class="container">
 	        <div class="row justify-content-center">
 	            <div class="col-sm-12 col-xl-6 col-lg-6 col-md-8">
@@ -854,11 +854,34 @@
     }
 		});
 
-
+		
 
 
 	});
 
+	// Wait for the page to finish loading
+window.addEventListener('load', function() {
+    // Get the current URL
+    var currentURL = window.location.href;
+
+    // Check if the URL contains the fragment identifier "#spotlight"
+    if (currentURL.includes("#spotlight")) {
+        // Get a reference to the element with id "spotlight"
+        var spotlightSection = document.getElementById('spotlight');
+
+        // Check if the section exists
+        if (spotlightSection) {
+            // Use a setTimeout to ensure that the scroll to the new section happens after the initial scroll to the "spotlight" section
+            setTimeout(function() {
+                // Get a reference to the element you want to navigate to
+                var newSection = document.getElementById('spotlight');
+
+                // Use the scrollIntoView method to scroll to that element
+                newSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500); // You may adjust the delay (in milliseconds) based on your needs
+        }
+    }
+});
 // Function to format the date and time
 function formatDate(date, format) {
     var options = {
