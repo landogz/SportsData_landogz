@@ -345,7 +345,7 @@
 										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 70px !important;" id="maincapper-image2">
 									</div>
 									<div class="col-md-3">
-										<a href="#" id="CapperUrl1"><span class="team-name team-name-custom-font-size"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span></a>
+										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
@@ -393,7 +393,7 @@
 										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image3">
 									</div>
 									<div class="col-md-3">
-									<a href="#" id="CapperUrl2"><span class="team-name team-name-custom-font-size"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span></a>
+									<a href="#" id="CapperUrl2"><span class="team-name"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
@@ -441,7 +441,7 @@
 										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
 									</div>
 									<div class="col-md-3">
-										<a href="#" id="CapperUrl3"><span class="team-name team-name-custom-font-size"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span></a>
+										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
@@ -490,7 +490,7 @@
 										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image5">
 									</div>
 									<div class="col-md-3">
-									<a href="#" id="CapperUrl4"><span class="team-name team-name-custom-font-size"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span></a>
+									<a href="#" id="CapperUrl4"><span class="team-name"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
@@ -747,7 +747,7 @@
 				var data = response[0];
 
 				var id = data.id;
-		    	$('#short-desc').text(data.league + ' -  ' + data.short_desc);
+		    	$('#short-desc').text(data.short_desc);
 		    	$('#homelocation').text(data.homelocation);
         		$('#homenickname').text(data.homenickname);
 		    	$('#awaylocation').text(data.awaylocation);
