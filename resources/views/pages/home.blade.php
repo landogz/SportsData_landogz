@@ -323,7 +323,7 @@
 	                <div class="upcoming-match-list">
 						
 						<!-- new layout 1stbox -->
-						<div class="single-upcoming-match" style="background-image: url(public/img/ads/02122.jpg);display:none;">
+						<!-- <div class="single-upcoming-match" style="background-image: url(public/img/ads/02122.jpg);display:none;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -369,7 +369,8 @@
 									</div>
 								</div>
 							</div>
-	                    </div>
+	                    </div> -->
+						
 						<!-- new layout 1stbox -->
 						<div class="single-upcoming-match">
 							<div class="col">
