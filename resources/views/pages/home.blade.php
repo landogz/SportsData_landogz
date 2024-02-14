@@ -244,8 +244,8 @@
 	                </div>
 	            </div>
 	        </div>
-
-			<div class="row">
+			<div style="text-align:center;" id="featured_loading"></div>
+			<div class="row"  id="featured">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
 	                <div class="single-match box-shadow-none">
 						<div class="part-head part-head-custom">
@@ -256,7 +256,6 @@
 								</div>
 							</div>
 							<div class="col-md-10">
-								
 									<h5 class="match-title mt-3 mt-md-0" id="short-desc">NBA Tuesday 'Play-in' OVER/<br>UNDER from King Creole</h5>
 									{{-- <span class="match-venue">Venue : Sher-e-Bangla National Stadium. Mirpur, Dhaka</span> --}}
 								</div>
@@ -265,8 +264,8 @@
 						</div>
 						<div class="part-team">
 	                        <div class="single-team">
-	                            <span class="team-name" id="homelocation">CLEVELAND</span>
 	                            <div class="logo">
+	                            <span class="team-name" id="homelocation">CLEVELAND</span>
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
 	                            </div>
 	                            <span class="team-name" id="homenickname">CAVALIERS</span>
@@ -322,12 +321,22 @@
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6 scroll-custom-mobile">
 	                <div class="upcoming-match-list">
 						
-						<!-- new layout 1stbox -->
-						<div class="single-upcoming-match" style="background-image: url('{{ asset('img/ads/ADS1.png') }}');">
+						<!-- new layout 1stads -->
+						<div class="single-upcoming-match" id="ads1">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
+	                    </div>
+						<div class="single-upcoming-match" id="ads2">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
+	                    </div>
+						<div class="single-upcoming-match" id="ads3">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
+	                    </div>
+						<div class="single-upcoming-match" id="ads4">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
 	                    </div>
 
 						<!-- new layout 1stbox -->
-						<div class="single-upcoming-match">
+						<div class="single-upcoming-match" id="display1">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -375,7 +384,7 @@
 							</div>
 	                    </div>
 						<!-- new layout 2ndbox -->
-						<div class="single-upcoming-match">
+						<div class="single-upcoming-match"  id="display2">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -423,7 +432,7 @@
 							</div>
 	                    </div>
 						<!-- new layout 3rdbox -->
-						<div class="single-upcoming-match">
+						<div class="single-upcoming-match"  id="display3">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -472,7 +481,7 @@
 	                    </div>
 						
 						<!-- new layout 4thbox -->
-						<div class="single-upcoming-match">
+						<div class="single-upcoming-match"  id="display4">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -740,6 +749,9 @@
     }
 
 	$(document).ready(function(){
+		
+		$("#featured").hide();
+        $('#featured_loading').html('<span class="loader"></span>');
 		$.ajax({
 		    url: '/fetch-data',
 		    type: 'GET',
@@ -800,6 +812,55 @@
         		$('#dateevent').text(data.NYTime1);
         		$('#timeevent').text(data.NYTime2);
 
+				if(data.sdx1FirstName === 'Add1' || data.sdx1FirstName === 'Add2' ||  data.sdx1FirstName === 'Add3' ||  data.sdx1FirstName === 'Add4')
+				{
+					$("#ads1").show();
+					$("#display1").hide();
+					$('#ads1_image').attr('src', '/img/ads/' + data.sdx1FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
+					});
+				}
+				else{
+					$("#ads1").hide();
+					$("#display1").show();
+				}
+				if(data.sdx2FirstName === 'Add1' || data.sdx2FirstName === 'Add2' ||  data.sdx2FirstName === 'Add3' ||  data.sdx2FirstName === 'Add4')
+				{
+					$("#ads2").show();
+					$("#display2").hide();
+					$('#ads2_image').attr('src', '/img/ads/' + data.sdx2FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
+					});
+				}
+				else{					
+					$("#ads2").hide();
+					$("#display2").show();
+				}
+				if(data.sdx3FirstName === 'Add1' || data.sdx3FirstName === 'Add2' ||  data.sdx3FirstName === 'Add3' ||  data.sdx3FirstName === 'Add4')
+				{
+					$("#ads3").show();
+					$("#display3").hide();
+					$('#ads3_image').attr('src', '/img/ads/' + data.sdx3FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
+					});
+				}
+				else{					
+					$("#ads3").hide();
+					$("#display3").show();
+				}
+				if(data.sdx4FirstName === 'Add1' || data.sdx4FirstName === 'Add2' ||  data.sdx4FirstName === 'Add3' ||  data.sdx4FirstName === 'Add4')
+				{
+					$("#ads4").show();
+					$("#display4").hide();
+					$('#ads4_image').attr('src', '/img/ads/' + data.sdx4FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
+					});
+				}
+				else{
+					$("#ads4").hide();
+					$("#display4").show();
+				}
+
 				$('#maincapper-image').attr('src', '/img/headshots/' + data.mainecapperAvatar).on('error', function() {
             		console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
 				});
@@ -848,6 +909,10 @@
 				$('#teamaway5').attr('src', '/img/nbalogo/' + data.team4awayImage).on('error', function() {
 					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team4awayImage);
 				});
+
+				
+		$("#featured_loading").hide();
+		$("#featured").show();
 		    },
 		    error: function(xhr, status, error) {
         // Handle error response
