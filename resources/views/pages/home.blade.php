@@ -263,7 +263,7 @@
 							
 						</div>
 						<div class="part-team">
-	                        <div class="single-team">
+	                        <div class="single-team"> 
 	                            <div class="logo">
 	                            <span class="team-name" id="homelocation">CLEVELAND</span>
 	                                <img src="{{ asset('img/nbalogo/58419ceda6515b1e0ad75a6a.png') }}" alt="" id="teamhome">
@@ -879,35 +879,35 @@
 				$('#league_img').attr('src', '/img/logos/' +  data.sport_image).on('error', function() {
 					console.error('Error loading maincapper image:', '/img/logos/' +  data.sport_image);
 				});
-				$('#teamhome').attr('src', '/img/nbalogo/' +data.homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' +data.homeImage);
+				$('#teamhome').attr('src', '/img/'+ data.location +'/' +data.homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.location +'/' +data.homeImage);
 				});
-				$('#teamhome2').attr('src', '/img/nbalogo/' + data.team1homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team1homeImage);
+				$('#teamhome2').attr('src', '/img/'+ data.loc1 +'/' + data.team1homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1homeImage);
 				});
-				$('#teamhome3').attr('src', '/img/nbalogo/' + data.team2homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team2homeImage);
+				$('#teamhome3').attr('src', '/img/'+ data.loc2 +'/' + data.team2homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2homeImage);
 				});
-				$('#teamhome4').attr('src', '/img/nbalogo/' + data.team3homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team3homeImage);
+				$('#teamhome4').attr('src', '/img/'+ data.loc3 +'/' + data.team3homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3homeImage);
 				});
-				$('#teamhome5').attr('src', '/img/nbalogo/' + data.team4homeImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team4homeImage);
+				$('#teamhome5').attr('src', '/img/'+ data.loc4 +'/' + data.team4homeImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4homeImage);
 				});
-				$('#teamaway').attr('src', '/img/nbalogo/' + data.awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.awayImage);
+				$('#teamaway').attr('src', '/img/'+ data.location +'/' + data.awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.location +'/' + data.awayImage);
 				});
-				$('#teamaway2').attr('src', '/img/nbalogo/' + data.team1awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team1awayImage);
+				$('#teamaway2').attr('src', '/img/'+ data.loc1 +'/' + data.team1awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc1 +'/' + data.team1awayImage);
 				});
-				$('#teamaway3').attr('src', '/img/nbalogo/' + data.team2awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team2awayImage);
+				$('#teamaway3').attr('src', '/img/'+ data.loc2 +'/' + data.team2awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc2 +'/' + data.team2awayImage);
 				});
-				$('#teamaway4').attr('src', '/img/nbalogo/' + data.team3awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team3awayImage);
+				$('#teamaway4').attr('src', '/img/'+ data.loc3 +'/' + data.team3awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc3 +'/' + data.team3awayImage);
 				});
-				$('#teamaway5').attr('src', '/img/nbalogo/' + data.team4awayImage).on('error', function() {
-					console.error('Error loading maincapper image:', '/img/nbalogo/' + data.team4awayImage);
+				$('#teamaway5').attr('src', '/img/'+ data.loc4 +'/' + data.team4awayImage).on('error', function() {
+					console.error('Error loading maincapper image:', '/img/'+ data.loc4 +'/' + data.team4awayImage);
 				});
 
 				
