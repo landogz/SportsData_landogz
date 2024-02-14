@@ -321,6 +321,55 @@
 	            </div>
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6 scroll-custom-mobile">
 	                <div class="upcoming-match-list">
+						
+						<!-- new layout 1stbox -->
+						<div class="single-upcoming-match" style="background-image: url(public/img/ads/02122.jpg);">
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home1location">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home1nickname">undefined</span>
+									</div>
+								</div>
+							</div>
+							<div  class="center-box">
+								<div class="align-items-center custom-reverse-mobile">
+									<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;">100% ATS NBA BUD - Monday</span>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 70px !important;" id="maincapper-image2">
+									</div>
+									<div class="col-md-3">
+										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span></a>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>STREAK<br><p id="sdx1streak">9-1 L10</p></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away1location">Charlotte</span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamaway2">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away1nickname">undefined</span>
+									</div>
+								</div>
+							</div>
+	                    </div>
 						<!-- new layout 1stbox -->
 						<div class="single-upcoming-match">
 							<div class="col">
