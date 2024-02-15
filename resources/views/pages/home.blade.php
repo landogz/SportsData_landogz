@@ -247,7 +247,7 @@
 			<div style="text-align:center;" id="featured_loading"></div>
 			<div class="row"  id="featured">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
-	                <div class="single-match box-shadow-none">
+	                <div class="single-match box-shadow-none" id="main_display"  style="cursor: pointer;">
 						<div class="part-head part-head-custom">
 						<div class="row align-items-center">
 							<div class="col-md-2 pr-0">
@@ -336,7 +336,7 @@
 	                    </div>
 
 						<!-- new layout 1stbox -->
-						<div class="single-upcoming-match" id="display1">
+						<div class="single-upcoming-match" id="display1" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -362,7 +362,7 @@
 										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName">James</b><br><b  id="sdx1LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home2"><b>PAW<br>$20</b></span>
+										<span class="team-name"><b>PAW<br><p id="sdx1paw">9-1 L10</p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx1streak">9-1 L10</p></b></span>
@@ -384,7 +384,7 @@
 							</div>
 	                    </div>
 						<!-- new layout 2ndbox -->
-						<div class="single-upcoming-match"  id="display2">
+						<div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -410,7 +410,7 @@
 									<a href="#" id="CapperUrl2"><span class="team-name"><b  id="sdx2FirstName">James</b><br><b  id="sdx2LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home3"><b>PAW<br>$20</b></span>
+										<span class="team-name"><b>PAW<br><p id="sdx2paw">9-1 L10</p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx2streak">9-1 L10</p></b></span>
@@ -432,7 +432,7 @@
 							</div>
 	                    </div>
 						<!-- new layout 3rdbox -->
-						<div class="single-upcoming-match"  id="display3">
+						<div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -458,7 +458,7 @@
 										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName">James</b><br><b  id="sdx3LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home4"><b>PAW<br>$20</b></span>
+										<span class="team-name"><b>PAW<br><p id="sdx3paw">9-1 L10</p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx3streak">9-1 L10</p></b></span>
@@ -481,7 +481,7 @@
 	                    </div>
 						
 						<!-- new layout 4thbox -->
-						<div class="single-upcoming-match"  id="display4">
+						<div class="single-upcoming-match"  id="display4" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
@@ -507,7 +507,7 @@
 									<a href="#" id="CapperUrl4"><span class="team-name"><b  id="sdx4FirstName">James</b><br><b  id="sdx4LastName">James</b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name" id="home5"><b>PAW<br>$20</b></span>
+										<span class="team-name"><b>PAW<br><p id="sdx4paw">9-1 L10</p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx4streak">9-1 L10</p></b></span>
@@ -538,9 +538,6 @@
 	            </a>
 	        </div>
 
-			<div class="text-center">
-				<a href="{{url('odds')}}" class="about-btn">WIN NOW</a>
-			</div>
 	    </div>
 	</div>
 	<!-- upcoming match end -->
@@ -803,6 +800,10 @@
         		$('#sdx3LastName').text(data.sdx3LastName);
         		$('#sdx4FirstName').text(data.sdx4FirstName);
         		$('#sdx4LastName').text(data.sdx4LastName);
+        		$('#sdx1paw').text('$' + data.sdx1paw);
+        		$('#sdx2paw').text('$' + data.sdx2paw);
+        		$('#sdx3paw').text('$' + data.sdx3paw);
+        		$('#sdx4paw').text('$' + data.sdx4paw);
 				$('#mainCapperUrl').attr('href', data.mainCapperUrl);
 				$('#buyticket').attr('href', data.mainCapperUrl);
 				$('#CapperUrl1').attr('href', data.CapperUrl1);
@@ -811,6 +812,32 @@
 				$('#CapperUrl4').attr('href', data.CapperUrl4);
         		$('#dateevent').text(data.NYTime1);
         		$('#timeevent').text(data.NYTime2);
+
+				$("#display1").click(function() {
+					// Handle the click event, for example, redirect to a specific URL
+					window.location.href = data.CapperUrl1;
+				});
+				$("#display2").click(function() {
+					// Handle the click event, for example, redirect to a specific URL
+					window.location.href = data.CapperUrl2;
+				});
+
+				$("#display3").click(function() {
+					// Handle the click event, for example, redirect to a specific URL
+					window.location.href = data.CapperUrl3;
+				});
+
+				$("#display4").click(function() {
+					// Handle the click event, for example, redirect to a specific URL
+					window.location.href = data.CapperUrl4;
+				});
+				
+				$("#main_display").click(function() {
+					// Handle the click event, for example, redirect to a specific URL
+					window.location.href = data.mainCapperUrl;
+				});
+
+
 
 				if(data.sdx1FirstName === 'Add1' || data.sdx1FirstName === 'Add2' ||  data.sdx1FirstName === 'Add3' ||  data.sdx1FirstName === 'Add4')
 				{
