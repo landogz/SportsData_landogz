@@ -678,7 +678,7 @@
                 <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
                 <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                         <div class="bg-header-custom d-flex align-items-center flex-wrap h-100">
-                            <img src="img/nbalogo/58419b7da6515b1e0ad75a51.png" alt="" class="img-fluid" width="80">
+                            <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
                             <img src="img/headshots/bitler.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                                 <a href="" class="text-white">Brian Bitler</a>
                                 <div class="black__border mt-2">
@@ -690,7 +690,7 @@
                                     </h6>
                                 </div>
                             </div>
-                            <img src="img/nbalogo/CHI.png" alt="" class="img-fluid" width="80">                    
+                            <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">                    
                         </div>                
                     </div>
                 </div>
@@ -976,7 +976,7 @@
                 <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
                     <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                     <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                        <img src="img/nbalogo/58419bc5a6515b1e0ad75a56.png" alt="" class="img-fluid" width="80">
+                        <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
                         <img src="img/headshots/jamesp.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                             <a href="" class="text-white">James Patrick</a>
                             <div class="black__border mt-2">
@@ -988,7 +988,7 @@
                                 </h6>
                             </div>
                         </div>
-                        <img src="img/nbalogo/58419ce2a6515b1e0ad75a69.png" alt="" class="img-fluid" width="60">                        
+                        <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="60">                        
                     </div>                    
                 </div>                
             </div>
@@ -997,7 +997,7 @@
             <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
             <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                 <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                    <img src="img/nbalogo/58419ca3a6515b1e0ad75a64.png" alt="" class="img-fluid" width="60">
+                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="60">
                     <img src="img/headshots/Nellys_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                         <a href="" class="text-white">Joe D'Amico</a>
                         <div class="black__border mt-2">
@@ -1009,7 +1009,7 @@
                             </h6>
                         </div>
                     </div>
-                    <img src="img/nbalogo/58419c4ca6515b1e0ad75a5f.png" alt="" class="img-fluid" width="70">
+                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="70">
                     
                 </div>
                 
@@ -1018,7 +1018,7 @@
         <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
             <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                     <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                        <img src="img/nbalogo/58419cc8a6515b1e0ad75a67.png" alt="" class="img-fluid" width="80">                        
+                        <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">                        
                         <img src="img/headshots/jf_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                             <a href="" class="text-white">Jim Feist</a>
                             <div class="black__border mt-2">
@@ -1030,7 +1030,7 @@
                                 </h6>
                             </div>
                         </div>
-                        <img src="img/nbalogo/58419cbca6515b1e0ad75a66.png" alt="" class="img-fluid" width="80">
+                        <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">
                         
                     </div>
                     
@@ -1052,7 +1052,7 @@
         <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
         <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                 <div class="bg-header-custom d-flex align-items-center flex-wrap h-100">
-                    <img src="img/nbalogo/58419b7da6515b1e0ad75a51.png" alt="" class="img-fluid" width="80">
+                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
                     <img src="img/headshots/bitler.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                         <a href="" class="text-white">Brian Bitler</a>
                         <div class="black__border mt-2">
@@ -1064,7 +1064,7 @@
                             </h6>
                         </div>
                     </div>
-                    <img src="img/nbalogo/CHI.png" alt="" class="img-fluid" width="80">                    
+                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">                    
                 </div>                
             </div>
         </div>
@@ -1072,7 +1072,7 @@
         <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
         <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                 <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                    <img src="img/nbalogo/58419bc5a6515b1e0ad75a56.png" alt="" class="img-fluid" width="80">
+                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
                     <img src="img/headshots/jamesp.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                         <a href="" class="text-white">James Patrick</a>
                         <div class="black__border mt-2">
@@ -1084,7 +1084,7 @@
                             </h6>
                         </div>
                     </div>
-                    <img src="img/nbalogo/58419ce2a6515b1e0ad75a69.png" alt="" class="img-fluid" width="60">
+                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="60">
                     
                 </div>
                 
@@ -1094,7 +1094,7 @@
         <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
             <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                 <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                    <img src="img/nbalogo/58419ca3a6515b1e0ad75a64.png" alt="" class="img-fluid" width="60">
+                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="60">
                     <img src="img/headshots/Nellys_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                         <a href="" class="text-white">Joe D'Amico</a>
                         <div class="black__border mt-2">
@@ -1106,7 +1106,7 @@
                             </h6>
                         </div>
                     </div>
-                    <img src="img/nbalogo/58419c4ca6515b1e0ad75a5f.png" alt="" class="img-fluid" width="70">
+                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="70">
                     
                 </div>
                 
@@ -1116,7 +1116,7 @@
         <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
             <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
                     <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                        <img src="img/nbalogo/58419cc8a6515b1e0ad75a67.png" alt="" class="img-fluid" width="80">                        
+                        <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">                        
                         <img src="img/headshots/jf_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
                             <a href="" class="text-white">Jim Feist</a>
                             <div class="black__border mt-2">
@@ -1128,7 +1128,7 @@
                                 </h6>
                             </div>
                         </div>
-                        <img src="img/nbalogo/58419cbca6515b1e0ad75a66.png" alt="" class="img-fluid" width="80">
+                        <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">
                         
                     </div>
                     
