@@ -664,21 +664,18 @@
 				if(data.sdx1FirstName === 'ADS1')
 				{
 					if (isMobileDevice()) {
-						$("#ads1").show();
-						$("#display1").hide();
-						$("#display1_mobile").hide();
-						$('#ads1_image').attr('src', '/img/'+ data.loc1 +  'Mobile_' + data.sdx1FirstName + '.png').on('error', function() {
+						$('#ads1_image').attr('src', '/img/'+ data.loc1 +  'mobile_' + data.sdx1FirstName + '.png').on('error', function() {
 							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
 						});
 					} else {
-						$("#ads1").show();
-						$("#display1").hide();
-						$("#display1_mobile").hide();
 						$('#ads1_image').attr('src', '/img/'+ data.loc1 + data.sdx1FirstName + '.png').on('error', function() {
 							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
 						});
 					}
 					
+					$("#ads1").show();
+						$("#display1").hide();
+						$("#display1_mobile").hide();
 				}
 				else{
 					$("#ads1").hide();
@@ -687,20 +684,17 @@
 				if(data.sdx2FirstName === 'ADS2')
 				{
 					if (isMobileDevice()) {
-						$("#ads2").show();
-						$("#display2").hide();
-						$("#display2_mobile").hide();
-						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'Mobile_' + data.sdx2FirstName + '.png').on('error', function() {
+						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'mobile_' + data.sdx2FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
 					});
 					} else {
-						$("#ads2").show();
-						$("#display2").hide();
-						$("#display2_mobile").hide();
 						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'' + data.sdx2FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
 					});
 					}
+						$("#ads2").show();
+						$("#display2").hide();
+						$("#display2_mobile").hide();
 					
 				}
 				else{					
@@ -710,20 +704,17 @@
 				if(data.sdx3FirstName === 'ADS3')
 				{
 					if (isMobileDevice()) {
-					$("#ads3").show();
-					$("#display3").hide();
-					$("#display3_mobile").hide();
-					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'Mobile_' + data.sdx3FirstName + '.png').on('error', function() {
+					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'mobile_' + data.sdx3FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
 					});
 					} else {
-					$("#ads3").show();
-					$("#display3").hide();
-					$("#display3_mobile").hide();
 					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'' + data.sdx3FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
 					});
 					}
+					$("#ads3").show();
+					$("#display3").hide();
+					$("#display3_mobile").hide();
 					
 				}
 				else{					
@@ -733,20 +724,17 @@
 				if(data.sdx4FirstName === 'ADS4')
 				{
 					if (isMobileDevice()) {
-					$("#ads4").show();
-					$("#display4").hide();
-					$("#display4_mobile").hide();
-					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'Mobile_' + data.sdx4FirstName + '.png').on('error', function() {
+					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
 					});
 					} else {
-					$("#ads4").show();
-					$("#display4").hide();
-					$("#display4_mobile").hide();
 					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'' + data.sdx4FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
 					});
 					}
+					$("#ads4").show();
+					$("#display4").hide();
+					$("#display4_mobile").hide();
 				}
 				else{
 					$("#ads4").hide();
