@@ -1,0 +1,325 @@
+.container {
+    max-width: 1600px !important;
+}
+.upcoming-match{
+    margin-top: 30px ;
+}
+.white-background:hover {
+    background-color: white;
+    border-color: rgb(255, 68, 0);
+    border: 2px solid gray;
+}
+.logo-team-img-fluid{
+    margin: 10px 0px !important;
+}
+.white-background:hover span {
+    color: rgb(255, 68, 0) !important;
+}
+.center-box{
+    width: 55%;
+   border-left: 1px solid lightgray;
+   border-right: 1px solid lightgray;
+   padding: 0px 10px;
+}
+.upcoming-match .upcoming-match-list .single-upcoming-match{
+    margin-bottom: 44px !important;
+}
+.upcoming-match .single-match .part-team{
+    padding: 92px 60px !important;
+}
+.mobileview{
+    padding:20px !important;
+    background-color: white !important;
+    box-shadow: 0 0 8px 6px rgba(0, 0, 0, 0.04);
+    display:none;
+    margin-bottom: 10px;
+}
+#display1,#display2,#display3,#display4{
+    display:flex;
+}
+#display1_mobile,#display2_mobile,#display3_mobile,#display4_mobile{
+ margin-bottom: 10px;
+ display:none;
+}
+.container {
+    max-width: 1360px !important;
+}
+.part-head-custom {
+    background-image: none !important;
+    border: 5px solid #333333;
+}
+.box-shadow-none {
+    box-shadow: none !important;
+}
+.part-head-custom h5{
+    color: black !important 
+}
+.part-head-none h5 {
+    color: black !important;
+}
+.black__border h6 {
+    font-size: 12px !important;
+}
+.black__border {
+    width: 100px;
+    padding: .5rem;
+    background-color: #222222;
+    color: white;
+    border: 2px solid white;
+}
+.hr-black-border {
+    display: block;
+    margin-inline: auto !important;
+    border-top: 1px solid rgb(255 255 255);
+}
+.team-name-custom-font-size {
+    font-size: 12px !important;
+}
+.evenly-col {
+    justify-content: space-between !important;
+}
+@media only screen and (max-width: 767px) {
+    .upcoming-match .upcoming-match-list .single-upcoming-match {
+        margin-inline: auto !important;
+        width: 30rem;
+        height: unset !important;
+   }
+    .upcoming-match-list {
+        overflow-x: scroll !important 
+   }
+    .single-upcoming-match {
+        overflow: unset !important;
+   }
+    .custom-reverse-mobile {
+        flex-direction: column-reverse !important;
+   }
+    .logo-team-img-fluid {
+        max-width: 100% !important;
+        height: auto !important;
+   }
+    .scroll-custom-mobile {
+   }
+    .custom-reverse-mobile {
+        flex-direction: row !important;
+   }
+    .col-md-3{
+        width:25% !important;
+   }
+    .team-name{
+        font-size:12px !important;
+   }
+    #short-desc{
+        font-size:15px !important;
+   }
+    #league_img{
+        width:50px !important;
+   }
+    .mobileview{
+        display:flex;
+   }
+    .mobileview .col-md-3{
+        padding-right: 15px;
+       padding-left: 15px;
+   }
+    #display1,#display2,#display3,#display4{
+        display:none !important;
+   }
+   #display1_mobile,#display2_mobile,#display3_mobile,#display4_mobile{
+    margin-bottom: 10px;
+    display:block ;
+   }
+    .upcoming-match .single-match .part-team {
+        padding: 31px 0px !important;
+   }
+   #left-side, .part-timer{
+    display:none !important;
+   }
+   .upcoming-match-list {
+    overflow-x: unset !important;
+}
+.upcoming-match .upcoming-match-list .single-upcoming-match {
+  width: 100%;
+}
+   /* .upcoming-match .upcoming-match-list .single-upcoming-match {
+        width: 40rem !important;
+   }
+    */
+   /* .upcoming-match .upcoming-match-list .single-upcoming-match {
+        display: block;
+        -webkit-box-orient: vertical !important;
+   }
+    .single-upcoming-match {
+        width: 100% !important;
+   }
+    .center-box {
+        width: 100%;
+        padding: 20px 10px;
+   }
+    */
+}
+
+
+.page-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border: 2px solid #383838;
+    padding: 19px 20px;
+    border-radius: 20px;
+  }
+  .page-container1 {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .page-container2 {
+    flex: 0 0 auto;
+    display: flex;
+    padding: inherit;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page-image {
+    width: 200px;
+    margin: 10px;
+    display: table;
+    object-fit: cover;
+  }
+  .page-image1 {
+    width: 200px;
+    margin: 10px;
+    display: table;
+    object-fit: cover;
+  }
+  .page-container3 {
+    flex: 0 0 auto;
+    height: auto;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .page-container4 {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .page-container5 {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .page-container6 {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  .page-image2 {
+    width: 200px;
+    margin: 10px;
+    object-fit: cover;
+  }
+  .page-container7 {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  @media(max-width: 767px) {
+    .page-image {
+      width: 128px;
+      height: 93px;
+    }
+    .page-image1 {
+      width: 128px;
+      height: 93px;
+    }
+    .page-container4 {
+      height: 66px;
+      align-self: center;
+    }
+    .page-text {
+      width: 639px;
+      align-self: center;
+      text-align: center;
+    }
+    .page-image2 {
+      width: 144px;
+      height: 98px;
+    }
+    .page-text1 {
+      align-self: stretch;
+      text-align: center;
+      font-weight: bold;
+    }
+    .page-container7 {
+      height: 100%;    margin-left: -33px;
+    }
+    .page-text2 {
+        text-align: center;
+        padding: 6px 38px;
+        margin: 4px;
+    }
+    .page-text3 {
+        text-align: center;
+        padding: 15px;
+        border: 2px solid black;
+        border-radius: 21px;
+        margin: 4px;
+    }
+  }
+  @media(max-width: 479px) {
+    .page-image {
+      width: 71px;
+      height: 44px;
+    }
+    .page-image1 {
+      width: 71px;
+      height: 44px;
+    }
+    .page-container3 {
+        padding: 0px 21px;
+    }
+    .page-container4 {
+      width: 100%;
+      height: 48px;
+    }
+    .page-text {
+        width: 100%;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .page-container5 {
+      width: 100%;
+      margin-left: 52px;
+    }
+    .page-image2 {
+      width: 68px;
+      height: 43px;
+    }
+    .page-text1 {
+        font-size: 10px;
+    }
+    .page-container7 {
+        width: 190px;
+        height: 100%;
+    }
+    .page-text2 {
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .page-text3 {
+        font-size: 17px;
+    }
+  }
+  
+  
