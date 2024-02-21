@@ -140,6 +140,9 @@
 .upcoming-match .upcoming-match-list .single-upcoming-match {
   width: 100%;
 }
+.upcoming-match .upcoming-match-list .single-upcoming-match {
+  margin-bottom: 8px !important;
+}
    /* .upcoming-match .upcoming-match-list .single-upcoming-match {
         width: 40rem !important;
    }

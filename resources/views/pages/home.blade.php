@@ -89,16 +89,16 @@
 	                <div class="upcoming-match-list">
 						
 						<!-- new layout 1stads -->
-						<div class="single-upcoming-match" id="ads1">
+						<div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
 						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
 	                    </div>
-						<div class="single-upcoming-match" id="ads2">
+						<div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
 						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
 	                    </div>
-						<div class="single-upcoming-match" id="ads3">
+						<div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
 						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
 	                    </div>
-						<div class="single-upcoming-match" id="ads4">
+						<div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
 						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
 	                    </div>
 
@@ -299,7 +299,7 @@
 					</div>
 
 					<!-- 1st mobile  -->
-					<div  id="display1_mobile">  
+					<div  id="display1_mobile" style="cursor: pointer;">  
 						<div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
 							<div class="page-container1">
@@ -324,7 +324,7 @@
 					</div>
 					
 					<!-- 2nd mobile -->
-					<div  id="display2_mobile">  
+					<div  id="display2_mobile" style="cursor: pointer;">  
 						<div class="page-container">
 							<div class="page-container4"><h1 class="page-text"  id="sdx2_position_mobile"></h1></div>
 							<div class="page-container1">
@@ -348,7 +348,7 @@
 						</div>
 					</div>
 					<!-- 3rd mobile -->
-					<div  id="display3_mobile">  
+					<div  id="display3_mobile" style="cursor: pointer;">  
 						<div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
 							<div class="page-container1">
@@ -372,7 +372,7 @@
 						</div>
 					</div>
 					<!-- 4th mobile -->
-					<div  id="display4_mobile">  
+					<div  id="display4_mobile" style="cursor: pointer;">  
 						<div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
 							<div class="page-container1">
@@ -614,21 +614,21 @@
         		$('#dateevent').text(data.NYTime1);
         		$('#timeevent').text(data.NYTime2);
 
-				$("#display1").click(function() {
+				$("#display1,#ads1").click(function() {
 					// Handle the click event, for example, redirect to a specific URL
 					window.location.href = data.CapperUrl1;
 				});
-				$("#display2").click(function() {
+				$("#display2,#ads2").click(function() {
 					// Handle the click event, for example, redirect to a specific URL
 					window.location.href = data.CapperUrl2;
 				});
 
-				$("#display3").click(function() {
+				$("#display3,#ads3").click(function() {
 					// Handle the click event, for example, redirect to a specific URL
 					window.location.href = data.CapperUrl3;
 				});
 
-				$("#display4").click(function() {
+				$("#display4,#ads4").click(function() {
 					// Handle the click event, for example, redirect to a specific URL
 					window.location.href = data.CapperUrl4;
 				});
