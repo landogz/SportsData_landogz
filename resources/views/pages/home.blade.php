@@ -314,8 +314,8 @@
 									<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
-									<h1 class="page-text2"  id="sdx1streak_mobile">24-6 NBA</h1>
 									<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
+									<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
@@ -339,8 +339,8 @@
 									<span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
-									<h1 class="page-text2"  id="sdx2streak_mobile">24-6 NBA</h1>
 									<h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
+									<h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
@@ -363,8 +363,8 @@
 									<span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
-									<h1 class="page-text2"  id="sdx3streak_mobile">24-6 NBA</h1>
 									<h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
+									<h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
@@ -387,8 +387,8 @@
 									<span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
-									<h1 class="page-text2"  id="sdx4streak_mobile">24-6 NBA</h1>
 									<h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
+									<h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
