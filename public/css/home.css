@@ -131,9 +131,9 @@
     .upcoming-match .single-match .part-team {
         padding: 31px 0px !important;
    }
-   #left-side, .part-timer{
+   /* #left-side, .part-timer{
     display:none !important;
-   }
+   } */
    .upcoming-match-list {
     overflow-x: unset !important;
 }
