@@ -103,7 +103,7 @@
         flex-direction: row !important;
    }
     .col-md-3{
-        width:25% !important;
+        /* width:25% !important; */
    }
     .team-name{
         font-size:12px !important;

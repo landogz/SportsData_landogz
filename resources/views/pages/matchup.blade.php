@@ -335,8 +335,14 @@
     display:none;
 }
 
-
+.single-upcoming-match{
+    box-shadow: 0 0 8px 6px rgba(0, 0, 0, 0.04);
+    padding: 10px;
+}
   
+.center-box {
+    width: 63% !important;
+}
 </style>
 
 <div class="matchup-padding">
@@ -1018,91 +1024,228 @@
    
 
     <div class="row mb-5 g-5 desktop-view">
-        <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
-        <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
-                <div class="bg-header-custom d-flex align-items-center flex-wrap h-100">
-                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
-                    <img src="img/headshots/bitler.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
-                        <a href="" class="text-white">Brian Bitler</a>
-                        <div class="black__border mt-2">
-                            <h6>
-                                <b>17 of 9<br>
-                                    <hr class="my-1 hr-black-border">
-                                    L26
-                                </b>
-                            </h6>
-                        </div>
-                    </div>
-                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">                    
-                </div>                
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
-        <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
-                <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">
-                    <img src="img/headshots/jamesp.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
-                        <a href="" class="text-white">James Patrick</a>
-                        <div class="black__border mt-2">
-                            <h6>
-                                <b>3 of 4<br>
-                                    <hr class="my-1 hr-black-border">
-                                    Plus Days
-                                </b>
-                            </h6>
-                        </div>
-                    </div>
-                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="60">
-                    
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mb-1 ">
+                    <div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
+	                </div>
                 </div>
-                
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
-            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
-                <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                    <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="60">
-                    <img src="img/headshots/Nellys_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
-                        <a href="" class="text-white">Joe D'Amico</a>
-                        <div class="black__border mt-2">
-                            <h6>
-                                <b>3 Winning<br>
-                                    <hr class="my-1 hr-black-border">
-                                    Weeks
-                                </b>
-                            </h6>
-                        </div>
-                    </div>
-                    <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="70">
-                    
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded  mt-1 mb-1">
+                    <div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
+	                </div>
                 </div>
-                
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mt-lg-1">
-            <div class="rounded shadow-sm text-white " style="word-wrap: break-word;">
-                    <div class="bg-header-custom d-flex align-items-center flex-wrap  h-100">
-                        <img src="img/nbalogo/BOS.png" alt="" class="img-fluid" width="80">                        
-                        <img src="img/headshots/jf_sm.png" alt="" class="img-fluid rounded-circle"><div class="ml-3">
-                            <a href="" class="text-white">Jim Feist</a>
-                            <div class="black__border mt-2">
-                                <h6>
-                                    <b>4 of 0<br>
-                                        <hr class="my-1 hr-black-border">
-                                        L4
-                                    </b>
-                                </h6>
-                            </div>
-                        </div>
-                        <img src="img/nbalogo/BRK.png" alt="" class="img-fluid" width="80">
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-1 mb-1">
+                    <div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
+	                </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded  mt-1 mb-1">
+                    <div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
+	                </div>
+                </div>
                         
+
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4 ">
+                        <div class="single-upcoming-match" id="display1" style="cursor: pointer;">
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home1location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
+									</div>
+								</div>
+							</div>
+							<div  class="center-box">
+								<div class="text-center">
+									<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;"></span>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/nbalogo/noimage.png" alt="" style="width: 70px !important;" id="maincapper-image2">
+									</div>
+									<div class="col-md-3">
+										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName"></b><br><b  id="sdx1LastName"></b></span></a>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>PAW<br><p id="sdx1paw"></p></b></span>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>STREAK<br><p id="sdx1streak"></p></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col  text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away1location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
+									</div>
+								</div>
+							</div>
+	                    </div> 
                     </div>
+
                     
-                </div>
-        </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                        <div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home2location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
+									</div>
+								</div>
+							</div>
+							<div  class="center-box">
+								<div class="text-center">
+									<span class="team-name" id="sdx2_position" style="font-size: 18px;font-weight: bold;"></span>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/nbalogo/noimage.png" alt="" style="width: 90px !important;" id="maincapper-image3">
+									</div>
+									<div class="col-md-3">
+									<a href="#" id="CapperUrl2"><span class="team-name"><b  id="sdx2FirstName"></b><br><b  id="sdx2LastName"></b></span></a>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>PAW<br><p id="sdx2paw"></p></b></span>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>STREAK<br><p id="sdx2streak"></p></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away2location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
+									</div>
+								</div>
+							</div>
+	                    </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                        <div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home3location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
+									</div>
+								</div>
+							</div>
+							<div  class="center-box">
+								<div class="text-center">
+								<span class="team-name" id="sdx3_position" style="font-size: 18px;font-weight: bold;"></span>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="http://18.235.249.51/sportsdata-experts/assets/images/user-avatar/kthomas-sm.jpg" alt="" style="width: 90px !important;" id="maincapper-image4">
+									</div>
+									<div class="col-md-3">
+										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName"></b><br><b  id="sdx3LastName"></b></span></a>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>PAW<br><p id="sdx3paw"></p></b></span>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>STREAK<br><p id="sdx3streak"></p></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away3location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
+									</div>
+								</div>
+							</div>
+	                    </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                        <div class="single-upcoming-match"  id="display4" style="cursor: pointer;">
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home4location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
+									</div>
+								</div>
+							</div>
+							<div  class="center-box">
+								<div class="text-center">
+									<span class="team-name" id="sdx4_position" style="font-size: 18px;font-weight: bold;"></span>
+								</div>
+								<div class="row align-items-center custom-reverse-mobile">
+									<div class="col-md-3">
+										<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/nbalogo/noimage.png" alt="" style="width: 90px !important;" id="maincapper-image5">
+									</div>
+									<div class="col-md-3">
+									<a href="#" id="CapperUrl4"><span class="team-name"><b  id="sdx4FirstName"></b><br><b  id="sdx4LastName"></b></span></a>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>PAW<br><p id="sdx4paw"></p></b></span>
+									</div>
+									<div class="col-md-3">
+										<span class="team-name"><b>STREAK<br><p id="sdx4streak"></p></b></span>
+									</div>
+								</div>
+							</div>
+							<div class="col text-center">
+								<div class="row align-items-center align-items-center">
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away4location"></span>
+									</div>
+									<div class="col-md-12 py-0">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
+									</div>
+									<div class="col-md-12 py-0">
+										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
+									</div>
+								</div>
+							</div>
+	                    </div>
+                    </div>
 
         
     </div>
