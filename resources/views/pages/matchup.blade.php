@@ -421,7 +421,7 @@
                 <div class="d-flex justify-content-between">
                     <div class="teams">
                         <h5 class="text-center mb-3"><strong>503</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo/MEM.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
                     <div class="lines">
@@ -523,7 +523,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -565,7 +565,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -606,7 +606,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -647,7 +647,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -745,7 +745,7 @@
                 <div class="d-flex justify-content-between">
                     <div class="teams">
                         <h5 class="text-center mb-3"><strong>503</strong></h5>
-                        <img src="/img/nbalogo_resize/795.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo/MEM.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>244.5</strong></h5>
                     </div>
                     <div class="lines">
@@ -847,7 +847,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -889,7 +889,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -930,7 +930,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/795.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -971,7 +971,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -1254,76 +1254,83 @@
     <div class="row mb-5 g-5 mobile-view">
 
     	<!-- 2nd mobile -->
-        <div  id="display2_mobile" style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-						<div class="page-container" style="width: 90%;">
-							<div class="page-container4"><h1 class="page-text"  id="sdx2_position_mobile"></h1></div>
+                <div  id="display2_mobile" style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
+                    <div class="page-container" style="width: 90%;">
+                            <div class="page-container4">
+                                <h1 class="page-text" id="sdx2_position_mobile">SEC CBB Top Play Early $$$</h1>
+                            </div>
 							<div class="page-container1">
-							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image3_mobile">
-									<span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
-								</div>
-								<div class="page-container7">
-									<h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
-									<h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
+                                <div class="page-container2" style="width: 33.33%;align-items: center !important;">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
+                                </div>
+                                <div class="page-container3" style="width: 33.33%;">
+                                    <div class="page-container6">
+                                        <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image3_mobile">
+                                        <span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
+                                    </div>
+                                </div>
+                                <div class="page-container3" style="width: 33.33%;">
+                                    <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
+                                        <h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
+                                        <h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
+                                    </div>
+                                </div>
+                            </div>
 					</div>
+				</div>
 					<!-- 3rd mobile -->
 					<div  id="display3_mobile"  style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-						<div class="page-container" style="width: 90%;">
-								<div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
-							<div class="page-container1">
-							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image4_mobile">
-									<span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
-								</div>
-								<div class="page-container7">
-									<h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
-									<h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
+                        <div class="page-container" style="width: 90%;">
+                                <div class="page-container4">
+                                    <div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
+                                </div>
+                                <div class="page-container1">
+                                    <div class="page-container2" style="width: 33.33%;align-items: center !important;">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
+                                    </div>
+                                    <div class="page-container3" style="width: 33.33%;">
+                                        <div class="page-container6">
+                                        <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image4_mobile">
+                                        <span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
+                                        </div>
+                                    </div>
+                                    <div class="page-container3" style="width: 33.33%;">
+                                        <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
+                                        <h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
+                                        <h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                    
 					</div>
 					<!-- 4th mobile -->
 					<div  id="display4_mobile"  style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-						<div class="page-container" style="width: 90%;">
+                        <div class="page-container" style="width: 90%;">
+                                <div class="page-container4">
 								<div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
-							<div class="page-container1">
-							<div class="page-container2">
+                                </div>
+                                <div class="page-container1">
+                                    <div class="page-container2" style="width: 33.33%;align-items: center !important;">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
+                                    </div>
+                                    <div class="page-container3" style="width: 33.33%;">
+                                        <div class="page-container6">
 									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image5_mobile">
 									<span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
-								</div>
-								<div class="page-container7">
+                                        </div>
+                                    </div>
+                                    <div class="page-container3" style="width: 33.33%;">
+                                        <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
 									<h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
 					</div>
     
     </div>
