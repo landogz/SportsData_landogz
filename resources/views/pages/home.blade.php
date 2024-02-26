@@ -34,12 +34,12 @@
 							
 						</div>
 						<div class="part-team" id="left-side">
-	                        <div class="single-team"> 
-	                            <span class="team-name" id="homelocation"></span>
+	                        <div class="single-team">
+	                            <span class="team-name"  id="awaylocation"></span>
 	                            <div class="logo">
-	                                <img src="{{ asset('img/nbalogo/noimage.png') }}" alt="" id="teamhome">
+	                                <img src="{{ asset('/img/nbalogo/noimage.png') }}" alt=""  id="teamaway">
 	                            </div>
-	                            <span class="team-name" id="homenickname"></span>
+	                            <span class="team-name"  id="awaynickname"></span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -54,12 +54,12 @@
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
 	                            </div>
 	                        </div>
-	                        <div class="single-team">
-	                            <span class="team-name"  id="awaylocation"></span>
+	                        <div class="single-team"> 
+	                            <span class="team-name" id="homelocation"></span>
 	                            <div class="logo">
-	                                <img src="{{ asset('/img/nbalogo/noimage.png') }}" alt=""  id="teamaway">
+	                                <img src="{{ asset('img/nbalogo/noimage.png') }}" alt="" id="teamhome">
 	                            </div>
-	                            <span class="team-name"  id="awaynickname"></span>
+	                            <span class="team-name" id="homenickname"></span>
 	                        </div>
 	                    </div>
 	                    {{-- <span class="to-begin-time">
@@ -107,13 +107,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1location"></span>
+										<span class="team-name team-name-custom-font-size" id="away1location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -139,13 +139,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1location"></span>
+										<span class="team-name team-name-custom-font-size" id="home1location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -155,13 +155,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2location"></span>
+										<span class="team-name team-name-custom-font-size" id="away2location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -187,13 +187,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2location"></span>
+										<span class="team-name team-name-custom-font-size" id="home2location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -203,13 +203,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3location"></span>
+										<span class="team-name team-name-custom-font-size" id="away3location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -235,13 +235,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3location"></span>
+										<span class="team-name team-name-custom-font-size" id="home3location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -252,13 +252,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4location"></span>
+										<span class="team-name team-name-custom-font-size" id="away4location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -284,13 +284,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4location"></span>
+										<span class="team-name team-name-custom-font-size" id="home4location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -302,24 +302,24 @@
 					<div  id="display1_mobile" style="cursor: pointer;">  
 						<div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
-							<div class="page-container1">
-							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
-									<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+								<div class="page-container1">
+									<div class="page-container2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
+									</div>
+									<div class="page-container3">
+										<div class="page-container5">
+										<div class="page-container6">
+											<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
+											<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+										</div>
+										<div class="page-container7">
+											<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
+											<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
+										</div>
+										</div>
+									</div>
 								</div>
-								<div class="page-container7">
-									<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
-									<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
 						</div>
 					</div>
 					
@@ -329,8 +329,8 @@
 							<div class="page-container4"><h1 class="page-text"  id="sdx2_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -353,8 +353,8 @@
 								<div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -377,8 +377,8 @@
 								<div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -911,38 +911,7 @@ window.addEventListener('load', function() {
         }
     }
 });
-// Function to format the date and time
-function formatDate(date, format) {
-    var options = {
-      year: 'numeric',
-      month: 'short',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    };
 
-    return format.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
-      switch (match) {
-        case 'YYYY':
-          return date.getFullYear();
-        case 'MMM':
-          return date.toLocaleDateString('en-US', { month: 'short' });
-        case 'DD':
-          return ('0' + date.getDate()).slice(-2); // Pad with leading zero if needed
-        case 'ddd':
-          return date.toLocaleDateString('en-US', { weekday: 'short' });
-        case 'hh':
-          return ('0' + date.getHours()).slice(-2); // Pad with leading zero if needed
-        case 'mm':
-          return ('0' + date.getMinutes()).slice(-2); // Pad with leading zero if needed
-        case 'A':
-          return date.toLocaleTimeString('en-US', { hour12: true }).split(' ')[1];
-        default:
-          return match;
-      }
-    });
-  }
 </script>
 
 @endsection
