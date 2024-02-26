@@ -717,8 +717,8 @@
 								<div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -1048,19 +1048,19 @@
 
                     <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4 ">
                         <div class="single-upcoming-match" id="display1" style="cursor: pointer;">
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col  text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away1location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away1nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 							<div  class="center-box">
 								<div class="text-center">
 									<span class="team-name" id="sdx1_position" style="font-size: 18px;font-weight: bold;"></span>
@@ -1080,38 +1080,38 @@
 									</div>
 								</div>
 							</div>
-							<div class="col  text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home1location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home1nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 	                    </div> 
                     </div>
 
                     
                     <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
                         <div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away2location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away2nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 							<div  class="center-box">
 								<div class="text-center">
 									<span class="team-name" id="sdx2_position" style="font-size: 18px;font-weight: bold;"></span>
@@ -1131,37 +1131,37 @@
 									</div>
 								</div>
 							</div>
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home2location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home2nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 	                    </div>
                     </div>
 
                     <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
                         <div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away3location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away3nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 							<div  class="center-box">
 								<div class="text-center">
 								<span class="team-name" id="sdx3_position" style="font-size: 18px;font-weight: bold;"></span>
@@ -1181,37 +1181,37 @@
 									</div>
 								</div>
 							</div>
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home3location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home3nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 	                    </div>
                     </div>
 
                     <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
                         <div class="single-upcoming-match"  id="display4" style="cursor: pointer;">
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away4location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="away4nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 							<div  class="center-box">
 								<div class="text-center">
 									<span class="team-name" id="sdx4_position" style="font-size: 18px;font-weight: bold;"></span>
@@ -1231,19 +1231,19 @@
 									</div>
 								</div>
 							</div>
-							<div class="col text-center">
-								<div class="row align-items-center align-items-center">
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4location"></span>
-									</div>
-									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
-									</div>
-									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
-									</div>
-								</div>
-							</div>
+                            <div class="col text-center">
+                                <div class="row align-items-center align-items-center">
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home4location"></span>
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
+                                    </div>
+                                    <div class="col-md-12 py-0">
+                                        <span class="team-name team-name-custom-font-size" id="home4nickname"></span>
+                                    </div>
+                                </div>
+                            </div>
 	                    </div>
                     </div>
 
@@ -1261,8 +1261,8 @@
                             </div>
 							<div class="page-container1">
                                 <div class="page-container2" style="width: 33.33%;align-items: center !important;">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
                                     <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
                                 </div>
                                 <div class="page-container3" style="width: 33.33%;">
                                     <div class="page-container6">
@@ -1287,8 +1287,8 @@
                                 </div>
                                 <div class="page-container1">
                                     <div class="page-container2" style="width: 33.33%;align-items: center !important;">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
                                     <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
+                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
                                     </div>
                                     <div class="page-container3" style="width: 33.33%;">
                                         <div class="page-container6">
@@ -1314,8 +1314,8 @@
                                 </div>
                                 <div class="page-container1">
                                     <div class="page-container2" style="width: 33.33%;align-items: center !important;">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
                                     </div>
                                     <div class="page-container3" style="width: 33.33%;">
                                         <div class="page-container6">
