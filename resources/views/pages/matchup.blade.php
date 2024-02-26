@@ -1459,67 +1459,67 @@
 
 
 
-				if(data.sdx1FirstName === 'ADS1')
-				{
-					if (isMobileDevice()) {
-						$('#ads1_image').attr('src', '/img/'+ data.loc1 +  'mobile_' + data.sdx1FirstName + '.png').on('error', function() {
-							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
-						});
-					} else {
-						$('#ads1_image').attr('src', '/img/'+ data.loc1 + data.sdx1FirstName + '.png').on('error', function() {
-							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
-						});
-					}
-					
-					$("#ads1").show();
-						$("#display1").hide();
-						$("#display1_mobile").hide();
-				}
-				else{
-					$("#ads1").hide();
-					$("#display1").show();
-				}
-				if(data.sdx2FirstName === 'ADS2')
-				{
-					if (isMobileDevice()) {
-						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'mobile_' + data.sdx2FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
-					});
-					} else {
-						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'' + data.sdx2FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
-					});
-					}
-						$("#ads2").show();
-						$("#display2").hide();
-						$("#display2_mobile").hide();
-					
-				}
-				else{					
-					$("#ads2").hide();
-					$("#display2").show();
-				}
-				if(data.sdx3FirstName === 'ADS3')
-				{
-					if (isMobileDevice()) {
-					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'mobile_' + data.sdx3FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
-					});
-					} else {
-					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'' + data.sdx3FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
-					});
-					}
-					$("#ads3").show();
-					$("#display3").hide();
-					$("#display3_mobile").hide();
-					
-				}
-				else{					
-					$("#ads3").hide();
-					$("#display3").show();
-				}
-				if(data.sdx4FirstName === 'ADS4')
+				if(data.sdx1FirstName === 'ADS1' || data.sdx1FirstName === 'ADS2' || data.sdx1FirstName === 'ADS3'  || data.sdx1FirstName === 'ADS4' || data.sdx1FirstName === 'ADS5')
+                {
+                    if (isMobileDevice()) {
+                        $('#ads1_image').attr('src', '/img/'+ 'adds/' +   'mobile_' + data.sdx1FirstName + '.png').on('error', function() {
+                            console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
+                        });
+                    } else {
+                        $('#ads1_image').attr('src', '/img/'+ 'adds/' + data.sdx1FirstName + '.png').on('error', function() {
+                            console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
+                        });
+                    }
+                    
+                    $("#ads1").show();
+                        $("#display1").hide();
+                        $("#display1_mobile").hide();
+                }
+                else{
+                    $("#ads1").hide();
+                    $("#display1").show();
+                }
+                if(data.sdx2FirstName === 'ADS1' || data.sdx2FirstName === 'ADS2' || data.sdx2FirstName === 'ADS3'  || data.sdx2FirstName === 'ADS4' || data.sdx2FirstName === 'ADS5')
+                {
+                    if (isMobileDevice()) {
+                        $('#ads2_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx2FirstName + '.png').on('error', function() {
+                        console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx2FirstName + '.png');
+                    });
+                    } else {
+                        $('#ads2_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx2FirstName + '.png').on('error', function() {
+                        console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx2FirstName + '.png');
+                    });
+                    }
+                        $("#ads2").show();
+                        $("#display2").hide();
+                        $("#display2_mobile").hide();
+                    
+                }
+                else{                   
+                    $("#ads2").hide();
+                    $("#display2").show();
+                }
+                if(data.sdx3FirstName === 'ADS1' || data.sdx3FirstName === 'ADS2' || data.sdx3FirstName === 'ADS3'  || data.sdx3FirstName === 'ADS4' || data.sdx3FirstName === 'ADS5')
+                {
+                    if (isMobileDevice()) {
+                    $('#ads3_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx3FirstName + '.png').on('error', function() {
+                        console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx3FirstName + '.png');
+                    });
+                    } else {
+                    $('#ads3_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx3FirstName + '.png').on('error', function() {
+                        console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx3FirstName + '.png');
+                    });
+                    }
+                    $("#ads3").show();
+                    $("#display3").hide();
+                    $("#display3_mobile").hide();
+                    
+                }
+                else{                   
+                    $("#ads3").hide();
+                    $("#display3").show();
+                }
+                if(data.sdx4FirstName === 'ADS1' || data.sdx4FirstName === 'ADS2' || data.sdx4FirstName === 'ADS3'  || data.sdx4FirstName === 'ADS4' || data.sdx4FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
 					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
