@@ -561,7 +561,7 @@
 				var data = response[0];
 
 				var id = data.id;
-		    	$('#short-desc').text(data.short_desc);
+		    	$('#short-desc').html(data.short_desc);
 		    	$('#homelocation').text(data.homelocation);
         		$('#homenickname').text(data.homenickname);
 		    	$('#awaylocation').text(data.awaylocation);
