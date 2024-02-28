@@ -413,7 +413,7 @@
         </div>
     </div> -->
 
-    <div class="row">
+    <div class="row mt-2">
         <!-- FIRST -->
         <div class="col-12 col-sm-12 col-md-12 col-lg-6">
 
@@ -484,14 +484,14 @@
                     </div>
                     <div class="teams">
                         <h5 class="text-center mb-3"><strong>504</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo/LAK.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>-14.5</strong></h5>
                     </div>
                 </div>
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes px-md-1">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
@@ -523,7 +523,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -553,7 +553,7 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes px-md-1">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-start">
@@ -565,7 +565,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -606,7 +606,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -647,7 +647,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -808,14 +808,14 @@
                     </div>
                     <div class="teams">
                         <h5 class="text-center mb-3"><strong>504</strong></h5>
-                        <img src="/img/nbalogo_resize/58419d0aa6515b1e0ad75a6c2.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
+                        <img src="/img/nbalogo/LAK.png" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>-14.5</strong></h5>
                     </div>
                 </div>
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6  four-boxes">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6  four-boxes px-md-1">
                     <div class="d-flex">
                         <!-- <div class="custom-control custom-checkbox">
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
@@ -847,7 +847,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
@@ -877,7 +877,7 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6   four-boxes">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6   four-boxes px-md-1">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">
                         <div class="d-flex justify-content-between align-items-start">
@@ -889,7 +889,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
@@ -930,7 +930,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/MEM.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/MEM.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
@@ -971,7 +971,7 @@
                                 </div>
                             </span>
                                 <div class="">
-                                    <img src="/img/nbalogo/LAK.png" width="30" height="30" alt="" class=" d-block mx-auto">
+                                    <img src="/img/nbalogo/LAK.png" width="60" height="60" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -1046,7 +1046,7 @@
                 </div>
                         
 
-                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4 ">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4 " style="padding-left:0px !important;">
                         <div class="single-upcoming-match" id="display1" style="cursor: pointer;">
                             <div class="col  text-center">
                                 <div class="row align-items-center align-items-center">
@@ -1097,7 +1097,7 @@
                     </div>
 
                     
-                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4" style="padding-right:0px !important;">
                         <div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
                             <div class="col text-center">
                                 <div class="row align-items-center align-items-center">
@@ -1147,7 +1147,7 @@
 	                    </div>
                     </div>
 
-                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4" style="padding-left:0px !important;">
                         <div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
                             <div class="col text-center">
                                 <div class="row align-items-center align-items-center">
@@ -1197,7 +1197,7 @@
 	                    </div>
                     </div>
 
-                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-6 rounded mt-4 mb-4" style="padding-right:0px !important;">
                         <div class="single-upcoming-match"  id="display4" style="cursor: pointer;">
                             <div class="col text-center">
                                 <div class="row align-items-center align-items-center">
