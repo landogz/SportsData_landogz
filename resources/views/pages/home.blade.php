@@ -75,8 +75,9 @@
 	                            <span class="number" id="prepaid"><b></b></span>
 	                        </div>
 	                        <div class="single-time white-background">
-	                            <span class="title"><b>Y Day</b></span>
-	                            <span class="number" id="yday"><b></b></span>
+	                        	<img class="logo-team-img-fluid" width="60" height="60" src="" alt="" id="result">
+	                            <span class="title ydays"><b>Y Day</b></span>
+	                            <span class="number ydays" id="yday"><b></b></span>
 	                        </div>
 	                        <div class="single-time white-background">
 	                            <span class="title"><b>Streak</b></span>
@@ -129,7 +130,8 @@
 										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName"></b><br><b  id="sdx1LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx1paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result1">
+										<span class="team-name" id="result1_text"><b>PAW<br><p id="sdx1paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx1streak"></p></b></span>
@@ -177,7 +179,8 @@
 									<a href="#" id="CapperUrl2"><span class="team-name"><b  id="sdx2FirstName"></b><br><b  id="sdx2LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx2paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result2">
+										<span class="team-name" id="result2_text"><b>PAW<br><p id="sdx2paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx2streak"></p></b></span>
@@ -225,7 +228,8 @@
 										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName"></b><br><b  id="sdx3LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx3paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result3">
+										<span class="team-name" id="result3_text"><b>PAW<br><p id="sdx3paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx3streak"></p></b></span>
@@ -274,7 +278,8 @@
 									<a href="#" id="CapperUrl4"><span class="team-name"><b  id="sdx4FirstName"></b><br><b  id="sdx4LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx4paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result4">
+										<span class="team-name" id="result4_text"><b>PAW<br><p id="sdx4paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx4streak"></p></b></span>
@@ -314,6 +319,7 @@
 											<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
 										</div>
 										<div class="page-container7">
+											<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
 											<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
 											<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
 										</div>
@@ -339,6 +345,7 @@
 									<span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
 									<h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
 								</div>
@@ -363,6 +370,7 @@
 									<span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
 									<h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
 								</div>
@@ -387,6 +395,7 @@
 									<span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
 									<h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
 								</div>
@@ -658,6 +667,86 @@
 					// Handle the click event, for example, redirect to a specific URL
 					window.location.href = data.mainCapperUrl;
 				}); 
+
+
+				if (data.result !== '') {
+				    $(".ydays").hide();
+				    $("#result").show();
+				    
+				    var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
+
+				    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
+				        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+				    });
+				} else {
+				    $(".ydays").show();
+				    $("#result").hide();
+				}
+
+				if (data.result1 !== '') {
+				    $("#result1_text").hide();
+				    $("#result1").show();
+				    
+				    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
+
+				    $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+				        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+				    });
+				} else {
+				    $("#result1_text").show();
+				    $("#sdx1paw_mobile").show();
+				    $("#result1").hide();
+				}
+
+				if (data.result2 !== '') {
+				    $("#result2_text").hide();
+				    $("#sdx2paw_mobile").hide();
+				    $("#result2").show();
+				    
+				    var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
+
+				    $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+				        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+				    });
+				} else {
+				    $("#result2_text").show();
+				    $("#sdx2paw_mobile").show();
+				    $("#result2").hide();
+				}
+
+				if (data.result3 !== '') {
+				    $("#result3_text").hide();
+				    $("#sdx3paw_mobile").hide();
+				    $("#result3").show();
+				    
+				    var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+
+				    $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+				        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+				    });
+				} else {
+				    $("#result3_text").show();
+				    $("#sdx3paw_mobile").show();
+				    $("#result3").hide();
+				}
+
+				if (data.result4 !== '') {
+				    $("#result4_text").hide();
+				    $("#sdx4paw_mobile").hide();
+				    $("#result4").show();
+				    
+				    var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+
+				    $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+				        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+				    });
+				} else {
+				    $("#result4_text").show();
+				    $("#sdx4paw_mobile").show();
+				    $("#result4").hide();
+				}
+
+
 
 
 
