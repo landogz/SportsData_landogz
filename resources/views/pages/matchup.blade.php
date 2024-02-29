@@ -555,7 +555,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Home</b>
@@ -596,7 +596,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -637,7 +637,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">     
                             <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Favs</b>
@@ -879,7 +879,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6   four-boxes px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Home</b>
@@ -920,7 +920,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
@@ -961,7 +961,7 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">     
                             <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Favs</b>
