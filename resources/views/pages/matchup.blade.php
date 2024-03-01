@@ -1607,11 +1607,11 @@
                 if(data.sdx4FirstName === 'ADS1' || data.sdx4FirstName === 'ADS2' || data.sdx4FirstName === 'ADS3'  || data.sdx4FirstName === 'ADS4' || data.sdx4FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
-					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
+					$('#ads4_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
 					});
 					} else {
-					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'' + data.sdx4FirstName + '.png').on('error', function() {
+					$('#ads4_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx4FirstName + '.png').on('error', function() {
 						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
 					});
 					}
