@@ -685,6 +685,7 @@
 
 				if (data.result1 !== '') {
 				    $("#result1_text").hide();
+				    $("#sdx1paw_mobile").hide();
 				    $("#result1").show();
 				    
 				    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
