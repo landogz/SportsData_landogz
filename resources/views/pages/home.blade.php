@@ -90,19 +90,10 @@
 	                <div class="upcoming-match-list">
 						
 						<!-- new layout 1stads -->
-						<div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
-	                    </div>
-						<div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
-	                    </div>
-						<div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
-	                    </div>
-						<div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
-	                    </div>
-
+						
+						
+						
+						
 						<!-- new layout 1stbox -->
 						<div class="single-upcoming-match" id="display1" style="cursor: pointer;">
 							<div class="col">
@@ -151,6 +142,9 @@
 									</div>
 								</div>
 							</div>
+	                    </div>
+	                    <div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
 	                    </div>
 						<!-- new layout 2ndbox -->
 						<div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
@@ -201,6 +195,9 @@
 								</div>
 							</div>
 	                    </div>
+	                    <div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
+	                    </div>
 						<!-- new layout 3rdbox -->
 						<div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
 							<div class="col">
@@ -249,6 +246,9 @@
 									</div>
 								</div>
 							</div>
+	                    </div>
+	                    <div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
 	                    </div>
 						
 						<!-- new layout 4thbox -->
@@ -300,7 +300,10 @@
 								</div>
 							</div>
 	                    </div>
-						
+						<div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
+	                    </div>
+
 					</div>
 
 					<!-- 1st mobile  -->
