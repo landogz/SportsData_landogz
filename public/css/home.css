@@ -112,7 +112,7 @@
         font-size:12px !important;
    }
     #short-desc{
-        font-size:15px !important;
+        font-size:13px !important;
    }
     #league_img{
         width:50px !important;
@@ -167,6 +167,7 @@
     }
     .col-md-10{
         width: 70%;
+    padding: 5px;
     }
     .upcoming-match .single-match .part-head{
     padding: 10px 15px;
