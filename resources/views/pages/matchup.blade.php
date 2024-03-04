@@ -1466,82 +1466,90 @@
 				}); 
 
                 if (data.result !== '') {
-                    $(".ydays").hide();
-                    $("#result").show();
-                    
-                    var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
+                $(".ydays").css("display", "none");
+                $("#result").css("display", "block");
+                
+                var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
 
-                    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
-                        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
-                    });
-                } else {
-                    $(".ydays").show();
-                    $("#result").hide();
-                }
+                $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
+                    console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+                });
+            } else {
+                $(".ydays").css("display", "block");
+                $("#result").css("display", "none");
+            }
 
-                if (data.result1 !== '') {
-                    $("#result1_text").hide();
-                    $("#sdx1paw_mobile").hide();
-                    $("#result1").show();
-                    
-                    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
+            // Repeat the same pattern for other blocks
 
-                    $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
-                        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
-                    });
-                } else {
-                    $("#result1_text").show();
-                    $("#sdx1paw_mobile").show();
-                    $("#result1").hide();
-                }
+            if (data.result1 !== '') {
+                $("#result1_text").css("display", "none");
+                $("#sdx1paw_mobile").css("display", "none");
+                $("#result1").css("display", "block");
+                
+                var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
 
-                if (data.result2 !== '') {
-                    $("#result2_text").hide();
-                    $("#sdx2paw_mobile").hide();
-                    $("#result2").show();
-                    
-                    var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
+                $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+                    console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+                });
+            } else {
+                $("#result1_text").css("display", "block");
+                $("#sdx1paw_mobile").css("display", "block");
+                $("#result1").css("display", "none");
+            }
 
-                    $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
-                        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
-                    });
-                } else {
-                    $("#result2_text").show();
-                    $("#sdx2paw_mobile").show();
-                    $("#result2").hide();
-                }
+            // Repeat the same pattern for other blocks
 
-                if (data.result3 !== '') {
-                    $("#result3_text").hide();
-                    $("#sdx3paw_mobile").hide();
-                    $("#result3").show();
-                    
-                    var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+            if (data.result2 !== '') {
+                $("#result2_text").css("display", "none");
+                $("#sdx2paw_mobile").css("display", "none");
+                $("#result2").css("display", "block");
+                
+                var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
 
-                    $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
-                        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
-                    });
-                } else {
-                    $("#result3_text").show();
-                    $("#sdx3paw_mobile").show();
-                    $("#result3").hide();
-                }
+                $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+                    console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+                });
+            } else {
+                $("#result2_text").css("display", "block");
+                $("#sdx2paw_mobile").css("display", "block");
+                $("#result2").css("display", "none");
+            }
 
-                if (data.result4 !== '') {
-                    $("#result4_text").hide();
-                    $("#sdx4paw_mobile").hide();
-                    $("#result4").show();
-                    
-                    var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+            // Repeat the same pattern for other blocks
 
-                    $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
-                        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
-                    });
-                } else {
-                    $("#result4_text").show();
-                    $("#sdx4paw_mobile").show();
-                    $("#result4").hide();
-                }
+            if (data.result3 !== '') {
+                $("#result3_text").css("display", "none");
+                $("#sdx3paw_mobile").css("display", "none");
+                $("#result3").css("display", "block");
+                
+                var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+
+                $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+                    console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+                });
+            } else {
+                $("#result3_text").css("display", "block");
+                $("#sdx3paw_mobile").css("display", "block");
+                $("#result3").css("display", "none");
+            }
+
+            // Repeat the same pattern for other blocks
+
+            if (data.result4 !== '') {
+                $("#result4_text").css("display", "none");
+                $("#sdx4paw_mobile").css("display", "none");
+                $("#result4").css("display", "block");
+                
+                var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+
+                $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+                    console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+                });
+            } else {
+                $("#result4_text").css("display", "block");
+                $("#sdx4paw_mobile").css("display", "block");
+                $("#result4").css("display", "none");
+            }
 
 
 				if(data.sdx1FirstName === 'ADS1' || data.sdx1FirstName === 'ADS2' || data.sdx1FirstName === 'ADS3'  || data.sdx1FirstName === 'ADS4' || data.sdx1FirstName === 'ADS5')
