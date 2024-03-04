@@ -290,7 +290,8 @@
     .page-text3 {
         text-align: center;
         padding: 15px;
-        border: 2px solid black;
+        border: 2px solid rgb(255, 68, 0);
+        color:rgb(255, 68, 0) !important;;
         border-radius: 21px;
         margin: 4px;
     }
