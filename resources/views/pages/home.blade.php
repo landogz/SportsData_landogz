@@ -844,6 +844,21 @@
 					$("#display4").show();
 				}
 
+				   if (!data.homelocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.awaylocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+
 				if (!data.home1location) {
 					// Get the image element with id=teamhome2
 					var image = document.getElementById('teamhome2');
@@ -858,6 +873,36 @@
 					image.width = 100;
 					image.height = 100;
 				}
+
+                if (!data.home2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+
+                if (!data.home3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
 
 				$('#maincapper-image').attr('src', '/img/headshots/' + data.mainecapperAvatar).on('error', function() {
             		console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
