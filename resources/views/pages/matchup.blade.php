@@ -497,7 +497,7 @@
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
                             <label class="custom-control-label" for="customCheck1"></label>
                         </div> -->
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">
                             <!-- <div class="d-flex justify-content-between"> -->
                             <!-- <span class="d-block">
                                     <div class="custom-control custom-checkbox" style="padding-left:0px !important">
@@ -518,8 +518,8 @@
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck17">
+                                    <label class="custom-control-label" for="customCheck17"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -528,8 +528,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck18">
+                                    <label class="custom-control-label" for="customCheck18"></label>
                                 </div>
                             </span>
                             </div>
@@ -555,13 +555,13 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck3">
+                                    <label class="custom-control-label" for="customCheck3"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -570,8 +570,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck4">
+                                    <label class="custom-control-label" for="customCheck4"></label>
                                 </div>
                             </span>
                             </div>
@@ -596,13 +596,13 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck5">
+                                    <label class="custom-control-label" for="customCheck5"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -611,8 +611,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck6">
+                                    <label class="custom-control-label" for="customCheck6"></label>
                                 </div>
                             </span>
                             </div>
@@ -637,13 +637,13 @@
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">     
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100 p-3">     
                             <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck7">
+                                    <label class="custom-control-label" for="customCheck7"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -652,8 +652,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck8">
+                                    <label class="custom-control-label" for="customCheck8"></label>
                                 </div>
                             </span>
                             </div>
@@ -822,7 +822,7 @@
                             <input type="checkbox" class="custom-control-input" id="customCheck1">
                             <label class="custom-control-label" for="customCheck1"></label>
                         </div> -->
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100  p-3">
                             <!-- <div class="d-flex justify-content-between"> -->
                             <!-- <span class="d-block">
                                     <div class="custom-control custom-checkbox" style="padding-left:0px !important">
@@ -843,8 +843,8 @@
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck9">
+                                    <label class="custom-control-label" for="customCheck9"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -853,8 +853,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Away</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck10">
+                                    <label class="custom-control-label" for="customCheck10"></label>
                                 </div>
                             </span>
                             </div>
@@ -885,8 +885,8 @@
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck11">
+                                    <label class="custom-control-label" for="customCheck11"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -895,8 +895,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Home</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck12">
+                                    <label class="custom-control-label" for="customCheck12"></label>
                                 </div>
                             </span>
                             </div>
@@ -926,8 +926,8 @@
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck13">
+                                    <label class="custom-control-label" for="customCheck13"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -936,8 +936,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Dogs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck14">
+                                    <label class="custom-control-label" for="customCheck14"></label>
                                 </div>
                             </span>
                             </div>
@@ -967,8 +967,8 @@
                             <span class="d-block">
                                         <b style="padding-left: 7px;">Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck15">
+                                    <label class="custom-control-label" for="customCheck15"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -977,8 +977,8 @@
                                 <span class="d-block">
                                         <b style="padding-left: 7px;">Off Favs</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="customCheck16">
+                                    <label class="custom-control-label" for="customCheck16"></label>
                                 </div>
                             </span>
                             </div>
@@ -1632,6 +1632,21 @@
 					$("#display4").show();
 				}
 
+                if (!data.homelocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.awaylocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+
 				if (!data.home1location) {
 					// Get the image element with id=teamhome2
 					var image = document.getElementById('teamhome2');
@@ -1646,6 +1661,36 @@
 					image.width = 100;
 					image.height = 100;
 				}
+
+                if (!data.home2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+
+                if (!data.home3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
 
 				$('#maincapper-image').attr('src', '/img/headshots/' + data.mainecapperAvatar).on('error', function() {
             		console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
