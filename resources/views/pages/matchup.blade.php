@@ -712,30 +712,55 @@
             </div>
 
                 <div class="row mb-5 g-5 mobile-view">
-                    <div  id="display1_mobile" style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">   
-						<div class="page-container" style="width: 90%;">
-								<div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
-							<div class="page-container1">
-							<div class="page-container2">
-                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
-									<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
-								</div>
-								<div class="page-container7">
+                    <!-- 1st mobile  -->
+                    <div  id="display1_mobile" style="cursor: pointer;margin: 25px;">  
+                        <div class="home-container">
+                            <div class="home-container1">
+                              <div class="home-container2">
+                                <h1 class="home-text"  id="sdx1_position_mobile"></h1>
+                              </div>
+                              <div class="home-container3">
+                                <div class="home-container4">
+                                  <img src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile" loading="lazy" class="home-image" />
+                                  <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile" loading="lazy" class="home-image1" />
+                                </div>
+                                <div class="home-container5">
+                                  <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image2_mobile"/>
+                                  <span class="home-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+                                </div>
+                                <div class="home-container6">
+                                  <div class="home-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
+                                    <h1 class="home-text2" id="sdx1paw_mobile">$30</h1>
+                                    <h1 class="home-text3"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        <!-- <div class="page-container">
+                                <div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
+                                <div class="page-container1">
+                                    <div class="page-container2">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
+                                        <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
+                                    </div>
+                                    <div class="page-container3">
+                                        <div class="page-container5">
+                                        <div class="page-container6">
+                                            <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
+                                            <span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+                                        </div>
+                                        <div class="page-container7">
                                             <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
                                             <h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
-									<h1 class="page-text2 page-text"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
-					</div>
+                                            <h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div> -->
+                    </div>
                 </div>
         </div>
    
@@ -1258,88 +1283,158 @@
 
     <div class="row mb-5 g-5 mobile-view">
 
-    	<!-- 2nd mobile -->
-                <div  id="display2_mobile" style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-                    <div class="page-container" style="width: 90%;">
-                            <div class="page-container4">
-                                <h1 class="page-text" id="sdx2_position_mobile">SEC CBB Top Play Early $$$</h1>
-                            </div>
-							<div class="page-container1">
-                                <div class="page-container2" style="width: 33.33%;align-items: center !important;">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
-                                </div>
-                                <div class="page-container3" style="width: 33.33%;">
-                                    <div class="page-container6">
-                                        <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image3_mobile">
-                                        <span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
-                                    </div>
-                                </div>
-                                <div class="page-container3" style="width: 33.33%;">
-                                    <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
-                                            <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
-                                            <h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
-                                        <h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
-                                    </div>
-                                </div>
-                            </div>
-					</div>
-				</div>
-					<!-- 3rd mobile -->
-					<div  id="display3_mobile"  style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-                        <div class="page-container" style="width: 90%;">
-                                <div class="page-container4">
-                                    <div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
-                                </div>
-                                <div class="page-container1">
-                                    <div class="page-container2" style="width: 33.33%;align-items: center !important;">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
-                                    <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
-                                    </div>
-                                    <div class="page-container3" style="width: 33.33%;">
-                                        <div class="page-container6">
-                                        <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image4_mobile">
-                                        <span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
-                                        </div>
-                                    </div>
-                                    <div class="page-container3" style="width: 33.33%;">
-                                        <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
-                                            <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
-                                            <h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
-                                        <h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
-                                        </div>
-                                    </div>
-                                </div>
-                        </div>
+    	
                     
-					</div>
-					<!-- 4th mobile -->
-					<div  id="display4_mobile"  style="cursor: pointer;cursor: pointer;align-items: center;justify-content: center;display: flex;">  
-                        <div class="page-container" style="width: 90%;">
-                                <div class="page-container4">
-								<div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
+                    <!-- 2nd mobile -->
+                    <div  id="display2_mobile" style="cursor: pointer;margin: 8px;">  
+                        <div class="home-container">
+                            <div class="home-container1">
+                              <div class="home-container2">
+                                <h1 class="home-text"  id="sdx2_position_mobile"></h1>
+                              </div>
+                              <div class="home-container3">
+                                <div class="home-container4">
+                                  <img src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile" loading="lazy" class="home-image" />
+                                  <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile" loading="lazy" class="home-image1" />
                                 </div>
-                                <div class="page-container1">
-                                    <div class="page-container2" style="width: 33.33%;align-items: center !important;">
+                                <div class="home-container5">
+                                  <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image3_mobile"/>
+                                  <span class="home-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
+                                </div>
+                                <div class="home-container6">
+                                  <div class="home-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
+                                    <h1 class="home-text2" id="sdx2paw_mobile">$30</h1>
+                                    <h1 class="home-text3"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                    <!--    <div class="page-container">
+                            <div class="page-container4"><h1 class="page-text"  id="sdx2_position_mobile"></h1></div>
+                            <div class="page-container1">
+                            <div class="page-container2">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
+                            </div>
+                            <div class="page-container3">
+                                <div class="page-container5">
+                                <div class="page-container6">
+                                    <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image3_mobile">
+                                    <span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
+                                </div>
+                                <div class="page-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
+                                    <h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
+                                    <h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div> -->
+                    </div>
+                    <!-- 3rd mobile -->
+                    <div  id="display3_mobile" style="cursor: pointer;margin: 8px;">  
+                        <div class="home-container">
+                            <div class="home-container1">
+                              <div class="home-container2">
+                                <h1 class="home-text"  id="sdx3_position_mobile"></h1>
+                              </div>
+                              <div class="home-container3">
+                                <div class="home-container4">
+                                  <img src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile" loading="lazy" class="home-image" />
+                                  <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile" loading="lazy" class="home-image1" />
+                                </div>
+                                <div class="home-container5">
+                                  <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image4_mobile"/>
+                                  <span class="home-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
+                                </div>
+                                <div class="home-container6">
+                                  <div class="home-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
+                                    <h1 class="home-text2" id="sdx3paw_mobile">$30</h1>
+                                    <h1 class="home-text3"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                        <!-- <div class="page-container">
+                                <div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
+                            <div class="page-container1">
+                            <div class="page-container2">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
+                            </div>
+                            <div class="page-container3">
+                                <div class="page-container5">
+                                <div class="page-container6">
+                                    <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image4_mobile">
+                                    <span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
+                                </div>
+                                <div class="page-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
+                                    <h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
+                                    <h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div> -->
+                    </div>
+                    <!-- 4th mobile -->
+                    <div  id="display4_mobile" style="cursor: pointer;margin: 8px;">  
+                        <div class="home-container">
+                            <div class="home-container1">
+                              <div class="home-container2">
+                                <h1 class="home-text"  id="sdx4_position_mobile"></h1>
+                              </div>
+                              <div class="home-container3">
+                                <div class="home-container4">
+                                  <img src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile" loading="lazy" class="home-image" />
+                                  <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile" loading="lazy" class="home-image1" />
+                                </div>
+                                <div class="home-container5">
+                                  <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image5_mobile"/>
+                                  <span class="home-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
+                                </div>
+                                <div class="home-container6">
+                                  <div class="home-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
+                                    <h1 class="home-text2" id="sdx4paw_mobile">$30</h1>
+                                    <h1 class="home-text3"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                        <!-- <div class="page-container">
+                                <div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
+                            <div class="page-container1">
+                            <div class="page-container2">
                                 <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
-                                    </div>
-                                    <div class="page-container3" style="width: 33.33%;">
-                                        <div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image5_mobile">
-									<span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
-                                        </div>
-                                    </div>
-                                    <div class="page-container3" style="width: 33.33%;">
-                                        <div class="page-container7" style="width: 100%;margin-top: 10px !important;">
-                                            <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
-                                            <h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
-									<h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
-                                        </div>
-                                    </div>
+                                <img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
+                            </div>
+                            <div class="page-container3">
+                                <div class="page-container5">
+                                <div class="page-container6">
+                                    <img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image5_mobile">
+                                    <span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
                                 </div>
-                        </div>
-					</div>
+                                <div class="page-container7">
+                                    <img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
+                                    <h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
+                                    <h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div> -->
+                    </div>
     
     </div>
 </div>
@@ -1479,12 +1574,11 @@
                 $("#result").css("display", "none");
             }
 
-            // Repeat the same pattern for other blocks
-
-            if (data.result1 !== '') {
+          if (data.result1 !== '') {
                 $("#result1_text").css("display", "none");
                 $("#sdx1paw_mobile").css("display", "none");
                 $("#result1").css("display", "block");
+                $("#result1_mobile").css("display", "block");
                 
                 var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
 
@@ -1495,6 +1589,7 @@
                 $("#result1_text").css("display", "block");
                 $("#sdx1paw_mobile").css("display", "block");
                 $("#result1").css("display", "none");
+                $("#result1_mobile").css("display", "none");
             }
 
             // Repeat the same pattern for other blocks
@@ -1503,6 +1598,7 @@
                 $("#result2_text").css("display", "none");
                 $("#sdx2paw_mobile").css("display", "none");
                 $("#result2").css("display", "block");
+                $("#result2_mobile").css("display", "block");
                 
                 var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
 
@@ -1513,6 +1609,7 @@
                 $("#result2_text").css("display", "block");
                 $("#sdx2paw_mobile").css("display", "block");
                 $("#result2").css("display", "none");
+                $("#result2_mobile").css("display", "none");
             }
 
             // Repeat the same pattern for other blocks
@@ -1521,6 +1618,7 @@
                 $("#result3_text").css("display", "none");
                 $("#sdx3paw_mobile").css("display", "none");
                 $("#result3").css("display", "block");
+                $("#result3_mobile").css("display", "block");
                 
                 var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
 
@@ -1531,6 +1629,7 @@
                 $("#result3_text").css("display", "block");
                 $("#sdx3paw_mobile").css("display", "block");
                 $("#result3").css("display", "none");
+                $("#result3_mobile").css("display", "none");
             }
 
             // Repeat the same pattern for other blocks
@@ -1539,6 +1638,7 @@
                 $("#result4_text").css("display", "none");
                 $("#sdx4paw_mobile").css("display", "none");
                 $("#result4").css("display", "block");
+                $("#result4_mobile").css("display", "block");
                 
                 var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
 
@@ -1549,7 +1649,9 @@
                 $("#result4_text").css("display", "block");
                 $("#sdx4paw_mobile").css("display", "block");
                 $("#result4").css("display", "none");
+                $("#result4_mobile").css("display", "none");
             }
+
 
 
 				if(data.sdx1FirstName === 'ADS1' || data.sdx1FirstName === 'ADS2' || data.sdx1FirstName === 'ADS3'  || data.sdx1FirstName === 'ADS4' || data.sdx1FirstName === 'ADS5')
