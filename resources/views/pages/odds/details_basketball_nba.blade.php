@@ -8,8 +8,9 @@
                <div class="tab-group__overflow">
                   <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup">
                       <button class="button button--tab-primary no-wrap disabled" data-key="spread"> Game </button>
-                      <button class="button button--tab-primary no-wrap" data-key="moneyline"> Moneyline </button>
                       <button class="button button--tab-primary no-wrap" data-key="total"> 1stH </button>
+                      <button class="button button--tab-primary no-wrap" data-key="moneyline"> Mline </button>
+                      <button class="button button--tab-primary no-wrap" data-key="spread"> Scores </button>
                   </div>
                </div>
             </div>
@@ -219,7 +220,7 @@
                            src="https://sportsdata.com/img/nbalogo/noimage.png"
                            class="page-image"
                          />
-                         <span class="page-text02">Opening</span>
+                         <span class="page-text02">Open</span>
                        </div>
                        <div class="page-container05">
                          <img

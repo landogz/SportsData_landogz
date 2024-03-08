@@ -8,10 +8,15 @@
     padding: 0px 27px 0px 34px;
 }
 
-
+.mobile_view{
+      display: none;
+   }
+   .desktop_view{
+      display: block;
+   }
 
      .tab-group.foil.odds-tabbed-filters .button.disabled, .tab-group.foil.odds-tabbed-filters a.disabled, .tab-group.foil.odds-tabbed-filters button.disabled, .tab-group.foil.team-profile-tabs .button.disabled, .tab-group.foil.team-profile-tabs a.disabled, .tab-group.foil.team-profile-tabs button.disabled {
-    background: linear-gradient(125deg, rgba(141, 180, 162, .6), rgba(179, 165, 165, .6), rgba(152, 169, 179, .6), rgba(164, 215, 189, .6), rgba(41, 123, 198, .50196), rgba(63, 75, 187, .50196), rgba(48, 110, 155, .50196), rgba(57, 174, 175, .50196), rgba(45, 198, 91, .50196), rgba(171, 71, 75, .50196), rgba(253, 117, 83, .50196), rgba(254, 208, 119, .50196), rgba(251, 227, 77, .50196), rgba(253, 213, 79, .50196), rgba(254, 153, 82, .50196));
+    background: linear-gradient(125deg, rgba(255, 86, 0, .6), rgba(95, 95, 95, .6), rgba(152, 169, 179, .6), rgba(245, 245, 245, .6), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196));
 }
 .tab-group.foil .button.disabled, .tab-group.foil a.disabled, .tab-group.foil button.disabled {
     border: none;
@@ -39,13 +44,6 @@
         background-color: #f1f1f1;
         z-index: 100;
     }
-    
-.mobile_view{
-      display: none;
-   }
-   .desktop_view{
-      display: block;
-   }
 
 @media only screen and (max-width: 767px) {
    .mobile_view{
