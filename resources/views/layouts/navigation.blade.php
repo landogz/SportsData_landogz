@@ -38,8 +38,8 @@
                                     </a>
                                   </li>
                                  <li class="nav-item">
-                                    <!-- <a class="nav-link" href="{{url('odds')}}">ODDS</a> -->
-                                    <a class="nav-link" href="#">ODDS</a>
+                                    <a class="nav-link" href="{{url('odds')}}">ODDS</a>
+                                    <!-- <a class="nav-link" href="#">ODDS</a> -->
                                 </li> 
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>

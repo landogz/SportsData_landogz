@@ -28,12 +28,12 @@
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: .0225rem;
-    padding: 10px 30px;
+    padding: 10px 20px;
 }
 
 
 .sticky-container {
-  margin-top: 20px;
+  margin-top: 20px;padding: 20px 0px;
     }
 
       .sticky {
@@ -361,12 +361,12 @@
   .page-text06 {
     width: 25%;
     margin: 10px 0px;
-    font-size: 14px;
+    font-size: 11px;
   }
   .page-text07 {
     width: 25%;
     margin: 10px;
-    font-size: 14px;
+    font-size: 11px;
   }
   .page-container08 {
     width: 100%;

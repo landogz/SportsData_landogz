@@ -7,10 +7,10 @@
             <div class="tabbed-container tab-buttons-only tabs--odds-types" data-once="os-tabbed-containers">
                <div class="tab-group__overflow">
                   <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup">
-                      <button class="button button--tab-primary no-wrap disabled" data-key="spread"> Game </button>
-                      <button class="button button--tab-primary no-wrap" data-key="total"> 1stH </button>
-                      <button class="button button--tab-primary no-wrap" data-key="moneyline"> Mline </button>
-                      <button class="button button--tab-primary no-wrap" data-key="spread"> Scores </button>
+                      <button class="button button--tab-primary no-wrap disabled" data-key="game" > Game </button>
+                      <button class="button button--tab-primary no-wrap" data-key="1stH"> 1stH </button>
+                      <button class="button button--tab-primary no-wrap" data-key="mline"> Mline </button>
+                      <button class="button button--tab-primary no-wrap" data-key="scores"> Scores </button>
                   </div>
                </div>
             </div>
@@ -24,6 +24,7 @@
 
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52)   
+
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
@@ -44,6 +45,7 @@
       @if (!isset($leagueCounters[$odd[0]->league_id]))
          @php
             $leagueCounters[$odd[0]->league_id] = 0;
+
          @endphp
       @endif
       @php
@@ -51,6 +53,8 @@
          $today = \Carbon\Carbon::now();
       @endphp
       @if ($odd[0]->league_id == 3)
+     
+      
       <div class="events desktop_view">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -206,21 +210,19 @@
 
       <div class="mobile_view">
 
-
-
          <div class="page-container">
                  <div class="page-container01">
                    <div class="page-container02">
                      <div class="page-container03">
                        <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
-                       <h1 class="page-text01">{{ $odd[0]->event_date_formatted }}</h1>
+                       <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                        <div class="page-container04">
                          <img
                            alt="image"
                            src="https://sportsdata.com/img/nbalogo/noimage.png"
                            class="page-image"
                          />
-                         <span class="page-text02">Open</span>
+                         <span class="page-text02 title_row_1">Open</span>
                        </div>
                        <div class="page-container05">
                          <img
@@ -228,7 +230,7 @@
                            src="https://sportsdata.com/img/nbalogo/noimage.png"
                            class="page-image1"
                          />
-                         <span class="page-text03">Current</span>
+                         <span class="page-text03 title_row_2">Current</span>
                        </div>
                      </div>
                      @forelse ($odd as $odd_team_data)
@@ -238,8 +240,10 @@
                             <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
                             <span class="page-text05">{{ $odd_team_data->rot }}</span>
                           </div>
-                          <h1 class="page-text06">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game)  }}</h1>
-                          <h1 class="page-text07">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</h1>
+                          <h1 class="page-text06 data_row" data-game="{{ isset($odd_team_data->open_ov_un) ? $odd_team_data->open_ov_un : '' }} {{ isset($odd_team_data->open_game) ? $odd_team_data->open_game : '' }}" data-1stH="{{ isset($odd_team_data->first_half_game_price) ? $odd_team_data->first_half_game_price : '-' }} {{ isset($odd_team_data->first_half_game) ? $odd_team_data->first_half_game : '-' }}"  data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ isset($odd_team_data->open_ov_un) ? $odd_team_data->open_ov_un : '' }} {{ isset($odd_team_data->open_game) ? $odd_team_data->open_game : '' }}</h1>
+
+                           <h1 class="page-text07 data_row" data-game="{{ isset($odd_team_data->ov_un) ? $odd_team_data->ov_un : '' }} {{ isset($odd_team_data->game) ? $odd_team_data->game : '' }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ isset($odd_team_data->ov_un) ? $odd_team_data->ov_un : '' }} {{ isset($odd_team_data->game) ? $odd_team_data->game : '' }}</h1>
+
                         </div>
                      @empty
                      @endforelse
@@ -268,7 +272,8 @@
 <script>
     document.getElementById("buttonGroup").addEventListener("click", function (event) {
         var clickedButton = event.target;
-
+var dataRow1 = $('#data_row1');
+    var dataRow2 = $('#data_row2');
         if (clickedButton.tagName === "BUTTON") {
             // Disable the clicked button
             clickedButton.classList.add("disabled");
@@ -280,8 +285,59 @@
                     button.classList.remove("disabled");
                 }
             });
+
+        var key = clickedButton.getAttribute('data-key');
+        updateContent(key);
         }
     });
+
+function updateContent(key) {
+    // Access data attributes directly
+    var dataRows = document.querySelectorAll('.data_row');
+    var title_row_1 = $('.title_row_1');
+    var title_row_2 = $('.title_row_2');
+    var page_container_05 = $('.page-container05');
+    var page_container_04 = $('.page-container04');
+    var page_text06 = $('.page-text06');
+
+    dataRows.forEach(function (dataRow) {
+        var dataValue = dataRow.getAttribute('data-' + key);
+        dataRow.textContent = dataValue;
+    });
+
+    // Update the titles and styles based on the key
+    if (key === 'game') {
+        title_row_1.text('Open');
+        title_row_2.text('Current');
+        $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
+        page_text06.css('width', '25%'); // Set the width to 25%
+        page_container_04.css('width', '25%'); // Set the width to 25%
+    } else if (key === '1stH') {
+        title_row_1.text('1stH');
+        title_row_2.text('');
+        $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+        page_text06.css('width', '50%'); // Set the width to 50%
+        page_container_04.css('width', '50%'); // Set the width to 50%
+    } else if (key === 'mline') {
+        title_row_1.text('Mline');
+        title_row_2.text('');
+        $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+        page_text06.css('width', '50%'); // Set the width to 50%
+        page_container_04.css('width', '50%'); // Set the width to 50%
+
+    } else if (key === 'scores') {
+        title_row_1.text('HT');
+        title_row_2.text('FNL');
+        $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
+        page_container_05.show(); // Show the specified element        
+        page_text06.css('width', '25%'); // Set the width to 25%
+        page_container_04.css('width', '25%'); // Set the width to 25%
+    } else {
+        // Reset the styles when neither "game" nor "scores" is clicked
+        page_text06.css('width', '25%');
+        page_container_04.css('width', '25%');
+    }
+}
 
        var btn = $('.sticky-container');
 
