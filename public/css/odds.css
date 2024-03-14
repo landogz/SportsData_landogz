@@ -47,10 +47,10 @@
 
 @media only screen and (max-width: 767px) {
    .mobile_view{
-      display: block;
+      display: block !important;
    }
    .desktop_view{
-      display: none;
+      display: none !important;
    }
 }
 
