@@ -533,7 +533,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                     <h5 class="text-center mb-3"><strong>{{$rot1}}</strong></h5>
                         <img src="{{$result1->logo}}" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>{{$result1->team_fullname}}</strong></h5>
-                    <small>{{$filter1}}</small>
+                    <!-- <small>{{$filter1}}</small> -->
                     </div>
                      <div class="sched text-center">
                      <!-- <h5 class="d-block mt-2">VS</h5>
@@ -571,7 +571,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                         <h5 class="text-center mb-3"><strong>{{$rot2}}</strong></h5>
                         <img src="{{$result2->logo}}" width="80" height="80" alt="" class="img-fluid nbalogo-custom d-block mx-auto">
                         <h5 class="text-center mt-3"><strong>{{$result2->team_fullname}}</strong></h5>
-                        <small>{{$filter1}}</small>
+                        <!-- <small>{{$filter1}}</small> -->
                     </div>
                     <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
