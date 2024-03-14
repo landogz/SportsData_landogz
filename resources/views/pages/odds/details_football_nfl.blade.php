@@ -51,7 +51,7 @@
       <div class="events">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
-            <thead class="center-vertical">
+             <thead class="center-vertical">
                <tr id="header_" style="width: 970px;">
                   <th width="380">
                      <div class="row">

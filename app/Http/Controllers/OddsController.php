@@ -48,6 +48,7 @@ class OddsController extends Controller
             // Added event date formatted for display
             $event_date_formatted           = new Carbon($odd->event_datetime_input);
             $odd['event_date_formatted']    = $event_date_formatted->format('l m/j');
+            $odd['event_date_formatted_mobile']    = $event_date_formatted->format('m/j');
             $odd['final_score']             = 'N/A';
             $odd['half_time_score']         = 'N/A';
             $odd['ats']                     = 'N/A';

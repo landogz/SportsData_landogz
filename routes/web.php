@@ -41,5 +41,6 @@ Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);
 Route::get('/getlogo/{id}', [ProxyController::class, 'get_logo']);
+Route::get('/fetch-data-api', [ProxyController::class, 'fetchData_api']);
 
 // Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');

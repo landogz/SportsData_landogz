@@ -10,7 +10,7 @@
    display:none !important;
   }
   .events{
-   width: 439px;
+   width: 345px;
    overflow: scroll;
   }
   .single-sport-box{

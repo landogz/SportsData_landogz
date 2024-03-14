@@ -16,8 +16,8 @@
                                 <div class="banner-button">
                                     <ul>
                                         <li>
-                                            <!-- <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a> -->
-                                            <a href="javascript:void()" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
+                                            <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
+                                            <!-- <a href="javascript:void()" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a> -->
                                         </li>
                                         <li>
                                             <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>

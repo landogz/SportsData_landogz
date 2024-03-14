@@ -34,12 +34,12 @@
 							
 						</div>
 						<div class="part-team" id="left-side">
-	                        <div class="single-team"> 
-	                            <span class="team-name" id="homelocation"></span>
+	                        <div class="single-team">
+	                            <span class="team-name"  id="awaylocation"></span>
 	                            <div class="logo">
-	                                <img src="{{ asset('img/nbalogo/noimage.png') }}" alt="" id="teamhome">
+	                                <img src="{{ asset('/img/nbalogo/noimage.png') }}" alt=""  id="teamaway">
 	                            </div>
-	                            <span class="team-name" id="homenickname"></span>
+	                            <span class="team-name"  id="awaynickname"></span>
 	                        </div>
 	                        <div class="match-details">
 	                            <div class="match-time">
@@ -54,12 +54,12 @@
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
 	                            </div>
 	                        </div>
-	                        <div class="single-team">
-	                            <span class="team-name"  id="awaylocation"></span>
+	                        <div class="single-team"> 
+	                            <span class="team-name" id="homelocation"></span>
 	                            <div class="logo">
-	                                <img src="{{ asset('/img/nbalogo/noimage.png') }}" alt=""  id="teamaway">
+	                                <img src="{{ asset('img/nbalogo/noimage.png') }}" alt="" id="teamhome">
 	                            </div>
-	                            <span class="team-name"  id="awaynickname"></span>
+	                            <span class="team-name" id="homenickname"></span>
 	                        </div>
 	                    </div>
 	                    {{-- <span class="to-begin-time">
@@ -75,8 +75,9 @@
 	                            <span class="number" id="prepaid"><b></b></span>
 	                        </div>
 	                        <div class="single-time white-background">
-	                            <span class="title"><b>Y Day</b></span>
-	                            <span class="number" id="yday"><b></b></span>
+	                        	<img class="logo-team-img-fluid" width="60" height="60" src="" alt="" id="result" style="margin: auto auto !important;">
+	                            <span class="title ydays"><b>Y Day</b></span>
+	                            <span class="number ydays" id="yday"><b></b></span>
 	                        </div>
 	                        <div class="single-time white-background">
 	                            <span class="title"><b>Streak</b></span>
@@ -89,31 +90,22 @@
 	                <div class="upcoming-match-list">
 						
 						<!-- new layout 1stads -->
-						<div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
-	                    </div>
-						<div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
-	                    </div>
-						<div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
-	                    </div>
-						<div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
-						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
-	                    </div>
-
+						
+						
+						
+						
 						<!-- new layout 1stbox -->
 						<div class="single-upcoming-match" id="display1" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1location"></span>
+										<span class="team-name team-name-custom-font-size" id="away1location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -129,7 +121,8 @@
 										<a href="#" id="CapperUrl1"><span class="team-name"><b  id="sdx1FirstName"></b><br><b  id="sdx1LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx1paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result1">
+										<span class="team-name" id="result1_text"><b>PAW<br><p id="sdx1paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx1streak"></p></b></span>
@@ -139,29 +132,32 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1location"></span>
+										<span class="team-name team-name-custom-font-size" id="home1location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome2">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away1nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home1nickname"></span>
 									</div>
 								</div>
 							</div>
+	                    </div>
+	                    <div class="single-upcoming-match" id="ads1"  style="cursor: pointer;" >
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add1.png') }}" alt="" id="ads1_image" >
 	                    </div>
 						<!-- new layout 2ndbox -->
 						<div class="single-upcoming-match"  id="display2" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2location"></span>
+										<span class="team-name team-name-custom-font-size" id="away2location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -177,7 +173,8 @@
 									<a href="#" id="CapperUrl2"><span class="team-name"><b  id="sdx2FirstName"></b><br><b  id="sdx2LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx2paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result2">
+										<span class="team-name" id="result2_text"><b>PAW<br><p id="sdx2paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx2streak"></p></b></span>
@@ -187,29 +184,32 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2location"></span>
+										<span class="team-name team-name-custom-font-size" id="home2location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway3">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome3">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away2nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home2nickname"></span>
 									</div>
 								</div>
 							</div>
+	                    </div>
+	                    <div class="single-upcoming-match" id="ads2"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add2.png') }}" alt="" id="ads2_image"  >
 	                    </div>
 						<!-- new layout 3rdbox -->
 						<div class="single-upcoming-match"  id="display3" style="cursor: pointer;">
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3location"></span>
+										<span class="team-name team-name-custom-font-size" id="away3location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -225,7 +225,8 @@
 										<a href="#" id="CapperUrl3"><span class="team-name"><b  id="sdx3FirstName"></b><br><b  id="sdx3LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx3paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result3">
+										<span class="team-name" id="result3_text"><b>PAW<br><p id="sdx3paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx3streak"></p></b></span>
@@ -235,16 +236,19 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3location"></span>
+										<span class="team-name team-name-custom-font-size" id="home3location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway4">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome4">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away3nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home3nickname"></span>
 									</div>
 								</div>
 							</div>
+	                    </div>
+	                    <div class="single-upcoming-match" id="ads3"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add3.png') }}" alt="" id="ads3_image"  >
 	                    </div>
 						
 						<!-- new layout 4thbox -->
@@ -252,13 +256,13 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4location"></span>
+										<span class="team-name team-name-custom-font-size" id="away4location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
 									</div>
 								</div>
 							</div>
@@ -274,7 +278,8 @@
 									<a href="#" id="CapperUrl4"><span class="team-name"><b  id="sdx4FirstName"></b><br><b  id="sdx4LastName"></b></span></a>
 									</div>
 									<div class="col-md-3">
-										<span class="team-name"><b>PAW<br><p id="sdx4paw"></p></b></span>
+										<img class="logo-team-img-fluid" width="80" height="60" src="" alt="" id="result4">
+										<span class="team-name" id="result4_text"><b>PAW<br><p id="sdx4paw"></p></b></span>
 									</div>
 									<div class="col-md-3">
 										<span class="team-name"><b>STREAK<br><p id="sdx4streak"></p></b></span>
@@ -284,53 +289,106 @@
 							<div class="col">
 								<div class="row align-items-center align-items-center">
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4location"></span>
+										<span class="team-name team-name-custom-font-size" id="home4location"></span>
 									</div>
 									<div class="col-md-12 py-0">
-										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamaway5">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/noimage.png" alt="" id="teamhome5">
 									</div>
 									<div class="col-md-12 py-0">
-										<span class="team-name team-name-custom-font-size" id="away4nickname"></span>
+										<span class="team-name team-name-custom-font-size" id="home4nickname"></span>
 									</div>
 								</div>
 							</div>
 	                    </div>
-						
+						<div class="single-upcoming-match" id="ads4"  style="cursor: pointer;">
+						<img class="logo-team-img-fluid" src="{{ asset('img/ads/Add4.png') }}" alt="" id="ads4_image"  >
+	                    </div>
+
 					</div>
 
 					<!-- 1st mobile  -->
 					<div  id="display1_mobile" style="cursor: pointer;">  
-						<div class="page-container">
+						<div class="home-container">
+					        <div class="home-container1">
+					          <div class="home-container2">
+					            <h1 class="home-text"  id="sdx1_position_mobile"></h1>
+					          </div>
+					          <div class="home-container3">
+					            <div class="home-container4">
+					              <img src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile" loading="lazy" class="home-image" />
+					              <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile" loading="lazy" class="home-image1" />
+					            </div>
+					            <div class="home-container5">
+					              <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image2_mobile"/>
+					              <span class="home-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+					            </div>
+					            <div class="home-container6">
+					              <div class="home-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
+					                <h1 class="home-text2" id="sdx1paw_mobile">$30</h1>
+					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
+					              </div>
+					            </div>
+					          </div>
+					        </div>
+					      </div>
+						<!-- <div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx1_position_mobile"></h1></div>
-							<div class="page-container1">
-							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
-							</div>
-							<div class="page-container3">
-								<div class="page-container5">
-								<div class="page-container6">
-									<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
-									<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+								<div class="page-container1">
+									<div class="page-container2">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway2_mobile">
+										<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome2_mobile">
+									</div>
+									<div class="page-container3">
+										<div class="page-container5">
+										<div class="page-container6">
+											<img class="img-fluid d-block mx-auto rounded-circle mb-2" src="/img/headshots/louLacerna.jpg" alt="" style="width: 63px !important;" id="maincapper-image2_mobile">
+											<span class="page-text1"><b  id="sdx1FirstName_mobile"></b><br><b  id="sdx1LastName_mobile"></b></span>
+										</div>
+										<div class="page-container7">
+											<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
+											<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
+											<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
+										</div>
+										</div>
+									</div>
 								</div>
-								<div class="page-container7">
-									<h2 class="page-text3" id="sdx1paw_mobile">$30</h2>
-									<h1 class="page-text2"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
-								</div>
-								</div>
-							</div>
-							</div>
-						</div>
+						</div> -->
 					</div>
 					
 					<!-- 2nd mobile -->
 					<div  id="display2_mobile" style="cursor: pointer;">  
-						<div class="page-container">
+						<div class="home-container">
+					        <div class="home-container1">
+					          <div class="home-container2">
+					            <h1 class="home-text"  id="sdx2_position_mobile"></h1>
+					          </div>
+					          <div class="home-container3">
+					            <div class="home-container4">
+					              <img src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile" loading="lazy" class="home-image" />
+					              <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile" loading="lazy" class="home-image1" />
+					            </div>
+					            <div class="home-container5">
+					              <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image3_mobile"/>
+					              <span class="home-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
+					            </div>
+					            <div class="home-container6">
+					              <div class="home-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
+					                <h1 class="home-text2" id="sdx2paw_mobile">$30</h1>
+					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
+					              </div>
+					            </div>
+					          </div>
+					        </div>
+					      </div>
+
+					<!-- 	<div class="page-container">
 							<div class="page-container4"><h1 class="page-text"  id="sdx2_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway3_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome3_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -339,22 +397,48 @@
 									<span class="page-text1"><b  id="sdx2FirstName_mobile"></b><br><b  id="sdx2LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
 									<h2 class="page-text3" id="sdx2paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
 							</div>
-						</div>
+						</div> -->
 					</div>
 					<!-- 3rd mobile -->
 					<div  id="display3_mobile" style="cursor: pointer;">  
-						<div class="page-container">
+						<div class="home-container">
+					        <div class="home-container1">
+					          <div class="home-container2">
+					            <h1 class="home-text"  id="sdx3_position_mobile"></h1>
+					          </div>
+					          <div class="home-container3">
+					            <div class="home-container4">
+					              <img src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile" loading="lazy" class="home-image" />
+					              <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile" loading="lazy" class="home-image1" />
+					            </div>
+					            <div class="home-container5">
+					              <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image4_mobile"/>
+					              <span class="home-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
+					            </div>
+					            <div class="home-container6">
+					              <div class="home-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
+					                <h1 class="home-text2" id="sdx3paw_mobile">$30</h1>
+					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
+					              </div>
+					            </div>
+					          </div>
+					        </div>
+					      </div>
+
+						<!-- <div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx3_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway4_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome4_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -363,22 +447,48 @@
 									<span class="page-text1"><b  id="sdx3FirstName_mobile"></b><br><b  id="sdx3LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
 									<h2 class="page-text3" id="sdx3paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
 							</div>
-						</div>
+						</div> -->
 					</div>
 					<!-- 4th mobile -->
 					<div  id="display4_mobile" style="cursor: pointer;">  
-						<div class="page-container">
+						<div class="home-container">
+					        <div class="home-container1">
+					          <div class="home-container2">
+					            <h1 class="home-text"  id="sdx4_position_mobile"></h1>
+					          </div>
+					          <div class="home-container3">
+					            <div class="home-container4">
+					              <img src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile" loading="lazy" class="home-image" />
+					              <img  src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile" loading="lazy" class="home-image1" />
+					            </div>
+					            <div class="home-container5">
+					              <img src="/img/headshots/louLacerna.jpg" alt="image" class="home-image2"  id="maincapper-image5_mobile"/>
+					              <span class="home-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
+					            </div>
+					            <div class="home-container6">
+					              <div class="home-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
+					                <h1 class="home-text2" id="sdx4paw_mobile">$30</h1>
+					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
+					              </div>
+					            </div>
+					          </div>
+					        </div>
+					      </div>
+					      
+						<!-- <div class="page-container">
 								<div class="page-container4"><h1 class="page-text"  id="sdx4_position_mobile"></h1></div>
 							<div class="page-container1">
 							<div class="page-container2">
-								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
 								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/ATL.png" alt="" id="teamaway5_mobile">
+								<img class="logo-team-img-fluid" width="60" height="60" src="/img/nbalogo/CHA.png" alt="" id="teamhome5_mobile">
 							</div>
 							<div class="page-container3">
 								<div class="page-container5">
@@ -387,13 +497,14 @@
 									<span class="page-text1"><b  id="sdx4FirstName_mobile"></b><br><b  id="sdx4LastName_mobile"></b></span>
 								</div>
 								<div class="page-container7">
+									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
 									<h2 class="page-text3" id="sdx4paw_mobile">$30</h2>
 									<h1 class="page-text2"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
 								</div>
 								</div>
 							</div>
 							</div>
-						</div>
+						</div> -->
 					</div>
 
 					
@@ -561,7 +672,7 @@
 				var data = response[0];
 
 				var id = data.id;
-		    	$('#short-desc').text(data.short_desc);
+		    	$('#short-desc').html(data.short_desc);
 		    	$('#homelocation').text(data.homelocation);
         		$('#homenickname').text(data.homenickname);
 		    	$('#awaylocation').text(data.awaylocation);
@@ -660,15 +771,113 @@
 				}); 
 
 
+				if (data.result !== '') {
+			    $(".ydays").css("display", "none");
+			    $("#result").css("display", "block");
+			    
+			    var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
 
-				if(data.sdx1FirstName === 'ADS1')
+			    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
+			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+			    });
+			} else {
+			    $(".ydays").css("display", "block");
+			    $("#result").css("display", "none");
+			}
+
+
+			if (data.result1 !== '') {
+			    $("#result1_text").css("display", "none");
+			    $("#sdx1paw_mobile").css("display", "none");
+			    $("#result1").css("display", "block");
+			    $("#result1_mobile").css("display", "block");
+			    
+			    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
+
+			    $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+			    });
+			} else {
+			    $("#result1_text").css("display", "block");
+			    $("#sdx1paw_mobile").css("display", "block");
+			    $("#result1").css("display", "none");
+			    $("#result1_mobile").css("display", "none");
+			}
+
+			// Repeat the same pattern for other blocks
+
+			if (data.result2 !== '') {
+			    $("#result2_text").css("display", "none");
+			    $("#sdx2paw_mobile").css("display", "none");
+			    $("#result2").css("display", "block");
+			    $("#result2_mobile").css("display", "block");
+			    
+			    var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
+
+			    $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+			    });
+			} else {
+			    $("#result2_text").css("display", "block");
+			    $("#sdx2paw_mobile").css("display", "block");
+			    $("#result2").css("display", "none");
+			    $("#result2_mobile").css("display", "none");
+			}
+
+			// Repeat the same pattern for other blocks
+
+			if (data.result3 !== '') {
+			    $("#result3_text").css("display", "none");
+			    $("#sdx3paw_mobile").css("display", "none");
+			    $("#result3").css("display", "block");
+			    $("#result3_mobile").css("display", "block");
+			    
+			    var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+
+			    $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+			    });
+			} else {
+			    $("#result3_text").css("display", "block");
+			    $("#sdx3paw_mobile").css("display", "block");
+			    $("#result3").css("display", "none");
+			    $("#result3_mobile").css("display", "none");
+			}
+
+			// Repeat the same pattern for other blocks
+
+			if (data.result4 !== '') {
+			    $("#result4_text").css("display", "none");
+			    $("#sdx4paw_mobile").css("display", "none");
+			    $("#result4").css("display", "block");
+			    $("#result4_mobile").css("display", "block");
+			    
+			    var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+
+			    $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
+			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
+			    });
+			} else {
+			    $("#result4_text").css("display", "block");
+			    $("#sdx4paw_mobile").css("display", "block");
+			    $("#result4").css("display", "none");
+			    $("#result4_mobile").css("display", "none");
+			}
+
+
+
+
+
+
+
+				if(data.sdx1FirstName === 'ADS1' || data.sdx1FirstName === 'ADS2' || data.sdx1FirstName === 'ADS3'  || data.sdx1FirstName === 'ADS4' || data.sdx1FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
-						$('#ads1_image').attr('src', '/img/'+ data.loc1 +  'mobile_' + data.sdx1FirstName + '.png').on('error', function() {
+						$('#ads1_image').attr('src', '/img/'+ 'adds/' +   'mobile_' + data.sdx1FirstName + '.png').on('error', function() {
 							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
 						});
 					} else {
-						$('#ads1_image').attr('src', '/img/'+ data.loc1 + data.sdx1FirstName + '.png').on('error', function() {
+						$('#ads1_image').attr('src', '/img/'+ 'adds/' + data.sdx1FirstName + '.png').on('error', function() {
 							console.error('Error loading maincapper image:',  '/img/'+ data.loc1 +  data.sdx1FirstName + '.png');
 						});
 					}
@@ -681,15 +890,15 @@
 					$("#ads1").hide();
 					$("#display1").show();
 				}
-				if(data.sdx2FirstName === 'ADS2')
+				if(data.sdx2FirstName === 'ADS1' || data.sdx2FirstName === 'ADS2' || data.sdx2FirstName === 'ADS3'  || data.sdx2FirstName === 'ADS4' || data.sdx2FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
-						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'mobile_' + data.sdx2FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
+						$('#ads2_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx2FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx2FirstName + '.png');
 					});
 					} else {
-						$('#ads2_image').attr('src', '/img/'+ data.loc2 +'' + data.sdx2FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx1FirstName + '.png');
+						$('#ads2_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx2FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc2 +  data.sdx2FirstName + '.png');
 					});
 					}
 						$("#ads2").show();
@@ -701,15 +910,15 @@
 					$("#ads2").hide();
 					$("#display2").show();
 				}
-				if(data.sdx3FirstName === 'ADS3')
+				if(data.sdx3FirstName === 'ADS1' || data.sdx3FirstName === 'ADS2' || data.sdx3FirstName === 'ADS3'  || data.sdx3FirstName === 'ADS4' || data.sdx3FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
-					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'mobile_' + data.sdx3FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
+					$('#ads3_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx3FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx3FirstName + '.png');
 					});
 					} else {
-					$('#ads3_image').attr('src', '/img/'+ data.loc3 +'' + data.sdx3FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx1FirstName + '.png');
+					$('#ads3_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx3FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc3 +  data.sdx3FirstName + '.png');
 					});
 					}
 					$("#ads3").show();
@@ -721,15 +930,15 @@
 					$("#ads3").hide();
 					$("#display3").show();
 				}
-				if(data.sdx4FirstName === 'ADS4')
+				if(data.sdx4FirstName === 'ADS1' || data.sdx4FirstName === 'ADS2' || data.sdx4FirstName === 'ADS3'  || data.sdx4FirstName === 'ADS4' || data.sdx4FirstName === 'ADS5')
 				{
 					if (isMobileDevice()) {
-					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
+					$('#ads4_image').attr('src', '/img/'+ 'adds/' + 'mobile_' + data.sdx4FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx4FirstName + '.png');
 					});
 					} else {
-					$('#ads4_image').attr('src', '/img/'+ data.loc4 +'' + data.sdx4FirstName + '.png').on('error', function() {
-						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx1FirstName + '.png');
+					$('#ads4_image').attr('src', '/img/'+ 'adds/' + '' + data.sdx4FirstName + '.png').on('error', function() {
+						console.error('Error loading maincapper image:',  '/img/'+ data.loc4 +  data.sdx4FirstName + '.png');
 					});
 					}
 					$("#ads4").show();
@@ -740,6 +949,21 @@
 					$("#ads4").hide();
 					$("#display4").show();
 				}
+
+				   if (!data.homelocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.awaylocation) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway1');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
 
 				if (!data.home1location) {
 					// Get the image element with id=teamhome2
@@ -755,6 +979,36 @@
 					image.width = 100;
 					image.height = 100;
 				}
+
+                if (!data.home2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away2location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway3');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+
+                if (!data.home3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamhome4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
+                if (!data.away3location) {
+                    // Get the image element with id=teamhome2
+                    var image = document.getElementById('teamaway4');
+                    // Set the width and height attributes to 100
+                    image.width = 100;
+                    image.height = 100;
+                }
 
 				$('#maincapper-image').attr('src', '/img/headshots/' + data.mainecapperAvatar).on('error', function() {
             		console.error('Error loading maincapper image:', '/img/headshots/' + data.mainecapperAvatar);
@@ -911,38 +1165,7 @@ window.addEventListener('load', function() {
         }
     }
 });
-// Function to format the date and time
-function formatDate(date, format) {
-    var options = {
-      year: 'numeric',
-      month: 'short',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    };
 
-    return format.replace(/(YYYY|MMM|DD|ddd|hh|mm|A)/g, function(match) {
-      switch (match) {
-        case 'YYYY':
-          return date.getFullYear();
-        case 'MMM':
-          return date.toLocaleDateString('en-US', { month: 'short' });
-        case 'DD':
-          return ('0' + date.getDate()).slice(-2); // Pad with leading zero if needed
-        case 'ddd':
-          return date.toLocaleDateString('en-US', { weekday: 'short' });
-        case 'hh':
-          return ('0' + date.getHours()).slice(-2); // Pad with leading zero if needed
-        case 'mm':
-          return ('0' + date.getMinutes()).slice(-2); // Pad with leading zero if needed
-        case 'A':
-          return date.toLocaleTimeString('en-US', { hour12: true }).split(' ')[1];
-        default:
-          return match;
-      }
-    });
-  }
 </script>
 
 @endsection

@@ -15,7 +15,7 @@
 @forelse ($odds as $odd)
    @if ($odd[0]->sportsbook_id == 52 || $odd[0]->sportsbook_id == 158)   
       @if ($odd[0]->league_id != $current_league)
-         <h4 class="title text-center">
+        <!--  <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
                   <div class="part-icon text-center">
@@ -23,16 +23,21 @@
                   </div>
                </div>
             </div>
-         </h4>
+         </h4> -->
       @endif
       <div class="events">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
-            <thead class="center-vertical">
+              <thead class="center-vertical">
                <tr id="header_" style="width: 970px;">
                   <th width="380">
                      <div class="row">
-                        <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
+                        <div class="col-7 center-vertical" id="rot" style="display: flex;">
+                           ROT | TIME
+                           <div class="text-left" style="margin-left: 77px;">
+                              <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
+                           </div>
+                     </div>
                         <div class="col-5 center-vertical" id="gam">Game Scores</div>
                      </div>
                   </th>
@@ -49,15 +54,15 @@
                   <div class="single-sport-box" style="width: 650px;">
                      <div class="part-team center-vertical">
                         <table id="first_table">
+                           
                            <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
                               <th>
                                  <p style="font-size: 10px;color: #ff6000;">
                                     <strong>{{ $odd[0]->time_input }}</strong>
                                  </p>
                               </th>
-                              <th style="text-align:left !important;">
-                              <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
-                                 <span style="padding-left:20px;">{{ $odd[0]->event_date_formatted }}</span>
+                              <th style="text-align:left !important;padding-left: 64px !important;">
+                                 <span>{{ $odd[0]->event_date_formatted }}</span>
                               </th>
                               <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
                               <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</th>
