@@ -20,6 +20,21 @@
    $current_sport_id = 0;
    $loopCounter = 0;
    $leagueCounters = [];
+
+    // Define a custom comparison function for sorting by rot number
+    function sortByRot($a, $b) {
+        // Extract the rot numbers from the objects
+        $rotA = $a[0]->rot;
+        $rotB = $b[0]->rot;
+
+        // Compare the rot numbers and return the result
+        return $rotA - $rotB;
+    }
+
+    // Sort the odds array using the sortByRot function
+    usort($odds, 'sortByRot');
+
+
 @endphp
 
 @forelse ($odds as $odd)
@@ -52,9 +67,7 @@
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
       @endphp
-      @if ($odd[0]->league_id == 3)
-     
-      
+      @if ($odd[0]->league_id == 3 )
       <div class="events desktop_view">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
@@ -240,9 +253,9 @@
                             <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
                             <span class="page-text05">{{ $odd_team_data->rot }}</span>
                           </div>
-                          <h1 class="page-text06 data_row" data-game="{{ isset($odd_team_data->open_ov_un) ? $odd_team_data->open_ov_un : '' }} {{ isset($odd_team_data->open_game) ? $odd_team_data->open_game : '' }}" data-1stH="{{ isset($odd_team_data->first_half_game_price) ? $odd_team_data->first_half_game_price : '-' }} {{ isset($odd_team_data->first_half_game) ? $odd_team_data->first_half_game : '-' }}"  data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ isset($odd_team_data->open_ov_un) ? $odd_team_data->open_ov_un : '' }} {{ isset($odd_team_data->open_game) ? $odd_team_data->open_game : '' }}</h1>
+                          <h1 class="page-text06 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}" data-1stH="{{ ($odd_team_data->game > 0) ? (trim(substr($odd_team_data->first_half_ov_un, 1)) !== '' ? substr($odd_team_data->first_half_ov_un, 1) : '-') : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : (trim($odd_team_data->first_half_game) !== '' ? $odd_team_data->first_half_game : '-')) }}"  data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</h1>
 
-                           <h1 class="page-text07 data_row" data-game="{{ isset($odd_team_data->ov_un) ? $odd_team_data->ov_un : '' }} {{ isset($odd_team_data->game) ? $odd_team_data->game : '' }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ isset($odd_team_data->ov_un) ? $odd_team_data->ov_un : '' }} {{ isset($odd_team_data->game) ? $odd_team_data->game : '' }}</h1>
+                           <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</h1>
 
                         </div>
                      @empty
