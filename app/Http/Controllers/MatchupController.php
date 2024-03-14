@@ -1,12 +1,51 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
+use App\Models\Teams;
+
+
+
 
 class MatchupController extends Controller
 {
     public function index(){
-        return view('pages.matchup');
+        // $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
+        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
+        
+        // Use Laravel's HTTP client to fetch data
+        $response = Http::get($targetUrl);
+
+        // Check if the request was successful (status code 2xx)
+        if ($response->successful()) {
+            // Decode JSON data into PHP array
+            $decodedData = $response->json();
+            
+            // // Access data in the array
+            foreach ($decodedData as $timestampKey => $timestampData) {
+                $length = strlen($timestampKey);
+           
+                // Splice 3 characters from the end
+                $splicedString = substr($timestampKey, 0, $length - 3);
+                $lastThreeCharacters = substr($timestampKey, -3);
+                $decodedData[$timestampKey]['event_id'] = $splicedString;
+                $decodedData[$timestampKey]['rot'] = $lastThreeCharacters;
+            }
+            // dd($decodedData);
+            // You can return the data or perform additional actions as needed
+            return view('pages.matchup')->with('data', $decodedData);
+        } 
     }
+    public function yourMethod($id)
+{
+    $team = Teams::where('team_id', $id)->first();
+            // Access the database using the DB facade
+         
+    
+            // Process the result or perform any database-related logic
+            return $team;
 }
+      
+    }
+
