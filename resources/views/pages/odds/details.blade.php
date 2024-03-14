@@ -1,39 +1,12 @@
-<style>
-#first_table td
-{
-  width: 5%;
-}
-   td {
-    width: 0%;
-}
-#first_table td:nth-child(4) span {
-    padding: 0px 27px 0px 34px;
-}
-#first_table td:nth-child(5) span {
-    padding: 0px 27px 0px 34px;
-}
-@media only screen and (max-width: 600px) {
-  .hide-mobile{
-   display:none !important;
-  }
-  .events{
-   width: 439px;
-   overflow: scroll;
-  }
-  .image_team{
-   display:inline !important;
-}
-}
-.image_team{
-   display:none !important;
-}
-   </style>
+
+
 @php
    $sport_here = 0;
    $current_league = 0;
    $current_sport_id = 0;
    $loopCounter = 0;
    $leagueCounters = [];
+   $dataFound = false;
    $numbers = [1,2,3,4,5,7, 8, 9, 17];
 
  // Define a custom comparison function for sorting by rot number
@@ -49,12 +22,12 @@
     // Sort the odds array using the sortByRot function
     usort($odds, 'sortByRot');
 
+    $uniqueOdds = array_map("unserialize", array_unique(array_map("serialize", $odds)));
+@endphp
 
-$dataFound = false;
- @endphp
 @foreach ($numbers as $number)
-      @forelse ($odds as $odd)
-   @if ($odd[0]->sportsbook_id == 52)   
+      @forelse ($uniqueOdds as $odd)
+   @if ($odd[0]->sportsbook_id == 52 || $odd[0]->sportsbook_id == 19 || $odd[0]->sportsbook_id == 158)   
       @if (!isset($leagueCounters[$odd[0]->league_id]))
          @php
             $leagueCounters[$odd[0]->league_id] = 0;
@@ -66,7 +39,7 @@ $dataFound = false;
       @endphp
       @if ($odd[0]->league_id == $number)
       @if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3 )
-      <div class="events">           
+      <div class="events desktop_view">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
             <thead class="center-vertical">
@@ -218,6 +191,50 @@ $dataFound = false;
 
       </div>
 
+      <div class="mobile_view">
+         <div class="page-container">
+               <div class="page-container01">
+                  <div class="page-container02">
+                     <div class="page-container03">
+                     <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
+                     <img class="{{ $odd[0]->league_id }} page-image" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" >
+                     <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
+                     <div class="page-container04">
+                        <img
+                           alt="image"
+                           src="https://sportsdata.com/img/nbalogo/noimage.png"
+                           class="page-image"
+                        />
+                        <span class="page-text02 title_row_1">Open</span>
+                     </div>
+                     <div class="page-container05">
+                        <img
+                           alt="image"
+                           src="https://sportsdata.com/img/nbalogo/noimage.png"
+                           class="page-image1"
+                        />
+                        <span class="page-text03 title_row_2">Current</span>
+                     </div>
+                     </div>
+                     @forelse ($odd as $odd_team_data)
+                        <div class="page-container06">
+                        <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" class="page-image2" />
+                        <div class="page-container07">
+                           <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
+                           <span class="page-text05">{{ $odd_team_data->rot }}</span>
+                        </div>
+                        <h1 class="page-text06 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}" data-1stH="{{ ($odd_team_data->game > 0) ? (trim(substr($odd_team_data->first_half_ov_un, 1)) !== '' ? substr($odd_team_data->first_half_ov_un, 1) : '-') : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : (trim($odd_team_data->first_half_game) !== '' ? $odd_team_data->first_half_game : '-')) }}"  data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</h1>
+
+                           <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</h1>
+
+                        </div>
+                     @empty
+                     @endforelse
+                  </div>
+               </div>
+      </div>
+
+</div>
       @php
          $loopCounter++;
          $leagueCounters[$odd[0]->league_id]++;

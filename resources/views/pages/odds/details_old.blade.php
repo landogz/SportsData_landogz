@@ -1,14 +1,3 @@
-<style>
-   td {
-    width: 0%;
-}
-#first_table td:nth-child(4) span {
-    padding: 0px 27px 0px 34px;
-}
-#first_table td:nth-child(5) span {
-    padding: 0px 27px 0px 34px;
-}
-   </style>
 @php
    $current_league = 0;
 @endphp
@@ -25,7 +14,7 @@
             </div>
          </h4> -->
       @endif
-      <div class="events">           
+      <div class="events desktop_view">           
          <!-- table for Game Tab -->
          <table class="table table-striped" id="data_game_all" style="display: block">
               <thead class="center-vertical">
@@ -175,181 +164,53 @@
                </td>
             </tr>
          </table>
-
-         <!-- Table for 1st Half -->
-         <table class="table table-striped" id="data_half_all" style="display: none;">
-            <thead class="center-vertical">
-               <tr id="header_" style="width: 970px;">
-                  <th style="width: 380px;">
-                     <div class="row">
-                        <div class="col-7 center-vertical" id="rot">ROT | TIME</div>
-                        <div class="col-5 center-vertical" id="gam">Game Scores</div>
-                     </div>
-                  </th>
-                  <th width="95"></th>
-                  <th class="game" width="166">MyBookie</th>
-                  <th class="game" width="166">Westgate</th>
-                  <th class="game" width="166">Youwager</th>
-               </tr>
-            </thead>
-            <tr>
-               <td>
-                  <div class="single-sport-box">
-                     <div class="part-team center-vertical">
-                        <table id="first_table">
-                           <tr style="font-size: 13px;padding-top: 10px;">
-                              <th>
-                                 <p style="font-size: 10px;color: #ff6000;"><strong>{{ $odd[0]->time_input }}</strong></p>
-                              </th>
-                              <th></th>
-                              @if(!is_null($odd[0]->score_event_id))
-                                 <th>HT</th>
-                                 <th>FNL</th>
-                                 <th>ATS</th>
-                              @else
-                                 <th>Side</th>
-                                 <th>O | U</th>
-                                 <th>MLine</th>
-                              @endif
-                           </tr>
-                           <tbody style="line-height: 3;">
-                              @forelse ($odd as $odd_team_data)
-                                 <tr>
-                                    <td>
-                                       <span class="team-name" style="font-size:15 px; font-weight:600;">
-                                          <strong>{{ $odd_team_data->rot }}</strong> 
-                                       </span>
-                                    </td>
-                                    <td>
-                                       <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;">
-                                       <span class="score-number" style="font-size:16px; font-weight:600; color: black;display: inline-block;">
-                                          {{ $odd_team_data->team_name }} 
-                                       </span>
-                                    </td>
-                                    @if(!is_null($odd[0]->score_event_id))
-                                       <th>{{ $odd_team_data->half_time_score }}</th>
-                                       <th>{{ $odd_team_data->final_score }}</th>
-                                       <th>{{ $odd_team_data->ats }}</th>
-                                    @else
-                                       <td><span class="score-number" style="font-size:16px; font-weight:600;">42%</span></td>
-                                       <td><span class="score-number" style="font-size:16px; font-weight:600;">13%</span></td>
-                                       <td><span class="score-number" >22%</span></td>
-                                    @endif
-                                 </tr>
-                                 @empty
-                                   <tr colspan="5">
-                                      <td>
-                                          <div class="section-title">
-                                             <h2>No Data Found!</h2>
-                                          </div>
-                                      </td>
-                                   </tr>
-                                 @endforelse
-                           </tbody>
-                        </table>
-                     </div>
-                  </div>
-               </td>
-               <td colspan="4">
-                  <div class="single-sport-box" style="background: #fff0 !important;border: none;">
-                     <div class="part-team center-vertical">
-                        <table style="border: none !important;" id="first_table1" class="allodds">
-                           <tbody style="" id="presented">
-                              <tr style="border: none !important;" >
-                                 <th width="143" style="padding: 0px;border-top: none;width: 143px;">
-                                    <div>
-                                       <span class="bet-price">
-                                          <b>Open</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div >
-                                       <span class="bet-price">
-                                          <b>Last Hour</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div  class="header_border_double">
-                                       <span class="bet-price">
-                                          <b>Current</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div >
-                                       <span class="bet-price">
-                                          <b>Last Hour</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div  class="header_border_double" >
-                                       <span class="bet-price">
-                                          <b>Current</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div >
-                                       <span class="bet-price">
-                                          <b>Last Hour</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                                 <th colspan="1" style="padding: 0px;border-top: none;">
-                                    <div >
-                                       <span class="bet-price">
-                                          <b>Current</b>
-                                       </span>
-                                    </div>
-                                 </th>
-                              </tr>
-                           </tbody>
-                           <tbody style="border: none;">
-                              @forelse ($odd as $odd_team_data)
-                                 <tr>
-                                    <td>
-                                       <span class="team-name1"> 47 </span>
-                                    </td>
-                                    <td>
-                                       <div class="border_single"><span class="team-name1"> 47 </span></div>                                               
-                                    </td>
-                                    <td>
-                                       <div class="border_double"><span class="team-name1"> 47 </span></div>                                               
-                                    </td>
-                                    <td>
-                                       <div class="border_single"><span class="team-name1"> 47 </span></div>                                               
-                                    </td>
-                                    <td>
-                                       <div class="border_double"><span class="team-name1"> 47 </span></div>                                               
-                                    </td>
-                                    <td>
-                                       <div class="border_single"><span class="team-name1"> 47 </span></div>                                               
-                                    </td>
-                                    <td>
-                                       <span class="team-name1"> 47 </span>
-                                    </td>
-                                 </tr>
-
-                                 @empty
-                                   <tr colspan="5">
-                                      <td>
-                                          <div class="section-title">
-                                             <h2>No Data Found!</h2>
-                                          </div>
-                                      </td>
-                                   </tr>
-                                 @endforelse
-                           </tbody>
-                        </table>
-                     </div>
-                  </div>
-               </td>
-            </tr>
-         </table>
       </div>
+
+      <div class="mobile_view">
+
+<div class="page-container">
+        <div class="page-container01">
+          <div class="page-container02">
+            <div class="page-container03">
+              <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
+            <img class="{{ $odd[0]->league_id }} page-image" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" >
+              <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
+              <div class="page-container04">
+                <img
+                  alt="image"
+                  src="https://sportsdata.com/img/nbalogo/noimage.png"
+                  class="page-image"
+                />
+                <span class="page-text02 title_row_1">Open</span>
+              </div>
+              <div class="page-container05">
+                <img
+                  alt="image"
+                  src="https://sportsdata.com/img/nbalogo/noimage.png"
+                  class="page-image1"
+                />
+                <span class="page-text03 title_row_2">Current</span>
+              </div>
+            </div>
+            @forelse ($odd as $odd_team_data)
+               <div class="page-container06">
+                 <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" class="page-image2" />
+                 <div class="page-container07">
+                   <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
+                   <span class="page-text05">{{ $odd_team_data->rot }}</span>
+                 </div>
+                 <h1 class="page-text06 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}" data-1stH="{{ ($odd_team_data->game > 0) ? (trim(substr($odd_team_data->first_half_ov_un, 1)) !== '' ? substr($odd_team_data->first_half_ov_un, 1) : '-') : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : (trim($odd_team_data->first_half_game) !== '' ? $odd_team_data->first_half_game : '-')) }}"  data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</h1>
+
+                  <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</h1>
+
+               </div>
+            @empty
+            @endforelse
+          </div>
+        </div>
+      </div>
+
+</div>
       @php
          $current_league = $odd[0]->league_id;
       @endphp
