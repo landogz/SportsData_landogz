@@ -22,6 +22,8 @@
     width: 55vw;
 } */
 </style>
+
+<link rel="stylesheet" href="{{ asset('css/odds.css') }}">
 <div class="betting" id="in_play">
    <div class="container">
       <div class="betting-table">
@@ -62,6 +64,20 @@
                            </span>
                         </div>
                      </div>
+                           <div class="sticky-container no-futures margin-top mobile_view">
+                              <div class="future-event-name futures-only hide">
+                              </div>
+                              <div class="tabbed-container tab-buttons-only tabs--odds-types" data-once="os-tabbed-containers">
+                                 <div class="tab-group__overflow">
+                                    <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup">
+                                       <button class="button button--tab-primary no-wrap disabled" data-key="game" > Game </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="1stH"> 1stH </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="mline"> Mline </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="scores"> Scores </button>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
                      <div class="sports-list" id="odds-details">
                         
                      </div>
