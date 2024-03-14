@@ -27,7 +27,7 @@
 
 @foreach ($numbers as $number)
       @forelse ($uniqueOdds as $odd)
-   @if ($odd[0]->sportsbook_id == 52 || $odd[0]->sportsbook_id == 19 || $odd[0]->sportsbook_id == 158)   
+   @if ($odd[0]->sportsbook_id == 52)   
       @if (!isset($leagueCounters[$odd[0]->league_id]))
          @php
             $leagueCounters[$odd[0]->league_id] = 0;
