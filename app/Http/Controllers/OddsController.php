@@ -32,6 +32,16 @@ class OddsController extends Controller
         );
     }
 
+    public function index_finals()
+    {
+        return view('pages.final_score', 
+            [
+                'sports' => $this->getSports(),
+                'default_sport' => $this->getDefaultLeague()
+            ]
+        );
+    }
+
     /**
      * Function Display Odds Details 
      *
@@ -49,6 +59,7 @@ class OddsController extends Controller
             $event_date_formatted           = new Carbon($odd->event_datetime_input);
             $odd['event_date_formatted']    = $event_date_formatted->format('l m/j');
             $odd['event_date_formatted_mobile']    = $event_date_formatted->format('m/j');
+            $odd['event_date_formatted_finals'] = $event_date_formatted->format('m.d.y');
             $odd['final_score']             = 'N/A';
             $odd['half_time_score']         = 'N/A';
             $odd['ats']                     = 'N/A';
@@ -539,6 +550,20 @@ class OddsController extends Controller
             ]
         );
         }
+        else if ($league === 'finals') {
+            return view('pages.odds.finals', 
+            [
+                'odds' => $odds, 'selected_date' => $request->selected_date
+            ]
+        );
+        }
+         else if ($league === 'finals_nhl') {
+            return view('pages.odds.finals_nhl', 
+            [
+                'odds' => $odds, 'selected_date' => $request->selected_date
+            ]
+        );
+        }
         else if ($sport_id === '1' && $league === null) {
             return view('pages.odds.details_football', 
             [
@@ -612,7 +637,7 @@ class OddsController extends Controller
                                 $top1 = $game_period->away_score;
                             break;
                         case 'TOP 2ND':
-                                $top3 = $game_period->away_score;
+                                $top2 = $game_period->away_score;
                             break;
                         case 'TOP 3RD':
                                 $top3 = $game_period->away_score;
@@ -631,7 +656,7 @@ class OddsController extends Controller
                                 $bot1 = $game_period->home_score;
                             break;
                         case 'BOT 2ND':
-                                $bot3 = $game_period->home_score;
+                                $bot2 = $game_period->home_score;
                             break;
                         case 'BOT 3RD':
                                 $bot3 = $game_period->home_score;
