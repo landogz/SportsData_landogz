@@ -29,7 +29,7 @@
     // Sort the odds array using the sortByRot function
     usort($odds, 'sortByRot');
 
-
+$dataFound = false;
  @endphp
 @foreach ($numbers as $number)
       @forelse ($odds as $odd)
@@ -200,6 +200,7 @@
       @php
          $loopCounter++;
          $leagueCounters[$odd[0]->league_id]++;
+         $dataFound = true;
       @endphp
 
       
@@ -211,10 +212,14 @@
       @endphp
    @endif
 @empty
-    <p>No data found!</p>
+    
 @endforelse
 @if ($loopCounter !=0)
  <button data-sportid="{{$odd[0]->sport_id}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league" data-league="{{ ($odd[0]->league_id == 3) ? 'NBA' : 'NCAAB' }}">More Odds</button>
+@endif
+
+@if (!$dataFound)
+    <p>No data found!</p>
 @endif
 
 @php
