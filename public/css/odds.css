@@ -15,8 +15,15 @@
       display: block;
    }
 
-     .tab-group.foil.odds-tabbed-filters .button.disabled, .tab-group.foil.odds-tabbed-filters a.disabled, .tab-group.foil.odds-tabbed-filters button.disabled, .tab-group.foil.team-profile-tabs .button.disabled, .tab-group.foil.team-profile-tabs a.disabled, .tab-group.foil.team-profile-tabs button.disabled {
-    background: linear-gradient(125deg, rgba(255, 86, 0, .6), rgba(95, 95, 95, .6), rgba(152, 169, 179, .6), rgba(245, 245, 245, .6), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196));
+.tab-group.foil.odds-tabbed-filters .button.disabled,
+.tab-group.foil.odds-tabbed-filters a.disabled,
+.tab-group.foil.odds-tabbed-filters button.disabled,
+.tab-group.foil.team-profile-tabs .button.disabled,
+.tab-group.foil.team-profile-tabs a.disabled,
+.tab-group.foil.team-profile-tabs button.disabled {
+    background: linear-gradient(125deg, rgba(0, 0, 255, 0.6), rgba(255, 86, 0, .6), rgba(95, 95, 95, .6), rgba(152, 169, 179, .6), rgba(245, 245, 245, .6), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196), rgba(245, 245, 245, .50196), rgba(255, 86, 0, .50196), rgba(95, 95, 95, .50196));
+color: black;
+    border-radius: 20px;
 }
 .tab-group.foil .button.disabled, .tab-group.foil a.disabled, .tab-group.foil button.disabled {
     border: none;
@@ -25,10 +32,14 @@
     margin-top: 0.0625rem;
 }
 .tab-group.odds-tabbed-filters .button, .tab-group.odds-tabbed-filters button {
-    font-size: .75rem;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: .0225rem;
-    padding: 10px 21px;
+    padding: 10px 13px;
+    font-weight: 900;
+    background-color: #E7E8ED;
+    color: #2387DC;
+    border-radius: 20px;
 }
 
 

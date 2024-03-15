@@ -1570,7 +1570,7 @@ ul {
     text-transform: uppercase;
     font-weight: 500;
     color: black;
-    padding: 17px 30px;
+    padding: 17px 21px;
     margin: 0; }
     .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
       display: inline-block;
@@ -5553,7 +5553,7 @@ input:checked + .slider:before {
 
 #odds-details {
     display: table-cell;
-    height: 60vh;
+    height: 0px;
     width: 100vw;
     text-align: center;
     vertical-align: middle;
