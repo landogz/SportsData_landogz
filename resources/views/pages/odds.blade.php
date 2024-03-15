@@ -71,8 +71,8 @@
                                  <div class="tab-group__overflow">
                                     <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup">
                                        <button class="button button--tab-primary no-wrap disabled" data-key="game" > Game </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="1stH"> 1stH </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="mline"> Mline </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="1stH"> 1stHalf </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="mline"> MLine </button>
                                        <button class="button button--tab-primary no-wrap" data-key="scores"> Scores </button>
                                     </div>
                                  </div>
