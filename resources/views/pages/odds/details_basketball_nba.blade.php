@@ -203,7 +203,48 @@
 
       </div>
 
+ @if($odd[0]->league_id == 1)
+                            @php
+                                $imageSrc = asset('/img/SportsData_NFL.png');
+                            @endphp
+                        @elseif($odd[0]->league_id == 2)
+                            @php
+                                $imageSrc = asset('/img/MLBGroupOrange.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 3)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 8)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 4)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 17)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 5)
+                            @php
+                                $imageSrc = asset('/img/MLBGroupOrange.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 7)
+                            @php
+                                $imageSrc = asset('/img/HockeyGroupNHL.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 9)
+                            @php
+                                $imageSrc = asset('/img/SportsData-logo.png');
+                            @endphp
 
+                        @else
+                            @php
+                                $imageSrc = asset('/img/image.png');
+                            @endphp
+                        @endif
       <div class="mobile_view">
 
          <div class="page-container">

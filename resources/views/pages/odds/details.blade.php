@@ -190,7 +190,48 @@
          </table>
 
       </div>
+                        @if($odd[0]->league_id == 1)
+                            @php
+                                $imageSrc = asset('/img/SportsData_NFL.png');
+                            @endphp
+                        @elseif($odd[0]->league_id == 2)
+                            @php
+                                $imageSrc = asset('/img/MLBGroupOrange.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 3)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 8)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 4)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 17)
+                            @php
+                                $imageSrc = asset('/img/newsletter-img.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 5)
+                            @php
+                                $imageSrc = asset('/img/MLBGroupOrange.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 7)
+                            @php
+                                $imageSrc = asset('/img/HockeyGroupNHL.png');
+                            @endphp
+                            @elseif($odd[0]->league_id == 9)
+                            @php
+                                $imageSrc = asset('/img/SportsData-logo.png');
+                            @endphp
 
+                        @else
+                            @php
+                                $imageSrc = asset('/img/image.png');
+                            @endphp
+                        @endif
       <div class="mobile_view">
          <div class="page-container">
                <div class="page-container01">
@@ -200,9 +241,10 @@
                      <img class="{{ $odd[0]->league_id }} page-image" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" >
                      <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                      <div class="page-container04">
+                        
                         <img
                            alt="image"
-                           src="https://sportsdata.com/img/nbalogo/noimage.png"
+                           src="{{ $imageSrc }}"
                            class="page-image"
                         />
                         <span class="page-text02 title_row_1">Open</span>
@@ -210,7 +252,7 @@
                      <div class="page-container05">
                         <img
                            alt="image"
-                           src="https://sportsdata.com/img/nbalogo/noimage.png"
+                           src="{{ $imageSrc }}"
                            class="page-image1"
                         />
                         <span class="page-text03 title_row_2">Current</span>

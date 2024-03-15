@@ -19,12 +19,13 @@ $(document).ready(function(){
         var league = $(this).data('league');
         var ariaControls = $(this).attr('aria-controls');
         $('#leagues').html('');
-        if (sport_id === 1) {
-            $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF">NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL">CFL</a>');
-        }
-        else if (sport_id === 2) {
-            $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA">NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB">NCAAB</a>');
-        }
+      if (sport_id === 1) {
+    $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
+}
+else if (sport_id === 2) {
+ $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league=""><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+}
+
         
         $.ajax({
             url: 'odds/get-odds',
