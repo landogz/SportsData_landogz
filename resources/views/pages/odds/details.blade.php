@@ -7,7 +7,7 @@
    $loopCounter = 0;
    $leagueCounters = [];
    $dataFound = false;
-   $numbers = [1,2,3,4,5,7, 8, 9, 17];
+   $numbers = [1,2,3,4,5,7, 8, 17];
 
  // Define a custom comparison function for sorting by rot number
     function sortByRot($a, $b) {
