@@ -36,154 +36,119 @@
       @endphp
       @if ($odd[0]->league_id == 4 )
       <div class="events desktop_view">           
-         <!-- table for Game Tab -->
-         <table class="table table-striped" id="data_game_all" style="display: block">
-            <thead class="center-vertical">
-               <tr id="header_" style="width: 970px;">
-                  <th width="380">
-                     <div class="row">
-                        <div class="col-7 center-vertical" id="rot" style="display: flex;">
-                           ROT | TIME
-                           <div class="text-left" style="margin-left: 77px;">
-                              <img class="{{ $odd[0]->league_id }}" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" height="30">
-                           </div>
-                     </div>
-                        <div class="col-5 center-vertical" id="gam">Game Scores</div>
-                     </div>
-                  </th>
-       
-                  <th width="95">Open</th>
-                  <th width="144">Last Hour</th>
-                  <th width="120">Current</th>
-                  <th width="120">1st Half</th>
-                  <th width="109">M Line</th>
-               </tr>
-            </thead>
-            <tr>
-               <td>
-                  <div class="single-sport-box" style="width: 650px;">
-                     <div class="part-team center-vertical">
-                        <table id="first_table">
-                           <tr style="font-size: 15px;padding-top: 10px;" id="{{$odd[0]->score_event_id}}">
-                              <th>
-                                 <p style="font-size: 10px;color: #ff6000;">
-                                    <strong>{{ $odd[0]->time_input }}</strong>
-                                 </p>
-                              </th>
-                              <th style="text-align:left !important;padding-left: 64px !important;">
-                                 <span>{{ $odd[0]->event_date_formatted }}</span>
-                              </th>
-                              <th style="padding-left: 40px !important;">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</th>
-                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</th>
-                              <th>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</th>
-                           </tr>
-                           <tbody style="line-height: 3;">
-                              @forelse ($odd as $odd_team_data)
-                                 <tr>
-                                    <td>
-                                       <span class="team-name" style="font-size:15px; font-weight:600;">
-                                          <strong>{{ $odd_team_data->rot }}</strong> 
-                                       </span>
-                                    </td>
-                                    <td style="padding-left: 8px !important;">
-                                       <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" height="35" style="display: inline-block;padding-right: 22px;">
-                                       <span class="score-number hide-mobile" style="font-size:15px; font-weight:600; color: black;display: inline-block;">
-                                          {{ $odd_team_data->team_name }} 
-                                       </span>
-                                    </td>
-                                    <td style="padding-left: 40px !important;">
-                                       <span class="score-number" style="font-size:15px; font-weight:600;">
-                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : '' }}
-                                       </span>
-                                    </td>
-                                    <td>
-                                       <span class="score-number" style="font-size:15px; font-weight:600;">
-                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : '' }}
-                                       </span>
-                                    </td>
-                                    <td>
-                                       <span class="score-number" style="font-size:15px; font-weight:600;">
-                                       {{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : '' }}
-                                       </span>
-                                    </td>
-                                 </tr>
-                              @empty
-                                 <tr colspan="5">
-                                    <td>
-                                       <div class="section-title">
-                                          <h2>No Data Found!</h2>
-                                       </div>
-                                    </td>
-                                 </tr>
-                              @endforelse
-                           </tbody>
-                        </table>
-                     </div>
-                  </div>
-               </td>
-
-               <td colspan="5">
-                  <div class="single-sport-box" style="background: #fff0 !important;border: none;">
-                     <div class="part-team center-vertical">
-                        <table style="border: none !important;" id="first_table1">
-                           <tbody style="border-bottom: none;border: none !important;">
-                             <tr style="border: none !important;">
-                               <th colspan="5" style="padding: 0px;border-top: none;">
-                                 <div id="presented">
-                                   <span class="bet-price">
-                                     <b>ODDS Presented By : Consensus Lines</b>
-                                   </span>
-                                 </div>
-                               </th>
-                             </tr>
-                           </tbody>
-                           <tbody style="border: none;">
-                              @forelse ($odd as $odd_team_data)
-                                 <tr>
-                                    <td width="95">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game)  }} </span>
-                                    </td>
-                                    <td width="144">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
-                                    </td>
-                                    <td width="120">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
-                                    </td>
-                                    <td width="120">
-                                       <span class="team-name1">
-                                          {{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}
-                                       </span>
-                                    </td>
-                                    <td width="109">
-                                       <span class="team-name1" style="text-transform: none;">
-                                          @if((int)$odd_team_data->league_id == 9)
-                                             @if($odd_team_data->money_line == '+0')
-                                                pk
+         <section class="desktop-container">
+        <div class="desktop-container01">
+          <div class="desktop-container02">
+            <div class="desktop-container03">
+              <div class="desktop-container04">
+                <div class="desktop-container05">
+                  <span class="desktop-text">ROT | TIME</span>
+                </div>
+                <div class="desktop-container06">
+                  <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" class="desktop-image" />
+                </div>
+                <div class="desktop-container07">
+                  <span class="desktop-text01">Game Scores</span>
+                </div>
+              </div>
+            </div>
+            <div class="desktop-container08">
+              <span class="desktop-text02">Open</span>
+              <span class="desktop-text03">Last Hour</span>
+              <span class="desktop-text04">Current</span>
+              <span class="desktop-text05">1st Half</span>
+              <span class="desktop-text06">M Line</span>
+            </div>
+          </div>
+          <div class="desktop-container09">
+            <div class="desktop-container10">
+              <div class="desktop-container11">
+                <div class="desktop-container12">
+                  <span class="desktop-text07">{{ $odd[0]->time_input }}</span>
+                </div>
+                <div class="desktop-container13">
+                  <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
+                </div>
+                <div class="desktop-container14">
+                  <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
+                </div>
+                <div class="desktop-container15">
+                  <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
+                </div>
+                <div class="desktop-container16">
+                  <span class="desktop-text11">
+                    <span>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</span>
+                  </span>
+                </div>
+              </div>
+              @forelse ($odd as $odd_team_data)
+              <div class="desktop-container17">
+                <div class="desktop-container18">
+                  <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
+                </div>
+                <div class="desktop-container19">
+                  <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
+                  <span class="desktop-text15">
+                    <span>{{ $odd_team_data->team_name }}</span>
+                     @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
+                     @else
+                         <br><span style="font-size: 11px;">{{$odd_team_data->pitcher_name}}
+                           @if ($odd_team_data->pitcher_hand == 'LEFT')
+                                (L)
+                            @endif
+                         </span>
+                     @endif                    
+                  </span>
+                </div>
+                <div class="desktop-container20">
+                  <span class="desktop-text18">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
+                </div>
+                <div class="desktop-container21">
+                  <span class="desktop-text19">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
+                </div>
+                <div class="desktop-container22">
+                  <span class="desktop-text20">
+                    <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span>
+                  </span>
+                </div>
+              </div>
+               @empty
+              @endforelse
+            </div>
+            <div class="desktop-container29">
+              <div class="desktop-container30">
+                <div class="desktop-container31">
+                  <span class="desktop-text30">
+                    ODDS Presented By : Consensus Lines
+                  </span>
+                </div>
+              </div>
+              @forelse ($odd as $odd_team_data)
+              <div class="desktop-container32">
+                <div class="desktop-container33">
+                  <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game)  }}</span>
+                  <span class="desktop-text32">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
+                  <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
+                  <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
+                  <span class="desktop-text35">
+                                             @if((int)$odd_team_data->league_id == 9)
+                                                @if($odd_team_data->money_line == '+0')
+                                                   pk
+                                                @else
+                                                   {{ $odd_team_data->money_line }}
+                                                @endif
                                              @else
                                                 {{ $odd_team_data->money_line }}
                                              @endif
-                                          @else
-                                             {{ $odd_team_data->money_line }}
-                                          @endif
-                                       </span>
-                                    </td>
-                                 </tr>
-                              @empty
-                                 <tr colspan="5">
-                                    <td>
-                                       <div class="section-title">
-                                          <h2>No Data Found!</h2>
-                                       </div>
-                                    </td>
-                                 </tr>
-                              @endforelse
-                           </tbody>
-                        </table>
-                     </div>
-                  </div>
-               </td>
-            </tr>
-         </table>
+                  </span>
+                </div>
+              </div>
+               @empty
+              @endforelse
+            </div>
+          </div>
+        </div>
+      </section>
       </div>
  @if($odd[0]->league_id == 1)
                             @php
