@@ -1,4 +1,18 @@
 $(document).ready(function(){
+
+        $(document).on('click', '.show-pitch', function(e){
+            $('.pitcher_details').show();
+            $('.show-pitch').hide();
+            $('.hide-pitch').show();
+        });
+
+        $(document).on('click', '.hide-pitch', function(e){
+            $('.pitcher_details').hide();
+            $('.hide-pitch').hide();
+            $('.show-pitch').show();
+        });
+
+
     $('#odds-details').html('<span class="loader"></span>');
     $.ajax({
         url: 'odds/get-odds',
@@ -25,7 +39,9 @@ $(document).ready(function(){
 else if (sport_id === 2) {
  $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
 }
-
+else if (sport_id === 3) {
+ $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+}
         
         $.ajax({
             url: 'odds/get-odds',
@@ -54,7 +70,9 @@ else if (sport_id === 2) {
             else if (sport_id === 2) {
              $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
             }
-
+else if (sport_id === 3) {
+ $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+}
 
 
         $.ajax({
@@ -153,3 +171,4 @@ btn.addClass('sticky');
 btn.removeClass('sticky');
 }
 });
+       

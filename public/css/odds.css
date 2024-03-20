@@ -18,6 +18,9 @@
       display: block;
    }
 
+.pitcher_details{
+  display: none;
+}
 .tab-group.foil.odds-tabbed-filters .button.disabled,
 .tab-group.foil.odds-tabbed-filters a.disabled,
 .tab-group.foil.odds-tabbed-filters button.disabled,
