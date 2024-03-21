@@ -70,10 +70,10 @@
                               <div class="tabbed-container tab-buttons-only tabs--odds-types" data-once="os-tabbed-containers">
                                  <div class="tab-group__overflow">
                                     <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup"  style="display: flex; justify-content: center;gap:5px;">
-                                       <button class="button button--tab-primary no-wrap disabled" data-key="game" > Game </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="1stH"> 1stHalf </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="mline"> MLine </button>
-                                       <button class="button button--tab-primary no-wrap" data-key="scores"> Scores </button>
+                                       <button class="button button--tab-primary no-wrap disabled" data-key="game" id="game" > Game </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="1stH" id="1stH"> 1stHalf </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="mline" id="mline"> MLine </button>
+                                       <button class="button button--tab-primary no-wrap" data-key="scores" id="scores"> Scores </button>
                                     </div>
                                  </div>
                               </div>
