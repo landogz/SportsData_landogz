@@ -44,7 +44,7 @@ $(document).ready(function(){
         $('#mline').text('MLine').attr('data-key', 'mline');
             }
 else if (sport_id === 3) {
- $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+ $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: black;font-weight:600;"> SHOW PITCHERS</a> <a  style="color: black;font-weight:600;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
        $('#1stH').text('1st5').attr('data-key', '1st5');
         $('#mline').text('RLine').attr('data-key', 'RLine');
 }
@@ -94,7 +94,7 @@ else{
         $('#mline').text('MLine').attr('data-key', 'mline');
             }
 else if (sport_id === 3) {
- $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+ $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: black;font-weight:600;"> SHOW PITCHERS</a> <a  style="color: black;font-weight:600;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
        $('#1stH').text('1st5').attr('data-key', '1st5');
         $('#mline').text('RLine').attr('data-key', 'RLine');
 }
