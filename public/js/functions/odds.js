@@ -33,16 +33,35 @@ $(document).ready(function(){
         var league = $(this).data('league');
         var ariaControls = $(this).attr('aria-controls');
         $('#leagues').html('');
-      if (sport_id === 1) {
-    $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
-}
-else if (sport_id === 2) {
- $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
-}
+    if (sport_id === 1) {
+                $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
+        $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
+            }
+            else if (sport_id === 2) {
+             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+            $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
+            }
 else if (sport_id === 3) {
  $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+       $('#1stH').text('1st5').attr('data-key', '1st5');
+        $('#mline').text('RLine').attr('data-key', 'RLine');
+}
+else if (sport_id === 4) {
+        $('#1stH').text('1stP').attr('data-key', '1stP');
+        $('#mline').text('PLine').attr('data-key', 'PLine');
+}
+else{
+   $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
 }
         
+        // Remove 'disabled' class from all buttons
+        $('#buttonGroup button').removeClass('disabled');
+        // Add 'disabled' class only to the button with ID 'game'
+        $('#game').addClass('disabled');
+
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
@@ -66,14 +85,32 @@ else if (sport_id === 3) {
         $('#leagues').html('');
       if (sport_id === 1) {
                 $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
+        $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
             }
             else if (sport_id === 2) {
              $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+            $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
             }
 else if (sport_id === 3) {
  $('#leagues').html('<img src="/img/logos/mlb.png" alt="MLB Logo" height="30"> <a href="#" class="sport-content-conter show-pitch" style="color: #2387DC;"> SHOW PITCHERS</a> <a  style="color: #2387DC;display:none;" href="#" class="sport-content-conter  hide-pitch"> HIDE PITCHERS</a>');
+       $('#1stH').text('1st5').attr('data-key', '1st5');
+        $('#mline').text('RLine').attr('data-key', 'RLine');
+}
+else if (sport_id === 4) {
+        $('#1stH').text('1stP').attr('data-key', '1stP');
+        $('#mline').text('PLine').attr('data-key', 'PLine');
+}
+else{
+   $('#1stH').text('1stHalf').attr('data-key', '1stH');
+        $('#mline').text('MLine').attr('data-key', 'mline');
 }
 
+// Remove 'disabled' class from all buttons
+        $('#buttonGroup button').removeClass('disabled');
+        // Add 'disabled' class only to the button with ID 'game'
+        $('#game').addClass('disabled');
 
         $.ajax({
             url: 'odds/get-odds',
@@ -123,6 +160,7 @@ var page_container_05 = $('.page-container05');
 var page_container_04 = $('.page-container04');
 var page_text06 = $('.page-text06');
 
+
 dataRows.forEach(function (dataRow) {
     var dataValue = dataRow.getAttribute('data-' + key);
     dataRow.textContent = dataValue;
@@ -148,7 +186,39 @@ if (key === 'game') {
     page_text06.css('width', '50%'); // Set the width to 50%
     page_container_04.css('width', '50%'); // Set the width to 50%
 
-} else if (key === 'scores') {
+}
+
+
+else if (key === '1stP') {
+    title_row_1.text('1stP');
+    title_row_2.text('');
+    $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+    page_text06.css('width', '50%'); // Set the width to 50%
+    page_container_04.css('width', '50%'); // Set the width to 50%
+}else if (key === 'PLine') {
+    title_row_1.text('PLine');
+    title_row_2.text('');
+    $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+    page_text06.css('width', '50%'); // Set the width to 50%
+    page_container_04.css('width', '50%'); // Set the width to 50%
+}
+
+
+else if (key === '1st5') {
+    title_row_1.text('1st5');
+    title_row_2.text('');
+    $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+    page_text06.css('width', '50%'); // Set the width to 50%
+    page_container_04.css('width', '50%'); // Set the width to 50%
+}else if (key === 'RLine') {
+    title_row_1.text('RLine');
+    title_row_2.text('');
+    $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
+    page_text06.css('width', '50%'); // Set the width to 50%
+    page_container_04.css('width', '50%'); // Set the width to 50%
+}
+
+ else if (key === 'scores') {
     title_row_1.text('HT');
     title_row_2.text('FNL');
     $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
