@@ -11,8 +11,8 @@ use App\Models\Teams;
 class MatchupController extends Controller
 {
     public function index(){
-        // $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
-        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
+        $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
+        // $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
