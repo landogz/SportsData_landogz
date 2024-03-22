@@ -162,7 +162,17 @@ var page_text06 = $('.page-text06');
 
 
 dataRows.forEach(function (dataRow) {
-    var dataValue = dataRow.getAttribute('data-' + key);
+var dataValue;
+    if(key == '1stP' || key == '1st5'){
+        dataValue = dataRow.getAttribute('data-1sth');
+    }
+    else if(key == 'PLine' || key == 'RLine'){
+        dataValue = dataRow.getAttribute('data-mline');
+    }
+    else{
+        dataValue = dataRow.getAttribute('data-' + key);
+    }
+    
     dataRow.textContent = dataValue;
 });
 
