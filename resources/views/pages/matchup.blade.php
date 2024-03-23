@@ -3,6 +3,9 @@
 
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
+    .series {
+        display: none; /* Initially hide the div */
+    }
         .border-red { 
             border: 4px solid #680A06;
             border-radius: 0px;
@@ -443,6 +446,7 @@ $filter1 = $pair[0]['colGameRoles'][0] . '|' .  $pair[0]['colGameRoles'][1] .'|'
 $filter2 = $pair[1]['colGameRoles'][0] . '|' .  $pair[1]['colGameRoles'][1] .'|'.  $pair[1]['colGameRoles'][2] . '|' . $pair[1]['colGameRoles'][3] ;
 $rot1 =    $pair[0]['rot'];
 $rot2 =    $pair[1]['rot'];
+$event_id =  $pair[1]['event_id'];
 $rule1_1 = $pair[0]['colGameRoles'][0];
 $rule1_2 = $pair[0]['colGameRoles'][1];
 $rule1_3 = $pair[0]['colGameRoles'][2];
@@ -473,7 +477,7 @@ $filter134YTD = $pair[0][($rule1_1 .'|'.$rule1_3 .'|'.$rule1_4 . '|YTD')];
 $filter134SERIES = $pair[0][($rule1_1 .'|'.$rule1_3 .'|'.$rule1_4 . '|SERIES')];
 $filter234YTD = $pair[0][($rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|YTD')];
 $filter234SERIES = $pair[0][($rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|SERIES')];
-$filter4YTD = $pair[0][($rule1_3 . '|YTD')];
+$filter4YTD = $pair[0][($rule1_4 . '|YTD')];
 $filter4SERIES = $pair[0][($rule1_3 . '|SERIES')];
 $filter1234YTD = $pair[0][($rule1_1 .'|'. $rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|YTD')];
 $filter1234SERIES = $pair[0][($rule1_1 .'|'.$rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|SERIES')];
@@ -509,7 +513,7 @@ $filter134YTD2 = $pair[1][($rule2_1 .'|'.$rule2_3 .'|'.$rule2_4 . '|YTD')];
 $filter134SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_3 .'|'.$rule2_4 . '|SERIES')];
 $filter234YTD2 = $pair[1][($rule2_2 .'|'.$rule2_3 .'|'.$rule2_4 . '|YTD')];
 $filter234SERIES2 = $pair[1][($rule2_2 .'|'.$rule2_3 .'|'.$rule2_4 . '|SERIES')];
-$filter4YTD2 = $pair[1][($rule2_3 . '|YTD')];
+$filter4YTD2 = $pair[1][($rule2_4 . '|YTD')];
 $filter4SERIES2 = $pair[1][($rule2_3 . '|SERIES')];
 $filter1234YTD2 = $pair[1][($rule2_1 .'|'. $rule2_2 .'|'.$rule2_3 .'|'.$rule2_4 . '|YTD')];
 $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_4 . '|SERIES')];
@@ -586,13 +590,65 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
             </div>
 
             <div class="row justify-content-center mx-0">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes">
+            <input type="hidden" id="data_{{$event_id}}" value="{{$event_id}}">
+            <!-- 24 combo -->
+            <input type="hidden" id="{{$event_id}}_24_ats" value="{{$filter24YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_24_ou" value="{{$filter24YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_24_ats_2" value="{{$filter24YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_24_ou_2" value="{{$filter24YTD2['tOUTally']}}">
+            <!-- 142 combo -->
+            <input type="hidden" id="{{$event_id}}_124_ats" value="{{$filter124YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_124_ou" value="{{$filter124YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_124_ats_2" value="{{$filter124YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_124_ou_2" value="{{$filter124YTD2['tOUTally']}}">
+            <!-- 14 combo -->
+            <input type="hidden" id="{{$event_id}}_14_ats" value="{{$filter14YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_14_ou" value="{{$filter14YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_14_ats_2" value="{{$filter14YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_14_ou_2" value="{{$filter14YTD2['tOUTally']}}">
+            <!-- 32 combo -->
+            <input type="hidden" id="{{$event_id}}_23_ats" value="{{$filter23YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_23_ou" value="{{$filter23YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_23_ats_2" value="{{$filter23YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_23_ou_2" value="{{$filter23YTD2['tOUTally']}}">
+            <!-- 34 combo -->
+            <input type="hidden" id="{{$event_id}}_34_ats" value="{{$filter34YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_34_ou" value="{{$filter34YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_34_ats_2" value="{{$filter34YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_34_ou_2" value="{{$filter34YTD2['tOUTally']}}">
+            <!-- 342 combo -->
+            <input type="hidden" id="{{$event_id}}_234_ats" value="{{$filter234YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_234_ou" value="{{$filter234YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_234_ats_2" value="{{$filter234YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_234_ou_2" value="{{$filter234YTD2['tOUTally']}}">
+             <!-- 3142 combo -->
+             <input type="hidden" id="{{$event_id}}_1234_ats" value="{{$filter1234YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_1234_ou" value="{{$filter1234YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_1234_ats_2" value="{{$filter1234YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_1234_ou_2" value="{{$filter1234YTD2['tOUTally']}}">
+            <!-- 314 combo -->
+            <input type="hidden" id="{{$event_id}}_134_ats" value="{{$filter134YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_134_ou" value="{{$filter134YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_134_ats_2" value="{{$filter134YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_134_ou_2" value="{{$filter134YTD2['tOUTally']}}">
+            <!-- 31 combo -->
+            <input type="hidden" id="{{$event_id}}_13_ats" value="{{$filter13YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_13_ou" value="{{$filter13YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_13_ats_2" value="{{$filter13YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_13_ou_2" value="{{$filter13YTD2['tOUTally']}}">
+            <!-- 12 comnbo -->
+            <input type="hidden" id="{{$event_id}}_12_ats" value="{{$filter12YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_12_ou" value="{{$filter12YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_12_ats_2" value="{{$filter12YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_12_ou_2" value="{{$filter12YTD2['tOUTally']}}">
+            <!-- 123 -->
+            <input type="hidden" id="{{$event_id}}_123_ats" value="{{$filter123YTD['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_123_ou" value="{{$filter123YTD['tOUTally']}}">
+            <input type="hidden" id="{{$event_id}}_123_ats_2" value="{{$filter123YTD2['tATSTally']}}">
+            <input type="hidden" id="{{$event_id}}_123_ou_2" value="{{$filter123YTD2['tOUTally']}}">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
                     <div class="d-flex">
-                        <!-- <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="customCheck1">
-                            <label class="custom-control-label" for="customCheck1"></label>
-                        </div> -->
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">  
                             <!-- <div class="d-flex justify-content-between"> -->
                             <!-- <span class="d-block">
                                     <div class="custom-control custom-checkbox" style="padding-left:0px !important">
@@ -610,13 +666,13 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                 </div> -->
                             <!-- </div> -->
 
-                            <!-- Filter 1 YTD -->
+                            <!-- Filter 3,1 YTD  1 -->
                             <div class="d-flex justify-content-between align-items-start YTD">
                             <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter1YTD['tAppliedFilter']}}</b>
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_3">
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_3"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -624,26 +680,32 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                    
                                 </div>
                                 <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter1YTD2['tAppliedFilter']}}</b>
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_1">
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_1"></label>
                                 </div>
                             </span>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter1YTD['tATSTally']}} </span>
-                                    <span class="d-block">{{$filter1YTD['tOUTally']}} </span>
+                            <div id="ytd" class="">
+                                    <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3YTD['tATSTally']}} </span>
+
+                                    <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3YTD['tOUTally']}} </span>
+                                </div>
+                                <div id="series" class="series">
+                                    <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
+
+                                    <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3SERIES['tOUTally']}} </span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div class="">
-                                    <span class="d-block">{{$filter1YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1YTD2['tOUTally']}} </span>
+                                    <span id="ats_{{$event_id}}_1" class="d-block">{{$filter1YTD['tATSTally']}}</span>
+                                    <span id="ou_{{$event_id}}_1"  class="d-block">{{$filter1YTD['tOUTally']}} </span>
                                 </div>
                             </div>
                             
@@ -651,59 +713,16 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                     </div>
                 </div>
 
-                <!-- FILTER 1 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 four-boxes SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter1SERIES['tAppliedFilter']}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter1SERIES2['tAppliedFilter']}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter1SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter1SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FILTER 2 YTD -->
+                <!-- FILTER 2 YTD 2 -->
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
                     <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">
+                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">  
                         <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter2YTD['tAppliedFilter']}}</b>
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD2['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_5">
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot2}}_5"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -711,67 +730,26 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
-                                        <b style="padding-left: 7px;">{{$filter2YTD2['tAppliedFilter']}}</b>
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD2['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_7" >
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot2}}_7"></label>
                                 </div>
                             </span>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
                             <div class="">
-                                    <span class="d-block">{{$filter2YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter2YTD['tOUTally']}}</span>
+                                    <span id="ats_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tATSTally']}}</span>
+                                    <span id="ou_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div class="">
-                                <span class="d-block">{{$filter2YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter2YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- FILTER 2 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter2SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">         
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter2SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter2SERIES['tATSTally']}}</span>
-                            <span class="d-block">{{$filter2SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter2SERIES2['tATSTally']}}</span>
-                                 <span class="d-block">{{$filter2SERIES2['tOUTally']}}</span>
+                                <span id="ats_{{$event_id}}_7" class="d-block">{{$filter3YTD2['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_7"  class="d-block">{{$filter3YTD2['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
@@ -779,16 +757,16 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                 </div>
 
 
-                <!-- FILTER 12 YTD -->
+                <!-- FILTER 12 YTD 3 -->
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter12YTD['tAppliedFilter']))}}</b>
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_4">
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_4"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -796,85 +774,43 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                  
                                 </div>
                                 <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter12YTD2['tAppliedFilter']))}}</b>
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_2" >
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_2"></label>
                                 </div>
                             </span>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
                             <div class="">
-                            <span class="d-block">{{$filter12YTD['tATSTally']}}</span>
-                            <span class="d-block">{{$filter12YTD['tOUTally']}}</span>
+                            <span id="ats_{{$event_id}}_4" class="d-block">{{$filter4YTD['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_4"  class="d-block">{{$filter4YTD['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div class="">
-                                <span class="d-block">{{$filter12YTD2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter12YTD2['tOUTally']}}</span>
+                                <span id="ats_{{$event_id}}_2" class="d-block">{{$filter2YTD['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_2"  class="d-block">{{$filter2YTD['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                 <!-- FILTER 12 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter12SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                   
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter12SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
 
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter12SERIES['tATSTally']}}</span>
-                            <span class="d-block">{{$filter12SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter12SERIES2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter12SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                    <!-- FILTER 13 YTD -->
+                    <!-- FILTER 13 YTD 4 -->
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
                             <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter13YTD['tAppliedFilter']))}}</b>
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD2['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_6" >
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_6"></label>
                                 </div>
                             </span>
                                 <div class="">
@@ -882,864 +818,36 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
                                 <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter13YTD2['tAppliedFilter']))}}</b>
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD2['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
+                                    <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_8">
+                                    <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_8"></label>
                                 </div>
                             </span>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
                             <div class="">
-                            <span class="d-block">{{$filter13YTD['tATSTally']}}</span>
-                            <span class="d-block">{{$filter134YTD['tOUTally']}}</span>
+                            <span id="ats_{{$event_id}}_6" class="d-block">{{$filter1YTD2['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_6"  class="d-block">{{$filter1YTD2['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div class="">
-                            <span class="d-block">{{$filter13YTD2['tATSTally']}}</span>
-                            <span class="d-block">{{$filter13YTD2['tOUTally']}}</span>
+                            <span id="ats_{{$event_id}}_8" class="d-block">{{$filter4YTD2['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_8"  class="d-block">{{$filter4YTD2['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+               
 
-                 <!-- FILTER 13 SERIES -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter13SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter13SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter13SERIES['tATSTally']}}</span>
-                            <span class="d-block">{{$filter13SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                            <span class="d-block">{{$filter13SERIES2['tATSTally']}}</span>
-                            <span class="d-block">{{$filter13SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FILTER 14 YTD -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter14YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                   
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter14YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter14YTD['tATSTally']}}</span>
-                            <span class="d-block">{{$filter14YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter14YTD2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter14YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-  <!-- FILTER 14 SERIES -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter14SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter14SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter14SERIES['tATSTally']}}</span>
-                            <span class="d-block">{{$filter14SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter14SERIES2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter14SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 23 YTD -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter23YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter23YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter23YTD['tATSTally']}}</span>
-                            <span class="d-block">{{$filter23YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter23YTD2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter23YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 23 SERIES -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter23SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter23SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter23SERIES['tATSTally']}}</span>
-                            <span class="d-block">{{$filter23SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                <span class="d-block">{{$filter23SERIES2['tATSTally']}}</span>
-                                <span class="d-block">{{$filter23SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-<!-- FILTER 24 YTD -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter24YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                 
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter24YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                            <span class="d-block">{{$filter24YTD['tATSTally']}}</span>
-                            <span class="d-block">{{$filter24YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter24YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter24YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 24 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter24SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                  
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter24SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter24SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter24SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter24SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter24SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 34 YTD -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter34YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter34YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter34YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter34YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter34YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter34YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 34 SERIES -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter34SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter34SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter34SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter34SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter34SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter34SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-             <!-- FILTER 3 YTD -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter3YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                  
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter3YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter3YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter3YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter3YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter3YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FILTER 3 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter3SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                  
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter3SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter3SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter3SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter3SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter3SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FILTER 123 YTD -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter123YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter123YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter123YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter123YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter123YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter123YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 123 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter123SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                              
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter123SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter123SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter123SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter123SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter123SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            <!-- FILTER 134 YTD -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter134YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                  
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter134YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter134YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter134YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter134YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter134YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-              <!-- FILTER 134 SERIES -->
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter134SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                   
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter134SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter134SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter134SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter134SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter134SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FILTER 4 YTD -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter4YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                              
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter4YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter4YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter4YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter4YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter4YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                 <!-- FILTER 4 SERIES --> 
-
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter4SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                               
-                                    <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter4SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter4SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter4SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter4SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter4SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- FILTER 1234 YTD -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter1234YTD['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter1234YTD2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter1234YTD['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1234YTD['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter1234YTD2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1234YTD2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-            <!-- FILTER 1234 SERIES -->
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 SERIES">
-                    <div class="d-flex">
-                        <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
-                            <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter1234SERIES['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                                <div class="">
-                                <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
-                                   
-                                </div>
-                                <span class="d-block">
-                                        <b style="padding-left: 7px;">{{ (str_replace('|', "\n", $filter1234SERIES2['tAppliedFilter']))}}</b>
-                                    <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="customCheck1">
-                                    <label class="custom-control-label" for="customCheck1"></label>
-                                </div>
-                            </span>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
-                                    <span class="d-block">{{$filter1234SERIES['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1234SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block"><strong>ATS</strong></span>
-                                    <span class="d-block"><strong>OU</strong></span>
-                                </div>
-                                <div class="">
-                                    <span class="d-block">{{$filter1234SERIES2['tATSTally']}}</span>
-                                    <span class="d-block">{{$filter1234SERIES2['tOUTally']}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+ 
 
                 
-
-
             </div>
             <!-- FILTER 12 YTD -->
 
@@ -1747,11 +855,11 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
 
             <div class="d-flex justify-content-center mb-3">
                 <div class="d-flex">
-                    <button class="btn card">Apply Filters</button>
-                    <button class="btn card border-red">YTD</button>
+                    <button class="btn card" onclick="getAllCheckedCheckboxIds()">Apply Filters</button>
+                    <button id="ytdbtn" class="btn card border-red">YTD</button>
                     <!-- <button class="btn card">1st H</button> -->
-                    <button class="btn card">Series</button>
-                    <button class="btn card">Clear</button>
+                    <button id="seriesbtn" data-eventid="{{$event_id}}" class="btn card" onclick="toggleDiv()">Series</button>
+                    <button class="btn card" onclick="clearAllCheckedCheckboxIds()">Clear</button>
                 </div>
             </div>
 
@@ -2135,7 +1243,547 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
 </div>
 
 </div>
+<script>
+     function toggleDiv() {
+        var ytdbutton = document.getElementById('ytdbtn');
+        var seriesbutton = document.getElementById('seriesbtn');
+        var id = seriesbutton.getAttribute('data-eventid');
+     
+        var div = document.getElementById("series");
+        var div2 = document.getElementById("ytd");
+        if (!div) {
+            console.error("Div with ID 'myDiv' not found!");
+            return;
+        }
+        if (div.style.display === "none") {
+            div.style.display = "block"; // Show the div
+            div2.style.display = "none"
+            var ytdbutton = document.getElementById('ytdbtn');
+            var seriesbutton = document.getElementById('seriesbtn');
+// // Remove the oldClass
+ytdbutton.classList.remove('border-red');
 
+// // Add the newClass
+seriesbutton.classList.add('border-red');
+        } else {
+            div.style.display = "none"; 
+            div2.style.display = "block"// Hide the div
+            var ytdbutton = document.getElementById('ytdbtn');
+            var seriesbutton = document.getElementById('seriesbtn');
+// // Remove the oldClass
+ytdbutton.classList.add('border-red');
+
+// // Add the newClass
+seriesbutton.classList.remove('border-red');
+        }
+    }
+    function clearAllCheckedCheckboxIds() {
+        var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+checkboxes.forEach(function(checkbox) {
+    checkbox.checked = false;
+});
+    }
+    function getAllCheckedCheckboxIds() {
+    var checkedIds = [];
+    var modified =[];
+// Array to store IDs of checked checkboxes
+   
+    // Select all checkbox elements
+    var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    
+    // Iterate through each checkbox
+    checkboxes.forEach(function(checkbox) {
+        // Check if the checkbox is checked
+        if (checkbox.checked) {
+            // If checked, add its ID to the checkedIds array
+            checkedIds.push(checkbox.id);
+        }
+    });
+    
+    console.log(checkedIds);
+    var event_id = checkedIds.map(function(element) {
+        // Modify each element by selecting the last character
+        return element.slice(0, -5);; // Selecting the last character
+    });
+    console.log(event_id[0]);
+    modified = checkedIds.map(function(element) {
+        // Modify each element by selecting the last character
+        return element[element.length - 1]; // Selecting the last character
+    });
+    // Return array of IDs of checked checkboxes
+  
+    var combi = modified.join("");
+    // alert(combi);
+    switch (combi) {
+  case "31":
+  case "57":
+    //1
+        var inputAts1 = document.getElementById(event_id[0] + "_13_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_13_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+    //3
+        var inputAts3 = document.getElementById(event_id[0] + "_13_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_13_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_13_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_13_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_13_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_13_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    break;
+  case "314":
+  case "587":
+   //1
+        var inputAts1 = document.getElementById(event_id[0] + "_134_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+    //3
+        var inputAts3 = document.getElementById(event_id[0] + "_134_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_134_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_134_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_134_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_134_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_134_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //8
+         var inputAts8 = document.getElementById(event_id[0] + "_134_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_134_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    break;
+  case "3142":
+  case "5768":
+    //1
+       var inputAts1 = document.getElementById(event_id[0] + "_1234_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_1234_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+    //2
+       var inputAts2 = document.getElementById(event_id[0] + "_1234_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_1234_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+    //3
+        var inputAts3 = document.getElementById(event_id[0] + "_1234_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_1234_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_1234_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_1234_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_1234_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_1234_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_1234_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_134_ou").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //8
+         var inputAts8 = document.getElementById(event_id[0] + "_1234_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_134_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    break;
+    case "342":
+    case "768":
+// alert("hjhjgj");
+    //2
+       var inputAts2 = document.getElementById(event_id[0] + "_234_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_234_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+    //3
+        var inputAts3 = document.getElementById(event_id[0] + "_234_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_234_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_234_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_234_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_234_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_234_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_234_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_234_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //8
+        var inputAts8 = document.getElementById(event_id[0] + "_234_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_234_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    
+    break;
+
+    case "34":
+    case "56":
+     ///3
+     var inputAts3 = document.getElementById(event_id[0] + "_34_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_34_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_34_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_34_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_34_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_34_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    break;
+
+    case "32":
+    case "58":  
+      //2
+      var inputAts2 = document.getElementById(event_id[0] + "_23_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_23_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+    //3
+        var inputAts3 = document.getElementById(event_id[0] + "_23_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_23_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_23_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_23_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //8
+    var inputAts8 = document.getElementById(event_id[0] + "_23_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_23_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    break;
+
+    case "14":
+    case "76":
+        
+       ///1
+       var inputAts1 = document.getElementById(event_id[0] + "_14_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_14_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_14_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_14_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_14_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_14_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_14_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_14_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    break;
+
+    case "142":
+    case "768":
+     ///1
+     var inputAts1 = document.getElementById(event_id[0] + "_124_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_124_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+    //4
+        var inputAts4 = document.getElementById(event_id[0] + "_124_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_124_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+
+    //2
+         var inputAts2 = document.getElementById(event_id[0] + "_124_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_124_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_124_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_124_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_124_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_124_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //8
+        var inputAts8 = document.getElementById(event_id[0] + "_124_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_124_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    break;
+
+    case "12":
+    case "56":
+        //1
+        var inputAts1 = document.getElementById(event_id[0] + "_12_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_12_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+        //2
+        var inputAts2 = document.getElementById(event_id[0] + "_12_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_12_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2 + '</strong>';
+        //5
+        var inputAts5 = document.getElementById(event_id[0] + "_12_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_12_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
+          //6
+          var inputAts6 = document.getElementById(event_id[0] + "_12_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_12_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
+        ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+    break;
+
+    case "42":
+    case "68":
+    //4
+    var inputAts4 = document.getElementById(event_id[0] + "_24_ats").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_24_ou").value;
+        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
+        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
+        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
+        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
+
+    //2
+         var inputAts2 = document.getElementById(event_id[0] + "_24_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_24_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+        //8
+        var inputAts8 = document.getElementById(event_id[0] + "_24_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_24_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML ='<strong>' + inputAts8 + '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8 + '</strong>';
+          //6
+          var inputAts6 = document.getElementById(event_id[0] + "_24_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_24_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
+        ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+    break;
+    case "312":
+    case "576":
+      //1
+    var inputAts1 = document.getElementById(event_id[0] + "_123_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_123_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+
+    //2
+         var inputAts2 = document.getElementById(event_id[0] + "_123_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_123_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+    //3
+         var inputAts3 = document.getElementById(event_id[0] + "_123_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_123_ou").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
+    //6
+        var inputAts6 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
+        ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
+        ou7.innerHTML = '<strong>' +  inputOu7+ '</strong>';
+    break;
+  default:
+    console.log("Unknown fruit.");
+}
+ 
+}
+// console.log(modified);
+// function handleCheckboxClick(checkbox) {
+//     // Get the ID of the clicked checkbox
+//     var checkboxId = checkbox.id;
+    
+//     // Perform actions based on the checkbox ID or other attributes
+//     console.log("Checkbox clicked: " + checkboxId);
+//     var hiddenValue = document.getElementById("hid_" + checkboxId).value;
+//     // Example: You can also check if the checkbox is checked or not
+//     if (checkbox.checked) {
+//         console.log("Checkbox is checked.");
+        
+//         var mySpan = document.getElementById("span_"+checkboxId); 
+//         // console.log("Span element:", mySpan);// Assuming the span ID is derived from the checkbox ID
+
+// // Populate the span with text using innerText property
+
+// mySpan.innerHTML = "<b>New Value</b>";
+//     } else {
+//         var mySpan = document.getElementById("span_"+checkboxId); 
+//         mySpan.innerHTML = hiddenValue;
+//         console.log("Checkbox is unchecked.");
+//     }
+// }
+</script>
 <script>
   
 	function isMobileDevice() {
