@@ -1526,7 +1526,7 @@ checkboxes.forEach(function(checkbox) {
 
     break;
   case "314":
-  case "587":
+  case "578":
    //1
         alert
         var inputAts1 = document.getElementById(event_id[0] + "_134_ats").value;
@@ -1824,7 +1824,7 @@ checkboxes.forEach(function(checkbox) {
     break;
 
     case "34":
-    case "56":
+    case "78":
      ///3
      var inputAts3 = document.getElementById(event_id[0] + "_34_ats").value;
         var inputOu3 = document.getElementById(event_id[0] + "_34_ou").value;
@@ -1839,20 +1839,20 @@ checkboxes.forEach(function(checkbox) {
         var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
         ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
         ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_34_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_34_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //6
-        var inputAts6 = document.getElementById(event_id[0] + "_34_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_34_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_34_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //8
+        var inputAts8 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_34_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
     //SERIES
     ///3
     var inputAts3s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
@@ -1868,24 +1868,24 @@ checkboxes.forEach(function(checkbox) {
         var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
         ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
         ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
-        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
-        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //6
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //8
         var inputAts6s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
         var inputOu6s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
         ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
         ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
     break;
 
     case "32":
-    case "58":  
+    case "76":  
       //2
       var inputAts2 = document.getElementById(event_id[0] + "_23_ats").value;
         var inputOu2 = document.getElementById(event_id[0] + "_23_ou").value;
@@ -1900,20 +1900,20 @@ checkboxes.forEach(function(checkbox) {
         var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_23_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_23_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //8
-    var inputAts8 = document.getElementById(event_id[0] + "_23_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_23_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    //7
+        var inputAts7 = document.getElementById(event_id[0] + "_23_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_23_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //6
+    var inputAts6 = document.getElementById(event_id[0] + "_23_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_23_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
 
     //SERIES
      //2
@@ -1930,24 +1930,24 @@ checkboxes.forEach(function(checkbox) {
         var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
-        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
-        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //8
-    var inputAts8s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';    
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //6
+    var inputAts6s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';    
     break;
 
     case "14":
-    case "76":
+    case "58":
         
        ///1
        var inputAts1 = document.getElementById(event_id[0] + "_14_ats").value;
@@ -1963,25 +1963,25 @@ checkboxes.forEach(function(checkbox) {
         var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
         ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
         ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_14_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_14_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //6
-        var inputAts6 = document.getElementById(event_id[0] + "_14_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_14_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //5
+        var inputAts5 = document.getElementById(event_id[0] + "_14_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_14_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //8
+        var inputAts8 = document.getElementById(event_id[0] + "_14_ats_2").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_14_ou_2").value;
+        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
+        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
 //SERIES
  ///1
  var inputAts1s = document.getElementById("s_"+event_id[0] + "_14_ats").value;
-        var inputOu1s = document.getElementById("s+"+event_id[0] + "_14_ou").value;
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_14_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
         var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
         ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
         ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
@@ -1992,20 +1992,20 @@ checkboxes.forEach(function(checkbox) {
         var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
         ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
         ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
-        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
-        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //8
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
         
     break;
 
