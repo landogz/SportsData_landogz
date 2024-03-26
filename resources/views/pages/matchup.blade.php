@@ -590,62 +590,117 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
             </div>
 
             <div class="row justify-content-center mx-0">
-            <input type="hidden" id="data_{{$event_id}}" value="{{$event_id}}">
+            <input type="hidden" id="event_id" value="{{$event_id}}">
             <!-- 24 combo -->
             <input type="hidden" id="{{$event_id}}_24_ats" value="{{$filter24YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_24_ou" value="{{$filter24YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_24_ats_2" value="{{$filter24YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_24_ou_2" value="{{$filter24YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_24_ats" value="{{$filter24SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_24_ou" value="{{$filter24SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_24_ats_2" value="{{$filter24SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_24_ou_2" value="{{$filter24SERIES2['tOUTally']}}">
             <!-- 142 combo -->
             <input type="hidden" id="{{$event_id}}_124_ats" value="{{$filter124YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_124_ou" value="{{$filter124YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_124_ats_2" value="{{$filter124YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_124_ou_2" value="{{$filter124YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_124_ats" value="{{$filter124SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_124_ou" value="{{$filter124SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_124_ats_2" value="{{$filter124SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_124_ou_2" value="{{$filter124SERIES2['tOUTally']}}">
             <!-- 14 combo -->
             <input type="hidden" id="{{$event_id}}_14_ats" value="{{$filter14YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_14_ou" value="{{$filter14YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_14_ats_2" value="{{$filter14YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_14_ou_2" value="{{$filter14YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_14_ats" value="{{$filter14SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_14_ou" value="{{$filter14SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_14_ats_2" value="{{$filter14SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_14_ou_2" value="{{$filter14SERIES2['tOUTally']}}">
             <!-- 32 combo -->
             <input type="hidden" id="{{$event_id}}_23_ats" value="{{$filter23YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_23_ou" value="{{$filter23YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_23_ats_2" value="{{$filter23YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_23_ou_2" value="{{$filter23YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_23_ats" value="{{$filter23SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_23_ou" value="{{$filter23SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_23_ats_2" value="{{$filter23SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_23_ou_2" value="{{$filter23SERIES2['tOUTally']}}">
             <!-- 34 combo -->
             <input type="hidden" id="{{$event_id}}_34_ats" value="{{$filter34YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_34_ou" value="{{$filter34YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_34_ats_2" value="{{$filter34YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_34_ou_2" value="{{$filter34YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_34_ats" value="{{$filter34SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_34_ou" value="{{$filter34SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_34_ats_2" value="{{$filter34SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_34_ou_2" value="{{$filter34SERIES2['tOUTally']}}">
             <!-- 342 combo -->
             <input type="hidden" id="{{$event_id}}_234_ats" value="{{$filter234YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_234_ou" value="{{$filter234YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_234_ats_2" value="{{$filter234YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_234_ou_2" value="{{$filter234YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_234_ats" value="{{$filter234SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_234_ou" value="{{$filter234SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_234_ats_2" value="{{$filter234SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_234_ou_2" value="{{$filter234SERIES2['tOUTally']}}">
              <!-- 3142 combo -->
              <input type="hidden" id="{{$event_id}}_1234_ats" value="{{$filter1234YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_1234_ou" value="{{$filter1234YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_1234_ats_2" value="{{$filter1234YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_1234_ou_2" value="{{$filter1234YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_1234_ats" value="{{$filter1234SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_1234_ou" value="{{$filter1234SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_1234_ats_2" value="{{$filter1234SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_1234_ou_2" value="{{$filter1234SERIES2['tOUTally']}}">
             <!-- 314 combo -->
             <input type="hidden" id="{{$event_id}}_134_ats" value="{{$filter134YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_134_ou" value="{{$filter134YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_134_ats_2" value="{{$filter134YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_134_ou_2" value="{{$filter134YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_134_ats" value="{{$filter134SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_134_ou" value="{{$filter134SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_134_ats_2" value="{{$filter134SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_134_ou_2" value="{{$filter134SERIES2['tOUTally']}}">
             <!-- 31 combo -->
             <input type="hidden" id="{{$event_id}}_13_ats" value="{{$filter13YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_13_ou" value="{{$filter13YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_13_ats_2" value="{{$filter13YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_13_ou_2" value="{{$filter13YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_13_ats" value="{{$filter13SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_13_ou" value="{{$filter13SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_13_ats_2" value="{{$filter13SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_13_ou_2" value="{{$filter13SERIES2['tOUTally']}}">
             <!-- 12 comnbo -->
             <input type="hidden" id="{{$event_id}}_12_ats" value="{{$filter12YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_12_ou" value="{{$filter12YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_12_ats_2" value="{{$filter12YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_12_ou_2" value="{{$filter12YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_12_ou" value="{{$filter12SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_12_ats" value="{{$filter12SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_12_ats_2" value="{{$filter12SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_12_ou_2" value="{{$filter12SERIES2['tOUTally']}}">
             <!-- 123 -->
             <input type="hidden" id="{{$event_id}}_123_ats" value="{{$filter123YTD['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_123_ou" value="{{$filter123YTD['tOUTally']}}">
             <input type="hidden" id="{{$event_id}}_123_ats_2" value="{{$filter123YTD2['tATSTally']}}">
             <input type="hidden" id="{{$event_id}}_123_ou_2" value="{{$filter123YTD2['tOUTally']}}">
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_123_ats" value="{{$filter123SERIES['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_123_ou" value="{{$filter123SERIES['tOUTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_123_ats_2" value="{{$filter123SERIES2['tATSTally']}}">
+            <input type="hidden" id="s_{{$event_id}}_123_ou_2" value="{{$filter123SERIES2['tOUTally']}}">
             <div class="col-12 col-sm-12 col-md-6 col-lg-6 my-2 px-md-1 YTD">
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">  
@@ -689,23 +744,27 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div id="ytd" class="">
+                            <div id="YTD_{{$event_id}}" class="YTD">
                                     <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3YTD['tATSTally']}} </span>
 
                                     <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3YTD['tOUTally']}} </span>
                                 </div>
-                                <div id="series" class="series">
-                                    <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
+                                <div id="SERIES_{{$event_id}}" class="series">
+                                    <span id="ats_{{$event_id}}_3s"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
 
-                                    <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3SERIES['tOUTally']}} </span>
+                                    <span id="ou_{{$event_id}}_3s" class="d-block">{{$filter3SERIES['tOUTally']}} </span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div class="">
+                                <div id="YTD_{{$event_id}}_2">
                                     <span id="ats_{{$event_id}}_1" class="d-block">{{$filter1YTD['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_1"  class="d-block">{{$filter1YTD['tOUTally']}} </span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_2" class="series">
+                                    <span id="ats_{{$event_id}}_1s" class="d-block">{{$filter1SERIES['tATSTally']}}</span>
+                                    <span id="ou_{{$event_id}}_1s"  class="d-block">{{$filter1SERIES['tOUTally']}} </span>
                                 </div>
                             </div>
                             
@@ -739,17 +798,25 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
+                            <div id="YTD_{{$event_id}}_3">
                                     <span id="ats_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_3" class="series">
+                                    <span id="ats_{{$event_id}}_5s" class="d-block">{{$filter2SERIES2['tATSTally']}}</span>
+                                    <span id="ou_{{$event_id}}_5s" class="d-block">{{$filter2SERIES['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div class="">
+                                <div id="YTD_{{$event_id}}_4">
                                 <span id="ats_{{$event_id}}_7" class="d-block">{{$filter3YTD2['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_7"  class="d-block">{{$filter3YTD2['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_4" class="series">
+                                <span id="ats_{{$event_id}}_7s" class="d-block">{{$filter3SERIES2['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_7s"  class="d-block">{{$filter3SERIES2['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
@@ -783,17 +850,25 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
+                            <div id="YTD_{{$event_id}}_5">
                             <span id="ats_{{$event_id}}_4" class="d-block">{{$filter4YTD['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_4"  class="d-block">{{$filter4YTD['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_5" class="series">
+                            <span id="ats_{{$event_id}}_4s" class="d-block">{{$filter4SERIES['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_4s"  class="d-block">{{$filter4SERIES['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div class="">
+                                <div id="YTD_{{$event_id}}_6">
                                 <span id="ats_{{$event_id}}_2" class="d-block">{{$filter2YTD['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_2"  class="d-block">{{$filter2YTD['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_6" class="series">
+                                <span id="ats_{{$event_id}}_2s" class="d-block">{{$filter2SERIES['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_2s"  class="d-block">{{$filter2SERIES['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
@@ -827,17 +902,25 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div class="">
+                            <div id="YTD_{{$event_id}}_7" >
                             <span id="ats_{{$event_id}}_6" class="d-block">{{$filter1YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_6"  class="d-block">{{$filter1YTD2['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_7" class="series">
+                            <span id="ats_{{$event_id}}_6s" class="d-block">{{$filter1SERIES2['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_6s"  class="d-block">{{$filter1SERIES2['tOUTally']}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div class="">
+                                <div id="YTD_{{$event_id}}_8">
                             <span id="ats_{{$event_id}}_8" class="d-block">{{$filter4YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_8"  class="d-block">{{$filter4YTD2['tOUTally']}}</span>
+                                </div>
+                                <div id="SERIES_{{$event_id}}_8" class="series">
+                            <span id="ats_{{$event_id}}_8s" class="d-block">{{$filter4SERIES2['tATSTally']}}</span>
+                            <span id="ou_{{$event_id}}_8s"  class="d-block">{{$filter4SERIES2['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
@@ -856,9 +939,9 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
             <div class="d-flex justify-content-center mb-3">
                 <div class="d-flex">
                     <button class="btn card" onclick="getAllCheckedCheckboxIds()">Apply Filters</button>
-                    <button id="ytdbtn" class="btn card border-red">YTD</button>
+                    <button id="ytdbtn_{{$event_id}}" data-eventid="{{$event_id}}" class="btn card border-red" onclick="toggleDivYtd(this)">YTD</button>
                     <!-- <button class="btn card">1st H</button> -->
-                    <button id="seriesbtn" data-eventid="{{$event_id}}" class="btn card" onclick="toggleDiv()">Series</button>
+                    <button id="seriesbtn_{{$event_id}}" data-eventid="{{$event_id}}" class="btn card" onclick="toggleDivSeries(this)">Series</button>
                     <button class="btn card" onclick="clearAllCheckedCheckboxIds()">Clear</button>
                 </div>
             </div>
@@ -1244,38 +1327,101 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
 
 </div>
 <script>
-     function toggleDiv() {
-        var ytdbutton = document.getElementById('ytdbtn');
-        var seriesbutton = document.getElementById('seriesbtn');
-        var id = seriesbutton.getAttribute('data-eventid');
+     function toggleDivSeries(clickedButton) {
+        // alert("sdas");
+        var eventId = clickedButton.getAttribute("data-eventid");
+
+        var div1Q1 = document.getElementById("SERIES_"+ eventId);
+        var div1Q2 = document.getElementById("SERIES_"+ eventId +"_2");
+        var div1Q3 = document.getElementById("SERIES_"+ eventId +"_3");
+        var div1Q4 = document.getElementById("SERIES_"+ eventId +"_4");
+        var div1Q5 = document.getElementById("SERIES_"+ eventId +"_5");
+        var div1Q6 = document.getElementById("SERIES_"+ eventId +"_6");
+        var div1Q7 = document.getElementById("SERIES_"+ eventId +"_7");
+        var div1Q8 = document.getElementById("SERIES_"+ eventId +"_8");
+        
+        // alert(div);
+        var divY1 = document.getElementById("YTD_" + eventId);
+        var divY2 = document.getElementById("YTD_" + eventId+"_2");
+        var divY3 = document.getElementById("YTD_" + eventId+"_3");
+        var divY4 = document.getElementById("YTD_" + eventId+"_4");
+        var divY5 = document.getElementById("YTD_" + eventId+"_5");
+        var divY6 = document.getElementById("YTD_" + eventId+"_6");
+        var divY7 = document.getElementById("YTD_" + eventId+"_7");
+        var divY8 = document.getElementById("YTD_" + eventId+"_8");
+        seriesbutton =  document.getElementById("seriesbtn_" + eventId );
+        ytdbutton = document.getElementById("ytdbtn_" + eventId);
+        ytdbutton.classList.remove('border-red');
+        seriesbutton.classList.add('border-red');
+        divY1.style.display = "none";
+        divY2.style.display = "none";
+        divY3.style.display = "none";
+        divY4.style.display = "none";
+        divY5.style.display = "none";
+        divY6.style.display = "none";
+        divY7.style.display = "none";
+        divY8.style.display = "none";
+        div1Q1.style.display = "block";
+        div1Q2.style.display = "block"; 
+        div1Q3.style.display = "block"; 
+        div1Q4.style.display = "block"; 
+        div1Q5.style.display = "block"; 
+        div1Q6.style.display = "block"; 
+        div1Q7.style.display = "block"; 
+        div1Q8.style.display = "block"; 
+    
+    
+        
+// // Remove the oldClass
+
+      
+        
+    }
+    function toggleDivYtd(clickedButton) {
      
-        var div = document.getElementById("series");
-        var div2 = document.getElementById("ytd");
-        if (!div) {
-            console.error("Div with ID 'myDiv' not found!");
-            return;
-        }
-        if (div.style.display === "none") {
-            div.style.display = "block"; // Show the div
-            div2.style.display = "none"
-            var ytdbutton = document.getElementById('ytdbtn');
-            var seriesbutton = document.getElementById('seriesbtn');
-// // Remove the oldClass
-ytdbutton.classList.remove('border-red');
+        // alert("sdas");
+        var eventId = clickedButton.getAttribute("data-eventid");
+        var div1Q1 = document.getElementById("SERIES_"+ eventId);
+        var div1Q2 = document.getElementById("SERIES_"+ eventId +"_2");
+        var div1Q3 = document.getElementById("SERIES_"+ eventId +"_3");
+        var div1Q4 = document.getElementById("SERIES_"+ eventId +"_4");
+        var div1Q5 = document.getElementById("SERIES_"+ eventId +"_5");
+        var div1Q6 = document.getElementById("SERIES_"+ eventId +"_6");
+        var div1Q7 = document.getElementById("SERIES_"+ eventId +"_7");
+        var div1Q8 = document.getElementById("SERIES_"+ eventId +"_8");
+        
+        // alert(div);
+        var divY1 = document.getElementById("YTD_" + eventId);
+        var divY2 = document.getElementById("YTD_" + eventId+"_2");
+        var divY3 = document.getElementById("YTD_" + eventId+"_3");
+        var divY4 = document.getElementById("YTD_" + eventId+"_4");
+        var divY5 = document.getElementById("YTD_" + eventId+"_5");
+        var divY6 = document.getElementById("YTD_" + eventId+"_6");
+        var divY7 = document.getElementById("YTD_" + eventId+"_7");
+        var divY8 = document.getElementById("YTD_" + eventId+"_8");
+        seriesbutton =  document.getElementById("seriesbtn_" + eventId );
+        ytdbutton = document.getElementById("ytdbtn_" + eventId);
+        ytdbutton.classList.add('border-red');
+        seriesbutton.classList.remove('border-red');
+        divY1.style.display = "block";
+        divY2.style.display = "block";
+        divY3.style.display = "block";
+        divY4.style.display = "block";
+        divY5.style.display = "block";
+        divY6.style.display = "block";
+        divY7.style.display = "block";
+        divY8.style.display = "block";
+        div1Q1.style.display = "none";
+        div1Q2.style.display = "none"; 
+        div1Q3.style.display = "none"; 
+        div1Q4.style.display = "none"; 
+        div1Q5.style.display = "none"; 
+        div1Q6.style.display = "none"; 
+        div1Q7.style.display = "none"; 
+        div1Q8.style.display = "none"; 
+    
 
-// // Add the newClass
-seriesbutton.classList.add('border-red');
-        } else {
-            div.style.display = "none"; 
-            div2.style.display = "block"// Hide the div
-            var ytdbutton = document.getElementById('ytdbtn');
-            var seriesbutton = document.getElementById('seriesbtn');
-// // Remove the oldClass
-ytdbutton.classList.add('border-red');
-
-// // Add the newClass
-seriesbutton.classList.remove('border-red');
-        }
+      
     }
     function clearAllCheckedCheckboxIds() {
         var checkboxes = document.querySelectorAll('input[type="checkbox"]');
@@ -1346,10 +1492,43 @@ checkboxes.forEach(function(checkbox) {
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+// SERIES
+//1
+
+        var inputAts1s = document.getElementById("s_"+ event_id[0] + "_13_ats").value;
+        var inputOu1s = document.getElementById("s_" + event_id[0] + "_13_ou").value;
+       
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s + '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+    //3
+        var inputAts3s = document.getElementById("s_"+ event_id[0] + "_13_ats").value;
+        var inputOu3s = document.getElementById("s_"+ event_id[0] + "_13_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_" + event_id[0] + "_13_ats_2").value;
+        var inputOu5s = document.getElementById("s_" + event_id[0] + "_13_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //7
+        var inputAts7s = document.getElementById("s_" + event_id[0] + "_13_ats_2").value;
+        var inputOu7s = document.getElementById("s_" + event_id[0] + "_13_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+
     break;
   case "314":
   case "587":
    //1
+        alert
         var inputAts1 = document.getElementById(event_id[0] + "_134_ats").value;
         var inputOu1 = document.getElementById(event_id[0] + "_134_ou").value;
         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
@@ -1391,6 +1570,50 @@ checkboxes.forEach(function(checkbox) {
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+
+    //1s
+    var inputAts1s = document.getElementById("s_" + event_id[0] + "_134_ats").value;
+        var inputOu1s = document.getElementById("s_" + event_id[0] + "_134_ou").value;
+        
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+    //3s
+        var inputAts3s = document.getElementById("s_"+event_id[0] + "_134_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //4s
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_134_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+    //5s
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_134_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_134_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //7s
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_134_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_134_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //8s
+         var inputAts8s = document.getElementById("s_"+event_id[0] + "_134_ats_2").value;
+        var inputOu8s = document.getElementById("s_" + event_id[0] + "_134_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
     break;
   case "3142":
   case "5768":
@@ -1450,6 +1673,64 @@ checkboxes.forEach(function(checkbox) {
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+
+    //SERIES
+     //1
+     var inputAts1s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+    //2
+       var inputAts2s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+    //3
+        var inputAts3s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //4
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_1234_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_1234_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_1234_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_1234_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_1234_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //8
+         var inputAts8s = document.getElementById("s_"+event_id[0] + "_1234_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+ event_id[0] + "_134_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
     break;
     case "342":
     case "768":
@@ -1497,6 +1778,49 @@ checkboxes.forEach(function(checkbox) {
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
     
+    //SERIES
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+    //3
+        var inputAts3s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //4
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_234_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_234_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_234_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+ event_id[0] + "_234_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+    //8
+        var inputAts8s = document.getElementById("s_" + event_id[0] + "_234_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+ event_id[0] + "_234_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
+
     break;
 
     case "34":
@@ -1529,6 +1853,35 @@ checkboxes.forEach(function(checkbox) {
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //SERIES
+    ///3
+    var inputAts3s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //4
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
     break;
 
     case "32":
@@ -1561,6 +1914,36 @@ checkboxes.forEach(function(checkbox) {
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+
+    //SERIES
+     //2
+     var inputAts2s = document.getElementById("s_"+event_id[0] + "_23_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_23_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+    //3
+        var inputAts3s = document.getElementById("s_"+event_id[0] + "_23_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_23_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //8
+    var inputAts8s = document.getElementById("s_"+event_id[0] + "_23_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_23_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';    
     break;
 
     case "14":
@@ -1594,6 +1977,36 @@ checkboxes.forEach(function(checkbox) {
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+//SERIES
+ ///1
+ var inputAts1s = document.getElementById("s_"+event_id[0] + "_14_ats").value;
+        var inputOu1s = document.getElementById("s+"+event_id[0] + "_14_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+    //4
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_14_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_14_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+        
     break;
 
     case "142":
@@ -1642,6 +2055,51 @@ checkboxes.forEach(function(checkbox) {
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    //SERIES
+    ///1
+    var inputAts1s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+    //4
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+
+    //2
+         var inputAts2s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+    //8
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
     break;
 
     case "12":
@@ -1674,6 +2132,36 @@ checkboxes.forEach(function(checkbox) {
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+
+    // SERIES
+    //1
+    var inputAts1s = document.getElementById("s_"+event_id[0] + "_12_ats").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_12_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+        //2
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_12_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_12_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' + inputAts2s + '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s + '</strong>';
+        //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_12_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_12_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
+          //6
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_12_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_12_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
+        ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
     break;
 
     case "42":
@@ -1707,6 +2195,36 @@ checkboxes.forEach(function(checkbox) {
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+
+    // SERIES
+    var inputAts4s = document.getElementById("s_"+event_id[0] + "_24_ats").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_24_ou").value;
+        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
+        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
+        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
+
+    //2
+         var inputAts2s = document.getElementById("s_"+event_id[0] + "_24_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_24_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+        //8
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_24_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_24_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML ='<strong>' + inputAts8s + '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s + '</strong>';
+          //6
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_24_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_24_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
+        ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
     break;
     case "312":
     case "576":
@@ -1753,6 +2271,50 @@ checkboxes.forEach(function(checkbox) {
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
         ou7.innerHTML = '<strong>' +  inputOu7+ '</strong>';
+    //SERIES
+     //1
+     var inputAts1s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+
+    //2
+         var inputAts2s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
+    //3
+         var inputAts3s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
+        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+    //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_123_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_123_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
+    //6
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_123_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_123_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
+        ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
+    //7
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_123_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_123_ou_2").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' + inputAts7s + '</strong>';
+        ou7s.innerHTML = '<strong>' +  inputOu7s+ '</strong>';
     break;
   default:
     console.log("Unknown fruit.");
