@@ -4,7 +4,6 @@
 @include('layouts.slider')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
-
 	<!-- upcoming match begin -->
 	<div class="upcoming-match" id="spotlight">
 	    <div class="container">

@@ -11,7 +11,7 @@
                                 <p>A Winning Experience Is The Result
                                     Of Effective Execution.  The Endeavor
                                     Starts With Exclusive SportsData.com
-                                    Insights … Every Edge Imaginable …!
+                                    Insights … Every Edge Imaginable!
                                 </p>
                                 <div class="banner-button">
                                     <ul>
