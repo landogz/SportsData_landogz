@@ -4,6 +4,7 @@
             display: none !important;
         }
     }
+ 
 </style>
 <div id="navbar" class="header-bottom">
 
