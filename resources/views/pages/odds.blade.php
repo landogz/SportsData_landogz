@@ -16,6 +16,9 @@
   .single-sport-box{
    width: 490px !important;
   }
+  .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
+    margin-left: 0px !important;
+}
 }
 /* 
 #odds-details {
