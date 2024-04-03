@@ -36,6 +36,8 @@ Route::get('/matchup', 'MatchupController@index');
 
 Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
+Route::get('/nbamins', 'NBAmins@index');
+
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 
