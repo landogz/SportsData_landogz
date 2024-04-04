@@ -1563,7 +1563,7 @@
               </span>
             </div>
             <div class="nba-container04">
-              <img alt="image" src="/img/nba.png" class="nba-image">
+              <img alt="image" src="/img/NBA.png" class="nba-image">
             </div>
             <div class="nba-container05">
               <span class="nba-text009">
