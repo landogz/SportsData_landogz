@@ -1553,32 +1553,28 @@
             <div class="nba-container03">
               <span class="nba-text">
                 <span>Yesterday W-L Tally</span>
-                <br />
-                <br />
+                <br>
+                <br>
                 <span>5-3</span>
-                <br />
-                <br />
+                <br>
+                <br>
                 <span>+170</span>
-                <br />
+                <br>
               </span>
             </div>
             <div class="nba-container04">
-              <img
-                alt="image"
-                src="/img/NBA.png"
-                class="nba-image"
-              />
+              <img alt="image" src="/img/nba.png" class="nba-image">
             </div>
             <div class="nba-container05">
               <span class="nba-text009">
                 <span>This Week W-L Tally</span>
-                <br />
-                <br />
+                <br>
+                <br>
                 <span>11-9</span>
-                <br />
-                <br />
+                <br>
+                <br>
                 <span>+110</span>
-                <br />
+                <br>
               </span>
             </div>
           </div>
@@ -1593,17 +1589,17 @@
               <div class="nba-container10">
                 <h1 class="nba-text020">
                   <span>One</span>
-                  <br />
+                  <br>
                   <span>Loss</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container11">
                 <h1 class="nba-text025">
                   <span>Two</span>
-                  <br />
+                  <br>
                   <span>Loss</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container12">
@@ -1618,17 +1614,17 @@
               <div class="nba-container15">
                 <h1 class="nba-text033">
                   <span>Avg</span>
-                  <br />
+                  <br>
                   <span>Line</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container16">
                 <h1 class="nba-text038">
                   <span>Avg</span>
-                  <br />
+                  <br>
                   <span>LDiff</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container17">
@@ -1637,11 +1633,7 @@
             </div>
             <div class="nba-container18">
               <div class="nba-container19">
-                <img
-                  alt="image"
-                  src="https://sportsdata.com/img/nbalogo/BOS.png"
-                  class="nba-image1"
-                />
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/BOS.png" class="nba-image1">
               </div>
               <div class="nba-container20">
                 <h1 class="nba-text044">6-1</h1>
@@ -1649,13 +1641,13 @@
               <div class="nba-container21">
                 <h1 class="nba-text045">
                   <span>6-1</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container22">
                 <h1 class="nba-text048">
                   <span>6-2</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container23">
@@ -1670,13 +1662,13 @@
               <div class="nba-container26">
                 <h1 class="nba-text054">
                   <span>-7.4</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container27">
                 <h1 class="nba-text057">
                   <span>10.8</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container28">
@@ -1685,150 +1677,424 @@
             </div>
             <div class="nba-container29">
               <div class="nba-container30">
-                <img
-                  alt="image"
-                  src="https://sportsdata.com/img/nbalogo/BOS.png"
-                  class="nba-image2"
-                />
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/ATL.png" class="nba-image2">
               </div>
               <div class="nba-container31">
-                <h1 class="nba-text061">6-1</h1>
+                <h1 class="nba-text061">5-1</h1>
               </div>
               <div class="nba-container32">
                 <h1 class="nba-text062">
-                  <span>6-1</span>
-                  <br />
+                  <span>5-1</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container33">
                 <h1 class="nba-text065">
                   <span>6-2</span>
-                  <br />
+                  <br>
                 </h1>
               </div>
               <div class="nba-container34">
                 <h1 class="nba-text068">ATS</h1>
               </div>
               <div class="nba-container35">
-                <h1 class="nba-text069">Road AFTER BB Road</h1>
+                <h1 class="nba-text069">Home AFTER BB Home</h1>
               </div>
               <div class="nba-container36">
-                <h1 class="nba-text070">-17.5</h1>
+                <h1 class="nba-text070">17.5</h1>
               </div>
               <div class="nba-container37">
                 <h1 class="nba-text071">
-                  <span>-7.4</span>
-                  <br />
+                  <span>-2.3</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container38">
                 <h1 class="nba-text074">
-                  <span>10.8</span>
-                  <br />
+                  <span>9</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container39">
-                <h1 class="nba-text077">6-4 | 60%</h1>
+                <h1 class="nba-text077">6-5 | 55%</h1>
               </div>
             </div>
             <div class="nba-container40">
               <div class="nba-container41">
-                <img
-                  alt="image"
-                  src="https://sportsdata.com/img/nbalogo/BOS.png"
-                  class="nba-image3"
-                />
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/MLW.png" class="nba-image3">
               </div>
               <div class="nba-container42">
-                <h1 class="nba-text078">6-1</h1>
+                <h1 class="nba-text078">4-0</h1>
               </div>
               <div class="nba-container43">
                 <h1 class="nba-text079">
-                  <span>6-1</span>
-                  <br />
+                  <span>4-1</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container44">
                 <h1 class="nba-text082">
-                  <span>6-2</span>
-                  <br />
+                  <span>11-2</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container45">
                 <h1 class="nba-text085">ATS</h1>
               </div>
               <div class="nba-container46">
-                <h1 class="nba-text086">Road AFTER BB Road</h1>
+                <h1 class="nba-text086">OFF Fav vs OFF Dog</h1>
               </div>
               <div class="nba-container47">
-                <h1 class="nba-text087">-17.5</h1>
+                <h1 class="nba-text087">-2</h1>
               </div>
               <div class="nba-container48">
                 <h1 class="nba-text088">
-                  <span>-7.4</span>
-                  <br />
+                  <span>-6.5</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container49">
                 <h1 class="nba-text091">
-                  <span>10.8</span>
-                  <br />
+                  <span>11.8</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container50">
-                <h1 class="nba-text094">6-4 | 60%</h1>
+                <h1 class="nba-text094">14-17 | 45%</h1>
               </div>
             </div>
             <div class="nba-container51">
               <div class="nba-container52">
-                <img
-                  alt="image"
-                  src="https://sportsdata.com/img/nbalogo/BOS.png"
-                  class="nba-image4"
-                />
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/DWA.png" class="nba-image4">
               </div>
               <div class="nba-container53">
-                <h1 class="nba-text095">6-1</h1>
+                <h1 class="nba-text095">4-0</h1>
               </div>
               <div class="nba-container54">
                 <h1 class="nba-text096">
-                  <span>6-1</span>
-                  <br />
+                  <span>7-1</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container55">
                 <h1 class="nba-text099">
-                  <span>6-2</span>
-                  <br />
+                  <span>11-2</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container56">
                 <h1 class="nba-text102">ATS</h1>
               </div>
               <div class="nba-container57">
-                <h1 class="nba-text103">Road AFTER BB Road</h1>
+                <h1 class="nba-text103">OFF SU Loss</h1>
               </div>
               <div class="nba-container58">
-                <h1 class="nba-text104">-17.5</h1>
+                <h1 class="nba-text104">2</h1>
               </div>
               <div class="nba-container59">
                 <h1 class="nba-text105">
-                  <span>-7.4</span>
-                  <br />
+                  <span>-4.3</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container60">
                 <h1 class="nba-text108">
-                  <span>10.8</span>
-                  <br />
+                  <span>16</span>
+                  <br>
                 </h1>
               </div>
               <div class="nba-container61">
-                <h1 class="nba-text111">6-4 | 60%</h1>
+                <h1 class="nba-text111">18-9 | 67%</h1>
               </div>
             </div>
           </div>
-          <div class="nba-container62">
+          <div class="nba-container06">
+            <div class="nba-container07">
+              <div class="nba-container08">
+                <h1 class="nba-text018">Team</h1>
+              </div>
+              <div class="nba-container09">
+                <h1 class="nba-text019">MRT</h1>
+              </div>
+              <div class="nba-container10">
+                <h1 class="nba-text020">
+                  <span>One</span>
+                  <br>
+                  <span>Loss</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container11">
+                <h1 class="nba-text025">
+                  <span>Two</span>
+                  <br>
+                  <span>Loss</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container12">
+                <h1 class="nba-text030">Type</h1>
+              </div>
+              <div class="nba-container13">
+                <h1 class="nba-text031">The Bad</h1>
+              </div>
+              <div class="nba-container14">
+                <h1 class="nba-text032">Line</h1>
+              </div>
+              <div class="nba-container15">
+                <h1 class="nba-text033">
+                  <span>Avg</span>
+                  <br>
+                  <span>Line</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container16">
+                <h1 class="nba-text038">
+                  <span>Avg</span>
+                  <br>
+                  <span>LDiff</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container17">
+                <h1 class="nba-text043">YTD</h1>
+              </div>
+            </div>
+            <div class="nba-container18">
+              <div class="nba-container19">
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/BOS.png" class="nba-image1">
+              </div>
+              <div class="nba-container20">
+                <h1 class="nba-text044">6-1</h1>
+              </div>
+              <div class="nba-container21">
+                <h1 class="nba-text045">
+                  <span>6-1</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container22">
+                <h1 class="nba-text048">
+                  <span>6-2</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container23">
+                <h1 class="nba-text051">ATS</h1>
+              </div>
+              <div class="nba-container24">
+                <h1 class="nba-text052">Road AFTER BB Road</h1>
+              </div>
+              <div class="nba-container25">
+                <h1 class="nba-text053">-17.5</h1>
+              </div>
+              <div class="nba-container26">
+                <h1 class="nba-text054">
+                  <span>-7.4</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container27">
+                <h1 class="nba-text057">
+                  <span>10.8</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container28">
+                <h1 class="nba-text060">6-4 | 60%</h1>
+              </div>
+            </div>
+            <div class="nba-container29">
+              <div class="nba-container30">
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/ATL.png" class="nba-image2">
+              </div>
+              <div class="nba-container31">
+                <h1 class="nba-text061">5-1</h1>
+              </div>
+              <div class="nba-container32">
+                <h1 class="nba-text062">
+                  <span>5-1</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container33">
+                <h1 class="nba-text065">
+                  <span>6-2</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container34">
+                <h1 class="nba-text068">ATS</h1>
+              </div>
+              <div class="nba-container35">
+                <h1 class="nba-text069">Home AFTER BB Home</h1>
+              </div>
+              <div class="nba-container36">
+                <h1 class="nba-text070">17.5</h1>
+              </div>
+              <div class="nba-container37">
+                <h1 class="nba-text071">
+                  <span>-2.3</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container38">
+                <h1 class="nba-text074">
+                  <span>9</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container39">
+                <h1 class="nba-text077">6-5 | 55%</h1>
+              </div>
+            </div>
+            <div class="nba-container40">
+              <div class="nba-container41">
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/MLW.png" class="nba-image3">
+              </div>
+              <div class="nba-container42">
+                <h1 class="nba-text078">4-0</h1>
+              </div>
+              <div class="nba-container43">
+                <h1 class="nba-text079">
+                  <span>4-1</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container44">
+                <h1 class="nba-text082">
+                  <span>11-2</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container45">
+                <h1 class="nba-text085">ATS</h1>
+              </div>
+              <div class="nba-container46">
+                <h1 class="nba-text086">OFF Fav vs OFF Dog</h1>
+              </div>
+              <div class="nba-container47">
+                <h1 class="nba-text087">-2</h1>
+              </div>
+              <div class="nba-container48">
+                <h1 class="nba-text088">
+                  <span>-6.5</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container49">
+                <h1 class="nba-text091">
+                  <span>11.8</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container50">
+                <h1 class="nba-text094">14-17 | 45%</h1>
+              </div>
+            </div>
+            
+          </div><div class="nba-container06">
+            <div class="nba-container07">
+              <div class="nba-container08">
+                <h1 class="nba-text018">Team</h1>
+              </div>
+              <div class="nba-container09">
+                <h1 class="nba-text019">MRT</h1>
+              </div>
+              <div class="nba-container10">
+                <h1 class="nba-text020">
+                  <span>One</span>
+                  <br>
+                  <span>Loss</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container11">
+                <h1 class="nba-text025">
+                  <span>Two</span>
+                  <br>
+                  <span>Loss</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container12">
+                <h1 class="nba-text030">Type</h1>
+              </div>
+              <div class="nba-container13">
+                <h1 class="nba-text031">The Ugly</h1>
+              </div>
+              <div class="nba-container14">
+                <h1 class="nba-text032">Line</h1>
+              </div>
+              <div class="nba-container15">
+                <h1 class="nba-text033">
+                  <span>Avg</span>
+                  <br>
+                  <span>Line</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container16">
+                <h1 class="nba-text038">
+                  <span>Avg</span>
+                  <br>
+                  <span>LDiff</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container17">
+                <h1 class="nba-text043">YTD</h1>
+              </div>
+            </div>
+            
+            <div class="nba-container29">
+              <div class="nba-container30">
+                <img alt="image" src="https://sportsdata.com/img/nbalogo/ATL.png" class="nba-image2">
+              </div>
+              <div class="nba-container31">
+                <h1 class="nba-text061">5-1</h1>
+              </div>
+              <div class="nba-container32">
+                <h1 class="nba-text062">
+                  <span>5-1</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container33">
+                <h1 class="nba-text065">
+                  <span>6-2</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container34">
+                <h1 class="nba-text068">ATS</h1>
+              </div>
+              <div class="nba-container35">
+                <h1 class="nba-text069">Home AFTER BB Home</h1>
+              </div>
+              <div class="nba-container36">
+                <h1 class="nba-text070">17.5</h1>
+              </div>
+              <div class="nba-container37">
+                <h1 class="nba-text071">
+                  <span>-2.3</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container38">
+                <h1 class="nba-text074">
+                  <span>9</span>
+                  <br>
+                </h1>
+              </div>
+              <div class="nba-container39">
+                <h1 class="nba-text077">6-5 | 55%</h1>
+              </div>
+            </div>
+            
+            
+          </div><div class="nba-container62">
             <div class="nba-container63">
               <span class="nba-text112">
                 SPORTSDATA.com * NBA The Good * The Bad * The Ugly
