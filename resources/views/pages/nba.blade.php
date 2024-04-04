@@ -40,7 +40,7 @@
             <div class="nba-container07">
               
               <div class="nba-container08">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div><div class="nba-container09">
                 <h1 class="nba-text019">MRT</h1>
               </div>
@@ -88,7 +88,7 @@
               <div class="nba-container17">
                 <h1 class="nba-text043">YTD</h1>
               </div><div class="nba-container08 dupimage">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div>
             </div>
             <div class="nba-container18">
@@ -149,7 +149,7 @@
             <div class="nba-container07">
               
               <div class="nba-container08">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div><div class="nba-container09">
                 <h1 class="nba-text019">MRT</h1>
               </div>
@@ -197,7 +197,7 @@
               <div class="nba-container17">
                 <h1 class="nba-text043">YTD</h1>
               </div><div class="nba-container08 dupimage">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div>
             </div>
             <div class="nba-container18">
@@ -256,7 +256,7 @@
             <div class="nba-container07">
               
               <div class="nba-container08">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div><div class="nba-container09">
                 <h1 class="nba-text019">MRT</h1>
               </div>
@@ -304,7 +304,7 @@
               <div class="nba-container17">
                 <h1 class="nba-text043">YTD</h1>
               </div><div class="nba-container08 dupimage">
-                <h1 class="nba-text018">Team</h1>
+                <h1 class="nba-text018"></h1>
               </div>
             </div>
             <div class="nba-container18">
