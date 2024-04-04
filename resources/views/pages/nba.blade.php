@@ -1565,7 +1565,7 @@
             <div class="nba-container04">
               <img
                 alt="image"
-                src="/img/nba.png"
+                src="/img/NBA.png"
                 class="nba-image"
               />
             </div>
