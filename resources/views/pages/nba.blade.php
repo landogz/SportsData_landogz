@@ -528,10 +528,6 @@
       <!-- the ugly -->
       
 
-
-      <div class="nba-container62"><div class="nba-container63"><span class="nba-text112">SPORTSDATA.com * NBA The Good * The Bad * The Ugly</span></div><div class="nba-container64"><span class="nba-text113">NBA Season YTD Tendencies * 2023</span></div></div>
-
-
       
    </div>
 </div>

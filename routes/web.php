@@ -37,7 +37,7 @@ Route::get('/matchup', 'MatchupController@index');
 
 Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
-Route::get('/nbamins', 'NBAmins@index');
+Route::get('/nba2mins', 'NBAmins@index');
 Route::get('/admin', 'AdminController@index');
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
