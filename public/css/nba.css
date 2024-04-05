@@ -1322,10 +1322,10 @@
     margin-bottom: 10px;
   }
   .nba-container10,.nba-container11,.nba-container15,.nba-container16,.nba-container21,.nba-container22,.nba-container26,.nba-container27{
-    display: none;
+/*    display: none;*/
   }
   .nba-container19,.nba-container20 ,.nba-container23,.nba-container25,.nba-container28,.nba-container08,.nba-container09,.nba-container12,.nba-container14,.nba-container17{
-    width: 11.66666666666667% !important
+    width: 6.8% !important
 }
 .image-left{
   margin-right: 15px;
