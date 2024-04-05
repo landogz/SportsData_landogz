@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class nbamins extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'category',
+        'mrt',
+        'one_loss',
+        'two_loss',
+        'type',
+        'the_category',
+        'line',
+        'avg_line',
+        'avg_ldiff',
+        'ytd'
+
+    ];
+}
+ 
