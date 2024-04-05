@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
+use App\Http\Controllers\AdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,7 +38,12 @@ Route::get('/matchup', 'MatchupController@index');
 Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
 Route::get('/nbamins', 'NBAmins@index');
-
+Route::get('/admin', 'AdminController@index');
+	Route::post('/store', [AdminController::class, 'store'])->name('store');
+	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
+	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
+	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
+	Route::post('/update', [AdminController::class, 'update'])->name('update');
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 

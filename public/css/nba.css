@@ -407,7 +407,7 @@
 .nba-text052 {
   color: rgb(4, 4, 4);
   width: 100%;
-  font-size: 22px;
+  font-size: 21px;
   margin-top: 10px;
   text-align: center;
   margin-bottom: 10px;
@@ -1266,7 +1266,7 @@
     height: 109px;
   }
   .nba-text {
-    font-size: 22px;
+        font-size: 16px;
   }
   .nba-image {
     width: 80%;
@@ -1277,7 +1277,7 @@
     justify-content: center;
   }
   .nba-text009 {
-    font-size: 22px;
+    font-size: 16px;
   }
   .nba-text060 {
     font-size: 18px;
@@ -1297,6 +1297,56 @@
   .nba-text113 {
     font-size: 16px;
   }
+
+  .nba-image1 {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+  .nba-container07 h1{
+        font-size: 12px;
+        font-weight: 900;
+  }
+    .nba-container18 h1,.nba-container62 span{
+        font-size: 12px;
+        font-weight: 900;
+  }
+  .nba-container21,.nba-container20,.nba-container22,.nba-container23,.nba-container24,.nba-container25,.nba-container26,.nba-container27,.nba-container28{
+    height: 20px;
+  }
+  .nba-container07{
+    margin-top: 10px;
+  }
+  .nba-container18{
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .nba-container10,.nba-container11,.nba-container15,.nba-container16,.nba-container21,.nba-container22,.nba-container26,.nba-container27{
+    display: none;
+  }
+  .nba-container19,.nba-container20 ,.nba-container23,.nba-container25,.nba-container28,.nba-container08,.nba-container09,.nba-container12,.nba-container14,.nba-container17{
+    width: 11.66666666666667% !important
+}
+.image-left{
+  margin-right: 15px;
+}
+.image-right{
+  margin-left: 15px;
+}
+.dupimage{
+  display: flex !important;
+}
+
+.nba-container24 {
+    width: 30%;
+}
+.nba-container13 {
+    width: 30%;
+}
+.nba-container01 {
+    border-width: 0px;
+}
+
 }
 @media(max-width: 767px) {
   .nba-text {
@@ -1428,6 +1478,10 @@
 .dupimage{
   display: flex !important;
 }
+   .nba-container18 h1,.nba-container62 span{
+        font-size: 9px;
+        font-weight: 900;
+  }
   .nba-text044 {
     font-size: 12px;
   }
