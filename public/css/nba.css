@@ -43,7 +43,7 @@
   padding: 20px;
   align-items: flex-start;
   border-color: var(--dl-color-gray-black);
-  border-width: 2px;
+  border-width: 0px;
   border-radius: 30px;
   flex-direction: column;
 }
@@ -118,6 +118,7 @@
   display: flex;
   align-self: center;
   margin-top: 30px;
+  margin-bottom: 30px;
   align-items: center;
   border-color: var(--dl-color-gray-black);
   border-width: 2px;
@@ -273,10 +274,10 @@
   height: 70px;
   display: flex;
   align-self: center;
-  margin-top: 20px;
+  margin-top: 30px;
   align-items: center;
   border-radius: 0px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
   justify-content: center;
 }
 .nba-container19 {
@@ -298,10 +299,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -322,10 +323,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -346,10 +347,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -370,10 +371,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -394,10 +395,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -418,10 +419,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -442,10 +443,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -466,10 +467,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -490,10 +491,10 @@
   height: 60px;
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  padding-top: 30px;
   border-color: #ff4400;
   border-width: 1px;
-  padding-bottom: 20px;
+  padding-bottom: 30px;
   justify-content: center;
   border-top-width: 2px;
   border-left-width: 0px;
@@ -1262,6 +1263,57 @@
   font-weight: 700;
 }
 @media(max-width: 991px) {
+
+  .nba-container28 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container27 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container26 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container25 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container24 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container23 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+.nba-container22 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nba-container21 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+.nba-container20 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+
+
   .nba-container02 {
     height: 109px;
   }
@@ -1316,6 +1368,7 @@
   }
   .nba-container07{
     margin-top: 10px;
+  margin-bottom: 0px;
   }
   .nba-container18{
     margin-top: 10px;
