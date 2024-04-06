@@ -208,7 +208,7 @@
                <h1 class="nba-text051">ATS</h1>
             </div>
             <div class="nba-container24">
-               <h1 class="nba-text052">Off Su Loss vs Foe off SU Win</h1>
+               <h1 class="nba-text052">off DD ATS Win</h1>
             </div>
             <div class="nba-container25">
                <h1 class="nba-text053">12</h1>
