@@ -22,7 +22,7 @@ class AdminController extends Controller
     }
 
     public function fetchAll() {
-        $employee = nbamins::where('team_id', '!=', 1000)->get();
+        $employee = nbamins::where('team_id', '!=', 479)->get();
         $output = '';
         if ($employee->count() > 0) {
             $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list">
@@ -73,7 +73,7 @@ class AdminController extends Controller
 
 
         public function fetchSettings() {
-            $employee = nbamins::where('team_id', 1000)->get();
+            $employee = nbamins::where('team_id', 479)->get();
 
         $output = '';
         if ($employee->count() > 0) {
