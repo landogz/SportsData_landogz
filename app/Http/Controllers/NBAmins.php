@@ -13,7 +13,7 @@ class NBAmins extends Controller
 
     public function index(){
         $combinedData = DB::table('teams')
-    ->leftJoin('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+    ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
     ->select('teams.*', 'nbamins.*') // Select all columns from both tables
     ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
     ->where('teams.league_id', 3) // Additional condition on 'league_id'
