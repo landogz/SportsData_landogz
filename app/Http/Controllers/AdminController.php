@@ -80,6 +80,7 @@ class AdminController extends Controller
             $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="settings">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
               <tr>
+                <th>Date</th>
                 <th>Yesterday W-L Tally</th>
                 <th>This Week W-L Tally</th>
                 <th>Action</th>
@@ -88,6 +89,7 @@ class AdminController extends Controller
             <tbody>';
             foreach ($employee as $rs) {
                 $output .= '<tr>
+                <td>' . $rs->type .'</td>
                 <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
                 <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
                 <td>
@@ -178,6 +180,7 @@ class AdminController extends Controller
         'mrt' => $request->yesterday_2_settings,
         'one_loss' => $request->thisweek_1_settings,
         'two_loss' => $request->thisweek_2_settings,
+        'type' => $request->date_settings,
     ];
  
         $emp->update($empDatas);

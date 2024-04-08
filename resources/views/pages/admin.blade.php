@@ -140,6 +140,12 @@
         @csrf
         <input type="hidden" name="header_id" id="header_id">
          <div class="modal-body p-4 bg-light">
+           <div class="row mb-4">
+                <label for="fname">Date</label>
+            <div class="col-lg">
+                <input type="text" name="date_settings" id="date_settings" class="form-control" placeholder="">
+            </div>          
+          </div>
           <div class="row mb-4">
                 <label for="fname">Yesterday W-L Tally</label>
             <div class="col-lg">
@@ -466,6 +472,7 @@
             $("#yesterday_2_settings").val(response.mrt);
             $("#thisweek_1_settings").val(response.one_loss);
             $("#thisweek_2_settings").val(response.two_loss);
+            $("#date_settings").val(response.type);
             $("#header_id").val(response.id);
           }
         });
