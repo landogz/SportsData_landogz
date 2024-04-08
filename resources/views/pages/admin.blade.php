@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laravel 10 CRUD With Image Upload using jQuery Ajax with SweetAlert and DataTables</title>
+  <title>NBA2Mins Admin Panel</title>
   <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' />
   <link rel='stylesheet'
     href='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css' />
@@ -15,12 +15,24 @@
   <div class="container">
     <div class="row my-5">
       <div class="col-lg-12">
-        <h2>Laravel 10 CRUD With Image Upload using jQuery Ajax with SweetAlert and DataTables</h2>
+        <h2 class="text-center">Header Settings</h2>
+        <div class="card shadow">
+          <div class="card-header d-flex justify-content-between align-items-center">
+          </div>
+          <div class="card-body" id="show_settings">
+            <h1 class="text-center text-secondary my-5">Loading...</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row my-5">
+      <div class="col-lg-12">
+        <h2 class="text-center">NBA2Mins Admin Panel</h2>
         <div class="card shadow">
           <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="text-light">Manage Employees</h3>
             <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addEmployeeModal"><i
-                class="bi-plus-circle me-2"></i>Add New Employee</button>
+                class="bi-plus-circle me-2"></i>Add New NBA2Mins</button>
           </div>
           <div class="card-body" id="show_all_employees">
             <h1 class="text-center text-secondary my-5">Loading...</h1>
@@ -32,37 +44,125 @@
   {{-- new employee modal --}}
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add New Employee</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Add New NBA2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form action="#" method="POST" id="add_employee_form" enctype="multipart/form-data">
         @csrf
         <div class="modal-body p-4 bg-light">
-          <div class="row">
+          <div class="row mb-4">
             <div class="col-lg">
-              <label for="fname">Team</label>
-              <input type="text" name="fname" class="form-control" placeholder="First Name" required>
+              <label for="team_id">Team</label>
+              <select name="team_id" class="form-control" required>
+                @foreach($teamsData as $teamName)
+                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
+                @endforeach
+            </select>
             </div>
             <div class="col-lg">
-              <label for="lname">Last Name</label>
-              <input type="text" name="lname" class="form-control" placeholder="Last Name" required>
+              <label for="category">Category</label>
+              <select name="category" class="form-control" required>
+                    <option value="The Good">The Good</option>
+                    <option value="The Bad">The Bad</option>
+                    <option value="The Ugly">The Ugly</option>
+            </select>
             </div>
+
           </div>
-          <div class="my-2">
-            <label for="email">E-mail</label>
-            <input type="email" name="email" class="form-control" placeholder="E-mail" required>
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="fname">MRT</label>
+               <input type="text" name="mrt" class="form-control" placeholder="MRT">
+            </div>
+            <div class="col-lg">
+              <label for="one_loss">One Loss</label>
+               <input type="text" name="one_loss" class="form-control" placeholder="One Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="two_loss">Two Loss</label>
+               <input type="text" name="two_loss" class="form-control" placeholder="Two Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="type">Type</label>
+               <input type="text" name="type" class="form-control" placeholder="Type" required>
+            </div>            
           </div>
-          <div class="my-2">
-            <label for="avatar">Select Avatar</label>
-            <input type="file" name="avatar" class="form-control" required>
+
+          <div class="my-2 mb-4">
+            <label for="the_category">Middle Text</label>
+            <input type="text" name="the_category" class="form-control" placeholder="E-Middle Text" required>
           </div>
+
+
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="line">LINE</label>
+               <input type="text" name="line" class="form-control" placeholder="LINE" required>
+            </div>
+            <div class="col-lg">
+              <label for="avg_line">AVG LINE</label>
+               <input type="text" name="avg_line" class="form-control" placeholder="One Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="avg_ldiff">AVG LDIFF</label>
+               <input type="text" name="avg_ldiff" class="form-control" placeholder="AVG LDIFF" required>
+            </div>
+            <div class="col-lg">
+              <label for="ytd">YTD</label>
+               <input type="text" name="ytd" class="form-control" placeholder="YTD">
+            </div>            
+          </div>
+
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="add_employee_btn" class="btn btn-primary">Add Employee</button>
+          <button type="submit" id="add_employee_btn" class="btn btn-primary">Add NBA2Mins</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+{{-- edit header modal --}}
+<div class="modal fade" id="editheaderModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+  data-bs-backdrop="static" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit Header values</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="#" method="POST" id="edit_header_form" enctype="multipart/form-data">
+        @csrf
+        <input type="hidden" name="header_id" id="header_id">
+         <div class="modal-body p-4 bg-light">
+          <div class="row mb-4">
+                <label for="fname">Yesterday W-L Tally</label>
+            <div class="col-lg">
+                <input type="text" name="yesterday_1_settings" id="yesterday_1_settings" class="form-control" placeholder="">
+            </div>  
+            <div class="col-lg">
+                <input type="text" name="yesterday_2_settings" id="yesterday_2_settings" class="form-control" placeholder="" required>
+            </div>         
+          </div>
+          <div class="row mb-4">
+                <label for="fname">This Week W-L Tally</label>
+            <div class="col-lg">
+                <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
+            </div>  
+            <div class="col-lg">
+                <input type="text" name="thisweek_2_settings" id="thisweek_2_settings" class="form-control" placeholder="" required>
+            </div> 
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" id="edit_header_btn" class="btn btn-success">Update Header Settings</button>
         </div>
       </form>
     </div>
@@ -72,7 +172,7 @@
 {{-- edit employee modal --}}
 <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Edit Employee</h5>
@@ -81,31 +181,75 @@
       <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="emp_id" id="emp_id">
-        <input type="hidden" name="emp_avatar" id="emp_avatar">
-        <div class="modal-body p-4 bg-light">
-          <div class="row">
+         <div class="modal-body p-4 bg-light">
+          <div class="row mb-4">
             <div class="col-lg">
-              <label for="fname">First Name</label>
-              <input type="text" name="fname" id="fname" class="form-control" placeholder="First Name" required>
+              <label for="team_update">Team</label>
+              <select name="team_update" id="team_update"  class="form-control" required>
+                <option value="">Select Team</option>
+                @foreach($teamsData as $teamName)
+                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
+                @endforeach
+            </select>
             </div>
             <div class="col-lg">
-              <label for="lname">Last Name</label>
-              <input type="text" name="lname" id="lname" class="form-control" placeholder="Last Name" required>
+              <label for="fname">Category</label>
+              <select name="category_update" id="category_update" class="form-control" required>
+                    <option value="The Good">The Good</option>
+                    <option value="The Bad">The Bad</option>
+                    <option value="The Ugly">The Ugly</option>
+            </select>
             </div>
+
           </div>
-          <div class="my-2">
-            <label for="email">E-mail</label>
-            <input type="email" name="email" id="email" class="form-control" placeholder="E-mail" required>
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="fname">MRT</label>
+               <input type="text" name="mrt_update" id="mrt_update" class="form-control" placeholder="MRT">
+            </div>
+            <div class="col-lg">
+              <label for="one_loss">One Loss</label>
+               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="One Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="two_loss">Two Loss</label>
+               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Two Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="type">Type</label>
+               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Type" required>
+            </div>            
           </div>
-          <div class="my-2">
-            <label for="avatar">Select Avatar</label>
-            <input type="file" name="avatar" class="form-control">
+
+          <div class="my-2 mb-4">
+            <label for="the_category">Middle Text</label>
+            <input type="text" name="the_category_update" id="the_category_update" class="form-control" placeholder="E-Middle Text" required>
           </div>
-          <div class="mt-2" id="avatar"></div>
+
+
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="line">LINE</label>
+               <input type="text" name="line_update" id="line_update" class="form-control" placeholder="LINE" required>
+            </div>
+            <div class="col-lg">
+              <label for="avg_line">AVG LINE</label>
+               <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="One Loss" required>
+            </div>
+            <div class="col-lg">
+              <label for="avg_ldiff">AVG LDIFF</label>
+               <input type="text" name="avg_ldiff_update"id="avg_ldiff_update" class="form-control" placeholder="AVG LDIFF" required>
+            </div>
+            <div class="col-lg">
+              <label for="ytd">YTD</label>
+               <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="YTD">
+            </div>            
+          </div>
+
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update Employee</button>
+          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update NBA2Mins</button>
         </div>
       </form>
     </div>
@@ -116,6 +260,8 @@
   <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js'></script>
   <script type="text/javascript" src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="{{ asset('functions/js/admin.css') }}"></script>
+
   <script>
     $(function() {
  
@@ -141,7 +287,7 @@
               )
               fetchAllEmployees();
             }
-            $("#add_employee_btn").text('Add Employee');
+            $("#add_employee_btn").text('Add NBA2Mins');
             $("#add_employee_form")[0].reset();
             $("#addEmployeeModal").modal('hide');
           }
@@ -160,13 +306,18 @@
             _token: '{{ csrf_token() }}'
           },
           success: function(response) {
-            $("#fname").val(response.first_name);
-            $("#lname").val(response.last_name);
-            $("#email").val(response.email);
-            $("#avatar").html(
-              `<img src="storage/images/${response.avatar}" width="100" class="img-fluid img-thumbnail">`);
+            $("#team_update").val(response.team_id);
+            $("#category_update").val(response.category);
+            $("#mrt_update").val(response.mrt);
+            $("#one_loss_update").val(response.one_loss);
+            $("#two_loss_update").val(response.two_loss);
+            $("#type_update").val(response.type);
+            $("#the_category_update").val(response.the_category);
+            $("#line_update").val(response.line);
+            $("#avg_line_update").val(response.avg_line);
+            $("#avg_ldiff_update").val(response.avg_ldiff);
+            $("#ytd_update").val(response.ytd);
             $("#emp_id").val(response.id);
-            $("#emp_avatar").val(response.avatar);
           }
         });
       });
@@ -193,13 +344,45 @@
               )
               fetchAllEmployees();
             }
-            $("#edit_employee_btn").text('Update Employee');
+            $("#edit_employee_btn").text('Update NBA2Mins');
             $("#edit_employee_form")[0].reset();
             $("#editEmployeeModal").modal('hide');
           }
         });
       });
  
+
+
+      // update header ajax request
+      $("#edit_header_form").submit(function(e) {
+        e.preventDefault();
+        const fd = new FormData(this);
+        $("#edit_header_btn").text('Updating...');
+        $.ajax({
+          url: '{{ route('updateSettings') }}',
+          method: 'post',
+          data: fd,
+          cache: false,
+          contentType: false,
+          processData: false,
+          dataType: 'json',
+          success: function(response) {
+            if (response.status == 200) {
+              Swal.fire(
+                'Updated!',
+                'Header Updated Successfully!',
+                'success'
+              )
+      fetchSettings();
+            }
+            $("#edit_header_btn").text('Update Header Settings');
+            $("#edit_header_form")[0].reset();
+            $("#editheaderModal").modal('hide');
+          }
+        });
+      });
+
+
       // delete employee ajax request
       $(document).on('click', '.deleteIcon', function(e) {
         e.preventDefault();
@@ -238,6 +421,7 @@
  
       // fetch all employees ajax request
       fetchAllEmployees();
+      fetchSettings();
  
       function fetchAllEmployees() {
         $.ajax({
@@ -245,12 +429,50 @@
           method: 'get',
           success: function(response) {
             $("#show_all_employees").html(response);
-            $("table").DataTable({
+            $("#list").DataTable({
               order: [0, 'desc']
             });
           }
         });
       }
+
+      function fetchSettings() {
+        $.ajax({
+          url: '{{ route('fetchSettings') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_settings").html(response);
+            $("#settings").Table({
+              order: [0, 'desc']
+            });
+          }
+        });
+      }
+
+
+      // edit Header ajax request
+      $(document).on('click', '.editIconSettings', function(e) {
+        e.preventDefault();
+        let id = $(this).attr('id');
+        $.ajax({
+          url: '{{ route('editSettings') }}',
+          method: 'get',
+          data: {
+            id: id,
+            _token: '{{ csrf_token() }}'
+          },
+          success: function(response) {
+            $("#yesterday_1_settings").val(response.category);
+            $("#yesterday_2_settings").val(response.mrt);
+            $("#thisweek_1_settings").val(response.one_loss);
+            $("#thisweek_2_settings").val(response.two_loss);
+            $("#header_id").val(response.id);
+          }
+        });
+      });
+
+
+
     });
   </script>
 </body>
