@@ -43,9 +43,12 @@
     $goodCount = 0; // Initialize counter variable
     $badCount = 0; // Initialize counter variable
     $uglyCount = 0; // Initialize counter variable
-
+    $date_database = '';
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
+      if ($data->team_id  == '479') {
+            $date_database = $data->type;
+        }
         if ($data->category == 'The Good') {
             $goodCount++;
         }
@@ -64,7 +67,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -114,7 +117,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
    </div>
 @endif 
@@ -186,7 +189,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -236,7 +239,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
    </div>
 @endif 
@@ -309,7 +312,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -359,7 +362,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">{{ $date_database }}</h1>
       </div>
    </div>
 @endif 
