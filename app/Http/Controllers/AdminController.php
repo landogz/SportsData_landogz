@@ -4,18 +4,28 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\nbamins;
+use Illuminate\Support\Facades\DB; // Import the DB facade
 
 class AdminController extends Controller
 {
       public function index(){
-        return view('pages.admin');
+          // Use the 'teams' database connection
+         $teamsData = DB::table('teams')
+            ->where('sport_id', 2)
+            ->where('league_id', 3)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.admin', compact('teamsData'));
+        // return view('pages.admin')->with('teams',$teams);
     }
 
     public function fetchAll() {
-        $employee = nbamins::all();
+        $employee = nbamins::where('team_id', '!=', 1000)->get();
         $output = '';
         if ($employee->count() > 0) {
-            $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+            $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
               <tr>
                 <th>ID</th>
@@ -60,43 +70,96 @@ class AdminController extends Controller
             echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
         }
     }
+
+
+        public function fetchSettings() {
+            $employee = nbamins::where('team_id', 1000)->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="settings">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+            echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        }
+    }
  
     // insert a new employee ajax request
     public function store(Request $request) {
-        $file = $request->file('avatar');
-        $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $file->storeAs('public/images', $fileName); //php artisan storage:link
- 
-        $empData = ['first_name' => $request->fname, 'last_name' => $request->lname, 'email' => $request->email, 'avatar' => $fileName];
-        Employee::create($empData);
-        return response()->json([
-            'status' => 200,
-        ]);
+   
+    // Create a new employee record
+    nbamins::create([
+        'team_id' => $request->team_id,
+        'category' => $request->category,
+        'mrt' => $request->mrt,
+        'one_loss' => $request->one_loss,
+        'two_loss' => $request->two_loss,
+        'type' => $request->type,
+        'the_category' => $request->the_category,
+        'line' => $request->line,
+        'avg_line' => $request->avg_line,
+        'avg_ldiff' => $request->avg_ldiff,
+        'ytd' => $request->ytd,
+    ]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Employee created successfully',
+    ]);
     }
  
     // edit an employee ajax request
     public function edit(Request $request) {
         $id = $request->id;
-        $emp = Employee::find($id);
+        $emp = nbamins::find($id);
         return response()->json($emp);
     }
+
+       // edit an employee ajax request
+    public function editSettings(Request $request) {
+        $id = $request->id;
+        $emp = nbamins::find($id);
+        return response()->json($emp);
+    }
+ 
  
     // update an employee ajax request
     public function update(Request $request) {
         $fileName = '';
-        $emp = Employee::find($request->emp_id);
-        if ($request->hasFile('avatar')) {
-            $file = $request->file('avatar');
-            $fileName = time() . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('public/images', $fileName);
-            if ($emp->avatar) {
-                Storage::delete('public/images/' . $emp->avatar);
-            }
-        } else {
-            $fileName = $request->emp_avatar;
-        }
+        $emp = nbamins::find($request->emp_id);
+      
  
-        $empData = ['first_name' => $request->fname, 'last_name' => $request->lname, 'email' => $request->email, 'avatar' => $fileName];
+        $empData =[
+        'team_id' => $request->team_update,
+        'category' => $request->category_update,
+        'mrt' => $request->mrt_update,
+        'one_loss' => $request->one_loss_update,
+        'two_loss' => $request->two_loss_update,
+        'type' => $request->type_update,
+        'the_category' => $request->the_category_update,
+        'line' => $request->line_update,
+        'avg_line' => $request->avg_line_update,
+        'avg_ldiff' => $request->avg_ldiff_update,
+        'ytd' => $request->ytd_update,
+    ];
  
         $emp->update($empData);
         return response()->json([
@@ -104,12 +167,32 @@ class AdminController extends Controller
         ]);
     }
  
+
+    // update an header ajax request
+    public function updateSettings(Request $request) {
+        $emp = nbamins::find($request->header_id);
+      
+ 
+        $empDatas =[
+        'category' => $request->yesterday_1_settings,
+        'mrt' => $request->yesterday_2_settings,
+        'one_loss' => $request->thisweek_1_settings,
+        'two_loss' => $request->thisweek_2_settings,
+    ];
+ 
+        $emp->update($empDatas);
+        return response()->json([
+            'status' => 200,
+        ]);
+    }
+ 
+
+
     // delete an employee ajax request
     public function delete(Request $request) {
         $id = $request->id;
-        $emp = Employee::find($id);
-        if (Storage::delete('public/images/' . $emp->avatar)) {
-            Employee::destroy($id);
-        }
+        $emp = nbamins::find($id);
+            // Delete the employee
+    $emp->delete();
     }
 }

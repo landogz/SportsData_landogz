@@ -10,6 +10,7 @@ class nbamins extends Model
     use HasFactory;
 
     protected $fillable = [
+        'team_id',
         'category',
         'mrt',
         'one_loss',

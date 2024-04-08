@@ -45,6 +45,11 @@ Route::get('/admin', 'AdminController@index');
 	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
 	Route::post('/update', [AdminController::class, 'update'])->name('update');
 
+
+	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
+	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
+	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
+
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
