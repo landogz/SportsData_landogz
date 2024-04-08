@@ -5,16 +5,18 @@
     <div>
 <div class="nba-container">
    <div class="nba-container01">
+      @foreach ($combinedData as $data)
+         @if ($data->team_id  == '479') 
       <div class="nba-container02">
          <div class="nba-container03">
             <span class="nba-text">
             <span>Yesterday W-L Tally</span>
             <br>
             <br>
-            <span>2-4</span>
+            <span>{{ $data->category }}</span>
             <br>
             <br>
-            <span>-240</span>
+            <span>{{ $data->mrt }}</span>
             <br>
             </span>
          </div>
@@ -26,14 +28,16 @@
             <span>This Week W-L Tally</span>
             <br>
             <br>
-            <span>15-20</span>
+            <span>{{ $data->one_loss }}</span>
             <br>
             <br>
-            <span>-700</span>
+            <span>{{ $data->two_loss }}</span>
             <br>
             </span>
          </div>
       </div>
+      @endif 
+      @endforeach
 
 @php
     $goodCount = 0; // Initialize counter variable
