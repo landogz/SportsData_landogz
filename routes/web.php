@@ -37,8 +37,19 @@ Route::get('/matchup', 'MatchupController@index');
 
 Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
+
 Route::get('/nba2mins', 'NBAmins@index');
-Route::get('/admin', 'AdminController@index');
+
+
+	Route::controller(AuthLoginRegisterController::class)->group(function() {
+    Route::get('/register', 'register')->name('register');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/login', 'login')->name('login');
+    Route::post('/authenticate', 'authenticate')->name('authenticate');
+    Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::post('/logout', 'logout')->name('logout');
+
+
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
 	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
@@ -49,6 +60,12 @@ Route::get('/admin', 'AdminController@index');
 	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
+
+
+
+});
+
+
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
 
