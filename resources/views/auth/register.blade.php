@@ -26,7 +26,7 @@
     <div class="card-body">
       <p class="login-box-msg">Register a new membership</p>
 
-       <form action="{{ route('store') }}" method="post">
+       <form action="{{ route('store_user') }}" method="post">
          @csrf
         <div class="input-group mb-3">
           <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="Full Name" required>

@@ -43,7 +43,7 @@ Route::get('/nba2mins', 'NBAmins@index');
 
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
-    Route::post('/store', 'store')->name('store');
+    Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
