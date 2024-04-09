@@ -346,6 +346,11 @@
 .center-box {
     width: 63% !important;
 }
+
+.YTD b{
+    font-size: 11px !important;
+    font-weight: 900;
+}
 </style>
 
 <div class="matchup-padding">
@@ -723,7 +728,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
 
                             <!-- Filter 3,1 YTD  1 -->
                             <div class="d-flex justify-content-between align-items-start YTD">
-                            <span class="d-block">
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
                                         <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_3">
@@ -734,7 +739,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                     <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                    
                                 </div>
-                                <span class="d-block">
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
                                         <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_1">
@@ -744,21 +749,21 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div id="YTD_{{$event_id}}" class="YTD">
+                            <div id="ytd" class="" style="width: 28% !important;">
                                     <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3YTD['tATSTally']}} </span>
 
                                     <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3YTD['tOUTally']}} </span>
                                 </div>
-                                <div id="SERIES_{{$event_id}}" class="series">
-                                    <span id="ats_{{$event_id}}_3s"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
+                                <div id="series" class="series" style="width: 28% !important;">
+                                    <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
 
                                     <span id="ou_{{$event_id}}_3s" class="d-block">{{$filter3SERIES['tOUTally']}} </span>
                                 </div>
-                                <div class="">
+                                <div class="" style="text-align: center;">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div id="YTD_{{$event_id}}_2">
+                                <div class="" style="width: 28% !important;    text-align: right;">
                                     <span id="ats_{{$event_id}}_1" class="d-block">{{$filter1YTD['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_1"  class="d-block">{{$filter1YTD['tOUTally']}} </span>
                                 </div>
@@ -777,7 +782,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">  
                         <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
                                         <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD2['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_5">
@@ -788,7 +793,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
-                                <span class="d-block">
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
                                         <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD2['tAppliedFilter'])}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_7" >
@@ -798,19 +803,15 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div id="YTD_{{$event_id}}_3">
+                            <div class="" style="width: 28% !important;">
                                     <span id="ats_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tOUTally']}}</span>
                                 </div>
-                                <div id="SERIES_{{$event_id}}_3" class="series">
-                                    <span id="ats_{{$event_id}}_5s" class="d-block">{{$filter2SERIES2['tATSTally']}}</span>
-                                    <span id="ou_{{$event_id}}_5s" class="d-block">{{$filter2SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
+                                <div class="" style="text-align: center;">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div id="YTD_{{$event_id}}_4">
+                                <div class="" style="width: 28% !important;    text-align: right;">
                                 <span id="ats_{{$event_id}}_7" class="d-block">{{$filter3YTD2['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_7"  class="d-block">{{$filter3YTD2['tOUTally']}}</span>
                                 </div>
@@ -829,7 +830,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
                                         <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_4">
@@ -840,7 +841,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                 <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                  
                                 </div>
-                                <span class="d-block">
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
                                         <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_2" >
@@ -850,19 +851,15 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div id="YTD_{{$event_id}}_5">
+                            <div class="" style="width: 28% !important;">
                             <span id="ats_{{$event_id}}_4" class="d-block">{{$filter4YTD['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_4"  class="d-block">{{$filter4YTD['tOUTally']}}</span>
                                 </div>
-                                <div id="SERIES_{{$event_id}}_5" class="series">
-                            <span id="ats_{{$event_id}}_4s" class="d-block">{{$filter4SERIES['tATSTally']}}</span>
-                            <span id="ou_{{$event_id}}_4s"  class="d-block">{{$filter4SERIES['tOUTally']}}</span>
-                                </div>
-                                <div class="">
+                                <div class="" style="text-align: center;">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div id="YTD_{{$event_id}}_6">
+                                <div class="" style="width: 28% !important;    text-align: right;">
                                 <span id="ats_{{$event_id}}_2" class="d-block">{{$filter2YTD['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_2"  class="d-block">{{$filter2YTD['tOUTally']}}</span>
                                 </div>
@@ -881,7 +878,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
-                            <span class="d-block">
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
                                         <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD2['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_6" >
@@ -892,7 +889,7 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                 
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
-                                <span class="d-block">
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
                                         <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD2['tAppliedFilter']))}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_8">
@@ -902,19 +899,15 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
-                            <div id="YTD_{{$event_id}}_7" >
+                            <div class="" style="width: 28% !important;">
                             <span id="ats_{{$event_id}}_6" class="d-block">{{$filter1YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_6"  class="d-block">{{$filter1YTD2['tOUTally']}}</span>
                                 </div>
-                                <div id="SERIES_{{$event_id}}_7" class="series">
-                            <span id="ats_{{$event_id}}_6s" class="d-block">{{$filter1SERIES2['tATSTally']}}</span>
-                            <span id="ou_{{$event_id}}_6s"  class="d-block">{{$filter1SERIES2['tOUTally']}}</span>
-                                </div>
-                                <div class="">
+                                <div class="" style="text-align: center;">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
-                                <div id="YTD_{{$event_id}}_8">
+                                <div class="" style="width: 28% !important;    text-align: right;">
                             <span id="ats_{{$event_id}}_8" class="d-block">{{$filter4YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_8"  class="d-block">{{$filter4YTD2['tOUTally']}}</span>
                                 </div>
