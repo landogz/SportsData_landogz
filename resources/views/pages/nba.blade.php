@@ -6,7 +6,7 @@
 <div class="nba-container">
    <div class="nba-container01">
       @foreach ($combinedData as $data)
-         @if ($data->team_id  == '479') 
+         @if ($data->team_id  == '506') 
       <div class="nba-container02">
          <div class="nba-container03">
             <span class="nba-text">
