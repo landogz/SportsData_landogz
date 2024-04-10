@@ -27,7 +27,7 @@ public function fetchAll() {
         ->select('teams.*', 'nbamins.*') // Select all columns from both tables
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
-        ->where('nbamins.team_id', '!=', 479) // Additional condition on 'team_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->orderBy('nbamins.category') // Order by the 'category' column from 'nbamins' table
         ->get();
 
@@ -87,7 +87,7 @@ public function fetchAll() {
 
 
         public function fetchSettings() {
-            $employee = nbamins::where('team_id', 479)->get();
+            $employee = nbamins::where('team_id', 506)->get();
 
         $output = '';
         if ($employee->count() > 0) {
