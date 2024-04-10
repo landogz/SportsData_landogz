@@ -46,7 +46,7 @@
     $date_database = '';
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
-      if ($data->team_id  == '479') {
+      if ($data->team_id  == '506') {
             $date_database = $data->type;
         }
         if ($data->category == 'The Good') {
