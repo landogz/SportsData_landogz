@@ -25,7 +25,7 @@
          </div>
          <div class="nba-container05">
             <span class="nba-text009">
-            <span>Last Week W-L Tally</span>
+            <span>This Week W-L Tally</span>
             <br>
             <br>
             <span>{{ $data->one_loss }}</span>
