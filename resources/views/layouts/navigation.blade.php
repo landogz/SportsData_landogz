@@ -45,7 +45,7 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('nba2mins')}}">2-Minutes</a>
                                     <!-- <a class="nav-link" href="#">ODDS</a> -->
-                                </li> 
+                                </li>  
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
