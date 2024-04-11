@@ -89,36 +89,36 @@
             </div>
             <div class="col-lg">
               <label for="one_loss">One Loss</label>
-               <input type="text" name="one_loss" class="form-control" placeholder="One Loss" required>
+               <input type="text" name="one_loss" class="form-control" placeholder="One Loss" >
             </div>
             <div class="col-lg">
               <label for="two_loss">Two Loss</label>
-               <input type="text" name="two_loss" class="form-control" placeholder="Two Loss" required>
+               <input type="text" name="two_loss" class="form-control" placeholder="Two Loss" >
             </div>
             <div class="col-lg">
               <label for="type">Type</label>
-               <input type="text" name="type" class="form-control" placeholder="Type" required>
+               <input type="text" name="type" class="form-control" placeholder="Type" >
             </div>            
           </div>
 
           <div class="my-2 mb-4">
             <label for="the_category">Middle Text</label>
-            <input type="text" name="the_category" class="form-control" placeholder="E-Middle Text" required>
+            <input type="text" name="the_category" class="form-control" placeholder="E-Middle Text" >
           </div>
 
 
           <div class="row mb-4">
             <div class="col-lg">
               <label for="line">LINE</label>
-               <input type="text" name="line" class="form-control" placeholder="LINE" required>
+               <input type="text" name="line" class="form-control" placeholder="LINE" >
             </div>
             <div class="col-lg">
               <label for="avg_line">AVG LINE</label>
-               <input type="text" name="avg_line" class="form-control" placeholder="One Loss" required>
+               <input type="text" name="avg_line" class="form-control" placeholder="One Loss" >
             </div>
             <div class="col-lg">
               <label for="avg_ldiff">AVG LDIFF</label>
-               <input type="text" name="avg_ldiff" class="form-control" placeholder="AVG LDIFF" required>
+               <input type="text" name="avg_ldiff" class="form-control" placeholder="AVG LDIFF" >
             </div>
             <div class="col-lg">
               <label for="ytd">YTD</label>
@@ -237,15 +237,15 @@
             </div>
             <div class="col-lg">
               <label for="one_loss">One Loss</label>
-               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="One Loss" required>
+               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="One Loss" >
             </div>
             <div class="col-lg">
               <label for="two_loss">Two Loss</label>
-               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Two Loss" required>
+               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Two Loss" >
             </div>
             <div class="col-lg">
               <label for="type">Type</label>
-               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Type" required>
+               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Type" >
             </div>            
           </div>
 
@@ -258,15 +258,15 @@
           <div class="row mb-4">
             <div class="col-lg">
               <label for="line">LINE</label>
-               <input type="text" name="line_update" id="line_update" class="form-control" placeholder="LINE" required>
+               <input type="text" name="line_update" id="line_update" class="form-control" placeholder="LINE" >
             </div>
             <div class="col-lg">
               <label for="avg_line">AVG LINE</label>
-               <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="One Loss" required>
+               <input type="text" name="avg_line_update" id="avg_line_update" class="form-control" placeholder="One Loss" >
             </div>
             <div class="col-lg">
               <label for="avg_ldiff">AVG LDIFF</label>
-               <input type="text" name="avg_ldiff_update"id="avg_ldiff_update" class="form-control" placeholder="AVG LDIFF" required>
+               <input type="text" name="avg_ldiff_update"id="avg_ldiff_update" class="form-control" placeholder="AVG LDIFF" >
             </div>
             <div class="col-lg">
               <label for="ytd">YTD</label>
