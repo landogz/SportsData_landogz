@@ -774,7 +774,18 @@
 			    $(".ydays").css("display", "none");
 			    $("#result").css("display", "block");
 			    
-			    var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
+			    var resultImage = '';
+			    if (data.result === 'win') {
+				    resultImage = 'money.png';
+				} else if (data.result === 'loss') {
+				    resultImage = 'trash.png';
+				}else if (data.result === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -791,7 +802,18 @@
 			    $("#result1").css("display", "block");
 			    $("#result1_mobile").css("display", "block");
 			    
-			    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
+			     var resultImage = '';
+			    if (data.result1 === 'win') {
+				    resultImage = 'money.png';
+				} else if (data.result1 === 'loss') {
+				    resultImage = 'trash.png';
+				}else if (data.result1 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result1 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result1 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -811,7 +833,18 @@
 			    $("#result2").css("display", "block");
 			    $("#result2_mobile").css("display", "block");
 			    
-			    var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
+			      var resultImage = '';
+			    if (data.result2 === 'win') {
+				    resultImage = 'money.png';
+				} else if (data.result2 === 'loss') {
+				    resultImage = 'trash.png';
+				}else if (data.result2 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result2 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result2 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -830,8 +863,20 @@
 			    $("#sdx3paw_mobile").css("display", "none");
 			    $("#result3").css("display", "block");
 			    $("#result3_mobile").css("display", "block");
-			    
-			    var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+
+			      var resultImage = '';
+			    if (data.result3 === 'win') {
+				    resultImage = 'money.png';
+				} else if (data.result3 === 'loss') {
+				    resultImage = 'trash.png';
+				}else if (data.result3 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result3 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result3 === 'push') {
+				    resultImage = 'push.png';
+				}
+
 
 			    $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -851,7 +896,18 @@
 			    $("#result4").css("display", "block");
 			    $("#result4_mobile").css("display", "block");
 			    
-			    var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+			      var resultImage = '';
+			    if (data.result4 === 'win') {
+				    resultImage = 'money.png';
+				} else if (data.result4 === 'loss') {
+				    resultImage = 'trash.png';
+				}else if (data.result4 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result4 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result4 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
