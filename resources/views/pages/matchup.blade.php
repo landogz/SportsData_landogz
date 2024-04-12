@@ -726,6 +726,37 @@ $filter1234SERIES2 = $pair[1][($rule2_1 .'|'.$rule2_2 .'|'.$rule2_3 .'|'.$rule2_
                                 </div> -->
                             <!-- </div> -->
 
+                            @php
+// Define an array of filters and their replacements
+$filters = [
+    'OFF FAVORITE' => 'Off FAV',
+    'OFF DOG' => 'Off DOG',
+    'OFF HOME' => 'Off HOME',
+    'OFF ROAD' => 'Off ROAD',
+    'HOME' => 'Home',
+    'AWAY' => 'Away',
+    'FAVORITE' => 'Fav',
+    'DOG' => 'Dog',
+];
+
+// Loop through each filter array and apply replacements
+foreach ([
+    &$filter3YTD['tAppliedFilter'], &$filter1YTD['tAppliedFilter'], 
+    &$filter2YTD2['tAppliedFilter'], &$filter3YTD2['tAppliedFilter'], 
+    &$filter4YTD['tAppliedFilter'], &$filter2YTD['tAppliedFilter'], 
+    &$filter1YTD2['tAppliedFilter'], &$filter4YTD2['tAppliedFilter']
+] as &$filter) {
+    $filter = Str::replace(['|', 'ROAD', '_'], ["\n", 'AWAY', ' '], $filter);
+
+    foreach ($filters as $search => $replace) {
+        $filter = Str::replace($search, $replace, $filter);
+    }
+}
+
+// Unset the reference variables to avoid potential issues
+unset($filter);
+
+                            @endphp
                             <!-- Filter 3,1 YTD  1 -->
                             <div class="d-flex justify-content-between align-items-start YTD">
                             <span class="d-block" style="width: 28% !important;text-align: left;">
