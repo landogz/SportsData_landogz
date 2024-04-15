@@ -39,6 +39,7 @@ Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
 
 Route::get('/nba2mins', 'NBAmins@index');
+Route::get('/nba2minou', 'NBAmins@nba2minsou');
 
 
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
@@ -47,19 +48,25 @@ Route::get('/nba2mins', 'NBAmins@index');
     Route::get('/login', 'login')->name('login');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::post('/logout', 'logout')->name('logout');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
+
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
 	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
 	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
+	Route::get('/fetchAll_overs', [AdminController::class, 'fetchAll_overs'])->name('fetchAll_overs');
+	Route::get('/fetchAll_unders', [AdminController::class, 'fetchAll_unders'])->name('fetchAll_unders');
+
 	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
 	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
 	Route::post('/update', [AdminController::class, 'update'])->name('update');
 
 
 	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
+	Route::get('/fetchsettings_sou', [AdminController::class, 'fetchsettings_sou'])->name('fetchsettings_sou');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
 

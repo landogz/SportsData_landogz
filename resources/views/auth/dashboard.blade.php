@@ -1,24 +1,15 @@
 @extends('auth.layouts')
 
 @section('content')
- <!-- Content Header (Page header) -->
-    <div class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1 class="m-0">NBA2Mins</h1>
-          </div><!-- /.col -->
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item"><a href="#">Home</a></li>
-              <li class="breadcrumb-item active">NBA2Mins Settings</li>
-            </ol>
-          </div><!-- /.col -->
-        </div><!-- /.row -->
-      </div><!-- /.container-fluid -->
+  <div class="pagetitle">
+      <h1>NBA2Mins</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item active">NBA2Mins Settings</li>
+        </ol>
+      </nav>
     </div>
-    <!-- /.content-header -->
-
 
     <!-- Main content -->
     <section class="content">
@@ -180,7 +171,7 @@
                     <div class="col-sm-6">
                       <!-- select -->
                       <div class="form-group">
-                        <label>Last Week W-L Tally</label>
+                        <label>Week W-L Tally</label>
                             <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
                       </div>
                     </div>
@@ -188,6 +179,16 @@
                       <div class="form-group">
                         <label>&nbsp</label>
                 <input type="text" name="thisweek_2_settings" id="thisweek_2_settings" class="form-control" placeholder="" required>
+                      </div>
+                    </div>
+                  </div>
+
+                   <div class="row">
+                    <div class="col-sm-12">
+                      <!-- select -->
+                      <div class="form-group">
+                        <label>Week W-L Tally Text</label>
+                            <input type="text" name="week_text" id="week_text" class="form-control" placeholder="">
                       </div>
                     </div>
                   </div>
@@ -317,7 +318,7 @@
             if (response.status == 200) {
               Swal.fire(
                 'Added!',
-                'Employee Added Successfully!',
+                'Team Added Successfully!',
                 'success'
               )
               fetchAllEmployees();
@@ -376,7 +377,7 @@
             if (response.status == 200) {
               Swal.fire(
                 'Updated!',
-                'Employee Updated Successfully!',
+                'Team Updated Successfully!',
                 'success'
               )
               fetchAllEmployees();
@@ -470,7 +471,7 @@
           method: 'get',
           success: function(response) {
             $("#show_all_employees_good").html(response);
-            $("#list").DataTable({
+            $("#list_fetchAll").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
@@ -482,7 +483,7 @@
           method: 'get',
           success: function(response) {
             $("#show_all_employees_bad").html(response);
-            $("#list").DataTable({
+            $("#list_fetchAll_bad").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
@@ -494,7 +495,7 @@
           method: 'get',
           success: function(response) {
             $("#show_all_employees_ugly").html(response);
-            $("#list").DataTable({
+            $("#list_fetchAll_ugly").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
@@ -534,6 +535,7 @@
             $("#thisweek_1_settings").val(response.one_loss);
             $("#thisweek_2_settings").val(response.two_loss);
             $("#date_settings").val(response.type);
+            $("#week_text").val(response.the_category);
             $("#header_id").val(response.id);
           }
         });

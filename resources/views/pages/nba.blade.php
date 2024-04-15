@@ -13,12 +13,24 @@
    h1, h2, h3, h4, h5, h6,span {
     font-family: 'Times New Roman', sans-serif;
 }
+.sports-data-header {
+    background-image: url(/img/helmets/matchup.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 0;
+}
 </style>
     <div>
 <div class="nba-container">
    <div class="nba-container01">
       @foreach ($combinedData as $data)
          @if ($data->team_id  == '506') 
+          <!-- <div class="sports-data-division-wrapper" id="overtime">
+            <div class="sports-data-header">
+                <h2>NBA MATCHUPS</h2>
+            </div>
+        </div> -->
       <div class="nba-container02">
          <div class="nba-container03">
             <span class="nba-text">
@@ -37,7 +49,7 @@
          </div>
          <div class="nba-container05">
             <span class="nba-text009">
-            <span>Last Week W-L Tally</span>
+            <span>{{ $data->the_category }}</span>
             <br>
             <br>
             <span>{{ $data->one_loss }}</span>
