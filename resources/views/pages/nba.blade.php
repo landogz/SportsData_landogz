@@ -2,6 +2,18 @@
 @section('content')
 
 <link rel="stylesheet" href="{{ asset('css/nba.css') }}">
+<link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
+
+
+<style>
+   body{
+     font-family: 'Times New Roman', sans-serif;
+                                                
+   }
+   h1, h2, h3, h4, h5, h6,span {
+    font-family: 'Times New Roman', sans-serif;
+}
+</style>
     <div>
 <div class="nba-container">
    <div class="nba-container01">
@@ -25,7 +37,7 @@
          </div>
          <div class="nba-container05">
             <span class="nba-text009">
-            <span>This Week W-L Tally</span>
+            <span>Last Week W-L Tally</span>
             <br>
             <br>
             <span>{{ $data->one_loss }}</span>

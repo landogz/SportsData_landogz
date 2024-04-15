@@ -176,6 +176,7 @@
                       <div class="form-group">
                         <label>Last Week W-L Tally</label>
                 <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
+                <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
                       </div>
                     </div>
                     <div class="col-sm-6">
@@ -465,7 +466,7 @@
           success: function(response) {
             $("#show_all_employees").html(response);
             $("#list").DataTable({
-              order: [[0, 'desc']], // Order by the first column in descending order
+              order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
           }
@@ -479,7 +480,7 @@
           success: function(response) {
             $("#show_settings").html(response);
             $("#settings").DataTable({
-             order: [[0, 'desc']], // Order by the first column in descending order
+             order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
           }
