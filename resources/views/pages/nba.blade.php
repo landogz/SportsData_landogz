@@ -49,7 +49,7 @@
          </div>
          <div class="nba-container05">
             <span class="nba-text009">
-            <span>{{ $data->the_category }}</span>
+            <span>{!! $data->the_category !!}</span>
             <br>
             <br>
             <span>{{ $data->one_loss }}</span>
