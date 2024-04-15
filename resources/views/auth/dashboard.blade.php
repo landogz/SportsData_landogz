@@ -44,7 +44,13 @@
             <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addEmployeeModal"><i
                 class="bi-plus-circle me-2"></i>Add New NBA2Mins</button>
           </div>
-          <div class="card-body" id="show_all_employees">
+          <div class="card-body" id="show_all_employees_good">
+            <h1 class="text-center text-secondary my-5">Loading...</h1>
+          </div>
+          <div class="card-body" id="show_all_employees_bad">
+            <h1 class="text-center text-secondary my-5">Loading...</h1>
+          </div>
+          <div class="card-body" id="show_all_employees_ugly">
             <h1 class="text-center text-secondary my-5">Loading...</h1>
           </div>
         </div>
@@ -464,7 +470,31 @@
           url: '{{ route('fetchAll') }}',
           method: 'get',
           success: function(response) {
-            $("#show_all_employees").html(response);
+            $("#show_all_employees_good").html(response);
+            $("#list").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_bad') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_bad").html(response);
+            $("#list").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_ugly') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_ugly").html(response);
             $("#list").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page

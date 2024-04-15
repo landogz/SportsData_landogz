@@ -28,8 +28,136 @@ public function fetchAll() {
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
-    ->orderBy('nbamins.id')
-    ->orderBy('nbamins.category')
+        ->where('nbamins.category', 'The Good') // Additional condition on 'team_id'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>team_id</th>
+                    <th>team_name</th>
+                    <th>category</th>
+                    <th>mrt</th>
+                    <th>one_loss</th>
+                    <th>two_loss</th>
+                    <th>type</th>
+                    <th>the_category</th>
+                    <th>line</th>
+                    <th>avg_line</th>
+                    <th>avg_ldiff</th>
+                    <th>ytd</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+    }
+}
+
+public function fetchAll_bad() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Bad') // Additional condition on 'team_id'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>team_id</th>
+                    <th>team_name</th>
+                    <th>category</th>
+                    <th>mrt</th>
+                    <th>one_loss</th>
+                    <th>two_loss</th>
+                    <th>type</th>
+                    <th>the_category</th>
+                    <th>line</th>
+                    <th>avg_line</th>
+                    <th>avg_ldiff</th>
+                    <th>ytd</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+    }
+}
+
+public function fetchAll_ugly() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
