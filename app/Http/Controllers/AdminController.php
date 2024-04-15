@@ -28,7 +28,8 @@ public function fetchAll() {
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
-        ->orderBy('nbamins.category') // Order by the 'category' column from 'nbamins' table
+    ->orderBy('nbamins.id')
+    ->orderBy('nbamins.category')
         ->get();
 
     $output = ''; // Initialize the $output variable
