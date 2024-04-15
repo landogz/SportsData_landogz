@@ -3,11 +3,11 @@
 @section('content')
 
     <div class="pagetitle">
-      <h1>NBA2MinsSou</h1>
+      <h1>NBA2MinSou</h1>
       <nav>
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">NBA2MinsSou Settings</li>
+          <li class="breadcrumb-item active">NBA2MinSou Settings</li>
         </ol>
       </nav>
     </div>
@@ -30,12 +30,12 @@
     </div>
     <div class="row my-5">
       <div class="col-lg-12">
-        <h2 class="text-center">NBA2MinsSou Admin Panel</h2>
+        <h2 class="text-center">NBA2MinSou Admin Panel</h2>
         <div class="card shadow">
           <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="">Manage Teams</h3>
             <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addEmployeeModal"><i
-                class="bi-plus-circle me-2"></i>Add New NBA2MinsSou</button>
+                class="bi-plus-circle me-2"></i>Add New NBA2MinSou</button>
           </div>
           <div class="card-body" id="show_all_employees_overs">
             <h1 class="text-center text-secondary my-5">Loading...</h1>
@@ -56,7 +56,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Add New NBA2MinsSou</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Add New NBA2MinSou</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form action="#" method="POST" id="add_employee_form" enctype="multipart/form-data">
@@ -184,7 +184,7 @@
                     </div>
                   </div>
 
-                  
+
                    <div class="row">
                     <div class="col-sm-12">
                       <!-- select -->
@@ -212,7 +212,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit NBA2MinsSou</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Edit NBA2MinSou</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
@@ -285,7 +285,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update NBA2MinsSou</button>
+          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update NBA2MinSou</button>
         </div>
       </form>
     </div>
