@@ -52,6 +52,8 @@ Route::get('/nba2mins', 'NBAmins@index');
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
+	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
+	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
 	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
 	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
 	Route::post('/update', [AdminController::class, 'update'])->name('update');
