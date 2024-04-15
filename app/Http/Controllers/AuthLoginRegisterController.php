@@ -19,7 +19,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard'
+            'logout', 'dashboard', 'sousettings'
         ]);
     }
 
@@ -114,6 +114,26 @@ class AuthLoginRegisterController extends Controller
         // Process $teamsData as needed
 
         return view('auth.dashboard', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function sousettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 2)
+            ->where('league_id', 3)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('auth.sousettings', compact('teamsData'));
         }
         
         return redirect()->route('login')
