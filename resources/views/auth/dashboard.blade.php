@@ -181,8 +181,7 @@
                       <!-- select -->
                       <div class="form-group">
                         <label>Last Week W-L Tally</label>
-                <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
-                <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
+                            <input type="text" name="thisweek_1_settings" id="thisweek_1_settings" class="form-control" placeholder="">
                       </div>
                     </div>
                     <div class="col-sm-6">
