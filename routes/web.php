@@ -39,7 +39,7 @@ Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
 
 
 Route::get('/nba2mins', 'NBAmins@index');
-Route::get('/nba2minou', 'NBAmins@nba2minsou');
+Route::get('/nba2minsou', 'NBAmins@nba2minsou');
 
 
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
