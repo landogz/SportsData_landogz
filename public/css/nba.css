@@ -17,6 +17,13 @@
         background-color: var(--dl-color-gray-white);
 
       }
+       .ats_ou_text{
+        display: flex;justify-content: space-between;
+        width: 70%;
+  }
+  .ats_ou_text a:hover{
+        color: #f28500;
+  }
 .dupimage{
 /*  display: none !important;*/
 }
@@ -64,6 +71,13 @@
   border-top-right-radius: 30px;
   border-bottom-left-radius: 30px;
   border-bottom-right-radius: 30px;
+
+    background-image: url(/img/helmets/matchup2.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 4rem;
+
 }
 .nba-container03 {
   flex: 0 0 auto;
@@ -78,6 +92,7 @@
   font-style: normal;
   text-align: center;
   font-weight: 700;
+    color: white;
 }
 .nba-container04 {
   flex: 0 0 auto;
@@ -86,6 +101,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+    flex-direction: column;
 }
 .nba-image {
   width: 461px;
@@ -98,12 +114,14 @@
   height: 100%;
   display: flex;
   align-items: flex-start;
+  justify-content: center;
 }
 .nba-text009 {
   font-size: 28px;
   font-style: normal;
   text-align: center;
   font-weight: 700;
+    color: white;
 }
 .nba-container06 {
   flex: 0 0 auto;
@@ -1316,6 +1334,8 @@
 
   .nba-container02 {
     height: 109px;
+    padding: 1.2rem 1rem;
+    background-size: cover; 
   }
   .nba-text {
         font-size: 16px;
@@ -1453,7 +1473,7 @@
     padding: 10px;
   }
   .nba-text {
-    font-size: 17px;
+    font-size: 14px;
   }
   .nba-image {
     width: 80%;
@@ -1461,8 +1481,20 @@
     object-fit: contain;
   }
   .nba-text009 {
-    font-size: 17px;
+    font-size: 14px;
   }
+  .ats_ou_text{
+            width: 76%;
+  }
+  .nba-container03 {
+    width: 20%;
+} 
+.nba-container05 {
+    width: 20%;
+}
+.nba-container04{
+  width: 60%;
+}
   .nba-text018 {
     font-size: 12px;
   }

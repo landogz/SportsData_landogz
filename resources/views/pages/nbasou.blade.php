@@ -36,27 +36,23 @@
             <span class="nba-text">
             <span>Yesterday W-L Tally</span>
             <br>
-            <br>
             <span>{{ $data->category }}</span>
             <br>
-            <br>
             <span>{{ $data->mrt }}</span>
-            <br>
             </span>
          </div>
          <div class="nba-container04">
-            <img alt="image" src="/img/NBA.png" class="nba-image">
+            <span class="nba-text009 ats_ou_text">
+               <span><a href="{{url('nba2mins')}}">ATS</a></span>
+               <span><a href="{{url('nba2minsou')}}">OU</a></span></span>
          </div>
          <div class="nba-container05">
             <span class="nba-text009">
             <span>{!! $data->the_category !!}</span>
             <br>
-            <br>
             <span>{{ $data->one_loss }}</span>
             <br>
-            <br>
             <span>{{ $data->two_loss }}</span>
-            <br>
             </span>
          </div>
       </div>
