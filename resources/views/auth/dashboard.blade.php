@@ -1,6 +1,9 @@
 @extends('auth.layouts')
 
 @section('content')
+
+  <link href="https://cdn.datatables.net/2.0.4/css/dataTables.dataTables.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.dataTables.css" rel="stylesheet">
   <div class="pagetitle">
       <h1>NBA2Mins</h1>
       <nav>
@@ -11,43 +14,196 @@
       </nav>
     </div>
 
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">GAME</h5>
+
+              <!-- Pills Tabs -->
+              <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">TODAY</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">YESTERDAY</button>
+                </li>
+              </ul>
+              <div class="tab-content pt-2" id="myTabContent">
+                <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
+                    <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title">TODAY'S TAB SETTINGS</h5>
+
+                                    <!-- Buttons aligned to the right -->
+                                    <div>
+                                        <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                                            <i class="bi-plus-circle me-2"></i>Add New NBA2Mins
+                                        </button>
+                                        <button type="button" class="btn btn-primary rounded-pill set_yesterday">
+                                            <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Table with stripped rows -->
+                                <div id="show_settings">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Good</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_good">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Bad</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_bad">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Ugly</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_ugly">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="profile-tab">
+                  <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">YESTERDAY'S TAB SETTINGS</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_settings_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Good</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_good_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Bad</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_bad_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The Ugly</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_ugly_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                    </section>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        
+
+      </div>
+    </section>
+
+
+
     <!-- Main content -->
     <section class="content">
-<div class="container">
-    <div class="row my-5">
-      <div class="col-lg-12">
-        <div class="card shadow">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="">Header Settings</h3>
-          </div>
-          <div class="card-body" id="show_settings">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row my-5">
-      <div class="col-lg-12">
-        <h2 class="text-center">NBA2Mins Admin Panel</h2>
-        <div class="card shadow">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="">Manage Teams</h3>
-            <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addEmployeeModal"><i
-                class="bi-plus-circle me-2"></i>Add New NBA2Mins</button>
-          </div>
-          <div class="card-body" id="show_all_employees_good">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-          <div class="card-body" id="show_all_employees_bad">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-          <div class="card-body" id="show_all_employees_ugly">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
   {{-- new employee modal --}}
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
@@ -57,6 +213,8 @@
         <h5 class="modal-title" id="exampleModalLabel">Add New NBA2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+
+
       <form action="#" method="POST" id="add_employee_form" enctype="multipart/form-data">
         @csrf
         <div class="modal-body p-4 bg-light">
@@ -143,6 +301,12 @@
         <h5 class="modal-title" id="exampleModalLabel">Edit Header values</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+
+                        <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
+                              <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
       <form action="#" method="POST" id="edit_header_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="header_id" id="header_id">
@@ -213,6 +377,12 @@
         <h5 class="modal-title" id="exampleModalLabel">Edit NBA2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+
+                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
+                              <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
       <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="emp_id" id="emp_id">
@@ -294,7 +464,7 @@
     </section>
     <!-- /.content -->
   <script src='https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js'></script>
-  <!-- <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js'></script> -->
+  <!-- <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js'></script>  -->
   <!-- <script type="text/javascript" src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script> -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -335,6 +505,7 @@
       // edit employee ajax request
       $(document).on('click', '.editIcon', function(e) {
         e.preventDefault();
+        show_load();
         let id = $(this).attr('id');
         $.ajax({
           url: '{{ route('edit') }}',
@@ -356,6 +527,7 @@
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
             $("#emp_id").val(response.id);
+            hide_load();
           }
         });
       });
@@ -460,12 +632,72 @@
           }
         })
       });
+
+// delete employee ajax request
+$(document).on('click', '.set_yesterday', function(e) {
+    e.preventDefault();
+    let id = $(this).attr('id');
+    let csrf = '{{ csrf_token() }}';
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Move it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Processing...',
+                html: 'Please wait while we update the data.',
+                allowOutsideClick: false,
+                onBeforeOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            $.ajax({
+                url: '{{ route('setYesterday') }}',
+                method: 'delete',
+                data: {
+                    id: id,
+                    _token: csrf
+                },
+                success: function(response) {
+                    console.log(response);
+                    Swal.fire(
+                        'Deleted!',
+                        'Your file has been deleted.',
+                        'success'
+                    )
+                    // fetch all  ajax request
+                    fetchAllEmployees();
+                    fetchSettings();
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    // Handle error
+                    console.error(xhr.responseText);
+                    Swal.fire(
+                        'Error!',
+                        'An error occurred while processing your request.',
+                        'error'
+                    )
+                }
+            });
+        }
+    });
+});
+
+
  
       // fetch all employees ajax request
       fetchAllEmployees();
       fetchSettings();
  
       function fetchAllEmployees() {
+
+        //todays tab
         $.ajax({
           url: '{{ route('fetchAll') }}',
           method: 'get',
@@ -501,6 +733,47 @@
             });
           }
         });
+
+
+        //yday tab
+        $.ajax({
+          url: '{{ route('fetchAll_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_good_yday").html(response);
+            $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_bad_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_bad_yday").html(response);
+            $("#list_fetchAll_bad_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_ugly_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_ugly_yday").html(response);
+            $("#list_fetchAll_ugly_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+
+
       }
 
       function fetchSettings() {
@@ -509,10 +782,18 @@
           method: 'get',
           success: function(response) {
             $("#show_settings").html(response);
-            $("#settings").DataTable({
-             order: [[0, 'asc']], // Order by the first column in descending order
-    pageLength: 100, // Display 100 records per page
-            });
+             $("#settings").DataTable();
+
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchSettings_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_settings_yday").html(response);
+             $("#settings_yday").DataTable();
+
           }
         });
       }
@@ -521,6 +802,7 @@
       // edit Header ajax request
       $(document).on('click', '.editIconSettings', function(e) {
         e.preventDefault();
+        show_load();
         let id = $(this).attr('id');
         $.ajax({
           url: '{{ route('editSettings') }}',
@@ -537,10 +819,20 @@
             $("#date_settings").val(response.type);
             $("#week_text").val(response.the_category);
             $("#header_id").val(response.id);
+            hide_load()
           }
         });
       });
 
+function show_load(){  
+        $('.loadings').show();
+        $('form').hide();
+}
+
+function hide_load(){  
+        $('.loadings').hide();
+        $('form').show();
+}
 
 
     });

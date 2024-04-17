@@ -43,7 +43,7 @@
          </div>
          <div class="nba-container04">
             <span class="nba-text009 ats_ou_text">
-               <span><a href="{{url('nba2mins')}}">ATS</a></span>
+               <span><a href="{{url('nba2mins')}}"  style="color: #f28500;">ATS</a></span>
                <span><a href="{{url('nba2minsou')}}">OU</a></span></span>
          </div>
          <div class="nba-container05">

@@ -21,6 +21,7 @@ class AdminController extends Controller
         // return view('pages.admin')->with('teams',$teams);
     }
 
+// todays tab
 public function fetchAll() {
     $employee = DB::table('teams')
         ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
@@ -29,13 +30,14 @@ public function fetchAll() {
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('nbamins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
 
     if ($employee->count() > 0) {
-        $output .= '<table class="table datatable" id="list_fetchAll">
+        $output .= '<table class="table table-hover" id="list_fetchAll">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
                 <tr>
                     <th>ID</th>
@@ -81,7 +83,9 @@ public function fetchAll() {
         $output .= '</tbody></table>';
         echo $output;
     } else {
-        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
     }
 }
 
@@ -93,13 +97,14 @@ public function fetchAll_bad() {
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('nbamins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
 
     if ($employee->count() > 0) {
-        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list_fetchAll_bad">
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
                 <tr>
                     <th>ID</th>
@@ -145,7 +150,9 @@ public function fetchAll_bad() {
         $output .= '</tbody></table>';
         echo $output;
     } else {
-        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
     }
 }
 
@@ -157,13 +164,14 @@ public function fetchAll_ugly() {
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('nbamins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
 
     if ($employee->count() > 0) {
-        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list_fetchAll_ugly">
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
                 <tr>
                     <th>ID</th>
@@ -209,10 +217,214 @@ public function fetchAll_ugly() {
         $output .= '</tbody></table>';
         echo $output;
     } else {
-        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
     }
 }
 
+
+// yesterday tab
+public function fetchAll_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Good') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_bad_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Bad') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_bad">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchAll_ugly_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Ugly') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_ugly">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
 
 public function fetchAll_overs() {
     $employee = DB::table('teams')
@@ -222,13 +434,14 @@ public function fetchAll_overs() {
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
         ->where('nbamins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
 
     if ($employee->count() > 0) {
-        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list_fetchAll_overs">
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
                 <tr>
                     <th>ID</th>
@@ -274,7 +487,9 @@ public function fetchAll_overs() {
         $output .= '</tbody></table>';
         echo $output;
     } else {
-        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
     }
 }
 
@@ -286,13 +501,14 @@ public function fetchAll_unders() {
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
         ->where('nbamins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
 
     $output = ''; // Initialize the $output variable
 
     if ($employee->count() > 0) {
-        $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="list_fetchAll_unders">
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
                 <tr>
                     <th>ID</th>
@@ -338,18 +554,65 @@ public function fetchAll_unders() {
         $output .= '</tbody></table>';
         echo $output;
     } else {
-        echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
     }
 }
 
 
-        public function fetchSettings() {
-            $employee = nbamins::where('team_id', 506)->get();
+public function fetchSettings() {
+           $employee = DB::table('nbamins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'today') // Condition on 'game yday/today'
+            ->get();
+
 
         $output = '';
         if ($employee->count() > 0) {
-            $output .= '<table class="table datatable" id="settings">
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
+
+public function fetchSettings_yday() {
+           $employee = DB::table('nbamins')
+            ->where('team_id', 506) // Condition on 'team_id'
+            ->where('game', 'yesterday') // Condition on 'game yday/today'
+            ->get();
+
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings">
+            <thead> 
               <tr>
                 <th>Date</th>
                 <th>Yesterday W-L Tally</th>
@@ -374,16 +637,21 @@ public function fetchAll_unders() {
             $output .= '</tbody></table>';
             echo $output;
         } else {
-            echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
         }
-    }
+}
 
-        public function fetchSettings_sou() {
-            $employee = nbamins::where('team_id', 507)->get();
+public function fetchSettings_sou() {
+            $employee = DB::table('nbamins')
+            ->where('nbamins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+            ->get();
 
         $output = '';
         if ($employee->count() > 0) {
-            $output .= '<table class="table w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="settings">
+            $output .= '<table class="table table-hover" id="settings">
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
               <tr>
                 <th>Date</th>
@@ -408,12 +676,14 @@ public function fetchAll_unders() {
             $output .= '</tbody></table>';
             echo $output;
         } else {
-            echo '<h1 class="text-center text-secondary my-5">No record in the database!</h1>';
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
         }
-    }
+}
  
     // insert a new employee ajax request
-    public function store(Request $request) {
+public function store(Request $request) {
    
     // Create a new employee record
     nbamins::create([
@@ -434,7 +704,7 @@ public function fetchAll_unders() {
         'status' => 200,
         'message' => 'Employee created successfully',
     ]);
-    }
+}
  
     // edit an employee ajax request
     public function edit(Request $request) {
@@ -506,4 +776,48 @@ public function fetchAll_unders() {
             // Delete the employee
     $emp->delete();
     }
+
+    // Your delete method
+public function setYesterday(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        nbamins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nbamins::where('game', 'today')->update(['game' => 'yesterday']);
+
+        // Insert new row with provided data
+        $newData = [
+            'team_id' => 506,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nbamins::insert($newData);
+
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
+
+
+
+
 }
