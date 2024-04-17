@@ -57,8 +57,16 @@ Route::get('/nba2minsou', 'NBAmins@nba2minsou');
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
 	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
 	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
+
+	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
+	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
+	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
+
 	Route::get('/fetchAll_overs', [AdminController::class, 'fetchAll_overs'])->name('fetchAll_overs');
 	Route::get('/fetchAll_unders', [AdminController::class, 'fetchAll_unders'])->name('fetchAll_unders');
+
+
+	Route::delete('/setYesterday', [AdminController::class, 'setYesterday'])->name('setYesterday');
 
 	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
 	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
@@ -66,6 +74,7 @@ Route::get('/nba2minsou', 'NBAmins@nba2minsou');
 
 
 	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
+	Route::get('/fetchSettings_yday', [AdminController::class, 'fetchSettings_yday'])->name('fetchSettings_yday');
 	Route::get('/fetchsettings_sou', [AdminController::class, 'fetchsettings_sou'])->name('fetchsettings_sou');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');

@@ -33,26 +33,40 @@
         </div> -->
       <div class="nba-container02">
          <div class="nba-container03">
-            <span class="nba-text">
+            <!-- <span class="nba-text">
             <span>Yesterday W-L Tally</span>
             <br>
             <span>{{ $data->category }}</span>
             <br>
             <span>{{ $data->mrt }}</span>
+            </span> -->
+            <span class="nba-text">
+            <span>&nbsp;</span>
+            <br>
+            <span>Tues 4/16</span>
+            <br>
+            <span>&nbsp;</span>
             </span>
          </div>
          <div class="nba-container04">
             <span class="nba-text009 ats_ou_text">
                <span><a href="{{url('nba2mins')}}">ATS</a></span>
-               <span><a href="{{url('nba2minsou')}}">OU</a></span></span>
+               <span><a href="{{url('nba2minsou')}}" style="color: #f28500;">OU</a></span></span>
          </div>
          <div class="nba-container05">
-            <span class="nba-text009">
+            <!-- <span class="nba-text009">
             <span>{!! $data->the_category !!}</span>
             <br>
             <span>{{ $data->one_loss }}</span>
             <br>
             <span>{{ $data->two_loss }}</span>
+            </span> -->
+            <span class="nba-text009">
+            <span>&nbsp;</span>
+            <br>
+            <span>Wed 4/17</span>
+            <br>
+            <span>&nbsp;</span>
             </span>
          </div>
       </div>

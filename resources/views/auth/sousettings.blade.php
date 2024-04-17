@@ -13,43 +13,75 @@
     </div>
 
 
+      <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="card">
+            <div class="card-body">
+              <div class="card-body d-flex justify-content-between align-items-center">
+                              <h5 class="card-title">Header Settings</h5>
+
+                              <!-- Buttons aligned to the right -->
+                              <div>
+                                  <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                                      <i class="bi-plus-circle me-2"></i>Add New NBA2Mins
+                                  </button>
+                                  <button type="button" class="btn btn-primary rounded-pill">
+                                      <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
+                                  </button>
+                              </div>
+                          </div>
+              <!-- Table with stripped rows -->
+              <div id="show_settings">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+              <!-- End Table with stripped rows -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">The Unders</h5>
+
+              <!-- Table with stripped rows -->
+              <div class="card-body" id="show_all_employees_overs">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+              <!-- End Table with stripped rows -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">The Overs</h5>
+              <!-- Table with stripped rows -->
+              <div class="card-body" id="show_all_employees_unders">
+                <div style="text-align:center;">
+                  <div class="spinner-grow" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                </div>
+              </div>
+              <!-- End Table with stripped rows -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
     <!-- Main content -->
     <section class="content">
-<div class="container">
-    <div class="row my-5">
-      <div class="col-lg-12">
-        <div class="card shadow">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="">Header Settings</h3>
-          </div>
-          <div class="card-body" id="show_settings">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row my-5">
-      <div class="col-lg-12">
-        <h2 class="text-center">NBA2MinSou Admin Panel</h2>
-        <div class="card shadow">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="">Manage Teams</h3>
-            <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addEmployeeModal"><i
-                class="bi-plus-circle me-2"></i>Add New NBA2MinSou</button>
-          </div>
-          <div class="card-body" id="show_all_employees_overs">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-          <div class="card-body" id="show_all_employees_unders">
-            <h1 class="text-center text-secondary my-5">Loading...</h1>
-          </div>
-
-              
-
-        </div>
-      </div>
-    </div>
-  </div>
   {{-- new employee modal --}}
 <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
   data-bs-backdrop="static" aria-hidden="true">
@@ -144,6 +176,11 @@
         <h5 class="modal-title" id="exampleModalLabel">Edit Header values</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
+                              <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
       <form action="#" method="POST" id="edit_header_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="header_id" id="header_id">
@@ -215,6 +252,11 @@
         <h5 class="modal-title" id="exampleModalLabel">Edit NBA2MinSou</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
+                              <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
       <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="emp_id" id="emp_id">
@@ -336,6 +378,7 @@
       // edit employee ajax request
       $(document).on('click', '.editIcon', function(e) {
         e.preventDefault();
+        show_load();
         let id = $(this).attr('id');
         $.ajax({
           url: '{{ route('edit') }}',
@@ -357,6 +400,7 @@
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
             $("#emp_id").val(response.id);
+            hide_load();
           }
         });
       });
@@ -510,6 +554,7 @@
       // edit Header ajax request
       $(document).on('click', '.editIconSettings', function(e) {
         e.preventDefault();
+        show_load();
         let id = $(this).attr('id');
         $.ajax({
           url: '{{ route('editSettings') }}',
@@ -526,12 +571,21 @@
             $("#date_settings").val(response.type);
             $("#week_text").val(response.the_category);
             $("#header_id").val(response.id);
+            hide_load();
           }
         });
       });
 
 
+function show_load(){  
+        $('.loadings').show();
+        $('form').hide();
+}
 
+function hide_load(){  
+        $('.loadings').hide();
+        $('form').show();
+}
     });
   </script>
     
