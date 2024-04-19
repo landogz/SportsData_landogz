@@ -45,7 +45,7 @@
             <span class="nba-text">
             <span>&nbsp;</span>
             <br>
-            <span>Wed 4/17</span>
+            <span>>Fri 4/19</span>
             <br>
             <span>&nbsp;</span>
             </span>
