@@ -805,6 +805,25 @@ public function setYesterday(Request $request) {
         ];
         nbamins::insert($newData);
 
+         // Insert new row with provided data
+        $newData = [
+            'team_id' => 507,
+            'category' => '0-0',
+            'mrt' => '0',
+            'one_loss' => '0-0',
+            'two_loss' => '0',
+            'type' => null,
+            'the_category' => 'This Week W-L',
+            'line' => null,
+            'avg_line' => null,
+            'avg_ldiff' => null,
+            'ytd' => null,
+            'game' => 'today', // Set game as 'today'
+            'created_at' => now(), // Current timestamp for created_at
+            'updated_at' => now(), // Current timestamp for updated_at
+        ];
+        nbamins::insert($newData);
+
 
         return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
     } catch (QueryException $e) {
