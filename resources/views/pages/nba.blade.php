@@ -25,7 +25,7 @@
 <div class="nba-container">
    <div class="nba-container01">
       @foreach ($combinedData as $data)
-         @if ($data->team_id  == '506') 
+         @if ($data->team_id  == '506' && $data->game  == 'today') 
           <!-- <div class="sports-data-division-wrapper" id="overtime">
             <div class="sports-data-header">
                 <h2>NBA MATCHUPS</h2>
@@ -43,7 +43,7 @@
             <span class="nba-text">
             <span>&nbsp;</span>
             <br>
-            <span>Tues 4/16</span>
+            <span>Wed 4/17</span>
             <br>
             <span>&nbsp;</span>
             </span>
@@ -64,7 +64,7 @@
             <span class="nba-text009">
             <span>&nbsp;</span>
             <br>
-            <span>Wed 4/17</span>
+            <span>Fri 4/19</span>
             <br>
             <span>&nbsp;</span>
             </span>
