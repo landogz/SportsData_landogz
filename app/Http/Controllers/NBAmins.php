@@ -17,6 +17,7 @@ class NBAmins extends Controller
     ->select('teams.*', 'nbamins.*') // Select all columns from both tables
     ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
     ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
     ->get();
 
 // dd($combinedData);
@@ -31,6 +32,7 @@ class NBAmins extends Controller
     ->select('teams.*', 'nbamins.*') // Select all columns from both tables
     ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
     ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
     ->get();
 
 // dd($combinedData);
