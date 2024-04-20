@@ -20,7 +20,32 @@
     background-repeat: no-repeat;
     padding: 3.5rem 0;
 }
+a:hover{
+   color:#f28500;
+}
 </style>
+
+@php
+    $goodCount = 0; // Initialize counter variable
+    $badCount = 0; // Initialize counter variable
+    $uglyCount = 0; // Initialize counter variable
+    $date_database = '';
+    // Calculate the count of items where the category is 'The Good'
+    foreach ($combinedData as $data) {
+      if ($data->team_id  == '506' && $data->game  == 'today') {
+            $date_database = $data->type;
+        }
+        if ($data->category == 'The Good') {
+            $goodCount++;
+        }
+        if ($data->category == 'The Bad') {
+            $badCount++;
+        }
+        if ($data->category == 'The Ugly') {
+            $uglyCount++;
+        }
+    }
+@endphp
     <div>
 <div class="nba-container">
    <div class="nba-container01">
@@ -43,7 +68,7 @@
             <span class="nba-text">
             <span>&nbsp;</span>
             <br>
-            <span>Fri 4/19</span>
+            <span><a href="{{url('nba2minsy')}}">Y'Day</a></span>
             <br>
             <span>&nbsp;</span>
             </span>
@@ -64,7 +89,7 @@
             <span class="nba-text009">
             <span>&nbsp;</span>
             <br>
-            <span>Fri 4/19</span>
+            <span>{{ $date_database }}</span>
             <br>
             <span>&nbsp;</span>
             </span>
@@ -73,27 +98,6 @@
       @endif 
       @endforeach
 
-@php
-    $goodCount = 0; // Initialize counter variable
-    $badCount = 0; // Initialize counter variable
-    $uglyCount = 0; // Initialize counter variable
-    $date_database = '';
-    // Calculate the count of items where the category is 'The Good'
-    foreach ($combinedData as $data) {
-      if ($data->team_id  == '506') {
-            $date_database = $data->type;
-        }
-        if ($data->category == 'The Good') {
-            $goodCount++;
-        }
-        if ($data->category == 'The Bad') {
-            $badCount++;
-        }
-        if ($data->category == 'The Ugly') {
-            $uglyCount++;
-        }
-    }
-@endphp
 
 <!-- the good loop -->
 
@@ -101,7 +105,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -151,7 +155,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
    </div>
 @endif 
@@ -223,7 +227,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -273,7 +277,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
    </div>
 @endif 
@@ -346,7 +350,7 @@
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container09">
          <h1 class="nba-text019">MRT</h1>
@@ -396,7 +400,7 @@
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">{{ $date_database }}</h1>
+         <h1 class="nba-text018"></h1>
       </div>
    </div>
 @endif 
@@ -461,6 +465,8 @@
 
 @endforeach
 
+<div class="nba-container18">
+      <p><a href="{{url('nba2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nba2minsouy')}}">Today</p></a></div>
 </div>
 
       
