@@ -68,6 +68,9 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 	Route::get('/fetchAll_overs', [AdminController::class, 'fetchAll_overs'])->name('fetchAll_overs');
 	Route::get('/fetchAll_unders', [AdminController::class, 'fetchAll_unders'])->name('fetchAll_unders');
 
+	Route::get('/fetchAll_overs_yday', [AdminController::class, 'fetchAll_overs_yday'])->name('fetchAll_overs_yday');
+	Route::get('/fetchAll_unders_yday', [AdminController::class, 'fetchAll_unders_yday'])->name('fetchAll_unders_yday');
+
 
 	Route::delete('/setYesterday', [AdminController::class, 'setYesterday'])->name('setYesterday');
 
@@ -79,10 +82,9 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
 	Route::get('/fetchSettings_yday', [AdminController::class, 'fetchSettings_yday'])->name('fetchSettings_yday');
 	Route::get('/fetchsettings_sou', [AdminController::class, 'fetchsettings_sou'])->name('fetchsettings_sou');
+	Route::get('/fetchSettings_sou_yday', [AdminController::class, 'fetchSettings_sou_yday'])->name('fetchSettings_sou_yday');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
-
-
 
 });
 

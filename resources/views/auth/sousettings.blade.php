@@ -13,69 +13,161 @@
     </div>
 
 
-      <section class="section">
+    <section class="section">
       <div class="row">
         <div class="col-lg-12">
-
           <div class="card">
             <div class="card-body">
-              <div class="card-body d-flex justify-content-between align-items-center">
-                              <h5 class="card-title">Header Settings</h5>
+              <h5 class="card-title">GAME</h5>
 
-                              <!-- Buttons aligned to the right -->
-                              <div>
-                                  <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
-                                      <i class="bi-plus-circle me-2"></i>Add New NBA2Mins
-                                  </button>
-                                  <button type="button" class="btn btn-primary rounded-pill">
-                                      <i class="bi-bookmark-plus-fill me-2"></i>Set this as Yesterday Data
-                                  </button>
+              <!-- Pills Tabs -->
+              <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">TODAY</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">YESTERDAY</button>
+                </li>
+              </ul>
+              <div class="tab-content pt-2" id="myTabContent">
+                <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
+                    <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title">TODAY'S TAB SETTINGS</h5>
+
+                                    <!-- Buttons aligned to the right -->
+                                    <div>
+                                        <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                                            <i class="bi-plus-circle me-2"></i>Add New NBA2Mins
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Table with stripped rows -->
+                                <div id="show_settings">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
                               </div>
+                            </div>
+
+                            <div class="card">
+                                        <div class="card-body">
+                                          <h5 class="card-title">The Overs</h5>
+
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_overs">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
+                                      <div class="card">
+                                        <div class="card-body">
+                                          <h5 class="card-title">The Unders</h5>
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_unders">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
                           </div>
-              <!-- Table with stripped rows -->
-              <div id="show_settings">
-                <div style="text-align:center;">
-                  <div class="spinner-grow" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                  </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="profile-tab">
+                  <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">YESTERDAY'S TAB SETTINGS</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_settings_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+
+
+
+                                    <div class="card">
+                                        <div class="card-body">
+                                          <h5 class="card-title">The Overs</h5>
+
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_overs_yday">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
+                                      <div class="card">
+                                        <div class="card-body">
+                                          <h5 class="card-title">The Unders</h5>
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_unders_yday">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
+
+
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+
+                          </div>
+                        </div>
+                    </section>
                 </div>
               </div>
-              <!-- End Table with stripped rows -->
-            </div>
-          </div>
 
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title">The Unders</h5>
-
-              <!-- Table with stripped rows -->
-              <div class="card-body" id="show_all_employees_overs">
-                <div style="text-align:center;">
-                  <div class="spinner-grow" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                  </div>
-                </div>
-              </div>
-              <!-- End Table with stripped rows -->
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title">The Overs</h5>
-              <!-- Table with stripped rows -->
-              <div class="card-body" id="show_all_employees_unders">
-                <div style="text-align:center;">
-                  <div class="spinner-grow" role="status">
-                    <span class="visually-hidden">Loading...</span>
-                  </div>
-                </div>
-              </div>
-              <!-- End Table with stripped rows -->
             </div>
           </div>
 
         </div>
+
+        
+
       </div>
     </section>
 
@@ -323,6 +415,17 @@
                <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="YTD">
             </div>            
           </div>
+          <div class="col-lg" id="stat">
+              <label for="team_update">Status</label>
+              <select name="team_status" id="team_status"  class="form-control">
+                <option value="">Select Here</option>
+                    <option value="Win">Win</option>
+                    <option value="Loss">Loss</option>
+                    <option value="Rain">Rain</option>
+                    <option value="Rain1">Rain1</option>
+                    <option value="Push">Push</option>
+            </select>
+            </div>
 
         </div>
         <div class="modal-footer">
@@ -361,7 +464,7 @@
             if (response.status == 200) {
               Swal.fire(
                 'Added!',
-                'Employee Added Successfully!',
+                'Team Added Successfully!',
                 'success'
               )
               fetchAllEmployees();
@@ -399,6 +502,7 @@
             $("#avg_line_update").val(response.avg_line);
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
+            $("#team_status").val(response.status);
             $("#emp_id").val(response.id);
             hide_load();
           }
@@ -422,7 +526,7 @@
             if (response.status == 200) {
               Swal.fire(
                 'Updated!',
-                'Employee Updated Successfully!',
+                'Team Updated Successfully!',
                 'success'
               )
               fetchAllEmployees();
@@ -534,6 +638,30 @@
             });
           }
         });
+
+        $.ajax({
+          url: '{{ route('fetchAll_overs_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_overs_yday").html(response);
+            $("#list_fetchAll_overs_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_unders_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_unders_yday").html(response);
+            $("#list_fetchAll_unders_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
       }
 
       function fetchSettings() {
@@ -546,6 +674,16 @@
              order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchSettings_sou_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_settings_yday").html(response);
+             $("#settings_yday").DataTable();
+
           }
         });
       }

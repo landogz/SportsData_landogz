@@ -20,7 +20,8 @@ class nbamins extends Model
         'line',
         'avg_line',
         'avg_ldiff',
-        'ytd'
+        'ytd',
+        'status'
 
     ];
 }
