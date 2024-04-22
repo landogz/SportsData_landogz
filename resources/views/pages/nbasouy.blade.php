@@ -155,12 +155,37 @@ a:hover{
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">W / L</h1>
       </div>
    </div>
 @endif 
 @foreach ($combinedData as $data)
         @if ($goodCount > 0 && $data->category == 'The Overs')  
+
+        @php
+            $image_display = '';
+
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -213,7 +238,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif
@@ -277,12 +302,38 @@ a:hover{
          <h1 class="nba-text043">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text018">W / L</h1>
       </div>
    </div>
 @endif 
 @foreach ($combinedData as $data)
         @if ($goodCount > 0 && $data->category == 'The Unders')  
+
+        @php
+            $image_display = '';
+            
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
+
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -335,7 +386,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif

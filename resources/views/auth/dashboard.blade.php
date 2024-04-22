@@ -450,6 +450,18 @@
                <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="YTD">
             </div>            
           </div>
+          
+          <div class="col-lg" id="stat">
+              <label for="team_update">Status</label>
+              <select name="team_status" id="team_status"  class="form-control">
+                <option value="">Select Here</option>
+                    <option value="Win">Win</option>
+                    <option value="Loss">Loss</option>
+                    <option value="Rain">Rain</option>
+                    <option value="Rain1">Rain1</option>
+                    <option value="Push">Push</option>
+            </select>
+            </div>
 
         </div>
         <div class="modal-footer">
@@ -526,6 +538,7 @@
             $("#avg_line_update").val(response.avg_line);
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
+            $("#team_status").val(response.status);
             $("#emp_id").val(response.id);
             hide_load();
           }

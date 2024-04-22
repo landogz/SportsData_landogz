@@ -27,6 +27,8 @@ class CreateAdminsTable extends Migration
             $table->string('avg_line');
             $table->string('avg_ldiff');
             $table->string('ytd');
+            $table->string('game')->default('today'); // Default value set to "today"
+            $table->string('status');
             $table->timestamps();
         });
          }

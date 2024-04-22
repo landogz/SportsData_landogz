@@ -256,12 +256,36 @@ public function fetchAll_yday() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -276,6 +300,7 @@ public function fetchAll_yday() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -323,12 +348,36 @@ public function fetchAll_bad_yday() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -343,6 +392,7 @@ public function fetchAll_bad_yday() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -390,12 +440,37 @@ public function fetchAll_ugly_yday() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -410,6 +485,7 @@ public function fetchAll_ugly_yday() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -493,6 +569,100 @@ public function fetchAll_overs() {
     }
 }
 
+
+public function fetchAll_overs_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Overs') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_overs_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
 public function fetchAll_unders() {
     $employee = DB::table('teams')
         ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
@@ -530,6 +700,9 @@ public function fetchAll_unders() {
             <tbody>';
 
         foreach ($employee as $rs) {
+
+
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -544,6 +717,100 @@ public function fetchAll_unders() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+public function fetchAll_unders_yday() {
+    $employee = DB::table('teams')
+        ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'nbamins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        ->where('nbamins.team_id', '!=', 507) // Additional condition on 'team_id'
+        ->where('nbamins.category', 'The Unders') // Additional condition on 'team_id'
+        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll_unders_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Category</th>
+                    <th>MRT</th>
+                    <th>1 Loss</th>
+                    <th>2 Loss</th>
+                    <th>Type</th>
+                    <th>The Category</th>
+                    <th>Line</th>
+                    <th>Avg Line</th>
+                    <th>Avg LDiff</th>
+                    <th>YTD</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->category . '</td>
+                <td>' . $rs->mrt . '</td>
+                <td>' . $rs->one_loss . '</td>
+                <td>' . $rs->two_loss . '</td>
+                <td>' . $rs->type . '</td>
+                <td>' . $rs->the_category . '</td>
+                <td>' . $rs->line . '</td>
+                <td>' . $rs->avg_line . '</td>
+                <td>' . $rs->avg_ldiff . '</td>
+                <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -681,6 +948,45 @@ public function fetchSettings_sou() {
               </div>';
         }
 }
+
+public function fetchSettings_sou_yday() {
+            $employee = DB::table('nbamins')
+            ->where('nbamins.team_id', 507) // Additional condition on 'team_id'
+            ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get();
+
+        $output = '';
+        if ($employee->count() > 0) {
+            $output .= '<table class="table table-hover" id="settings_yday">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+              <tr>
+                <th>Date</th>
+                <th>Yesterday W-L Tally</th>
+                <th>This Week W-L Tally</th>
+                <th>Week W-L Tally Text</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>';
+            foreach ($employee as $rs) {
+                $output .= '<tr>
+                <td>' . $rs->type .'</td>
+                <td>' . $rs->category . ' / ' . $rs->mrt .'</td>
+                <td>' . $rs->one_loss . ' / ' . $rs->two_loss .'</td>
+                <td>' . $rs->the_category .'</td>
+                <td>
+                  <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+              </tr>';
+            }
+            $output .= '</tbody></table>';
+            echo $output;
+        } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+        }
+}
  
     // insert a new employee ajax request
 public function store(Request $request) {
@@ -739,6 +1045,7 @@ public function store(Request $request) {
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,
+        'status' => $request->team_status,
     ];
  
         $emp->update($empData);
