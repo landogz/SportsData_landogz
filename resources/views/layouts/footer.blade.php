@@ -1,5 +1,6 @@
 <!--footer begin -->
 <style>
+    @import url(https://use.fontawesome.com/releases/v6.5.1/css/all.css);
     @media only screen and (max-width: 600px) {
   .landogz{
     position: relative !important;
@@ -7,6 +8,13 @@
   #image_landogz{
     width: 30% !important;
   }
+}
+.spoutible-icon {
+    background-image: url('img/logos/spoutible.png');
+    background-size: cover; /* Adjust as needed */
+    width: 24px; /* Adjust as needed */
+    height: 24px; /* Adjust as needed */
+    display: inline-block;
 }
 </style>
 <div class="footer" id="contact">
@@ -25,7 +33,7 @@
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
                                 <a href="https://twitter.com/sporstsdataq" target="_blank" class="social-icon">
-                                <img src="{{ asset('img/logos/twitter.png') }}" alt="">
+                                <i class="fa-brands fa-x-twitter" style="color:white"></i>
                                 </a>
                                 <!-- <a href="#" class="social-icon">
                                     <i class="fab fa-pinterest-p"></i>
@@ -37,10 +45,10 @@
                                     <i class="fab fa-linkedin"></i>
                                 </a>
                                 <a href="https://www.threads.net/" class="social-icon">
-                                <img src="{{ asset('img/logos/threads.png') }}" alt="">
+                                    <i class="fa-brands fa-threads"  style="color:white"></i>
                                 </a>
                                 <a href="https://spoutible.com/SportsData" target="_blank" class="social-icon">
-                                    <img src="{{ asset('img/logos/spoutible.png') }}" alt="">
+                                    <i class="spoutible-icon" style="color: white;"></i>
                                 </a>
                             </li>
                         </ul>
@@ -175,7 +183,7 @@
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>GRAPHICS</h3>
-                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
+                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                         <p>HTML Designs by <br> 'ROLAN'</p>
                     </div>
