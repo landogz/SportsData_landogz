@@ -98,6 +98,12 @@
           <span>NBA2MinsSou</span>
         </a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">
+          <i class="bi bi-card-list"></i>
+          <span>MLB2Mins</span>
+        </a>
+      </li>
 
     </ul>
 

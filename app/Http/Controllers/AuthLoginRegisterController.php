@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\nbamins;
+use App\Models\mlbmins;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 
 class AuthLoginRegisterController extends Controller
@@ -19,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings'
+            'logout', 'dashboard', 'sousettings','mlbsettings'
         ]);
     }
 
@@ -114,6 +115,26 @@ class AuthLoginRegisterController extends Controller
         // Process $teamsData as needed
 
         return view('auth.dashboard', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function mlbsettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 3)
+            ->where('league_id', 5)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.mlbadmin', compact('teamsData'));
         }
         
         return redirect()->route('login')

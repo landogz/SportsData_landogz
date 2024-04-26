@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MLBAdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,6 +46,10 @@ Route::get('/nba2minsy', 'NBAmins@index1');
 Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 
 
+Route::get('/mlb2mins', 'MLBmins@index');
+Route::get('/mlb2minsy', 'MLBmins@index1');
+
+
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
@@ -52,6 +57,7 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
+    Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::post('/logout', 'logout')->name('logout');
 
 
@@ -71,6 +77,21 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 	Route::get('/fetchAll_overs_yday', [AdminController::class, 'fetchAll_overs_yday'])->name('fetchAll_overs_yday');
 	Route::get('/fetchAll_unders_yday', [AdminController::class, 'fetchAll_unders_yday'])->name('fetchAll_unders_yday');
 
+	// MLB	ADMIN
+	Route::get('/fetchall_mlb', [MLBAdminController::class, 'fetchall_mlb'])->name('fetchall_mlb');
+	Route::get('/fetchall_mlby', [MLBAdminController::class, 'fetchall_mlby'])->name('fetchall_mlby');
+	Route::get('/fetchSettings_mlb', [MLBAdminController::class, 'fetchSettings_mlb'])->name('fetchSettings_mlb');
+	Route::get('/fetchsettings_mlb_yday', [MLBAdminController::class, 'fetchsettings_mlb_yday'])->name('fetchsettings_mlb_yday');
+	Route::get('/editSettings_mlb_today', [MLBAdminController::class, 'editSettings_mlb_today'])->name('editSettings_mlb_today');
+	Route::post('/updateSettings_today', [MLBAdminController::class, 'updateSettings_today'])->name('updateSettings_today');
+	Route::post('/updateSettings_yesterday', [MLBAdminController::class, 'updateSettings_yesterday'])->name('updateSettings_yesterday');
+	Route::delete('/setYesterday_mlb', [MLBAdminController::class, 'setYesterday_mlb'])->name('setYesterday_mlb');
+
+	Route::post('/store_mlb', [MLBAdminController::class, 'store_mlb'])->name('store_mlb');
+	Route::get('/edit_mlb', [MLBAdminController::class, 'edit_mlb'])->name('edit_mlb');
+	Route::delete('/delete_mlb', [MLBAdminController::class, 'delete_mlb'])->name('delete_mlb');
+	Route::post('/update_mlb', [MLBAdminController::class, 'update_mlb'])->name('update_mlb');
+
 
 	Route::delete('/setYesterday', [AdminController::class, 'setYesterday'])->name('setYesterday');
 
@@ -85,6 +106,9 @@ Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 	Route::get('/fetchSettings_sou_yday', [AdminController::class, 'fetchSettings_sou_yday'])->name('fetchSettings_sou_yday');
 	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
+
+
+
 
 });
 
