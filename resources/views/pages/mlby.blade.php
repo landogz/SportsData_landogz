@@ -24,10 +24,10 @@ a:hover{
    color:#f28500;
 }
 .nba-container08 {
-    width: 12% !important;
+    width: 14% !important;
 }
 .nba-container20 {
-    width: 12% !important;
+    width: 14% !important;
     border-color: #975737;
 }
 .nba-container07 {
