@@ -116,7 +116,7 @@ a:hover{
       <div class="nba-container08">
          <h1 class="nba-text019">Line</h1>
       </div>
-      <div class="nba-container13">
+      <div class="nba-container08">
          <h1 class="nba-text020">
             <span>Day of Week</span>
          </h1>
@@ -178,8 +178,8 @@ a:hover{
          <h1 class="nba-text044"> {{ $data->MLine }}
          </h1>
       </div>
-      <div class="nba-container24">
-         <h1 class="nba-text044"> {{ $data->team_fullname }} {{ $data->Week_Text }}
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Week_Text }}
          </h1>
       </div>
       <div class="nba-container20">
