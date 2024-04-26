@@ -1,0 +1,225 @@
+@extends('layouts.default')
+@section('content')
+
+<link rel="stylesheet" href="{{ asset('css/nba.css') }}">
+<link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
+
+
+<style>
+   body{
+     font-family: 'Times New Roman', sans-serif;
+                                                
+   }
+   h1, h2, h3, h4, h5, h6,span {
+    font-family: 'Times New Roman', sans-serif;
+}
+.nba-container02 {
+    background-image: url(/img/helmets/mlb2.png) !important;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 0;
+}
+a:hover{
+   color:#f28500;
+}
+.nba-container08 {
+    width: 12% !important;
+}
+.nba-container20 {
+    width: 12% !important;
+    border-color: #975737;
+}
+.nba-container07 {
+    background-color: #975737;
+}
+
+@media (max-width: 991px) {
+    .nba-container13,.nba-container24 {
+        width: 25%;
+    }
+}
+@media (max-width: 479px) {
+    .nba-container03 {
+        width: 30% !important;
+    }
+        .nba-container04 {
+        width: 40% !important;
+    }
+    .nba-container05 {
+        width: 30% !important;
+    }
+    .nba-container20 {
+       width: 11% !important;
+   }
+}
+</style>
+
+@php
+    $goodCount = 0; // Initialize counter variable
+    $date_database = '';
+
+    foreach ($combinedData as $data) {
+      if ($data->team_id  == '506' && $data->game  == 'yesterday') {
+            $date_database = $data->Series_Text;
+        }
+            $goodCount++;
+    }
+@endphp
+    <div>
+<div class="nba-container">
+   <div class="nba-container01">
+      @foreach ($combinedData as $data)
+         @if ($data->team_id  == '506' && $data->game  == 'yesterday') 
+          <!-- <div class="sports-data-division-wrapper" id="overtime">
+            <div class="sports-data-header">
+                <h2>NBA MATCHUPS</h2>
+            </div>
+        </div> -->
+      <div class="nba-container02">
+         <div class="nba-container03">
+            <span class="nba-text">
+            <span>&nbsp;</span>
+            <br>
+            <span><a href="{{url('mlb2mins')}}">Today</a></span>
+            <br>
+            <span>&nbsp;</span>
+            </span>
+         </div>
+         <div class="nba-container04">
+           <!--  <span class="nba-text009 ats_ou_text">
+               <span><a href="{{url('nba2mins')}}"  style="color: #f28500;">ATS</a></span>
+               <span><a href="{{url('nba2minsou')}}">OU</a></span></span> -->
+         </div>
+         <div class="nba-container05">
+            <span class="nba-text009">
+            <span>&nbsp;</span>
+            <br>
+            <span>{{ $date_database }}</span>
+            <br>
+            <span>&nbsp;</span>
+            </span>
+         </div>
+      </div>
+      @endif 
+      @endforeach
+
+
+<!-- the good loop -->
+
+@if ($goodCount > 0) 
+<div class="nba-container06">
+   <div class="nba-container07">
+      <div class="nba-container08">
+         <h1 class="nba-text018"></h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text019">Line</h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text020">
+            <span>Day of Week</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Day Site</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text030">Game No MRT</h1>
+      </div>
+      
+      <div class="nba-container08">
+         <h1 class="nba-text032">Game No Series</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text033">
+            <span>Line</span>
+         </h1>
+      </div>
+      <div class="nba-container08 dupimage">
+         <h1 class="nba-text018"></h1>
+      </div>
+   </div>
+@endif 
+@foreach ($combinedData as $data)
+        @if ($goodCount > 0 && $data->team_id  != '506' )  
+
+         @php
+            $image_display = '';
+            
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
+   <div class="nba-container18">
+      <div class="nba-container19">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text044"> {{ $data->team_fullname }} {{ $data->Week_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Even }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Np }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Series_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container19 dupimage">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      </div>
+   </div>
+        @endif
+
+@endforeach
+
+</div>
+
+
+<div class="nba-container18">
+      <p><a href="{{url('mlb2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('mlb2minsouy')}}">Today</p></a></div>
+</div>
+
+      
+   </div>
+</div>
+    </div>
+
+
+
+
+
+@endsection
