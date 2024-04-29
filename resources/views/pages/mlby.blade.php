@@ -124,7 +124,7 @@ a:hover{
          <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">L</h1>
+         <h1 class="nba-text019">Line</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text020">
@@ -150,7 +150,7 @@ a:hover{
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
-            <span>L</span>
+            <span>Line</span>
          </h1>
       </div>
       <div class="nba-container08 dupimage">
@@ -234,7 +234,7 @@ a:hover{
          <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">L</h1>
+         <h1 class="nba-text019">Line</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text020">
@@ -260,7 +260,7 @@ a:hover{
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
-            <span>L</span>
+            <span>Line</span>
          </h1>
       </div>
       <div class="nba-container08 dupimage">
@@ -344,7 +344,7 @@ a:hover{
          <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">L</h1>
+         <h1 class="nba-text019">Line</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text020">
@@ -370,7 +370,7 @@ a:hover{
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
-            <span>L</span>
+            <span>Line</span>
          </h1>
       </div>
       <div class="nba-container08 dupimage">
