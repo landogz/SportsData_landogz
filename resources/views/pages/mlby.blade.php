@@ -160,6 +160,30 @@ a:hover{
 @endif 
 @foreach ($combinedData as $data)
         @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Good' )  
+          @php
+            $image_display = '';
+
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -193,7 +217,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif
@@ -246,6 +270,30 @@ a:hover{
 @endif 
 @foreach ($combinedData as $data)
         @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Bad' )  
+         @php
+            $image_display = '';
+
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -279,7 +327,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif
@@ -332,6 +380,30 @@ a:hover{
 @endif 
 @foreach ($combinedData as $data)
         @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Ugly' )  
+          @php
+            $image_display = '';
+
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -365,7 +437,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif
