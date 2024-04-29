@@ -142,11 +142,11 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Game No MRT</h1>
+         <h1 class="nba-text030">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Game No Series</h1>
+         <h1 class="nba-text032">Series Site</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
@@ -228,11 +228,11 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Game No MRT</h1>
+         <h1 class="nba-text030">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Game No Series</h1>
+         <h1 class="nba-text032">Series Site</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
@@ -314,11 +314,11 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Game No MRT</h1>
+         <h1 class="nba-text030">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Game No Series</h1>
+         <h1 class="nba-text032">Series Site</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
