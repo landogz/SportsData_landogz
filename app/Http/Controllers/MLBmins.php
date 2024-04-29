@@ -14,6 +14,7 @@ public function index(){
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('mlbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.Game_Number') // Order by Game_Number
     ->get();
 
  // dd($combinedData);
@@ -27,6 +28,7 @@ public function index1(){
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.Game_Number') // Order by Game_Number
     ->get();
 
  // dd($combinedData);

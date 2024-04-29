@@ -69,7 +69,7 @@
 
                             <div class="card">
                               <div class="card-body">
-                                <h5 class="card-title">Teams</h5>
+                                <h5 class="card-title">The Good</h5>
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_mlb">
                                   <div style="text-align:center;">
@@ -80,6 +80,34 @@
                                 </div>
                                 <!-- End Table with stripped rows -->
                               </div>
+
+                              <div class="card-body">
+                                <h5 class="card-title">The Bad</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_bad">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
+                              <div class="card-body">
+                                <h5 class="card-title">The Ugly</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_ugly">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
+
                             </div>
 
                           </div>
@@ -109,10 +137,40 @@
 
                             <div class="card">
                               <div class="card-body">
-                                <h5 class="card-title">Teams</h5>
+                                <h5 class="card-title">The Good</h5>
 
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_mlb_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
+
+                              <div class="card-body">
+                                <h5 class="card-title">The Bad</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_yday_bad">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
+
+                              <div class="card-body">
+                                <h5 class="card-title">The Ugly</h5>
+
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_yday_ugly">
                                   <div style="text-align:center;">
                                     <div class="spinner-grow" role="status">
                                       <span class="visually-hidden">Loading...</span>
@@ -164,6 +222,19 @@
                     <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
                 @endforeach
             </select>
+            </div>
+
+            <div class="col-lg">
+              <label for="category">Category</label>
+              <select name="category"  id="category" class="form-control" required>
+                    <option value="The Good">The Good</option>
+                    <option value="The Bad">The Bad</option>
+                    <option value="The Ugly">The Ugly</option>
+            </select>
+            </div>
+            <div class="col-lg">
+              <label for="fname">Game Number</label>
+               <input type="text" name="game" id="game" class="form-control" placeholder="Game Rotation Number">
             </div>
 
           </div>
@@ -321,7 +392,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit NBA2Mins</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Edit MLB2Mins</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
@@ -343,6 +414,21 @@
                     <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
                 @endforeach
             </select>
+            </div>
+
+            <div class="col-lg">
+              <label for="category">Category</label>
+              <select name="category_update"  id="category_update" class="form-control" required>
+                    <option value="The Good">The Good</option>
+                    <option value="The Bad">The Bad</option>
+                    <option value="The Ugly">The Ugly</option>
+            </select>
+            </div>
+
+
+            <div class="col-lg">
+              <label for="fname">Game Number</label>
+               <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Game Rotation Number">
             </div>
 
           </div>
@@ -456,6 +542,8 @@
             $("#two_loss_update").val(response.Np);
             $("#type_update").val(response.Week_Text);
             $("#the_category_update").val(response.Series_Text);
+            $("#game_update").val(response.Game_Number);
+            $("#category_update").val(response.Category);
             $("#team_status").val(response.status);
             $("#emp_id").val(response.id);
             hide_load();
@@ -485,7 +573,7 @@
               )
               fetchAllEmployees();
             }
-            $("#edit_employee_btn").text('Update NBA2Mins');
+            $("#edit_employee_btn").text('Update MLB2Mins');
             $("#edit_employee_form")[0].reset();
             $("#editEmployeeModal").modal('hide');
             $('body').removeClass('modal-open'); // Remove modal-open class from body
@@ -671,6 +759,30 @@ $(document).on('click', '.set_yesterday', function(e) {
           }
         });
 
+        $.ajax({
+          url: '{{ route('fetchall_mlb_bad') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_bad").html(response);
+            $("#list_fetchAll").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchall_mlb_ugly') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_ugly").html(response);
+            $("#list_fetchAll").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
 
         //yday tab
         $.ajax({
@@ -678,6 +790,30 @@ $(document).on('click', '.set_yesterday', function(e) {
           method: 'get',
           success: function(response) {
             $("#show_all_mlb_yday").html(response);
+            $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchall_mlby_bad') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_yday_bad").html(response);
+            $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchall_mlby_ugly') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_yday_ugly").html(response);
             $("#list_fetchAll_yday").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page

@@ -6,6 +6,7 @@
     }
  
 </style>
+<div class="header">
 <div id="navbar" class="header-bottom">
 
 
@@ -39,13 +40,14 @@
                                     </a>
                                   </li>
                                  <li class="nav-item">
-                                    <a class="nav-link" href="{{url('odds')}}">ODDS</a>
-                                    <!-- <a class="nav-link" href="#">ODDS</a> -->
+                                    <!-- <a class="nav-link" href="{{url('odds')}}">ODDS</a> -->
+                                    <a class="nav-link" href="#">ODDS</a>
                                 </li> 
-                                <li class="nav-item">
+                                 <li class="nav-item">
+                                    <!-- <a class="nav-link" href="{{url('odds')}}">ODDS</a> -->
                                     <a class="nav-link" href="{{url('nba2mins')}}">2-Minutes</a>
-                                    <!-- <a class="nav-link" href="#">ODDS</a> -->
-                                </li>  
+                                </li> 
+
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
@@ -71,4 +73,5 @@
             </div>
         </div>
     </div>
+</div>
 </div>
