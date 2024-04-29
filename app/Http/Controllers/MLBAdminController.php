@@ -200,7 +200,7 @@ public function fetchall_mlby() {
         ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
         ->where('mlbmins.Category', 'The Good') // Additional condition on 'game yday/today'
-        ->orderBy('mlbmins.id')
+        ->orderBy('mlbmins.Game_Number')
         ->get();
 
     $output = ''; // Initialize the $output variable
@@ -285,7 +285,7 @@ public function fetchall_mlby_bad() {
         ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
         ->where('mlbmins.Category', 'The Bad') // Additional condition on 'game yday/today'
-        ->orderBy('mlbmins.id')
+        ->orderBy('mlbmins.Game_Number')
         ->get();
 
     $output = ''; // Initialize the $output variable
@@ -369,7 +369,7 @@ public function fetchall_mlby_ugly() {
         ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
         ->where('mlbmins.Category', 'The Ugly') // Additional condition on 'game yday/today'
-        ->orderBy('mlbmins.id')
+        ->orderBy('mlbmins.Game_Number')
         ->get();
 
     $output = ''; // Initialize the $output variable
