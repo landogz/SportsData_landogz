@@ -22,6 +22,8 @@ class CreateMlbmins extends Migration
             $table->string('Week_Text');
             $table->string('Series_Text');
             $table->string('Week_header_Text');
+            $table->string('Game_Number');
+            $table->string('Category');
             $table->string('game')->default('today');
             $table->string('status');
             $table->timestamps();

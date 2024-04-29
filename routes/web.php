@@ -79,7 +79,11 @@ Route::get('/mlb2minsy', 'MLBmins@index1');
 
 	// MLB	ADMIN
 	Route::get('/fetchall_mlb', [MLBAdminController::class, 'fetchall_mlb'])->name('fetchall_mlb');
+	Route::get('/fetchall_mlb_bad', [MLBAdminController::class, 'fetchall_mlb_bad'])->name('fetchall_mlb_bad');
+	Route::get('/fetchall_mlb_ugly', [MLBAdminController::class, 'fetchall_mlb_ugly'])->name('fetchall_mlb_ugly');
 	Route::get('/fetchall_mlby', [MLBAdminController::class, 'fetchall_mlby'])->name('fetchall_mlby');
+	Route::get('/fetchall_mlby_bad', [MLBAdminController::class, 'fetchall_mlby_bad'])->name('fetchall_mlby_bad');
+	Route::get('/fetchall_mlby_ugly', [MLBAdminController::class, 'fetchall_mlby_ugly'])->name('fetchall_mlby_ugly');
 	Route::get('/fetchSettings_mlb', [MLBAdminController::class, 'fetchSettings_mlb'])->name('fetchSettings_mlb');
 	Route::get('/fetchsettings_mlb_yday', [MLBAdminController::class, 'fetchsettings_mlb_yday'])->name('fetchsettings_mlb_yday');
 	Route::get('/editSettings_mlb_today', [MLBAdminController::class, 'editSettings_mlb_today'])->name('editSettings_mlb_today');

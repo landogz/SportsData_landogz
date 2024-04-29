@@ -24,10 +24,10 @@ a:hover{
    color:#f28500;
 }
 .nba-container08 {
-    width: 14% !important;
+    width: 8.75% !important;
 }
 .nba-container20 {
-    width: 14% !important;
+    width: 8.75% !important;
     border-color: #975737;
 }
 .nba-container07 {
@@ -57,13 +57,23 @@ a:hover{
 
 @php
     $goodCount = 0; // Initialize counter variable
+    $badCount = 0; // Initialize counter variable
+    $uglyCount = 0; // Initialize counter variable
     $date_database = '';
-
+    // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
       if ($data->team_id  == '506' && $data->game  == 'yesterday') {
             $date_database = $data->Series_Text;
         }
+        if ($data->Category == 'The Good') {
             $goodCount++;
+        }
+        if ($data->Category == 'The Bad') {
+            $badCount++;
+        }
+        if ($data->Category == 'The Ugly') {
+            $uglyCount++;
+        }
     }
 @endphp
     <div>
@@ -114,16 +124,21 @@ a:hover{
          <h1 class="nba-text018"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">Line</h1>
+         <h1 class="nba-text019">L</h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text020">
-            <span>Day of Week</span>
+            <span>Day Week</span>
          </h1>
       </div>
       <div class="nba-container08">
          <h1 class="nba-text025">
-            <span>Day Site</span>
+            <span>Site Day</span>
+         </h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text025">
+            <span>The Good</span>
          </h1>
       </div>
       <div class="nba-container08">
@@ -135,7 +150,7 @@ a:hover{
       </div>
       <div class="nba-container08">
          <h1 class="nba-text033">
-            <span>Line</span>
+            <span>L</span>
          </h1>
       </div>
       <div class="nba-container08 dupimage">
@@ -144,32 +159,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($goodCount > 0 && $data->team_id  != '506' )  
-
-         @php
-            $image_display = '';
-            
-            switch ($data->status) {
-              case 'Win':
-                  $image_display = 'img/adds/money.png';
-                  break;
-              case 'Loss':
-                  $image_display = 'img/adds/trash.png';
-                  break;
-              case 'Rain':
-                  $image_display = 'img/adds/rain.png';
-                  break;
-              case 'Rain1':
-                  $image_display = 'img/adds/rain1.png';
-                  break;
-              case 'Push':
-                  $image_display = 'img/adds/push.png';
-                  break;
-              default:
-                  $image_display = $data->logo; // You can set a default image here if needed
-                  break;
-          }
-        @endphp
+        @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Good' )  
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
@@ -179,11 +169,15 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container20">
-         <h1 class="nba-text044"> {{ $data->Week_Text }}
+         <h1 class="nba-text044">{{ $data->Week_Text }}
          </h1>
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->Even }}
+         </h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text052">{{ $data->Game_Number }}
          </h1>
       </div>
       <div class="nba-container20">
@@ -199,7 +193,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
       </div>
    </div>
         @endif
@@ -208,6 +202,177 @@ a:hover{
 
 </div>
 
+
+@if ($badCount > 0) 
+<div class="nba-container06">
+   <div class="nba-container07">
+      <div class="nba-container08">
+         <h1 class="nba-text018"></h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text019">L</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text020">
+            <span>Day Week</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Site Day</span>
+         </h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text025">
+            <span>The Bad</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text030">Game No MRT</h1>
+      </div>
+      
+      <div class="nba-container08">
+         <h1 class="nba-text032">Game No Series</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text033">
+            <span>L</span>
+         </h1>
+      </div>
+      <div class="nba-container08 dupimage">
+         <h1 class="nba-text018"></h1>
+      </div>
+   </div>
+@endif 
+@foreach ($combinedData as $data)
+        @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Bad' )  
+   <div class="nba-container18">
+      <div class="nba-container19">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044">{{ $data->Week_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Even }}
+         </h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text052">{{ $data->Game_Number }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Np }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Series_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container19 dupimage">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+      </div>
+   </div>
+        @endif
+
+@endforeach
+
+</div>
+
+
+@if ($badCount > 0) 
+<div class="nba-container06">
+   <div class="nba-container07">
+      <div class="nba-container08">
+         <h1 class="nba-text018"></h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text019">L</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text020">
+            <span>Day Week</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Site Day</span>
+         </h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text025">
+            <span>The Ugly</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text030">Game No MRT</h1>
+      </div>
+      
+      <div class="nba-container08">
+         <h1 class="nba-text032">Game No Series</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text033">
+            <span>L</span>
+         </h1>
+      </div>
+      <div class="nba-container08 dupimage">
+         <h1 class="nba-text018"></h1>
+      </div>
+   </div>
+@endif 
+@foreach ($combinedData as $data)
+        @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Ugly' )  
+   <div class="nba-container18">
+      <div class="nba-container19">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044">{{ $data->Week_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Even }}
+         </h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text052">{{ $data->Game_Number }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Np }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Series_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container19 dupimage">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+      </div>
+   </div>
+        @endif
+
+@endforeach
+
+</div>
 
 <div class="nba-container18">
       <p><a href="{{url('mlb2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('mlb2mins')}}">Today</p></a></div>

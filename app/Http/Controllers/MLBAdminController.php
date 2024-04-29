@@ -17,6 +17,7 @@ public function fetchall_mlb() {
         ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
         ->where('mlbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Good') // Additional condition on 'game yday/today'
         ->orderBy('mlbmins.id')
         ->get();
 
@@ -28,6 +29,7 @@ public function fetchall_mlb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th>Team Name</th>
                     <th>Line</th>
                     <th>Day of Week</th>
@@ -43,6 +45,7 @@ public function fetchall_mlb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
@@ -65,15 +68,16 @@ public function fetchall_mlb() {
     }
 }
 
-// yesterday tab
-public function fetchall_mlby() {
+
+public function fetchall_mlb_bad() {
     $employee = DB::table('teams')
         ->join('mlbmins', 'teams.id', '=', 'mlbmins.team_id') // Left join on 'team_id'
         ->select('teams.*', 'mlbmins.*') // Select all columns from both tables
         ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
         ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
-        ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('mlbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Bad') // Additional condition on 'game yday/today'
         ->orderBy('mlbmins.id')
         ->get();
 
@@ -85,6 +89,129 @@ public function fetchall_mlby() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th>Team Name</th>
+                    <th>Line</th>
+                    <th>Day of Week</th>
+                    <th>Day Site</th>
+                    <th>Series MRT</th>
+                    <th>Game No Series</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->MLine . '</td>
+                <td>' . $rs->Week_Text . '</td>
+                <td>' . $rs->Even . '</td>
+                <td>' . $rs->Np . '</td>
+                <td>' . $rs->Series_Text . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchall_mlb_ugly() {
+    $employee = DB::table('teams')
+        ->join('mlbmins', 'teams.id', '=', 'mlbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'mlbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 5) // Additional condition on 'league_id'
+        ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('mlbmins.game', 'today') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Ugly') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th>Team Name</th>
+                    <th>Line</th>
+                    <th>Day of Week</th>
+                    <th>Day Site</th>
+                    <th>Series MRT</th>
+                    <th>Game No Series</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->MLine . '</td>
+                <td>' . $rs->Week_Text . '</td>
+                <td>' . $rs->Even . '</td>
+                <td>' . $rs->Np . '</td>
+                <td>' . $rs->Series_Text . '</td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+
+// yesterday tab
+public function fetchall_mlby() {
+    $employee = DB::table('teams')
+        ->join('mlbmins', 'teams.id', '=', 'mlbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'mlbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 5) // Additional condition on 'league_id'
+        ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Good') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
                     <th>Team Name</th>
                     <th>Line</th>
                     <th>Day of Week</th>
@@ -124,6 +251,176 @@ public function fetchall_mlby() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->MLine . '</td>
+                <td>' . $rs->Week_Text . '</td>
+                <td>' . $rs->Even . '</td>
+                <td>' . $rs->Np . '</td>
+                <td>' . $rs->Series_Text . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+
+public function fetchall_mlby_bad() {
+    $employee = DB::table('teams')
+        ->join('mlbmins', 'teams.id', '=', 'mlbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'mlbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 5) // Additional condition on 'league_id'
+        ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Bad') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th>Team Name</th>
+                    <th>Line</th>
+                    <th>Day of Week</th>
+                    <th>Day Site</th>
+                    <th>Series MRT</th>
+                    <th>Game No Series</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
+                <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->MLine . '</td>
+                <td>' . $rs->Week_Text . '</td>
+                <td>' . $rs->Even . '</td>
+                <td>' . $rs->Np . '</td>
+                <td>' . $rs->Series_Text . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                <td>
+                    <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
+                    <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+                </td>
+            </tr>';
+        }
+
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+        echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                No record in the database!
+              </div>';
+    }
+}
+
+public function fetchall_mlby_ugly() {
+    $employee = DB::table('teams')
+        ->join('mlbmins', 'teams.id', '=', 'mlbmins.team_id') // Left join on 'team_id'
+        ->select('teams.*', 'mlbmins.*') // Select all columns from both tables
+        ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        ->where('teams.league_id', 5) // Additional condition on 'league_id'
+        ->where('mlbmins.team_id', '!=', 506) // Additional condition on 'team_id'
+        ->where('mlbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->where('mlbmins.Category', 'The Ugly') // Additional condition on 'game yday/today'
+        ->orderBy('mlbmins.id')
+        ->get();
+
+    $output = ''; // Initialize the $output variable
+
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="list_fetchAll">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+                <tr>
+                    <th>ID</th>
+                    <th>Team ID</th>
+                    <th>Game Number</th>
+                    <th>Team Name</th>
+                    <th>Line</th>
+                    <th>Day of Week</th>
+                    <th>Day Site</th>
+                    <th>Series MRT</th>
+                    <th>Game No Series</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>';
+
+        foreach ($employee as $rs) {
+
+             $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
+            $output .= '<tr>
+                <td>' . $rs->id . '</td>
+                <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
@@ -274,7 +571,9 @@ public function store_mlb(Request $request) {
         'Even' => $request->one_loss,
         'Np' => $request->two_loss,
         'Week_Text' => $request->type,
-        'Series_Text' => $request->the_category
+        'Series_Text' => $request->the_category,
+        'Game_Number' => $request->game,
+        'Category' => $request->category
     ]);
 
     return response()->json([
@@ -297,6 +596,8 @@ public function store_mlb(Request $request) {
         'Np' => $request->two_loss_update,
         'Week_Text' => $request->type_update,
         'Series_Text' => $request->the_category_update,
+        'Game_Number' => $request->game_update,
+        'Category' => $request->category_update,
         'status' => $request->team_status,
     ];
  
