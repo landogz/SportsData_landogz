@@ -181,6 +181,9 @@ a:hover{
               case 'Push':
                   $image_display = 'img/adds/push.png';
                   break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
+                  break;
               default:
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
@@ -327,6 +330,9 @@ a:hover{
                   break;
               case 'Push':
                   $image_display = 'img/adds/push.png';
+                  break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
                   break;
               default:
                   $image_display = $data->logo; // You can set a default image here if needed

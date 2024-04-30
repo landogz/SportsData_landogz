@@ -460,6 +460,7 @@
                     <option value="Rain">Rain</option>
                     <option value="Rain1">Rain1</option>
                     <option value="Push">Push</option>
+                    <option value="Ghost">Ghost</option>
             </select>
             </div>
 

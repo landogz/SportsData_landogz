@@ -232,10 +232,6 @@
                     <option value="The Ugly">The Ugly</option>
             </select>
             </div>
-            <div class="col-lg">
-              <label for="fname">Game Number</label>
-               <input type="text" name="game" id="game" class="form-control" placeholder="Game Rotation Number">
-            </div>
 
           </div>
           <div class="row mb-4">
@@ -244,24 +240,34 @@
                <input type="text" name="mrt" class="form-control" placeholder="Line">
             </div>
             <div class="col-lg">
-              <label for="one_loss">Day Site</label>
-               <input type="text" name="one_loss" class="form-control" placeholder="Day Site" >
+              <label for="type">Day Week</label>
+               <input type="text" name="type" class="form-control" placeholder="Day of Week" >
             </div>
             <div class="col-lg">
-              <label for="two_loss">Game No MRT</label>
-               <input type="text" name="two_loss" class="form-control" placeholder="Game No MRT" >
-            </div>          
+              <label for="one_loss">Day Site</label>
+               <input type="text" name="one_loss" class="form-control" placeholder="Day Site" >
+            </div>         
           </div>
-
           <div class="row mb-4">
             <div class="col-lg">
-              <label for="type">Day of Week</label>
-               <input type="text" name="type" class="form-control" placeholder="Day of Week" >
-            </div> 
+              <label for="fname">Middle Text</label>
+               <input type="text" name="middle" class="form-control" placeholder="Middle Text">
+            </div>         
+          </div>
+
+          <div class="row mb-4"> 
 
             <div class="col-lg">
-              <label for="the_category">Game No Series</label>
-              <input type="text" name="the_category" class="form-control" placeholder="Game No Series" >
+              <label for="fname">Game Number</label>
+               <input type="text" name="game" id="game" class="form-control" placeholder="Game Rotation Number">
+            </div>
+            <div class="col-lg">
+              <label for="two_loss">Series MRT</label>
+               <input type="text" name="two_loss" class="form-control" placeholder="Series MRT" >
+            </div> 
+            <div class="col-lg">
+              <label for="the_category">Series Site</label>
+              <input type="text" name="the_category" class="form-control" placeholder="Series Site" >
             </div>           
           </div>
 
@@ -308,6 +314,112 @@
     </div>
   </div>
 </div>
+
+
+
+{{-- edit employee modal --}}
+<div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+  data-bs-backdrop="static" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit MLB2Mins</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
+                              <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
+      <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
+        @csrf
+        <input type="hidden" name="emp_id" id="emp_id">
+         <div class="modal-body p-4 bg-light">
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="team_update">Team</label>
+              <select name="team_update" id="team_update"  class="form-control" required>
+                <option value="">Select Team</option>
+                @foreach($teamsData as $teamName)
+                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
+                @endforeach
+            </select>
+            </div>
+
+            <div class="col-lg">
+              <label for="category">Category</label>
+              <select name="category_update"  id="category_update" class="form-control" required>
+                    <option value="The Good">The Good</option>
+                    <option value="The Bad">The Bad</option>
+                    <option value="The Ugly">The Ugly</option>
+            </select>
+            </div>
+
+          </div>
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="fname">Line</label>
+               <input type="text" name="mrt_update" id="mrt_update" class="form-control" placeholder="Line">
+            </div>
+            <div class="col-lg">
+              <label for="one_loss">Day Site</label>
+               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="Day Site" >
+            </div>
+            <div class="col-lg">
+              <label for="type">Day Week</label>
+               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Day of Week" >
+            </div>          
+          </div>
+
+
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="fname">Middle Text</label>
+               <input type="text" name="middle_update" id="middle_update" class="form-control" placeholder="Middle Text">
+            </div>         
+          </div>
+
+
+          <div class="row mb-4">
+            <div class="col-lg">
+              <label for="fname">Game Number</label>
+               <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Game Rotation Number">
+            </div>
+            <div class="col-lg">
+              <label for="two_loss">Series MRT</label>
+               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Series MRT" >
+            </div>  
+            <div class="col-lg">
+              <label for="the_category">Series Site</label>
+              <input type="text" name="the_category_update" id="the_category_update" class="form-control" placeholder="Series Site">
+            </div>           
+          </div>
+
+
+          <div class="col-lg" id="stat">
+              <label for="team_update">Status</label>
+              <select name="team_status" id="team_status"  class="form-control">
+                <option value="">Select Here</option>
+                    <option value="Win">Win</option>
+                    <option value="Loss">Loss</option>
+                    <option value="Rain">Rain</option>
+                    <option value="Rain1">Rain1</option>
+                    <option value="Push">Push</option>
+                    <option value="Ghost">Ghost</option>
+            </select>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update MLB2Mins</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+ 
 
 
 {{-- edit header modal --}}
@@ -386,102 +498,6 @@
   </div>
 </div>
  
-{{-- edit employee modal --}}
-<div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-  data-bs-backdrop="static" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Edit MLB2Mins</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-
-                            <div class="loadings" style="text-align:center;height: 200px;display: flex;align-items: center;justify-content: center;">
-                              <div class="spinner-grow" role="status">
-                                <span class="visually-hidden">Loading...</span>
-                              </div>
-                            </div>
-      <form action="#" method="POST" id="edit_employee_form" enctype="multipart/form-data">
-        @csrf
-        <input type="hidden" name="emp_id" id="emp_id">
-         <div class="modal-body p-4 bg-light">
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="team_update">Team</label>
-              <select name="team_update" id="team_update"  class="form-control" required>
-                <option value="">Select Team</option>
-                @foreach($teamsData as $teamName)
-                    <option value="{{ $teamName->id }}">{{  $teamName->team_fullname }} </option>
-                @endforeach
-            </select>
-            </div>
-
-            <div class="col-lg">
-              <label for="category">Category</label>
-              <select name="category_update"  id="category_update" class="form-control" required>
-                    <option value="The Good">The Good</option>
-                    <option value="The Bad">The Bad</option>
-                    <option value="The Ugly">The Ugly</option>
-            </select>
-            </div>
-
-
-            <div class="col-lg">
-              <label for="fname">Game Number</label>
-               <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Game Rotation Number">
-            </div>
-
-          </div>
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="fname">Line</label>
-               <input type="text" name="mrt_update" id="mrt_update" class="form-control" placeholder="Line">
-            </div>
-            <div class="col-lg">
-              <label for="one_loss">Day Site</label>
-               <input type="text" name="one_loss_update" id="one_loss_update" class="form-control" placeholder="Day Site" >
-            </div>
-            <div class="col-lg">
-              <label for="two_loss">Game No MRT</label>
-               <input type="text" name="two_loss_update" id="two_loss_update" class="form-control" placeholder="Game No MRT" >
-            </div>            
-          </div>
-
-
-          <div class="row mb-4">
-            <div class="col-lg">
-              <label for="type">Day of Week</label>
-               <input type="text" name="type_update" id="type_update" class="form-control" placeholder="Day of Week" >
-            </div>
-            <div class="col-lg">
-              <label for="the_category">Game No Series</label>
-              <input type="text" name="the_category_update" id="the_category_update" class="form-control" placeholder="Game No Series" required>
-            </div>           
-          </div>
-
-
-          <div class="col-lg" id="stat">
-              <label for="team_update">Status</label>
-              <select name="team_status" id="team_status"  class="form-control">
-                <option value="">Select Here</option>
-                    <option value="Win">Win</option>
-                    <option value="Loss">Loss</option>
-                    <option value="Rain">Rain</option>
-                    <option value="Rain1">Rain1</option>
-                    <option value="Push">Push</option>
-            </select>
-            </div>
-
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="edit_employee_btn" class="btn btn-success">Update MLB2Mins</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
- 
     </section>
     <!-- /.content -->
   <script src='https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js'></script>
@@ -544,6 +560,7 @@
             $("#the_category_update").val(response.Series_Text);
             $("#game_update").val(response.Game_Number);
             $("#category_update").val(response.Category);
+            $("#middle_update").val(response.Middle_text);
             $("#team_status").val(response.status);
             $("#emp_id").val(response.id);
             hide_load();

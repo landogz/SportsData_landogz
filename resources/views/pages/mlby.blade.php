@@ -53,6 +53,9 @@ a:hover{
        width: 11% !important;
    }
 }
+.nba-container01 {
+    padding: 20px 0px !important;
+}
 </style>
 
 @php
@@ -179,6 +182,9 @@ a:hover{
               case 'Push':
                   $image_display = 'img/adds/push.png';
                   break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
+                  break;
               default:
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
@@ -201,7 +207,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">
@@ -289,6 +295,9 @@ a:hover{
               case 'Push':
                   $image_display = 'img/adds/push.png';
                   break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
+                  break;
               default:
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
@@ -311,7 +320,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">
@@ -399,6 +408,9 @@ a:hover{
               case 'Push':
                   $image_display = 'img/adds/push.png';
                   break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
+                  break;
               default:
                   $image_display = $data->logo; // You can set a default image here if needed
                   break;
@@ -421,7 +433,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">

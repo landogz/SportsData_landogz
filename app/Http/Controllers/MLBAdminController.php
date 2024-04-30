@@ -30,12 +30,14 @@ public function fetchall_mlb() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th  style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -47,10 +49,12 @@ public function fetchall_mlb() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -90,12 +94,14 @@ public function fetchall_mlb_bad() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th  style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -107,10 +113,12 @@ public function fetchall_mlb_bad() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -150,12 +158,14 @@ public function fetchall_mlb_ugly() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -167,10 +177,12 @@ public function fetchall_mlb_ugly() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -212,12 +224,14 @@ public function fetchall_mlby() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -243,6 +257,9 @@ public function fetchall_mlby() {
                     case 'Push':
                         $image_display = 'push.png';
                         break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
                     default:
                         $image_display = 'null.png'; 
                         break;
@@ -253,10 +270,12 @@ public function fetchall_mlby() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
@@ -297,12 +316,14 @@ public function fetchall_mlby_bad() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -328,6 +349,9 @@ public function fetchall_mlby_bad() {
                     case 'Push':
                         $image_display = 'push.png';
                         break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
                     default:
                         $image_display = 'null.png'; 
                         break;
@@ -338,10 +362,12 @@ public function fetchall_mlby_bad() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
@@ -381,12 +407,14 @@ public function fetchall_mlby_ugly() {
                     <th>ID</th>
                     <th>Team ID</th>
                     <th>Game Number</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
+                    <th>Category</th>
                     <th>Line</th>
                     <th>Day of Week</th>
                     <th>Day Site</th>
+                    <th>Middle Text</th>
                     <th>Series MRT</th>
-                    <th>Game No Series</th>
+                    <th>Series Site</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -412,6 +440,9 @@ public function fetchall_mlby_ugly() {
                     case 'Push':
                         $image_display = 'push.png';
                         break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
                     default:
                         $image_display = 'null.png'; 
                         break;
@@ -422,10 +453,12 @@ public function fetchall_mlby_ugly() {
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
+                <td>' . $rs->Category . '</td>
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
                 <td>' . $rs->Np . '</td>
+                <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
@@ -573,7 +606,8 @@ public function store_mlb(Request $request) {
         'Week_Text' => $request->type,
         'Series_Text' => $request->the_category,
         'Game_Number' => $request->game,
-        'Category' => $request->category
+        'Category' => $request->category,
+        'Middle_text' => $request->middle
     ]);
 
     return response()->json([
@@ -598,6 +632,7 @@ public function store_mlb(Request $request) {
         'Series_Text' => $request->the_category_update,
         'Game_Number' => $request->game_update,
         'Category' => $request->category_update,
+        'Middle_text' => $request->middle_update,
         'status' => $request->team_status,
     ];
  
