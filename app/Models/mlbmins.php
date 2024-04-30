@@ -19,6 +19,7 @@ class mlbmins extends Model
         'Week_header_Text',
         'Game_Number',
         'Category',
+        'Middle_text',
         'game',
         'status'
 

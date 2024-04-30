@@ -42,7 +42,7 @@ public function fetchAll() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -109,7 +109,7 @@ public function fetchAll_bad() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -176,7 +176,7 @@ public function fetchAll_ugly() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -245,7 +245,7 @@ public function fetchAll_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -337,7 +337,7 @@ public function fetchAll_bad_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -429,7 +429,7 @@ public function fetchAll_ugly_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -522,7 +522,7 @@ public function fetchAll_overs() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -590,7 +590,7 @@ public function fetchAll_overs_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -683,7 +683,7 @@ public function fetchAll_unders() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>
@@ -755,7 +755,7 @@ public function fetchAll_unders_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
-                    <th>Team Name</th>
+                    <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
                     <th>1 Loss</th>

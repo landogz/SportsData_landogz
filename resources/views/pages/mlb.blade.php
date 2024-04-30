@@ -53,6 +53,9 @@ a:hover{
        width: 11% !important;
    }
 }
+.nba-container01 {
+    padding: 20px 0px !important;
+}
 </style>
 
 @php
@@ -177,7 +180,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">
@@ -263,7 +266,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">
@@ -349,7 +352,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container24">
-         <h1 class="nba-text052">{{ $data->Game_Number }}
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
          </h1>
       </div>
       <div class="nba-container20">
