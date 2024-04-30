@@ -105,13 +105,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container09">
-         <h1 class="nba-text019">MRT</h1>
+         <h1 class="nba-text025">MRT</h1>
       </div>
       <div class="nba-container10">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>One</span>
             <br>
             <span>Loss</span>
@@ -127,16 +127,16 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container12">
-         <h1 class="nba-text030">Type</h1>
+         <h1 class="nba-text025">Type</h1>
       </div>
       <div class="nba-container13">
-         <h1 class="nba-text031">The Good</h1>
+         <h1 class="nba-text025">The Good</h1>
       </div>
       <div class="nba-container14">
-         <h1 class="nba-text032">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container15">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>Line</span>
@@ -144,7 +144,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container16">
-         <h1 class="nba-text038">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>LDiff</span>
@@ -152,10 +152,10 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container17">
-         <h1 class="nba-text043">YTD</h1>
+         <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">W / L</h1>
+         <h1 class="nba-text025">W / L</h1>
       </div>
    </div>
 @endif 
@@ -256,13 +256,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container09">
-         <h1 class="nba-text019">MRT</h1>
+         <h1 class="nba-text025">MRT</h1>
       </div>
       <div class="nba-container10">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>One</span>
             <br>
             <span>Loss</span>
@@ -278,16 +278,16 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container12">
-         <h1 class="nba-text030">Type</h1>
+         <h1 class="nba-text025">Type</h1>
       </div>
       <div class="nba-container13">
-         <h1 class="nba-text031">The Bad</h1>
+         <h1 class="nba-text025">The Bad</h1>
       </div>
       <div class="nba-container14">
-         <h1 class="nba-text032">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container15">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>Line</span>
@@ -295,7 +295,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container16">
-         <h1 class="nba-text038">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>LDiff</span>
@@ -303,10 +303,10 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container17">
-         <h1 class="nba-text043">YTD</h1>
+         <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">W / L<h1>
+         <h1 class="nba-text025">W / L<h1>
       </div>
    </div>
 @endif 
@@ -406,13 +406,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container09">
-         <h1 class="nba-text019">MRT</h1>
+         <h1 class="nba-text025">MRT</h1>
       </div>
       <div class="nba-container10">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>One</span>
             <br>
             <span>Loss</span>
@@ -428,16 +428,16 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container12">
-         <h1 class="nba-text030">Type</h1>
+         <h1 class="nba-text025">Type</h1>
       </div>
       <div class="nba-container13">
-         <h1 class="nba-text031">The Ugly</h1>
+         <h1 class="nba-text025">The Ugly</h1>
       </div>
       <div class="nba-container14">
-         <h1 class="nba-text032">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container15">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>Line</span>
@@ -445,7 +445,7 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container16">
-         <h1 class="nba-text038">
+         <h1 class="nba-text025">
             <span>Avg</span>
             <br>
             <span>LDiff</span>
@@ -453,10 +453,10 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container17">
-         <h1 class="nba-text043">YTD</h1>
+         <h1 class="nba-text025">YTD</h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018">W / L</h1>
+         <h1 class="nba-text025">W / L</h1>
       </div>
    </div>
 @endif 

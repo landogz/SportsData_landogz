@@ -305,7 +305,7 @@ public function fetchAll_yday() {
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
                 </td>
-            </tr>';
+            </tr>'; 
         }
 
         $output .= '</tbody></table>';
