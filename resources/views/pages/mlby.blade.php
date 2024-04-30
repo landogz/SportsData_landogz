@@ -269,7 +269,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Bad' )  
+        @if ($badCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Bad' )  
          @php
             $image_display = '';
 
@@ -337,7 +337,7 @@ a:hover{
 </div>
 
 
-@if ($badCount > 0) 
+@if ($uglycount > 0) 
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
@@ -379,7 +379,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($goodCount > 0 && $data->team_id  != '506'  && $data->Category == 'The Ugly' )  
+        @if ($uglycount > 0 && $data->team_id  != '506'  && $data->Category == 'The Ugly' )  
           @php
             $image_display = '';
 
