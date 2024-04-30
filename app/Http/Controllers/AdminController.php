@@ -373,6 +373,9 @@ public function fetchAll_bad_yday() {
                     case 'Push':
                         $image_display = 'push.png';
                         break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
                     default:
                         $image_display = 'null.png'; 
                         break;
@@ -464,6 +467,9 @@ public function fetchAll_ugly_yday() {
                         break;
                     case 'Push':
                         $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
                         break;
                     default:
                         $image_display = 'null.png'; 
@@ -625,6 +631,9 @@ public function fetchAll_overs_yday() {
                         break;
                     case 'Push':
                         $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
                         break;
                     default:
                         $image_display = 'null.png'; 
@@ -790,6 +799,9 @@ public function fetchAll_unders_yday() {
                         break;
                     case 'Push':
                         $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
                         break;
                     default:
                         $image_display = 'null.png'; 
