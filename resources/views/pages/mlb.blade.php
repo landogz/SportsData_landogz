@@ -124,13 +124,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>Day Week</span>
          </h1>
       </div>
@@ -145,14 +145,14 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Series MRT</h1>
+         <h1 class="nba-text025">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Series Site</h1>
+         <h1 class="nba-text025">Series Site</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Line</span>
          </h1>
       </div>
@@ -210,13 +210,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>Day Week</span>
          </h1>
       </div>
@@ -231,14 +231,14 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Series MRT</h1>
+         <h1 class="nba-text025">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Series Site</h1>
+         <h1 class="nba-text025">Series Site</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Line</span>
          </h1>
       </div>
@@ -296,13 +296,13 @@ a:hover{
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text019">Line</h1>
+         <h1 class="nba-text025">Line</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text020">
+         <h1 class="nba-text025">
             <span>Day Week</span>
          </h1>
       </div>
@@ -317,19 +317,19 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text030">Series MRT</h1>
+         <h1 class="nba-text025">Series MRT</h1>
       </div>
       
       <div class="nba-container08">
-         <h1 class="nba-text032">Series Site</h1>
+         <h1 class="nba-text025">Series Site</h1>
       </div>
       <div class="nba-container08">
-         <h1 class="nba-text033">
+         <h1 class="nba-text025">
             <span>Line</span>
          </h1>
       </div>
       <div class="nba-container08 dupimage">
-         <h1 class="nba-text018"></h1>
+         <h1 class="nba-text025"></h1>
       </div>
    </div>
 @endif 
