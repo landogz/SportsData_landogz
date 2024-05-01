@@ -30,6 +30,9 @@ a:hover{
     width: 8.75% !important;
     border-color: #975737;
 }
+.nba-container24{
+    border-color: #975737;
+}
 .nba-container07 {
     background-color: #975737;
 }
@@ -50,7 +53,7 @@ a:hover{
         width: 30% !important;
     }
     .nba-container20 {
-       width: 11% !important;
+       width: 8.75% !important;
    }
 }
 .nba-container01 {
