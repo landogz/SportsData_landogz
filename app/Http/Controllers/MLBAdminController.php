@@ -53,8 +53,8 @@ public function fetchall_mlb() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -117,8 +117,8 @@ public function fetchall_mlb_bad() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -181,8 +181,8 @@ public function fetchall_mlb_ugly() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
@@ -274,8 +274,8 @@ public function fetchall_mlby() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
@@ -366,8 +366,8 @@ public function fetchall_mlby_bad() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
@@ -457,8 +457,8 @@ public function fetchall_mlby_ugly() {
                 <td>' . $rs->MLine . '</td>
                 <td>' . $rs->Week_Text . '</td>
                 <td>' . $rs->Even . '</td>
-                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Middle_text . '</td>
+                <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
                 <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
