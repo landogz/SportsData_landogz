@@ -281,6 +281,9 @@ public function fetchAll_yday() {
                     case 'Push':
                         $image_display = 'push.png';
                         break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
                     default:
                         $image_display = 'null.png'; 
                         break;
