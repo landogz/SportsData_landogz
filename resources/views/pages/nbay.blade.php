@@ -12,6 +12,8 @@
    }
    h1, h2, h3, h4, h5, h6,span {
     font-family: 'Times New Roman', sans-serif;
+}   span a{
+    font-family: 'Times New Roman', sans-serif;
 }
 .sports-data-header {
     background-image: url(/img/helmets/matchup.png);
@@ -402,7 +404,7 @@ a:hover{
 
 
 <!-- the bad -->
-@if ($badCount > 0) 
+@if ($uglyCount > 0) 
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
