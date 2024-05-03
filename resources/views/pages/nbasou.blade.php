@@ -12,6 +12,8 @@
    }
    h1, h2, h3, h4, h5, h6,span {
     font-family: 'Times New Roman', sans-serif;
+}   span a{
+    font-family: 'Times New Roman', sans-serif;
 }
 .sports-data-header {
     background-image: url(/img/helmets/matchup.png);

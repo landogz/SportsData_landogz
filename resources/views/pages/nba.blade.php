@@ -13,6 +13,9 @@
    h1, h2, h3, h4, h5, h6,span {
     font-family: 'Times New Roman', sans-serif;
 }
+   span a{
+    font-family: 'Times New Roman', sans-serif;
+}
 .sports-data-header {
     background-image: url(/img/helmets/matchup.png);
     background-position: center;
@@ -22,6 +25,9 @@
 }
 a:hover{
    color:#f28500;
+}
+.nba-container{
+       overflow: hidden;
 }
 </style>
 
@@ -345,8 +351,8 @@ a:hover{
 </div>
 
 
-<!-- the bad -->
-@if ($badCount > 0) 
+<!-- the ugly -->
+@if ($uglyCount > 0) 
 <div class="nba-container06">
    <div class="nba-container07">
       <div class="nba-container08">
@@ -465,8 +471,10 @@ a:hover{
 
 @endforeach
 
+</div>
+
 <div class="nba-container18">
-      <p><a href="{{url('nba2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nba2minsouy')}}">Today</p></a></div>
+      <p><a href="{{url('nba2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nba2minsouy')}}">Today</p></a>
 </div>
 
       

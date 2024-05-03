@@ -12,6 +12,8 @@
    }
    h1, h2, h3, h4, h5, h6,span {
     font-family: 'Times New Roman', sans-serif;
+}   span a{
+    font-family: 'Times New Roman', sans-serif;
 }
 .nba-container02 {
     background-image: url(/img/helmets/mlb2.png) !important;
@@ -56,9 +58,10 @@ a:hover{
        width: 8.75% !important;
    }
 }
-.nba-container01 {
-    padding: 20px 0px !important;
-}
+
+/*.nba-container01 {
+    padding: 20px 0px;
+}*/
 </style>
 
 @php
