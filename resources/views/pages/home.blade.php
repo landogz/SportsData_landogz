@@ -671,52 +671,52 @@
 				var data = response[0];
 
 				var id = data.id;
-		    	$('#short-desc').html(data.short_desc);
-		    	$('#homelocation').text(data.homelocation);
-        		$('#homenickname').text(data.homenickname);
-		    	$('#awaylocation').text(data.awaylocation);
-        		$('#awaynickname').text(data.awaynickname);
-		    	$('#home1location').text(data.home1location);
-        		$('#home1nickname').text(data.home1nickname);
-		    	$('#away1location').text(data.away1location);
-        		$('#away1nickname').text(data.away1nickname);
-		    	$('#home2location').text(data.home2location);
-        		$('#home2nickname').text(data.home2nickname);
-		    	$('#away2location').text(data.away2location);
-        		$('#away2nickname').text(data.away2nickname);
-		    	$('#home3location').text(data.home3location);
-        		$('#home3nickname').text(data.home3nickname);
-		    	$('#away3location').text(data.away3location);
-        		$('#away3nickname').text(data.away3nickname);
-		    	$('#home4location').text(data.home4location);
-        		$('#home4nickname').text(data.home4nickname);
-		    	$('#away4location').text(data.away4location);
-        		$('#away4nickname').text(data.away4nickname);
-        		$('#sdx1_position').text(data.sdx1_position);
-        		$('#sdx2_position').text(data.sdx2_position);
-        		$('#sdx3_position').text(data.sdx3_position);
-        		$('#sdx4_position').text(data.sdx4_position);
-        		$('#sdx1streak').text(data.sdx1streak);
-        		$('#sdx2streak').text(data.sdx2streak);
-        		$('#sdx3streak').text(data.sdx3streak);
-        		$('#sdx4streak').text(data.sdx4streak);
-        		$('#paw').text('$' + data.paw);
-        		$('#prepaid').text('$' + data.prepaid);
-        		$('#yday').text(data.yday);
-        		$('#streak').text(data.streak);
-        		$('#mainCapperUrl').text(data.EcapersName);
-        		$('#sdx1FirstName').text(data.sdx1FirstName);
-        		$('#sdx1LastName').text(data.sdx1LastName);
-        		$('#sdx2FirstName').text(data.sdx2FirstName);
-        		$('#sdx2LastName').text(data.sdx2LastName);
-        		$('#sdx3FirstName').text(data.sdx3FirstName);
-        		$('#sdx3LastName').text(data.sdx3LastName);
-        		$('#sdx4FirstName').text(data.sdx4FirstName);
-        		$('#sdx4LastName').text(data.sdx4LastName);
-        		$('#sdx1paw').text('$' + data.sdx1paw);
-        		$('#sdx2paw').text('$' + data.sdx2paw);
-        		$('#sdx3paw').text('$' + data.sdx3paw);
-        		$('#sdx4paw').text('$' + data.sdx4paw);
+		    	$('#short-desc').html(data.short_desc || '');
+				$('#homelocation').text(data.homelocation || '');
+				$('#homenickname').text(data.homenickname || '');
+				$('#awaylocation').text(data.awaylocation || '');
+				$('#awaynickname').text(data.awaynickname || '');
+				$('#home1location').text(data.home1location || '');
+				$('#home1nickname').text(data.home1nickname || '');
+				$('#away1location').text(data.away1location || '');
+				$('#away1nickname').text(data.away1nickname || '');
+				$('#home2location').text(data.home2location || '');
+				$('#home2nickname').text(data.home2nickname || '');
+				$('#away2location').text(data.away2location || '');
+				$('#away2nickname').text(data.away2nickname || '');
+				$('#home3location').text(data.home3location || '');
+				$('#home3nickname').text(data.home3nickname || '');
+				$('#away3location').text(data.away3location || '');
+				$('#away3nickname').text(data.away3nickname || '');
+				$('#home4location').text(data.home4location || '');
+				$('#home4nickname').text(data.home4nickname || '');
+				$('#away4location').text(data.away4location || '');
+				$('#away4nickname').text(data.away4nickname || '');
+				$('#sdx1_position').text(data.sdx1_position || '');
+				$('#sdx2_position').text(data.sdx2_position || '');
+				$('#sdx3_position').text(data.sdx3_position || '');
+				$('#sdx4_position').text(data.sdx4_position || '');
+				$('#sdx1streak').text(data.sdx1streak || '');
+				$('#sdx2streak').text(data.sdx2streak || '');
+				$('#sdx3streak').text(data.sdx3streak || '');
+				$('#sdx4streak').text(data.sdx4streak || '');
+				$('#paw').text('$' + (data.paw || ''));
+				$('#prepaid').text('$' + (data.prepaid || ''));
+				$('#yday').text(data.yday || '');
+				$('#streak').text(data.streak || '');
+				$('#mainCapperUrl').text(data.EcapersName || '');
+				$('#sdx1FirstName').text(data.sdx1FirstName || '');
+				$('#sdx1LastName').text(data.sdx1LastName || '');
+				$('#sdx2FirstName').text(data.sdx2FirstName || '');
+				$('#sdx2LastName').text(data.sdx2LastName || '');
+				$('#sdx3FirstName').text(data.sdx3FirstName || '');
+				$('#sdx3LastName').text(data.sdx3LastName || '');
+				$('#sdx4FirstName').text(data.sdx4FirstName || '');
+				$('#sdx4LastName').text(data.sdx4LastName || '');
+				$('#sdx1paw').text('$' + (data.sdx1paw || ''));
+				$('#sdx2paw').text('$' + (data.sdx2paw || ''));
+				$('#sdx3paw').text('$' + (data.sdx3paw || ''));
+				$('#sdx4paw').text('$' + (data.sdx4paw || ''));
 				$('#mainCapperUrl').attr('href', data.mainCapperUrl);
 				$('#buyticket').attr('href', data.mainCapperUrl);
 				$('#CapperUrl1').attr('href', data.CapperUrl1);
@@ -1007,17 +1007,17 @@
 
 				   if (!data.homelocation) {
                     // Get the image element with id=teamhome2
-                    var image = document.getElementById('teamhome1');
+                    var image = document.getElementById('teamhome');
                     // Set the width and height attributes to 100
                     image.width = 100;
-                    image.height = 100;
+                    image.height = 80;
                 }
                 if (!data.awaylocation) {
                     // Get the image element with id=teamhome2
-                    var image = document.getElementById('teamaway1');
+                    var image = document.getElementById('teamaway');
                     // Set the width and height attributes to 100
                     image.width = 100;
-                    image.height = 100;
+                    image.height = 80;
                 }
 
 				if (!data.home1location) {
