@@ -50,6 +50,14 @@ Route::get('/mlb2mins', 'MLBmins@index');
 Route::get('/mlb2minsy', 'MLBmins@index1');
 
 
+Route::get('/nfl2mins', 'NFLmins@index');
+Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
+
+
+Route::get('/nfl2minsy', 'NFLmins@index1');
+Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
+
+
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
@@ -58,6 +66,8 @@ Route::get('/mlb2minsy', 'MLBmins@index1');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
+    Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+    Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
     Route::post('/logout', 'logout')->name('logout');
 
 
@@ -67,9 +77,47 @@ Route::get('/mlb2minsy', 'MLBmins@index1');
 	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
 	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
 
+
 	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
 	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
 	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
+
+	// NFL SETTINGS
+
+	Route::get('/fetchall_nfl', [AdminController::class, 'fetchAll_nfl'])->name('fetchAll_nfl');
+	Route::get('/fetchAll_bad_nfl', [AdminController::class, 'fetchAll_bad_nfl'])->name('fetchAll_bad_nfl');
+	Route::get('/fetchAll_ugly_nfl', [AdminController::class, 'fetchAll_ugly_nfl'])->name('fetchAll_ugly_nfl');
+
+	Route::get('/fetchAll_yday_nfl', [AdminController::class, 'fetchAll_yday_nfl'])->name('fetchAll_yday_nfl');
+	Route::get('/fetchAll_bad_yday_nfl', [AdminController::class, 'fetchAll_bad_yday_nfl'])->name('fetchAll_bad_yday_nfl');
+	Route::get('/fetchAll_ugly_yday_nfl', [AdminController::class, 'fetchAll_ugly_yday_nfl'])->name('fetchAll_ugly_yday_nfl');
+
+
+	Route::get('/fetchsettings_nfl', [AdminController::class, 'fetchSettings_nfl'])->name('fetchSettings_nfl');
+	Route::get('/fetchSettings_yday_nfl', [AdminController::class, 'fetchSettings_yday_nfl'])->name('fetchSettings_yday_nfl');
+
+	Route::post('/store_nfl', [AdminController::class, 'store_nfl'])->name('store_nfl');
+	Route::delete('/delete_nfl', [AdminController::class, 'delete_nfl'])->name('delete_nfl');
+	Route::get('/edit_nfl', [AdminController::class, 'edit_nfl'])->name('edit_nfl');
+	Route::post('/update_nfl', [AdminController::class, 'update_nfl'])->name('update_nfl');
+
+
+	Route::get('/editSettings_nfl', [AdminController::class, 'editSettings_nfl'])->name('editSettings_nfl');
+	Route::post('/updateSettings_nfl', [AdminController::class, 'updateSettings_nfl'])->name('updateSettings_nfl');
+	Route::delete('/setYesterday_nfl', [AdminController::class, 'setYesterday_nfl'])->name('setYesterday_nfl');
+
+
+	Route::get('/fetchAll_overs_nfl', [AdminController::class, 'fetchAll_overs_nfl'])->name('fetchAll_overs_nfl');
+	Route::get('/fetchAll_unders_nfl', [AdminController::class, 'fetchAll_unders_nfl'])->name('fetchAll_unders_nfl');
+
+	Route::get('/fetchAll_overs_yday_nfl', [AdminController::class, 'fetchAll_overs_yday_nfl'])->name('fetchAll_overs_yday_nfl');
+	Route::get('/fetchAll_unders_yday_nfl', [AdminController::class, 'fetchAll_unders_yday_nfl'])->name('fetchAll_unders_yday_nfl');
+
+	Route::get('/fetchsettings_sou_nfl', [AdminController::class, 'fetchsettings_sou_nfl'])->name('fetchsettings_sou_nfl');
+	Route::get('/fetchSettings_sou_yday_nfl', [AdminController::class, 'fetchSettings_sou_yday_nfl'])->name('fetchSettings_sou_yday_nfl');
+
+
+
 
 	Route::get('/fetchAll_overs', [AdminController::class, 'fetchAll_overs'])->name('fetchAll_overs');
 	Route::get('/fetchAll_unders', [AdminController::class, 'fetchAll_unders'])->name('fetchAll_unders');
