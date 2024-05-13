@@ -11,8 +11,8 @@ class NFLmins extends Controller
         $combinedData = DB::table('teams')
     ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
     ->select('teams.*', 'nflmins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
+    ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+    ->where('teams.league_id', 1) // Additional condition on 'league_id'
         ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
     ->get();
 
@@ -25,8 +25,8 @@ class NFLmins extends Controller
         $combinedData = DB::table('teams')
     ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
     ->select('teams.*', 'nflmins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
+    ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+    ->where('teams.league_id', 1) // Additional condition on 'league_id'
         ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
     ->get();
 
@@ -39,8 +39,8 @@ class NFLmins extends Controller
         $combinedData = DB::table('teams')
     ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
     ->select('teams.*', 'nflmins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
+    ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+    ->where('teams.league_id', 1) // Additional condition on 'league_id'
         ->where('nflmins.game', 'today') // Additional condition on 'game yday/today'
     ->get();
 
@@ -53,8 +53,8 @@ class NFLmins extends Controller
         $combinedData = DB::table('teams')
     ->join('nflmins', 'teams.id', '=', 'nflmins.team_id') // Left join on 'team_id'
     ->select('teams.*', 'nflmins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
+    ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+    ->where('teams.league_id', 1) // Additional condition on 'league_id'
         ->where('nflmins.game', 'yesterday') // Additional condition on 'game yday/today'
     ->get();
 
