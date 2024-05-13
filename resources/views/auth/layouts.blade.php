@@ -116,6 +116,19 @@
           <span>NFL2MinsSou</span>
         </a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
+          <i class="bi bi-card-list"></i>
+          <span>CFB2Mins</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
+          <i class="bi bi-card-list"></i>
+          <span>CFB2MinsSou</span>
+        </a>
+      </li>
+
 
     </ul>
 

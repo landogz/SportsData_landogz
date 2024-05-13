@@ -58,6 +58,13 @@ Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
 
 
+Route::get('/cfb2mins', 'CFBmins@index');
+Route::get('/cfb2minsou', 'CFBmins@cfb2minsou');
+
+
+Route::get('/cfb2minsy', 'CFBmins@index1');
+Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
+
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
@@ -67,7 +74,9 @@ Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+    Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
     Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
+    Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
     Route::post('/logout', 'logout')->name('logout');
 
 
@@ -115,6 +124,39 @@ Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
 
 	Route::get('/fetchsettings_sou_nfl', [AdminController::class, 'fetchsettings_sou_nfl'])->name('fetchsettings_sou_nfl');
 	Route::get('/fetchSettings_sou_yday_nfl', [AdminController::class, 'fetchSettings_sou_yday_nfl'])->name('fetchSettings_sou_yday_nfl');
+
+
+// CFB SETTINGS
+	Route::get('/fetchall_cfb', [AdminController::class, 'fetchAll_cfb'])->name('fetchAll_cfb');
+	Route::get('/fetchAll_bad_cfb', [AdminController::class, 'fetchAll_bad_cfb'])->name('fetchAll_bad_cfb');
+	Route::get('/fetchAll_ugly_cfb', [AdminController::class, 'fetchAll_ugly_cfb'])->name('fetchAll_ugly_cfb');
+
+	Route::get('/fetchAll_yday_cfb', [AdminController::class, 'fetchAll_yday_cfb'])->name('fetchAll_yday_cfb');
+	Route::get('/fetchAll_bad_yday_cfb', [AdminController::class, 'fetchAll_bad_yday_cfb'])->name('fetchAll_bad_yday_cfb');
+	Route::get('/fetchAll_ugly_yday_cfb', [AdminController::class, 'fetchAll_ugly_yday_cfb'])->name('fetchAll_ugly_yday_cfb');
+
+
+	Route::get('/fetchSettings_cfb', [AdminController::class, 'fetchSettings_cfb'])->name('fetchSettings_cfb');
+	Route::get('/fetchSettings_yday_cfb', [AdminController::class, 'fetchSettings_yday_cfb'])->name('fetchSettings_yday_cfb');
+
+	Route::post('/store_cfb', [AdminController::class, 'store_cfb'])->name('store_cfb');
+	Route::delete('/delete_cfb', [AdminController::class, 'delete_cfb'])->name('delete_cfb');
+	Route::get('/edit_cfb', [AdminController::class, 'edit_cfb'])->name('edit_cfb');
+	Route::post('/update_cfb', [AdminController::class, 'update_cfb'])->name('update_cfb');
+
+	Route::get('/editSettings_cfb', [AdminController::class, 'editSettings_cfb'])->name('editSettings_cfb');
+	Route::post('/updateSettings_cfb', [AdminController::class, 'updateSettings_cfb'])->name('updateSettings_cfb');
+	Route::delete('/setYesterday_cfb', [AdminController::class, 'setYesterday_cfb'])->name('setYesterday_cfb');
+
+
+	Route::get('/fetchAll_overs_cfb', [AdminController::class, 'fetchAll_overs_cfb'])->name('fetchAll_overs_cfb');
+	Route::get('/fetchAll_unders_cfb', [AdminController::class, 'fetchAll_unders_cfb'])->name('fetchAll_unders_cfb');
+
+	Route::get('/fetchAll_overs_yday_cfb', [AdminController::class, 'fetchAll_overs_yday_cfb'])->name('fetchAll_overs_yday_cfb');
+	Route::get('/fetchAll_unders_yday_cfb', [AdminController::class, 'fetchAll_unders_yday_cfb'])->name('fetchAll_unders_yday_cfb');
+
+	Route::get('/fetchsettings_sou_cfb', [AdminController::class, 'fetchsettings_sou_cfb'])->name('fetchsettings_sou_cfb');
+	Route::get('/fetchSettings_sou_yday_cfb', [AdminController::class, 'fetchSettings_sou_yday_cfb'])->name('fetchSettings_sou_yday_cfb');
 
 
 
