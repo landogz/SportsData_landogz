@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings'
         ]);
     }
 
@@ -142,6 +142,48 @@ class AuthLoginRegisterController extends Controller
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
     } 
+
+
+    public function nflsettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 1)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.nfladmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function nflsousettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 1)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.nflsousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
 
         public function sousettings()
     {

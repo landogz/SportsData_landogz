@@ -104,6 +104,18 @@
           <span>MLB2Mins</span>
         </a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
+          <i class="bi bi-card-list"></i>
+          <span>NFL2Mins</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
+          <i class="bi bi-card-list"></i>
+          <span>NFL2MinsSou</span>
+        </a>
+      </li>
 
     </ul>
 
