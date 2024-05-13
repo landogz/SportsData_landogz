@@ -129,7 +129,7 @@ select option:disabled {
                                           <option value="NFL" onclick="{{url('nfl2mins')}}">NFL</option>
                                           <option value="NBA" onclick="{{url('nba2mins')}}">NBA</option>
                                           <option value="MLB">MLB</option>
-                                          <option value="NCAAF" disabled>NCAAF</option>
+                                          <option value="NCAAF"  onclick="{{url('cfb2mins')}}">NCAAF</option>
                                           <option value="NCAAB" disabled>NCAAB</option>
                                        </select>
                                     </div>
@@ -152,6 +152,8 @@ select option:disabled {
         window.location.href = "{{url('mlb2mins')}}";
     }else if (selectedValue === 'NFL') {
         window.location.href = "{{url('nfl2mins')}}";
+    }else if (selectedValue === 'NCAAF') {
+        window.location.href = "{{url('cfb2mins')}}";
     }
 }
 </script>

@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings'
         ]);
     }
 
@@ -164,6 +164,27 @@ class AuthLoginRegisterController extends Controller
         ])->onlyInput('email');
     } 
 
+
+    public function cfbsettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cfbadmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
         public function nflsousettings()
     {
         if(Auth::check())
@@ -176,6 +197,26 @@ class AuthLoginRegisterController extends Controller
         // Process $teamsData as needed
 
         return view('pages.nflsousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function cfbsousettings()
+    {
+        if(Auth::check())
+        { 
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cfbsousettings', compact('teamsData'));
         }
         
         return redirect()->route('login')
