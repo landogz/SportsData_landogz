@@ -110,6 +110,7 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 2)
             ->where('league_id', 3)
+             ->orderBy('team_fullname', 'asc')
             ->get();
 
         // Process $teamsData as needed
@@ -130,6 +131,7 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 3)
             ->where('league_id', 5)
+             ->orderBy('team_fullname', 'asc')
             ->get();
 
         // Process $teamsData as needed
@@ -237,6 +239,7 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 2)
             ->where('league_id', 3)
+             ->orderBy('team_fullname', 'asc')
             ->get();
 
         // Process $teamsData as needed
