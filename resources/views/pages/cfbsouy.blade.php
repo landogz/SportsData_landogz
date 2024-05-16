@@ -25,6 +25,9 @@
 a:hover{
    color:#f28500;
 }
+.nba-container07{
+    background-color: #305c2f !important;
+}
 </style>
 @php
     $goodCount = 0; // Initialize counter variable
