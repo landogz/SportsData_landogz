@@ -25,7 +25,7 @@ class AdminController extends Controller
 
 // todays tab
 public function fetchAll() {
-    $employee = DB::table('teams')
+    $employee = DB::table('teams')vvc 
         ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
         ->select('teams.*', 'nbamins.*') // Select all columns from both tables
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
