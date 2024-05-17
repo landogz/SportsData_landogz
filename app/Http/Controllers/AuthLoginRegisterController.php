@@ -110,6 +110,8 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 2)
             ->where('league_id', 3)
+            ->whereIn('team_id', [314, 311,313,316,323,338,339,337,336,334,322,321,324,502,318,319,320,317,315,312,332,328,3877,333,330,327,326,331,325,329])
+            ->whereIn('id', 8119)
              ->orderBy('team_fullname', 'asc')
             ->get();
 
@@ -153,6 +155,8 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 1)
             ->where('league_id', 1)
+            ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15])
+            ->whereIn('id', 8121)
              ->orderBy('team_fullname', 'asc')
             ->get();
 
@@ -196,6 +200,8 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 1)
             ->where('league_id', 1)
+            ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15])
+            ->whereIn('id', 8121)
              ->orderBy('team_fullname', 'asc')
             ->get();
 
@@ -239,6 +245,8 @@ class AuthLoginRegisterController extends Controller
               $teamsData = DB::table('teams')
             ->where('sport_id', 2)
             ->where('league_id', 3)
+            ->whereIn('team_id', [314, 311,313,316,323,338,339,337,336,334,322,321,324,502,318,319,320,317,315,312,332,328,3877,333,330,327,326,331,325,329])
+            ->whereIn('id', 8119)
              ->orderBy('team_fullname', 'asc')
             ->get();
 
