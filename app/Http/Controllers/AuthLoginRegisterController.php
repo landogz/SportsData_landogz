@@ -107,12 +107,18 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
-              $teamsData = DB::table('teams')
+
+$teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id', 2)
+              ->where('league_id', 3)
+              ->whereIn('team_id', [314, 311, 313, 316, 323, 338, 339, 337, 336, 334, 322, 321, 324, 502, 318, 319, 320, 317, 315, 312, 332, 328, 3877, 333, 330, 327, 326, 331, 325, 329]);
+    })
+    ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 2)
             ->where('league_id', 3)
-            // ->whereIn('team_id', [314, 311,313,316,323,338,339,337,336,334,322,321,324,502,318,319,320,317,315,312,332,328,3877,333,330,327,326,331,325,329])
-             ->orderBy('team_fullname', 'asc')
-            ->get();
+    ->orderBy('team_fullname', 'asc')
+    ->get();
 
         // Process $teamsData as needed
 
@@ -129,11 +135,18 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
-              $teamsData = DB::table('teams')
+
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',3)
+              ->where('league_id', 5)
+              ->whereIn('team_id', [1280,1281,1283,1282,1279,1297,1295,1298,1296,1293,1277,1275,1274,1278,1276,1288,1291,1292,1290,1289,1294,1285,1284,1286,1287,1299,1302,1301,1303,1300]);
+    })
+    ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 3)
             ->where('league_id', 5)
-             ->orderBy('team_fullname', 'asc')
-            ->get();
+    ->orderBy('team_fullname', 'asc')
+    ->get();
 
         // Process $teamsData as needed
 
@@ -151,12 +164,17 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
-              $teamsData = DB::table('teams')
+                   $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',1)
+              ->where('league_id', 1)
+              ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034]);
+    })
+    ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 1)
             ->where('league_id', 1)
-            // ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034])
-             ->orderBy('team_fullname', 'asc')
-            ->get();
+    ->orderBy('team_fullname', 'asc')
+    ->get();
 
         // Process $teamsData as needed
 
@@ -195,12 +213,17 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
-              $teamsData = DB::table('teams')
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',1)
+              ->where('league_id', 1)
+              ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034]);
+    })
+    ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 1)
             ->where('league_id', 1)
-            // ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034])
-             ->orderBy('team_fullname', 'asc')
-            ->get();
+    ->orderBy('team_fullname', 'asc')
+    ->get();
 
         // Process $teamsData as needed
 
@@ -239,12 +262,18 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
-              $teamsData = DB::table('teams')
+          
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id', 2)
+              ->where('league_id', 3)
+              ->whereIn('team_id', [314, 311, 313, 316, 323, 338, 339, 337, 336, 334, 322, 321, 324, 502, 318, 319, 320, 317, 315, 312, 332, 328, 3877, 333, 330, 327, 326, 331, 325, 329]);
+    })
+    ->orWhere('team_name', 'SDXperts')
             ->where('sport_id', 2)
             ->where('league_id', 3)
-            // ->whereIn('team_id', [314, 311,313,316,323,338,339,337,336,334,322,321,324,502,318,319,320,317,315,312,332,328,3877,333,330,327,326,331,325,329])
-             ->orderBy('team_fullname', 'asc')
-            ->get();
+    ->orderBy('team_fullname', 'asc')
+    ->get();
 
         // Process $teamsData as needed
 
