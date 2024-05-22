@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB; // Import the DB facade
-
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,6 +12,8 @@ class HomeController extends Controller
     // }
 
     public function index(){
+        $yesterday = Carbon::yesterday()->format('m/d');
+
     $winLossCounts = DB::table('nbamins')
         ->select(DB::raw('
             COUNT(CASE WHEN status = "win" THEN 1 END) as win_count,
@@ -24,6 +26,6 @@ class HomeController extends Controller
         $winCount = $winLossCounts->win_count;
         $lossCount = $winLossCounts->loss_count;
 
-        return view('pages.home', compact( 'winCount', 'lossCount'));
+        return view('pages.home', compact( 'winCount', 'lossCount','yesterday'));
     }
 }

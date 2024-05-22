@@ -18,14 +18,14 @@
     max-height: 100%;
     background: #001E5F;
     border-radius: 12px;
-    border: 3px solid white;
+    border: 3px solid #FF4500;
     display: flex;
     align-self: center;
     justify-content: space-around;
     align-items: center;
     color: white;
     padding: 18px 50px;
-    gap: 100px;
+    gap: 30px;
     box-shadow: 0px 0px 3px black;
     height: 100%;
 }
@@ -50,11 +50,11 @@
     height: 100%;
     background: #080001;
     border-radius: 5px;
-    font-family: "Silkscreen", cursive;
+    font-family: "Poppins", cursive;
     font-style: normal;
     font-weight: 400;
-    font-size: 60px;
-    line-height: 46px;
+    font-size: 46px;
+    line-height: 48px;
     text-align: center;
     color: #FF6600;
 }
@@ -71,7 +71,13 @@
 }
 .container_score{
     padding: 20px 20px;
-    height: 150px;
+    height: 116px;
+        gap: 13px;
+}
+.col-display{
+    font-size: 32px;
+    line-height: 40px;
+	
 }
 }
 
@@ -88,20 +94,36 @@
 	                </div>
 	            </div>
 
-	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 20px;">
+	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 	                  <div class="container_score">
+	                  	<div class="row_score">					      
+					      <div class="col col-heading">
+					        <h1>Y'Day</h1>
+					      </div><div class="col col-heading">
+					        <h1>{{ $yesterday }}</h1>
+					      </div>
+					    </div>
 					    <div class="row_score">
 					      <div class="col col-heading">
-					        <h1> Big W </h1>
+					        <h1> Wins </h1>
 					      </div>
 					      <div class="col col-display" id="scoreHome">0</div>
 					    </div>
 					    <div class="row_score">
 					      <div class="col col-heading">
-					        <h1> Big L </h1>
+					        <h1> Loss </h1>
 					      </div>
 					      <div class="col col-display" id="scoreGuest">0</div>
 					    </div>
+					    <div class="row_score" style="text-decoration: pointer;">
+					      <div class="col col-heading">
+					        <h1  style="text-decoration: pointer;">ALL </h1>
+					      </div>
+					      
+					    	<div class="col col-heading">
+					        <h1  style="text-decoration: pointer;">TIME</h1>
+					      </div>
+					  	</div>
 					  </div>
 	            </div>
 	        </div>
