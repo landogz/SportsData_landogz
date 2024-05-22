@@ -3,16 +3,106 @@
 @section('content')
 @include('layouts.slider')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<style type="text/css">
+	/* @font-face {
+  font-family: myFirstFont;
+  src: url(Cursed.ttf);
+} */
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen&display=swap");
 
+.container_score { 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100%;
+    max-height: 100%;
+    background: #001E5F;
+    border-radius: 12px;
+    border: 3px solid white;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    padding: 18px 50px;
+    gap: 100px;
+    box-shadow: 0px 0px 3px black;
+    height: 100%;
+}
+.row_score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+}
+.col-heading h1 {
+  font-family: "Verdana";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 36px;
+  text-align: center;
+
+  color: white;
+}
+.col-display {
+    height: 100%;
+    background: #080001;
+    border-radius: 5px;
+    font-family: "Silkscreen", cursive;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 60px;
+    line-height: 46px;
+    text-align: center;
+    color: #FF6600;
+}
+@media only screen and (max-width: 600px) {
+/*  .container_score {
+    margin: auto auto;
+    padding-block: 30px;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 100%;
+  }*/
+.col-heading h1 {
+    font-size: 20px;
+}
+.container_score{
+    padding: 20px 20px;
+    height: 150px;
+}
+}
+
+
+</style>
 	<!-- upcoming match begin -->
 	<div class="upcoming-match" id="spotlight">
 	    <div class="container">
 	        <div class="row justify-content-center">
-	            <div class="col-sm-12 col-xl-6 col-lg-6 col-md-8">
+	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
 	                <div class="section-title">
 	                    <h2>SPORTSDATA SPOTLIGHT</h2>
 	                    <p>Today's Feature SDXperts Matchups</p>
 	                </div>
+	            </div>
+
+	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 20px;">
+	                  <div class="container_score">
+					    <div class="row_score">
+					      <div class="col col-heading">
+					        <h1> Big W </h1>
+					      </div>
+					      <div class="col col-display" id="scoreHome">0</div>
+					    </div>
+					    <div class="row_score">
+					      <div class="col col-heading">
+					        <h1> Big L </h1>
+					      </div>
+					      <div class="col col-display" id="scoreGuest">0</div>
+					    </div>
+					  </div>
 	            </div>
 	        </div>
 			<div style="text-align:center;" id="featured_loading"></div>
@@ -671,6 +761,8 @@
 				var data = response[0];
 
 				var id = data.id;
+				var win = 0;
+				var loss = 0;
 		    	$('#short-desc').html(data.short_desc || '');
 				$('#homelocation').text(data.homelocation || '');
 				$('#homenickname').text(data.homenickname || '');
@@ -777,8 +869,10 @@
 			    var resultImage = '';
 			    if (data.result === 'win') {
 				    resultImage = 'money.png';
+				    win += 1;
 				} else if (data.result === 'loss') {
 				    resultImage = 'trash.png';
+				     loss += 1;
 				}else if (data.result === 'rain') {
 				    resultImage = 'rain.png';
 				}else if (data.result === 'rain1') {
@@ -805,8 +899,10 @@
 			     var resultImage = '';
 			    if (data.result1 === 'win') {
 				    resultImage = 'money.png';
+				    win += 1;
 				} else if (data.result1 === 'loss') {
 				    resultImage = 'trash.png';
+				    loss += 1;
 				}else if (data.result1 === 'rain') {
 				    resultImage = 'rain.png';
 				}else if (data.result1 === 'rain1') {
@@ -836,8 +932,10 @@
 			      var resultImage = '';
 			    if (data.result2 === 'win') {
 				    resultImage = 'money.png';
+				    win += 1;
 				} else if (data.result2 === 'loss') {
 				    resultImage = 'trash.png';
+				    loss += 1;
 				}else if (data.result2 === 'rain') {
 				    resultImage = 'rain.png';
 				}else if (data.result2 === 'rain1') {
@@ -867,8 +965,10 @@
 			      var resultImage = '';
 			    if (data.result3 === 'win') {
 				    resultImage = 'money.png';
+				    win += 1;
 				} else if (data.result3 === 'loss') {
 				    resultImage = 'trash.png';
+				    loss += 1;
 				}else if (data.result3 === 'rain') {
 				    resultImage = 'rain.png';
 				}else if (data.result3 === 'rain1') {
@@ -899,8 +999,10 @@
 			      var resultImage = '';
 			    if (data.result4 === 'win') {
 				    resultImage = 'money.png';
+				    win += 1;
 				} else if (data.result4 === 'loss') {
 				    resultImage = 'trash.png';
+				    loss += 1;
 				}else if (data.result4 === 'rain') {
 				    resultImage = 'rain.png';
 				}else if (data.result4 === 'rain1') {
@@ -920,6 +1022,8 @@
 			}
 
 
+				$('#scoreHome').text(win);
+				$('#scoreGuest').text(loss);
 
 
 
