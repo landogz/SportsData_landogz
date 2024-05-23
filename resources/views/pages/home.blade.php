@@ -41,7 +41,7 @@
   font-style: normal;
   font-weight: 700;
   font-size: 35px;
-  line-height: 36px;
+  line-height: 46px;
   text-align: center;
 
   color: white;
@@ -68,6 +68,7 @@
   }*/
 .col-heading h1 {
     font-size: 20px;
+    line-height: 31px;
 }
 .container_score{
     padding: 20px 20px;
@@ -78,6 +79,15 @@
     font-size: 32px;
     line-height: 40px;
 
+}
+#scoreHome,#scoreGuest{
+	width: 50px !important;
+    padding: 7px 0px !important;
+    margin-top: 0px !important;
+    line-height: 40px !important;
+}
+.row_score{
+	    height: 100px !important;
 }
 }
 
@@ -96,34 +106,24 @@
 
 	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 	                  <div class="container_score">
-	                  	<div class="row_score">					      
-					      <div class="col col-heading">
-					        <h1>Y'Day</h1>
-					      </div><div class="col col-heading">
-					        <h1>{{ $yesterday }}</h1>
-					      </div>
+	                  	<div class="col-heading row_score">					      
+					      <h1>Y'Day<br>{{ $yesterday }}</h1>
 					    </div>
-					    <div class="row_score">
+					    <div class="row_score" style="height: 139px;">
 					      <div class="col col-heading">
 					        <h1> Wins </h1>
 					      </div>
-					      <div class="col col-display" id="scoreHome">0</div>
+					      <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">0</div>
 					    </div>
-					    <div class="row_score">
+					    <div class="row_score" style="height: 139px;">
 					      <div class="col col-heading">
 					        <h1> Loss </h1>
 					      </div>
-					      <div class="col col-display" id="scoreGuest">0</div>
+					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;">0</div>
 					    </div>
-					    <div class="row_score" style="text-decoration: pointer;">
-					      <div class="col col-heading">
-					        <h1  style="text-decoration: pointer;">ALL </h1>
-					      </div>
-					      
-					    	<div class="col col-heading">
-					        <h1  style="text-decoration: pointer;">TIME</h1>
-					      </div>
-					  	</div>
+					    <div class="col-heading row_score">					      
+					      <h1 >ALL<br>TIME</h1>
+					    </div>
 					  </div>
 	            </div>
 	        </div>
