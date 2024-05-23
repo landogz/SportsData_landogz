@@ -48,15 +48,15 @@
 }
 .col-display {
     height: 100%;
-    background: #080001;
+    background: white;
     border-radius: 5px;
     font-family: "Poppins", cursive;
     font-style: normal;
-    font-weight: 400;
+    font-weight: bold;
     font-size: 46px;
     line-height: 38px;
     text-align: center;
-    color: #FF6600;
+    color: black;
     border: 3px solid #FF6600;
 }
 @media only screen and (max-width: 600px) {
