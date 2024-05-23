@@ -54,7 +54,7 @@
     font-style: normal;
     font-weight: 400;
     font-size: 46px;
-    line-height: 48px;
+    line-height: 38px;
     text-align: center;
     color: #FF6600;
 }
