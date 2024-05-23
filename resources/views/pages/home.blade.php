@@ -57,6 +57,7 @@
     line-height: 38px;
     text-align: center;
     color: #FF6600;
+    border: 3px solid #FF6600;
 }
 @media only screen and (max-width: 600px) {
 /*  .container_score {
