@@ -77,7 +77,7 @@
 .col-display{
     font-size: 32px;
     line-height: 40px;
-	
+
 }
 }
 
@@ -89,8 +89,8 @@
 	        <div class="row justify-content-center">
 	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
 	                <div class="section-title">
-	                    <h2>SPORTSDATA SPOTLIGHT</h2>
-	                    <p>Today's Feature SDXperts Matchups</p>
+	                    <h2>SPORTSDATA</h2>
+	                    <p>SDXperts Feature Team</p>
 	                </div>
 	            </div>
 
