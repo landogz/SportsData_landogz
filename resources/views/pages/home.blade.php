@@ -108,7 +108,7 @@
 	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 	                  <div class="container_score">
 	                  	<div class="col-heading row_score">					      
-					      <h1>Y'Day<br>{{ $yesterday }}</h1>
+					      <h1><span id="day"></span><br><span id="dateyes"></span></h1>
 					    </div>
 					    <div class="row_score" style="height: 139px;">
 					      <div class="col col-heading">
@@ -769,6 +769,14 @@
 	function isMobileDevice() {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 }
+
+// Function to format a date to mm/dd
+function formatDateToMMDD(dateString) {
+    var date = new Date(dateString);
+    var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Months are 0-based
+    var day = date.getDate().toString().padStart(2, '0');
+    return month + '/' + day;
+}
 	$(document).ready(function(){
 		
 		setTimeout(function() {
@@ -1044,9 +1052,20 @@
 			    $("#result4_mobile").css("display", "none");
 			}
 
+				// Get today's and yesterday's dates
+				var today = new Date();
+				var yesterday = new Date();
+				yesterday.setDate(today.getDate() - 1);
+
+				// Format today's and yesterday's dates to mm/dd
+				var formattedToday = formatDateToMMDD(today);
+				var formattedYesterday = formatDateToMMDD(yesterday);
+
+				$('#day').text(win === 0 && loss === 0 ? 'Today' : 'Y\'Day');
 
 				$('#scoreHome').text(win);
 				$('#scoreGuest').text(loss);
+				$('#dateyes').text(win === 0 && loss === 0 ? `${formattedToday}` : `${formattedYesterday}`);
 
 
 
