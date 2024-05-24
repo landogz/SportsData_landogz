@@ -92,6 +92,9 @@
 }
 }
 
+.upcoming-match .single-match .part-head {
+    padding: 39px 25px;
+}
 
 </style>
 	<!-- upcoming match begin -->
@@ -99,10 +102,25 @@
 	    <div class="container">
 	        <div class="row justify-content-center">
 	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
-	                <div class="section-title">
+	                <!-- <div class="section-title">
 	                    <h2>SPORTSDATA</h2>
 	                    <p>SDXperts Feature Team</p>
-	                </div>
+	                </div> -->
+	                <div class="single-match box-shadow-none" id="main_display"  style="cursor: pointer;">
+		                <div class="part-head part-head-custom">
+							<div class="row align-items-center">
+								<div class="col-md-2 pr-0">
+									<div style="overflow: hidden;">
+										<img width="100" height="auto" class="" style="" src="{{ asset('img/logos/nba.png') }}" alt="" id="league_img">
+									</div>
+								</div>
+								<div class="col-md-10">
+										<h5 class="match-title mt-3 mt-md-0" id="short-desc"></h5>
+									</div>
+								</div>
+							
+						</div>
+					</div>
 	            </div>
 
 	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
@@ -132,7 +150,7 @@
 			<div class="row"  id="featured">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
 	                <div class="single-match box-shadow-none" id="main_display"  style="cursor: pointer;">
-						<div class="part-head part-head-custom">
+					<!-- 	<div class="part-head part-head-custom">
 						<div class="row align-items-center">
 							<div class="col-md-2 pr-0">
 								<div style="overflow: hidden;">
@@ -144,7 +162,7 @@
 								</div>
 							</div>
 							
-						</div>
+						</div> -->
 						<div class="part-team" id="left-side">
 	                        <div class="single-team">
 	                            <span class="team-name"  id="awaylocation"></span>
