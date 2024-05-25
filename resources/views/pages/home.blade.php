@@ -93,9 +93,18 @@
 }
 
 .upcoming-match .single-match .part-head {
-    padding: 39px 25px;
+    padding: 49px 25px;
 }
 
+.upcoming-match .single-match .part-head .match-title {
+    font-size: 23px;
+}
+.upcoming-match .single-match .part-team .match-details .match-time span.date {
+    font-size: 19px;
+}
+.upcoming-match .single-match .part-team .match-details .match-time span.time {
+    font-size: 26px;
+}
 </style>
 	<!-- upcoming match begin -->
 	<div class="upcoming-match" id="spotlight">
@@ -177,8 +186,8 @@
 	                                <span class="time" id="timeevent"></span>
 	                            </div>
 	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
-									<a href="#" class="title my-4" id="mainCapperUrl"></a>
+									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px !important;">
+									<a href="#" class="title my-4" id="mainCapperUrl" style="margin-top: 80px !important;"></a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
