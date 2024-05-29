@@ -61,6 +61,9 @@
 }
 
 
+.upcoming-match .single-match .part-team .match-details .match-time {
+    margin-bottom: 2px;
+}
 
 .upcoming-match .single-match .part-team .match-details .match-time span.date {
     font-size: 28px;
@@ -76,16 +79,19 @@
 }
 
 .upcoming-match .single-match .part-head .match-title {
-    font-size: 23px;
+    font-size: 25px;
 }
 
+.upcoming-match .single-match .part-timer .single-time {
+    padding: 33px 0;
+}
 
 .upcoming-match .single-match .part-team {
     padding: 0px 60px 65px !important;
 }
 
 .upcoming-match .single-match .part-team .single-team .logo {
-    width: 116px;
+    width: 85px;
 }
 #maincapper-image{
 	width: 120px !important;
@@ -259,7 +265,7 @@
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px !important;">
-									<a href="#" class="title" id="mainCapperUrl" style="margin-top: 80px;"></a>
+									<a href="#" class="title" id="mainCapperUrl" style="margin-top: 45px;"></a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
