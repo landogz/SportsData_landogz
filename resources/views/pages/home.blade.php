@@ -59,14 +59,71 @@
     color: black;
     border: 3px solid #FF6600;
 }
+
+
+
+.upcoming-match .single-match .part-team .match-details .match-time span.date {
+    font-size: 28px;
+}
+
+.upcoming-match .single-match .part-team .match-details .match-time span.time {
+    font-size: 30px;
+}
+
+
+.upcoming-match .single-match .part-head {
+    padding: 49px 25px;
+}
+
+.upcoming-match .single-match .part-head .match-title {
+    font-size: 23px;
+}
+
+
+.upcoming-match .single-match .part-team {
+    padding: 0px 60px 65px !important;
+}
+
+.upcoming-match .single-match .part-team .single-team .logo {
+    width: 116px;
+}
+#maincapper-image{
+	width: 120px !important;
+}
+
+.upcoming-match .single-match .part-team .match-details .buttons a {
+    display: inline-block;
+    width: 210px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 17px;
+    padding: 0;
+}
+
+#mainCapperUrl{
+		margin-bottom: 80px ;
+		margin-top: 50px ;
+    font-size: 23px;
+}
 @media only screen and (max-width: 600px) {
-/*  .container_score {
-    margin: auto auto;
-    padding-block: 30px;
-    flex-direction: column;
-    gap: 10px;
-    max-height: 100%;
-  }*/
+	
+.upcoming-match .single-match .part-team .match-details .buttons a {
+    display: inline-block;
+    width: 110px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 12px;
+    padding: 0;
+}
+
+	#mainCapperUrl{
+		margin-top: 34px !important;
+		margin-bottom: 34px !important;
+	}
+	#maincapper-image{
+	width: 90px !important;
+}
+
 .col-heading h1 {
     font-size: 20px;
     line-height: 31px;
@@ -90,21 +147,36 @@
 .row_score{
 	    height: 100px !important;
 }
-}
 
-.upcoming-match .single-match .part-head {
-    padding: 49px 25px;
-}
-
-.upcoming-match .single-match .part-head .match-title {
-    font-size: 23px;
-}
 .upcoming-match .single-match .part-team .match-details .match-time span.date {
     font-size: 19px;
 }
+
 .upcoming-match .single-match .part-team .match-details .match-time span.time {
     font-size: 26px;
 }
+
+.upcoming-match .single-match .part-team {
+    padding: 0px 8px 8px !important;
+}
+
+.upcoming-match .single-match .part-team .single-team .logo {
+    width: 80px;
+}
+
+
+.upcoming-match .single-match .part-head {
+    padding: 11px 10px;
+}
+
+.upcoming-match .single-match .part-team .match-details .buttons a, .upcoming-match .single-match .to-begin-time {
+        display: block !important;
+        margin-bottom: 20px;
+    }
+
+}
+
+
 </style>
 	<!-- upcoming match begin -->
 	<div class="upcoming-match" id="spotlight">
@@ -187,7 +259,7 @@
 	                            </div>
 	                           <div class="d-flex flex-column">
 									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px !important;">
-									<a href="#" class="title my-4" id="mainCapperUrl" style="margin-top: 80px !important;"></a>
+									<a href="#" class="title" id="mainCapperUrl" style="margin-top: 80px;"></a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
