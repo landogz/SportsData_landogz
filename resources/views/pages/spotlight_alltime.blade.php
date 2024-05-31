@@ -207,7 +207,7 @@
         const fd = new FormData(this);
         $("#edit_header_btn").text('Updating...');
         $.ajax({
-          url: '{{ route('updateSettings') }}',
+          url: '{{ route('updateSettings_spot') }}',
           method: 'post',
           data: fd,
           cache: false,
