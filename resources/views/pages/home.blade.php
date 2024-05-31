@@ -1168,8 +1168,11 @@ function formatDateToMMDD(dateString) {
 
 				$('#day').text(win === 0 && loss === 0 ? 'Today' : 'Y\'Day');
 
-				$('#scoreHome').text(win);
-				$('#scoreGuest').text(loss);
+				// $('#scoreHome').text(win);
+				// $('#scoreGuest').text(loss);
+				
+				$('#scoreHome').text({{ $winCount }});
+				$('#scoreGuest').text({{ $lossCount }});
 				$('#dateyes').text(win === 0 && loss === 0 ? `${formattedToday}` : `${formattedYesterday}`);
 
 
