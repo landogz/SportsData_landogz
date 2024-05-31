@@ -12,20 +12,21 @@ class HomeController extends Controller
     // }
 
     public function index(){
+
         $yesterday = Carbon::yesterday()->format('m/d');
 
-    $winLossCounts = DB::table('nbamins')
-        ->select(DB::raw('
-            COUNT(CASE WHEN status = "win" THEN 1 END) as win_count,
-            COUNT(CASE WHEN status = "loss" THEN 1 END) as loss_count
-        '))
-        ->where('game', 'yesterday')
-        ->first();
+   
+        $winLossCounts = DB::table('alltimes')
+        ->where('alltimes.sport', 'spotlight')
+        ->where('alltimes.category', 'spotlight')
+        ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
 
         // Prepare data for the view
-        $winCount = $winLossCounts->win_count;
-        $lossCount = $winLossCounts->loss_count;
-
+        $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
+        $lossCount = $winLossCounts->loss ?? 0; // Assuming loss is a column
+// dd($winLossCounts);
         return view('pages.home', compact( 'winCount', 'lossCount','yesterday'));
     }
 }
