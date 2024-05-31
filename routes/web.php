@@ -225,7 +225,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/spotlight', [AllTimeController::class, 'spotlight'])->name('spotlight');
 	Route::post('/store_spotlight', [AllTimeController::class, 'store_spotlight'])->name('store_spotlight');
 	Route::get('/editspotlight', [AllTimeController::class, 'editspotlight'])->name('editspotlight');
-	Route::post('/updateSettings', [AllTimeController::class, 'updateSettings'])->name('updateSettings');
+	Route::post('/updateSettings_spot', [AllTimeController::class, 'updateSettings_spot'])->name('updateSettings_spot');
 });
 
 
