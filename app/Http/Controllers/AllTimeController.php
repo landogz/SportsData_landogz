@@ -297,7 +297,7 @@ public function store_spotlight(Request $request) {
 }
 
 
-public function updateSettings(Request $request) {
+public function updateSettings_spot(Request $request) {
     $emp = alltime::find($request->header_id);
 
     $empDatas =[
