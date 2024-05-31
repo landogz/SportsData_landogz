@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime','alltime_mlb','spotlight_alltime'
         ]);
     }
 
@@ -201,6 +201,67 @@ $teamsData = DB::table('teams')
         // Process $teamsData as needed
 
         return view('pages.cfbadmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    
+    public function spotlight_alltime()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.spotlight_alltime', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function alltime()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.alltime', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function alltime_mlb()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.alltime-mlb', compact('teamsData'));
         }
         
         return redirect()->route('login')

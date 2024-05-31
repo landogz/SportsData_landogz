@@ -5,6 +5,7 @@ use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
+use App\Http\Controllers\AllTimeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,6 +76,9 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
     Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
+    Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
+    Route::get('/alltime', 'alltime')->name('alltime');
+    Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
     Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
     Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
     Route::post('/logout', 'logout')->name('logout');
@@ -202,8 +206,26 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
 
 
+		// all time
+		
+	Route::get('/nba_spotlight', [AllTimeController::class, 'nba_spotlight'])->name('nba_spotlight');
+	Route::post('/store_nba_spotlight', [AllTimeController::class, 'store_nba_spotlight'])->name('store_nba_spotlight');
+	Route::get('/editspotlight_nba', [AllTimeController::class, 'editspotlight_nba'])->name('editspotlight_nba');
+	Route::post('/updateSettings_nba', [AllTimeController::class, 'updateSettings_nba'])->name('updateSettings_nba');	
+	Route::get('/nba_tendencies', [AllTimeController::class, 'nba_tendencies'])->name('nba_tendencies');
+	
+	Route::get('/mlb_spotlight', [AllTimeController::class, 'mlb_spotlight'])->name('mlb_spotlight');
+	Route::post('/store_mlb_spotlight', [AllTimeController::class, 'store_mlb_spotlight'])->name('store_mlb_spotlight');
+	Route::get('/editspotlight_mlb', [AllTimeController::class, 'editspotlight_mlb'])->name('editspotlight_mlb');
+	Route::post('/updateSettings_mlb', [AllTimeController::class, 'updateSettings_mlb'])->name('updateSettings_mlb');	
+	Route::get('/mlb_tendencies', [AllTimeController::class, 'mlb_tendencies'])->name('mlb_tendencies');
 
-
+	// spotlight
+	
+	Route::get('/spotlight', [AllTimeController::class, 'spotlight'])->name('spotlight');
+	Route::post('/store_spotlight', [AllTimeController::class, 'store_spotlight'])->name('store_spotlight');
+	Route::get('/editspotlight', [AllTimeController::class, 'editspotlight'])->name('editspotlight');
+	Route::post('/updateSettings', [AllTimeController::class, 'updateSettings'])->name('updateSettings');
 });
 
 

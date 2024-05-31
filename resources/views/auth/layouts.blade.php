@@ -86,7 +86,7 @@
 
     <ul class="sidebar-nav" id="sidebar-nav">
 
-      <li class="nav-item">
+      <!-- <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('dashboard') }}">
           <i class="bi bi-grid"></i>
           <span>NBA2Mins</span>
@@ -97,14 +97,57 @@
           <i class="bi bi-card-list"></i>
           <span>NBA2MinsSou</span>
         </a>
+      </li> -->
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-nba" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-nba" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('dashboard') }}">
+              <i class="bi bi-grid"></i>
+              <span>NBA2Mins</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('sousettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>NBA2MinsSou</span>
+            </a>
+          </li>
+        </ul>
       </li>
+
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">
           <i class="bi bi-card-list"></i>
           <span>MLB2Mins</span>
         </a>
       </li>
+
+      
       <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-NFL" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>NFL</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-NFL" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>NFL2Mins</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nflsousettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>NFL2MinsSou</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+
+      <!-- <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('nflsettings') }}">
           <i class="bi bi-card-list"></i>
           <span>NFL2Mins</span>
@@ -115,8 +158,29 @@
           <i class="bi bi-card-list"></i>
           <span>NFL2MinsSou</span>
         </a>
-      </li>
+      </li> -->
+
       <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-CFB" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>CFB</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-CFB" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CFB2Mins</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CFB2MinsSou</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('cfbsettings') }}">
           <i class="bi bi-card-list"></i>
           <span>CFB2Mins</span>
@@ -127,7 +191,35 @@
           <i class="bi bi-card-list"></i>
           <span>CFB2MinsSou</span>
         </a>
+      </li> -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-all" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-layout-text-window-reverse"></i><span>ALL TIME</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="tables-all" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a class="nav-link collapsed" href="{{ route('spotlight_alltime') }}">
+              <i class="bi bi-card-list"></i>
+              <span>SPOTLIGHT - ALL TIME</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('alltime') }}">
+              <i class="bi bi-card-list"></i>
+              <span>NBA - ALL TIME</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('alltime_mlb') }}">
+              <i class="bi bi-card-list"></i>
+              <span>MLB - ALL TIME</span>
+            </a>
+          </li>
+        </ul>
       </li>
+
+      
 
 
     </ul>
