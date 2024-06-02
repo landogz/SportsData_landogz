@@ -867,6 +867,20 @@
 
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 <script>
+
+document.addEventListener("DOMContentLoaded", function() {
+            const dateString = @json($dateString);
+            const winCount = @json($winCount);
+            const lossCount = @json($lossCount);
+            const formattedRecordDate = @json($formattedRecordDate);
+
+            document.getElementById('day').textContent = dateString;
+            document.getElementById('scoreHome').textContent = winCount;
+            document.getElementById('scoreGuest').textContent = lossCount;
+            document.getElementById('dateyes').textContent = formattedRecordDate;
+        });
+
+
     if (window.innerWidth <= 767) {
         var ballHeading = document.getElementById("ball-heading");
         ballHeading.innerHTML = ballHeading.innerHTML.replace("Ball", "Ball<br>");
@@ -1165,15 +1179,6 @@ function formatDateToMMDD(dateString) {
 				// Format today's and yesterday's dates to mm/dd
 				var formattedToday = formatDateToMMDD(today);
 				var formattedYesterday = formatDateToMMDD(yesterday);
-
-				$('#day').text(win === 0 && loss === 0 ? 'Today' : 'Y\'Day');
-
-				// $('#scoreHome').text(win);
-				// $('#scoreGuest').text(loss);
-				
-				$('#scoreHome').text({{ $winCount }});
-				$('#scoreGuest').text({{ $lossCount }});
-				$('#dateyes').text(win === 0 && loss === 0 ? `${formattedToday}` : `${formattedYesterday}`);
 
 
 

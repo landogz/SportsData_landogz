@@ -23,10 +23,22 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
-        // Prepare data for the view
-        $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
-        $lossCount = $winLossCounts->loss ?? 0; // Assuming loss is a column
-// dd($winLossCounts);
-        return view('pages.home', compact( 'winCount', 'lossCount','yesterday'));
+       
+    // Prepare data for the view
+    $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
+    $lossCount = $winLossCounts->loss ?? 0; // Assuming loss is a column
+    $recordDate = Carbon::parse($winLossCounts->date);
+
+    // Format the date to 'mm/dd'
+    $formattedRecordDate = $recordDate->format('m/d');
+    $dateString = '';
+    if ($recordDate->isToday()) {
+        $dateString = 'Today';
+    } else {
+        $dateString = 'Y\'day';
+    }
+
+//  dd($dateString);
+        return view('pages.home', compact( 'winCount', 'lossCount','formattedRecordDate','dateString'));
     }
 }
