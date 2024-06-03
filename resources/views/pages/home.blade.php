@@ -228,7 +228,7 @@
 					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;">0</div>
 					    </div>
 					    <div class="col-heading row_score">					      
-					      <h1 >ALL<br>TIME</h1>
+					      <h1 ><a href="{{ url('alltime') }}"  style="color:white !important;">ALL<br>TIME</a></h1>
 					    </div>
 					  </div>
 	            </div>
