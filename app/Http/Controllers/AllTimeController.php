@@ -279,6 +279,29 @@ echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismiss
 }
 }
 
+public function display(){
+    $combinedData = DB::table('alltimes')
+    ->where('alltimes.sport', 'spotlight')
+    ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+    $combinedData_NBA = DB::table('alltimes')
+    ->where('alltimes.sport', 'nba')
+    ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+    $combinedData_MLBsport = DB::table('alltimes')
+    ->where('alltimes.sport', 'mlb')
+    ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+// dd($combinedData);
+return view('pages.alltimedisplay', compact('combinedData', 'combinedData_NBA', 'combinedData_MLBsport'));
+    // return view('pages.admin')->with('teams',$teams);
+}
 
 public function store_spotlight(Request $request) {   
     // Create a new  record

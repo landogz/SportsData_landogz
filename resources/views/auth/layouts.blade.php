@@ -205,7 +205,7 @@
             </a>
           </li>
           <li>
-            <a class="nav-link collapsed" href="{{ route('alltime') }}">
+            <a class="nav-link collapsed" href="{{ route('alltime_nba') }}">
               <i class="bi bi-card-list"></i>
               <span>NBA - ALL TIME</span>
             </a>
