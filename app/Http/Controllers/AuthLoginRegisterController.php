@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime','alltime_mlb','spotlight_alltime'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime'
         ]);
     }
 
@@ -230,7 +230,7 @@ $teamsData = DB::table('teams')
         ])->onlyInput('email');
     } 
 
-    public function alltime()
+    public function alltime_nba()
     {
         if(Auth::check())
         {
