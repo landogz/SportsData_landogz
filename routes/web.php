@@ -67,7 +67,7 @@ Route::get('/cfb2minsy', 'CFBmins@index1');
 Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 
-Route::get('/alltime', 'AllTimeController@display');
+// Route::get('/alltime', 'AllTimeController@display');
 
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
@@ -80,6 +80,9 @@ Route::get('/alltime', 'AllTimeController@display');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
     Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
     Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
+    Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
+    Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
+    Route::get('/sdxperts', 'sdxperts')->name('sdxperts');
     Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
     Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
     Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
@@ -229,6 +232,26 @@ Route::get('/alltime', 'AllTimeController@display');
 	Route::post('/store_spotlight', [AllTimeController::class, 'store_spotlight'])->name('store_spotlight');
 	Route::get('/editspotlight', [AllTimeController::class, 'editspotlight'])->name('editspotlight');
 	Route::post('/updateSettings_spot', [AllTimeController::class, 'updateSettings_spot'])->name('updateSettings_spot');
+
+	// 2minutes	
+	Route::get('/twominutes', [AllTimeController::class, 'twominutes'])->name('twominutes');
+	Route::post('/store_twominutes', [AllTimeController::class, 'store_twominutes'])->name('store_twominutes');
+	Route::get('/edittwominutes', [AllTimeController::class, 'edittwominutes'])->name('edittwominutes');
+	Route::post('/updateSettings_twominutes', [AllTimeController::class, 'updateSettings_twominutes'])->name('updateSettings_twominutes');
+
+	// 4core
+	
+	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
+	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
+	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');
+	Route::post('/updateSettings_fourcore', [AllTimeController::class, 'updateSettings_fourcore'])->name('updateSettings_fourcore');
+
+	// sdxperts
+	
+	Route::get('/sdxperts_list', [AllTimeController::class, 'sdxperts_list'])->name('sdxperts_list');
+	Route::post('/store_sdxperts', [AllTimeController::class, 'store_sdxperts'])->name('store_sdxperts');
+	Route::get('/editsdxperts', [AllTimeController::class, 'editsdxperts'])->name('editsdxperts');
+	Route::post('/updateSettings_sdxperts', [AllTimeController::class, 'updateSettings_sdxperts'])->name('updateSettings_sdxperts');
 });
 
 
