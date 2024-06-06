@@ -743,6 +743,15 @@
 	</div>
 	<!-- upcoming match end -->
 	<div id="winloss">
+	<div class="row justify-content-center">
+	            <div class="col-xl-6 col-lg-8 col-md-8">
+	                <div class="section-title">
+	                    <h2 style="">PERFORMANCE CENTER</h2>
+	                    
+	                </div>
+	            </div>
+	        </div>
+			
    <div class="container win_loss" style="height: 400px;padding: 20px 0px;">
       <div class="row justify-content-center">
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
