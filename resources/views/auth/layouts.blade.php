@@ -205,6 +205,24 @@
             </a>
           </li>
           <li>
+            <a class="nav-link collapsed" href="{{ route('sdxperts') }}">
+              <i class="bi bi-card-list"></i>
+              <span>SDXPerts</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('twominutes_overall') }}">
+              <i class="bi bi-card-list"></i>
+              <span>2 MINUTES - OVERALL</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('fourcore_football') }}">
+              <i class="bi bi-card-list"></i>
+              <span>4 CORE FOOTBALL</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link collapsed" href="{{ route('alltime_nba') }}">
               <i class="bi bi-card-list"></i>
               <span>NBA - ALL TIME</span>

@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts'
         ]);
     }
 
@@ -229,6 +229,68 @@ $teamsData = DB::table('teams')
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
     } 
+
+    public function twominutes_overall()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.2minutes', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function fourcore_football()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.4cores', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function sdxperts()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.sdxperts', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
+
+
 
     public function alltime_nba()
     {

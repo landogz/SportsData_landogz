@@ -95,6 +95,18 @@ a:hover{
 }
 
 
+
+#show_spotlight .col-4{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    padding:20px;
+}
+
+.nav-link{
+    font-size: 24px;
+}
 .upcoming-match .single-match .part-team .match-details .match-time {
     margin-bottom: 2px;
 }
@@ -147,6 +159,16 @@ a:hover{
 }
 @media only screen and (max-width: 600px) {
 	
+
+#show_spotlight .col-4{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    padding:20px;
+    width: 100%;
+}
+
 .upcoming-match .single-match .part-team .match-details .buttons a {
     display: inline-block;
     width: 110px;
@@ -215,14 +237,6 @@ a:hover{
     }
 
 }
-
-#show_spotlight .col-4{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-items: center;
-    padding:20px;
-}
 #datedisplay{
     font-weight:bold !important;
 }
@@ -244,6 +258,15 @@ a:hover{
               <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                 <li class="nav-item" role="presentation">
                   <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SPOTLIGHT</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link " id="pills-sdxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-sdxperts" type="button" role="tab" aria-controls="pills-sdxperts" aria-selected="true">SDXperts</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link " id="pills-2minutes-tab" data-bs-toggle="pill" data-bs-target="#pills-2minutes" type="button" role="tab" aria-controls="pills-2minutes" aria-selected="true">2 Minutes</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link " id="pills-4core-tab" data-bs-toggle="pill" data-bs-target="#pills-4core" type="button" role="tab" aria-controls="pills-4core" aria-selected="true">4 Core</button>
                 </li>
                 <li class="nav-item" role="presentation">
                   <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">NBA</button>
@@ -386,6 +409,53 @@ a:hover{
                         </div>
                     </section>
                 </div>
+
+                
+                <div class="tab-pane fade" id="pills-pbxperts" role="tabpanel" aria-labelledby="profile-tab">
+                    <section class="section">
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="card-body text-center">
+                                    <h1 class="card-title" style="font-weight:bold;">SDXperts ALL TIME</h1>
+                                </div>
+
+                                <!-- Table with stripped rows -->
+                                <div id="show_spotlight">
+                                    <div class="row">
+                                        
+                                 @foreach ($combinedData_MLBsport as $data)
+                                        <div class="col-4">
+                                            <h2 id="datedisplay">{{ \Carbon\Carbon::parse($data->date)->format('m/d') }}</h2>
+                                            <div class="container_score">
+                                                <div class="row_score" style="height: 139px;">
+                                                <div class="col col-heading">
+                                                    <h1> Wins </h1>
+                                                </div>
+                                                <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->win }}</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;">
+                                                <div class="col col-heading">
+                                                    <h1> Loss </h1>
+                                                </div>
+                                                <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->loss }}</div>
+                                                </div>
+                                            </div>
+                                        </div>                              
+                                @endforeach
+                                    </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                    </section>
+                </div>
+
               </div>
 
             </div>

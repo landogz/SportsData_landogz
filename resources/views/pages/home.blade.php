@@ -112,6 +112,10 @@
     font-size: 23px;
 }
 @media only screen and (max-width: 600px) {
+
+	.win_loss{
+    	height: 477px !important;
+	}
 	
 .upcoming-match .single-match .part-team .match-details .buttons a {
     display: inline-block;
@@ -228,7 +232,7 @@
 					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;">0</div>
 					    </div>
 					    <div class="col-heading row_score">					      
-					      <h1 ><a href="{{ url('alltime') }}"  style="color:white !important;">ALL<br>TIME</a></h1>
+					      <h1 ><a href="{{ url('alltime') }}"  style="color:white !important;" >ALL<br>TIME</a></h1>
 					    </div>
 					  </div>
 	            </div>
@@ -738,7 +742,109 @@
 	    </div>
 	</div>
 	<!-- upcoming match end -->
-
+	<div id="winloss">
+   <div class="container win_loss" style="height: 400px;padding: 20px 0px;">
+      <div class="row justify-content-center">
+         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
+            <h2 id="" style="
+               text-align: center;
+               font-weight: bold;
+               ">SPOTLIGHT</h2>
+            <h2 id="spotlight_datedisplay" style="
+               text-align: center;
+               font-size: 32px;
+               ">{{ $formattedRecordDate }}</h2>
+            <div class="container_score">
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Wins </h1>
+                  </div>
+                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $winCount }}</div>
+               </div>
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Loss </h1>
+                  </div>
+                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $lossCount }}</div>
+               </div>
+            </div>
+         </div>
+         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
+            <h2 id="" style="text-align: center;font-weight: bold;">SDXPerts</h2>
+            <h2 id="datedisplay" style="text-align: center;font-size: 32px;">{{ $sdxrecordDate }}</h2>
+            <div class="container_score">
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Wins </h1>
+                  </div>
+                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $sdxwinCount }}</div>
+               </div>
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Loss </h1>
+                  </div>
+                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $sdxlossCount }}</div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   <div class="container win_loss" style="
+      height: 400px;
+      padding: 20px 0px;
+      ">
+      <div class="row justify-content-center">
+         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
+            <h2 id="" style="
+               text-align: center;
+               font-weight: bold;
+               ">2 Minutes Overall</h2>
+            <h2 id="datedisplay" style="
+               text-align: center;
+               font-size: 32px;
+               ">{{ $twominrecordDate }}</h2>
+            <div class="container_score">
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Wins </h1>
+                  </div>
+                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $twominwinCount }}</div>
+               </div>
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Loss </h1>
+                  </div>
+                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $twominlossCount }}</div>
+               </div>
+            </div>
+         </div>
+         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
+            <h2 id="" style="
+               text-align: center;
+               font-weight: bold;
+               ">4 Core Football</h2>
+            <h2 id="datedisplay" style="
+               text-align: center;
+               font-size: 32px;
+               ">{{ $fourcorerecordDate }}</h2>
+            <div class="container_score">
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Wins </h1>
+                  </div>
+                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $fourcorewinCount }}</div>
+               </div>
+               <div class="row_score" style="height: 139px;">
+                  <div class="col col-heading">
+                     <h1> Loss </h1>
+                  </div>
+                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $fourcorelossCount }}</div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
 
 		<!-- about begin -->
 	<div class="about">

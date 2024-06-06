@@ -23,11 +23,50 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
+        $sdxCounts = DB::table('alltimes')
+        ->where('alltimes.sport', 'sdxperts')
+        ->where('alltimes.category', 'sdxperts')
+        ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
+
+        $twominCounts = DB::table('alltimes')
+        ->where('alltimes.sport', '2minutes')
+        ->where('alltimes.category', '2minutes')
+        ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
+
+        $fourcore = DB::table('alltimes')
+        ->where('alltimes.sport', '4core')
+        ->where('alltimes.category', '4core')
+        ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
+
        
     // Prepare data for the view
     $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
     $lossCount = $winLossCounts->loss ?? 0; // Assuming loss is a column
     $recordDate = Carbon::parse($winLossCounts->date);
+
+    
+    // Prepare data for the view
+    $sdxwinCount = $sdxCounts->win ?? 0; // Assuming win is a column
+    $sdxlossCount = $sdxCounts->loss ?? 0; // Assuming loss is a column
+    $sdxrecordDate = Carbon::parse($sdxCounts->date)->format('m/d');
+
+
+    // Prepare data for the view
+    $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
+    $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
+    $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
+
+    
+    // Prepare data for the view
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = Carbon::parse($fourcore->date)->format('m/d');
 
     // Format the date to 'mm/dd'
     $formattedRecordDate = $recordDate->format('m/d');
@@ -39,6 +78,6 @@ class HomeController extends Controller
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'winCount', 'lossCount','formattedRecordDate','dateString'));
+        return view('pages.home', compact( 'winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
     }
 }
