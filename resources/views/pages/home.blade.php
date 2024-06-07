@@ -232,7 +232,7 @@
 					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;">0</div>
 					    </div>
 					    <div class="col-heading row_score">					      
-					      <h1 ><a href="{{ url('alltime') }}"  style="color:white !important;" >ALL<br>TIME</a></h1>
+					      <h1 ><a href="javascript:void();"  style="color:white !important;" >ALL<br>TIME</a></h1>
 					    </div>
 					  </div>
 	            </div>
@@ -751,14 +751,14 @@
 	                </div>
 	            </div>
 	        </div>
-			
+
    <div class="container win_loss" style="height: 400px;padding: 20px 0px;">
       <div class="row justify-content-center">
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
             <h2 id="" style="
                text-align: center;
                font-weight: bold;
-               ">SPOTLIGHT</h2>
+               ">MARQUEE</h2>
             <h2 id="spotlight_datedisplay" style="
                text-align: center;
                font-size: 32px;

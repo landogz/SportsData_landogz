@@ -74,7 +74,7 @@ class HomeController extends Controller
     if ($recordDate->isToday()) {
         $dateString = 'Today';
     } else {
-        $dateString = 'Y\'day';
+        $dateString = 'Y\'Day';
     }
 
 //  dd($dateString);
