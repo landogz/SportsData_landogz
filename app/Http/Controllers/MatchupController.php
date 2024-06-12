@@ -11,8 +11,8 @@ use App\Models\Teams;
 class MatchupController extends Controller
 {
     public function index(){
-        // $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
-        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
+        $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
+        // $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
@@ -33,6 +33,8 @@ class MatchupController extends Controller
                 $decodedData[$timestampKey]['rot'] = $lastThreeCharacters;
             }
             // dd($decodedData);
+
+            
             // You can return the data or perform additional actions as needed
             return view('pages.matchup')->with('data', $decodedData);
         } 
