@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts'
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -282,6 +282,27 @@ $teamsData = DB::table('teams')
             ->get();
            
         return view('pages.sdxperts', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
+
+
+    public function marquee()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.marquee', compact('teamsData'));
         }
         
         return redirect()->route('login')

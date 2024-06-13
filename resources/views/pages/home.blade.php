@@ -816,7 +816,7 @@
                      <h1> Wins </h1>
                   </div>
                   <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $winCount }}</div>
-               </div>
+               </div> 
                <div class="row_score" style="height: 139px;">
                   <div class="col col-heading">
                      <h1> Loss </h1>

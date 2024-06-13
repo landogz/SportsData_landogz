@@ -252,6 +252,8 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/store_sdxperts', [AllTimeController::class, 'store_sdxperts'])->name('store_sdxperts');
 	Route::get('/editsdxperts', [AllTimeController::class, 'editsdxperts'])->name('editsdxperts');
 	Route::post('/updateSettings_sdxperts', [AllTimeController::class, 'updateSettings_sdxperts'])->name('updateSettings_sdxperts');
+
+	
 });
 
 

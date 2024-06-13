@@ -3,11 +3,11 @@
 @section('content')
 
     <div class="pagetitle">
-      <h1>SPOTLIGHT - ALL TIME</h1>
+      <h1>Marquee</h1>
       <nav>
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="#">Home</a></li>
-          <li class="breadcrumb-item active">SPOTLIGHT All Time Settings</li>
+          <li class="breadcrumb-item active">Marquee Settings</li>
         </ol>
       </nav>
     </div>
@@ -23,7 +23,7 @@
               <!-- Pills Tabs -->
               <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">SPOTLIGHT</button>
+                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Marquee</button>
                 </li>
               </ul>
               <div class="tab-content pt-2" id="myTabContent">
@@ -31,11 +31,10 @@
                     <section class="section">
                         <div class="row">
                           <div class="col-lg-12">
-
                             <div class="card">
                               <div class="card-body">
                                 <div class="card-body d-flex justify-content-between align-items-center">
-                                    <h5 class="card-title">SPOTLIGHT ALL TIME</h5>
+                                    <h5 class="card-title">Marquee</h5>
 
                                     <!-- Buttons aligned to the right -->
                                     <div>
@@ -101,7 +100,14 @@
             <div class="col-lg">
               <label for="two_loss">Loss</label>
                <input type="text" name="loss" class="form-control" placeholder="Loss" >
-            </div>           
+            </div>    
+            <div class="col-lg">
+              <label for="two_loss">Day</label>
+              <select name="day" id="day" class="form-control">
+                <option value="Today">Today</option>
+                <option value="Yesterday">Yesterday</option>
+            </select>
+            </div>        
           </div>
 
         </div>
@@ -145,7 +151,16 @@
                 <div class="col-lg">
                     <label for="two_loss">Loss</label>
                     <input type="text" name="loss_update" id="loss_update" class="form-control" placeholder="Loss" >
-                </div>           
+                </div> 
+                    
+            <div class="col-lg">
+              <label for="two_loss">Day</label>
+              <select name="day_update" id="day_update" class="form-control">
+                <option value="Today">Today</option>
+                <option value="Yesterday">Yesterday</option>
+            </select>
+            </div>  
+
             </div>
 
         </div>
@@ -271,6 +286,7 @@
             $("#date_update").val(response.date);
             $("#win_update").val(response.win);
             $("#loss_update").val(response.loss);
+            $("#day_update").val(response.category);
             $("#category_update").val(response.category);
             $("#header_id").val(response.id);
             hide_load();

@@ -201,7 +201,7 @@
           <li>
             <a class="nav-link collapsed" href="{{ route('spotlight_alltime') }}">
               <i class="bi bi-card-list"></i>
-              <span>SPOTLIGHT - ALL TIME</span>
+              <span>Marquee</span>
             </a>
           </li>
           <li>

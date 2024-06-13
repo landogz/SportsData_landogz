@@ -244,7 +244,7 @@ public function updateSettings_mlb(Request $request) {
 public function spotlight() {
     $employee = DB::table('alltimes')
     ->where('alltimes.sport', 'spotlight')
-    ->where('alltimes.category', 'spotlight')
+    // ->where('alltimes.category', 'spotlight')
     ->orderBy('date', 'desc')
     ->get();
 
@@ -256,6 +256,7 @@ public function spotlight() {
             <th>Date</th>
             <th>Win</th>
             <th>Loss</th>
+            <th>Day</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -265,6 +266,7 @@ public function spotlight() {
             <td>' . $rs->date .'</td>
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
+            <td>' . $rs->category .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -294,6 +296,7 @@ public function twominutes() {
             <th>Date</th>
             <th>Win</th>
             <th>Loss</th>
+            <th>Profit</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -303,6 +306,7 @@ public function twominutes() {
             <td>' . $rs->date .'</td>
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
+            <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -332,6 +336,7 @@ public function sdxperts_list() {
             <th>Date</th>
             <th>Win</th>
             <th>Loss</th>
+            <th>Profit</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -341,6 +346,46 @@ public function sdxperts_list() {
             <td>' . $rs->date .'</td>
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
+            <td>' . $rs->profit .'</td>
+            <td>
+            <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+            </td>
+        </tr>';
+        }
+        $output .= '</tbody></table>';
+        echo $output;
+    } else {
+    echo '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+}
+public function marquee_list() {
+    $employee = DB::table('alltimes')
+    ->where('alltimes.sport', 'marquee')
+    ->where('alltimes.category', 'today')
+    ->orderBy('date', 'desc')
+    ->get();
+
+    $output = '';
+    if ($employee->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"> 
+        <tr>
+            <th>Date</th>
+            <th>Win</th>
+            <th>Loss</th>
+            <th>Day</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>';
+        foreach ($employee as $rs) {
+            $output .= '<tr>
+            <td>' . $rs->date .'</td>
+            <td>' . $rs->win .'</td>
+            <td>' . $rs->loss .'</td>
+            <td>' . $rs->category .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -370,6 +415,7 @@ public function fourcore() {
             <th>Date</th>
             <th>Win</th>
             <th>Loss</th>
+            <th>Profit</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -379,6 +425,7 @@ public function fourcore() {
             <td>' . $rs->date .'</td>
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
+            <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -412,8 +459,8 @@ public function display(){
     ->orderBy('date', 'desc')
     ->get();
 
-// dd($combinedData);
-return view('pages.alltimedisplay', compact('combinedData', 'combinedData_NBA', 'combinedData_MLBsport'));
+    // dd($combinedData);
+    return view('pages.alltimedisplay', compact('combinedData', 'combinedData_NBA', 'combinedData_MLBsport'));
     // return view('pages.admin')->with('teams',$teams);
 }
 
@@ -423,7 +470,7 @@ public function store_spotlight(Request $request) {
         'date' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
-        'category' => 'spotlight',
+        'category' => $request->day,
         'sport' => 'spotlight',
     ]);
 
@@ -439,6 +486,7 @@ public function store_twominutes(Request $request) {
         'date' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
+        'profit' => $request->profit,
         'category' => '2minutes',
         'sport' => '2minutes',
     ]);
@@ -455,6 +503,7 @@ public function store_sdxperts(Request $request) {
         'date' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
+        'profit' => $request->profit,
         'category' => 'sdxperts',
         'sport' => 'sdxperts',
     ]);
@@ -471,6 +520,7 @@ public function store_fourcore(Request $request) {
         'date' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
+        'profit' => $request->profit,
         'category' => '4core',
         'sport' => '4core',
     ]);
@@ -489,6 +539,7 @@ public function updateSettings_spot(Request $request) {
     'date' => $request->date_update,
     'win' => $request->win_update,
     'loss' => $request->loss_update,
+    'category' => $request->day_update,
     ];
 
     $emp->update($empDatas);
@@ -504,6 +555,7 @@ public function updateSettings_fourcore(Request $request) {
     'date' => $request->date_update,
     'win' => $request->win_update,
     'loss' => $request->loss_update,
+    'profit' => $request->profit_update,
     ];
 
     $emp->update($empDatas);
@@ -519,6 +571,7 @@ public function updateSettings_twominutes(Request $request) {
     'date' => $request->date_update,
     'win' => $request->win_update,
     'loss' => $request->loss_update,
+    'profit' => $request->profit_update,
     ];
 
     $emp->update($empDatas);
@@ -534,6 +587,7 @@ public function updateSettings_sdxperts(Request $request) {
     'date' => $request->date_update,
     'win' => $request->win_update,
     'loss' => $request->loss_update,
+    'profit' => $request->profit_update,
     ];
 
     $emp->update($empDatas);

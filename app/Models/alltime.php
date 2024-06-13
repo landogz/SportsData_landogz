@@ -13,6 +13,7 @@ class alltime extends Model
         'date',
         'win',
         'loss',
+        'profit',
         'category',
         'sport'
     ];
