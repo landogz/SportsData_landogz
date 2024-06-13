@@ -60,6 +60,7 @@ class HomeController extends Controller
     $winCount_per = $winLossCounts_performance->win ?? 0; // Assuming win is a column
     $lossCount_per = $winLossCounts_performance->loss ?? 0; // Assuming loss is a column
     $recordDate_per = Carbon::parse($winLossCounts_performance->date);
+    $formattedRecordDate_per = $recordDate_per->format('m/d');
 
     
     // Prepare data for the view
@@ -89,6 +90,6 @@ class HomeController extends Controller
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'winCount_per', 'lossCount_per','recordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
+        return view('pages.home', compact( 'winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
     }
 }

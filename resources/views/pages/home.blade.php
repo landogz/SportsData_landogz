@@ -807,7 +807,7 @@
             <h2 id="spotlight_datedisplay" style="
                text-align: center;
                font-size: 32px;
-               ">{{ $recordDate_per }}</h2>
+               ">{{ $formattedRecordDate_per }}</h2>
             <div class="container_score">
                <div class="row_score" style="height: 139px;">
                   <div class="col col-heading">
