@@ -727,8 +727,6 @@
 							</div>
 						</div> -->
 					</div>
-
-					
 	            </div>
 				
 	        </div>
@@ -745,8 +743,8 @@
 	<div id="winloss">
 	<div class="row justify-content-center">
 	            <div class="col-xl-6 col-lg-8 col-md-8">
-	                <div class="section-title">
-	                    <h2 style="">PERFORMANCE CENTER</h2>
+	                <div class="section-title" style="    background: #001E5F;    border: 3px solid #FF4500;    border-radius: 30px;    padding: 20px 60px;">
+	                    <h2 style="    background-color: white;    margin-top: 20px;    padding: 20px 20px;">PERFORMANCE CENTER</h2>
 	                </div>
 	            </div>
 	        </div>
