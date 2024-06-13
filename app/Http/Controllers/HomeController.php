@@ -22,6 +22,13 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
+        $winLossCounts_performance = DB::table('alltimes')
+        ->where('alltimes.sport', 'spotlight')
+        ->where('alltimes.category', 'Yesterday')
+        ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
+
         $sdxCounts = DB::table('alltimes')
         ->where('alltimes.sport', 'sdxperts')
         ->where('alltimes.category', 'sdxperts')
@@ -48,6 +55,11 @@ class HomeController extends Controller
     $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
     $lossCount = $winLossCounts->loss ?? 0; // Assuming loss is a column
     $recordDate = Carbon::parse($winLossCounts->date);
+
+    // Prepare data for the view
+    $winCount_per = $winLossCounts_performance->win ?? 0; // Assuming win is a column
+    $lossCount_per = $winLossCounts_performance->loss ?? 0; // Assuming loss is a column
+    $recordDate_per = Carbon::parse($winLossCounts_performance->date);
 
     
     // Prepare data for the view
@@ -77,6 +89,6 @@ class HomeController extends Controller
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
+        return view('pages.home', compact( 'winCount_per', 'lossCount_per','recordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
     }
 }

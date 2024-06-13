@@ -807,19 +807,19 @@
             <h2 id="spotlight_datedisplay" style="
                text-align: center;
                font-size: 32px;
-               ">{{ $formattedRecordDate }}</h2>
+               ">{{ $recordDate_per }}</h2>
             <div class="container_score">
                <div class="row_score" style="height: 139px;">
                   <div class="col col-heading">
                      <h1> Wins </h1>
                   </div>
-                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $winCount }}</div>
+                  <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $winCount_per }}</div>
                </div> 
                <div class="row_score" style="height: 139px;">
                   <div class="col col-heading">
                      <h1> Loss </h1>
                   </div>
-                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $lossCount }}</div>
+                  <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $lossCount_per }}</div>
                </div>
             </div>
          </div>
