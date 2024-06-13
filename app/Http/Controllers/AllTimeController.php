@@ -257,6 +257,7 @@ public function spotlight() {
             <th>Win</th>
             <th>Loss</th>
             <th>Day</th>
+            <th>Profit</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -267,6 +268,7 @@ public function spotlight() {
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
             <td>' . $rs->category .'</td>
+            <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -471,6 +473,7 @@ public function store_spotlight(Request $request) {
         'win' => $request->win,
         'loss' => $request->loss,
         'category' => $request->day,
+        'profit' => $request->profit,
         'sport' => 'spotlight',
     ]);
 
@@ -540,6 +543,7 @@ public function updateSettings_spot(Request $request) {
     'win' => $request->win_update,
     'loss' => $request->loss_update,
     'category' => $request->day_update,
+    'profit' => $request->profit_update,
     ];
 
     $emp->update($empDatas);
