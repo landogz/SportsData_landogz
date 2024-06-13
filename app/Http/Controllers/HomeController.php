@@ -18,7 +18,7 @@ class HomeController extends Controller
    
         $winLossCounts = DB::table('alltimes')
         ->where('alltimes.sport', 'spotlight')
-        ->where('alltimes.category', 'spotlight')
+        ->where('alltimes.category', 'yesterday')
         ->orderBy('date', 'desc')
         ->limit(1)
         ->first(); 

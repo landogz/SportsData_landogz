@@ -101,7 +101,11 @@
             <div class="col-lg">
               <label for="two_loss">Loss</label>
                <input type="text" name="loss" class="form-control" placeholder="Loss" >
-            </div>           
+            </div>      
+            <div class="col-lg">
+              <label for="two_loss">Profit</label>
+               <input type="text" name="profit" class="form-control" placeholder="Profit" >
+            </div>       
           </div>
 
         </div>
@@ -145,7 +149,11 @@
                 <div class="col-lg">
                     <label for="two_loss">Loss</label>
                     <input type="text" name="loss_update" id="loss_update" class="form-control" placeholder="Loss" >
-                </div>           
+                </div>        
+            <div class="col-lg">
+              <label for="two_loss">Profit</label>
+               <input type="text" name="profit_update" id="profit_update" class="form-control" placeholder="profit_update" >
+            </div>          
             </div>
 
         </div>
@@ -271,6 +279,7 @@
             $("#date_update").val(response.date);
             $("#win_update").val(response.win);
             $("#loss_update").val(response.loss);
+            $("#profit_update").val(response.profit);
             $("#category_update").val(response.category);
             $("#header_id").val(response.id);
             hide_load();
