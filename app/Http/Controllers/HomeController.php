@@ -59,6 +59,7 @@ class HomeController extends Controller
     // Prepare data for the view
     $winCount_per = $winLossCounts_performance->win ?? 0; // Assuming win is a column
     $lossCount_per = $winLossCounts_performance->loss ?? 0; // Assuming loss is a column
+    $profit_per = $winLossCounts_performance->profit ?? 0; // Assuming loss is a column
     $recordDate_per = Carbon::parse($winLossCounts_performance->date);
     $formattedRecordDate_per = $recordDate_per->format('m/d');
 
@@ -66,18 +67,21 @@ class HomeController extends Controller
     // Prepare data for the view
     $sdxwinCount = $sdxCounts->win ?? 0; // Assuming win is a column
     $sdxlossCount = $sdxCounts->loss ?? 0; // Assuming loss is a column
+    $sdxprofit = $sdxCounts->profit ?? 0; // Assuming loss is a column
     $sdxrecordDate = Carbon::parse($sdxCounts->date)->format('m/d');
 
 
     // Prepare data for the view
     $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
     $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
+    $twominprofit = $twominCounts->profit ?? 0; // Assuming loss is a column
     $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
 
     
     // Prepare data for the view
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
     $fourcorerecordDate = Carbon::parse($fourcore->date)->format('m/d');
 
     // Format the date to 'mm/dd'
@@ -90,6 +94,6 @@ class HomeController extends Controller
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxrecordDate','twominwinCount','twominlossCount','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate'));
+        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 }
