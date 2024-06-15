@@ -800,7 +800,7 @@
 								</div>
 								<div class="col-md-2">
 									<div>
-										<img src="http://127.0.0.1:8000/img/MLBGroupOrange.png" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+										<img src="{{ asset('img/MLBGroupOrange.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 									</div>
 								</div>
 								<div class="col-md-5">
