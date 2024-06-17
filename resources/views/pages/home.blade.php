@@ -1706,6 +1706,22 @@ window.addEventListener('load', function() {
             }, 500); // You may adjust the delay (in milliseconds) based on your needs
         }
     }
+	else if (currentURL.includes("#performancecenter")) {
+        // Get a reference to the element with id "spotlight"
+        var spotlightSection = document.getElementById('winloss');
+
+        // Check if the section exists
+        if (spotlightSection) {
+            // Use a setTimeout to ensure that the scroll to the new section happens after the initial scroll to the "spotlight" section
+            setTimeout(function() {
+                // Get a reference to the element you want to navigate to
+                var newSection = document.getElementById('winloss');
+
+                // Use the scrollIntoView method to scroll to that element
+                newSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500); // You may adjust the delay (in milliseconds) based on your needs
+        }
+    }
 });
 
 </script>
