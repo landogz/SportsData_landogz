@@ -450,9 +450,9 @@ $rule1_1 = $pair[0]['colGameRoles'][0];
 $rule1_2 = $pair[0]['colGameRoles'][1];
 $rule1_3 = $pair[0]['colGameRoles'][2];
 $rule1_4 = $pair[0]['colGameRoles'][3];
-$rule1_5 = $pair[0]['colGameRoles'][4];
-$rule1_6 = $pair[0]['colGameRoles'][5];
-$rule1_7 = $pair[0]['colGameRoles'][6];
+$rule1_5 = isset($pair[0]['colGameRoles'][4]) ? $pair[0]['colGameRoles'][4] : "";
+$rule1_6 = isset($pair[0]['colGameRoles'][5]) ? $pair[0]['colGameRoles'][5] : "";
+$rule1_7 = isset($pair[0]['colGameRoles'][6]) ? $pair[0]['colGameRoles'][6] : "";
 $rule1_8 = isset($pair[0]['colGameRoles'][7]) ? $pair[0]['colGameRoles'][7] : "";
 $filter1YTD = $pair[0][($rule1_1 . '|YTD')];
 $filter1SERIES = $pair[0][($rule1_1 . '|SERIES')];
@@ -485,228 +485,304 @@ $filter4SERIES = $pair[0][($rule1_3 . '|SERIES')];
 $filter1234YTD = $pair[0][($rule1_1 .'|'. $rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|YTD')];
 $filter1234SERIES = $pair[0][($rule1_1 .'|'.$rule1_2 .'|'.$rule1_3 .'|'.$rule1_4 . '|SERIES')];
 //new datas
-   $filter15YTD = $pair[0][( $rule1_1 . '|' . $rule1_5 . '|YTD')];
-   $filter15SERIES = $pair[0][($rule1_1 . '|' . $rule1_5 . '|SERIES')];
-   $filter16YTD = $pair[0][($rule1_1 . '|' . $rule1_6 . '|YTD')];
-   $filter16SERIES = $pair[0][($rule1_1 . '|' . $rule1_6 . '|SERIES')];
-   $filter17YTD = $pair[0][($rule1_1 .'|' . $rule1_7 . '|YTD')];
-   $filter17SERIES = $pair[0][($rule1_1 .'|' . $rule1_7 . '|SERIES')];
-   $filter18YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_8 . '|YTD'] : 'NULL';
-   $filter18SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
-    $filter25YTD = $pair[0][($rule1_2 . '|' . $rule1_5 . '|YTD')];
-    $filter25SERIES = $pair[0][($rule1_2 . '|' . $rule1_5 . '|SERIES')];
-    $filter26YTD = $pair[0][($rule1_2 . '|' . $rule1_6 . '|YTD')];
-    $filter26SERIES = $pair[0][($rule1_2 . '|' . $rule1_6 . '|SERIES')];
-    $filter27YTD = $pair[0][($rule1_2 . '|' . $rule1_7 . '|YTD')];
-     $filter27SERIES = $pair[0][($rule1_2 . '|' . $rule1_7 . '|SERIES')];
-    $filter28YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter28SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_8 . '|SERIES')] : 'NULL'; 
-    $filter35YTD = $pair[0][($rule1_3 . '|' . $rule1_5 . '|YTD')];
-    $filter35SERIES = $pair[0][($rule1_3 . '|' . $rule1_5 . '|SERIES')];
-    $filter36YTD = $pair[0][($rule1_3 . '|' . $rule1_6 . '|YTD')];
-    $filter36SERIES = $pair[0][($rule1_3 . '|' . $rule1_6 . '|SERIES')];
-    $filter37YTD = $pair[0][($rule1_3 . '|' . $rule1_7 . '|YTD')];
-    $filter37SERIES = $pair[0][($rule1_3 . '|' . $rule1_7 . '|SERIES')];
-    $filter38YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter38SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter45YTD = $pair[0][($rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter45SERIES = $pair[0][($rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter46YTD = $pair[0][($rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter46SERIES = $pair[0][($rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter47YTD = $pair[0][($rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter47SERIES = $pair[0][($rule1_4 . '|' . $rule1_7 . '|SERIES')];
-    $filter48YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter48SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter56YTD = $pair[0][( $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter56SERIES = $pair[0][( $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter57YTD = $pair[0][( $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter57SERIES = $pair[0][( $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter58YTD =  (null !== ($pair[0][( $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter58SERIES =  (null !== ($pair[0][( $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter67YTD = $pair[0][( $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter67SERIES = $pair[0][( $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter68YTD = (null !== ($pair[0][( $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter68SERIES = (null !== ($pair[0][( $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter78YTD = (null !== ($pair[0][( $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter78SERIES = (null !== ($pair[0][( $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter125YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|YTD')];
-    $filter125SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|SERIES')];
-    $filter126YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|YTD')];
-    $filter126SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|SERIES')];
-    $filter127YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|YTD')];
-    $filter127SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|SERIES')];
-     $filter128YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter128SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-     $filter135YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|YTD')];
-    $filter135SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')];
-    $filter136YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|YTD')];
-    $filter136SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')];
-    $filter137YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|YTD')];
-    $filter137SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')];
+$filter15YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter15SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+
+$filter16YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter16SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+
+$filter17YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter17SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+
+$filter18YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter18SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter25YTD = (null !== ($pair[0][$rule1_2 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter25SERIES = (null !== ($pair[0][$rule1_2 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+
+$filter26YTD = (null !== ($pair[0][$rule1_2 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter26SERIES = (null !== ($pair[0][$rule1_2 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+
+$filter27YTD = (null !== ($pair[0][$rule1_2 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+
+$filter27SERIES = (null !== ($pair[0][$rule1_2 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter28YTD = (null !== ($pair[0][$rule1_2 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter28SERIES = (null !== ($pair[0][$rule1_2 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_2 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter35YTD = (null !== ($pair[0][$rule1_3 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter35SERIES = (null !== ($pair[0][$rule1_3 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+$filter36YTD = (null !== ($pair[0][$rule1_3 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter36SERIES = (null !== ($pair[0][$rule1_3 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+$filter37YTD = (null !== ($pair[0][$rule1_3 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter37SERIES = (null !== ($pair[0][$rule1_3 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter38YTD = (null !== ($pair[0][$rule1_3 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter38SERIES = (null !== ($pair[0][$rule1_3 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_3 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter45YTD = (null !== ($pair[0][$rule1_4 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter45SERIES = (null !== ($pair[0][$rule1_4 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+$filter46YTD = (null !== ($pair[0][$rule1_4 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter46SERIES = (null !== ($pair[0][$rule1_4 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+$filter47YTD = (null !== ($pair[0][$rule1_4 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter47SERIES = (null !== ($pair[0][$rule1_4 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter48YTD = (null !== ($pair[0][$rule1_4 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter48SERIES = (null !== ($pair[0][$rule1_4 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_4 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter56YTD = (null !== ($pair[0][$rule1_5 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter56SERIES = (null !== ($pair[0][$rule1_5 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+$filter57YTD = (null !== ($pair[0][$rule1_5 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter57SERIES = (null !== ($pair[0][$rule1_5 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter58YTD = (null !== ($pair[0][$rule1_5 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter58SERIES = (null !== ($pair[0][$rule1_5 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_5 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter67YTD = (null !== ($pair[0][$rule1_6 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_6 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter67SERIES = (null !== ($pair[0][$rule1_6 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_6 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter68YTD = (null !== ($pair[0][$rule1_6 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_6 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter68SERIES = (null !== ($pair[0][$rule1_6 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_6 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter78YTD = (null !== ($pair[0][$rule1_7 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_7 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter78SERIES = (null !== ($pair[0][$rule1_7 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_7 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter125YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter125SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+$filter126YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter126SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+$filter127YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter127SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+$filter128YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_8 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_8 . '|YTD'] : 'NULL';
+$filter128SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_8 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_2 . '|' . $rule1_8 . '|SERIES'] : 'NULL';
+
+$filter135YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD'] : 'NULL';
+$filter135SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES'] : 'NULL';
+$filter136YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD'] : 'NULL';
+$filter136SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES'] : 'NULL';
+$filter137YTD = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD'] : 'NULL';
+$filter137SERIES = (null !== ($pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES'] ?? null)) ? $pair[0][$rule1_1 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES'] : 'NULL';
+
     $filter138YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
     $filter138SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter145YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter145SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter146YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter146SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter147YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter147SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
-    $filter148YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter148SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter156YTD = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter156SERIES = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter157YTD = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter157SERIES = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter158YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter158SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter167YTD = $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter167SERIES = $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter168YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter168SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter178YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter178SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter235YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')];
-    $filter235SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')];
-    $filter236YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')];
-    $filter236SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')];
-    $filter237YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')];
-    $filter237SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')];
-    $filter238YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter238SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter245YTD = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter245SERIES = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter246YTD = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter246SERIES = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter247YTD = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter247SERIES = $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
-    $filter248YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter248SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter256YTD = $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter256SERIES = $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter257YTD = $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter257SERIES = $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter258YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter258SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter267YTD = $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter267SERIES = $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter268YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter268SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter278YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter278SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter345YTD = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter345SERIES = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter346YTD = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter346SERIES = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter347YTD = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter347SERIES = $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
-    $filter348YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter348SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter356YTD = $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter356SERIES = $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter357YTD = $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter357SERIES = $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter358YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter358SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter367YTD = $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter367SERIES = $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter368YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter368SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter378YTD =  (null !== ($pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter378SERIES =  (null !== ($pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter456YTD = $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter456SERIES = $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter457YTD = $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter457SERIES = $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter458YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter458SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter467YTD = $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter467SERIES = $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter468YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter468SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter478YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter478SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter567YTD = $pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter567SERIES = $pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter568YTD = (null !== ($pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter568SERIES = (null !== ($pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter578YTD = (null !== ($pair[0][( $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter578SERIES = (null !== ($pair[0][( $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter678YTD = (null !== ($pair[0][( $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][( $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter678SERIES = (null !== ($pair[0][( $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][( $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1235YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')];
-    $filter1235SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')];
-    $filter1236YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')];
-    $filter1236SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')];
-    $filter1237YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')];
-    $filter1237SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')];
-    $filter1238YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1238SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1245YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter1245SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter1246YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter1246SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter1247YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter1247SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
-    $filter1248YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1248SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1256YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter1256SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter1257YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter1257SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter1258YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1258SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1267YTD = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter1267SERIES = $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter1268YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1268SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1278YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1278SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1345YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter1345SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter1346YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter1346SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter1347YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter1347SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
+    $filter145YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter145SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter146YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter146SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter147YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter147SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter148YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter148SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter156YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter156SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter157YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter157SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter158YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter158SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter167YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter167SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter168YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter168SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter178YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter178SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter235YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter235SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter236YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter236SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+$filter237YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter237SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter238YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter238SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter245YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter245SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter246YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter246SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter247YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter247SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter248YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter248SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter256YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter256SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter257YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter257SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter258YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter258SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter267YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter267SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter268YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter268SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter278YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter278SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter345YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter345SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter346YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter346SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter347YTD = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter347SERIES = (null !== ($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter348YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL');
+$filter348SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL');
+
+$filter356YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL');
+$filter356SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL');
+
+$filter357YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL');
+$filter357SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL');
+
+$filter358YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL');
+$filter358SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL');
+
+$filter367YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL');
+$filter367SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL');
+
+$filter368YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL');
+$filter368SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL');
+
+$filter378YTD = (isset($pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')]) ? $pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL');
+$filter378SERIES = (isset($pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')]) ? $pair[0][($rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL');
+
+$filter456YTD = (isset($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')]) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL');
+$filter456SERIES = (isset($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')]) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL');
+
+$filter457YTD = (isset($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')]) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL');
+$filter457SERIES = (isset($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')]) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL');
+
+$filter458YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter458SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter467YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter467SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter468YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter468SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter478YTD = (null !== ($pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter478SERIES = (null !== ($pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter567YTD = (null !== ($pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter567SERIES = (null !== ($pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter568YTD = (null !== ($pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter568SERIES = (null !== ($pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter578YTD = (null !== ($pair[0][($rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter578SERIES = (null !== ($pair[0][($rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter678YTD = (null !== ($pair[0][($rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter678SERIES = (null !== ($pair[0][($rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1235YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter1235SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter1236YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1236SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter1237YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1237SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter1238YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1238SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_3 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1245YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter1245SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter1246YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1246SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter1247YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1247SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter1248YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1248SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1256YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1256SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter1257YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1257SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter1258YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1258SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1267YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1267SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
+$filter1268YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1268SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1278YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1278SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_2 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+
+$filter1345YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter1345SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+
+$filter1346YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1346SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+
+$filter1347YTD = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1347SERIES = (null !== ($pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
     $filter1348YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
     $filter1348SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1356YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter1356SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter1357YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter1357SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
-    $filter1358YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1358SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1367YTD = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter1367SERIES = $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter1368YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1368SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1378YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1378SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1456YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
-    $filter1456SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')];
-    $filter1457YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')];
-    $filter1457SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')];
+    $filter1356YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1356SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+$filter1357YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1357SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+$filter1358YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1358SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1367YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1367SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+$filter1368YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1368SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1378YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1378SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_3 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1456YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter1456SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+$filter1457YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1457SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+
     $filter1458YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|YTD')] : 'NULL';
     $filter1458SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_5 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1467YTD = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter1467SERIES = $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-    $filter1468YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1468SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-     $filter1478YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-     $filter1478SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-     $filter1567YTD = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')];
-    $filter1567SERIES = $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')];
-     $filter1568YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1568SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1578YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1578SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter1678YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
-    $filter1678SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
-    $filter2345YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')];
-    $filter2345SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')];
-    $filter2346YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')];
-    $filter2346SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')];
-    $filter2347YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')];
-    $filter2347SERIES = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')];
+    $filter1467YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1467SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+$filter1468YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1468SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1478YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1478SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_4 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1567YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter1567SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
+$filter1568YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1568SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_6 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1578YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1578SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_5 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter1678YTD = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|YTD')] : 'NULL';
+$filter1678SERIES = (null !== ($pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_1 .'|' . $rule1_6 . '|' . $rule1_7 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
+$filter2345YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|YTD')] : 'NULL';
+$filter2345SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_5 . '|SERIES')] : 'NULL';
+$filter2346YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|YTD')] : 'NULL';
+$filter2346SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_6 . '|SERIES')] : 'NULL';
+$filter2347YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|YTD')] : 'NULL';
+$filter2347SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_7 . '|SERIES')] : 'NULL';
     $filter2348YTD = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|YTD')] : 'NULL';
     $filter2348SERIES = (null !== ($pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] ?? null)) ? $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_4 . '|' . $rule1_8 . '|SERIES')] : 'NULL';
     $filter2356YTD = $pair[0][($rule1_2 . '|' . $rule1_3 . '|' . $rule1_5 . '|' . $rule1_6 . '|YTD')];
@@ -4567,34 +4643,34 @@ $filter15YTD2 = $pair[1][( $rule2_1 . '|' . $rule2_5 . '|YTD')];
                                  
                                 </div>
                                 <span class="d-block">
-                                        <b style="padding-left: 7px;"> {{ $filter6YTD['tAppliedFilter']}}</b>
+                                        <b style="padding-left: 7px;">{{ $filter6YTD['tAppliedFilter']}}</b>
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_10" >
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_10"></label>
                                 </div>
                             </span>
                             </div>
-
+                            <!-- searchere -->
                             <div class="d-flex justify-content-between align-items-end">
                             <div id="YTD_{{$event_id}}_9">
-                            <span id="ats_{{$event_id}}_8" class="d-block">{{$filter8YTD['tATSTally'] ?? 0}}</span>
-                            <span id="ou_{{$event_id}}_8"  class="d-block">{{$filter8YTD['tATSTally'] ?? 0}}</span>
+                            <span id="ats_{{$event_id}}_12" class="d-block">{{$filter8YTD['tATSTally'] ?? 0}}</span>
+                            <span id="ou_{{$event_id}}_12"  class="d-block">{{$filter8YTD['tATSTally'] ?? 0}}</span>
                                 </div>
                                 <div id="SERIES_{{$event_id}}_9" class="series">
-                            <span id="ats_{{$event_id}}_8s" class="d-block">{{$filter8SERIES['tATSTally'] ?? 0}}</span>
-                            <span id="ou_{{$event_id}}_8s"  class="d-block">{{$filter8SERIES['tOUTally'] ?? 0}}</span>
+                            <span id="ats_{{$event_id}}_12s" class="d-block">{{$filter8SERIES['tATSTally'] ?? 0}}</span>
+                            <span id="ou_{{$event_id}}_12s"  class="d-block">{{$filter8SERIES['tOUTally'] ?? 0}}</span>
                                 </div>
                                 <div class="">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
                                 <div id="YTD_{{$event_id}}_10">
-                                <span id="ats_{{$event_id}}_6" class="d-block">{{$filter6YTD['tATSTally']}}</span>
-                                <span id="ou_{{$event_id}}_6"  class="d-block">{{$filter6YTD['tOUTally']}}</span>
+                                <span id="ats_{{$event_id}}_10" class="d-block">{{$filter6YTD['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_10"  class="d-block">{{$filter6YTD['tOUTally']}}</span>
                                 </div>
                                 <div id="SERIES_{{$event_id}}_10" class="series">
-                                <span id="ats_{{$event_id}}_6s" class="d-block">{{$filter6SERIES['tATSTally']}}</span>
-                                <span id="ou_{{$event_id}}_6s"  class="d-block">{{$filter6SERIES['tOUTally']}}</span>
+                                <span id="ats_{{$event_id}}_10s" class="d-block">{{$filter6SERIES['tATSTally']}}</span>
+                                <span id="ou_{{$event_id}}_10s"  class="d-block">{{$filter6SERIES['tOUTally']}}</span>
                                 </div>
                             </div>
                         </div>
@@ -5255,7 +5331,7 @@ var strongTags = document.querySelectorAll('strong');
     // Return array of IDs of checked checkboxes
   
     var combi = modified.join("");
-    alert(combi);
+    // alert(combi);
     switch (combi) {
   case "0301":
   case "0507":
@@ -6706,6 +6782,7 @@ var strongTags = document.querySelectorAll('strong');
         });  
     break;
     // 48YTD
+    // searcherejs
     case "0412":
       //2
       var eventId = event_id[0];
@@ -7074,7 +7151,7 @@ var strongTags = document.querySelectorAll('strong');
         });
     break;
     //  135YTD 
-     case "010309":
+     case "030109":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_135_ats").value;
@@ -7108,7 +7185,7 @@ var strongTags = document.querySelectorAll('strong');
         });
     break;
     // 136YTD 
-    case "010310":
+    case "030110":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_136_ats").value;
@@ -7142,7 +7219,7 @@ var strongTags = document.querySelectorAll('strong');
         });
     break;
     // 137YTD 
-    case "010311":
+    case "030111":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_137_ats").value;
@@ -7176,7 +7253,7 @@ var strongTags = document.querySelectorAll('strong');
         });
     break;
     // 138YTD 
-    case "010312":
+    case "030112":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_138_ats").value;
@@ -7653,14 +7730,14 @@ var strongTags = document.querySelectorAll('strong');
         });
     break;
     // 238YTD
-    case "050312":
+    case "030212":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_238_ats").value;
         var inputOu = document.getElementById(eventId + "_238_ou").value;
 
         var elements = [
-            {ats: "ats_" + eventId + "_5", ou: "ou_" + eventId + "_5"},
+            {ats: "ats_" + eventId + "_2", ou: "ou_" + eventId + "_2"},
             {ats: "ats_" + eventId + "_3", ou: "ou_" + eventId + "_3"},
             {ats: "ats_" + eventId + "_12", ou: "ou_" + eventId + "_12"}
         ];
@@ -7675,7 +7752,7 @@ var strongTags = document.querySelectorAll('strong');
         var inputOuSeries = document.getElementById("s_" + eventId + "_238_ou").value;
 
         var seriesElements = [
-            {ats: "ats_" + eventId + "_5s", ou: "ou_" + eventId + "_5s"},
+            {ats: "ats_" + eventId + "_2s", ou: "ou_" + eventId + "_2s"},
             {ats: "ats_" + eventId + "_3s", ou: "ou_" + eventId + "_3s"},
             {ats: "ats_" + eventId + "_12s", ou: "ou_" + eventId + "_12s"}
 
@@ -8852,7 +8929,7 @@ var strongTags = document.querySelectorAll('strong');
         });  
     break;
     // 1246YTD
-    case "04010210":
+    case "01040210":
       //1
       var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_1246_ats").value;
@@ -8889,7 +8966,7 @@ var strongTags = document.querySelectorAll('strong');
     break;
 
     // 1247YTD
-    case "03010211":
+    case "01040211":
         var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_1247_ats").value;
         var inputOu = document.getElementById(eventId + "_1247_ou").value;
@@ -8924,71 +9001,39 @@ var strongTags = document.querySelectorAll('strong');
         });    
     break;
     // 1248YTD
-    case "03010212":
-      //1
-        var inputAts3 = document.getElementById(event_id[0] + "_1235_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_1235_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3 "); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    case "01040212":
+        var eventId = event_id[0];
+        var inputAts = document.getElementById(eventId + "_1248_ats").value;
+        var inputOu = document.getElementById(eventId + "_1248_ou").value;
 
-    //2
-         var inputAts1 = document.getElementById(event_id[0] + "_1235_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_1235_ou").value;
-        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+        var elements = [
+            {ats: "ats_" + eventId + "_2", ou: "ou_" + eventId + "_2"},
+            {ats: "ats_" + eventId + "_1", ou: "ou_" + eventId + "_1"},
+            {ats: "ats_" + eventId + "_4", ou: "ou_" + eventId + "_4"},
+            {ats: "ats_" + eventId + "_12", ou: "ou_" + eventId + "_12"}
+        ];
 
-    //5
-        var inputAts2 = document.getElementById(event_id[0] + "_1235_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_1235_ou").value;
-        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
-        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
-        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
-        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+        elements.forEach(function(el) {
+            document.getElementById(el.ats).innerHTML = '<strong>' + inputAts + '</strong>';
+            document.getElementById(el.ou).innerHTML = '<strong>' + inputOu + '</strong>';
+        });
 
-    //5
-    var inputAts12 = document.getElementById(event_id[0] + "_1235_ats").value;
-        var inputOu12 = document.getElementById(event_id[0] + "_1235_ou").value;
-        var ats12 = document.getElementById("ats_"+ event_id[0] + "_12"); 
-        var ou12 = document.getElementById("ou_"+ event_id[0] + "_12"); 
-        ats12.innerHTML = '<strong>' +  inputAts12+ '</strong>';
-        ou12.innerHTML = '<strong>' + inputOu12+ '</strong>';
-        
-    //SERIES
-     //1
-     var inputAts3s = document.getElementById("s_"+event_id[0] + "_1235_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_1235_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
+        // SERIES
+        var inputAtsSeries = document.getElementById("s_" + eventId + "_1248_ats").value;
+        var inputOuSeries = document.getElementById("s_" + eventId + "_1248_ou").value;
 
-    //9
-         var inputAts1s = document.getElementById("s_"+event_id[0] + "_1235_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_1235_ou").value;
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
-        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
-        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+        var seriesElements = [
+            {ats: "ats_" + eventId + "_1s", ou: "ou_" + eventId + "_1s"},
+            {ats: "ats_" + eventId + "_2s", ou: "ou_" + eventId + "_2s"},
+            {ats: "ats_" + eventId + "_4s", ou: "ou_" + eventId + "_4s"},
+            {ats: "ats_" + eventId + "_12s", ou: "ou_" + eventId + "_12s"}
+        ];
 
-    //5
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_1235_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_1235_ou").value;
-        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
-        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
-        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
-        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
-    
-        //5
-        var inputAts12s = document.getElementById("s_"+event_id[0] + "_1235_ats").value;
-        var inputOu12s = document.getElementById("s_"+event_id[0] + "_1235_ou").value;
-        var ats12s = document.getElementById("ats_"+ event_id[0] + "_12s"); 
-        var ou12s = document.getElementById("ou_"+ event_id[0] + "_12s"); 
-        ats12s.innerHTML = '<strong>' +  inputAts12s + '</strong>';
-        ou12s.innerHTML = '<strong>' + inputOu12s + '</strong>';    
+        seriesElements.forEach(function(el) {
+            document.getElementById(el.ats).innerHTML = '<strong>' + inputAtsSeries + '</strong>';
+            document.getElementById(el.ou).innerHTML = '<strong>' + inputOuSeries + '</strong>';
+        });
+         
     break;
     // 1256YTD
     case "01021009":
@@ -11813,7 +11858,7 @@ break;
 break;
     
     // 12578YTD
-    case "0201121109":
+    case "0102121109":
         var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_12578_ats").value;
         var inputOu = document.getElementById(eventId + "_12578_ou").value;
@@ -11850,7 +11895,7 @@ break;
 break;
 
     // 12678YTD
-    case "0201121011":
+    case "0102121011":
         var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_12678_ats").value;
         var inputOu = document.getElementById(eventId + "_12678_ou").value;
@@ -12184,7 +12229,7 @@ break;
 break;
 
     // 13578YTD
-    case "0301121107":
+    case "0301121109":
         var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_13578_ats").value;
         var inputOu = document.getElementById(eventId + "_13578_ou").value;
@@ -12481,7 +12526,7 @@ break;
 break;
 
     // 23457YTD
-    case "0304020911":
+    case "0304021109":
         var eventId = event_id[0];
         var inputAts = document.getElementById(eventId + "_23457_ats").value;
         var inputOu = document.getElementById(eventId + "_23457_ou").value;
@@ -14772,7 +14817,7 @@ break;
 
 //    16YTD
 case "0514":
- 
+
 var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_16_ats_2").value;
    var inputOu = document.getElementById(eventId + "_16_ou_2").value;
