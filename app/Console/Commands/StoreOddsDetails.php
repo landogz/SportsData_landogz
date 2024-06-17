@@ -90,6 +90,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
+                    // dd($headers);
         $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
@@ -283,8 +284,15 @@ class StoreOddsDetails extends Command
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
                                                                 array_push($odds_details, $data);
                                                                 if(count($odds_details) == 1000):
-                                                                    Odds::insert($odds_details);
-                                                                    $odds_details = array();
+                                                                    // dd($odds_details);
+                                                                    try {
+                                                                        Odds::insert($odds_details);
+                                                                        // If no exception is thrown, the insertion was successful
+                                                                        echo "Insertion successful!";
+                                                                    } catch (Exception $e) {
+                                                                        // If an exception is thrown, the insertion failed
+                                                                        echo "Insertion failed: " . $e->getMessage();
+                                                                    }
                                                                 endif;
                                                             endforeach;
                                                         endif;
@@ -442,6 +450,7 @@ class StoreOddsDetails extends Command
         Scores::truncate();
         $scores_details = array();
         if(count($scores) > 0):
+         
             // Loop for each scores data
             // foreach($scores as $score):
             //     if(count($score) > 0):
