@@ -15679,7 +15679,7 @@ case "050616":
    });
 break;
 //  135YTD 
-case "050713":
+case "070513":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_135_ats_2").value;
@@ -15713,7 +15713,7 @@ case "050713":
    });
 break;
 // 136YTD 
-case "050714":
+case "070514":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_136_ats_2").value;
@@ -15747,7 +15747,7 @@ case "050714":
    });
 break;
 // 137YTD 
-case "050715":
+case "070515":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_137_ats_2").value;
@@ -15781,7 +15781,7 @@ case "050715":
    });
 break;
 // 138YTD 
-case "050716":
+case "070516":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_138_ats_2").value;
@@ -16428,7 +16428,7 @@ case "080616":
    });
 break;
 // 256YTD
-case "071413":
+case "061413":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_256_ats_2").value;
@@ -17176,7 +17176,7 @@ case "081615":
    });
 break;
 // 567YTD
-case "141315":
+case "141513":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_567_ats_2").value;
@@ -17457,7 +17457,7 @@ case "07050616":
    });  
 break;
 // 1246YTD
-case "08050614":
+case "05080614":
  //1
  var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_1246_ats_2").value;
@@ -17494,7 +17494,7 @@ case "08050614":
 break;
 
 // 1247YTD
-case "07050615":
+case "08050615":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_1247_ats_2").value;
    var inputOu = document.getElementById(eventId + "_1247_ou_2").value;
@@ -17529,7 +17529,7 @@ case "07050615":
    });    
 break;
 // 1248YTD
-case "07050616":
+case "08050616":
  //1
    var inputAts3 = document.getElementById(event_id[0] + "_1235_ats_2").value;
    var inputOu3 = document.getElementById(event_id[0] + "_1235_ou_2").value;
@@ -17977,7 +17977,7 @@ case "07051413":
    });    
 break;
 // 1357
-case "07051413":
+case "07051513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_1357_ats_2").value;
    var inputOu = document.getElementById(eventId + "_1357_ou_2").value;
@@ -18360,7 +18360,7 @@ break;
 break;
 
 //  1567YTD 
-case "05141315":
+case "05141513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_1567_ats_2").value;
    var inputOu = document.getElementById(eventId + "_1567_ou_2").value;
@@ -18500,7 +18500,7 @@ case "05161415":
 break;
 
 // 2345YTD 
-case "07080713":
+case "07080613":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_2345_ats_2").value;
    var inputOu = document.getElementById(eventId + "_2345_ou_2").value;
@@ -18671,7 +18671,7 @@ case "07061413":
    });    
 break;
 // 2357YTD 
-case "07061315":
+case "07061513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_2357_ats_2").value;
    var inputOu = document.getElementById(eventId + "_2357_ou_2").value;
@@ -18845,7 +18845,7 @@ var eventId = event_id[0];
 break;
 
 // 2456YTD 
-case "06081413":
+case "08061413":
     
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_2456_ats_2").value;
@@ -20012,7 +20012,7 @@ case "0705061613":
 break;
 
 // 12367YTD 
-case "0705080614":
+case "0705061415":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_12367_ats_2").value;
    var inputOu = document.getElementById(eventId + "_12367_ou_2").value;
@@ -20345,7 +20345,7 @@ case "0508061615":
 break;
 
 // 12567YTD
-case "0506141315":
+case "0506141513":
     
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_12567_ats_2").value;
@@ -20420,7 +20420,7 @@ case "0506161413":
 break;
 
 // 12578YTD
-case "0605161513":
+case "0506161513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_12578_ats_2").value;
    var inputOu = document.getElementById(eventId + "_12578_ou_2").value;
@@ -20457,7 +20457,7 @@ case "0605161513":
 break;
 
 // 12678YTD
-case "0605161415":
+case "0506161415":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_12678_ats_2").value;
    var inputOu = document.getElementById(eventId + "_12678_ou_2").value;
@@ -20791,7 +20791,7 @@ case "0705161413":
 break;
 
 // 13578YTD
-case "0705161547":
+case "0705161513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_13578_ats_2").value;
    var inputOu = document.getElementById(eventId + "_13578_ou_2").value;
@@ -20865,7 +20865,7 @@ case "0705161415":
 break;
 
 // 14567YTD
-case "0508141315":
+case "0508141513":
     
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_14567_ats_2").value;
@@ -20978,7 +20978,7 @@ case "0508161513":
 break;
 
 // 14678YTD
-case "0508121415":
+case "0508161415":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_14678_ats_2").value;
    var inputOu = document.getElementById(eventId + "_14678_ou_2").value;
@@ -21089,7 +21089,7 @@ case "0708061413":
 break;
 
 // 23457YTD
-case "0708061315":
+case "0708061513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_23457_ats_2").value;
    var inputOu = document.getElementById(eventId + "_23457_ou_2").value;
@@ -21310,7 +21310,7 @@ case "0706141513":
 break;
 
 // 23568YTD
-case "0706145213":
+case "0706161413":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_23568_ats_2").value;
    var inputOu = document.getElementById(eventId + "_23568_ou_2").value;
@@ -22091,7 +22091,7 @@ case "050706081615":
 break;
 
 // 123567YTD
-case "050706141315":
+case "050706141513":
     
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_123567_ats_2").value;
@@ -22443,7 +22443,7 @@ case "050616141513":
 break;
 
 // 134567YTD
-case "050708141315":
+case "070508141513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_134567_ats_2").value;
    var inputOu = document.getElementById(eventId + "_134567_ou_2").value;
@@ -22560,7 +22560,7 @@ case "070508161513":
 break;
 
 // 134678YTD
-case "070508161513":
+case "070508161415":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_134678_ats_2").value;
    var inputOu = document.getElementById(eventId + "_134678_ou_2").value;
@@ -22755,7 +22755,7 @@ case "070806161513":
 break;
 
 // 234678YTD
-case "070806141513":
+case "070806161415":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_234678_ats_2").value;
    var inputOu = document.getElementById(eventId + "_234678_ou_2").value;
@@ -22940,7 +22940,7 @@ case "15":
    });   
 
 // 1234567YTD
-case "05070608141315":
+case "07050806141513":
    var eventId = event_id[0];
    var inputAts = document.getElementById(eventId + "_1234567_ats_2").value;
    var inputOu = document.getElementById(eventId + "_1234567_ou_2").value;
