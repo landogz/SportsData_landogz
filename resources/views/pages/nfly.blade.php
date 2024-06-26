@@ -551,6 +551,9 @@ a:hover{
         @endif
 
 @endforeach
+<div class="" style="text-align: center;    width: 100%;">
+       <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
+</div>
 <div class="nba-container18">
       <p><a href="{{url('nfl2minsouy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nfl2minsou')}}">Today</p></a></div>
 </div>
