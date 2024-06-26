@@ -445,7 +445,26 @@ public function fourcore() {
 public function display(){
     $combinedData = DB::table('alltimes')
     ->where('alltimes.sport', 'spotlight')
-    ->where('alltimes.category', 'spotlight')
+    // ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+
+    $combinedData_sdx = DB::table('alltimes')
+    ->where('alltimes.sport', 'sdxperts')
+    // ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+    $combinedData_mins = DB::table('alltimes')
+    ->where('alltimes.sport', '2minutes')
+    // ->where('alltimes.category', 'spotlight')
+    ->orderBy('date', 'desc')
+    ->get();
+
+    $combinedData_cores = DB::table('alltimes')
+    ->where('alltimes.sport', '4core')
+    // ->where('alltimes.category', 'spotlight')
     ->orderBy('date', 'desc')
     ->get();
 
@@ -462,7 +481,7 @@ public function display(){
     ->get();
 
     // dd($combinedData);
-    return view('pages.alltimedisplay', compact('combinedData', 'combinedData_NBA', 'combinedData_MLBsport'));
+    return view('pages.alltimedisplay', compact('combinedData','combinedData_sdx','combinedData_mins','combinedData_cores', 'combinedData_NBA', 'combinedData_MLBsport'));
     // return view('pages.admin')->with('teams',$teams);
 }
 
