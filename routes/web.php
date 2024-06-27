@@ -20,6 +20,7 @@ use App\Http\Controllers\AllTimeController;
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
+Route::get('/qualifications','HomeController@quality')->name('quality');
 
 Route::get('/odds', 'OddsController@index');
 Route::get('/finalscore', 'OddsController@index_finals');
