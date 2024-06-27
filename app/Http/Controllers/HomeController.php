@@ -11,6 +11,9 @@ class HomeController extends Controller
     //     return view('pages.home');
     // }
 
+    public function quality(){
+        return view('pages.qualifications');
+    }
     public function index(){
 
         $yesterday = Carbon::yesterday()->format('m/d');
