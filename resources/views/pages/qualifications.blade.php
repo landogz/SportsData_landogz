@@ -185,7 +185,7 @@
 
                 </div>
                 <br>
-            <p>So long as Each Components results are all Positive [ or Negative ] Congruence with all of the Teams profile metrics you have a qualifying MRT(s)</p>
+            <p>When Every Teams' Components are All in Congruence Positive [ or Negative ] they Qualify as a MRT selection</p>
             
         </div>
     </div>
