@@ -101,7 +101,7 @@
     <div class="container">
         <div class="content-section">
             <h2>The Qualifications</h2>
-            <p>We 'play ball ' when any MLB team reaches a 5-0 and/or Win-loss result that exceeds a greater than 2.5 to 1 ratio</p><br>
+            <p>We ' play ball ' when any MLB team reaches a 5-0 and/or Win-loss result that exceeds a greater than 2.5 to 1 ratio</p><br>
             <p>The Core Components</p>
             <ul>
                 <li>Day</li>
