@@ -136,6 +136,12 @@
     font-size: 23px;
 }
 @media only screen and (max-width: 600px) {
+	.section-title h2 {
+        font-size: 28px;
+        margin-top: -7px;
+        margin-top: 0px !important;
+        padding: 0px !important;
+    }
 
 	.win_loss{
     	height: 477px !important;
@@ -209,7 +215,7 @@
     }
 
 	.section-title{
-	padding:50px 50px;
+	padding:20px 40px !important;
 }
 .container_score1{	
     padding: 10px 10px;
@@ -232,7 +238,7 @@
 
 }
 .section-title{
-	padding:50px 50px !important;
+	padding:50px 50px;
 }
 
 </style>
@@ -790,14 +796,14 @@
 	<!-- upcoming match end -->
 <div id="winloss">
 	<div class="row justify-content-center">
-	            <div class="col-xl-8 col-lg-8 col-md-8">
-					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px; padding: 20px 60px;">
+	            <div class="container" style="padding-left: 0px;    padding-right: 0px;">
+					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;">
 						<div class="container" style="background-color: white;">
 							<div class="row" style="align-items: center;justify-content: center;">
 								<div class="col-md-5">
 									<div>
 										<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
-											PERFORMANCE
+											RESULTS
 										</h2>
 									</div>
 								</div>

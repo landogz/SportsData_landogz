@@ -21,16 +21,17 @@
             background-color: #f1f1f1;
             padding: 20px;
             border-radius: 5px;
-            margin-top: 20px;
+            margin-top: 20px;overflow-x: auto;
         }
         .example-section h3 {
             color: #007bff;
+            text-align:center;
         }
-        .example-section p {
+        .example-section p, table {
             font-family: 'Courier New', Courier, monospace;
-            background-color: #e9ecef;
             padding: 10px;
             border-radius: 5px;
+            text-align:center;
         }   .content-section ul {
             list-style-type: disc;
             margin-left: 20px;
@@ -39,53 +40,153 @@
             font-size: 1.1rem;
             line-height: 1.6;
         }
+
+        table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9em;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    overflow-x: auto; /* Ensure horizontal scrolling on smaller screens */
+    table-layout: fixed; /* Equal width columns */
+}
+        thead tr {
+            background-color: #009879;
+            color: #ffffff;
+            text-align: left;
+        }
+        th, td {
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        tbody tr {
+            border-bottom: 1px solid #dddddd;
+        }
+        tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        tbody tr:last-of-type {
+            border-bottom: 2px solid #009879;
+        }
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+    /* Responsive Design */
+    @media (max-width: 600px) {
+  
+        .content-section h2 {
+            font-size: 1.5rem;
+        }
+        .content-section p, .content-section ul li {
+            font-size: 0.9rem;
+        }
+        .example-section {
+            padding: 15px;
+        }
+        .example-section h3 {
+            font-size: 1.2rem;
+        }
+        table, th, td {
+            font-size: 0.8em;
+        }
+    }
+        
     </style>
 
 <div class="header"><br>
-        <h1>2 Minutes Game Qualifications</h1>
+        <h1>2 Minutes MLB Game Rules</h1>
     </div>
 
     <div class="container">
         <div class="content-section">
-            <h2>Qualifications</h2>
-            <p>Minimum of 5 games</p>
-            <p>We start with records of 5-0 and or better than 2.5 to 1 as the season moves through the schedule.</p>
-            <p>The Core Components of each team's season profile consist of:</p>
+            <h2>The Qualifications</h2>
+            <p>We 'play ball ' when any MLB team reaches a 5-0 and/or Win-loss result that exceeds a greater than 2.5 to 1 ratio</p><br>
+            <p>The Core Components</p>
             <ul>
                 <li>Day</li>
                 <li>Day Site</li>
                 <li>Game Number</li>
                 <li>Game Number Series</li>
             </ul>
-            <p>We play on [ or play against ] any qualifying Core metric of 5-0 or higher at a greater than 2.5 to 1 value.</p>
-        </div>
-
-        <div class="example-section">
-            <h3>Example</h3>
-            <p>[ 5-0 | 5-1 | 6-2 | 8-3 | 11-4 | 13-5 | 16-6 | 18-7 | 21-8 or conversely the opposite metrics ]</p>
+            <br>
+            <p>We Play-on [ Play-Against ] any of these qualifying metrics</p>
         </div>
 
         <div class="content-section">
-            <h2>MRT's</h2>
-            <p>A team that is streaking and reaches a qualifying MRT threshold while also maintaining a positive or negative profile in ALL other categories becomes a 2-Minute play on or play against qualifier.</p>
+        <div class="example-section">
+            <h3>Example</h3>
+            <p>5-0 | 5-1 | 6-2 | 8-3 | 11-4 | 13-5 | 16-6 | 18-7 | 21-8 or greater</p>
+            <p>0-5 | 1-5 | 2-6 | 3-8 | 4-11 | 5-13 | 6-16 | 7-18 | 8-21 or worse</p>
+        </div></div>
+
+        <div class="content-section">
+            <h2>MRT's [ Most Recent Trend ]</h2>
+            <p>Any MLB team that is streaking and ultimately reaches and/or exceeds a Core threshold from the above list while simultaneously maintaining a Positive [ or Negative ] profile also qualifies.</p><br>
+            <p>The MRT Components</p>
             <ul>
                 <li>Day</li>
                 <li>Day Site</li>
                 <li>Game Number</li>
-                <li>Game Number Series</li>
-                <li>Day 9-9 and 1-5 L6</li>
-                <li>Day Site 10-11 and 5-0 last 5</li>
-                <li>Game Number 14-14 and 7-1 last 8</li>
-                <li>Game Number Series 9-5 and 6-1 last 7</li>
-            </ul><br>
-            <p>Any metric may reveal a MRT and so long as the other categories are in congruence with the MRT the team qualifies:</p>
-            <ul>
-                <li>Day 14-10</li>
-                <li>Day Site 9-5/ 5-1 L6 H</li>
-                <li>Game No. 18-15</li>
-                <li>MRT Series 2-2</li>
-                <li>Series Site 6-6 Hm G3</li>
+                <li>Game Number Series ( Site & Number )</li>
             </ul>
+            <br>
+            <p>We Play-on [ Play-Against ] any of these qualifying metrics</p>
+
+                <div class="example-section">
+            <h3>Example</h3>
+            <table border="1">
+  <tr>
+    <th>Team</th>
+    <th>Day</th>
+    <th>Day Site</th>
+    <th>Game No.</th>
+    <th>Series MRT</th>
+    <th>Series</th>
+    <th>Qualifies</th>
+  </tr>
+  <tr>
+    <td>Cubs</td>
+    <td>4-4</td>
+    <td>3-2</td>
+    <td>15-15</td>
+    <td>8-1</td>
+    <td>10-8</td>
+    <td>√</td>
+  </tr>
+  <tr>
+    <td>Cubs</td>
+    <td>3-4</td>
+    <td>3-2</td>
+    <td>15-15</td>
+    <td>8-1</td>
+    <td>10-8</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>Cubs</td>
+    <td>4-4</td>
+    <td>3-3</td>
+    <td>12-11</td>
+    <td>7-2</td>
+    <td>5-6</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>Cubs</td>
+    <td>5-4</td>
+    <td>5-0</td>
+    <td>12-12</td>
+    <td>2-2</td>
+    <td>6-6</td>
+    <td>√</td>
+  </tr>
+</table>
+
+                </div>
+                <br>
+            <p>So long as Each Components results are all Positive [ or Negative ] Congruence with all of the Teams profile metrics you have a qualifying MRT(s)</p>
+            
         </div>
     </div>
 
