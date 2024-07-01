@@ -382,15 +382,15 @@ a:hover{
 @endforeach
 
 </div>
-<div class="" style="text-align: center;    width: 100%;">
-       <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
-</div>
 <div class="nba-container18" style="margin-top: 0px;margin-bottom: 0px;">
       <p><a href="{{url('mlb2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('mlb2mins')}}">Today</p></a>
 </div>
 
 <div class="" style="text-align: center;    width: 100%;">
-       <p style="padding: 0px 20px;"><a href="{{url('qualifications')}}">2 Mins Game Rules</a></p>
+       <p style="padding: 10px 20px;"><a href="{{url('qualifications')}}">2 Mins Game Rules</a></p>
+</div>
+<div class="" style="text-align: center;    width: 100%;">
+       <p style="padding: 10px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
 </div>
 </div>
 

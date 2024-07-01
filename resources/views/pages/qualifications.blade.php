@@ -118,11 +118,12 @@
             <h3>Example</h3>
             <p>5-0 | 5-1 | 6-2 | 8-3 | 11-4 | 13-5 | 16-6 | 18-7 | 21-8 or greater</p>
             <p>0-5 | 1-5 | 2-6 | 3-8 | 4-11 | 5-13 | 6-16 | 7-18 | 8-21 or worse</p>
-        </div></div>
+        </div>
+    </div>
 
         <div class="content-section">
             <h2>MRT's [ Most Recent Trend ]</h2>
-            <p>Any MLB team that is streaking and ultimately reaches and/or exceeds a Core threshold from the above list while simultaneously maintaining a Positive [ or Negative ] profile also qualifies.</p><br>
+            <p>We ' play ball ' when any MLB team reaches a 5-0 and/or Win-loss MRT(s) that exceeds a greater than 2.5 to 1 ratio</p><br>
             <p>The MRT Components</p>
             <ul>
                 <li>Day</li>
