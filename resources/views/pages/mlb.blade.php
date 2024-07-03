@@ -68,6 +68,7 @@ a:hover{
     $goodCount = 0; // Initialize counter variable
     $badCount = 0; // Initialize counter variable
     $uglyCount = 0; // Initialize counter variable
+    $miscCount = 0; // Initialize counter variable
     $date_database = '';
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
@@ -82,6 +83,9 @@ a:hover{
         }
         if ($data->Category == 'The Ugly') {
             $uglyCount++;
+        }
+        if ($data->Category == 'Misc') {
+            $miscCount++;
         }
     }
 @endphp
@@ -341,6 +345,91 @@ a:hover{
 @endif 
 @foreach ($combinedData as $data)
         @if ($uglyCount > 0  && $data->Category == 'The Ugly' )  
+   <div class="nba-container18">
+      <div class="nba-container19">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044">{{ $data->Week_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Even }}
+         </h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text052">{!! $data->Middle_text !!}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Np }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->Series_Text }}
+         </h1>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->MLine }}
+         </h1>
+      </div>
+      <div class="nba-container19 dupimage">
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-right">
+      </div>
+   </div>
+        @endif
+
+@endforeach
+
+
+
+@if ($miscCount > 0) 
+<div class="nba-container06">
+   <div class="nba-container07">
+      <div class="nba-container08">
+         <h1 class="nba-text025"></h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">Line</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Day Week</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Site Day</span>
+         </h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text025">
+            <span>Misc</span>
+         </h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">Series MRT</h1>
+      </div>
+      
+      <div class="nba-container08">
+         <h1 class="nba-text025">Series Site</h1>
+      </div>
+      <div class="nba-container08">
+         <h1 class="nba-text025">
+            <span>Line</span>
+         </h1>
+      </div>
+      <div class="nba-container08 dupimage">
+         <h1 class="nba-text025"></h1>
+      </div>
+   </div>
+@endif 
+@foreach ($combinedData as $data)
+        @if ($miscCount > 0  && $data->Category == 'Misc' )  
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
