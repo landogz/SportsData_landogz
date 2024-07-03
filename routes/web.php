@@ -96,21 +96,25 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
 	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
 	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
+	Route::get('/fetchAll_misc', [AdminController::class, 'fetchAll_misc'])->name('fetchAll_misc');
 
 
 	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
 	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
 	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
+	Route::get('/fetchAll_misc_yday', [AdminController::class, 'fetchAll_misc_yday'])->name('fetchAll_misc_yday');
 
 	// NFL SETTINGS
 
 	Route::get('/fetchall_nfl', [AdminController::class, 'fetchAll_nfl'])->name('fetchAll_nfl');
 	Route::get('/fetchAll_bad_nfl', [AdminController::class, 'fetchAll_bad_nfl'])->name('fetchAll_bad_nfl');
 	Route::get('/fetchAll_ugly_nfl', [AdminController::class, 'fetchAll_ugly_nfl'])->name('fetchAll_ugly_nfl');
+	Route::get('/fetchAll_misc_nfl', [AdminController::class, 'fetchAll_misc_nfl'])->name('fetchAll_misc_nfl');
 
 	Route::get('/fetchAll_yday_nfl', [AdminController::class, 'fetchAll_yday_nfl'])->name('fetchAll_yday_nfl');
 	Route::get('/fetchAll_bad_yday_nfl', [AdminController::class, 'fetchAll_bad_yday_nfl'])->name('fetchAll_bad_yday_nfl');
 	Route::get('/fetchAll_ugly_yday_nfl', [AdminController::class, 'fetchAll_ugly_yday_nfl'])->name('fetchAll_ugly_yday_nfl');
+	Route::get('/fetchAll_misc_yday_nfl', [AdminController::class, 'fetchAll_misc_yday_nfl'])->name('fetchAll_misc_yday_nfl');
 
 
 	Route::get('/fetchsettings_nfl', [AdminController::class, 'fetchSettings_nfl'])->name('fetchSettings_nfl');
@@ -141,10 +145,12 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchall_cfb', [AdminController::class, 'fetchAll_cfb'])->name('fetchAll_cfb');
 	Route::get('/fetchAll_bad_cfb', [AdminController::class, 'fetchAll_bad_cfb'])->name('fetchAll_bad_cfb');
 	Route::get('/fetchAll_ugly_cfb', [AdminController::class, 'fetchAll_ugly_cfb'])->name('fetchAll_ugly_cfb');
+	Route::get('/fetchAll_misc_cfb', [AdminController::class, 'fetchAll_misc_cfb'])->name('fetchAll_misc_cfb');
 
 	Route::get('/fetchAll_yday_cfb', [AdminController::class, 'fetchAll_yday_cfb'])->name('fetchAll_yday_cfb');
 	Route::get('/fetchAll_bad_yday_cfb', [AdminController::class, 'fetchAll_bad_yday_cfb'])->name('fetchAll_bad_yday_cfb');
 	Route::get('/fetchAll_ugly_yday_cfb', [AdminController::class, 'fetchAll_ugly_yday_cfb'])->name('fetchAll_ugly_yday_cfb');
+	Route::get('/fetchAll_misc_yday_cfb', [AdminController::class, 'fetchAll_misc_yday_cfb'])->name('fetchAll_misc_yday_cfb');
 
 
 	Route::get('/fetchSettings_cfb', [AdminController::class, 'fetchSettings_cfb'])->name('fetchSettings_cfb');
@@ -182,9 +188,11 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchall_mlb', [MLBAdminController::class, 'fetchall_mlb'])->name('fetchall_mlb');
 	Route::get('/fetchall_mlb_bad', [MLBAdminController::class, 'fetchall_mlb_bad'])->name('fetchall_mlb_bad');
 	Route::get('/fetchall_mlb_ugly', [MLBAdminController::class, 'fetchall_mlb_ugly'])->name('fetchall_mlb_ugly');
+	Route::get('/fetchall_mlb_misc', [MLBAdminController::class, 'fetchall_mlb_misc'])->name('fetchall_mlb_misc');
 	Route::get('/fetchall_mlby', [MLBAdminController::class, 'fetchall_mlby'])->name('fetchall_mlby');
 	Route::get('/fetchall_mlby_bad', [MLBAdminController::class, 'fetchall_mlby_bad'])->name('fetchall_mlby_bad');
 	Route::get('/fetchall_mlby_ugly', [MLBAdminController::class, 'fetchall_mlby_ugly'])->name('fetchall_mlby_ugly');
+	Route::get('/fetchall_mlby_misc', [MLBAdminController::class, 'fetchall_mlby_misc'])->name('fetchall_mlby_misc');
 	Route::get('/fetchSettings_mlb', [MLBAdminController::class, 'fetchSettings_mlb'])->name('fetchSettings_mlb');
 	Route::get('/fetchsettings_mlb_yday', [MLBAdminController::class, 'fetchsettings_mlb_yday'])->name('fetchsettings_mlb_yday');
 	Route::get('/editSettings_mlb_today', [MLBAdminController::class, 'editSettings_mlb_today'])->name('editSettings_mlb_today');

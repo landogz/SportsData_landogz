@@ -107,6 +107,19 @@
                                 <!-- End Table with stripped rows -->
                               </div>
 
+                              <div class="card-body">
+                                <h5 class="card-title">Misc</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_misc">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
 
                             </div>
 
@@ -179,6 +192,20 @@
                                 </div>
                                 <!-- End Table with stripped rows -->
                               </div>
+
+                              <div class="card-body">
+                                <h5 class="card-title">Misc</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_mlb_yday_misc">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+
                             </div>
 
                           </div>
@@ -230,6 +257,7 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="Misc">Misc</option>
             </select>
             </div>
 
@@ -353,6 +381,7 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="Misc">Misc</option>
             </select>
             </div>
 
@@ -800,6 +829,17 @@ $(document).on('click', '.set_yesterday', function(e) {
           }
         });
 
+        $.ajax({
+          url: '{{ route('fetchall_mlb_misc') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_misc").html(response);
+            $("#list_fetchAll_misc").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
 
         //yday tab
         $.ajax({
@@ -832,6 +872,18 @@ $(document).on('click', '.set_yesterday', function(e) {
           success: function(response) {
             $("#show_all_mlb_yday_ugly").html(response);
             $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchall_mlby_misc') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_mlb_yday_misc").html(response);
+            $("#list_fetchAll_yday_misc").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });

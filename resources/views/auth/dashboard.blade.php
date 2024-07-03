@@ -113,6 +113,21 @@
                               </div>
                             </div>
 
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">Misc</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_misc">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
                           </div>
                         </div>
                     </section>
@@ -184,6 +199,21 @@
                               </div>
                             </div>
 
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">Misc</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_employees_misc_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
                           </div>
                         </div>
                     </section>
@@ -233,6 +263,7 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="Misc">Misc</option>
             </select>
             </div>
 
@@ -403,6 +434,7 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="Misc">Misc</option>
             </select>
             </div>
 
@@ -748,6 +780,18 @@ $(document).on('click', '.set_yesterday', function(e) {
           }
         });
 
+        $.ajax({
+          url: '{{ route('fetchAll_misc') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_misc").html(response);
+            $("#list_fetchAll_misc").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
 
         //yday tab
         $.ajax({
@@ -780,6 +824,18 @@ $(document).on('click', '.set_yesterday', function(e) {
           success: function(response) {
             $("#show_all_employees_ugly_yday").html(response);
             $("#list_fetchAll_ugly_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_misc_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_misc_yday").html(response);
+            $("#list_fetchAll_misc_yday").DataTable({
               order: [[0, 'asc']], // Order by the first column in descending order
     pageLength: 100, // Display 100 records per page
             });
