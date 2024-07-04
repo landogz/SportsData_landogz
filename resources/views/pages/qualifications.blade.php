@@ -146,13 +146,19 @@ a:hover{
             font-size: 0.9rem;
         }
         .example-section {
-            padding: 15px;
+            padding: 15px 0px;
         }
         .example-section h3 {
             font-size: 1.2rem;
         }
         table, th, td {
             font-size: 0.8em;
+        }
+        .header h1{
+            font-size: 25px;
+        }
+        .content-section{
+            margin:20px 0px;
         }
     }
         
@@ -180,8 +186,8 @@ a:hover{
         <div class="content-section">
         <div class="example-section">
             <h3>Example</h3>
-            <p>5-0 | 5-1 | 6-2 | 8-3 | 11-4 | 13-5 | 16-6 | 18-7 | 21-8 or greater</p>
-            <p>0-5 | 1-5 | 2-6 | 3-8 | 4-11 | 5-13 | 6-16 | 7-18 | 8-21 or worse</p>
+            <p style="font-weight:bolder;">5-0 | 5-1 | 6-2 | 8-3 | 11-4 | 13-5 | 16-6 | 18-7 | 21-8 or ></p>
+            <p style="font-weight:bolder;">0-5 | 1-5 | 2-6 | 3-8 | 4-11 | 5-13 | 6-16 | 7-18 | 8-21 or <</p>
         </div>
     </div>
 
@@ -324,6 +330,10 @@ a:hover{
 
 </div>
     
+
+<div class="" style="text-align: center;    width: 100%;">
+                    <p style="padding: 10px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
+                </div>
 
                 </div>
                 <br>
