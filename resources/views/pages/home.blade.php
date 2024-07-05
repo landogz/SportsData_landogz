@@ -185,7 +185,7 @@
     line-height: 40px !important;
 }
 .row_score{
-	    height: 100px !important;
+	    height: 100px !important;padding-bottom: 6px;
 }
 
 .upcoming-match .single-match .part-team .match-details .match-time span.date {
@@ -233,8 +233,18 @@
 	font-size:20px !important;
 }
 .col-md-2 {
-        width: 50%;
+        width: 30%;
     }
+	.col-md-10 {
+        width: 50%;
+        padding: 5px;
+    }
+	#timeevent{
+		font-size: 23px;
+	}
+	.title_top{
+		padding-bottom: 0px !important;
+	}
 
 }
 .section-title{
@@ -829,7 +839,7 @@
       <div class="row justify-content-center">
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
             <div class="container_score1">
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;   padding-bottom: 25px;   ">
+				<div class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;   padding-bottom: 25px;   ">
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
 							<h2 id="" style="text-align: center;font-weight: bold;">SDXperts {{ $sdxrecordDate }}</h2>
@@ -863,7 +873,7 @@
 		 <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 
 		 <div class="container_score1">
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;   padding-bottom: 25px;   ">
+				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;   padding-bottom: 25px;   ">
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
 							<h2 id="" style="text-align: center;font-weight: bold;">2 Mins Reports {{ $twominrecordDate }}</h2>
@@ -903,7 +913,7 @@
 	  <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 
 	  <div class="container_score1">
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around; padding-bottom: 25px;     ">
+				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around; padding-bottom: 25px;     ">
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
 							<h2 id="" style="text-align: center;font-weight: bold;">Marquee {{ $formattedRecordDate_per }}</h2>
@@ -938,7 +948,7 @@
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 
 		 	<div class="container_score1">
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
+				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
 							<h2 id="" style="text-align: center;font-weight: bold;">4 Core FB {{ $fourcorerecordDate }}</h2>

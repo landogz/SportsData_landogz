@@ -55,7 +55,10 @@ a:hover{
         width: 30% !important;
     }
     .nba-container20 {
-       width: 8.75% !important;
+       width: 7.75% !important;
+   }
+   .nba-container08 {
+       width: 7.75% !important;
    }
 }
 
@@ -159,6 +162,10 @@ a:hover{
         }
         .content-section{
             margin:20px 0px;
+        }
+        .container{
+            padding-right: 2px;
+    padding-left: 5px;
         }
     }
         
