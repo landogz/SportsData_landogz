@@ -129,6 +129,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/editSettings_nfl', [AdminController::class, 'editSettings_nfl'])->name('editSettings_nfl');
 	Route::post('/updateSettings_nfl', [AdminController::class, 'updateSettings_nfl'])->name('updateSettings_nfl');
 	Route::delete('/setYesterday_nfl', [AdminController::class, 'setYesterday_nfl'])->name('setYesterday_nfl');
+	Route::delete('/setghost_nfl', [AdminController::class, 'setghost_nfl'])->name('setghost_nfl');
 
 
 	Route::get('/fetchAll_overs_nfl', [AdminController::class, 'fetchAll_overs_nfl'])->name('fetchAll_overs_nfl');
@@ -164,6 +165,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/editSettings_cfb', [AdminController::class, 'editSettings_cfb'])->name('editSettings_cfb');
 	Route::post('/updateSettings_cfb', [AdminController::class, 'updateSettings_cfb'])->name('updateSettings_cfb');
 	Route::delete('/setYesterday_cfb', [AdminController::class, 'setYesterday_cfb'])->name('setYesterday_cfb');
+	Route::delete('/setghost_cfb', [AdminController::class, 'setghost_cfb'])->name('setghost_cfb');
 
 
 	Route::get('/fetchAll_overs_cfb', [AdminController::class, 'fetchAll_overs_cfb'])->name('fetchAll_overs_cfb');
@@ -199,6 +201,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/updateSettings_today', [MLBAdminController::class, 'updateSettings_today'])->name('updateSettings_today');
 	Route::post('/updateSettings_yesterday', [MLBAdminController::class, 'updateSettings_yesterday'])->name('updateSettings_yesterday');
 	Route::delete('/setYesterday_mlb', [MLBAdminController::class, 'setYesterday_mlb'])->name('setYesterday_mlb');
+	Route::delete('/setghost_mlb', [MLBAdminController::class, 'setghost_mlb'])->name('setghost_mlb');
 
 	Route::post('/store_mlb', [MLBAdminController::class, 'store_mlb'])->name('store_mlb');
 	Route::get('/edit_mlb', [MLBAdminController::class, 'edit_mlb'])->name('edit_mlb');
@@ -207,6 +210,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 
 	Route::delete('/setYesterday', [AdminController::class, 'setYesterday'])->name('setYesterday');
+	Route::delete('/setghost', [AdminController::class, 'setghost'])->name('setghost');
 
 	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
 	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');

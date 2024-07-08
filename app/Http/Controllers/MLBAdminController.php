@@ -851,4 +851,25 @@ public function setYesterday_mlb(Request $request) {
 }
 
 
+
+    // Your delete method
+    public function setghost_mlb(Request $request) {
+        try {
+            // Delete rows where the "game" column value is "yesterday"
+            // mlbmins::where('game', 'yesterday')->delete();
+    
+            // Update rows where the "game" column value is "today" to "yesterday"
+            mlbmins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+  
+            return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+        } catch (QueryException $e) {
+            // Handle database query exception
+            return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+        } catch (\Exception $e) {
+            // Handle other exceptions
+            return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+        }
+    }
+
+
 }

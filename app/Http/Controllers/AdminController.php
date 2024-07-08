@@ -2250,6 +2250,44 @@ public function updateSettings_cfb(Request $request) {
         ]);
 }
 
+
+public function setghost(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nbamins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+                                
+
+public function setghost_cfb(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        cfbmins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
 public function setYesterday_cfb(Request $request) {
     try {
         // Delete rows where the "game" column value is "yesterday"
@@ -2803,6 +2841,26 @@ public function delete_nfl(Request $request) {
         $emp = nflmins::find($id);
         $emp->delete();
 }
+
+
+public function setghost_nfl(Request $request) {
+    try {
+        // Delete rows where the "game" column value is "yesterday"
+        // mlbmins::where('game', 'yesterday')->delete();
+
+        // Update rows where the "game" column value is "today" to "yesterday"
+        nflmins::where('Category', 'Misc')->update(['status' => 'Ghost']);
+
+        return response()->json(['success' => true, 'message' => 'Data successfully updated.']);
+    } catch (QueryException $e) {
+        // Handle database query exception
+        return response()->json(['success' => false, 'message' => 'Error occurred while updating data: ' . $e->getMessage()], 500);
+    } catch (\Exception $e) {
+        // Handle other exceptions
+        return response()->json(['success' => false, 'message' => 'An error occurred: ' . $e->getMessage()], 500);
+    }
+}
+
 
 public function setYesterday_nfl(Request $request) {
     try {
