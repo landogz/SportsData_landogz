@@ -108,7 +108,8 @@
                               </div>
 
                               <div class="card-body">
-                                <h5 class="card-title">Misc</h5>
+                              <h5 class="card-title">Misc</h5>
+
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_mlb_misc">
                                   <div style="text-align:center;">
@@ -194,7 +195,15 @@
                               </div>
 
                               <div class="card-body">
-                                <h5 class="card-title">Misc</h5>
+                                
+                              <div class="card-body d-flex justify-content-between align-items-center">
+                              <h5 class="card-title">Misc</h5>
+                                <div>
+                                        <button type="button" class="btn btn-primary rounded-pill set_ghost">
+                                            <i class="bi-bookmark-plus-fill me-2"></i>Set All to Ghost
+                                        </button>
+                                    </div>
+                                </div>
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_mlb_yday_misc">
                                   <div style="text-align:center;">
@@ -764,6 +773,64 @@ $(document).on('click', '.set_yesterday', function(e) {
                     Swal.fire(
                         'Deleted!',
                         'Your file has been deleted.',
+                        'success'
+                    )
+                    // fetch all  ajax request
+                    fetchAllEmployees();
+                    fetchSettings();
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    // Handle error
+                    console.error(xhr.responseText);
+                    Swal.fire(
+                        'Error!',
+                        'An error occurred while processing your request.',
+                        'error'
+                    )
+                }
+            });
+        }
+    });
+});
+
+
+
+// delete employee ajax request
+$(document).on('click', '.set_ghost', function(e) {
+    e.preventDefault();
+    let id = $(this).attr('id');
+    let csrf = '{{ csrf_token() }}';
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Move it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Processing...',
+                html: 'Please wait while we update the data.',
+                allowOutsideClick: false,
+                onBeforeOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            $.ajax({
+                url: '{{ route('setghost_mlb') }}',
+                method: 'delete',
+                data: {
+                    id: id,
+                    _token: csrf
+                },
+                success: function(response) {
+                    console.log(response);
+                    Swal.fire(
+                        'Success',
+                        'All Misc record set to Ghost Status ',
                         'success'
                     )
                     // fetch all  ajax request
