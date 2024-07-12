@@ -187,7 +187,7 @@ class StoreOddsDetails extends Command
     public function storeOddsDetails($odds = array())
     {
 
-        Odds::truncate();
+        // Odds::truncate();
         $odds_details = array();
         if(count($odds) > 0):
             // Loop for each Odds data
@@ -322,7 +322,7 @@ class StoreOddsDetails extends Command
     public function storeOpenOddsDetails($odds = array())
     {
 
-        OpenOdds::truncate();
+        // OpenOdds::truncate();
         $odds_details = array();
         if(count($odds) > 0):
             // Loop for each Odds data
@@ -447,7 +447,7 @@ class StoreOddsDetails extends Command
     */
     public function storeScoresDetails($scores = array())
     {
-        Scores::truncate();
+        // Scores::truncate();
         $scores_details = array();
         if(count($scores) > 0):
          
