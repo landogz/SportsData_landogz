@@ -384,8 +384,8 @@
 <!--### light-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BENGALS Q4 • ATS RESULTS GAMES 13-17 2019</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -394,7 +394,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BENGALS Q4 TENDENCIES</h6>
+                <h6>BENGALS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -429,57 +429,57 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>0-0</h6>
+                <h6>19-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>0-0</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>0-0</h6>
+                <h6>14-8</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>0-0</h6>
+                <h6>24-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>0-0</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-0</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>0-0</h6>
+                <h6>17-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>0-0</h6>
+                <h6>14-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>0-0</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>0-0</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>0-0</h6>
+                <h6>10-4</h6>
             </div>
         </div>
     </div>
@@ -492,45 +492,45 @@
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>4-4</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-0</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>2-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>1-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>0-0</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>3-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>0-0</h6>
+                    <h6>13-7</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>0-0</h6>
+                    <h6>0-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>0-0</h6>
+                    <h6>13-9</h6>
                 </div>
             </div>
         </div>

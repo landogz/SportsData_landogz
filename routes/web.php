@@ -69,7 +69,7 @@ Route::get('/cfb2minsy', 'CFBmins@index1');
 Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 
- Route::get('/alltime_test', 'AllTimeController@display');
+ Route::get('/alltime', 'AllTimeController@display');
 
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
