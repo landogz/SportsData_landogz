@@ -383,7 +383,7 @@
 <!--### dark-blue-light-red TABLE SOLID COLOR-->
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
-        <h6 class="fourteen-px">PATRIOTS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">PATRIOTS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-4 • FAVS: 4-2 • DOGS: 2-7</h6>
     </div>
 

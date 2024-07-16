@@ -385,7 +385,7 @@
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
-        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 13-17  2019</h6>
+        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4  2019</h6>
         <h6 class="fourteen-px">HOME: 4-3 • AWAY: 7-2 • FAVS: 6-4 • DOGS: 5-1</h6>
     </div>
 

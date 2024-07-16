@@ -382,7 +382,7 @@
 <!--### crimson-yellow-crimson-red TABLE SOLID COLOR-->
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
-        <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 6-8 • DOGS: 2-0</h6>
     </div>
 

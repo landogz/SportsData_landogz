@@ -385,7 +385,7 @@
 <!--### light-blue-yellow TABLE SOLID COLOR-->
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
-        <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-3 • FAVS: 3-4 • DOGS: 5-3</h6>
     </div>
 
