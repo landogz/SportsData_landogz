@@ -382,7 +382,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-3 • FAVS: 2-3 • DOGS: 7-4</h6>
     </div>
 

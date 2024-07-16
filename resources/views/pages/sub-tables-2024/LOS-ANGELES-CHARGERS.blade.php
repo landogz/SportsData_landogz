@@ -384,7 +384,7 @@
 <!--### yellow-orange-with-blueish TABLE SOLID COLOR-->
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 4-4 • DOGS: 6-0</h6>
     </div>
 

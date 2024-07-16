@@ -384,7 +384,7 @@
 <!--### light-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-1</h6>
     </div>
 

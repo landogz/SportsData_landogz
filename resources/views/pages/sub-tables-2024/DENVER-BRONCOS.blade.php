@@ -382,7 +382,7 @@
 <!--### crimson-orange-with-darky-blue TABLE SOLID COLOR-->
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 13-17 2019</h6>
+        <h6 class="fourteen-px">BRONCOS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
         <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 3-5 • DOGS: 4-3</h6>
     </div>
 
