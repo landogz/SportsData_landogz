@@ -9,6 +9,14 @@ class Odds extends Model
 {
     use HasFactory;
     protected $fillable = [
+    'rot_team',
+    'event_id',
+    'event_date',
+    'league_name',   
+    'league_id',
+    'sport_name',
+    'sport_id',
+    'game',
     'game_price',      
     'game_head',     
     'ov_un',      
