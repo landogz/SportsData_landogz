@@ -116,11 +116,20 @@ select option:disabled {
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
                                 </li> --}}
-                                <li class="nav-item">
+                                <!-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('cfbplayoffs')}}">CFB PLAYOFFS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
+                                </li>  -->
+                                <li class="nav-item" style="display: flex; align-items: center;margin-right:10px">
+                                    <div class="select">
+                                       <select name="format" id="format" onchange="handleSelection(this)">
+                                          <option selected disabled>4 Square</option>
+                                          <option value="CFB" onclick="{{url('cfbplayoffs')}}">CFB PLAYOFFS</option>
+                                          <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
+                                       </select>
+                                    </div>
                                 </li> 
                                 <li class="nav-item" style="display: flex; align-items: center;">
                                     <div class="select">
@@ -154,6 +163,10 @@ select option:disabled {
         window.location.href = "{{url('nfl2mins')}}";
     }else if (selectedValue === 'NCAAF') {
         window.location.href = "{{url('cfb2mins')}}";
+    }else if (selectedValue === 'CFB') {
+        window.location.href = "{{url('cfbplayoffs')}}";
+    }else if (selectedValue === 'NFLt') {
+        window.location.href = "{{url('nfltouchdown')}}";
     }
 }
 </script>

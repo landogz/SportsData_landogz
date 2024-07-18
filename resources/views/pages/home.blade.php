@@ -951,7 +951,7 @@
 				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">4 Core FB {{ $fourcorerecordDate }}</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;">4 Square FB {{ $fourcorerecordDate }}</h2>
 						</div>
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
