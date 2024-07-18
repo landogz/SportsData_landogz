@@ -384,7 +384,7 @@
 <!--### light-gold-red TABLE SOLID COLOR-->
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-2 • FAVS: 2-3 • DOGS: 8-3</h6>
     </div>
 
