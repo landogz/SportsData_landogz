@@ -62,6 +62,9 @@ select option:disabled {
    width: 100%;
 }
 }
+.submenu {
+    padding-left: 20px;
+}
 </style>
 <div class="header">
 <div id="navbar" class="header-bottom">

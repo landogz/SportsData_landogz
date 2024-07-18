@@ -384,7 +384,7 @@
 <!--### medium-green TABLE SOLID COLOR-->
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
-        <h6 class="fourteen-px">NY JETS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">NY JETS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
         <h6 class="fourteen-px">HOME: 3-6 • AWAY: 2-5 • FAVS: 0-1 • DOGS: 5-10</h6>
     </div>
 

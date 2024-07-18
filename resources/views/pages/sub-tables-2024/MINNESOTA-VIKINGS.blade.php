@@ -385,7 +385,7 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 2019</h6>
+        <h6 class="fourteen-px">VIKINGS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
         <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 2-6 • DOGS: 5-3</h6>
     </div>
 
