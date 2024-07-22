@@ -42,7 +42,7 @@
 
         <tbody>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Cleveland</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -52,7 +52,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">NEW ORLEANS</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -62,7 +62,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">BALTIMORE</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -72,7 +72,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ NY Giants • T</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -82,7 +82,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Pittsburgh</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -92,7 +92,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">DETROIT</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -102,7 +102,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -112,7 +112,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ San Francisco</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -122,7 +122,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Atlanta</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -132,7 +132,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">PHILADELPHIA •</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -142,7 +142,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">HOUSTON M</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -152,7 +152,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Washington •</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -162,7 +162,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">NY GIANTS • T</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -172,7 +172,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">CINCINNATI M</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -182,7 +182,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Carolina</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -192,7 +192,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -202,7 +202,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column">@ Philadelphia •</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -212,7 +212,7 @@
                 <td class="categories-border-right"></td>
             </tr>
         <tr>
-                <td class="first-column"></td>
+                <td class="first-column"> WASHINGTON •</td>
                 <td class="categories-border-right"></td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
