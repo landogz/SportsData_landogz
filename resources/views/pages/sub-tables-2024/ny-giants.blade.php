@@ -185,7 +185,7 @@
         <tbody>
         <tr>
                 <td class="first-column"> MINNESOTA</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -195,7 +195,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Washington •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -205,7 +205,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Cleveland</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -215,7 +215,7 @@
             </tr>
         <tr>
                 <td class="first-column">DALLAS • T</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -225,7 +225,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Seattle</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -235,7 +235,7 @@
             </tr>
         <tr>
                 <td class="first-column">CINCINNATI</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -245,7 +245,7 @@
             </tr>
         <tr>
                 <td class="first-column"> PHILADELPHIA •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -255,7 +255,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Pittsburgh M</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -265,7 +265,7 @@
             </tr>
         <tr>
                 <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -275,7 +275,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Carolina</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -285,7 +285,7 @@
             </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -295,7 +295,7 @@
             </tr>
         <tr>
                 <td class="first-column">TAMPA BAY</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -305,7 +305,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Dallas • T</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -315,7 +315,7 @@
             </tr>
         <tr>
                 <td class="first-column">NEW ORLEANS</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -325,7 +325,7 @@
             </tr>
         <tr>
                 <td class="first-column"> BALTIMORE</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -335,7 +335,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Atlanta</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -345,7 +345,7 @@
             </tr>
         <tr>
                 <td class="first-column">INDIANAPOLIS</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -355,7 +355,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Philadelphia •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">1/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
