@@ -184,7 +184,7 @@
         <tbody class="table_ou">
         <tr>
                 <td class="first-column">CAROLINA •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -194,7 +194,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Dallas</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -204,7 +204,7 @@
             </tr>
         <tr>
                 <td class="first-column">PHILADELPHIA</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -214,7 +214,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Atlanta •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -224,7 +224,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Kansas City M</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -234,7 +234,7 @@
             </tr>
         <tr>
                 <td class="first-column">TAMPA BAY •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -244,7 +244,7 @@
             </tr>
         <tr>
                 <td class="first-column">DENVER T</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -254,7 +254,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ LA Chargers</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">10/27</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -264,7 +264,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Carolina •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/3</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -274,7 +274,7 @@
             </tr>
         <tr>
                 <td class="first-column">ATLANTA •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -284,7 +284,7 @@
             </tr>
         <tr>
                 <td class="first-column">CLEVELAND</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -294,7 +294,7 @@
             </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -304,7 +304,7 @@
             </tr>
         <tr>
                 <td class="first-column"> LA RAMS</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -314,7 +314,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ NY Giants</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -324,7 +324,7 @@
             </tr>
         <tr>
                 <td class="first-column">WASHINGTON</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -334,7 +334,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Green Bay M</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -344,7 +344,7 @@
             </tr>
         <tr>
                 <td class="first-column"> LAS VEGAS</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">12/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
@@ -354,7 +354,7 @@
             </tr>
         <tr>
                 <td class="first-column">@ Tampa Bay •</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">1/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">&nbsp</td>
