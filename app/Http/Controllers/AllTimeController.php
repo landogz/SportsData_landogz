@@ -404,7 +404,7 @@ public function marquee_list() {
 
 public function fourcore() {
     $employee = DB::table('alltimes')
-    ->where('alltimes.sport', '4core')
+    // ->where('alltimes.sport', '4core')
     ->where('alltimes.category', '4core')
     ->orderBy('date', 'desc')
     ->get();
@@ -418,6 +418,7 @@ public function fourcore() {
             <th>Win</th>
             <th>Loss</th>
             <th>Profit</th>
+            <th>For</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -428,6 +429,7 @@ public function fourcore() {
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
             <td>' . $rs->profit .'</td>
+            <td>' . $rs->sport .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -544,7 +546,7 @@ public function store_fourcore(Request $request) {
         'loss' => $request->loss,
         'profit' => $request->profit,
         'category' => '4core',
-        'sport' => '4core',
+        'sport' => $request->core,
     ]);
 
     return response()->json([
@@ -579,6 +581,7 @@ public function updateSettings_fourcore(Request $request) {
     'win' => $request->win_update,
     'loss' => $request->loss_update,
     'profit' => $request->profit_update,
+    'sport' => $request->core_update,
     ];
 
     $emp->update($empDatas);
