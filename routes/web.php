@@ -273,6 +273,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
+Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);

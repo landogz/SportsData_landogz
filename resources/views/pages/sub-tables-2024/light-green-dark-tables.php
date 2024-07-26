@@ -358,7 +358,7 @@
 
             <div class="tendencies-light-green-dark-blue-wrapper">
                 <div class="outline-tendencies w-100">
-                    <h6>SEAHAWKS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+                    <h6>SEAHAWKS ATS RESULTS VS ALL FOES SINCE 2020</h6>
                 </div>
             </div>
 
@@ -422,7 +422,7 @@
             </div>
 
             <div class="border-light-green-dark-blue-solid-header">
-                <h6>SEAHAWKS DIVISION DATA SINCE 2019</h6>
+                <h6>SEAHAWKS DIVISION DATA SINCE 2020</h6>
                 
 
                 <div class="border-light-green-dark-blue-solid-header-between mt-2">

@@ -420,7 +420,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SAINTS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>SAINTS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -484,7 +484,7 @@
     </div>
 
     <div class="border-gold-black-solid-header">
-        <h6>SAINTS DIVISION DATA SINCE 2019</h6>
+        <h6>SAINTS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-gold-black-solid-header-between mt-2">

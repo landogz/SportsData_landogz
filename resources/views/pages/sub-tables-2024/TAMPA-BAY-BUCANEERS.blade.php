@@ -419,7 +419,7 @@
 
     <div class="tendencies-red-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TB BUCS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>TB BUCS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -483,7 +483,7 @@
     </div>
 
     <div class="border-red-brown-solid-header">
-        <h6>TB BUCS DIVISION DATA SINCE 2019</h6>
+        <h6>TB BUCS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-red-brown-solid-header-between mt-2">

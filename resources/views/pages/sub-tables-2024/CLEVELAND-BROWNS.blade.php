@@ -420,7 +420,7 @@
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BROWNS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>BROWNS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -484,7 +484,7 @@
     </div>
 
     <div class="border-pure-orange-with-dark-color-solid-header">
-        <h6>BROWNS DIVISION DATA SINCE 2019</h6>
+        <h6>BROWNS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-pure-orange-with-dark-color-solid-header-between mt-2">

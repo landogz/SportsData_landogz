@@ -422,7 +422,7 @@
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CHARGERS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>CHARGERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -486,7 +486,7 @@
     </div>
 
     <div class="border-yellow-orange-with-blueish-solid-header">
-        <h6>CHARGERS DIVISION DATA SINCE 2019</h6>
+        <h6>CHARGERS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-yellow-orange-with-blueish-solid-header-between mt-2">

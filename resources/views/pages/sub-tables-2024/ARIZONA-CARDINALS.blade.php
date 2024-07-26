@@ -421,7 +421,7 @@
 
     <div class="tendencies-light-gold-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-light-gold-red-solid-header">
-        <h6>CARDINALS DIVISION DATA SINCE 2019</h6>
+        <h6>CARDINALS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-light-gold-red-solid-header-between mt-2">

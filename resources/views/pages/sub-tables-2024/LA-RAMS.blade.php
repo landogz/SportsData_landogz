@@ -422,7 +422,7 @@
 
     <div class="tendencies-light-blue-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LA RAMS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>LA RAMS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -486,7 +486,7 @@
     </div>
 
     <div class="border-light-blue-yellow-solid-header">
-        <h6>LA RAMS DIVISION DATA SINCE 2019</h6>
+        <h6>LA RAMS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-light-blue-yellow-solid-header-between mt-2">

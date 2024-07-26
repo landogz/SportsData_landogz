@@ -420,7 +420,7 @@
 
     <div class="tendencies-dark-blue-light-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>PATRIOTS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>PATRIOTS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -484,7 +484,7 @@
     </div>
 
     <div class="border-dark-blue-light-red-solid-header">
-        <h6>PATRIOTS DIVISION DATA SINCE 2019</h6>
+        <h6>PATRIOTS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-dark-blue-light-red-solid-header-between mt-2">

@@ -421,7 +421,7 @@
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>COLTS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>COLTS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
-        <h6>COLTS DIVISION DATA SINCE 2019</h6>
+        <h6>COLTS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-pure-slight-blue-with-slight-grey-solid-header-between mt-2">

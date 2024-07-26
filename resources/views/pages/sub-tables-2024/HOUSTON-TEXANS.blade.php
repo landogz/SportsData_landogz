@@ -421,7 +421,7 @@
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TEXANS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>TEXANS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6>TEXANS DIVISION DATA SINCE 2019</h6>
+        <h6>TEXANS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-pure-dark-purple-with-crimson-red-solid-header-between mt-2">
