@@ -421,7 +421,7 @@
 
     <div class="tendencies-sky-blue-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>PANTHERS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>PANTHERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-sky-blue-black-solid-header">
-        <h6>PANTHERS DIVISION DATA SINCE 2019</h6>
+        <h6>PANTHERS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-sky-blue-black-solid-header-between mt-2">

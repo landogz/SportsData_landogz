@@ -419,7 +419,7 @@
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BRONCOS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>BRONCOS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -483,7 +483,7 @@
     </div>
 
     <div class="border-crimson-orange-with-darky-blue-solid-header">
-        <h6>BRONCOS DIVISION DATA SINCE 2019</h6>
+        <h6>BRONCOS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-crimson-orange-with-darky-blue-solid-header-between mt-2">

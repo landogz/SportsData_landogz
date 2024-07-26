@@ -421,7 +421,7 @@
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>STEELERS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>STEELERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6>STEELERS DIVISION DATA SINCE 2019</h6>
+        <h6>STEELERS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-pure-yellow-with-black-color-solid-header-between mt-2">

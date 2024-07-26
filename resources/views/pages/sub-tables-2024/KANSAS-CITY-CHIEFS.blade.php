@@ -419,7 +419,7 @@
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CHIEFS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>CHIEFS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -483,7 +483,7 @@
     </div>
 
     <div class="border-crimson-yellow-crimson-red-solid-header">
-        <h6>CHIEFS DIVISION DATA SINCE 2019</h6>
+        <h6>CHIEFS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-crimson-yellow-crimson-red-solid-header-between mt-2">

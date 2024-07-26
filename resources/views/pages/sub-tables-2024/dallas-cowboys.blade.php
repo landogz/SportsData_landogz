@@ -279,7 +279,7 @@
 
     <div class="tendencies-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -343,7 +343,7 @@
     </div>
 
     <div class="border-blue-solid-header">
-        <h6>COWBOYS DIVISION DATA SINCE 2019</h6>
+        <h6>COWBOYS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-blue-solid-header-between mt-2">

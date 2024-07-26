@@ -421,7 +421,7 @@
 
     <div class="tendencies-medium-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>NY JETS ATS RESULTS VS ALL FOES SINCE 2019</h6>
+            <h6>NY JETS ATS RESULTS VS ALL FOES SINCE 2020</h6>
         </div>
     </div>
 
@@ -485,7 +485,7 @@
     </div>
 
     <div class="border-medium-green-solid-header">
-        <h6>NY JETS DIVISION DATA SINCE 2019</h6>
+        <h6>NY JETS DIVISION DATA SINCE 2020</h6>
         
 
         <div class="border-medium-green-solid-header-between mt-2">
