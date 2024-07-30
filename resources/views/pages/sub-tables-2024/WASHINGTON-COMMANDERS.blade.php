@@ -182,10 +182,11 @@
         </thead>
 
         <tbody>
-        <tr style="background-color: black;color:white;">
+        <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         <tr>
