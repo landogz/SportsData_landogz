@@ -183,6 +183,12 @@
         </thead>
 
         <tbody>
+        <tr>
+                <td class="first-column">TENNESSEE</td> 
+                <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
