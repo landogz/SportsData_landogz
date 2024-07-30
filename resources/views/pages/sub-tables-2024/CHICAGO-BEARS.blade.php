@@ -183,7 +183,7 @@
         </thead>
 
         <tbody>
-        <tr style="background-color: black;color:white;">
+        <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
@@ -228,12 +228,7 @@
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">10/20</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td colspan="6" style="text-align: center !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">@ Washington</td>
