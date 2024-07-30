@@ -184,183 +184,9 @@
         <tbody class="table_ou">
         <tr>
                 <td class="first-column">@ Cincinnati</td>
-                <td class="categories-border-right">9/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">SEATTLE</td>
-                <td class="categories-border-right">9/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ NY Jets • T</td>
-                <td class="categories-border-right">9/19</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ San Francisco</td>
-                <td class="categories-border-right">9/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">MIAMI •</td>
-                <td class="categories-border-right">10/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">HOUSTON</td>
-                <td class="categories-border-right">10/13</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">n Jacksonville*</td>
-                <td class="categories-border-right">10/20</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">NY JETS •</td>
-                <td class="categories-border-right">10/27</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Tennessee</td>
-                <td class="categories-border-right">11/3</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Chicago</td>
-                <td class="categories-border-right">11/10</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">LA RAMS</td>
-                <td class="categories-border-right">11/17</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Miami •</td>
-                <td class="categories-border-right">11/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">INDIANAPOLIS</td>
-                <td class="categories-border-right">12/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">12/8</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Arizona</td>
-                <td class="categories-border-right">12/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Buffalo •</td>
-                <td class="categories-border-right">12/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
-        <tr>
-                <td class="first-column">BUFFALO •</td>
-                <td class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -368,7 +194,114 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>    
+            </tr>   
+        <tr>
+                <td class="first-column">@ Cincinnati</td>
+                <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td colspan="3" style="color: black !important;">3-1 L4</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">SEATTLE</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ NY Jets • T</td>
+                <td style="color: black !important;" class="categories-border-right">9/19</td>
+                <td colspan="3" style="color: black !important;">6-1 L7 / 3-0 L3A</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ San Francisco</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">MIAMI •</td>
+                <td style="color: black !important;" class="categories-border-right">10/6</td>
+                <td colspan="3" style="color: black !important;">0-7 L7 </td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">HOUSTON</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td colspan="3" style="color: black !important;">0-3 L3 / 3-1 L4H</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">n Jacksonville*</td>
+                <td style="color: black !important;" class="categories-border-right">10/20</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">NY JETS •</td>
+                <td style="color: black !important;" class="categories-border-right">10/27</td>
+                <td colspan="3" style="color: black !important;">^6-1 L7</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Tennessee</td>
+                <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Chicago</td>
+                <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">LA RAMS</td>
+                <td style="color: black !important;" class="categories-border-right">11/17</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Miami •</td>
+                <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td colspan="3" style="color: black !important;">^0-7 L7 / 0-4 L4A</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td style="color: black !important;" class="categories-border-right">12/1</td>
+                <td colspan="3" style="color: black !important;">3-0 L3H</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">12/8</td>
+                <td colspan="6" style="text-align: center !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Arizona</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
+                <td colspan="3" style="color: black !important;">3-0 L3</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Buffalo •</td>
+                <td style="color: black !important;" class="categories-border-right">12/22</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">LA CHARGERS</td>
+                <td style="color: black !important;" class="categories-border-right">12/29</td>
+                <td colspan="3" style="color: black !important;">5-1 L6</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
+        <tr>
+                <td class="first-column">BUFFALO •</td>
+                <td style="color: black !important;" class="categories-border-right">1/5</td>
+                <td colspan="3" style="color: black !important;">1-3 L4H</td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr> 
             <!-- <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>1/7</td>

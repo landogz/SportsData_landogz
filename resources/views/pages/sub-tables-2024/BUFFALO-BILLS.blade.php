@@ -183,6 +183,12 @@
         </thead>
 
         <tbody class="table_ou">
+        <tr>
+                <td class="first-column">ARIZONA</td>
+                <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
