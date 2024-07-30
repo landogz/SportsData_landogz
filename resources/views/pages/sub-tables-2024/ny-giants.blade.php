@@ -183,6 +183,12 @@
         </thead>
 
         <tbody>
+        <tr>
+                <td class="first-column"> MINNESOTA</td>
+                <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
