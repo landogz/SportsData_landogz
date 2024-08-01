@@ -144,6 +144,9 @@
         font-weight: 800;
         color: white;
     }
+.categories-border-right-headernew{
+    border-right: 1px solid black !important;
+}
 </style>
 
 <!--dark-blue-light-red TABLE OUTLINE COLOR-->
@@ -170,12 +173,12 @@
     <table>
         <thead>
             <tr>
-                <th>SITE/FOE</th>
-                <th>DATE</th>
-                <th>SU</th>
-                <th>PF-PA</th>
-                <th>LINE</th>
-                <th>ROLE</th>
+                <th class="categories-border-right-headernew">SITE/FOE</th>
+                <th class="categories-border-right-headernew">DATE</th>
+                <th class="categories-border-right-headernew">SU</th>
+                <th class="categories-border-right-headernew">PF-PA</th>
+                <th class="categories-border-right-headernew">LINE</th>
+                <th class="categories-border-right-headernew">ROLE</th>
                 <th colspan="2">OU RESULTS</th>
 
             </tr>
