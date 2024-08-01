@@ -145,6 +145,9 @@
         font-weight: 800;
         color: white;
     }
+.categories-border-right-headerjet{
+    border-right: 1px solid black !important;
+}
 </style>
 
 <div class="medium-green-table">
@@ -170,12 +173,12 @@
     <table>
         <thead>
             <tr>
-                <th>SITE/FOE</th>
-                <th>DATE</th>
-                <th>SU</th>
-                <th>PF-PA</th>
-                <th>LINE</th>
-                <th>ROLE</th>
+                <th class="categories-border-right-headerjet">SITE/FOE</th>
+                <th class="categories-border-right-headerjet">DATE</th>
+                <th class="categories-border-right-headerjet">SU</th>
+                <th class="categories-border-right-headerjet">PF-PA</th>
+                <th class="categories-border-right-headerjet">LINE</th>
+                <th class="categories-border-right-headerjet">ROLE</th>
                 <th colspan="2">OU RESULTS</th>
 
             </tr>

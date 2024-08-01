@@ -142,6 +142,9 @@
         font-weight: 800;
         color: white;
     }
+.categories-border-right-headerphil{
+    border-right: 1px solid black !important;
+}
 
     
 </style>
@@ -170,12 +173,12 @@
     <table class="table_ou">
         <thead>
             <tr>
-                <th>SITE/FOE</th>
-                <th>DATE</th>
-                <th>SU</th>
-                <th>PF-PA</th>
-                <th>LINE</th>
-                <th>ROLE</th>
+                <th class="categories-border-right-headerphil">SITE/FOE</th>
+                <th class="categories-border-right-headerphil">DATE</th>
+                <th class="categories-border-right-headerphil">SU</th>
+                <th class="categories-border-right-headerphil">PF-PA</th>
+                <th class="categories-border-right-headerphil">LINE</th>
+                <th class="categories-border-right-headerphil">ROLE</th>
                 <th colspan="2">OU RESULTS</th>
 
             </tr>
