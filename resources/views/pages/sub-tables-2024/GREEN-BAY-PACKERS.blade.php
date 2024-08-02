@@ -153,20 +153,20 @@
 <div class="green-yellow-table">
     <div class="border-green-yellow-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 113</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 240</h6>
         </div>
 
         <div>
             <h6>GREEN BAY PACKERS • NFC NORTH</h6>
-            <small>2022 • 8-9 | 3rd • 2023 Win Total: 7.5</small>
+            <small>2023 • 9-8 | 2nd • 2024 Win Total: 10</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 124</h6>
+            <h6>DYPR: 4.4</h6>
+            <h6>PASS: 221</h6>
         </div>
     </div>
 
