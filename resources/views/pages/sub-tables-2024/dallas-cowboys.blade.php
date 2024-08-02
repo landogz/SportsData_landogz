@@ -13,20 +13,20 @@
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 114</h6>
+            <h6>OYPR: 4.1</h6>
+            <h6>PASS: 266</h6>
         </div>
 
         <div>
             <h6>DALLAS COWBOYS • NFC EAST</h6>
-            <small>2022 • 12-5 | 2nd • 2023 Win Total: 9.5</small>
+            <small>2023 • 12-5 | 1st • 2024 Win Total: 10.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 114</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 192</h6>
         </div>
     </div>
     <table class="table_ou">

@@ -153,20 +153,20 @@
 <div class="red-yellow-table">
     <div class="border-red-yellow-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 94</h6>
+            <h6>OYPR: 4.4</h6>
+            <h6>PASS: 219</h6>
         </div>
 
         <div>
             <h6>WASHINGTON COMMANDERS • NFC EAST</h6>
-            <small>2022 • 8-8 | 4th • 2023 Win Total: 7.5</small>
+            <small>2023 • 4-13 | 4th • 2024 Win Total: 6.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 127</h6>
+            <h6>DYPR: 4.5</h6>
+            <h6>PASS: 262</h6>
         </div>
     </div>
 
