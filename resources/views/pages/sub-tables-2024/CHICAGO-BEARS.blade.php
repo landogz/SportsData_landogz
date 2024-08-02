@@ -154,20 +154,20 @@
 <div class="orange-violet-table">
     <div class="border-orange-violet-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 141</h6>
+            <h6>OYPR: 4.5</h6>
+            <h6>PASS: 182</h6>
         </div>
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2022 • 3-14 | 4th • 2023 Win Total: 7.5</small>
+            <small>2023 • 7-10 | 4th • 2024 Win Total: 9</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 86</h6>
+            <h6>DYPR: 3.8</h6>
+            <h6>PASS: 238</h6>
         </div>
     </div>
 
