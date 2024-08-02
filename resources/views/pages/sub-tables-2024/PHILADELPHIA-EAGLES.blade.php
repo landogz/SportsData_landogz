@@ -153,20 +153,20 @@
 <div class="dark-light-green-table">
     <div class="border-dark-light-green-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 124</h6>
+            <h6>OYPR: 4.3</h6>
+            <h6>PASS: 350</h6>
         </div>
 
         <div>
             <h6>PHILADELPHIA EAGLES • NFC EAST</h6>
-            <small>2022 • 1st | 14-3 • 2023 Win Total: 10.5</small>
+            <small>2023 • 2nd | 11-6 • 2024 Win Total: 10.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 104</h6>
+            <h6>DYPR: 4.3</h6>
+            <h6>PASS: 256</h6>
         </div>
     </div>
 

@@ -154,20 +154,20 @@
 <div class="red-table">
     <div class="border-red-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 107</h6>
+            <h6>OYPR: 4.0</h6>
+            <h6>PASS: 173</h6>
         </div>
 
         <div>
             <h6>NY GIANTS • NFC EAST</h6>
-            <small>2022 • 9-7 | 3rd • 2023 Win Total: 8.5</small>
+            <small>2023 • 6-11 | 3rd • 2024 Win Total: 6.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 130</h6>
+            <h6>DYPR: 4.6</h6>
+            <h6>PASS: 236</h6>
         </div>
     </div>
 
