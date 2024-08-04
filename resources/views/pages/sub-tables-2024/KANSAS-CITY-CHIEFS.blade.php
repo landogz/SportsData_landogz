@@ -152,20 +152,20 @@
 <div class="crimson-yellow-crimson-red-table">
     <div class="border-crimson-yellow-crimson-red-outline-header">
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>OYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 109</h6>
+            <h6>OYPR: 4.3</h6>
+            <h6>PASS: 246</h6>
         </div>
 
         <div>
             <h6>KANSAS CITY CHIEFS • AFC WEST</h6>
-            <small>2022 • 14-3 | 1st • Win Total: 11.5</small>
+            <small>2023 • 11-6 | 1st • Win Total: 11.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0-0</h6>
-            <h6>DYPR: 0-0</h6>
-            <h6>PASS: 0-0</h6>
+            <h6>RUSH: 115</h6>
+            <h6>DYPR: 4.4</h6>
+            <h6>PASS: 178</h6>
         </div>
     </div>
 
@@ -201,31 +201,31 @@
                 <td class="first-column">BALTIMORE T</td>
                 <td style="color: black !important;" class="categories-border-right">9/5</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">8-1 Ou Game One</td>
             </tr>
         <tr>
                 <td class="first-column">CINCINNATI</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td colspan="3" style="color: black !important;">3-1 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-4 oU Game Two</td>
             </tr>
         <tr>
                 <td class="first-column">@ Atlanta</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 ATS Game Three</td>
             </tr>
         <tr>
                 <td class="first-column">@ LA Chargers •</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-1 Ou Game Four</td>
             </tr>
         <tr>
                 <td class="first-column">NEW ORLEANS M</td>
                 <td style="color: black !important;" class="categories-border-right">10/7</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-4 ATS Game Five</td>
             </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -236,43 +236,43 @@
                 <td class="first-column">@ San Francisco</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
                 <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 oU Game Six</td>
             </tr>
         <tr>
                 <td class="first-column">@ Las Vegas •</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
             </tr>
         <tr>
                 <td class="first-column">TAMPA BAY M</td>
                 <td style="color: black !important;" class="categories-border-right">11/4</td>
                 <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-5 ATS Game Eight</td>
             </tr>
         <tr>
                 <td class="first-column">DENVER •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-0 SU Game Nine</td>
             </tr>
         <tr>
                 <td class="first-column">@ Buffalo</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
                 <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-7 ATS Game Ten</td>
             </tr>
         <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-4 oU Game Eleven</td>
             </tr>
         <tr>
                 <td class="first-column">LAS VEGAS • F</td>
                 <td style="color: black !important;" class="categories-border-right">11/29</td>
                 <td colspan="3" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-4 oU Game Twelve</td>
             </tr>
         <tr>
                 <td class="first-column">LA CHARGERS •</td>
