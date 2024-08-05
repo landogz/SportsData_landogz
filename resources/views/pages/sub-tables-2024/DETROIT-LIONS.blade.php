@@ -201,7 +201,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="4" style="color: black !important;">12-1 Ou Game One</td>
-            </tr>
+             </tr>
         <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>

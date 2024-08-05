@@ -407,19 +407,19 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                    elcome to the Kickoff Edition of the SportsData NFL Touchdown Divisions Digest entering the 4th Quarter of the 2023 football season
+                    elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest.  We kickoff the 1st Quarter of the 2024 football season
                     </p>
                 </div>
                 <p>
-                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff strategies when preparing their teams to win games synthesizing our Winning Game Plan
+                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff strategies preparing their teams to win games synthesizing our Winning Game Plan
                     <br><br>
-                    This perspective highlights the Third Quarter Team Tendencies in Games 13-17 dating back to 2019 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen 
+                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2020 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen collectively.
                     <br><br>
                     Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
                     <br><br>
-                    Our Plans to update these pages Wednesdays by 9pm EST which will illuminate emerging Tendencies enhancing our Winning Experience
+                    Our Plans to update these pages Wednesdays by 9pm EST which illuminates emerging Tendencies enhancing our Winning Experience
                     <br><br>
-                    Best of all .... Thanks for joining SportsData for your winning information this 2023 NFL football season ...
+                    Best of all .... Thanks for joining SportsData for your winning information this 2024 NFL football season ...
                     <br><br>
                     May The Ball Bounce Our Way! 
                     <br><br>
