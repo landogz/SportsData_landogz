@@ -202,7 +202,7 @@
                 <td class="first-column">@ Tampa Bay</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;">3-1 SU Game One</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">NY GIANTS •</td>
@@ -220,7 +220,7 @@
                 <td class="first-column">@ Arizona</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td colspan="3" style="color: black !important;">1-3 L4A</td>
-                <td colspan="3" style="color: black !important;">1-6 SU Game Four</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">CLEVELAND</td>
@@ -244,7 +244,7 @@
                 <td class="first-column">CHICAGO</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 SU Game Eight</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">@ NY Giants •</td>
@@ -274,7 +274,7 @@
                 <td class="first-column">TENNESSEE</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 SU Game Thirteen</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
@@ -285,7 +285,7 @@
                 <td class="first-column">@ New Orleans</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-5 SU Game Fourteen</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column"> PHILADELPHIA •</td>

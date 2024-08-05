@@ -1371,7 +1371,7 @@ padding: 0px;
         <div class="col-md-5">
           <div class="box-lightblue-col-top aft">
             <ul class="list-unstyled">
-              <li><h4 class="interactive">2023 SportsData</h4></li>
+              <li><h4 class="interactive">2024 SportsData</h4></li>
               <li><h4 class="interactive">NFL Touchdown</h4></li>
             </ul>
           </div>
@@ -1381,13 +1381,13 @@ padding: 0px;
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
-                        <li><h6>Last Week Home: 8-8</h6></li>
-                        <li><h6>YTD Home: 120-121</h6></li>
+                        <li><h6>Last Week Home:  0-0</h6></li>
+                        <li><h6>YTD Home:  0-0</h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
-                        <li><h6>Last Week HF’s: 7-7</h6></li>
-                        <li><h6>YTD Home Favs: 77-76</h6></li>
+                        <li><h6>Last Week HF’s:  0-0 </h6></li>
+                        <li><h6>YTD Home Favs:  0-0 </h6></li>
                       </ul>
                     </div>
                   </div>
@@ -1415,13 +1415,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week Dogs: 8-8</h6></li>
-                      <li><h6>YTD Dogs: 120-126</h6></li>
+                      <li><h6>Last Week Dogs:  0-0</h6></li>
+                      <li><h6>YTD Dogs:  0-0 </h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week HD’s: 1-1</h6></li>
-                      <li><h6>YTD Home Dogs: 43-45</h6></li>
+                      <li><h6>Last Week HD’s:  0-0 </h6></li>
+                      <li><h6>YTD Home Dogs:  0-0 </h6></li>
                     </ul>
                   </div>
               </div>
@@ -1447,13 +1447,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week SuFL:	4-1</h6></li>
-                      <li><h6>YTD Su Fav Loss:	37-38</h6></li>
+                      <li><h6>Last Week SuFL:	 0-0 </h6></li>
+                      <li><h6>YTD Su Fav Loss:	 0-0 </h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week SuDW:	4-1</h6></li>
-                      <li><h6>YTD Su Dog Win:	40-34</h6></li>
+                      <li><h6>Last Week SuDW: 0-0 </h6></li>
+                      <li><h6>YTD Su Dog Win:	 0-0 </h6></li>
                     </ul>
                   </div>
               </div>

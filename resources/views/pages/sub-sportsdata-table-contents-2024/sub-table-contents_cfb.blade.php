@@ -409,20 +409,17 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2023 SportsData College Football Playoffs for the season ending Championship stampede.
+                        elcome to the 2024 SportsData College Football Playoffs for the inaugural season kickoff.
                     </p>
                 </div>
                 <p>
-                On the pages you will discover unique College Football 4th Quarter information carefully designed to help you reach the winner’s circle.
-
+                A collection of unique College Football team information carefully designed to help you reach the winner’s circle.
                     <br><br>
-                    The Quarterly Trends report includes the 4-Core Home | Away | Fav | Dog results plus 4 Tendencies highlighting each teams Games 10-12 profile.
+                    The Quarterly Trends report includes the 4-Core Home | Away | Fav | Dog results plus 4 identifying team Tendencies to start the season games 1-3.
                     <br><br>
-                    A Spotlight on the Top Playoff Teams Conference prowess in the most pivotal time of their season analyzed since 2019 season.
+                    A Spotlight on the Top Playoff Teams Conference prowess since the 2021 season also reveals performance vs non-conference and fellow BCS playoff participants.
                     <br><br>
-                    The Coaches Corner reveals the HC's influence while roaming the sidelines since the 2019 ( or their inception ) campaign.
-                    <br><br>
-                    Best of all .... Thanks for joining SportsData and choosing the 2023 CFB Playoffs Spotlight for winning information ... May The Ball Bounce Our Way !! 
+                    Best of all .... Thanks for joining SportsData and choosing the 2024 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
                     <br><br>
                 </p>
             </div>

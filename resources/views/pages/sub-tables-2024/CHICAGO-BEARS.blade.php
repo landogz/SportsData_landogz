@@ -303,7 +303,7 @@
                 <td class="first-column">@ Green Bay •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
                 <td colspan="3" style="color: black !important;">^0-10 L10/0-5 L5A</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-3 ATS Game Seventeen</td>
             </tr>
             <!-- <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
