@@ -33,7 +33,7 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
-        $sdxCounts = DB::table('alltimes')
+        $sdxCountss = DB::table('alltimes')
         ->where('alltimes.sport', 'sdxperts')
         ->where('alltimes.category', 'sdxperts')
         ->orderBy('date', 'desc')
@@ -54,6 +54,28 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
+        $winCount = 0;
+$lossCount = 0;
+$recordDate = null;
+$winCount_per = 0;
+$lossCount_per = 0;
+$profit_per = 0;
+$recordDate_per = null;
+$formattedRecordDate_per = '';
+$sdxwinCounts = 0;
+$sdxlossCounts = 0;
+$sdxprofit = 0;
+$sdxrecordDate = '';
+$twominwinCount = 0;
+$twominlossCount = 0;
+$twominprofit = 0;
+$twominrecordDate = '';
+$fourcorewinCount = 0;
+$fourcorelossCount = 0;
+$fourcoreprofit = 0;
+$fourcorerecordDate = '';
+$formattedRecordDate = '';
+$dateString = '';
        
     // Prepare data for the view
     $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
@@ -69,10 +91,10 @@ class HomeController extends Controller
 
     
     // Prepare data for the view
-    $sdxwinCount = $sdxCounts->win ?? 0; // Assuming win is a column
-    $sdxlossCount = $sdxCounts->loss ?? 0; // Assuming loss is a column
-    $sdxprofit = $sdxCounts->profit ?? 0; // Assuming loss is a column
-    $sdxrecordDate = Carbon::parse($sdxCounts->date)->format('m/d');
+    $sdxwinCounts = $sdxCountss->win ?? 0; // Assuming win is a column
+    $sdxlossCounts = $sdxCountss->loss ?? 0; // Assuming loss is a column
+    $sdxprofit = $sdxCountss->profit ?? 0; // Assuming loss is a column
+    $sdxrecordDate = Carbon::parse($sdxCountss->date)->format('m/d');
 
 
     // Prepare data for the view
@@ -98,6 +120,6 @@ class HomeController extends Controller
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCount','sdxlossCount','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 }
