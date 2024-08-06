@@ -304,13 +304,13 @@
 						<div class="col col-heading">
 							<h1> Wins </h1>
 						</div>
-						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px;    font-family: Poppins !important;    font-size: 40px !important;">{{ $sdxwinCount }}</div>
+						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px;    font-family: Poppins !important;    font-size: 40px !important;">{{ $sdxwinCounts }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
 							<h1> Loss </h1>
 						</div>
-						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $sdxlossCount }}</div>
+						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $sdxlossCounts }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 40%;">
 						<div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;    font-family: Times New Roman;">Y'Day Profit<br>{{ $sdxprofit }}</div>
@@ -1113,17 +1113,6 @@
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 <script>
 
-document.addEventListener("DOMContentLoaded", function() {
-            const dateString = @json($dateString);
-            const winCount = @json($winCount);
-            const lossCount = @json($lossCount);
-            const formattedRecordDate = @json($formattedRecordDate);
-
-            document.getElementById('day').textContent = dateString;
-            document.getElementById('scoreHome').textContent = winCount;
-            document.getElementById('scoreGuest').textContent = lossCount;
-            document.getElementById('dateyes').textContent = formattedRecordDate;
-        });
 
 
     if (window.innerWidth <= 767) {

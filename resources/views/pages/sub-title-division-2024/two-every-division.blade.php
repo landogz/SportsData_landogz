@@ -133,7 +133,7 @@
     <div class="every-division-column-right">
         <div class="d-flex justify-content-evenly align-items-center">
             <div class="d-flex-col-one">
-                <h6>Vs NFC South</h6>
+                <h6>Vs NFC WEST</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 0-0</h6>
                     <h6>RF 0-0</h6>
@@ -147,7 +147,7 @@
             <div class="vertical-line-custom"></div>
 
             <div class="d-flex-col-one">
-                <h6>Vs AFC West</h6>
+                <h6>Vs AFC SOUTH</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 0-0</h6>
                     <h6>RF 0-0</h6>
