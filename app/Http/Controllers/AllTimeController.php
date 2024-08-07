@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\alltime;
-use Illuminate\Support\Facades\DB; // Import the DB facade
+use Illuminate\Support\Facades\DB;
+
+use Carbon\Carbon;
 
 class AllTimeController extends Controller
 {
@@ -444,48 +446,62 @@ public function fourcore() {
     }
 }
 
-public function display(){
-    $combinedData = DB::table('alltimes')
-    ->where('alltimes.sport', 'spotlight')
-    // ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+public function display() {
+    $timezone = 'America/New_York'; // Set your desired US timezone
 
+    $combinedData = DB::table('alltimes')
+        ->where('alltimes.sport', 'spotlight')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
     $combinedData_sdx = DB::table('alltimes')
-    ->where('alltimes.sport', 'sdxperts')
-    // ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+        ->where('alltimes.sport', 'sdxperts')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
     $combinedData_mins = DB::table('alltimes')
-    ->where('alltimes.sport', '2minutes')
-    // ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+        ->where('alltimes.sport', '2minutes')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
     $combinedData_cores = DB::table('alltimes')
-    ->where('alltimes.sport', '4core')
-    // ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+        ->where('alltimes.sport', '4core')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
     $combinedData_NBA = DB::table('alltimes')
-    ->where('alltimes.sport', 'nba')
-    ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+        ->where('alltimes.sport', 'nba')
+        ->where('alltimes.category', 'spotlight')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
     $combinedData_MLBsport = DB::table('alltimes')
-    ->where('alltimes.sport', 'mlb')
-    ->where('alltimes.category', 'spotlight')
-    ->orderBy('date', 'desc')
-    ->get();
+        ->where('alltimes.sport', 'mlb')
+        ->where('alltimes.category', 'spotlight')
+        ->orderBy('date', 'desc')
+        ->get()
+        ->each(function ($item) use ($timezone) {
+            $item->date = Carbon::parse($item->date)->setTimezone($timezone);
+        });
 
-    // dd($combinedData);
-    return view('pages.alltimedisplay', compact('combinedData','combinedData_sdx','combinedData_mins','combinedData_cores', 'combinedData_NBA', 'combinedData_MLBsport'));
-    // return view('pages.admin')->with('teams',$teams);
+    return view('pages.alltimedisplay', compact('combinedData', 'combinedData_sdx', 'combinedData_mins', 'combinedData_cores', 'combinedData_NBA', 'combinedData_MLBsport'));
 }
+
 
 public function store_spotlight(Request $request) {   
     // Create a new  record
