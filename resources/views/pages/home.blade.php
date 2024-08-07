@@ -465,13 +465,13 @@
 					      <div class="col col-heading">
 					        <h1> Wins </h1>
 					      </div>
-					      <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">0</div>
+					      <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">{{ $winCount }}</div>
 					    </div>
 					    <div class="row_score" style="height: 139px;">
 					      <div class="col col-heading">
 					        <h1> Loss </h1>
 					      </div>
-					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">0</div>
+					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">{{ $lossCount }}</div>
 					    </div>
 					    <div class="col-heading row_score">					      
 					      <h1 ><a href="javascript:void();"  style="color:white !important;" >ALL<br>TIME</a></h1>
