@@ -523,16 +523,20 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/jstree.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+
   <script>
   $(document).ready(function() {
     // Prepare the data for the tree view (assuming same as previous implementation)
     var groupedData = {};
     var combinedData = {!! json_encode($combinedData) !!};
-
     combinedData.forEach(function(data) {
-        var date = new Date(data.date);
-        var year = date.getFullYear();
-        var month = date.toLocaleString('default', { month: 'long' });
+        // Use moment.js to parse and format the date correctly
+        var date = moment(data.date).tz('America/New_York');
+        var year = date.year();
+        var month = date.format('MMMM');
 
         if (!groupedData[year]) {
             groupedData[year] = {};
@@ -543,7 +547,7 @@
         }
 
         groupedData[year][month].push({
-            date: date,
+            date: date.toISOString(),
             win: data.win,
             loss: data.loss,
             profit: data.profit
@@ -575,12 +579,15 @@
     $('#tree-container').on('select_node.jstree', function(e, data) {
         var node = data.node;
         var items = node.data;
+        
+        console.log(items);
 
         if (items && Array.isArray(items)) {
             var content = '';
 
             items.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+                // Use moment.js to format the date correctly
+                var formattedDate = moment(item.date).format('MMMM Do');
                 content += `
                     <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
                         <div class="container_score1">
@@ -670,445 +677,158 @@
     });
 });
 
-
 $(document).ready(function() {
-    // Prepare the data for the tree view (assuming same as previous implementation)
-    var groupedData = {};
-    var combinedData = {!! json_encode($combinedData_sdx) !!};
+    // Prepare the data for the first tree view
+    function initializeTree(containerId, combinedData, displayTitle) {
+        var groupedData = {};
+        
+        combinedData.forEach(function(data) {
+            // Use moment.js to parse and format the date correctly
+            var date = moment(data.date).tz('America/New_York');
+            var year = date.year();
+            var month = date.format('MMMM');
 
-    combinedData.forEach(function(data) {
-        var date = new Date(data.date);
-        var year = date.getFullYear();
-        var month = date.toLocaleString('default', { month: 'long' });
+            if (!groupedData[year]) {
+                groupedData[year] = {};
+            }
 
-        if (!groupedData[year]) {
-            groupedData[year] = {};
-        }
+            if (!groupedData[year][month]) {
+                groupedData[year][month] = [];
+            }
 
-        if (!groupedData[year][month]) {
-            groupedData[year][month] = [];
-        }
-
-        groupedData[year][month].push({
-            date: date,
-            win: data.win,
-            loss: data.loss,
-            profit: data.profit
+            groupedData[year][month].push({
+                date: date.toISOString(),
+                win: data.win,
+                loss: data.loss,
+                profit: data.profit
+            });
         });
-    });
 
-    var treeData = [];
+        var treeData = [];
 
-    for (var year in groupedData) {
-        var yearNode = { text: year, children: [] };
-        for (var month in groupedData[year]) {
-            var monthNode = {
-                text: month,
-                data: groupedData[year][month]
-            };
-            yearNode.children.push(monthNode);
+        for (var year in groupedData) {
+            var yearNode = { text: year, children: [] };
+            for (var month in groupedData[year]) {
+                var monthNode = {
+                    text: month,
+                    data: groupedData[year][month]
+                };
+                yearNode.children.push(monthNode);
+            }
+            treeData.push(yearNode);
         }
-        treeData.push(yearNode);
+
+        // Initialize the tree view
+        $(containerId).jstree({
+            'core': {
+                'data': treeData
+            }
+        });
+
+        // Handle node selection
+        $(containerId).on('select_node.jstree', function(e, data) {
+            var node = data.node;
+            var items = node.data;
+
+            if (items && Array.isArray(items)) {
+                var content = '';
+
+                items.forEach(function(item) {
+                    // Use moment.js to format the date correctly
+                    var formattedDate = moment(item.date).format('MMMM Do');
+                    content += `
+                        <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
+                            <div class="container_score1">
+                                <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
+                                    <div class="row_score performance_height" style="height: 50px;">
+                                        <div class="col col-heading">
+                                            <h2 style="text-align: center;font-weight: bold;">${displayTitle} ${formattedDate}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
+                                    <div class="row_score" style="height: 139px;width: 30%;">
+                                        <div class="col col-heading">
+                                            <h1> Wins </h1>
+                                        </div>
+                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
+                                    </div>
+                                    <div class="row_score" style="height: 139px;width: 30%;">
+                                        <div class="col col-heading">
+                                            <h1> Loss </h1>
+                                        </div>
+                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
+                                    </div>
+                                    <div class="row_score" style="height: 139px;width: 40%;">
+                                        <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                $(containerId.replace('tree-container', 'show_spotlight_')).html(content);
+            }
+        });
+
+        // Handle year node selection
+        $(containerId).on('select_node.jstree', function(e, data) {
+            var node = data.node;
+            if (node.children.length > 0) {
+                // Node is a year node
+                var year = node.text;
+
+                var yearItems = [];
+                node.children.forEach(function(childNode) {
+                    if (childNode.data) {
+                        yearItems = yearItems.concat(childNode.data);
+                    }
+                });
+
+                var content = '';
+
+                yearItems.forEach(function(item) {
+                    var formattedDate = moment(item.date).format('MMMM Do');
+                    content += `
+                        <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
+                            <div class="container_score1">
+                                <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
+                                    <div class="row_score performance_height" style="height: 50px;">
+                                        <div class="col col-heading">
+                                            <h2 style="text-align: center;font-weight: bold;">${displayTitle} ${formattedDate}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
+                                    <div class="row_score" style="height: 139px;width: 30%;">
+                                        <div class="col col-heading">
+                                            <h1> Wins </h1>
+                                        </div>
+                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
+                                    </div>
+                                    <div class="row_score" style="height: 139px;width: 30%;">
+                                        <div class="col col-heading">
+                                            <h1> Loss </h1>
+                                        </div>
+                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
+                                    </div>
+                                    <div class="row_score" style="height: 139px;width: 40%;">
+                                        <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                $(containerId.replace('tree-container', 'show_spotlight_')).html(content);
+            }
+        });
     }
 
-    // Initialize the tree view
-    $('#tree-container2').jstree({
-        'core': {
-            'data': treeData
-        }
-    });
-
-    // Handle node selection
-    $('#tree-container2').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        var items = node.data;
-
-        if (items && Array.isArray(items)) {
-            var content = '';
-
-            items.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">SDXperts ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_2').html(content);
-        }
-    });
-
-    // Handle year node selection
-    $('#tree-container2').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        if (node.children.length > 0) {
-            // Node is a year node
-            var year = node.text;
-
-            var yearItems = [];
-            node.children.forEach(function(childNode) {
-                if (childNode.data) {
-                    yearItems = yearItems.concat(childNode.data);
-                }
-            });
-
-            var content = '';
-
-            yearItems.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">SDXperts ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_2').html(content);
-        }
-    });
-});
-
-
-$(document).ready(function() {
-    // Prepare the data for the tree view (assuming same as previous implementation)
-    var groupedData = {};
-    var combinedData = {!! json_encode($combinedData_mins) !!};
-
-    combinedData.forEach(function(data) {
-        var date = new Date(data.date);
-        var year = date.getFullYear();
-        var month = date.toLocaleString('default', { month: 'long' });
-
-        if (!groupedData[year]) {
-            groupedData[year] = {};
-        }
-
-        if (!groupedData[year][month]) {
-            groupedData[year][month] = [];
-        }
-
-        groupedData[year][month].push({
-            date: date,
-            win: data.win,
-            loss: data.loss,
-            profit: data.profit
-        });
-    });
-
-    var treeData = [];
-
-    for (var year in groupedData) {
-        var yearNode = { text: year, children: [] };
-        for (var month in groupedData[year]) {
-            var monthNode = {
-                text: month,
-                data: groupedData[year][month]
-            };
-            yearNode.children.push(monthNode);
-        }
-        treeData.push(yearNode);
-    }
-
-    // Initialize the tree view
-    $('#tree-container3').jstree({
-        'core': {
-            'data': treeData
-        }
-    });
-
-    // Handle node selection
-    $('#tree-container3').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        var items = node.data;
-
-        if (items && Array.isArray(items)) {
-            var content = '';
-
-            items.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">2 Mins Reports ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_3').html(content);
-        }
-    });
-
-    // Handle year node selection
-    $('#tree-container3').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        if (node.children.length > 0) {
-            // Node is a year node
-            var year = node.text;
-
-            var yearItems = [];
-            node.children.forEach(function(childNode) {
-                if (childNode.data) {
-                    yearItems = yearItems.concat(childNode.data);
-                }
-            });
-
-            var content = '';
-
-            yearItems.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">2 Mins Reports ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_3').html(content);
-        }
-    });
-});
-
-
-$(document).ready(function() {
-    // Prepare the data for the tree view (assuming same as previous implementation)
-    var groupedData = {};
-    var combinedData = {!! json_encode($combinedData_cores) !!};
-
-    combinedData.forEach(function(data) {
-        var date = new Date(data.date);
-        var year = date.getFullYear();
-        var month = date.toLocaleString('default', { month: 'long' });
-
-        if (!groupedData[year]) {
-            groupedData[year] = {};
-        }
-
-        if (!groupedData[year][month]) {
-            groupedData[year][month] = [];
-        }
-
-        groupedData[year][month].push({
-            date: date,
-            win: data.win,
-            loss: data.loss,
-            profit: data.profit
-        });
-    });
-
-    var treeData = [];
-
-    for (var year in groupedData) {
-        var yearNode = { text: year, children: [] };
-        for (var month in groupedData[year]) {
-            var monthNode = {
-                text: month,
-                data: groupedData[year][month]
-            };
-            yearNode.children.push(monthNode);
-        }
-        treeData.push(yearNode);
-    }
-
-    // Initialize the tree view
-    $('#tree-container4').jstree({
-        'core': {
-            'data': treeData
-        }
-    });
-
-    // Handle node selection
-    $('#tree-container4').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        var items = node.data;
-
-        if (items && Array.isArray(items)) {
-            var content = '';
-
-            items.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">4 Core FB ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_4').html(content);
-        }
-    });
-
-    // Handle year node selection
-    $('#tree-container4').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        if (node.children.length > 0) {
-            // Node is a year node
-            var year = node.text;
-
-            var yearItems = [];
-            node.children.forEach(function(childNode) {
-                if (childNode.data) {
-                    yearItems = yearItems.concat(childNode.data);
-                }
-            });
-
-            var content = '';
-
-            yearItems.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">4 Core FB ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_4').html(content);
-        }
-    });
+    // Initialize each tree container with the appropriate data and title
+    initializeTree('#tree-container2', {!! json_encode($combinedData_sdx) !!}, 'SDXperts');
+    initializeTree('#tree-container3', {!! json_encode($combinedData_mins) !!}, '2 Mins Reports');
+    initializeTree('#tree-container4', {!! json_encode($combinedData_cores) !!}, '4 Core FB');
 });
     </script>
 @endsection
