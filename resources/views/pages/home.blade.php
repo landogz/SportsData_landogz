@@ -178,7 +178,7 @@
     line-height: 40px;
 
 }
-#scoreHome,#scoreGuest{
+#scoreHome_x,#scoreGuest_x,#scoreHome,#scoreGuest{
 	/* width: 50px !important; */
     padding: 7px 0px !important;
     margin-top: 0px !important;
