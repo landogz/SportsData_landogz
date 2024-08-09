@@ -311,7 +311,7 @@
         @include('pages.sub-tables-cfb-2024.TEXAS')
         @include('pages.sub-tables-cfb-2024.OREGON')
         @include('pages.sub-tables-cfb-2024.ALABAMA')
-        @include('pages.sub-tables-cfb-2024.OLE-MiSS')
+        @include('pages.sub-tables-cfb-2024.OLE-MISS')
         @include('pages.sub-tables-cfb-2024.NOTRE-DAME')
         @include('pages.sub-tables-cfb-2024.MICHIGAN')
 
@@ -325,6 +325,10 @@
         @include('pages.sub-tables-cfb-2024.FLORIDA')
         @include('pages.sub-tables-cfb-2024.MISSOURI')
         @include('pages.sub-tables-cfb-2024.LSU')
+
+        <!-- <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2024.three-every-division-cfb')
+        </div> -->
 
     </div>
 </div>
