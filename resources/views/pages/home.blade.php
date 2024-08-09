@@ -338,16 +338,16 @@
 						<div class="col col-heading">
 							<h1> Wins </h1>
 						</div>
-						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $twominwinCount }}</div>
+						<div class="col col-display" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $twominwinCount }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
 							<h1> Loss </h1>
 						</div>
-						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $twominlossCount }}</div>
+						<div class="col col-display" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $twominlossCount }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 40%;">
-						<div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;    font-family: Times New Roman;">Y'Day Profit<br>{{ $twominprofit }}</div>
+						<div class="col col-display profit_text" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;    font-family: Times New Roman;">Y'Day Profit<br>{{ $twominprofit }}</div>
 					</div>
 				</div>
 			</div>
@@ -378,16 +378,16 @@
 						<div class="col col-heading">
 							<h1> Wins </h1>
 						</div>
-						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $winCount_per }}</div>
+						<div class="col col-display" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $winCount_per }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
 							<h1> Loss </h1>
 						</div>
-						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $lossCount_per }}</div>
+						<div class="col col-display" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $lossCount_per }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 40%;">
-						<div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;    font-family: Times New Roman;">Y'Day Profit<br>{{ $profit_per }}</div>
+						<div class="col col-display profit_text" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;    font-family: Times New Roman;">Y'Day Profit<br>{{ $profit_per }}</div>
 					</div>
 				</div>
 			</div>
@@ -413,7 +413,7 @@
 						<div class="col col-heading">
 							<h1> Wins </h1>
 						</div>
-						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
+						<div class="col col-display" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
 					</div>
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
