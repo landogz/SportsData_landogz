@@ -342,7 +342,7 @@
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies-lsu w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">ELIAH DRINKWITZ ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">BRIAN KELLY ATS RESULTS 2020</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
