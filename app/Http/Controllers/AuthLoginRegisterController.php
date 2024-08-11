@@ -1,0 +1,426 @@
+<?php
+
+namespace App\Http\Controllers;
+
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use App\Models\nbamins;
+use App\Models\mlbmins;
+use Illuminate\Support\Facades\DB; // Import the DB facade
+
+class AuthLoginRegisterController extends Controller
+{
+    /**
+     * Instantiate a new LoginRegisterController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('guest')->except([
+            'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts'
+        ]);
+    }
+
+
+    /**
+     * Display a registration form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function register()
+    {
+        return view('auth.register');
+    }
+
+    /**
+     * Store a new user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store_user(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:250',
+            'email' => 'required|email|max:250|unique:users',
+            'password' => 'required|min:8|confirmed'
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password)
+        ]);
+
+        $credentials = $request->only('email', 'password');
+        Auth::attempt($credentials);
+        $request->session()->regenerate();
+        return redirect()->route('dashboard')
+        ->withSuccess('You have successfully registered & logged in!');
+    }
+
+    /**
+     * Display a login form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function login()
+    {
+        return view('auth.login');
+    }
+
+    /**
+     * Authenticate the user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function authenticate(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+
+        if(Auth::attempt($credentials))
+        {
+            $request->session()->regenerate();
+            return redirect()->route('dashboard')
+                ->withSuccess('You have successfully logged in!');
+        }
+
+        return back()->withErrors([
+            'email' => 'Your provided credentials do not match in our records.',
+        ])->onlyInput('email');
+
+    } 
+    
+    /**
+     * Display a dashboard to authenticated users.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function dashboard()
+    {
+        if(Auth::check())
+        {
+
+$teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id', 2)
+              ->where('league_id', 3)
+              ->whereIn('team_id', [314, 311, 313, 316, 323, 338, 339, 337, 336, 334, 322, 321, 324, 502, 318, 319, 320, 317, 315, 312, 332, 328, 3877, 333, 330, 327, 326, 331, 325, 329]);
+    })
+    ->orWhere('team_name', 'SDXperts')
+            ->where('sport_id', 2)
+            ->where('league_id', 3)
+    ->orderBy('team_fullname', 'asc')
+    ->get();
+
+        // Process $teamsData as needed
+
+        return view('auth.dashboard', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function mlbsettings()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',3)
+              ->where('league_id', 5)
+              ->whereIn('team_id', [1280,1281,1283,1282,1279,1297,1295,1298,1296,1293,1277,1275,1274,1278,1276,1288,1291,1292,1290,1289,1294,1285,1284,1286,1287,1299,1302,1301,1303,1300]);
+    })
+    ->orWhere('team_name', 'SDXperts')
+            ->where('sport_id', 3)
+            ->where('league_id', 5)
+    ->orderBy('team_fullname', 'asc')
+    ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.mlbadmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+
+    public function nflsettings()
+    {
+        if(Auth::check())
+        {
+                   $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',1)
+              ->where('league_id', 1)
+              ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034]);
+    })
+    ->orWhere('team_name', 'SDXperts')
+            ->where('sport_id', 1)
+            ->where('league_id', 1)
+    ->orderBy('team_fullname', 'asc')
+    ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.nfladmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+
+    public function cfbsettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cfbadmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    
+    public function spotlight_alltime()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.spotlight_alltime', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function twominutes_overall()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.2minutes', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function fourcore_football()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.4cores', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function sdxperts()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.sdxperts', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    }
+
+
+
+    public function alltime_nba()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.alltime', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function alltime_mlb()
+    {
+        if(Auth::check())
+        {
+
+            $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+           
+        return view('pages.alltime-mlb', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function nflsousettings()
+    {
+        if(Auth::check())
+        {
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id',1)
+              ->where('league_id', 1)
+              ->whereIn('team_id', [20,17,18,19,3,4,2,1,22,24,21,23,5,7,6,8,26,25,28,27,11,10,9,12,32,30,31,29,16,14,13,15,16034]);
+    })
+    ->orWhere('team_name', 'SDXperts')
+            ->where('sport_id', 1)
+            ->where('league_id', 1)
+    ->orderBy('team_fullname', 'asc')
+    ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.nflsousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+        public function cfbsousettings()
+    {
+        if(Auth::check())
+        { 
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 1)
+            ->where('league_id', 2)
+             ->orderBy('team_fullname', 'asc')
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cfbsousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+
+        public function sousettings()
+    {
+        if(Auth::check())
+        {
+          
+            $teamsData = DB::table('teams')
+    ->where(function($query) {
+        $query->where('sport_id', 2)
+              ->where('league_id', 3)
+              ->whereIn('team_id', [314, 311, 313, 316, 323, 338, 339, 337, 336, 334, 322, 321, 324, 502, 318, 319, 320, 317, 315, 312, 332, 328, 3877, 333, 330, 327, 326, 331, 325, 329]);
+    })
+    ->orWhere('team_name', 'SDXperts')
+            ->where('sport_id', 2)
+            ->where('league_id', 3)
+    ->orderBy('team_fullname', 'asc')
+    ->get();
+
+        // Process $teamsData as needed
+
+        return view('auth.sousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+    
+    /**
+     * Log out the user from application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login')
+            ->withSuccess('You have logged out successfully!');;
+    }    
+}

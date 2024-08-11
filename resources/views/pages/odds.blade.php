@@ -16,6 +16,18 @@
   .single-sport-box{
    width: 490px !important;
   }
+  .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
+        margin-left: 14px !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+}
+@media only screen and (max-width: 345px) {
+  .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
+        margin-left: 10px !important;
+    font-size: 13px;
+    font-weight: 600;
+}
 }
 /* 
 #odds-details {
