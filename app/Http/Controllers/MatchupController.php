@@ -11,43 +11,29 @@ use App\Models\Teams;
 class MatchupController extends Controller
 {
     public function index(){
-        $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
-        // $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
+        // $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
+        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
-        $countNotVs = 0;
-        
+
         // Check if the request was successful (status code 2xx)
         if ($response->successful()) {
             // Decode JSON data into PHP array
             $decodedData = $response->json();
             
-            // Access data in the array
+            // // Access data in the array
             foreach ($decodedData as $timestampKey => $timestampData) {
                 $length = strlen($timestampKey);
-                
+           
                 // Splice 3 characters from the end
                 $splicedString = substr($timestampKey, 0, $length - 3);
                 $lastThreeCharacters = substr($timestampKey, -3);
                 $decodedData[$timestampKey]['event_id'] = $splicedString;
                 $decodedData[$timestampKey]['rot'] = $lastThreeCharacters;
-        
-                // Reset countNotVs for each timestampKey
-                $countNotVs = 0;
-        
-                foreach ($decodedData[$timestampKey]['colGameRoles'] as $role) {
-                    // Count instances of game roles that do not contain "vs"
-                    if (strpos($role, 'vs') === false) {
-                        $countNotVs++;
-                    }
-                }
-        
-                // Assign the count to 'novs'
-                $decodedData[$timestampKey]['novs'] = $countNotVs;
             }
-        
-           
+            // dd($decodedData);
+
             
             // You can return the data or perform additional actions as needed
             return view('pages.matchup')->with('data', $decodedData);
