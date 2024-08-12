@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MLBAdminController;
+use App\Http\Controllers\AllTimeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +20,7 @@ use App\Http\Controllers\ProxyController;
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
+Route::get('/qualifications','HomeController@quality')->name('quality');
 
 Route::get('/odds', 'OddsController@index');
 Route::get('/finalscore', 'OddsController@index_finals');
@@ -34,10 +38,242 @@ Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
 
-Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
+Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
+Route::get('/nfltouchdown', 'nfltouchdownController@index2024');
+
+
+Route::get('/nba2mins', 'NBAmins@index');
+Route::get('/nba2minsou', 'NBAmins@nba2minsou');
+
+Route::get('/nba2minsy', 'NBAmins@index1');
+Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
+
+
+Route::get('/mlb2mins', 'MLBmins@index');
+Route::get('/mlb2minsy', 'MLBmins@index1');
+
+
+Route::get('/nfl2mins', 'NFLmins@index');
+Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
+
+
+Route::get('/nfl2minsy', 'NFLmins@index1');
+Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
+
+
+Route::get('/cfb2mins', 'CFBmins@index');
+Route::get('/cfb2minsou', 'CFBmins@cfb2minsou');
+
+
+Route::get('/cfb2minsy', 'CFBmins@index1');
+Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
+
+
+ Route::get('/alltime', 'AllTimeController@display');
+
+	Route::controller(AuthLoginRegisterController::class)->group(function() {
+    Route::get('/register', 'register')->name('register');
+    Route::post('/store_user', 'store_user')->name('store_user');
+    Route::get('/login', 'login')->name('login');
+    Route::post('/authenticate', 'authenticate')->name('authenticate');
+    Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/sousettings', 'sousettings')->name('sousettings');
+    Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
+    Route::get('/nflsettings', 'nflsettings')->name('nflsettings');
+    Route::get('/cfbsettings', 'cfbsettings')->name('cfbsettings');
+    Route::get('/spotlight_alltime', 'spotlight_alltime')->name('spotlight_alltime');
+    Route::get('/twominutes_overall', 'twominutes_overall')->name('twominutes_overall');
+    Route::get('/fourcore_football', 'fourcore_football')->name('fourcore_football');
+    Route::get('/sdxperts', 'sdxperts')->name('sdxperts');
+    Route::get('/alltime_nba', 'alltime_nba')->name('alltime_nba');
+    Route::get('/alltime_mlb', 'alltime_mlb')->name('alltime_mlb');
+    Route::get('/nflsousettings', 'nflsousettings')->name('nflsousettings');
+    Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
+    Route::post('/logout', 'logout')->name('logout');
+
+
+	Route::post('/store', [AdminController::class, 'store'])->name('store');
+
+	Route::get('/fetchall', [AdminController::class, 'fetchAll'])->name('fetchAll');
+	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
+	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
+	Route::get('/fetchAll_misc', [AdminController::class, 'fetchAll_misc'])->name('fetchAll_misc');
+
+
+	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
+	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
+	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
+	Route::get('/fetchAll_misc_yday', [AdminController::class, 'fetchAll_misc_yday'])->name('fetchAll_misc_yday');
+
+	// NFL SETTINGS
+
+	Route::get('/fetchall_nfl', [AdminController::class, 'fetchAll_nfl'])->name('fetchAll_nfl');
+	Route::get('/fetchAll_bad_nfl', [AdminController::class, 'fetchAll_bad_nfl'])->name('fetchAll_bad_nfl');
+	Route::get('/fetchAll_ugly_nfl', [AdminController::class, 'fetchAll_ugly_nfl'])->name('fetchAll_ugly_nfl');
+	Route::get('/fetchAll_misc_nfl', [AdminController::class, 'fetchAll_misc_nfl'])->name('fetchAll_misc_nfl');
+
+	Route::get('/fetchAll_yday_nfl', [AdminController::class, 'fetchAll_yday_nfl'])->name('fetchAll_yday_nfl');
+	Route::get('/fetchAll_bad_yday_nfl', [AdminController::class, 'fetchAll_bad_yday_nfl'])->name('fetchAll_bad_yday_nfl');
+	Route::get('/fetchAll_ugly_yday_nfl', [AdminController::class, 'fetchAll_ugly_yday_nfl'])->name('fetchAll_ugly_yday_nfl');
+	Route::get('/fetchAll_misc_yday_nfl', [AdminController::class, 'fetchAll_misc_yday_nfl'])->name('fetchAll_misc_yday_nfl');
+
+
+	Route::get('/fetchsettings_nfl', [AdminController::class, 'fetchSettings_nfl'])->name('fetchSettings_nfl');
+	Route::get('/fetchSettings_yday_nfl', [AdminController::class, 'fetchSettings_yday_nfl'])->name('fetchSettings_yday_nfl');
+
+	Route::post('/store_nfl', [AdminController::class, 'store_nfl'])->name('store_nfl');
+	Route::delete('/delete_nfl', [AdminController::class, 'delete_nfl'])->name('delete_nfl');
+	Route::get('/edit_nfl', [AdminController::class, 'edit_nfl'])->name('edit_nfl');
+	Route::post('/update_nfl', [AdminController::class, 'update_nfl'])->name('update_nfl');
+
+
+	Route::get('/editSettings_nfl', [AdminController::class, 'editSettings_nfl'])->name('editSettings_nfl');
+	Route::post('/updateSettings_nfl', [AdminController::class, 'updateSettings_nfl'])->name('updateSettings_nfl');
+	Route::delete('/setYesterday_nfl', [AdminController::class, 'setYesterday_nfl'])->name('setYesterday_nfl');
+	Route::delete('/setghost_nfl', [AdminController::class, 'setghost_nfl'])->name('setghost_nfl');
+
+
+	Route::get('/fetchAll_overs_nfl', [AdminController::class, 'fetchAll_overs_nfl'])->name('fetchAll_overs_nfl');
+	Route::get('/fetchAll_unders_nfl', [AdminController::class, 'fetchAll_unders_nfl'])->name('fetchAll_unders_nfl');
+
+	Route::get('/fetchAll_overs_yday_nfl', [AdminController::class, 'fetchAll_overs_yday_nfl'])->name('fetchAll_overs_yday_nfl');
+	Route::get('/fetchAll_unders_yday_nfl', [AdminController::class, 'fetchAll_unders_yday_nfl'])->name('fetchAll_unders_yday_nfl');
+
+	Route::get('/fetchsettings_sou_nfl', [AdminController::class, 'fetchsettings_sou_nfl'])->name('fetchsettings_sou_nfl');
+	Route::get('/fetchSettings_sou_yday_nfl', [AdminController::class, 'fetchSettings_sou_yday_nfl'])->name('fetchSettings_sou_yday_nfl');
+
+
+// CFB SETTINGS
+	Route::get('/fetchall_cfb', [AdminController::class, 'fetchAll_cfb'])->name('fetchAll_cfb');
+	Route::get('/fetchAll_bad_cfb', [AdminController::class, 'fetchAll_bad_cfb'])->name('fetchAll_bad_cfb');
+	Route::get('/fetchAll_ugly_cfb', [AdminController::class, 'fetchAll_ugly_cfb'])->name('fetchAll_ugly_cfb');
+	Route::get('/fetchAll_misc_cfb', [AdminController::class, 'fetchAll_misc_cfb'])->name('fetchAll_misc_cfb');
+
+	Route::get('/fetchAll_yday_cfb', [AdminController::class, 'fetchAll_yday_cfb'])->name('fetchAll_yday_cfb');
+	Route::get('/fetchAll_bad_yday_cfb', [AdminController::class, 'fetchAll_bad_yday_cfb'])->name('fetchAll_bad_yday_cfb');
+	Route::get('/fetchAll_ugly_yday_cfb', [AdminController::class, 'fetchAll_ugly_yday_cfb'])->name('fetchAll_ugly_yday_cfb');
+	Route::get('/fetchAll_misc_yday_cfb', [AdminController::class, 'fetchAll_misc_yday_cfb'])->name('fetchAll_misc_yday_cfb');
+
+
+	Route::get('/fetchSettings_cfb', [AdminController::class, 'fetchSettings_cfb'])->name('fetchSettings_cfb');
+	Route::get('/fetchSettings_yday_cfb', [AdminController::class, 'fetchSettings_yday_cfb'])->name('fetchSettings_yday_cfb');
+
+	Route::post('/store_cfb', [AdminController::class, 'store_cfb'])->name('store_cfb');
+	Route::delete('/delete_cfb', [AdminController::class, 'delete_cfb'])->name('delete_cfb');
+	Route::get('/edit_cfb', [AdminController::class, 'edit_cfb'])->name('edit_cfb');
+	Route::post('/update_cfb', [AdminController::class, 'update_cfb'])->name('update_cfb');
+
+	Route::get('/editSettings_cfb', [AdminController::class, 'editSettings_cfb'])->name('editSettings_cfb');
+	Route::post('/updateSettings_cfb', [AdminController::class, 'updateSettings_cfb'])->name('updateSettings_cfb');
+	Route::delete('/setYesterday_cfb', [AdminController::class, 'setYesterday_cfb'])->name('setYesterday_cfb');
+	Route::delete('/setghost_cfb', [AdminController::class, 'setghost_cfb'])->name('setghost_cfb');
+
+
+	Route::get('/fetchAll_overs_cfb', [AdminController::class, 'fetchAll_overs_cfb'])->name('fetchAll_overs_cfb');
+	Route::get('/fetchAll_unders_cfb', [AdminController::class, 'fetchAll_unders_cfb'])->name('fetchAll_unders_cfb');
+
+	Route::get('/fetchAll_overs_yday_cfb', [AdminController::class, 'fetchAll_overs_yday_cfb'])->name('fetchAll_overs_yday_cfb');
+	Route::get('/fetchAll_unders_yday_cfb', [AdminController::class, 'fetchAll_unders_yday_cfb'])->name('fetchAll_unders_yday_cfb');
+
+	Route::get('/fetchsettings_sou_cfb', [AdminController::class, 'fetchsettings_sou_cfb'])->name('fetchsettings_sou_cfb');
+	Route::get('/fetchSettings_sou_yday_cfb', [AdminController::class, 'fetchSettings_sou_yday_cfb'])->name('fetchSettings_sou_yday_cfb');
+
+
+
+
+	Route::get('/fetchAll_overs', [AdminController::class, 'fetchAll_overs'])->name('fetchAll_overs');
+	Route::get('/fetchAll_unders', [AdminController::class, 'fetchAll_unders'])->name('fetchAll_unders');
+
+	Route::get('/fetchAll_overs_yday', [AdminController::class, 'fetchAll_overs_yday'])->name('fetchAll_overs_yday');
+	Route::get('/fetchAll_unders_yday', [AdminController::class, 'fetchAll_unders_yday'])->name('fetchAll_unders_yday');
+
+	// MLB	ADMIN
+	Route::get('/fetchall_mlb', [MLBAdminController::class, 'fetchall_mlb'])->name('fetchall_mlb');
+	Route::get('/fetchall_mlb_bad', [MLBAdminController::class, 'fetchall_mlb_bad'])->name('fetchall_mlb_bad');
+	Route::get('/fetchall_mlb_ugly', [MLBAdminController::class, 'fetchall_mlb_ugly'])->name('fetchall_mlb_ugly');
+	Route::get('/fetchall_mlb_misc', [MLBAdminController::class, 'fetchall_mlb_misc'])->name('fetchall_mlb_misc');
+	Route::get('/fetchall_mlby', [MLBAdminController::class, 'fetchall_mlby'])->name('fetchall_mlby');
+	Route::get('/fetchall_mlby_bad', [MLBAdminController::class, 'fetchall_mlby_bad'])->name('fetchall_mlby_bad');
+	Route::get('/fetchall_mlby_ugly', [MLBAdminController::class, 'fetchall_mlby_ugly'])->name('fetchall_mlby_ugly');
+	Route::get('/fetchall_mlby_misc', [MLBAdminController::class, 'fetchall_mlby_misc'])->name('fetchall_mlby_misc');
+	Route::get('/fetchSettings_mlb', [MLBAdminController::class, 'fetchSettings_mlb'])->name('fetchSettings_mlb');
+	Route::get('/fetchsettings_mlb_yday', [MLBAdminController::class, 'fetchsettings_mlb_yday'])->name('fetchsettings_mlb_yday');
+	Route::get('/editSettings_mlb_today', [MLBAdminController::class, 'editSettings_mlb_today'])->name('editSettings_mlb_today');
+	Route::post('/updateSettings_today', [MLBAdminController::class, 'updateSettings_today'])->name('updateSettings_today');
+	Route::post('/updateSettings_yesterday', [MLBAdminController::class, 'updateSettings_yesterday'])->name('updateSettings_yesterday');
+	Route::delete('/setYesterday_mlb', [MLBAdminController::class, 'setYesterday_mlb'])->name('setYesterday_mlb');
+	Route::delete('/setghost_mlb', [MLBAdminController::class, 'setghost_mlb'])->name('setghost_mlb');
+
+	Route::post('/store_mlb', [MLBAdminController::class, 'store_mlb'])->name('store_mlb');
+	Route::get('/edit_mlb', [MLBAdminController::class, 'edit_mlb'])->name('edit_mlb');
+	Route::delete('/delete_mlb', [MLBAdminController::class, 'delete_mlb'])->name('delete_mlb');
+	Route::post('/update_mlb', [MLBAdminController::class, 'update_mlb'])->name('update_mlb');
+
+
+	Route::delete('/setYesterday', [AdminController::class, 'setYesterday'])->name('setYesterday');
+	Route::delete('/setghost', [AdminController::class, 'setghost'])->name('setghost');
+
+	Route::delete('/delete', [AdminController::class, 'delete'])->name('delete');
+	Route::get('/edit', [AdminController::class, 'edit'])->name('edit');
+	Route::post('/update', [AdminController::class, 'update'])->name('update');
+
+
+	Route::get('/fetchsettings', [AdminController::class, 'fetchSettings'])->name('fetchSettings');
+	Route::get('/fetchSettings_yday', [AdminController::class, 'fetchSettings_yday'])->name('fetchSettings_yday');
+	Route::get('/fetchsettings_sou', [AdminController::class, 'fetchsettings_sou'])->name('fetchsettings_sou');
+	Route::get('/fetchSettings_sou_yday', [AdminController::class, 'fetchSettings_sou_yday'])->name('fetchSettings_sou_yday');
+	Route::get('/editSettings', [AdminController::class, 'editSettings'])->name('editSettings');
+	Route::post('/updateSettings', [AdminController::class, 'updateSettings'])->name('updateSettings');
+
+
+		// all time
+		
+	Route::get('/nba_spotlight', [AllTimeController::class, 'nba_spotlight'])->name('nba_spotlight');
+	Route::post('/store_nba_spotlight', [AllTimeController::class, 'store_nba_spotlight'])->name('store_nba_spotlight');
+	Route::get('/editspotlight_nba', [AllTimeController::class, 'editspotlight_nba'])->name('editspotlight_nba');
+	Route::post('/updateSettings_nba', [AllTimeController::class, 'updateSettings_nba'])->name('updateSettings_nba');	
+	Route::get('/nba_tendencies', [AllTimeController::class, 'nba_tendencies'])->name('nba_tendencies');
+	
+	Route::get('/mlb_spotlight', [AllTimeController::class, 'mlb_spotlight'])->name('mlb_spotlight');
+	Route::post('/store_mlb_spotlight', [AllTimeController::class, 'store_mlb_spotlight'])->name('store_mlb_spotlight');
+	Route::get('/editspotlight_mlb', [AllTimeController::class, 'editspotlight_mlb'])->name('editspotlight_mlb');
+	Route::post('/updateSettings_mlb', [AllTimeController::class, 'updateSettings_mlb'])->name('updateSettings_mlb');	
+	Route::get('/mlb_tendencies', [AllTimeController::class, 'mlb_tendencies'])->name('mlb_tendencies');
+
+	// spotlight
+	
+	Route::get('/spotlight', [AllTimeController::class, 'spotlight'])->name('spotlight');
+	Route::post('/store_spotlight', [AllTimeController::class, 'store_spotlight'])->name('store_spotlight');
+	Route::get('/editspotlight', [AllTimeController::class, 'editspotlight'])->name('editspotlight');
+	Route::post('/updateSettings_spot', [AllTimeController::class, 'updateSettings_spot'])->name('updateSettings_spot');
+
+	// 2minutes	
+	Route::get('/twominutes', [AllTimeController::class, 'twominutes'])->name('twominutes');
+	Route::post('/store_twominutes', [AllTimeController::class, 'store_twominutes'])->name('store_twominutes');
+	Route::get('/edittwominutes', [AllTimeController::class, 'edittwominutes'])->name('edittwominutes');
+	Route::post('/updateSettings_twominutes', [AllTimeController::class, 'updateSettings_twominutes'])->name('updateSettings_twominutes');
+
+	// 4core
+	
+	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
+	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
+	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');
+	Route::post('/updateSettings_fourcore', [AllTimeController::class, 'updateSettings_fourcore'])->name('updateSettings_fourcore');
+
+	// sdxperts
+	
+	Route::get('/sdxperts_list', [AllTimeController::class, 'sdxperts_list'])->name('sdxperts_list');
+	Route::post('/store_sdxperts', [AllTimeController::class, 'store_sdxperts'])->name('store_sdxperts');
+	Route::get('/editsdxperts', [AllTimeController::class, 'editsdxperts'])->name('editsdxperts');
+	Route::post('/updateSettings_sdxperts', [AllTimeController::class, 'updateSettings_sdxperts'])->name('updateSettings_sdxperts');
+
+	
+});
+
 
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
+Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);

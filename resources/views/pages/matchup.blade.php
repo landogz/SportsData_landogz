@@ -345,6 +345,11 @@
 .center-box {
     width: 63% !important;
 }
+
+.YTD b{
+    font-size: 11px !important;
+    font-weight: 900;
+}
 </style>
 
 <div class="matchup-padding">
@@ -4486,8 +4491,40 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 </div> -->
                             <!-- </div> -->
 
+                            @php
+// Define an array of filters and their replacements
+$filters = [
+    'OFF FAVORITE' => 'Off FAV',
+    'OFF DOG' => 'Off DOG',
+    'OFF HOME' => 'Off HOME',
+    'OFF ROAD' => 'Off ROAD',
+    'HOME' => 'Home',
+    'AWAY' => 'Away',
+    'FAVORITE' => 'Fav',
+    'DOG' => 'Dog',
+];
+
+// Loop through each filter array and apply replacements
+foreach ([
+    &$filter3YTD['tAppliedFilter'], &$filter1YTD['tAppliedFilter'], 
+    &$filter2YTD2['tAppliedFilter'], &$filter3YTD2['tAppliedFilter'], 
+    &$filter4YTD['tAppliedFilter'], &$filter2YTD['tAppliedFilter'], 
+    &$filter1YTD2['tAppliedFilter'], &$filter4YTD2['tAppliedFilter']
+] as &$filter) {
+    $filter = Str::replace(['|', 'ROAD', '_'], ["\n", 'AWAY', ' '], $filter);
+
+    foreach ($filters as $search => $replace) {
+        $filter = Str::replace($search, $replace, $filter);
+    }
+}
+
+// Unset the reference variables to avoid potential issues
+unset($filter);
+
+                            @endphp
                             <!-- Filter 3,1 YTD  1 -->
                             <div class="d-flex justify-content-between align-items-start YTD">
+<<<<<<< HEAD
                             <span class="d-block">
                             @php
                             $tAppliedFilter = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '), $filter3YTD['tAppliedFilter']);
@@ -4503,6 +4540,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 ---3
                             </b>
                                       
+=======
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD['tAppliedFilter'])}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_03" @if ($containsVs) disabled @endif>
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_03"></label>
@@ -4512,6 +4553,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                    
                                 </div>
+<<<<<<< HEAD
                                 <span class="d-block">
                                 @php
                             $tAppliedFilter2 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter1YTD['tAppliedFilter']);
@@ -4527,6 +4569,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 ---1
                             </b>
                                       
+=======
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD['tAppliedFilter'])}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_01" @if ($containsVs2) disabled @endif>
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_01"></label>
@@ -4535,8 +4581,12 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
+<<<<<<< HEAD
                             <div id="YTD_{{$event_id}}" class="YTD">
                                 @if($containsVs == 0)
+=======
+                            <div id="ytd" class="" style="width: 28% !important;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3YTD['tATSTally']}} </span>
                                     <span id="ou_{{$event_id}}_3" class="d-block">{{$filter3YTD['tOUTally']}} </span>
                                 @else
@@ -4544,21 +4594,31 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     <span id="ou_{{$event_id}}_3" class="d-block">0-0</span>
                                 @endif
                                 </div>
+<<<<<<< HEAD
                                 <div id="SERIES_{{$event_id}}" class="series">
                                 @if($containsVs == 0)
                                     <span id="ats_{{$event_id}}_3s"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
+=======
+                                <div id="series" class="series" style="width: 28% !important;">
+                                    <span id="ats_{{$event_id}}_3"  class="d-block">{{$filter3SERIES['tATSTally']}} </span>
+
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <span id="ou_{{$event_id}}_3s" class="d-block">{{$filter3SERIES['tOUTally']}} </span>
                                 @else
                                     <span id="ats_{{$event_id}}_3s"  class="d-block">0-0</span>
                                     <span id="ou_{{$event_id}}_3s" class="d-block">0-0</span>
                                 @endif
                                 </div>
-                                <div class="">
+                                <div class="" style="text-align: center;">
                                     <span class="d-block"><strong>ATS</strong></span>
                                     <span class="d-block"><strong>OU</strong></span>
                                 </div>
+<<<<<<< HEAD
                                 <div id="YTD_{{$event_id}}_2">
                                 @if($containsVs2 == 0)
+=======
+                                <div class="" style="width: 28% !important;    text-align: right;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <span id="ats_{{$event_id}}_1" class="d-block">{{$filter1YTD['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_1"  class="d-block">{{$filter1YTD['tOUTally']}} </span>
                                 @else
@@ -4586,6 +4646,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">  
                         <div class="d-flex justify-content-between align-items-start">
+<<<<<<< HEAD
                             <span class="d-block">
                             @php
                             $tAppliedFilter3 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter2YTD2['tAppliedFilter']);
@@ -4601,6 +4662,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 ---2/2
                             </b>
                                     
+=======
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD2['tAppliedFilter'])}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_05" @if ($containsVs3) disabled @endif>
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot2}}_05"></label>
@@ -4610,6 +4675,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
+<<<<<<< HEAD
                                 <span class="d-block">
                                 @php
                             $tAppliedFilter4 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter3YTD2['tAppliedFilter']);
@@ -4625,6 +4691,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 ---3/2
                             </b>
                                         
+=======
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
+                                        <b style="padding-left: 7px;">{{str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter3YTD2['tAppliedFilter'])}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot2}}_07"@if ($containsVs4) disabled @endif >
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot2}}_07"></label>
@@ -4633,8 +4703,12 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
+<<<<<<< HEAD
                             <div id="YTD_{{$event_id}}_3">
                                     @if($containsVs3 == 0)
+=======
+                            <div class="" style="width: 28% !important;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <span id="ats_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tATSTally']}}</span>
                                     <span id="ou_{{$event_id}}_5" class="d-block">{{$filter2YTD2['tOUTally']}}</span>
                                     @else
@@ -4642,6 +4716,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     <span id="ou_{{$event_id}}_5" class="d-block">0-0</span> 
                                     @endif
                                 </div>
+<<<<<<< HEAD
                                 <div id="SERIES_{{$event_id}}_3" class="series">
                                     @if($containsVs3 == 0)
                                     <span id="ats_{{$event_id}}_5s" class="d-block">{{$filter2SERIES2['tATSTally']}}</span>
@@ -4657,6 +4732,13 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 </div>
                                 <div id="YTD_{{$event_id}}_4">
                                 @if($containsVs4 == 0)
+=======
+                                <div class="" style="text-align: center;">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="" style="width: 28% !important;    text-align: right;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                 <span id="ats_{{$event_id}}_7" class="d-block">{{$filter3YTD2['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_7"  class="d-block">{{$filter3YTD2['tOUTally']}}</span>
                                 @else
@@ -4684,6 +4766,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
+<<<<<<< HEAD
                             <span class="d-block">
                             @php
                             $tAppliedFilter5 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter4YTD['tAppliedFilter']);
@@ -4699,6 +4782,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 ---4
                             </b>
                                         <!-- <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD['tAppliedFilter']))}} --- 4</b> -->
+=======
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD['tAppliedFilter']))}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_04" @if ($containsVs5) disabled @endif>
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_04"></label>
@@ -4708,6 +4795,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 <img src="{{$result1->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                  
                                 </div>
+<<<<<<< HEAD
                                 <span class="d-block">
                                 @php
                                 $tAppliedFilter6 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter2YTD['tAppliedFilter']);
@@ -4723,6 +4811,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     ---2
                                 </b>
                                         
+=======
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter2YTD['tAppliedFilter']))}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_02" @if ($containsVs6) disabled @endif >
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_02"></label>
@@ -4731,8 +4823,12 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
+<<<<<<< HEAD
                             <div id="YTD_{{$event_id}}_5">
                                 @if($containsVs5 == 0) 
+=======
+                            <div class="" style="width: 28% !important;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                             <span id="ats_{{$event_id}}_4" class="d-block">{{$filter4YTD['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_4"  class="d-block">{{$filter4YTD['tOUTally']}}</span>
                             @else
@@ -4740,6 +4836,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             <span id="ou_{{$event_id}}_4"  class="d-block">0-0</span>
                             @endif
                                 </div>
+<<<<<<< HEAD
                                 <div id="SERIES_{{$event_id}}_5" class="series">
                                 @if($containsVs5 == 0) 
                             <span id="ats_{{$event_id}}_4s" class="d-block">{{$filter4SERIES['tATSTally']}}</span>
@@ -4755,6 +4852,13 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 </div>
                                 <div id="YTD_{{$event_id}}_6">
                                 @if ($containsVs6 == 0)
+=======
+                                <div class="" style="text-align: center;">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="" style="width: 28% !important;    text-align: right;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                 <span id="ats_{{$event_id}}_2" class="d-block">{{$filter2YTD['tATSTally']}}</span>
                                 <span id="ou_{{$event_id}}_2"  class="d-block">{{$filter2YTD['tOUTally']}}</span>
                                 @else
@@ -4782,6 +4886,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                     <div class="d-flex">
                         <div class="card card-rounded pt-2 px-2 pb-3 w-100">     
                             <div class="d-flex justify-content-between align-items-start">
+<<<<<<< HEAD
                             <span class="d-block">
                                  @php
                                 $tAppliedFilter7 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter1YTD2['tAppliedFilter']);
@@ -4797,6 +4902,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     ---1 /2
                                 </b>
                                         
+=======
+                            <span class="d-block" style="width: 28% !important;text-align: left;">
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter1YTD2['tAppliedFilter']))}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_06" @if ($containsVs7) disabled @endif >
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_06"></label>
@@ -4806,6 +4915,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 
                                     <img src="{{$result2->logo}}" width="30" height="30" alt="" class=" d-block mx-auto">
                                 </div>
+<<<<<<< HEAD
                                 <span class="d-block">
                                 @php
                                 $tAppliedFilter8 = str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY', ' '),  $filter4YTD2['tAppliedFilter']);
@@ -4821,6 +4931,10 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     ---4 /2
                                 </b>
                                        
+=======
+                                <span class="d-block" style="text-align: right;width: 28% !important;">
+                                        <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD2['tAppliedFilter']))}}</b>
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                                     <div class="custom-control custom-checkbox">
                                     <input type="checkbox" class="custom-control-input" id="{{$event_id}}{{$rot1}}_08" @if ($containsVs8) disabled @endif>
                                     <label class="custom-control-label" for="{{$event_id}}{{$rot1}}_08"></label>
@@ -4829,8 +4943,12 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             </div>
 
                             <div class="d-flex justify-content-between align-items-end">
+<<<<<<< HEAD
                             <div id="YTD_{{$event_id}}_7" >
                             @if($containsVs7 == 0)
+=======
+                            <div class="" style="width: 28% !important;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                             <span id="ats_{{$event_id}}_6" class="d-block">{{$filter1YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_6"  class="d-block">{{$filter1YTD2['tOUTally']}}</span>
                             @else
@@ -4838,6 +4956,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                             <span id="ou_{{$event_id}}_6"  class="d-block">0-0</span>
                             @endif
                                 </div>
+<<<<<<< HEAD
                                 <div id="SERIES_{{$event_id}}_7" class="series">
                             @if($containsVs7 == 0)
                             <span id="ats_{{$event_id}}_6s" class="d-block">{{$filter1SERIES2['tATSTally']}}</span>
@@ -4853,6 +4972,13 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 </div>
                                 <div id="YTD_{{$event_id}}_8">
                                 @if($containsVs8 == 0)
+=======
+                                <div class="" style="text-align: center;">
+                                    <span class="d-block"><strong>ATS</strong></span>
+                                    <span class="d-block"><strong>OU</strong></span>
+                                </div>
+                                <div class="" style="width: 28% !important;    text-align: right;">
+>>>>>>> eed5dece6f602c69897a776acde7d4161fba6d2b
                             <span id="ats_{{$event_id}}_8" class="d-block">{{$filter4YTD2['tATSTally']}}</span>
                             <span id="ou_{{$event_id}}_8"  class="d-block">{{$filter4YTD2['tOUTally']}}</span>
                             @else

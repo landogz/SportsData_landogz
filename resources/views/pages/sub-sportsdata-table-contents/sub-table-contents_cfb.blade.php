@@ -26,6 +26,196 @@ h4.interactive {
 .box-top-3{
     display: flex;
 }
+
+
+
+.col-heading h2{
+	font-family: "Times New Roman", Times, serif;
+}
+.container_score { 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100%;
+    max-height: 100%;
+    background: #001E5F;
+    border-radius: 12px;
+    border: 3px solid #FF4500;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    padding: 18px 50px;
+    gap: 30px;
+    box-shadow: 0px 0px 3px black;
+    height: 100%;
+}
+
+.container_score1 { 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100%;
+    max-height: 100%;
+    background: #001E5F;
+    border-radius: 12px;
+    border: 3px solid #FF4500;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    padding: 10px 50px;
+    /* gap: 30px; */
+    box-shadow: 0px 0px 3px black;
+    /* height: 100%; */
+    flex-direction: column;
+}
+.row_score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+}
+.col-heading h1 {
+  font-family: "Verdana";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 27px;
+  text-align: center;
+
+  color: white;
+}
+.col-display {
+    height: 100%;
+    background: white;
+    border-radius: 5px;
+    font-family: "Poppins", cursive;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 46px;
+    line-height: 38px;
+    text-align: center;
+    color: black;
+    border: 3px solid #FF6600;
+}
+
+@media only screen and (max-width: 600px) {
+	.section-title h2 {
+        font-size: 28px;
+        margin-top: -7px;
+        margin-top: 0px !important;
+        padding: 0px !important;
+    }
+
+	.win_loss{
+    	height: 477px !important;
+	}
+	
+.upcoming-match .single-match .part-team .match-details .buttons a {
+    display: inline-block;
+    width: 110px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 12px;
+    padding: 0;
+}
+
+	#mainCapperUrl{
+		margin-top: 34px !important;
+		margin-bottom: 34px !important;
+	}
+	#maincapper-image{
+	width: 90px !important;
+}
+
+.col-heading h1 {
+    font-size: 20px;
+    line-height: 31px;
+}
+.container_score{
+    padding: 20px 20px;
+    height: 116px;
+        gap: 13px;
+}
+.col-display{
+    font-size: 32px;
+    line-height: 40px;
+
+}
+#scoreHome,#scoreGuest{
+	/* width: 50px !important; */
+    padding: 7px 0px !important;
+    margin-top: 0px !important;
+    line-height: 40px !important;
+}
+.row_score{
+	    height: 100px !important;padding-bottom: 6px;
+}
+
+.upcoming-match .single-match .part-team .match-details .match-time span.date {
+    font-size: 19px;
+}
+
+.upcoming-match .single-match .part-team .match-details .match-time span.time {
+    font-size: 26px;
+}
+
+.upcoming-match .single-match .part-team {
+    padding: 0px 8px 8px !important;
+}
+
+.upcoming-match .single-match .part-team .single-team .logo {
+    width: 80px;
+}
+
+
+.upcoming-match .single-match .part-head {
+    padding: 11px 10px;
+}
+
+.upcoming-match .single-match .part-team .match-details .buttons a, .upcoming-match .single-match .to-begin-time {
+        display: block !important;
+        margin-bottom: 20px;
+    }
+
+	.section-title{
+	padding:20px 40px !important;
+}
+.container_score1{	
+    padding: 10px 10px;
+}
+.container_score1 h2{
+	margin-top:0px  !important;
+    margin-bottom: 0px !important;
+	padding:5px !important;
+	font-size: 17px;
+}
+.performance_height{
+	height: 50px !important;
+}
+.profit_text{
+	font-size:20px !important;
+}
+.col-md-2 {
+        width: 30%;
+    }
+	.col-md-10 {
+        width: 50%;
+        padding: 5px;
+    }
+	#timeevent{
+		font-size: 23px;
+	}
+	.title_top{
+		padding-bottom: 0px !important;
+	}
+
+}
+
 </style>
 <div class="sports-data-table-contents-wrapper">
 
@@ -170,7 +360,44 @@ h4.interactive {
             </div>
           </div>
 
-          <div class="border-line"></div>
+          <br>
+          <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;">
+
+          <div class="container_score1">
+				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
+					<div class="row_score performance_height" style="height: 50px;">
+						<div class="col col-heading">
+							<h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2023</h2>
+						</div>
+					</div>
+					<div class="row_score performance_height" style="height: 50px;">
+						<div class="col col-heading">
+							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+						</div>
+					</div>
+				</div>
+				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 15px;      ">
+					<div class="row_score" style="height: 139px;width: 30%;">
+						<div class="col col-heading">
+							<h1> Wins </h1>
+						</div>
+						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">0</div>
+					</div>
+					<div class="row_score" style="height: 139px;width: 30%;">
+						<div class="col col-heading">
+							<h1> Loss </h1>
+						</div>
+						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">0</div>
+					</div>
+					<div class="row_score" style="height: 139px;width: 40%;">
+						<div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">L'Year Profit<br>0</div>
+					</div>
+				</div>
+			</div>
+			
+         </div>
+
+
     </div>
     
     <div class="table-contents-wrapper">

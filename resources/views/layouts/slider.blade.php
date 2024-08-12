@@ -11,13 +11,13 @@
                                 <p>A Winning Experience Is The Result
                                     Of Effective Execution.  The Endeavor
                                     Starts With Exclusive SportsData.com
-                                    Insights … Every Edge Imaginable …!
+                                    Insights … Every Edge Imaginable!
                                 </p>
                                 <div class="banner-button">
                                     <ul>
                                         <li>
-                                            <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
-                                            <!-- <a href="javascript:void()" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a> -->
+                                            <!-- <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a> -->
+                                            <a href="javascript:void()" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
                                         </li>
                                         <li>
                                             <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>
@@ -28,7 +28,7 @@
                         </div>
                         <div class="col-xl-5 col-lg-4">
                             <div class="banner-img">
-                                <img src="{{ asset('img/newsletter-img.png') }}" alt="">
+                                <img src="{{ asset('img/MLBGroupOrange.png') }}" alt="">
                             </div>
                         </div>
                     </div>

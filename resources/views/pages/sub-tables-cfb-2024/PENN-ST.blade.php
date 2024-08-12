@@ -1,0 +1,572 @@
+<style>
+    .border-red-brown-outline-header { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #00325B;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-red-brown-outline-header h6 { 
+        font-size: 10px;
+        color: #00325B;
+        font-weight: 800;
+    }
+
+    .border-red-brown-outline-header small { 
+        /* font-size: 80% !important; */
+        color: #00325B;
+    }
+
+    .red-brown-table th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .red-brown-table table { 
+    margin: 20px auto;
+        border: 2px solid #000000;
+    }
+
+    .red-brown-table thead tr { 
+        background-color: transparent;
+        border-bottom: 1px solid #000;
+        color: #00325B;
+    }
+    .red-brown-table table tbody tr .first-column {
+        font-size:9px;
+        padding: 3px;
+        background-color: #00325B;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .red-brown-table table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .red-brown-table table tbody tr td {
+        font-size: 9px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-red-brown-solid-header { 
+        background-color: #00325B;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .red-brown-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-red-brown-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-red-brown-wrapper .outline-tendencies {
+        background-color: transparent;
+        border: 2px solid #00325B;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-red-brown-wrapper .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #00325B;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-red-brown-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+    .tendecies-red-brown-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-red-brown-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-red-brown-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-red-brown-solid-header-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-red-brown-solid-header-between div {
+        padding-inline: 5px;
+    } 
+
+   
+    .border-red-brown-solid-header-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-red-brown-solid-header-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
+</style>
+
+<!--red-brown TABLE OUTLINE COLOR-->
+<div class="red-brown-table">
+    <div class="border-red-brown-outline-header">
+        <div>
+            <h6>RUSH: 0</h6>
+            <h6>OYPR: 0</h6>
+            <h6>PASS: 0</h6>
+        </div>
+
+        <div>
+            <h6 class="team_name">PENN ST NITTANY LIONS</h6>
+            <small class="team_rank">BIG 10 • CFP RANK #10</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 0</h6>
+            <h6>DYPR: 0</h6>
+            <h6>PASS: 0</h6>
+        </div>
+    </div>
+
+    <table class="table_ou">
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
+                <th>ROLE</th>
+                <th colspan="2">OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+        <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td>&nbsp</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            <tr style="background-color: #00325B;color:white;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+       
+         
+          
+
+        </tbody>
+    </table>
+     <div class="tendencies-red-brown-wrapper"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">JAMES FRANKLIN ATS RESULTS 2020</h6>
+        </div>
+    </div>
+    <div class="tendecies-red-brown-wrapper-table-between">
+        <div class="col-sm-3" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Fav</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Dog</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>
+        </div> 
+        <div class="col-sm-3"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">vs Conf</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Vs NConf</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-6"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">23-7 Favs off Win</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">15-4 +500 vs Foe off Away</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">14-3 RF's</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">11-3 Off Win vs Foe w/ Rvg</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
+            </div> 
+        </div> 
+   </div>
+</div>
+
+<!--### red-brown TABLE SOLID COLOR-->
+<div class="red-brown-solid-table">
+    <div class="border-red-brown-solid-header">
+        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+    </div>
+
+    <div class="tendencies-red-brown-wrapper">
+        <div>
+            <img src="{{ asset('img/CFB_Helmets/pennstate.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>NITTANY LIONS Q4 TRENDS</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>14-7 vs Foe off BB Wins</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>11-3 Favorites</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>10-4 aft allow 17 < Pts</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>7-2 off Win vs SEC</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-red-brown-wrapper">
+        <div class="outline-tendencies w-100">
+            <h6>LIONS ATS RESULTS VS BIG10 FOES SINCE 2020</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-red-brown-wrapper-table-between">
+        <div class="tendecies-red-brown-wrapper-table-between-border">
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>H vRvg</h6>
+                <h6>0-0</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="tendecies-red-brown-wrapper-table-between-border">
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>AwRvg</h6>
+                <h6>0-0</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>Hm off Away</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>Aw off Home</h6>
+                <h6>0-0</h6>
+            </div>
+            <div class="tendecies-red-brown-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>0-0</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-red-brown-solid-header">
+        <h6>LIONS vs CFB PLAYOFF TEAMS 2014</h6>
+        
+
+        <div class="border-red-brown-solid-header-between mt-2">
+            <div class="border-red-brown-solid-header-between-white">
+            <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>H Favs</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>H Dogs</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>HvRvg</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="border-red-brown-solid-header-between-white">
+            <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>A Favs</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>A Dogs</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>AwRvg</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+            <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>Off Win</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>Off Loss</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>vs Conf</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-red-brown-solid-header-between-white-inside">
+                    <h6>Vs NConf</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
