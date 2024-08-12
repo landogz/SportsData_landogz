@@ -15,7 +15,7 @@
     width: 24px; /* Adjust as needed */
     height: 24px; /* Adjust as needed */
     display: inline-block;
-}
+} 
 </style>
 <div class="footer" id="contact">
     <div class="container">

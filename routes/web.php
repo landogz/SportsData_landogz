@@ -254,7 +254,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/updateSettings_twominutes', [AllTimeController::class, 'updateSettings_twominutes'])->name('updateSettings_twominutes');
 
 	// 4core
-	
+	 
 	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
 	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
 	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');

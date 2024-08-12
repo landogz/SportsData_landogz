@@ -391,7 +391,7 @@
 					</div>
 				</div>
 			</div>
-			
+			 
          </div>
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 

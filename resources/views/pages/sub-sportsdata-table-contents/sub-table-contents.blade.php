@@ -7,7 +7,7 @@
     padding: 1rem 1rem 1rem 1rem !important;
     margin: 0rem 1rem 1rem 1rem;
 }
-
+ 
 .box-lightblue-col-bottom{
     padding: 1rem 1rem 1rem 1rem !important ;
     margin: 0rem 1rem 1rem 1rem;

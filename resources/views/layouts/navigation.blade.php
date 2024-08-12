@@ -30,7 +30,7 @@ select::-ms-expand {
    display: flex;
    width: 12em;
    height: 3em;
-   line-height: 3;
+   line-height: 3; 
    background: #383838;
    overflow: hidden;
    border-radius: .25em;

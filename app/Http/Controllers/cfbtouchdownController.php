@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class cfbtouchdownController extends Controller
 {
     public function index(){
-
+ 
            
         $fourcore = DB::table('alltimes')
         ->where('alltimes.sport', '4core')

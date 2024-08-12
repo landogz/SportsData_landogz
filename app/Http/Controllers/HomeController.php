@@ -18,7 +18,7 @@ class HomeController extends Controller
     public function index(){
 
         $yesterday = Carbon::yesterday()->format('m/d');
-
+ 
    
         $winLossCounts = DB::table('alltimes')
         ->where('alltimes.sport', 'spotlight')
