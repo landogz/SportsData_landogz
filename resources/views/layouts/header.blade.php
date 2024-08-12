@@ -79,7 +79,7 @@
                     <div class="right-area">
                         <ul>
                             <li>
-                                <a class="link" href="{{url('login')}}">
+                                <a class="link" href="bet-slip.html">
                                     Login
                                 </a>
                             </li>
