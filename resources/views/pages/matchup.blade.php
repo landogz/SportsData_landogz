@@ -5383,7 +5383,7 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
 } else {
     con = lim2.value; // asign the number of roles without vs for [0] array
 }
-    alert(combi);
+    // alert(combi);
    if(con == 4)
    {
 
