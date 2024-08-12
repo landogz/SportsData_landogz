@@ -3,9 +3,88 @@
 @section('content')
 @include('layouts.slider')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<style type="text/css">
+	/* @font-face {
+  font-family: myFirstFont;
+  src: url(Cursed.ttf);
+} */
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen&display=swap");
+
+.col-heading h2{
+	font-family: "Times New Roman", Times, serif;
+}
+.container_score { 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100%;
+    max-height: 100%;
+    background: #001E5F;
+    border-radius: 12px;
+    border: 3px solid #FF4500;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    padding: 18px 50px;
+    gap: 30px;
+    box-shadow: 0px 0px 3px black;
+    height: 100%;
+}
+
+.container_score1 { 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    max-width: 100%;
+    max-height: 100%;
+    background: #001E5F;
+    border-radius: 12px;
+    border: 3px solid #FF4500;
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    padding: 25px 50px;
+    /* gap: 30px; */
+    box-shadow: 0px 0px 3px black;
+    /* height: 100%; */
+    flex-direction: column;
+}
+.row_score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+}
+.col-heading h1 {
+  font-family: "Verdana";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 35px;
+  line-height: 46px;
+  text-align: center;
+
+  color: white;
+}
+.col-display {
+    height: 100%;
+    background: white;
+    border-radius: 5px;
+    font-family: "Poppins", cursive;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 46px;
+    line-height: 38px;
+    text-align: center;
+    color: black;
+    border: 3px solid #FF6600;
+}
 
 
-<<<<<<< HEAD
 .upcoming-match .single-match .part-team .match-details .match-time {
     margin-bottom: 2px;
 }
@@ -312,7 +391,7 @@
 					</div>
 				</div>
 			</div>
-			 
+			
          </div>
          <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
 
@@ -351,24 +430,60 @@
          </div>
       </div>
    </div>
-=======
->>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
 	<!-- upcoming match begin -->
-	<div class="upcoming-match" id="spotlight">
+	<div class="upcoming-match" id="spotlight"  style="margin-top:100px;">
 	    <div class="container">
 	        <div class="row justify-content-center">
-	            <div class="col-sm-12 col-xl-6 col-lg-6 col-md-8">
-	                <div class="section-title">
-	                    <h2>SPORTSDATA SPOTLIGHT</h2>
-	                    <p>Today's Feature SDXperts Matchups</p>
-	                </div>
+	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
+	                <!-- <div class="section-title">
+	                    <h2>SPORTSDATA</h2>
+	                    <p>SDXperts Feature Team</p>
+	                </div> -->
+	                <div class="single-match box-shadow-none" id="main_display"  style="cursor: pointer;">
+		                <div class="part-head part-head-custom">
+							<div class="row align-items-center">
+								<div class="col-md-2 pr-0">
+									<div style="overflow: hidden;">
+										<img width="100" height="auto" class="" style="" src="{{ asset('img/logos/nba.png') }}" alt="" id="league_img">
+									</div>
+								</div>
+								<div class="col-md-10">
+										<h5 class="match-title mt-3 mt-md-0" id="short-desc"></h5>
+									</div>
+								</div>
+							
+						</div>
+					</div>
+	            </div>
+
+	            <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px ;">
+	                  <div class="container_score">
+	                  	<div class="col-heading row_score">					      
+					      <h1><span id="day"></span><br><span id="dateyes"></span></h1>
+					    </div>
+					    <div class="row_score" style="height: 139px;">
+					      <div class="col col-heading">
+					        <h1> Wins </h1>
+					      </div>
+					      <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">{{ $winCount }}</div>
+					    </div>
+					    <div class="row_score" style="height: 139px;">
+					      <div class="col col-heading">
+					        <h1> Loss </h1>
+					      </div>
+					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">{{ $lossCount }}</div>
+					    </div>
+					    <div class="col-heading row_score">					      
+					      <h1 ><a href="javascript:void();"  style="color:white !important;" >ALL<br>TIME</a></h1>
+					    </div>
+					  </div>
 	            </div>
 	        </div>
 			<div style="text-align:center;" id="featured_loading"></div>
 			<div class="row"  id="featured">
 	            <div class="col-12 col-sm-12 col-xl-6 col-lg-6">
 	                <div class="single-match box-shadow-none" id="main_display"  style="cursor: pointer;">
-						<div class="part-head part-head-custom">
+					<!-- 	<div class="part-head part-head-custom">
 						<div class="row align-items-center">
 							<div class="col-md-2 pr-0">
 								<div style="overflow: hidden;">
@@ -380,7 +495,7 @@
 								</div>
 							</div>
 							
-						</div>
+						</div> -->
 						<div class="part-team" id="left-side">
 	                        <div class="single-team">
 	                            <span class="team-name"  id="awaylocation"></span>
@@ -395,8 +510,8 @@
 	                                <span class="time" id="timeevent"></span>
 	                            </div>
 	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;">
-									<a href="#" class="title my-4" id="mainCapperUrl"></a>
+									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px !important;">
+									<a href="#" class="title" id="mainCapperUrl" style="margin-top: 45px;"></a>
 							   </div>
 	                            <div class="buttons">
 	                                <a href="#" class="buy-ticket bet-btn bet-btn-dark-light" style="background-color:rgb(255, 68, 0) !important" id="buyticket">buy ticket</a>
@@ -854,8 +969,6 @@
 							</div>
 						</div> -->
 					</div>
-
-					
 	            </div>
 				
 	        </div>
@@ -870,6 +983,7 @@
 	</div>
 	<!-- upcoming match end -->
 
+</div>
 
 		<!-- about begin -->
 	<div class="about">
@@ -998,12 +1112,35 @@
 
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 <script>
+
+document.addEventListener("DOMContentLoaded", function() {
+            const dateString = @json($dateString);
+            const winCount = @json($winCount);
+            const lossCount = @json($lossCount);
+            const formattedRecordDate = @json($formattedRecordDate);
+
+            document.getElementById('day').textContent = dateString;
+            document.getElementById('scoreHome').textContent = winCount;
+            document.getElementById('scoreGuest').textContent = lossCount;
+            document.getElementById('dateyes').textContent = formattedRecordDate;
+        });
+
+
+
     if (window.innerWidth <= 767) {
         var ballHeading = document.getElementById("ball-heading");
         ballHeading.innerHTML = ballHeading.innerHTML.replace("Ball", "Ball<br>");
     }
 	function isMobileDevice() {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+// Function to format a date to mm/dd
+function formatDateToMMDD(dateString) {
+    var date = new Date(dateString);
+    var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Months are 0-based
+    var day = date.getDate().toString().padStart(2, '0');
+    return month + '/' + day;
 }
 	$(document).ready(function(){
 		
@@ -1020,52 +1157,54 @@
 				var data = response[0];
 
 				var id = data.id;
-		    	$('#short-desc').html(data.short_desc);
-		    	$('#homelocation').text(data.homelocation);
-        		$('#homenickname').text(data.homenickname);
-		    	$('#awaylocation').text(data.awaylocation);
-        		$('#awaynickname').text(data.awaynickname);
-		    	$('#home1location').text(data.home1location);
-        		$('#home1nickname').text(data.home1nickname);
-		    	$('#away1location').text(data.away1location);
-        		$('#away1nickname').text(data.away1nickname);
-		    	$('#home2location').text(data.home2location);
-        		$('#home2nickname').text(data.home2nickname);
-		    	$('#away2location').text(data.away2location);
-        		$('#away2nickname').text(data.away2nickname);
-		    	$('#home3location').text(data.home3location);
-        		$('#home3nickname').text(data.home3nickname);
-		    	$('#away3location').text(data.away3location);
-        		$('#away3nickname').text(data.away3nickname);
-		    	$('#home4location').text(data.home4location);
-        		$('#home4nickname').text(data.home4nickname);
-		    	$('#away4location').text(data.away4location);
-        		$('#away4nickname').text(data.away4nickname);
-        		$('#sdx1_position').text(data.sdx1_position);
-        		$('#sdx2_position').text(data.sdx2_position);
-        		$('#sdx3_position').text(data.sdx3_position);
-        		$('#sdx4_position').text(data.sdx4_position);
-        		$('#sdx1streak').text(data.sdx1streak);
-        		$('#sdx2streak').text(data.sdx2streak);
-        		$('#sdx3streak').text(data.sdx3streak);
-        		$('#sdx4streak').text(data.sdx4streak);
-        		$('#paw').text('$' + data.paw);
-        		$('#prepaid').text('$' + data.prepaid);
-        		$('#yday').text(data.yday);
-        		$('#streak').text(data.streak);
-        		$('#mainCapperUrl').text(data.EcapersName);
-        		$('#sdx1FirstName').text(data.sdx1FirstName);
-        		$('#sdx1LastName').text(data.sdx1LastName);
-        		$('#sdx2FirstName').text(data.sdx2FirstName);
-        		$('#sdx2LastName').text(data.sdx2LastName);
-        		$('#sdx3FirstName').text(data.sdx3FirstName);
-        		$('#sdx3LastName').text(data.sdx3LastName);
-        		$('#sdx4FirstName').text(data.sdx4FirstName);
-        		$('#sdx4LastName').text(data.sdx4LastName);
-        		$('#sdx1paw').text('$' + data.sdx1paw);
-        		$('#sdx2paw').text('$' + data.sdx2paw);
-        		$('#sdx3paw').text('$' + data.sdx3paw);
-        		$('#sdx4paw').text('$' + data.sdx4paw);
+				var win = 0;
+				var loss = 0;
+		    	$('#short-desc').html(data.short_desc || '');
+				$('#homelocation').text(data.homelocation || '');
+				$('#homenickname').text(data.homenickname || '');
+				$('#awaylocation').text(data.awaylocation || '');
+				$('#awaynickname').text(data.awaynickname || '');
+				$('#home1location').text(data.home1location || '');
+				$('#home1nickname').text(data.home1nickname || '');
+				$('#away1location').text(data.away1location || '');
+				$('#away1nickname').text(data.away1nickname || '');
+				$('#home2location').text(data.home2location || '');
+				$('#home2nickname').text(data.home2nickname || '');
+				$('#away2location').text(data.away2location || '');
+				$('#away2nickname').text(data.away2nickname || '');
+				$('#home3location').text(data.home3location || '');
+				$('#home3nickname').text(data.home3nickname || '');
+				$('#away3location').text(data.away3location || '');
+				$('#away3nickname').text(data.away3nickname || '');
+				$('#home4location').text(data.home4location || '');
+				$('#home4nickname').text(data.home4nickname || '');
+				$('#away4location').text(data.away4location || '');
+				$('#away4nickname').text(data.away4nickname || '');
+				$('#sdx1_position').text(data.sdx1_position || '');
+				$('#sdx2_position').text(data.sdx2_position || '');
+				$('#sdx3_position').text(data.sdx3_position || '');
+				$('#sdx4_position').text(data.sdx4_position || '');
+				$('#sdx1streak').text(data.sdx1streak || '');
+				$('#sdx2streak').text(data.sdx2streak || '');
+				$('#sdx3streak').text(data.sdx3streak || '');
+				$('#sdx4streak').text(data.sdx4streak || '');
+				$('#paw').text('$' + (data.paw || ''));
+				$('#prepaid').text('$' + (data.prepaid || ''));
+				$('#yday').text(data.yday || '');
+				$('#streak').text(data.streak || '');
+				$('#mainCapperUrl').text(data.EcapersName || '');
+				$('#sdx1FirstName').text(data.sdx1FirstName || '');
+				$('#sdx1LastName').text(data.sdx1LastName || '');
+				$('#sdx2FirstName').text(data.sdx2FirstName || '');
+				$('#sdx2LastName').text(data.sdx2LastName || '');
+				$('#sdx3FirstName').text(data.sdx3FirstName || '');
+				$('#sdx3LastName').text(data.sdx3LastName || '');
+				$('#sdx4FirstName').text(data.sdx4FirstName || '');
+				$('#sdx4LastName').text(data.sdx4LastName || '');
+				$('#sdx1paw').text('$' + (data.sdx1paw || ''));
+				$('#sdx2paw').text('$' + (data.sdx2paw || ''));
+				$('#sdx3paw').text('$' + (data.sdx3paw || ''));
+				$('#sdx4paw').text('$' + (data.sdx4paw || ''));
 				$('#mainCapperUrl').attr('href', data.mainCapperUrl);
 				$('#buyticket').attr('href', data.mainCapperUrl);
 				$('#CapperUrl1').attr('href', data.CapperUrl1);
@@ -1123,7 +1262,20 @@
 			    $(".ydays").css("display", "none");
 			    $("#result").css("display", "block");
 			    
-			    var resultImage = data.result === 'win' ? 'money.png' : 'trash.png';
+			    var resultImage = '';
+			    if (data.result === 'win') {
+				    resultImage = 'money.png';
+				    win += 1;
+				} else if (data.result === 'loss') {
+				    resultImage = 'trash.png';
+				     loss += 1;
+				}else if (data.result === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -1140,7 +1292,20 @@
 			    $("#result1").css("display", "block");
 			    $("#result1_mobile").css("display", "block");
 			    
-			    var resultImage = data.result1 === 'win' ? 'money.png' : 'trash.png';
+			     var resultImage = '';
+			    if (data.result1 === 'win') {
+				    resultImage = 'money.png';
+				    win += 1;
+				} else if (data.result1 === 'loss') {
+				    resultImage = 'trash.png';
+				    loss += 1;
+				}else if (data.result1 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result1 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result1 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result1, #result1_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -1160,7 +1325,20 @@
 			    $("#result2").css("display", "block");
 			    $("#result2_mobile").css("display", "block");
 			    
-			    var resultImage = data.result2 === 'win' ? 'money.png' : 'trash.png';
+			      var resultImage = '';
+			    if (data.result2 === 'win') {
+				    resultImage = 'money.png';
+				    win += 1;
+				} else if (data.result2 === 'loss') {
+				    resultImage = 'trash.png';
+				    loss += 1;
+				}else if (data.result2 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result2 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result2 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result2, #result2_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -1179,8 +1357,22 @@
 			    $("#sdx3paw_mobile").css("display", "none");
 			    $("#result3").css("display", "block");
 			    $("#result3_mobile").css("display", "block");
-			    
-			    var resultImage = data.result3 === 'win' ? 'money.png' : 'trash.png';
+
+			      var resultImage = '';
+			    if (data.result3 === 'win') {
+				    resultImage = 'money.png';
+				    win += 1;
+				} else if (data.result3 === 'loss') {
+				    resultImage = 'trash.png';
+				    loss += 1;
+				}else if (data.result3 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result3 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result3 === 'push') {
+				    resultImage = 'push.png';
+				}
+
 
 			    $('#result3, #result3_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -1200,7 +1392,20 @@
 			    $("#result4").css("display", "block");
 			    $("#result4_mobile").css("display", "block");
 			    
-			    var resultImage = data.result4 === 'win' ? 'money.png' : 'trash.png';
+			      var resultImage = '';
+			    if (data.result4 === 'win') {
+				    resultImage = 'money.png';
+				    win += 1;
+				} else if (data.result4 === 'loss') {
+				    resultImage = 'trash.png';
+				    loss += 1;
+				}else if (data.result4 === 'rain') {
+				    resultImage = 'rain.png';
+				}else if (data.result4 === 'rain1') {
+				    resultImage = 'rain1.png';
+				}else if (data.result4 === 'push') {
+				    resultImage = 'push.png';
+				}
 
 			    $('#result4, #result4_mobile').attr('src', '/img/adds/' + resultImage).on('error', function() {
 			        console.error('Error loading maincapper image:', '/img/adds/' + resultImage);
@@ -1212,7 +1417,14 @@
 			    $("#result4_mobile").css("display", "none");
 			}
 
+				// Get today's and yesterday's dates
+				var today = new Date();
+				var yesterday = new Date();
+				yesterday.setDate(today.getDate() - 1);
 
+				// Format today's and yesterday's dates to mm/dd
+				var formattedToday = formatDateToMMDD(today);
+				var formattedYesterday = formatDateToMMDD(yesterday);
 
 
 
@@ -1300,17 +1512,17 @@
 
 				   if (!data.homelocation) {
                     // Get the image element with id=teamhome2
-                    var image = document.getElementById('teamhome1');
+                    var image = document.getElementById('teamhome');
                     // Set the width and height attributes to 100
                     image.width = 100;
-                    image.height = 100;
+                    image.height = 80;
                 }
                 if (!data.awaylocation) {
                     // Get the image element with id=teamhome2
-                    var image = document.getElementById('teamaway1');
+                    var image = document.getElementById('teamaway');
                     // Set the width and height attributes to 100
                     image.width = 100;
-                    image.height = 100;
+                    image.height = 80;
                 }
 
 				if (!data.home1location) {
@@ -1506,6 +1718,22 @@ window.addEventListener('load', function() {
             setTimeout(function() {
                 // Get a reference to the element you want to navigate to
                 var newSection = document.getElementById('spotlight');
+
+                // Use the scrollIntoView method to scroll to that element
+                newSection.scrollIntoView({ behavior: 'smooth' });
+            }, 500); // You may adjust the delay (in milliseconds) based on your needs
+        }
+    }
+	else if (currentURL.includes("#performancecenter")) {
+        // Get a reference to the element with id "spotlight"
+        var spotlightSection = document.getElementById('winloss');
+
+        // Check if the section exists
+        if (spotlightSection) {
+            // Use a setTimeout to ensure that the scroll to the new section happens after the initial scroll to the "spotlight" section
+            setTimeout(function() {
+                // Get a reference to the element you want to navigate to
+                var newSection = document.getElementById('winloss');
 
                 // Use the scrollIntoView method to scroll to that element
                 newSection.scrollIntoView({ behavior: 'smooth' });

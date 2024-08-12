@@ -16,7 +16,7 @@
 
     .column-span-every-division {
         margin: 5rem 0 1rem !important;
-    } 
+    }
 
     .every-division-column-middle {
         background-position: center;
@@ -219,7 +219,7 @@
                             <a href="{{url('home')}}">Home</a>
                         </li>
                         <li>
-                            NFLTouchDown
+                            NFLTouchDown <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown')}}">2024</a>
                         </li>
                     </ul>
                 </div>

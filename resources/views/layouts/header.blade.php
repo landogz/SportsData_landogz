@@ -20,7 +20,7 @@
   opacity: 0;
   visibility: hidden;
   z-index: 1000;
-} 
+}
 #button::after {
   content: "\f077";
   font-family: FontAwesome;
@@ -79,7 +79,7 @@
                     <div class="right-area">
                         <ul>
                             <li>
-                                <a class="link" href="bet-slip.html">
+                                <a class="link" href="{{url('login')}}">
                                     Login
                                 </a>
                             </li>

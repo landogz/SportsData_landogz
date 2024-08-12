@@ -184,17 +184,17 @@ if (key === 'game') {
     page_text06.css('width', '25%'); // Set the width to 25%
     page_container_04.css('width', '25%'); // Set the width to 25%
 } else if (key === '1stH') {
-    title_row_1.text('1stH');
+    title_row_1.text('1stHalf');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 } else if (key === 'mline') {
     title_row_1.text('Mline');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 
 }
 
@@ -203,14 +203,14 @@ else if (key === '1stP') {
     title_row_1.text('1stP');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 }else if (key === 'PLine') {
     title_row_1.text('PLine');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 }
 
 
@@ -218,14 +218,14 @@ else if (key === '1st5') {
     title_row_1.text('1st5');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 }else if (key === 'RLine') {
     title_row_1.text('RLine');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
-    page_text06.css('width', '50%'); // Set the width to 50%
-    page_container_04.css('width', '50%'); // Set the width to 50%
+    page_text06.css('width', '20%'); // Set the width to 50%
+    page_container_04.css('width', '18%'); // Set the width to 50%
 }
 
  else if (key === 'scores') {
