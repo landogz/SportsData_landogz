@@ -4500,7 +4500,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 @else
                                     {{ $tAppliedFilter }}
                                 @endif
-                                ---3
+                                <!-- ---3 -->
                             </b>
                                       
                                     <div class="custom-control custom-checkbox">
@@ -4524,7 +4524,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 @else
                                     {{ $tAppliedFilter2 }}
                                 @endif
-                                ---1
+                                <!-- ---1 -->
                             </b>
                                       
                                     <div class="custom-control custom-checkbox">
@@ -4598,7 +4598,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 @else
                                     {{ $tAppliedFilter3 }}
                                 @endif
-                                ---2/2
+                                <!-- ---2/2 -->
                             </b>
                                     
                                     <div class="custom-control custom-checkbox">
@@ -4622,7 +4622,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 @else
                                     {{ $tAppliedFilter4 }}
                                 @endif
-                                ---3/2
+                                <!-- ---3/2 -->
                             </b>
                                         
                                     <div class="custom-control custom-checkbox">
@@ -4696,7 +4696,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                 @else
                                     {{ $tAppliedFilter5 }}
                                 @endif
-                                ---4
+                                <!-- ---4 -->
                             </b>
                                         <!-- <b style="padding-left: 7px;">{{ (str_replace(array('|', 'ROAD', '_'), array("\n", 'AWAY',' '), $filter4YTD['tAppliedFilter']))}} --- 4</b> -->
                                     <div class="custom-control custom-checkbox">
@@ -4720,7 +4720,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     @else
                                         {{ $tAppliedFilter6 }}
                                     @endif
-                                    ---2
+                                    <!-- ---2 -->
                                 </b>
                                         
                                     <div class="custom-control custom-checkbox">
@@ -4794,7 +4794,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     @else
                                         {{ $tAppliedFilter7 }}
                                     @endif
-                                    ---1 /2
+                                    <!-- ---1 /2 -->
                                 </b>
                                         
                                     <div class="custom-control custom-checkbox">
@@ -4818,7 +4818,7 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                                     @else
                                         {{ $tAppliedFilter8 }}
                                     @endif
-                                    ---4 /2
+                                    <!-- ---4 /2 -->
                                 </b>
                                        
                                     <div class="custom-control custom-checkbox">
