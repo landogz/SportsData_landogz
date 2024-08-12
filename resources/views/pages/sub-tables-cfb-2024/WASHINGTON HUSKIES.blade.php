@@ -417,7 +417,7 @@
 <!--### light-blue-orange-blue-green TABLE SOLID COLOR-->
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
-        <h6 class="fourteen-px">HUSKIES Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">HUSKIES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 
@@ -454,7 +454,7 @@
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>HUSKIES ATS RESULTS VS PAC12 FOES SINCE 2020</h6>
+            <h6>HUSKIES ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
         </div>
     </div>
 

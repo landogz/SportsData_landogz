@@ -413,7 +413,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0 </h6>
     </div>
 
@@ -450,7 +450,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CARDINALS ATS RESULTS VS ACC FOES SINCE 2020</h6>
+            <h6>CARDINALS ATS RESULTS VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 

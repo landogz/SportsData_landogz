@@ -340,7 +340,7 @@
     </table>
     <div class="tendencies-dark-light-green-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">KIBRY SMART ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">KIBRY SMART ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -406,7 +406,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 
@@ -443,7 +443,7 @@
 
     <div class="tendencies-dark-light-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BULLDOGS ATS RESULTS VS SEC FOES SINCE 2020</h6>
+            <h6>BULLDOGS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

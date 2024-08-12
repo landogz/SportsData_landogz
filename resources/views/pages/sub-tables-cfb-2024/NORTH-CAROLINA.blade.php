@@ -333,7 +333,7 @@
     </table>
     <div class="tendencies-green-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">MACK BROWN TAR HEELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">MACK BROWN TAR HEELS ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
@@ -398,7 +398,7 @@
 <!--### green-yellow TABLE SOLID COLOR-->
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
-        <h6 class="fourteen-px">TAR HEELS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">TAR HEELS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-4 • FAVS: 6-7 • DOGS: 0-1</h6>
     </div>
 
@@ -435,7 +435,7 @@
 
     <div class="tendencies-green-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TAR HEELS ATS RESULTS VS BIG10 FOES SINCE 2020</h6>
+            <h6>TAR HEELS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 

@@ -342,7 +342,7 @@
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies-lsu w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BRIAN KELLY ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">BRIAN KELLY ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -407,7 +407,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0 </h6>
     </div>
 
@@ -444,7 +444,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies-lsu w-100">
-            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2020</h6>
+            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

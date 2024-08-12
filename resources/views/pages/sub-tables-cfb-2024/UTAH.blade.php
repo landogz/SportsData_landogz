@@ -334,7 +334,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -399,7 +399,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 7-4 • DOGS: 4-0</h6>
     </div>
 
@@ -436,7 +436,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BILLS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>BILLS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -500,7 +500,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header">
-        <h6>BILLS DIVISION DATA SINCE 2020</h6>
+        <h6>BILLS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-red-light-blue-solid-header-between mt-2">

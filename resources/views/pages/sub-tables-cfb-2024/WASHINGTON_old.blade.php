@@ -327,7 +327,7 @@
     </table>
     <div class="tendencies-light-green-dark-blue-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">LANE KIFFIN REBELS ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-green-dark-blue-wrapper-table-between">
@@ -393,7 +393,7 @@
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
-        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-4 • FAVS: 4-5 • DOGS: 5-3</h6>
     </div>
 
@@ -430,7 +430,7 @@
 
     <div class="tendencies-light-green-dark-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SEAHAWKS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>SEAHAWKS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -494,7 +494,7 @@
     </div>
 
     <div class="border-light-green-dark-blue-solid-header" style="background-color:#37246A;">
-        <h6>SEAHAWKS DIVISION DATA SINCE 2020</h6>
+        <h6>SEAHAWKS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-green-dark-blue-solid-header-between mt-2">

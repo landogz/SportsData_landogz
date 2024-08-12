@@ -333,7 +333,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-7 • FAVS: 4-8 • DOGS: 4-3</h6>
     </div>
 
@@ -370,7 +370,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>49ERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>49ERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -434,7 +434,7 @@
     </div>
 
     <div class="border-dark-red-light-brown-solid-header">
-        <h6>49ERS DIVISION DATA SINCE 2020</h6>
+        <h6>49ERS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-dark-red-light-brown-solid-header-between mt-2">

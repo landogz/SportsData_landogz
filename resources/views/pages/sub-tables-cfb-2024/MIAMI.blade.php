@@ -333,7 +333,7 @@
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">MARIO CRISTOBAL HURRICANES ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">MARIO CRISTOBAL HURRICANES ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -398,7 +398,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-4 • FAVS: 5-5 • DOGS: 2-2</h6>
     </div>
 
@@ -435,7 +435,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>HURRICANES ATS RESULTS VS BIG10 FOES SINCE 2020</h6>
+            <h6>HURRICANES ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 

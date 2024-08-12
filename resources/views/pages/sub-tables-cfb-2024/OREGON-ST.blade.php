@@ -344,7 +344,7 @@
 
     <div class="tendencies-light-gold-red-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">JONATHAN SMITH ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">JONATHAN SMITH ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-gold-red-wrapper-table-between">
@@ -409,7 +409,7 @@
 <!--### light-gold-red TABLE SOLID COLOR-->
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
-        <h6 class="fourteen-px">BEAVERS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">BEAVERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 
@@ -446,7 +446,7 @@
 
     <div class="tendencies-light-gold-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BEAVERS ATS RESULTS VS PAC12 FOES SINCE 2020</h6>
+            <h6>BEAVERS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
         </div>
     </div>
 
