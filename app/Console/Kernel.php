@@ -14,7 +14,6 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         Commands\StoreOddsDetails::class,
-        Commands\ClearOldRecords::class,
     ];
     
     /**
@@ -26,11 +25,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        // $schedule->command('oddsscores:store')->everyFiveMinutes()->runInBackground();
-        // $schedule->command('clear:old_records')->daily();
         $schedule->command('oddsscores:store')->everyFiveMinutes()->runInBackground();
-         $schedule->command('clear:old_records')->everyFiveMinutes()->runInBackground();
-        
     }
 
     /**

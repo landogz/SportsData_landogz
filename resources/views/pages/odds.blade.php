@@ -16,12 +16,11 @@
   .single-sport-box{
    width: 490px !important;
   }
-<<<<<<< HEAD
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
         margin-left: 14px !important;
     font-size: 14px;
     font-weight: 600;
-} 
+}
 }
 @media only screen and (max-width: 345px) {
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
@@ -29,8 +28,6 @@
     font-size: 13px;
     font-weight: 600;
 }
-=======
->>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
 }
 /* 
 #odds-details {

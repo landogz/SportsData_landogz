@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Https\Controller\nfltouchdownController;
 use App\Http\Controllers\ProxyController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MLBAdminController;
+use App\Http\Controllers\AllTimeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +20,7 @@ use App\Http\Controllers\ProxyController;
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
+Route::get('/qualifications','HomeController@quality')->name('quality');
 
 Route::get('/odds', 'OddsController@index');
 Route::get('/finalscore', 'OddsController@index_finals');
@@ -34,7 +38,6 @@ Route::get('/standings', 'standingsController@index');
 
 Route::get('/matchup', 'MatchupController@index');
 
-<<<<<<< HEAD
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2024');
 
@@ -251,7 +254,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/updateSettings_twominutes', [AllTimeController::class, 'updateSettings_twominutes'])->name('updateSettings_twominutes');
 
 	// 4core
-	 
+	
 	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
 	Route::post('/store_fourcore', [AllTimeController::class, 'store_fourcore'])->name('store_fourcore');
 	Route::get('/editfourcore', [AllTimeController::class, 'editfourcore'])->name('editfourcore');
@@ -267,12 +270,10 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	
 });
 
-=======
-Route::get('/nfltouchdown', 'nfltouchdownController@indexTwo');
->>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
 
 
 Route::get('/cfbplayoffs', 'cfbtouchdownController@index');
+Route::get('/cfbplayoffs2023', 'cfbtouchdownController@index2023');
 
 Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);
