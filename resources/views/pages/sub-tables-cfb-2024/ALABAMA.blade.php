@@ -331,7 +331,7 @@ padding: 0px 5px !important;
     </table>
     <div class="tendencies-blue-wrapper" style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">NICK SABAN ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">NICK SABAN ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -396,7 +396,7 @@ padding: 0px 5px !important;
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES  1-4 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
         
     </div>
@@ -434,7 +434,7 @@ padding: 0px 5px !important;
 
     <div class="tendencies-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2020</h6>
+            <h6>ROLL TIDE ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

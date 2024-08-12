@@ -331,7 +331,7 @@
     </table>
     <div class="tendencies-sky-blue-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">LANE KIFFIN ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;">LANE KIFFIN ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -396,7 +396,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">REBELS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 1-4 • DOGS: 5-0</h6>
     </div>
 
@@ -433,7 +433,7 @@
 
     <div class="tendencies-sky-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>REBELS ATS RESULTS VS SEC FOES SINCE 2020</h6>
+            <h6>REBELS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

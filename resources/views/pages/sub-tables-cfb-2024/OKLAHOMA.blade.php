@@ -400,7 +400,7 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-3 • FAVS: 9-6 • DOGS: 0-0</h6>
     </div>
 
@@ -437,7 +437,7 @@
 
     <div class="tendencies-sky-blue-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SOONERS ATS RESULTS VS BIG12 FOES SINCE 2020</h6>
+            <h6>SOONERS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
         </div>
     </div>
 

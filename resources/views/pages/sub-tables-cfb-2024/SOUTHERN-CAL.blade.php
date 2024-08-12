@@ -334,7 +334,7 @@
     </table>
     <div class="tendencies-light-blue-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;color:#A30C33">LANE KIFFIN REBELS ATS RESULTS 2020</h6>
+            <h6 style="text-align:center;color:#A30C33">LANE KIFFIN REBELS ATS RESULTS 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-blue-yellow-wrapper-table-between">
@@ -399,7 +399,7 @@
 <!--### light-blue-yellow TABLE SOLID COLOR-->
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
-        <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES  1-4 • 2020</h6>
+        <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-3 • FAVS: 8-8 • DOGS: 1-1</h6>
     </div>
 
@@ -436,7 +436,7 @@
 
     <div class="tendencies-light-blue-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LA RAMS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>LA RAMS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -500,7 +500,7 @@
     </div>
 
     <div class="border-light-blue-yellow-solid-header">
-        <h6>LA RAMS DIVISION DATA SINCE 2020</h6>
+        <h6>LA RAMS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-blue-yellow-solid-header-between mt-2">
