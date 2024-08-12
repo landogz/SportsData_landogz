@@ -90,6 +90,7 @@ class StoreOddsDetails extends Command
                             'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
                         )
                     );
+                    // dd($headers);
         $get_current_lines = $this->requestResponse->get_request($get_token_details->host.env('GET_CURRENT_LINES').'/'.$sport, $headers);
         if(gettype($get_current_lines) === "boolean"):
             return json_encode(array());
@@ -185,51 +186,50 @@ class StoreOddsDetails extends Command
     */
     public function storeOddsDetails($odds = array())
     {
-
-        Odds::truncate();
-        $odds_details = array();
-        if(count($odds) > 0):
+        if (count($odds) > 0) {
             // Loop for each Odds data
-            foreach($odds as $odd):
-                $data = array();
-                if(isset($odd->sports) && count($odd->sports) > 0):
-
+            foreach ($odds as $odd) {
+                if (isset($odd->sports) && count($odd->sports) > 0) {
+    
                     // Loop for each sport data
-                    foreach($odd->sports as $sport):
-                        $data['sport_id'] = $sport->sport_id ?? null;
-                        $data['sport_name'] = $sport->sport_name ?? null;
-                        if(isset($sport->leagues) && count($sport->leagues) > 0):
-
+                    foreach ($odd->sports as $sport) {
+                        if (isset($sport->leagues) && count($sport->leagues) > 0) {
+    
                             // Loop for each League data
-                            foreach($sport->leagues as $league):
-                                $data['league_id'] = $league->league_id ?? null;
-                                $data['league_name'] = $league->league_name ?? null;
-                                if(isset($league->groups) && count($league->groups) > 0):
-
+                            foreach ($sport->leagues as $league) {
+                                if (isset($league->groups) && count($league->groups) > 0) {
+    
                                     // Loop for each league group data
-                                    foreach($league->groups as $group):
-                                        if(isset($group->events) && count($group->events) > 0):
-
+                                    foreach ($league->groups as $group) {
+                                        if (isset($group->events) && count($group->events) > 0) {
+    
                                             // Loop for each event
-                                            foreach($group->events as $event):
-                                                $data['event_date'] = $event->event_date ?? null;
-                                                $data['event_id'] = $event->event_id ?? null;
-                                                if(isset($event->event_participant) && count($event->event_participant) > 0):
-
-                                                    // Loop for each participants
-                                                    foreach($event->event_participant as $participant):
-                                                        if(count($participant) > 0):
+                                            foreach ($group->events as $event) {
+                                                if (isset($event->event_participant) && count($event->event_participant) > 0) {
+    
+                                                    // Loop for each participant
+                                                    foreach ($event->event_participant as $participant) {
+                                                        if (count($participant) > 0) {
+    
                                                             // Loop team participant to get each team data
-                                                            foreach($participant as $participant_team):
+                                                            foreach ($participant as $participant_team) {
+                                                                $data = [];
+                                                                $data['sport_id'] = $sport->sport_id ?? null;
+                                                                $data['sport_name'] = $sport->sport_name ?? null;
+                                                                $data['league_id'] = $league->league_id ?? null;
+                                                                $data['league_name'] = $league->league_name ?? null;
+                                                                $data['event_date'] = $event->event_date ?? null;
+                                                                $data['event_id'] = $event->event_id ?? null;
                                                                 $data['rot_team'] = $participant_team->event_value->rot_team ?? null;
-                                                                switch ((int)$league->league_id):
+    
+                                                                switch ((int) $league->league_id) {
                                                                     case 5:
                                                                     case 7:
-                                                                        $data['game'] = ((int)$participant_team->event_value->game > 0) ? substr($participant_team->event_value->ov_un, 1) : $participant_team->event_value->money_line;
+                                                                        $data['game'] = ((int) $participant_team->event_value->game > 0) ? substr($participant_team->event_value->ov_un, 1) : $participant_team->event_value->money_line;
                                                                         break;
-
+    
                                                                     case 11:
-                                                                        $data['game'] = ((int)$participant_team->event_value->strokes > 0) ? substr(explode(" ", $participant_team->event_value->draw)[0], 1) : $participant_team->event_value->strokes;
+                                                                        $data['game'] = ((int) $participant_team->event_value->strokes > 0) ? substr(explode(" ", $participant_team->event_value->draw)[0], 1) : $participant_team->event_value->strokes;
                                                                         break;
                                                                     case 115:
                                                                         $data['game'] = $participant_team->event_value->matchup ?? null;
@@ -237,11 +237,12 @@ class StoreOddsDetails extends Command
                                                                     case 105:
                                                                         $data['game'] = $participant_team->event_value->to_win ?? null;
                                                                         break;
-                                                                    
+    
                                                                     default:
                                                                         $data['game'] = $participant_team->event_value->game ?? null;
                                                                         break;
-                                                                endswitch;
+                                                                }
+    
                                                                 $data['game_price'] = $participant_team->event_value->game_price ?? null;
                                                                 $data['game_head'] = $participant_team->event_value->game_head ?? null;
                                                                 $data['ov_un'] = $participant_team->event_value->ov_un ?? null;
@@ -281,81 +282,74 @@ class StoreOddsDetails extends Command
                                                                 $data['sportsbook'] = $participant_team->event_value->sportsbook ?? null;
                                                                 $data['no_line'] = $participant_team->event_value->no_line ?? null;
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
-                                                                array_push($odds_details, $data);
-                                                                if(count($odds_details) == 1000):
-                                                                    Odds::insert($odds_details);
-                                                                    $odds_details = array();
-                                                                endif;
-                                                            endforeach;
-                                                        endif;
-                                                    endforeach;
-                                                endif;
-                                            endforeach;
-                                        endif;
-                                    endforeach;
-                                endif;
-                            endforeach;
-                        endif;
-                    endforeach;
-                endif;
-            endforeach;
-        endif;
-
-        if(count($odds_details) > 0):
-            Odds::insert($odds_details);
-        endif;
+    
+                                                                // Define the criteria for update or create
+                                                                $criteria = [
+                                                                    'rot' => $data['rot'],
+                                                                    'team_id' => $data['team_id']
+                                                                ];
+    
+                                                                try {
+                                                                    Odds::updateOrCreate($criteria, $data);
+                                                                    echo "Record updated or created successfully!";
+                                                                } catch (Exception $e) {
+                                                                    echo "Operation failed: " . $e->getMessage();
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
+    
 
-    /**
-     * Function Store Odds Details
-     * @param $odds array 
-     *
-    */
+
     public function storeOpenOddsDetails($odds = array())
     {
-
-        OpenOdds::truncate();
-        $odds_details = array();
-        if(count($odds) > 0):
+        if (count($odds) > 0) {
             // Loop for each Odds data
-            foreach($odds as $odd):
-                $data = array();
-                if(isset($odd->sports) && count($odd->sports) > 0):
-
+            foreach ($odds as $odd) {
+                if (isset($odd->sports) && count($odd->sports) > 0) {
                     // Loop for each sport data
-                    foreach($odd->sports as $sport):
-                        $data['sport_id'] = $sport->sport_id ?? null;
-                        $data['sport_name'] = $sport->sport_name ?? null;
-                        if(isset($sport->leagues) && count($sport->leagues) > 0):
-
+                    foreach ($odd->sports as $sport) {
+                        if (isset($sport->leagues) && count($sport->leagues) > 0) {
                             // Loop for each League data
-                            foreach($sport->leagues as $league):
-                                $data['league_id'] = $league->league_id ?? null;
-                                $data['league_name'] = $league->league_name ?? null;
-                                if(isset($league->groups) && count($league->groups) > 0):
-
+                            foreach ($sport->leagues as $league) {
+                                if (isset($league->groups) && count($league->groups) > 0) {
                                     // Loop for each league group data
-                                    foreach($league->groups as $group):
-                                        if(isset($group->events) && count($group->events) > 0):
-
+                                    foreach ($league->groups as $group) {
+                                        if (isset($group->events) && count($group->events) > 0) {
                                             // Loop for each event
-                                            foreach($group->events as $event):
-                                                $data['event_date'] = $event->event_date ?? null;
-                                                $data['event_id'] = $event->event_id ?? null;
-                                                if(isset($event->event_participant) && count($event->event_participant) > 0):
-
-                                                    // Loop for each participants
-                                                    foreach($event->event_participant as $participant):
-                                                        if(count($participant) > 0):
+                                            foreach ($group->events as $event) {
+                                                if (isset($event->event_participant) && count($event->event_participant) > 0) {
+                                                    // Loop for each participant
+                                                    foreach ($event->event_participant as $participant) {
+                                                        if (count($participant) > 0) {
                                                             // Loop team participant to get each team data
-                                                            foreach($participant as $participant_team):
+                                                            foreach ($participant as $participant_team) {
+                                                                $data = [];
+                                                                $data['sport_id'] = $sport->sport_id ?? null;
+                                                                $data['sport_name'] = $sport->sport_name ?? null;
+                                                                $data['league_id'] = $league->league_id ?? null;
+                                                                $data['league_name'] = $league->league_name ?? null;
+                                                                $data['event_date'] = $event->event_date ?? null;
+                                                                $data['event_id'] = $event->event_id ?? null;
                                                                 $data['rot_team'] = $participant_team->event_value->rot_team ?? null;
-                                                                switch ((int)$league->league_id):
+    
+                                                                switch ((int)$league->league_id) {
                                                                     case 5:
                                                                     case 7:
                                                                         $data['game'] = ((int)$participant_team->event_value->game > 0) ? substr($participant_team->event_value->ov_un, 1) : $participant_team->event_value->money_line;
                                                                         break;
-
                                                                     case 11:
                                                                         $data['game'] = ((int)$participant_team->event_value->strokes > 0) ? substr(explode(" ", $participant_team->event_value->draw)[0], 1) : $participant_team->event_value->strokes;
                                                                         break;
@@ -363,11 +357,11 @@ class StoreOddsDetails extends Command
                                                                     case 105:
                                                                         $data['game'] = $participant_team->event_value->to_win ?? null;
                                                                         break;
-                                                                    
                                                                     default:
                                                                         $data['game'] = $participant_team->event_value->game ?? null;
                                                                         break;
-                                                                endswitch;
+                                                                }
+    
                                                                 $data['game_price'] = $participant_team->event_value->game_price ?? null;
                                                                 $data['game_head'] = $participant_team->event_value->game_head ?? null;
                                                                 $data['ov_un'] = $participant_team->event_value->ov_un ?? null;
@@ -407,30 +401,35 @@ class StoreOddsDetails extends Command
                                                                 $data['sportsbook'] = $participant_team->event_value->sportsbook ?? null;
                                                                 $data['no_line'] = $participant_team->event_value->no_line ?? null;
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
-                                                                array_push($odds_details, $data);
-                                                                if(count($odds_details) == 1000):
-                                                                    OpenOdds::insert($odds_details);
-                                                                    $odds_details = array();
-                                                                endif;
-                                                            endforeach;
-                                                        endif;
-                                                    endforeach;
-                                                endif;
-                                            endforeach;
-                                        endif;
-                                    endforeach;
-                                endif;
-                            endforeach;
-                        endif;
-                    endforeach;
-                endif;
-            endforeach;
-        endif;
-
-        if(count($odds_details) > 0):
-            OpenOdds::insert($odds_details);
-        endif;
+    
+                                                                // Define the criteria for update or create
+                                                                $criteria = [
+                                                                    'rot' => $data['rot'],
+                                                                    'team_id' => $data['team_id']
+                                                                ];
+    
+                                                                try {
+                                                                    OpenOdds::updateOrCreate($criteria, $data);
+                                                                    echo "Record updated or created successfully!";
+                                                                } catch (Exception $e) {
+                                                                    echo "Operation failed: " . $e->getMessage();
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
+    
 
     /**
      * Function Store Scores Details
@@ -438,45 +437,39 @@ class StoreOddsDetails extends Command
      *
     */
     public function storeScoresDetails($scores = array())
-    {
-        Scores::truncate();
-        $scores_details = array();
-        if(count($scores) > 0):
-            // Loop for each scores data
-            // foreach($scores as $score):
-            //     if(count($score) > 0):
+{
+    if (count($scores) > 0) {
+        // Loop each specific score data
+        foreach ($scores as $score_data) {
+            $data = array();
+            $data['event_id'] = $score_data->id ?? null;
+            $data['league_id'] = $score_data->league_id ?? null;
+            $data['away_rot'] = $score_data->away_rot ?? null;
+            $data['home_rot'] = $score_data->home_rot ?? null;
+            $data['away_score'] = $score_data->away_score ?? null;
+            $data['home_score'] = $score_data->home_score ?? null;
+            $data['away_score_ext'] = $score_data->away_score_ext ?? null;
+            $data['home_score_ext'] = $score_data->home_score_ext ?? null;
+            $data['description'] = $score_data->description ?? null;
+            $data['time'] = $score_data->time ?? null;
+            $data['period'] = $score_data->period ?? null;
+            $data['period_id'] = $score_data->period_id ?? null;
+            $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
+            $data['created_at'] = date('Y-m-d H:i:s');
 
-                    // Loop each specific score data
-                    foreach($scores as $score_data):
-                        $data = array();
-                        $data['event_id'] = $score_data->id ?? null;
-                        $data['league_id'] = $score_data->league_id ?? null;
-                        $data['away_rot'] = $score_data->away_rot ?? null;
-                        $data['home_rot'] = $score_data->home_rot ?? null;
-                        $data['away_score'] = $score_data->away_score ?? null;
-                        $data['home_score'] = $score_data->home_score ?? null;
-                        $data['away_score_ext'] = $score_data->away_score_ext ?? null;
-                        $data['home_score_ext'] = $score_data->home_score_ext ?? null;
-                        $data['description'] = $score_data->description ?? null;
-                        $data['time'] = $score_data->time ?? null;
-                        $data['period'] = $score_data->period ?? null;
-                        $data['period_id'] = $score_data->period_id ?? null;
-                        $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
-                        $data['created_at'] = date('Y-m-d H:i:s');
+            // Define the criteria for update or create
+            $criteria = [
+                'event_id' => $data['event_id']
+            ];
 
-                        array_push($scores_details, $data);
-
-                        if(count($scores_details) == 1000):
-                            Scores::insert($scores_details);
-                            $scores_details = array();
-                        endif;
-                    endforeach;
-            //     endif;
-            // endforeach;
-        endif;
-
-        if(count($scores_details) > 0):
-            Scores::insert($scores_details);
-        endif;
+            try {
+                Scores::updateOrCreate($criteria, $data);
+                echo "Record updated or created successfully!";
+            } catch (Exception $e) {
+                echo "Operation failed: " . $e->getMessage();
+            }
+        }
     }
+}
+
 }

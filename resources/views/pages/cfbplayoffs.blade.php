@@ -281,7 +281,7 @@
                             <a href="{{url('home')}}">Home</a>
                         </li>
                         <li>
-                            CFB PLAYOFF<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('cfbplayoffs2023')}}">2023</a>
+                            CFB PLAYOFF
                         </li>
                     </ul>
                 </div>
@@ -294,7 +294,7 @@
 <div class="container container-max-width-custom">
 
     <!--TABLE OF CONTENTS-->
-    @include('pages.sub-sportsdata-table-contents-2024.sub-table-contents_cfb')
+    @include('pages.sub-sportsdata-table-contents.sub-table-contents_cfb')
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
@@ -304,7 +304,7 @@
             @include('pages.sub-title-division.one-every-division')
         </div> -->
         <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2024.one-every-division-cfb')
+            @include('pages.sub-title-division-cfb.one-every-division-cfb')
         </div>
         @include('pages.sub-tables-cfb-2024.GEORGIA')
         @include('pages.sub-tables-cfb-2024.OHIO-STATE')
@@ -315,7 +315,7 @@
 
 
         <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2024.two-every-division-cfb')
+            @include('pages.sub-title-division-cfb.two-every-division-cfb')
         </div>
         
         @include('pages.sub-tables-cfb-2024.ALABAMA')
