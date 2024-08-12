@@ -4,6 +4,7 @@
             display: none !important;
         }
     }
+<<<<<<< HEAD
  
 select {
    -webkit-appearance:none;
@@ -65,8 +66,9 @@ select option:disabled {
 .submenu {
     padding-left: 20px;
 }
+=======
+>>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
 </style>
-<div class="header">
 <div id="navbar" class="header-bottom">
 
 
@@ -78,7 +80,7 @@ select option:disabled {
                         <div class="logo">
                             <a href="{{url('home')}}">
                                 <!-- <img src="{{ asset('img/SportsData.png') }}" alt="SportsData" style="width: 170px;height: 116px ;"> -->
-                                <img src="{{ asset('img/MLBGroupOrange.png') }}" alt="SportsData" style="width: 100px;height: 100px ;">
+                                <img src="{{ asset('img/newsletter-img.png') }}" alt="SportsData" style="width: 100px;height: 100px ;">
                             </a>
                         </div>
                     </div>
@@ -100,13 +102,9 @@ select option:disabled {
                                     </a>
                                   </li>
                                  <li class="nav-item">
-                                    <!-- <a class="nav-link" href="{{url('odds')}}">ODDS</a> -->
-                                    <a class="nav-link" href="#">ODDS</a>
+                                    <a class="nav-link" href="{{url('odds')}}">ODDS</a>
+                                    <!-- <a class="nav-link" href="#">ODDS</a> -->
                                 </li> 
-                                <!--  <li class="nav-item">
-                                    <a class="nav-link" href="{{url('nba2mins')}}">2-Minutes</a>
-                                </li>  -->
-
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('experts')}}">EXPERTS</a>
                                 </li>
@@ -119,32 +117,11 @@ select option:disabled {
                                 {{-- <li class="nav-item">
                                     <a class="nav-link" href="{{url('standings')}}">STANDINGS</a>
                                 </li> --}}
-                                <!-- <li class="nav-item">
+                                <li class="nav-item">
                                     <a class="nav-link" href="{{url('cfbplayoffs')}}">CFB PLAYOFFS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
-                                </li>  -->
-                                <li class="nav-item" style="display: flex; align-items: center;margin-right:10px">
-                                    <div class="select">
-                                       <select name="format" id="format" onchange="handleSelection(this)">
-                                          <option selected disabled>4 Square</option>
-                                          <option value="CFB" onclick="{{url('cfbplayoffs')}}">CFB PLAYOFFS</option>
-                                          <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
-                                       </select>
-                                    </div>
-                                </li> 
-                                <li class="nav-item" style="display: flex; align-items: center;">
-                                    <div class="select">
-                                       <select name="format" id="format" onchange="handleSelection(this)">
-                                          <option selected disabled>2 Minute Reports</option>
-                                          <option value="NFL" onclick="{{url('nfl2mins')}}">NFL</option>
-                                          <option value="NBA" onclick="{{url('nba2mins')}}">NBA</option>
-                                          <option value="MLB">MLB</option>
-                                          <option value="NCAAF"  onclick="{{url('cfb2mins')}}">NCAAF</option>
-                                          <option value="NCAAB" disabled>NCAAB</option>
-                                       </select>
-                                    </div>
                                 </li> 
                             </ul>
                         </div>
@@ -154,22 +131,3 @@ select option:disabled {
         </div>
     </div>
 </div>
-</div>
-<script type="text/javascript">
-    function handleSelection(selectElement) {
-    var selectedValue = selectElement.value;
-    if (selectedValue === 'NBA') {
-        window.location.href = "{{url('nba2mins')}}";
-    }else if (selectedValue === 'MLB') {
-        window.location.href = "{{url('mlb2mins')}}";
-    }else if (selectedValue === 'NFL') {
-        window.location.href = "{{url('nfl2mins')}}";
-    }else if (selectedValue === 'NCAAF') {
-        window.location.href = "{{url('cfb2mins')}}";
-    }else if (selectedValue === 'CFB') {
-        window.location.href = "{{url('cfbplayoffs')}}";
-    }else if (selectedValue === 'NFLt') {
-        window.location.href = "{{url('nfltouchdown')}}";
-    }
-}
-</script>

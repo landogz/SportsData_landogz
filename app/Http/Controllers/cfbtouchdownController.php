@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB; // Import the DB facade
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class cfbtouchdownController extends Controller
 {
     public function index(){
+<<<<<<< HEAD
  
            
         $fourcore = DB::table('alltimes')
@@ -29,13 +28,9 @@ class cfbtouchdownController extends Controller
 
     return view('pages.cfbplayoffs', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
+=======
+>>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
         return view('pages.cfbplayoffs');
-    }
-
-    public function index2023(){
-
-        
-        return view('pages.cfbplayoffs2023');
     }
 
 }

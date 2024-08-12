@@ -1,21 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Support\Facades\DB; // Import the DB facade
-use Carbon\Carbon;
+
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    // public function index(){
-    //     return view('pages.home');
-    // }
-
-    public function quality(){
-        return view('pages.qualifications');
-    }
-    
     public function index(){
+<<<<<<< HEAD
 
         $yesterday = Carbon::yesterday()->format('m/d');
  
@@ -121,5 +113,8 @@ $dateString = '';
 
 //  dd($dateString);
         return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+=======
+        return view('pages.home');
+>>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
     }
 }
