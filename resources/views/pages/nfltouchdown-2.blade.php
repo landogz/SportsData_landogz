@@ -16,7 +16,7 @@
 
     .column-span-every-division {
         margin: 5rem 0 1rem !important;
-    } 
+    }
 
     .every-division-column-middle {
         background-position: center;

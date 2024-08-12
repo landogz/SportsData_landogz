@@ -8,16 +8,6 @@
     width: 30% !important;
   }
 }
-<<<<<<< HEAD
-.spoutible-icon {
-    background-image: url('img/logos/spoutible.png');
-    background-size: cover; /* Adjust as needed */
-    width: 24px; /* Adjust as needed */
-    height: 24px; /* Adjust as needed */
-    display: inline-block;
-} 
-=======
->>>>>>> 8aa402fb04947e525377f19be4ef0ed11a95df28
 </style>
 <div class="footer" id="contact">
     <div class="container">
