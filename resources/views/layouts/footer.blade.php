@@ -1,6 +1,5 @@
 <!--footer begin -->
 <style>
-    @import url(https://use.fontawesome.com/releases/v6.5.1/css/all.css);
     @media only screen and (max-width: 600px) {
   .landogz{
     position: relative !important;
@@ -9,13 +8,6 @@
     width: 30% !important;
   }
 }
-.spoutible-icon {
-    background-image: url('img/logos/spoutible.png');
-    background-size: cover; /* Adjust as needed */
-    width: 24px; /* Adjust as needed */
-    height: 24px; /* Adjust as needed */
-    display: inline-block;
-}
 </style>
 <div class="footer" id="contact">
     <div class="container">
@@ -23,7 +15,7 @@
             <div class="col-xl-4 col-lg-5 col-md-10">
                 <div class="about-widget">
                     <a class="logo" href="index.html">
-                        <img src="{{ asset('img/MLBGroupOrange.png') }}" alt="">
+                        <img src="{{ asset('img/newsletter-img.png') }}" alt="">
                     </a>
                     <p>Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
                     <div class="social">
@@ -33,7 +25,7 @@
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
                                 <a href="https://twitter.com/sporstsdataq" target="_blank" class="social-icon">
-                                <i class="fa-brands fa-x-twitter" style="color:white"></i>
+                                <img src="{{ asset('img/logos/twitter.png') }}" alt="">
                                 </a>
                                 <!-- <a href="#" class="social-icon">
                                     <i class="fab fa-pinterest-p"></i>
@@ -45,10 +37,10 @@
                                     <i class="fab fa-linkedin"></i>
                                 </a>
                                 <a href="https://www.threads.net/" class="social-icon">
-                                    <i class="fa-brands fa-threads"  style="color:white"></i>
+                                <img src="{{ asset('img/logos/threads.png') }}" alt="">
                                 </a>
                                 <a href="https://spoutible.com/SportsData" target="_blank" class="social-icon">
-                                    <i class="spoutible-icon" style="color: white;"></i>
+                                    <img src="{{ asset('img/logos/spoutible.png') }}" alt="">
                                 </a>
                             </li>
                         </ul>
@@ -183,7 +175,7 @@
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>GRAPHICS</h3>
-                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
+                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                         <p>HTML Designs by <br> 'ROLAN'</p>
                     </div>

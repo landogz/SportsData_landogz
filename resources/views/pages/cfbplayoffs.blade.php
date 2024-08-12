@@ -281,7 +281,7 @@
                             <a href="{{url('home')}}">Home</a>
                         </li>
                         <li>
-                            CFB PLAYOFF<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('cfbplayoffs2023')}}">2023</a>
+                            CFB PLAYOFF
                         </li>
                     </ul>
                 </div>
@@ -294,7 +294,7 @@
 <div class="container container-max-width-custom">
 
     <!--TABLE OF CONTENTS-->
-    @include('pages.sub-sportsdata-table-contents-2024.sub-table-contents_cfb')
+    @include('pages.sub-sportsdata-table-contents.sub-table-contents_cfb')
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
@@ -304,31 +304,44 @@
             @include('pages.sub-title-division.one-every-division')
         </div> -->
         <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2024.one-every-division-cfb')
+            @include('pages.sub-title-division-cfb.one-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb-2024.GEORGIA')
-        @include('pages.sub-tables-cfb-2024.OHIO-STATE')
-        @include('pages.sub-tables-cfb-2024.TEXAS')
-        @include('pages.sub-tables-cfb-2024.OREGON')
-        @include('pages.sub-tables-cfb-2024.ALABAMA')
-        @include('pages.sub-tables-cfb-2024.OLE-MISS')
-        @include('pages.sub-tables-cfb-2024.NOTRE-DAME')
-        @include('pages.sub-tables-cfb-2024.MICHIGAN')
-
+        @include('pages.sub-tables-cfb.MICHIGAN')
+        @include('pages.sub-tables-cfb.WASHINGTON HUSKIES')
+        @include('pages.sub-tables-cfb.TEXAS')
+        @include('pages.sub-tables-cfb.ALABAMA')
 
 
 
         <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2024.two-every-division-cfb')
+            @include('pages.sub-title-division-cfb.two-every-division-cfb')
         </div>
-        @include('pages.sub-tables-cfb-2024.PENN-ST')
-        @include('pages.sub-tables-cfb-2024.FLORIDA')
-        @include('pages.sub-tables-cfb-2024.MISSOURI')
-        @include('pages.sub-tables-cfb-2024.LSU')
+        @include('pages.sub-tables-cfb.GEORGIA')
+        @include('pages.sub-tables-cfb.FLORIDA')
+        @include('pages.sub-tables-cfb.OHIO-STATE')
+        @include('pages.sub-tables-cfb.OREGON')
 
-        <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2024.three-every-division-cfb')
-        </div> -->
+      
+
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb.three-every-division-cfb')
+        </div>
+
+        @include('pages.sub-tables-cfb.MISSOURI')
+        @include('pages.sub-tables-cfb.PENN-ST')
+        @include('pages.sub-tables-cfb.LOUISVILLE')
+        @include('pages.sub-tables-cfb.OREGON-ST')
+       
+       
+
+     
+        
+     
+       
+       
+
+
 
     </div>
 </div>
