@@ -20,7 +20,7 @@
   opacity: 0;
   visibility: hidden;
   z-index: 1000;
-}
+} 
 #button::after {
   content: "\f077";
   font-family: FontAwesome;
