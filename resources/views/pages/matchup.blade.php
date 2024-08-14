@@ -1663,22 +1663,47 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
             <input type="hidden" id="{{$event_id}}_limcount" value="{{$countNotVs1}}">
             <input type="hidden" id="{{$event_id}}_limcount2" value="{{$countNotVs2}}">
         
-                 <!-- 1 combo -->
+                 <!-- 3 combo -->
             <input type="hidden" id="{{$event_id}}_3_ats" value="{{$filter3YTD['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_3_ou" value="{{$filter3YTD['tOUTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_3_ats_2" value="{{$filter3YTD2['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_3_ou_2" value="{{$filter3YTD2['tOUTally'] ?? 'NULL'}}">
-  
+            <!-- 3 combo s -->
+            <input type="hidden" id="s_{{$event_id}}_3_ats" value="{{$filter3SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_3_ou" value="{{$filter3SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_3_ats_2" value="{{$filter3SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_3_ou_2" value="{{$filter3SERIES2['tOUTally'] ?? 'NULL'}}">
+                  <!-- 4 combo -->
+                  <input type="hidden" id="{{$event_id}}_4_ats" value="{{$filter4YTD['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="{{$event_id}}_4_ou" value="{{$filter4YTD['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="{{$event_id}}_4_ats_2" value="{{$filter4YTD2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="{{$event_id}}_4_ou_2" value="{{$filter4YTD2['tOUTally'] ?? 'NULL'}}">
+            <!-- 4 combo s -->
+            <input type="hidden" id="s_{{$event_id}}_4_ats" value="{{$filter4SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_4_ou" value="{{$filter4SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_4_ats_2" value="{{$filter4SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_4_ou_2" value="{{$filter4SERIES2['tOUTally'] ?? 'NULL'}}">
                   <!-- 5 combo -->
             <input type="hidden" id="{{$event_id}}_5_ats" value="{{$filter5YTD['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_5_ou" value="{{$filter5YTD['tOUTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_5_ats_2" value="{{$filter5YTD2['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_5_ou_2" value="{{$filter5YTD2['tOUTally'] ?? 'NULL'}}"> 
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_5_ats" value="{{$filter5SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_5_ou" value="{{$filter5SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_5_ats_2" value="{{$filter5SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_5_ou_2" value="{{$filter5SERIES2['tOUTally'] ?? 'NULL'}}"> 
                   <!-- 6 combo -->
             <input type="hidden" id="{{$event_id}}_6_ats" value="{{$filter6YTD['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_6_ou" value="{{$filter6YTD['tOUTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_6_ats_2" value="{{$filter6YTD2['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_6_ou_2" value="{{$filter6YTD2['tOUTally'] ?? 'NULL'}}"> 
+
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_6_ats" value="{{$filter6SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_6_ou" value="{{$filter6SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_6_ats_2" value="{{$filter6SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_6_ou_2" value="{{$filter6SERIES2['tOUTally'] ?? 'NULL'}}"> 
 
                   <!-- 7 combo -->
             <input type="hidden" id="{{$event_id}}_7_ats" value="{{$filter7YTD['tATSTally'] ?? 'NULL'}}">
@@ -1686,11 +1711,23 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
             <input type="hidden" id="{{$event_id}}_7_ats_2" value="{{$filter7YTD2['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_7_ou_2" value="{{$filter7YTD2['tOUTally'] ?? 'NULL'}}"> 
 
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_7_ats" value="{{$filter7SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_7_ou" value="{{$filter7SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_7_ats_2" value="{{$filter7SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_7_ou_2" value="{{$filter7SERIES2['tOUTally'] ?? 'NULL'}}"> 
+
                  <!-- 8 combo -->
             <input type="hidden" id="{{$event_id}}_8_ats" value="{{$filter8YTD['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_8_ou" value="{{$filter8YTD['tOUTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_8_ats_2" value="{{$filter8YTD2['tATSTally'] ?? 'NULL'}}">
             <input type="hidden" id="{{$event_id}}_8_ou_2" value="{{$filter8YTD2['tOUTally'] ?? 'NULL'}}"> 
+
+            <!-- SERIES -->
+            <input type="hidden" id="s_{{$event_id}}_8_ats" value="{{$filter8SERIES['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_8_ou" value="{{$filter8SERIES['tOUTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_8_ats_2" value="{{$filter8SERIES2['tATSTally'] ?? 'NULL'}}">
+            <input type="hidden" id="s_{{$event_id}}_8_ou_2" value="{{$filter8SERIES2['tOUTally'] ?? 'NULL'}}"> 
 
             <!-- 24 combo -->
             <input type="hidden" id="{{$event_id}}_24_ats" value="{{$filter24YTD['tATSTally'] ?? 'NULL'}}">
@@ -5395,12 +5432,24 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats1.innerHTML = "<strong>" + ats1.innerHTML + "</strong>";
         ou1.innerHTML = "<strong>" + ou1.innerHTML + "</strong>";
 
-        var inputAts5 = document.getElementById(event_id[0] + "_5_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_5_ou_2").value;
+        var ats1s = document.getElementById("ats_" + event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_" + event_id[0] + "_1s"); 
+        ats1s.innerHTML = "<strong>" + ats1s.innerHTML + "</strong>";
+        ou1s.innerHTML = "<strong>" + ou1s.innerHTML + "</strong>";
+
+        var inputAts5 = document.getElementById(event_id[0] + "_4_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_4_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_4_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_4_ou").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
 
         break;
         case "02":
@@ -5409,12 +5458,24 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats2.innerHTML = "<strong>" + ats2.innerHTML + "</strong>";
         ou2.innerHTML = "<strong>" + ou2.innerHTML + "</strong>";
 
-        var inputAts6 = document.getElementById(event_id[0] + "_6_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_6_ou_2").value;
+        var ats2s = document.getElementById("ats_" + event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_" + event_id[0] + "_2s"); 
+        ats2s.innerHTML = "<strong>" + ats2s.innerHTML + "</strong>";
+        ou2s.innerHTML = "<strong>" + ou2s.innerHTML + "</strong>";
+
+        var inputAts6 = document.getElementById(event_id[0] + "_5_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_5_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+
+        var inputAts6s = document.getElementById(event_id[0] + "_5_ats").value;
+        var inputOu6s = document.getElementById(event_id[0] + "_5_ou").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
 
         break;
         case "03":
@@ -5423,12 +5484,24 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = "<strong>" + ats3.innerHTML + "</strong>";
         ou3.innerHTML = "<strong>" + ou3.innerHTML + "</strong>";
 
-        var inputAts7 = document.getElementById(event_id[0] + "_7_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_7_ou_2").value;
+        var ats3s = document.getElementById("ats_" + event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_" + event_id[0] + "_3s"); 
+        ats3s.innerHTML = "<strong>" + ats3s.innerHTML + "</strong>";
+        ou3s.innerHTML = "<strong>" + ou3s.innerHTML + "</strong>";
+
+        var inputAts7 = document.getElementById(event_id[0] + "5_ats").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_5_ou").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_5_ats").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_5_ou").value;
+        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
 
         break;
         case "04":
@@ -5437,12 +5510,24 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats4.innerHTML = "<strong>" + ats4.innerHTML + "</strong>";
         ou4.innerHTML = "<strong>" + ou4.innerHTML + "</strong>";
 
+        var ats4s = document.getElementById("ats_" + event_id[0] + "_4s"); 
+        var ou4s = document.getElementById("ou_" + event_id[0] + "_4s"); 
+        ats4s.innerHTML = "<strong>" + ats4s.innerHTML + "</strong>";
+        ou4s.innerHTML = "<strong>" + ou4s.innerHTML + "</strong>";
+
         var inputAts8 = document.getElementById(event_id[0] + "_8_ats_2").value;
         var inputOu8 = document.getElementById(event_id[0] + "_8_ou_2").value;
         var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_8_ats_2").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_8_ou_2").value;
+        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
+        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
+        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
+        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
 
         break;
   case "0301":
@@ -5463,15 +5548,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //6
-        var inputAts5 = document.getElementById(event_id[0] + "_57_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_57_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_46_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_46_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_57_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_57_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_46_ats").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_46_ou").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
@@ -5497,15 +5582,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //5
-        var inputAts5s = document.getElementById("s_" + event_id[0] + "_57_ats_2").value;
-        var inputOu5s = document.getElementById("s_" + event_id[0] + "_57_ou_2").value;
+        var inputAts5s = document.getElementById("s_" + event_id[0] + "_46_ats").value;
+        var inputOu5s = document.getElementById("s_" + event_id[0] + "_46_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_" + event_id[0] + "_57_ats_2").value;
-        var inputOu7s = document.getElementById("s_" + event_id[0] + "_57_ou_2").value;
+        var inputAts7s = document.getElementById("s_" + event_id[0] + "_46_ats").value;
+        var inputOu7s = document.getElementById("s_" + event_id[0] + "_46_ou").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
@@ -5514,508 +5599,77 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
             
 
     break;
-  case "030104":
-  case "050708":
-   //1
-       
-        var inputAts1 = document.getElementById(event_id[0] + "_134_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_134_ou").value;
-        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
-    //3
-        var inputAts3 = document.getElementById(event_id[0] + "_134_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_134_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //4
-        var inputAts4 = document.getElementById(event_id[0] + "_134_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_134_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_578_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_578_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_578_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_578_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //8
-         var inputAts8 = document.getElementById(event_id[0] + "_578_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_578_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
 
-    //1s
-    var inputAts1s = document.getElementById("s_" + event_id[0] + "_134_ats").value;
-        var inputOu1s = document.getElementById("s_" + event_id[0] + "_134_ou").value;
-        
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
-        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
-        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
-    //3s
-        var inputAts3s = document.getElementById("s_"+event_id[0] + "_134_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //4s
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_134_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_134_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //5s
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_578_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_578_ou_2").value;
-        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
-        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //7s
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_578_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_578_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //8s
-         var inputAts8s = document.getElementById("s_"+event_id[0] + "_578_ats_2").value;
-        var inputOu8s = document.getElementById("s_" + event_id[0] + "_578_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-    break;
-  case "03010402":
-  case "05070608":
+    case "0507":
+//   case "0507":
     //1
-       var inputAts1 = document.getElementById(event_id[0] + "_1234_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_1234_ou").value;
-        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
-    //2
-       var inputAts2 = document.getElementById(event_id[0] + "_1234_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_1234_ou").value;
-        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
-        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
-        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
-        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
-    //3
-        var inputAts3 = document.getElementById(event_id[0] + "_1234_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_134_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //4
-        var inputAts4 = document.getElementById(event_id[0] + "_1234_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_134_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_5678_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_5678_ou_2").value;
+    // alert(event_id[0]);
+        var inputAts5 = document.getElementById(event_id[0] + "_13_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_13_ou_2").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //6
-        var inputAts6 = document.getElementById(event_id[0] + "_5678_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_5678_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_5678_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_5678_ou").value;
+    //3
+        var inputAts7 = document.getElementById(event_id[0] + "_13_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_13_ou_2").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //8
-         var inputAts8 = document.getElementById(event_id[0] + "_5678_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_5678_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
+    //6
+        var inputAts1 = document.getElementById(event_id[0] + "_46_ats_2").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_46_ou_2").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
+    //7
+        var inputAts3 = document.getElementById(event_id[0] + "_46_ats_2").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_46_ou_2").value;
+        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
+        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
+        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
+        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
 
-    //SERIES
-     //1
-     var inputAts1s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
+
+        
+// SERIES
+//1
+
+        var inputAts1s = document.getElementById("s_"+ event_id[0] + "_13_ats").value;
+        var inputOu1s = document.getElementById("s_" + event_id[0] + "_13_ou").value;
+       
         var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
         var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ats1s.innerHTML = '<strong>' +  inputAts1s + '</strong>';
         ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
-    //2
-       var inputAts2s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
-        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
-        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
-        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
-        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
     //3
-        var inputAts3s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
+        var inputAts3s = document.getElementById("s_"+ event_id[0] + "_13_ats").value;
+        var inputOu3s = document.getElementById("s_"+ event_id[0] + "_13_ou").value;
         var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
         var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //4
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_1234_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_1234_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
     //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_5678_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_5678_ou_2").value;
+        var inputAts5s = document.getElementById("s_" + event_id[0] + "_46_ats").value;
+        var inputOu5s = document.getElementById("s_" + event_id[0] + "_46_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_5678_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_5678_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
-        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
-        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_5678_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_5678_ou").value;
+        var inputAts7s = document.getElementById("s_" + event_id[0] + "_46_ats").value;
+        var inputOu7s = document.getElementById("s_" + event_id[0] + "_46_ou").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //8
-         var inputAts8s = document.getElementById("s_"+event_id[0] + "_5678_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+ event_id[0] + "_5678_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-    break;
-    case "030402":
-  
-// alert("hjhjgj");
-    //2
-       var inputAts2 = document.getElementById(event_id[0] + "_234_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_234_ou").value;
-        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
-        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
-        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
-        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
-    //3
-        var inputAts3 = document.getElementById(event_id[0] + "_234_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_234_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //4
-        var inputAts4 = document.getElementById(event_id[0] + "_234_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_234_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_678_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_678_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //6
-        var inputAts6 = document.getElementById(event_id[0] + "_678_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_678_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
-    //8
-        var inputAts8 = document.getElementById(event_id[0] + "_678_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_678_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-    
-    //SERIES
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
-        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
-        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
-        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
-        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
-    //3
-        var inputAts3s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //4
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_234_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_234_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_678_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_678_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_678_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+ event_id[0] + "_678_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
-        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
-        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
-    //8
-        var inputAts8s = document.getElementById("s_" + event_id[0] + "_678_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+ event_id[0] + "_678_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
+
+            
 
     break;
-    //234_2
-    case "070608":
-        //7
-       var inputAts6 = document.getElementById(event_id[0] + "_234_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_234_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
-    //6
-        var inputAts7 = document.getElementById(event_id[0] + "_234_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_234_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //4
-        var inputAts8 = document.getElementById(event_id[0] + "_234_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_234_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-    //7
-        var inputAts2 = document.getElementById(event_id[0] + "_678_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_678_ou").value;
-        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
-        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
-        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
-        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
-    //6
-        var inputAts3 = document.getElementById(event_id[0] + "_678_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_678_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //8
-        var inputAts4 = document.getElementById(event_id[0] + "_678_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_678_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    
-    //SERIES
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_234_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_234_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
-        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
-        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
-    //3
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_234_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_234_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //4
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_234_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_234_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-    //7
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_678_ats_2").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_678_ou_2").value;
-        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
-        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
-        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
-        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
-    //6
-        var inputAts3s = document.getElementById("s_"+event_id[0] + "_678_ats_2").value;
-        var inputOu3s = document.getElementById("s_"+ event_id[0] + "_678_ou_2").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //8
-        var inputAts4s = document.getElementById("s_" + event_id[0] + "_678_ats_2").value;
-        var inputOu4s = document.getElementById("s_"+ event_id[0] + "_678_ou_2").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    break;
-    case "0304":
-     ///3
-     var inputAts3 = document.getElementById(event_id[0] + "_34_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_34_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //4
-        var inputAts4 = document.getElementById(event_id[0] + "_34_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_34_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_78_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_78_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //8
-        var inputAts8 = document.getElementById(event_id[0] + "_78_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_78_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-    //SERIES
-    ///3
-    var inputAts3s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //4
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_78_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_78_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //8
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_78_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_78_ou_2").value;
-        var ats6s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou6s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
-        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
-    break;
-    case "0708":
-        var inputAts7 = document.getElementById(event_id[0] + "_34_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_34_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-    //4
-        var inputAts8 = document.getElementById(event_id[0] + "_34_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_34_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-    //7
-        var inputAts3 = document.getElementById(event_id[0] + "_78_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_78_ou").value;
-        var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //8
-        var inputAts4 = document.getElementById(event_id[0] + "_78_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_78_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //SERIES
-    ///3
-    var inputAts7s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
-        var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
-        var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
-        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
-    //4
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-    //7
-        var inputAts3s = document.getElementById("s_"+event_id[0] + "_78_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_78_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //8
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_78_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_78_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    break;
+  
     case "0302":
    
       //2
@@ -6033,15 +5687,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_67_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_56_ats").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_56_ou").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
     //6
-    var inputAts6 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_67_ou_2").value;
+    var inputAts6 = document.getElementById(event_id[0] + "_56_ats").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_56_ou").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
@@ -6063,15 +5717,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_67_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_67_ou_2").value;
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
     //6
-    var inputAts6s = document.getElementById("s_"+event_id[0] + "_67_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_67_ou_2").value;
+    var inputAts6s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
@@ -6093,15 +5747,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
     //7
-        var inputAts2 = document.getElementById(event_id[0] + "_67_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_67_ou").value;
+        var inputAts2 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
         ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
     //6
-    var inputAts3 = document.getElementById(event_id[0] + "_67_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_67_ou").value;
+    var inputAts3 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
         var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
@@ -6123,140 +5777,21 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
     //7
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_67_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_67_ou").value;
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
         var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
         var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
         ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
         ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
     //6
-    var inputAts3s = document.getElementById("s_"+event_id[0] + "_67_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_67_ou").value;
+    var inputAts3s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
         var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
         var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';  
     break; 
-    case "0104":
-   
-        
-       ///1
-       var inputAts1 = document.getElementById(event_id[0] + "_14_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_14_ou").value;
-        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
-    //4
-        var inputAts4 = document.getElementById(event_id[0] + "_14_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_14_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_58_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_58_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //8
-        var inputAts8 = document.getElementById(event_id[0] + "_58_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_58_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-//SERIES
- ///1
- var inputAts1s = document.getElementById("s_"+event_id[0] + "_14_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_14_ou").value;
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
-        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
-        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
-    //4
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_14_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_14_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
-    //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_58_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_58_ou_2").value;
-        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
-        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //8
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_58_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_58_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-        
-    break;
-    case "0508":
-        var inputAts5 = document.getElementById(event_id[0] + "_14_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_14_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-    //4
-        var inputAts8 = document.getElementById(event_id[0] + "_14_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_14_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-    //5
-        var inputAts1 = document.getElementById(event_id[0] + "_58_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_58_ou").value;
-        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
-    //8
-        var inputAts4 = document.getElementById(event_id[0] + "_58_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_58_ou").value;
-        var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
-        ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
-        ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
-//SERIES
- ///1
- var inputAts5s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
-        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
-        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
-    //4
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_14_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_14_ou_2").value;
-        var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
-        var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
-        ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
-        ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
-    //5
-        var inputAts1s = document.getElementById("s_"+event_id[0] + "_58_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_58_ou").value;
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
-        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
-        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
-    //8
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_58_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_58_ou").value;
-        var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
-        var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
-        ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
-        ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>'; 
-    break;
+  
     case "010402":
 
      ///1
@@ -6283,22 +5818,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
 
     //5
-        var inputAts5 = document.getElementById(event_id[0] + "_568_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_568_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_568_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_568_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
     //6
-        var inputAts6 = document.getElementById(event_id[0] + "_568_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_568_ou_2").value;
+        var inputAts6 = document.getElementById(event_id[0] + "_568_ats").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_568_ou").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
     //8
-        var inputAts8 = document.getElementById(event_id[0] + "_568_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_568_ou_2").value;
+        var inputAts8 = document.getElementById(event_id[0] + "_568_ats").value;
+        var inputOu8 = document.getElementById(event_id[0] + "_568_ou").value;
         var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
         var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
@@ -6328,22 +5863,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
 
     //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_568_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_568_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_568_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_568_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
     //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_568_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_568_ou_2").value;
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_568_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_568_ou").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
         ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
     //8
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_568_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_568_ou_2").value;
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_568_ats").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_568_ou").value;
         var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
         var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
         ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
@@ -6375,45 +5910,45 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
 
     //5
-        var inputAts1 = document.getElementById(event_id[0] + "_568_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_568_ou").value;
+        var inputAts1 = document.getElementById(event_id[0] + "_568_ats_2").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_568_ou_2").value;
         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
         var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
         ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
         ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
     //6
-        var inputAts2 = document.getElementById(event_id[0] + "_568_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_568_ou").value;
+        var inputAts2 = document.getElementById(event_id[0] + "_568_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_568_ou_2").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
         ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
     //8
-        var inputAts4 = document.getElementById(event_id[0] + "_568_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_568_ou").value;
+        var inputAts4 = document.getElementById(event_id[0] + "_568_ats_2").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_568_ou_2").value;
         var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
         var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
         ats4.innerHTML = '<strong>' +  inputAts4+ '</strong>';
         ou4.innerHTML = '<strong>' + inputOu4+ '</strong>';
     //SERIES
     ///1
-    var inputAts1s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+    var inputAts1s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
         var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
         var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
         ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
         ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
     //4
-        var inputAts4s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+        var inputAts4s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
         var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
         var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
         ats4s.innerHTML = '<strong>' +  inputAts4s+ '</strong>';
         ou4s.innerHTML = '<strong>' + inputOu4s+ '</strong>';
 
     //2
-         var inputAts2s = document.getElementById("s_"+event_id[0] + "_124_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_124_ou").value;
+         var inputAts2s = document.getElementById("s_"+event_id[0] + "_124_ats_2").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_124_ou_2").value;
         var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
         var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
         ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
@@ -6458,15 +5993,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
         ou2.innerHTML = '<strong>' + inputOu2 + '</strong>';
         //5
-        var inputAts5 = document.getElementById(event_id[0] + "_56_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_56_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_56_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_56_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
           //6
-          var inputAts6 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_67_ou_2").value;
+          var inputAts6 = document.getElementById(event_id[0] + "_67_ats").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_67_ou").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
@@ -6488,15 +6023,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats2s.innerHTML = '<strong>' + inputAts2s + '</strong>';
         ou2s.innerHTML = '<strong>' + inputOu2s + '</strong>';
         //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
           //6
-          var inputAts6s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
@@ -6520,15 +6055,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6 + '</strong>';
         //5
-        var inputAts1 = document.getElementById(event_id[0] + "_56_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_56_ou").value;
+        var inputAts1 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
         var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
         ats1.innerHTML ='<strong>' + inputAts1 + '</strong>';
         ou1.innerHTML = '<strong>' + inputOu1 + '</strong>';
           //6
-          var inputAts2 = document.getElementById(event_id[0] + "_56_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_56_ou").value;
+          var inputAts2 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
@@ -6589,8 +6124,8 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats8.innerHTML ='<strong>' + inputAts8 + '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8 + '</strong>';
           //6
-          var inputAts6 = document.getElementById(event_id[0] + "_68_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_68_ou_2").value;
+          var inputAts6 = document.getElementById(event_id[0] + "_68_ats").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_68_ou").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
@@ -6612,15 +6147,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
         ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
         //8
-        var inputAts8s = document.getElementById("s_"+event_id[0] + "_68_ats_2").value;
-        var inputOu8s = document.getElementById("s_"+event_id[0] + "_68_ou_2").value;
+        var inputAts8s = document.getElementById("s_"+event_id[0] + "_68_ats").value;
+        var inputOu8s = document.getElementById("s_"+event_id[0] + "_68_ou").value;
         var ats8s = document.getElementById("ats_"+ event_id[0] + "_8s"); 
         var ou8s = document.getElementById("ou_"+ event_id[0] + "_8s"); 
         ats8s.innerHTML ='<strong>' + inputAts8s + '</strong>';
         ou8s.innerHTML = '<strong>' + inputOu8s + '</strong>';
           //6
-          var inputAts6s = document.getElementById("s_"+event_id[0] + "_68_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_68_ou_2").value;
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_68_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_68_ou").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
@@ -6643,15 +6178,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
         ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
         //8
-        var inputAts2 = document.getElementById(event_id[0] + "_68_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_68_ou").value;
+        var inputAts2 = document.getElementById(event_id[0] + "_68_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_68_ou_2").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML ='<strong>' + inputAts2 + '</strong>';
         ou2.innerHTML = '<strong>' + inputOu2 + '</strong>';
           //6
-          var inputAts4 = document.getElementById(event_id[0] + "_68_ats").value;
-        var inputOu4 = document.getElementById(event_id[0] + "_68_ou").value;
+          var inputAts4 = document.getElementById(event_id[0] + "_68_ats_2").value;
+        var inputOu4 = document.getElementById(event_id[0] + "_68_ou_2").value;
         var ats4 = document.getElementById("ats_"+ event_id[0] + "_4"); 
         var ou4 = document.getElementById("ou_"+ event_id[0] + "_4"); 
         ats4.innerHTML = '<strong>' + inputAts4 + '</strong>';
@@ -6673,22 +6208,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats8s.innerHTML = '<strong>' +  inputAts8s+ '</strong>';
         ou8s.innerHTML = '<strong>' + inputOu8s+ '</strong>';
         //8
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_68_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_68_ou").value;
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_68_ats_2").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_68_ou_2").value;
         var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
         var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
         ats2s.innerHTML ='<strong>' + inputAts2s + '</strong>';
         ou2s.innerHTML = '<strong>' + inputOu2s + '</strong>';
           //6
-          var inputAts4s = document.getElementById("s_"+event_id[0] + "_68_ats").value;
-        var inputOu4s = document.getElementById("s_"+event_id[0] + "_68_ou").value;
+          var inputAts4s = document.getElementById("s_"+event_id[0] + "_68_ats_2").value;
+        var inputOu4s = document.getElementById("s_"+event_id[0] + "_68_ou_2").value;
         var ats4s = document.getElementById("ats_"+ event_id[0] + "_4s"); 
         var ou4s = document.getElementById("ou_"+ event_id[0] + "_4s"); 
         ats4s.innerHTML = '<strong>' + inputAts4s + '</strong>';
         ou4s.innerHTML = '<strong>' +  inputOu4s+ '</strong>';
     break;
     case "030102":
-    case "050706":
+   
       //1
         var inputAts1 = document.getElementById(event_id[0] + "_123_ats").value;
         var inputOu1 = document.getElementById(event_id[0] + "_123_ou").value;
@@ -6713,22 +6248,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //5
-        var inputAts5 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_567_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_567_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
     //6
-        var inputAts6 = document.getElementById(event_id[0] + "_567_ats_2").value;
+        var inputAts6 = document.getElementById(event_id[0] + "_567_ats").value;
         var inputOu6 = document.getElementById(event_id[0] + "_567_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_567_ats").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_567_ou").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
@@ -6757,119 +6292,118 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_567_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_567_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
     //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_567_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_567_ou").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
         ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_567_ats").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_567_ou").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' + inputAts7s + '</strong>';
         ou7s.innerHTML = '<strong>' +  inputOu7s+ '</strong>';
     break;
-    case "030102":
+
+    case "050706":
       //1
-    var inputAts1 = document.getElementById(event_id[0] + "_123_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_123_ou").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+    //3
+
+    //2
+         var inputAts6 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+    //3
+         var inputAts7 = document.getElementById(event_id[0] + "_123_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_123_ou_2").value;
+        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+    //5
+        var inputAts1 = document.getElementById(event_id[0] + "_567_ats_2").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_567_ou_2").value;
         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
         var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
-        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
-        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
-
-    //2
-         var inputAts2 = document.getElementById(event_id[0] + "_123_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_123_ou").value;
+        ats1.innerHTML ='<strong>' + inputAts1 + '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1 + '</strong>';
+    //6
+        var inputAts2 = document.getElementById(event_id[0] + "_567_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_567_ou_2").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
-        ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
-        ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
-    //3
-         var inputAts3 = document.getElementById(event_id[0] + "_123_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_123_ou").value;
+        ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
+        ou2.innerHTML = '<strong>' +  inputOu2+ '</strong>';
+    //7
+        var inputAts3 = document.getElementById(event_id[0] + "_567_ats_2").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_567_ou_2").value;
         var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
         var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
-        ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
-        ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
-    //5
-        var inputAts5 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_567_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
-    //6
-        var inputAts6 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_567_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
-        ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
-    //7
-        var inputAts7 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_567_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
-        ou7.innerHTML = '<strong>' +  inputOu7+ '</strong>';
+        ats3.innerHTML = '<strong>' + inputAts3 + '</strong>';
+        ou3.innerHTML = '<strong>' +  inputOu3+ '</strong>';
     //SERIES
      //1
-     var inputAts1s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
-        var inputOu1s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
-        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
-        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
-        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
-        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
-
-    //2
-         var inputAts2s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
-        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
-        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
-        ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
-        ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
-    //3
-         var inputAts3s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
-        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
-        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
-        ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
-        ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
-    //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+     var inputAts5s = document.getElementById("s_"+event_id[0] + "_123_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_123_ou_2").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
-        ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
-        ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
-    //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+
+    //2
+         var inputAts6s = document.getElementById("s_"+event_id[0] + "_123_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_123_ou_2").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
-        ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
-        ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
-    //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+    //3
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_123_ats").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_123_ou").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
-        ats7s.innerHTML = '<strong>' + inputAts7s + '</strong>';
-        ou7s.innerHTML = '<strong>' +  inputOu7s+ '</strong>';
+        ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+        ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+    //5
+        var inputAts1s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML ='<strong>' + inputAts1s + '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s + '</strong>';
+    //6
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' + inputAts2s + '</strong>';
+        ou2s.innerHTML = '<strong>' +  inputOu2s+ '</strong>';
+    //7
+        var inputAts3s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
+        var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
+        ats3s.innerHTML = '<strong>' + inputAts3s + '</strong>';
+        ou3s.innerHTML = '<strong>' +  inputOu3s+ '</strong>';
     break;
-
-
-
 
   default:
     console.log("Unknown COmbi.");
@@ -6882,61 +6416,109 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
     switch (combi) {
         case "01":
          
-        var ats1 = document.getElementById("ats_" + event_id[0] + "_1"); 
-        var ou1 = document.getElementById("ou_" + event_id[0] + "_1"); 
-        ats1.innerHTML = "<strong>" + ats1.innerHTML + "</strong>";
-        ou1.innerHTML = "<strong>" + ou1.innerHTML + "</strong>";
+         var ats1 = document.getElementById("ats_" + event_id[0] + "_1"); 
+         var ou1 = document.getElementById("ou_" + event_id[0] + "_1"); 
+         ats1.innerHTML = "<strong>" + ats1.innerHTML + "</strong>";
+         ou1.innerHTML = "<strong>" + ou1.innerHTML + "</strong>";
+ 
+         var ats1s = document.getElementById("ats_" + event_id[0] + "_1s"); 
+         var ou1s = document.getElementById("ou_" + event_id[0] + "_1s"); 
+         ats1s.innerHTML = "<strong>" + ats1s.innerHTML + "</strong>";
+         ou1s.innerHTML = "<strong>" + ou1s.innerHTML + "</strong>";
+ 
+         var inputAts5 = document.getElementById(event_id[0] + "_4_ats").value;
+         var inputOu5 = document.getElementById(event_id[0] + "_4_ou").value;
+         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+ 
+         var inputAts5s = document.getElementById("s_"+event_id[0] + "_4_ats").value;
+         var inputOu5s = document.getElementById("s_"+event_id[0] + "_4_ou").value;
+         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+         ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+         break;
+         case "05":
+         
+         var ats5 = document.getElementById("ats_" + event_id[0] + "_1"); 
+         var ou5 = document.getElementById("ou_" + event_id[0] + "_1"); 
+         ats5.innerHTML = "<strong>" + ats5.innerHTML + "</strong>";
+         ou5.innerHTML = "<strong>" + ou5.innerHTML + "</strong>";
+ 
+         var ats1s = document.getElementById("ats_" + event_id[0] + "_1s"); 
+         var ou1s = document.getElementById("ou_" + event_id[0] + "_1s"); 
+         ats1s.innerHTML = "<strong>" + ats1s.innerHTML + "</strong>";
+         ou1s.innerHTML = "<strong>" + ou1s.innerHTML + "</strong>";
+ 
+         var inputAts5 = document.getElementById(event_id[0] + "_4_ats").value;
+         var inputOu5 = document.getElementById(event_id[0] + "_4_ou").value;
+         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+ 
+         var inputAts5s = document.getElementById("s_"+event_id[0] + "_4_ats").value;
+         var inputOu5s = document.getElementById("s_"+event_id[0] + "_4_ou").value;
+         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+         ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+         break;
 
-        var inputAts5 = document.getElementById(event_id[0] + "_5_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_5_ou_2").value;
-        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
-        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
-        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
-        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
-
-        break;
-        case "02":
-        var ats2 = document.getElementById("ats_" + event_id[0] + "_2"); 
-        var ou2 = document.getElementById("ou_" + event_id[0] + "_2"); 
-        ats2.innerHTML = "<strong>" + ats2.innerHTML + "</strong>";
-        ou2.innerHTML = "<strong>" + ou2.innerHTML + "</strong>";
-
-        var inputAts6 = document.getElementById(event_id[0] + "_6_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_6_ou_2").value;
-        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
-        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
-        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
-        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
-
-        break;
-        case "03":
-        var ats3 = document.getElementById("ats_" + event_id[0] + "_3"); 
-        var ou3 = document.getElementById("ou_" + event_id[0] + "_3"); 
-        ats3.innerHTML = "<strong>" + ats3.innerHTML + "</strong>";
-        ou3.innerHTML = "<strong>" + ou3.innerHTML + "</strong>";
-
-        var inputAts7 = document.getElementById(event_id[0] + "_7_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_7_ou_2").value;
-        var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
-        var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
-        ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
-        ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
-
-        break;
-        case "04":
-        var ats4 = document.getElementById("ats_" + event_id[0] + "_4"); 
-        var ou4 = document.getElementById("ou_" + event_id[0] + "_4"); 
-        ats4.innerHTML = "<strong>" + ats4.innerHTML + "</strong>";
-        ou4.innerHTML = "<strong>" + ou4.innerHTML + "</strong>";
-
-        var inputAts8 = document.getElementById(event_id[0] + "_8_ats_2").value;
-        var inputOu8 = document.getElementById(event_id[0] + "_8_ou_2").value;
-        var ats8 = document.getElementById("ats_"+ event_id[0] + "_8"); 
-        var ou8 = document.getElementById("ou_"+ event_id[0] + "_8"); 
-        ats8.innerHTML = '<strong>' +  inputAts8+ '</strong>';
-        ou8.innerHTML = '<strong>' + inputOu8+ '</strong>';
-
-        break;
+         case "02":
+         var ats2 = document.getElementById("ats_" + event_id[0] + "_2"); 
+         var ou2 = document.getElementById("ou_" + event_id[0] + "_2"); 
+         ats2.innerHTML = "<strong>" + ats2.innerHTML + "</strong>";
+         ou2.innerHTML = "<strong>" + ou2.innerHTML + "</strong>";
+ 
+         var ats2s = document.getElementById("ats_" + event_id[0] + "_2s"); 
+         var ou2s = document.getElementById("ou_" + event_id[0] + "_2s"); 
+         ats2s.innerHTML = "<strong>" + ats2s.innerHTML + "</strong>";
+         ou2s.innerHTML = "<strong>" + ou2s.innerHTML + "</strong>";
+ 
+         var inputAts6 = document.getElementById(event_id[0] + "_5_ats_2").value;
+         var inputOu6 = document.getElementById(event_id[0] + "_5_ou_2").value;
+         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+         ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+ 
+         var inputAts6s = document.getElementById(event_id[0] + "_5_ats").value;
+         var inputOu6s = document.getElementById(event_id[0] + "_5_ou").value;
+         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+         ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+         ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+ 
+         break;
+         case "03":
+         var ats3 = document.getElementById("ats_" + event_id[0] + "_3"); 
+         var ou3 = document.getElementById("ou_" + event_id[0] + "_3"); 
+         ats3.innerHTML = "<strong>" + ats3.innerHTML + "</strong>";
+         ou3.innerHTML = "<strong>" + ou3.innerHTML + "</strong>";
+ 
+         var ats3s = document.getElementById("ats_" + event_id[0] + "_3s"); 
+         var ou3s = document.getElementById("ou_" + event_id[0] + "_3s"); 
+         ats3s.innerHTML = "<strong>" + ats3s.innerHTML + "</strong>";
+         ou3s.innerHTML = "<strong>" + ou3s.innerHTML + "</strong>";
+ 
+         var inputAts7 = document.getElementById(event_id[0] + "_6_ats").value;
+         var inputOu7 = document.getElementById(event_id[0] + "_6_ou").value;
+         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
+         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
+         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
+         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
+ 
+         var inputAts7s = document.getElementById("s_"+event_id[0] + "_6_ats").value;
+         var inputOu7s = document.getElementById("s_"+event_id[0] + "_6_ou").value;
+         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
+         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
+         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
+         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
+ 
+         break;
   case "0301":
 //   case "0507":
     //1
@@ -7024,15 +6606,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_67_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
     //6
-    var inputAts6 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_67_ou_2").value;
+    var inputAts6 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
@@ -7054,15 +6636,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_67_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_67_ou_2").value;
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
     //6
-    var inputAts6s = document.getElementById("s_"+event_id[0] + "_67_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_67_ou_2").value;
+    var inputAts6s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
@@ -7084,15 +6666,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats7.innerHTML = '<strong>' +  inputAts7+ '</strong>';
         ou7.innerHTML = '<strong>' + inputOu7+ '</strong>';
     //7
-        var inputAts2 = document.getElementById(event_id[0] + "_67_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_67_ou").value;
+        var inputAts2 = document.getElementById(event_id[0] + "_56_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_56_ou").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
         ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
     //6
-    var inputAts3 = document.getElementById(event_id[0] + "_67_ats").value;
-        var inputOu3 = document.getElementById(event_id[0] + "_67_ou").value;
+    var inputAts3 = document.getElementById(event_id[0] + "_56_ats").value;
+        var inputOu3 = document.getElementById(event_id[0] + "_56_ou").value;
         var ats3 = document.getElementById("ats_"+ event_id[0] + "_3"); 
         var ou3 = document.getElementById("ou_"+ event_id[0] + "_3"); 
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
@@ -7114,15 +6696,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats7s.innerHTML = '<strong>' +  inputAts7s+ '</strong>';
         ou7s.innerHTML = '<strong>' + inputOu7s+ '</strong>';
     //7
-        var inputAts2s = document.getElementById("s_"+event_id[0] + "_67_ats").value;
-        var inputOu2s = document.getElementById("s_"+event_id[0] + "_67_ou").value;
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
         var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
         ats2s.innerHTML = '<strong>' +  inputAts2s+ '</strong>';
         ou2s.innerHTML = '<strong>' + inputOu2s+ '</strong>';
     //6
-    var inputAts3s = document.getElementById("s_"+event_id[0] + "_67_ats").value;
-        var inputOu3s = document.getElementById("s_"+event_id[0] + "_67_ou").value;
+    var inputAts3s = document.getElementById("s_"+event_id[0] + "_56_ats").value;
+        var inputOu3s = document.getElementById("s_"+event_id[0] + "_56_ou").value;
         var ats3s = document.getElementById("ats_"+ event_id[0] + "_3s"); 
         var ou3s = document.getElementById("ou_"+ event_id[0] + "_3s"); 
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
@@ -7153,8 +6735,8 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
           //6
-          var inputAts6 = document.getElementById(event_id[0] + "_67_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_67_ou_2").value;
+          var inputAts6 = document.getElementById(event_id[0] + "_56_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_56_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
@@ -7208,15 +6790,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' + inputOu6 + '</strong>';
         //5
-        var inputAts1 = document.getElementById(event_id[0] + "_56_ats").value;
-        var inputOu1 = document.getElementById(event_id[0] + "_56_ou").value;
+        var inputAts1 = document.getElementById(event_id[0] + "_45_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_45_ou").value;
         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
         var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
         ats1.innerHTML ='<strong>' + inputAts1 + '</strong>';
         ou1.innerHTML = '<strong>' + inputOu1 + '</strong>';
           //6
-          var inputAts2 = document.getElementById(event_id[0] + "_56_ats").value;
-        var inputOu2 = document.getElementById(event_id[0] + "_56_ou").value;
+          var inputAts2 = document.getElementById(event_id[0] + "_45_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_45_ou").value;
         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
         ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
@@ -7238,15 +6820,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats5s.innerHTML = '<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
         //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_45_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_45_ou_2").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
           //6
-          var inputAts6s = document.getElementById("s_"+event_id[0] + "_56_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_56_ou_2").value;
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_45_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_45_ou_2").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
@@ -7280,22 +6862,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //5
-        var inputAts5 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
     //6
-        var inputAts6 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts6 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
@@ -7324,22 +6906,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
     //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
         ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' + inputAts7s + '</strong>';
@@ -7369,22 +6951,22 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3.innerHTML = '<strong>' +  inputAts3+ '</strong>';
         ou3.innerHTML = '<strong>' + inputOu3+ '</strong>';
     //5
-        var inputAts5 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
     //6
-        var inputAts6 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu6 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts6 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
         var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
         ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
         ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
     //7
-        var inputAts7 = document.getElementById(event_id[0] + "_567_ats_2").value;
-        var inputOu7 = document.getElementById(event_id[0] + "_567_ou_2").value;
+        var inputAts7 = document.getElementById(event_id[0] + "_456_ats_2").value;
+        var inputOu7 = document.getElementById(event_id[0] + "_456_ou_2").value;
         var ats7 = document.getElementById("ats_"+ event_id[0] + "_7"); 
         var ou7 = document.getElementById("ou_"+ event_id[0] + "_7"); 
         ats7.innerHTML = '<strong>' + inputAts7 + '</strong>';
@@ -7413,27 +6995,241 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats3s.innerHTML = '<strong>' +  inputAts3s+ '</strong>';
         ou3s.innerHTML = '<strong>' + inputOu3s+ '</strong>';
     //5
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
         ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
     //6
-        var inputAts6s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu6s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
         var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
         ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
         ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
     //7
-        var inputAts7s = document.getElementById("s_"+event_id[0] + "_567_ats_2").value;
-        var inputOu7s = document.getElementById("s_"+event_id[0] + "_567_ou_2").value;
+        var inputAts7s = document.getElementById("s_"+event_id[0] + "_456_ats_2").value;
+        var inputOu7s = document.getElementById("s_"+event_id[0] + "_456_ou_2").value;
         var ats7s = document.getElementById("ats_"+ event_id[0] + "_7s"); 
         var ou7s = document.getElementById("ou_"+ event_id[0] + "_7s"); 
         ats7s.innerHTML = '<strong>' + inputAts7s + '</strong>';
         ou7s.innerHTML = '<strong>' +  inputOu7s+ '</strong>';
     break;
+
+
+
+
+  default:
+    console.log("Unknown COmbi.");
+}
+   }
+
+// 3rd condition
+if(con == 2)
+   {
+
+    switch (combi) {
+        case "01":
+       
+        var ats1 = document.getElementById("ats_" + event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_" + event_id[0] + "_1"); 
+        ats1.innerHTML = "<strong>" + ats1.innerHTML + "</strong>";
+        ou1.innerHTML = "<strong>" + ou1.innerHTML + "</strong>";
+
+        var ats1s = document.getElementById("ats_" + event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_" + event_id[0] + "_1s"); 
+        ats1s.innerHTML = "<strong>" + ats1s.innerHTML + "</strong>";
+        ou1s.innerHTML = "<strong>" + ou1s.innerHTML + "</strong>";
+
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_3_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_3_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s+ '</strong>';
+        break;
+        case "02":
+        var ats2 = document.getElementById("ats_" + event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_" + event_id[0] + "_2"); 
+        ats2.innerHTML = "<strong>" + ats2.innerHTML + "</strong>";
+        ou2.innerHTML = "<strong>" + ou2.innerHTML + "</strong>";
+
+        var ats2s = document.getElementById("ats_" + event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_" + event_id[0] + "_2s"); 
+        ats2s.innerHTML = "<strong>" + ats2s.innerHTML + "</strong>";
+        ou2s.innerHTML = "<strong>" + ou2s.innerHTML + "</strong>";
+
+        var inputAts6 = document.getElementById(event_id[0] + "_4_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_4_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' +  inputAts6+ '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6+ '</strong>';
+
+        var inputAts6s = document.getElementById("s_"+event_id[0] + "_4_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_4_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+
+        break;
+        case "05":
+         
+         var ats5 = document.getElementById("ats_" + event_id[0] + "_5"); 
+         var ou5 = document.getElementById("ou_" + event_id[0] + "_5"); 
+         ats5.innerHTML = "<strong>" + ats5.innerHTML + "</strong>";
+         ou5.innerHTML = "<strong>" + ou5.innerHTML + "</strong>";
+ 
+         var inputAts1 = document.getElementById(event_id[0] + "_1_ats").value;
+         var inputOu1 = document.getElementById(event_id[0] + "_1_ou").value;
+         var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+         var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+         ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+         ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+ 
+         break;
+         case "06":
+         var ats6 = document.getElementById("ats_" + event_id[0] + "_6"); 
+         var ou6 = document.getElementById("ou_" + event_id[0] + "_6"); 
+         ats6.innerHTML = "<strong>" + ats6.innerHTML + "</strong>";
+         ou6.innerHTML = "<strong>" + ou6.innerHTML + "</strong>";
+ 
+         var inputAts2 = document.getElementById("s_"+event_id[0] + "_2_ats").value;
+         var inputOu2 = document.getElementById("s_"+event_id[0] + "_2_ou").value;
+         var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+         var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+         ats2.innerHTML = '<strong>' +  inputAts2+ '</strong>';
+         ou2.innerHTML = '<strong>' + inputOu2+ '</strong>';
+ 
+         break;
+        
+    
+    case "0102":
+   
+        //1
+        var inputAts1 = document.getElementById(event_id[0] + "_12_ats").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_12_ou").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML = '<strong>' +  inputAts1+ '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1+ '</strong>';
+        //2
+        var inputAts2 = document.getElementById(event_id[0] + "_12_ats").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_12_ou").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
+        ou2.innerHTML = '<strong>' + inputOu2 + '</strong>';
+        //5
+        var inputAts5 = document.getElementById(event_id[0] + "_34_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_34_ou").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML ='<strong>' + inputAts5 + '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5 + '</strong>';
+          //6
+          var inputAts6 = document.getElementById(event_id[0] + "_34_ats").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_34_ou").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
+        ou6.innerHTML = '<strong>' +  inputOu6+ '</strong>';
+
+    // SERIES
+    //1
+    var inputAts1s = document.getElementById("s_"+event_id[0] + "_12_ats").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_12_ou").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML = '<strong>' +  inputAts1s+ '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s+ '</strong>';
+        //2
+        var inputAts2s = document.getElementById("s_"+event_id[0] + "_12_ats").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_12_ou").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' + inputAts2s + '</strong>';
+        ou2s.innerHTML = '<strong>' + inputOu2s + '</strong>';
+        //5
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML ='<strong>' + inputAts5s + '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
+          //6
+          var inputAts6s = document.getElementById("s_"+event_id[0] + "_34_ats").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_34_ou").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' + inputAts6s + '</strong>';
+        ou6s.innerHTML = '<strong>' +  inputOu6s+ '</strong>';
+    break;
+        
+    case "0506":
+
+               //1
+        var inputAts5 = document.getElementById(event_id[0] + "_12_ats_2").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_12_ou_2").value;
+        var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
+        var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
+        ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
+        ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
+        //2
+        var inputAts6 = document.getElementById(event_id[0] + "_12_ats_2").value;
+        var inputOu6 = document.getElementById(event_id[0] + "_12_ou_2").value;
+        var ats6 = document.getElementById("ats_"+ event_id[0] + "_6"); 
+        var ou6 = document.getElementById("ou_"+ event_id[0] + "_6"); 
+        ats6.innerHTML = '<strong>' + inputAts6 + '</strong>';
+        ou6.innerHTML = '<strong>' + inputOu6 + '</strong>';
+        //5
+        var inputAts1 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu1 = document.getElementById(event_id[0] + "_56_ou_2").value;
+        var ats1 = document.getElementById("ats_"+ event_id[0] + "_1"); 
+        var ou1 = document.getElementById("ou_"+ event_id[0] + "_1"); 
+        ats1.innerHTML ='<strong>' + inputAts1 + '</strong>';
+        ou1.innerHTML = '<strong>' + inputOu1 + '</strong>';
+          //6
+          var inputAts2 = document.getElementById(event_id[0] + "_34_ats_2").value;
+        var inputOu2 = document.getElementById(event_id[0] + "_56_ou_2").value;
+        var ats2 = document.getElementById("ats_"+ event_id[0] + "_2"); 
+        var ou2 = document.getElementById("ou_"+ event_id[0] + "_2"); 
+        ats2.innerHTML = '<strong>' + inputAts2 + '</strong>';
+        ou2.innerHTML = '<strong>' +  inputOu2+ '</strong>';
+
+    // SERIES
+    //1
+    var inputAts6s = document.getElementById("s_"+event_id[0] + "_12_ats_2").value;
+        var inputOu6s = document.getElementById("s_"+event_id[0] + "_12_ou_2").value;
+        var ats6s = document.getElementById("ats_"+ event_id[0] + "_6s"); 
+        var ou6s = document.getElementById("ou_"+ event_id[0] + "_6s"); 
+        ats6s.innerHTML = '<strong>' +  inputAts6s+ '</strong>';
+        ou6s.innerHTML = '<strong>' + inputOu6s+ '</strong>';
+        //2
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_12_ats_2").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_12_ou_2").value;
+        var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
+        var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
+        ats5s.innerHTML = '<strong>' + inputAts5s + '</strong>';
+        ou5s.innerHTML = '<strong>' + inputOu5s + '</strong>';
+        //5
+        var inputAts1s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
+        var inputOu1s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
+        var ats1s = document.getElementById("ats_"+ event_id[0] + "_1s"); 
+        var ou1s = document.getElementById("ou_"+ event_id[0] + "_1s"); 
+        ats1s.innerHTML ='<strong>' + inputAts1s + '</strong>';
+        ou1s.innerHTML = '<strong>' + inputOu1s + '</strong>';
+          //6
+          var inputAts2s = document.getElementById("s_"+event_id[0] + "_34_ats_2").value;
+        var inputOu2s = document.getElementById("s_"+event_id[0] + "_34_ou_2").value;
+        var ats2s = document.getElementById("ats_"+ event_id[0] + "_2s"); 
+        var ou2s = document.getElementById("ou_"+ event_id[0] + "_2s"); 
+        ats2s.innerHTML = '<strong>' + inputAts2s + '</strong>';
+        ou2s.innerHTML = '<strong>' +  inputOu2s+ '</strong>'; 
+    break;
+
 
 
 

@@ -47,7 +47,7 @@ class MatchupController extends Controller
                 $decodedData[$timestampKey]['novs'] = $countNotVs;
             }
         
-           
+        //    dd($decodedData);
             
             // You can return the data or perform additional actions as needed
             return view('pages.matchup')->with('data', $decodedData);
