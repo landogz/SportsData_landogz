@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">OLE MISS REBELS</h6>
-            <small class="team_rank">SEC WEST • CFP RANK #9</small>
+            <small class="team_rank">SEC WEST • CFP RANK #6</small>
         </div>
 
         <div>
@@ -335,59 +335,59 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-        <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-3" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">9-12</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">10-9</h6>
+                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">5-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">12-14</h6>
+                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">3-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Dog</h6>
-                <h6 style="margin-top:0px;">7-7</h6>
+                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">2-3</h6>
             </div>
         </div> 
         <div class="col-sm-3"  style="width:25%;">
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">12-10</h6>
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">8-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">6-9</h6>
+                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">6-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">12-17</h6>
+                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">2-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Vs NConf</h6>
-                <h6 style="margin-top:0px;">7-4</h6>
+                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">0-3</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-6"  style="width:50%;">
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">0-5 off DD ATS Win</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">( 13-11 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">1-6 w/ rvng vs Foe off Loss</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">( 2-5 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">1-6 off BB Wins w/ rvng</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6 style="margin-top:0px;">( 11-10 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">2-10 oU vs Foe off BB Wins</h6>
-                <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6 style="margin-top:0px;">( 4-6 )</h6>
             </div> 
         </div> 
    </div>
@@ -397,7 +397,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">REBELS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 1-4 • DOGS: 5-0</h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY:3-0 • FAVS: 5-1• DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -410,22 +410,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 off Win vs +500 Foe</h6>
+                <h6>6-0 vs foe off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 Away vs -500 Foe</h6>
+                <h6>5-0 off $ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 off DD ATS Loss</h6>
+                <h6>3-13 vs foe off Dog role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 vs Foe w/ rvng ( 0-6 H )</h6>
+                <h6>0-8 oU Favs vs foe off DD W</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -441,53 +441,53 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-11</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-8</h6>
+                <h6>2-6</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-3</h6>
+                <h6>3-0</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>2-3</h6>
+                <h6>1-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>9-8</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-3</h6>
+                <h6>3-2</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>5-5</h6>
+                <h6>1-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>2-5</h6>
+                <h6>0-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>6-6</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-4</h6>
+                <h6>1-3</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>9-7</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -504,7 +504,7 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>5-1</h6>
+                    <h6>7-1</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Fav</h6>
@@ -512,7 +512,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>4-1</h6>
+                    <h6>6-1</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>HvRvg</h6>
@@ -523,7 +523,7 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>2-6</h6>
+                    <h6>2-7</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Favs</h6>
@@ -531,7 +531,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>DD RF</h6>
-                    <h6>2-5</h6>
+                    <h6>2-6</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
@@ -542,7 +542,7 @@
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>5-5</h6>
+                    <h6>7-6</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
@@ -550,7 +550,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>7-6</h6>
+                    <h6>9-7</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
