@@ -333,6 +333,20 @@
         @include('pages.sub-tables-cfb-2024.MISSOURI')
         @include('pages.sub-tables-cfb-2024.LSU')
 
+        {{--    <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2024.four-every-division-cfb')
+        </div> 
+
+        
+        @include('pages.sub-tables-cfb-2024.UTAH')
+        
+
+        @include('pages.sub-tables-cfb-2024.OKLAHOMA')
+        
+
+        @include('pages.sub-tables-cfb-2024.MIAMI')
+        --}}
+
     </div>
 </div>
 

@@ -337,59 +337,59 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-        <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-3" style="width:25%;">
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Home</h6>
-                    <h6 style="margin-top:0px;">20-17</h6>
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Away</h6>
-                    <h6 style="margin-top:0px;">13-13</h6>
+                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Fav</h6>
-                    <h6 style="margin-top:0px;">30-27</h6>
+                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Dog</h6>
-                    <h6 style="margin-top:0px;">4-7</h6>
+                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">5-8</h6>
             </div>
         </div> 
         <div class="col-sm-3"  style="width:25%;">
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Off Win</h6>
-                    <h6 style="margin-top:0px;">25-23</h6>
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Off Loss</h6>
-                    <h6 style="margin-top:0px;">5-9</h6>
+                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">vs Conf</h6>
-                    <h6 style="margin-top:0px;">26-23</h6>
+                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">Vs NConf</h6>
-                    <h6 style="margin-top:0px;">8-11</h6>
+                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-6"  style="width:50%;">
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">1-5 vs foe off SU loss w/ rvg</h6>
-                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">2-8 ø DD ATS L vs foe ø Win</h6>
-                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">3-9 DD fav off DD SUATS W</h6>
-                    <h6 style="margin-top:0px;">( 1-1 )</h6>
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                    <h6 style="margin-top:0px;">2-7 off Loss vs 500 > foe</h6>
-                    <h6 style="margin-top:0px;">( 0-0 )</h6>
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
         </div> 
    </div>
