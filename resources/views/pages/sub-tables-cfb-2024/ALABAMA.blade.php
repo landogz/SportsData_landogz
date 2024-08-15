@@ -158,7 +158,7 @@ padding: 0px 5px !important;
 
         <div>
             <h6 class="team_name">ALABAMA CRIMSON TIDE</h6>
-            <small class="team_rank">SEC WEST • CFP RANK #5</small>
+            <small class="team_rank">SEC • CFP RANK #5</small>
         </div>
 
         <div>
@@ -335,7 +335,7 @@ padding: 0px 5px !important;
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-    <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-4" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">13-5</h6>
@@ -353,7 +353,8 @@ padding: 0px 5px !important;
                 <h6 style="margin-top:0px;">7-4</h6>
             </div>
         </div> 
-        <div class="col-sm-3"  style="width:25%;">
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">10-12</h6>
@@ -372,22 +373,22 @@ padding: 0px 5px !important;
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-6"  style="width:50%;">
+        <div class="col-sm-4"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">( 18-14 )</h6>
+                <h6 style="margin-top:0px;">18-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">( 2-2 )</h6>
+                <h6 style="margin-top:0px;">2-2</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">( 1-5 )</h6>
+                <h6 style="margin-top:0px;">1-5</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">( 6-6 )</h6>
+                <h6 style="margin-top:0px;">6-6</h6>
             </div> 
         </div> 
    </div>
@@ -407,7 +408,7 @@ padding: 0px 5px !important;
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>ROLL TIDE Q4 TRENDS</h6>
+                <h6>ROLL TIDE Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
