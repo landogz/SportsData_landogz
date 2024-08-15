@@ -417,7 +417,7 @@
             <img src="{{ asset('img/CFB_Helmets/missouri.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies-misso">
+            <div class="outline-tendencies-misso" style="margin-bottom: 1rem;">
                 <h6>TIGERS Q1 TRENDS</h6>
             </div>
 
@@ -444,7 +444,7 @@
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
-        <div class="outline-tendencies-misso w-100">
+        <div class="outline-tendencies-misso w-100" style="margin-bottom: 1rem;">
             <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>

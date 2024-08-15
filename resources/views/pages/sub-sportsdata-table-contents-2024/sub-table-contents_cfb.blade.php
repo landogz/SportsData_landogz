@@ -409,15 +409,17 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2024 SportsData College Football Playoffs for the inaugural season kickoff.
+                    elcome to the 2024 SportsData College Football Playoffs for the inaugural season kickoff.
                     </p>
                 </div>
                 <p>
-                A collection of unique College Football team information carefully designed to help you reach the winner’s circle.
+                A collection of unique College Football team information carefully designed to help you reach the winning circle.
                     <br><br>
-                    The Quarterly Trends report includes the 4-Core Home | Away | Fav | Dog results plus 4 identifying team Tendencies to start the season games 1-3.
+                    The Quarterly Trends report kicks off the 2024 season revealing the 4-Core Home | Away | Fav | Dog results for teams playing the first 3 games of the season.
                     <br><br>
-                    A Spotlight on the Top Playoff Teams Conference prowess since the 2021 season also reveals performance vs non-conference and fellow BCS playoff participants.
+                    We place the spotlight on the prowess of each team in conference play since the 2021 season isolating their home and away tendencies
+                    <br><br>
+                    Finally, you will discover insights on how the teams perform vs fellow College Football Playoff participants since the 2014 campaigns.
                     <br><br>
                     Best of all .... Thanks for joining SportsData and choosing the 2024 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
                     <br><br>
