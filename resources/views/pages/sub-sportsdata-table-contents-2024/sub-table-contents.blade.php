@@ -407,15 +407,15 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                    elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest.  We kickoff the 1st Quarter of the 2024 football season
+                    elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We kickoff the 1st Quarter of the 2024 football season
                     </p>
                 </div>
                 <p>
-                    Our unique approach emulates the Quarterly format of game play simultaneous to each teams Coaching Staff strategies preparing their teams to win games synthesizing our Winning Game Plan
+                Our unique approach emulates the Quarterly format of football game play by quarters.  We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory.  This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2020 season which reveals individual Team profiles while isolating Divisional characteristics previously unseen collectively.
+                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2020 season revealing individual Team profiles while isolating home and away characteristics previously unknown.
                     <br><br>
-                    Home & Away Strengths & Weaknesses are illustrated with a spotlight on every teams Division prowess or lack thereof along with Conference attributes. A lil arithmetic reveals Non-Conf tallies as well.
+                    Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
                     Our Plans to update these pages Wednesdays by 9pm EST which illuminates emerging Tendencies enhancing our Winning Experience
                     <br><br>

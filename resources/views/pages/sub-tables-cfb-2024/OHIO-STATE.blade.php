@@ -352,7 +352,7 @@
     </table>
     <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">RYAN DAY ATS RESULTS 2021</h6>
+            <h6 style="text-align:center;">BUCKEYES ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
