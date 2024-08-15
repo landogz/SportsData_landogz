@@ -430,18 +430,17 @@ h4.interactive {
                  <br>
                 <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
                 <br>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">FIRST FOUR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">1) Georgia • 2) Ohio St  • 3) Texas  • 4) Oregon</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">5) Alabama • 6) Ole Miss  • 7) Notre Dame  • 8) Michigan</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">FIRST FOUR</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">1) Georgia • 2) Ohio St  • 3) Texas  • 4) Oregon</h6>
                 <br>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">KNOCKIN ON THE DOOR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) Penn St • 10) Florida St • 11) Missouri  • 12) Lsu  • </h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">KNOCKIN ON THE DOOR</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">5) Alabama • 6) Ole Miss  • 7) Notre Dame  • 8) Michigan</h6>
                 <br>
-                <!-- <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">BEST OF THE REST</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 10px;">9) MISSOURI  • 10) PENN ST • 15) LOUISVILLE  • 19) OREGON ST  </h6> -->
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">BEST OF THE REST</h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">9) Penn St • 10) Florida St • 11) Missouri  • 12) Lsu  • </h6>
                 <br>
-                <h6 style="margin-bottom:10px;text-align:center;font-size: 13px;">COMING SOON</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 13px;">THE DIRTY DOZEN</h6>
+                <h6 style="margin-bottom:10px;text-align:center;font-size: 17px;">COMING SOON</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 17px;">THE DIRTY DOZEN</h6>
 
                
             </div>
