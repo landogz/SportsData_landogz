@@ -337,59 +337,59 @@
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
-        <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-3" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-7</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">8-2</h6>
+                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Fav</h6>
-                <h6 style="margin-top:0px;">18-11</h6>
+                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Dog</h6>
-                <h6 style="margin-top:0px;">1-2</h6>
+                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">5-8</h6>
             </div>
         </div> 
         <div class="col-sm-3"  style="width:25%;">
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">18-11</h6>
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">0-1</h6>
+                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">vs Conf</h6>
-                <h6 style="margin-top:0px;">15-8</h6>
+                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Vs NConf</h6>
-                <h6 style="margin-top:0px;">4-5</h6>
+                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">0-0</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-6"  style="width:50%;">
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">8-2 away off SU Win</h6>
-                <h6 style="margin-top:0px;">( 2-1 )</h6>
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">7-1 vs foe score 35 > w/ rvg</h6>
-                <h6 style="margin-top:0px;">( 2-0 )</h6>
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">6-1 off DD win vs < 500 foe</h6>
-                <h6 style="margin-top:0px;">( 2-0 )</h6>
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">9-0 OU vs < 500 foe</h6>
-                <h6 style="margin-top:0px;">( 2-0 )</h6>
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6 style="margin-top:0px;">( 0-0 )</h6>
             </div> 
         </div> 
    </div>
