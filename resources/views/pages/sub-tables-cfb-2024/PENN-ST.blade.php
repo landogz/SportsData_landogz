@@ -341,7 +341,7 @@
     </table>
      <div class="tendencies-red-brown-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">JAMES FRANKLIN ATS RESULTS 2021</h6>
+            <h6 style="text-align:center;">LIONS ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-red-brown-wrapper-table-between">

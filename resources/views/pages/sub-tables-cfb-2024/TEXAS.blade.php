@@ -341,7 +341,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">STEVE SARKASIAN ATS RESULTS 2021</h6>
+            <h6 style="text-align:center;">LONGHORNS ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
