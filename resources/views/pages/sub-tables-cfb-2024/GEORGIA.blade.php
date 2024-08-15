@@ -165,7 +165,7 @@
 
         <div>
             <h6 class="team_name">GEORGIA BULLDOGS</h6>
-            <small class="team_rank">SEC EAST • CFP RANK #1</small>
+            <small class="team_rank">SEC • CFP RANK #1</small>
         </div>
 
         <div>
@@ -344,7 +344,7 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-        <div class="col-sm-3" style="width:25%;">
+        <div class="col-sm-4" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">8-9</h6>
@@ -362,7 +362,8 @@
                 <h6 style="margin-top:0px;">5-8</h6>
             </div>
         </div> 
-        <div class="col-sm-3"  style="width:25%;">
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">15-9</h6>
@@ -381,22 +382,22 @@
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-6"  style="width:50%;">
+        <div class="col-sm-4"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">( 19-17 )</h6>
+                <h6 style="margin-top:0px;">19-17</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">( 2-1 )</h6>
+                <h6 style="margin-top:0px;">2-1</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">( 12-11 )</h6>
+                <h6 style="margin-top:0px;">12-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">( 9-7 )</h6>
+                <h6 style="margin-top:0px;">9-7</h6>
             </div> 
         </div> 
    </div>
@@ -416,7 +417,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BULLDOGS Q4 TRENDS</h6>
+                <h6>BULLDOGS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

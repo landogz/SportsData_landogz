@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">PAC 12 NORTH • CFP RANK #4</small>
+            <small class="team_rank">BIG 10 • CFP RANK #4</small>
         </div>
 
         <div>
@@ -346,7 +346,7 @@
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
-    <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-4" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">10-7</h6>
@@ -364,7 +364,8 @@
                 <h6 style="margin-top:0px;">4-4</h6>
             </div>
         </div> 
-        <div class="col-sm-3"  style="width:25%;">
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">11-10</h6>
@@ -383,22 +384,22 @@
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-6"  style="width:50%;">
+        <div class="col-sm-4"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">( 19-10 )</h6>
+                <h6 style="margin-top:0px;">19-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">( 2-5 )</h6>
+                <h6 style="margin-top:0px;">2-5</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">( 15-8 )</h6>
+                <h6 style="margin-top:0px;">15-8</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">( 6-8 )</h6>
+                <h6 style="margin-top:0px;">6-8</h6>
             </div> 
         </div> 
    </div>
@@ -417,7 +418,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>DUCKS Q4 TRENDS</h6>
+                <h6>DUCKS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

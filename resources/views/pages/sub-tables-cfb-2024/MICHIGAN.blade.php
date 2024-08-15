@@ -166,7 +166,7 @@
 
         <div>
             <h6 class="team_name">MICHIGAN WOLVERINES</h6>
-            <small class="team_rank">BIG 10 EAST • CFP RANK #8</small>
+            <small class="team_rank">BIG 10 • CFP RANK #8</small>
         </div>
 
         <div>
@@ -355,7 +355,7 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-    <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-4" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">12-9</h6>
@@ -373,7 +373,8 @@
                 <h6 style="margin-top:0px;">4-3</h6>
             </div>
         </div> 
-        <div class="col-sm-3"  style="width:25%;">
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">15-5</h6>
@@ -392,22 +393,22 @@
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-6"  style="width:50%;">
+        <div class="col-sm-4"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">( 24-13 )</h6>
+                <h6 style="margin-top:0px;">24-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">( 1-0 )</h6>
+                <h6 style="margin-top:0px;">1-0</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">( 5-7 )</h6>
+                <h6 style="margin-top:0px;">5-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">( 10-6 )</h6>
+                <h6 style="margin-top:0px;">10-6</h6>
             </div> 
         </div> 
    </div>
@@ -426,7 +427,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WOLVERINES Q4 TRENDS</h6>
+                <h6>WOLVERINES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

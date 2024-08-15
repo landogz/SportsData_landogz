@@ -346,7 +346,7 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-    <div class="col-sm-3" style="width:25%;">
+    <div class="col-sm-4" style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">10-9</h6>
@@ -364,7 +364,8 @@
                 <h6 style="margin-top:0px;">2-1</h6>
             </div>
         </div> 
-        <div class="col-sm-3"  style="width:25%;">
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">10-7</h6>
@@ -383,22 +384,22 @@
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-6"  style="width:50%;">
+        <div class="col-sm-4"  style="width:50%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">( 12-10 )</h6>
+                <h6 style="margin-top:0px;">12-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">( 7-5 )</h6>
+                <h6 style="margin-top:0px;">7-5</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">( 13-4 )</h6>
+                <h6 style="margin-top:0px;">13-4</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">(6-11 )</h6>
+                <h6 style="margin-top:0px;">6-11</h6>
             </div> 
         </div> 
    </div>
@@ -417,7 +418,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies-misso">
-                <h6>TIGERS Q4 TRENDS</h6>
+                <h6>TIGERS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
