@@ -5420,7 +5420,7 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
 } else {
     con = lim2.value; // asign the number of roles without vs for [0] array
 }
-    alert(combi);
+    // alert(combi);
    if(con == 4)
    {
 
@@ -5437,15 +5437,15 @@ if (combi.includes('05') || combi.includes('06') || combi.includes('07') || comb
         ats1s.innerHTML = "<strong>" + ats1s.innerHTML + "</strong>";
         ou1s.innerHTML = "<strong>" + ou1s.innerHTML + "</strong>";
 
-        var inputAts5 = document.getElementById(event_id[0] + "_4_ats").value;
-        var inputOu5 = document.getElementById(event_id[0] + "_4_ou").value;
+        var inputAts5 = document.getElementById(event_id[0] + "_5_ats").value;
+        var inputOu5 = document.getElementById(event_id[0] + "_5_ou").value;
         var ats5 = document.getElementById("ats_"+ event_id[0] + "_5"); 
         var ou5 = document.getElementById("ou_"+ event_id[0] + "_5"); 
         ats5.innerHTML = '<strong>' +  inputAts5+ '</strong>';
         ou5.innerHTML = '<strong>' + inputOu5+ '</strong>';
 
-        var inputAts5s = document.getElementById("s_"+event_id[0] + "_4_ats").value;
-        var inputOu5s = document.getElementById("s_"+event_id[0] + "_4_ou").value;
+        var inputAts5s = document.getElementById("s_"+event_id[0] + "_5_ats").value;
+        var inputOu5s = document.getElementById("s_"+event_id[0] + "_5_ou").value;
         var ats5s = document.getElementById("ats_"+ event_id[0] + "_5s"); 
         var ou5s = document.getElementById("ou_"+ event_id[0] + "_5s"); 
         ats5s.innerHTML = '<strong>' +  inputAts5s+ '</strong>';
