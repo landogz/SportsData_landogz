@@ -190,142 +190,89 @@
             </tr>
         </thead>
         <tbody>
-        <tr>
+        <tr style="background-color: #1B2B4C;color: white;">
                 <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">0WL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+            </tr>
+        <tr>
+                <td class="first-column">FURMAN</td>
+                <td class="categories-border-right">8/31</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-3 ATS Game One</td>
             </tr>
             <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">MID TENN ST</td>
+                <td class="categories-border-right">9/7</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Two</td>
+            </tr> <tr>
+                <td class="first-column">@ Wake Forest</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 ATS Game Three</td>
+            </tr> <tr>
+                <td class="first-column">GA SOUTHERN</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-6 ATS Game Four</td>
+            </tr> <tr>
+                <td class="first-column"> KENTUCKY •</td>
+                <td class="categories-border-right">9/28</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 Ou Game Five</td>
+            </tr> <tr>
+                <td class="first-column">@ South Carolina •</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">10-1 ATS Game Six</td>
+            </tr> <tr>
+                <td class="first-column">@ Lsu •</td>
+                <td class="categories-border-right">10/12</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 SU Game Seven</td>
+            </tr> <tr>
+                <td class="first-column">OKLAHOMA •</td>
+                <td class="categories-border-right">10/26</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Eight</td>
+            </tr> <tr>
+                <td class="first-column">@ Arkansas •</td>
+                <td class="categories-border-right">11/2</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 Ou Game Nine</td>
+            </tr> <tr>
+                <td class="first-column">GEORGIA •</td>
+                <td class="categories-border-right">11/9</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-5 oU Game Ten</td>
+            </tr> <tr>
+                <td class="first-column">@ Florida •</td>
+                <td class="categories-border-right">11/23</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Eleven</td>
+            </tr> <tr>
+                <td class="first-column">MISS STATE •</td>
+                <td class="categories-border-right">11/29</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-6 oU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>&nbsp</td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr>
         </tbody>
     </table>
