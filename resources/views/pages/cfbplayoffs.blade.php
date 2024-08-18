@@ -206,46 +206,46 @@
         } */
 
         
-        .red-yellow-table{
+        .dark-light-green-table{
             grid-area: 3;
         }
         
-        .light-blue-orange-blue-green-table{
+        .purple-yellow-table{
             grid-area: 5;
         }
         .dark-red-light-brown-table {
             grid-area: 7;
         }
-        .blue-table {
+        .gold-black-table {
             grid-area: 9;
         }
 
 
 
-        .dark-light-green-table {
+        .blue-table {
             grid-area: 12;
         }
-        .red-table {
+        .sky-blue-table {
             grid-area: 14;
         }
-        .purple-yellow-table{
+        .red-black-table{
             grid-area: 16;
         }
-        .gold-black-table{
+        .red-yellow-table{
             grid-area: 18;
         }
 
 
-        .orange-violet-table-misso{
+        .red-brown-table{
             grid-area: 21;
         }
-        .red-brown-table{
+        .red-table{
             grid-area: 23;
         }
-        .orange-violet-table{
+        .orange-violet-table-misso{
             grid-area: 25;
         }
-        .light-gold-red-table{
+        .orange-violet-table-lsu{
             grid-area: 27;
         }
        

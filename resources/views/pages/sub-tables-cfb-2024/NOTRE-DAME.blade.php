@@ -155,6 +155,8 @@
     .team_rank{
         font-size:12px !important;
     }
+
+ 
 </style>
 
 <!--red-black TABLE OUTLINE COLOR-->
