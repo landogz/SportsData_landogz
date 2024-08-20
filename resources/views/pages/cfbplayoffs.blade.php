@@ -111,7 +111,7 @@
     .border-crimson-orange-with-darky-blue-solid-header .fourteen-px,
     .border-crimson-yellow-crimson-red-solid-header .fourteen-px,
     .border-blue-light-gray-with-darker-solid-header .fourteen-px,
-    .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px{
+    .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px,.border-orange-violet-solid-header-lsu .fourteen-px{
         font-size: 14px !important;
     }
 
