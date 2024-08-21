@@ -342,7 +342,7 @@
         
         @include('pages.sub-tables-cfb-2024.UTAH')
         @include('pages.sub-tables-cfb-2024.CLEMSON')
-        @include('pages.sub-tables-cfb-2024.Tennessee')
+        @include('pages.sub-tables-cfb-2024.TENNESSEE')
         @include('pages.sub-tables-cfb-2024.OKLAHOMA')
         @include('pages.sub-tables-cfb-2024.KANSAS-ST')
         @include('pages.sub-tables-cfb-2024.OKLAHOMA-ST')
