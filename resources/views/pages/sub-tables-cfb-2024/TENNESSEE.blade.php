@@ -1,0 +1,518 @@
+<style>
+    .border-light-red-light-blue-outline-header-tennesse { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-light-red-light-blue-outline-header-tennesse h6 { 
+        font-size: 10px;
+        color: #EA892C;
+        font-weight: 800;
+    }
+
+    .border-light-red-light-blue-outline-header-tennesse small { 
+        /* font-size: 80% !important; */
+        color: #EA892C;
+    }
+
+    .light-red-light-blue-table-tennesse th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .light-red-light-blue-table-tennesse table { 
+    margin: 20px auto;
+        border: 2px solid #000000;
+    }
+
+    .light-red-light-blue-table-tennesse thead tr { 
+        background-color: black;
+        border-bottom: 1px solid #083050;
+        color: white;
+    }
+    .light-red-light-blue-table-tennesse table tbody tr .first-column {
+        font-size:9px;
+        padding: 3px;
+        background-color: #EA892C;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .light-red-light-blue-table-tennesse table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .light-red-light-blue-table-tennesse table tbody tr td {
+        font-size: 9px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-light-red-light-blue-solid-header-tennesse { 
+        background-color: #EA892C;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .light-red-light-blue-solid-table-tennesse h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-tennesse {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-tennesse .outline-tendencies {
+        background-color: transparent;
+        border: 2px solid black;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-tennesse .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #EA892C;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-light-red-light-blue-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+
+    .tendecies-light-red-light-blue-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-light-red-light-blue-solid-header-tennesse-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-light-red-light-blue-solid-header-tennesse-between div {
+        padding-inline: 5px;
+    } 
+
+ 
+
+    .border-light-red-light-blue-solid-header-tennesse-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-light-red-light-blue-solid-header-tennesse-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
+</style>
+
+<!--light-red-light-blue TABLE OUTLINE COLOR-->
+<div class="light-red-light-blue-table-tennesse">
+    <div class="border-light-red-light-blue-outline-header-tennesse">
+        <div>
+            <h6>RUSH: 134</h6>
+            <h6>OYPR: 5.1</h6>
+            <h6>PASS: 261</h6>
+        </div>
+
+        <div>
+            <h6 class="team_name">TENNESSEE VOLUNTEERS</h6>
+            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 8.5</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 105</h6>
+            <h6>DYPR: 4.3</h6>
+            <h6>PASS: 215</h6>
+        </div>
+    </div>
+
+    <table class="table_ou">
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
+                <th>ROLE</th>
+                <th>OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+        <tr style="background-color: #EA892C;color:white !important;">
+                    <td class="first-column"></td>
+                    <td style="color: white !important;">DATE</td>
+                    <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                    
+                    <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                </tr>
+        <tr>
+                <td class="first-column">CHATTANOOGA</td>
+                <td class="categories-border-right">8/31</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">2-8 ATS Game One</td>
+            </tr>
+            <tr>
+                <td class="first-column">vs NC State*</td>
+                <td class="categories-border-right">9/7</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">3-1 SU Game Two</td>
+            </tr> <tr>
+                <td class="first-column">KENT ST</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-9 ATS Game Three</td>
+            </tr> <tr>
+                <td class="first-column">@ Oklahoma •</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Four</td>
+            </tr> <tr>
+                <td class="first-column">@ Arkansas •</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">3-0 ATS Game Five</td>
+            </tr> <tr>
+                <td class="first-column">FLORIDA •</td>
+                <td class="categories-border-right">10/12</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Six</td>
+            </tr> <tr>
+                <td class="first-column">ALABAMA •</td>
+                <td class="categories-border-right">10/19</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Seven</td>
+            </tr> <tr>
+                <td class="first-column">KENTUCKY •</td>
+                <td class="categories-border-right">11/2</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-1 ATS Game Eight</td>
+            </tr> <tr>
+                <td class="first-column">MISS STATE •</td>
+                <td class="categories-border-right">11/9</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-1 ATS Game Nine</td>
+            </tr> <tr>
+                <td class="first-column">@ Georgia •</td>
+                <td class="categories-border-right">11/16</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-3 ATS Game Ten</td>
+            </tr> <tr>
+                <td class="first-column">UTEP</td>
+                <td class="categories-border-right">11/23</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
+            </tr> <tr>
+                <td class="first-column">@ Vanderbilt •</td>
+                <td class="categories-border-right">11/30</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">61-5 ATS Game Twelve</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <div class="tendencies-light-red-light-blue-wrapper-tennesse"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">VOLUNTEERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+        </div>
+    </div>
+    <div class="tendecies-light-red-light-blue-wrapper-table-between">
+    <div class="col-sm-4" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">12-7</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">11-3</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">1-4</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">3-1</h6>
+            </div>
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">7-9</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">5-5</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">2-4</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">2-3</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">10-13</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">7-2</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6 style="margin-top:0px;">8-10</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6 style="margin-top:0px;">9-5</h6>
+            </div> 
+        </div> 
+   </div>
+</div>
+
+<!--### light-red-light-blue TABLE SOLID COLOR-->
+<div class="light-red-light-blue-solid-table">
+    <div class="border-light-red-light-blue-solid-header-tennesse">
+        <h6 class="fourteen-px">VOLUNTEERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-1 • FAVS: 4-2 • DOGS: 0-1</h6>
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper-tennesse">
+        <div>
+            <img src="{{ asset('img/CFB_Helmets/tennessee.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>VOLUNTEERS Q3 TENDENCIES</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-1 L5 ( 20-36 L56 ) Games</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-11 vs foe off $ATS Win</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-14 Away Games</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-20 off DD Win</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper-tennesse">
+        <div class="outline-tendencies w-100">
+            <h6>TIGERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-light-red-light-blue-wrapper-table-between">
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>6-5</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>5-2</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>1-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Conf</h6>
+                <h6>3-1</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>5-7</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>4-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>1-4</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Conf</h6>
+                <h6>1-3</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H off Away</h6>
+                <h6>3-2</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>3-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A off Home</h6>
+                <h6>1-7</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>4-0</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-light-red-light-blue-solid-header-tennesse">
+        <h6>VOLUNTEERS DIVISION DATA SINCE 2021</h6>
+
+
+        
+        
+
+        <div class="border-light-red-light-blue-solid-header-tennesse-between mt-2">
+            <div class="border-light-red-light-blue-solid-header-tennesse-between-white">
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>2-8</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>H Fav</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>H Dog</h6>
+                    <h6>2-8</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>HvRvg</h6>
+                    <h6>0-1</h6>
+                </div>
+            </div>
+          
+            <div class="vr-custom-for-table"></div>
+            <div class="border-light-red-light-blue-solid-header-tennesse-between-white">
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>5-5</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>A&nbsp;Fav</h6>
+                    <h6>1-0</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>A Dog</h6>
+                    <h6>4-5</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>A&nbsp;wRvg</h6>
+                    <h6>3-4</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+            <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>Off Win</h6>
+                    <h6>5-7</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>Off Loss</h6>
+                    <h6>2-6</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>vs Conf</h6>
+                    <h6>6-12</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-tennesse-between-white-inside">
+                    <h6>Vs NConf</h6>
+                    <h6>1-1</h6>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>

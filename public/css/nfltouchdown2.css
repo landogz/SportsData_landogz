@@ -582,7 +582,8 @@ padding: 0px 5px !important;
 .tendecies-blue-light-gray-with-darker-wrapper-table-between,
 .tendecies-yellow-orange-with-blueish-wrapper-table-between,
 .tendecies-red-wrapper-table-between,
-.border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between {
+.border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between,.border-light-red-light-blue-solid-header-clemson-between,.border-light-red-light-blue-solid-header-tennesse-between
+,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between {
     justify-content: space-between !important;
     /* gap: 11px;
     width: 90% !important; */
@@ -659,7 +660,8 @@ padding: 0px 5px !important;
 .border-crimson-yellow-crimson-red-solid-header-between,
 .border-blue-light-gray-with-darker-solid-header-between,
 .border-yellow-orange-with-blueish-solid-header-between,
-.border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between{
+.border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between,.border-light-red-light-blue-solid-header-clemson-between,.border-light-red-light-blue-solid-header-tennesse-between
+,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between{
     gap: 0px !important;
 }
 

@@ -111,7 +111,9 @@
     .border-crimson-orange-with-darky-blue-solid-header .fourteen-px,
     .border-crimson-yellow-crimson-red-solid-header .fourteen-px,
     .border-blue-light-gray-with-darker-solid-header .fourteen-px,
-    .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px,.border-orange-violet-solid-header-lsu .fourteen-px{
+    .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px,.border-orange-violet-solid-header-lsu .fourteen-px,
+    .border-light-red-light-blue-solid-header-clemson .fourteen-px,.border-light-red-light-blue-solid-header-tennesse .fourteen-px,.border-light-red-light-blue-solid-header-wildcats .fourteen-px
+    ,.border-light-red-light-blue-solid-header-oklahoma-st .fourteen-px{
         font-size: 14px !important;
     }
 
@@ -333,18 +335,24 @@
         @include('pages.sub-tables-cfb-2024.MISSOURI')
         @include('pages.sub-tables-cfb-2024.LSU')
 
-        {{--    <div class="column-span-every-division">
+          <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2024.four-every-division-cfb')
         </div> 
 
         
         @include('pages.sub-tables-cfb-2024.UTAH')
-        
-
+        @include('pages.sub-tables-cfb-2024.CLEMSON')
+        @include('pages.sub-tables-cfb-2024.Tennessee')
         @include('pages.sub-tables-cfb-2024.OKLAHOMA')
-        
-
-        @include('pages.sub-tables-cfb-2024.MIAMI')
+        @include('pages.sub-tables-cfb-2024.KANSAS-ST')
+        @include('pages.sub-tables-cfb-2024.OKLAHOMA-ST')
+        {{--  @include('pages.sub-tables-cfb-2024.MIAMI')
+          <!-- @include('pages.sub-tables-cfb-2024.MIAMI-A-M') -->
+        <!-- @include('pages.sub-tables-cfb-2024.ARIZONA') -->
+        <!-- @include('pages.sub-tables-cfb-2024.NC-ST') -->
+        <!-- @include('pages.sub-tables-cfb-2024.USC') -->
+        <!-- @include('pages.sub-tables-cfb-2024.KANSAS') -->
+        <!-- @include('pages.sub-tables-cfb-2024.IOWA') -->
         --}}
 
     </div>

@@ -1,0 +1,516 @@
+<style>
+    .border-light-red-light-blue-outline-header-oklahoma-st { 
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 0px 8px;
+        text-align: center;
+    }
+
+    .border-light-red-light-blue-outline-header-oklahoma-st h6 { 
+        font-size: 10px;
+        color: #F26522;
+        font-weight: 800;
+    }
+
+    .border-light-red-light-blue-outline-header-oklahoma-st small { 
+        /* font-size: 80% !important; */
+        color: #F26522;
+    }
+
+    .light-red-light-blue-table-oklahoma-st th{ 
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .light-red-light-blue-table-oklahoma-st table { 
+    margin: 20px auto;
+        border: 2px solid #000000;
+    }
+
+    .light-red-light-blue-table-oklahoma-st thead tr { 
+        background-color: black;
+        border-bottom: 1px solid #083050;
+        color: white;
+    }
+    .light-red-light-blue-table-oklahoma-st table tbody tr .first-column {
+        font-size:9px;
+        padding: 3px;
+        background-color: #F26522;
+        border-bottom: 1px solid #AFBFCE;
+        color: white;
+    }
+
+    .light-red-light-blue-table-oklahoma-st table tbody tr {
+        border-bottom: 1px solid #AFBFCE;
+    }
+
+    .light-red-light-blue-table-oklahoma-st table tbody tr td {
+        font-size: 9px;
+        font-weight: 800;
+        white-space: nowrap;
+        text-align: center;
+    padding: 0px 5px !important;
+    }
+
+    .border-light-red-light-blue-solid-header-oklahoma-st { 
+        background-color: #F26522;
+        border-radius: 10px;
+        padding: 6px;
+        color: white;
+        margin-inline: auto;
+    }
+
+    .light-red-light-blue-solid-table h6{
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-oklahoma-st {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-oklahoma-st .outline-tendencies {
+        background-color: transparent;
+        border: 2px solid black;
+        border-radius: 15px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tendencies-light-red-light-blue-wrapper-oklahoma-st .outline-tendencies h6 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #F26522;
+        font-weight: 800;
+    }
+
+    .tendecies-score-data-flex { 
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tendecies-score-data-flex h6 {
+        font-size: 10px;
+        font-weight: 800;
+        color: #111705;
+        margin-top: 4px; 
+    } 
+
+    .tendecies-light-red-light-blue-wrapper-table-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+        margin: 0.5rem 0 1rem;
+    }
+
+
+    .tendecies-light-red-light-blue-wrapper-table-between div {
+        padding-inline: 5px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside { 
+        display: flex;
+        gap: 10px;
+    }
+
+    .tendecies-light-red-light-blue-wrapper-table-between-inside h6 {
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .border-light-red-light-blue-solid-header-oklahoma-st-between { 
+        display: flex;
+        justify-content: center;
+        /* padding-inline: 20px; */
+    }
+
+    .border-light-red-light-blue-solid-header-oklahoma-st-between div {
+        padding-inline: 5px;
+    } 
+
+ 
+
+    .border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside h6 { 
+        font-size: 10px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .team_name{
+        font-size:13px !important;
+    }
+    .team_rank{
+        font-size:12px !important;
+    }
+</style>
+
+<!--light-red-light-blue TABLE OUTLINE COLOR-->
+<div class="light-red-light-blue-table-oklahoma-st">
+    <div class="border-light-red-light-blue-outline-header-oklahoma-st">
+        <div>
+            <h6>RUSH: 134</h6>
+            <h6>OYPR: 5.1</h6>
+            <h6>PASS: 261</h6>
+        </div>
+
+        <div>
+            <h6 class="team_name">OKLAHOMA STATE COWBOYS</h6>
+            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 7.5</small>
+        </div>
+
+        <div>
+            <h6>RUSH: 105</h6>
+            <h6>DYPR: 4.3</h6>
+            <h6>PASS: 215</h6>
+        </div>
+    </div>
+
+    <table class="table_ou">
+        <thead>
+            <tr>
+                <th>SITE/FOE</th>
+                <th>DATE</th>
+                <th>SU</th>
+                <th>PF-PA</th>
+                <th>LINE</th>
+                <th>ROLE</th>
+                <th>OU RESULTS</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            
+        <tr style="background-color: #F26522;color:white !important;">
+                    <td class="first-column"></td>
+                    <td style="color: white !important;">DATE</td>
+                    <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                    
+                    <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                </tr>
+        <tr>
+                <td class="first-column">S DAKOTA ST</td>
+                <td class="categories-border-right">8/31</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-3 ATS Game One</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARKANSAS</td>
+                <td class="categories-border-right">9/7</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Two</td>
+            </tr> <tr>
+                <td class="first-column">@ Tulsa</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">11-1 ATS Game Three</td>
+            </tr> <tr>
+                <td class="first-column">UTAH •</td>
+                <td class="categories-border-right">9/21</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">3-0 Ou Game Four</td>
+            </tr> <tr>
+                <td class="first-column">@ Kansas St •</td>
+                <td class="categories-border-right">9/28</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">16-1 SU Game Five</td>
+            </tr> <tr>
+                <td class="first-column">W VIRGINIA •</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 Ou Game Six</td>
+            </tr> <tr>
+                <td class="first-column">@ Byu •</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">3-0 ATS Game Seven</td>
+            </tr> <tr>
+                <td class="first-column">@ Baylor •</td>
+                <td class="categories-border-right">10/26</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">7-2 ATS Game Eight</td>
+            </tr> <tr>
+                <td class="first-column">ARIZONA ST •</td>
+                <td class="categories-border-right">11/2</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 oU Game Nine</td>
+            </tr> <tr>
+                <td class="first-column">@ Tcu •</td>
+                <td class="categories-border-right">11/9</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-1 ATS Game Ten</td>
+            </tr> <tr>
+                <td class="first-column">TEXAS TECH •</td>
+                <td class="categories-border-right">11/23</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-1 ATS Game Eleven</td>
+            </tr> <tr>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">11/29</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-6 ATS Game Twelve</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st"  style="margin-top:10px;">
+        <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
+            <h6 style="text-align:center;">COWBOYS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+        </div>
+    </div>
+    <div class="tendecies-light-red-light-blue-wrapper-table-between">
+    <div class="col-sm-4" style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Home</h6>
+                <h6 style="margin-top:0px;">11-7</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">6-7</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">5-0</h6>
+            </div>
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">4-3</h6>
+            </div>
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:25%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Away</h6>
+                <h6 style="margin-top:0px;">12-8</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">5-2</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">7-6</h6>
+            </div>   
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">3-0</h6>
+            </div>    
+        </div> 
+        <div class="vr-custom-for-table"></div>
+        <div class="col-sm-4"  style="width:50%;">
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Win</h6>
+                <h6 style="margin-top:0px;">16-9</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Off Loss</h6>
+                <h6 style="margin-top:0px;">7-4</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Win</h6>
+                <h6 style="margin-top:0px;">16-4</h6>
+            </div> 
+            <div class="tendecies-score-data-flex">
+                <h6 style="margin-top:0px;">Foe off Loss</h6>
+                <h6 style="margin-top:0px;">7-9</h6>
+            </div> 
+        </div> 
+   </div>
+</div>
+
+<!--### light-red-light-blue TABLE SOLID COLOR-->
+<div class="light-red-light-blue-solid-table">
+    <div class="border-light-red-light-blue-solid-header-oklahoma-st">
+        <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 2-0 • FAVS: 2-4 • DOGS: 1-0</h6>
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
+        <div>
+            <img src="{{ asset('img/CFB_Helmets/oklastate.png') }}" width="175" height="175" class="img-fluid" alt="">
+        </div>
+        <div class="outline-tendencies-wrapper">
+            <div class="outline-tendencies">
+                <h6>COWBOYS Q3 TENDENCIES</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>12-1 vs foe off $ATS Win</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>6-1 Home off DD $ATS Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>10-4 vs foe off Home</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>0-3 oU vs SEC foes</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
+        <div class="outline-tendencies w-100">
+            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+        </div>
+    </div>
+
+    <div class="tendecies-light-red-light-blue-wrapper-table-between">
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Home</h6>
+                <h6>10-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>5-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Dog</h6>
+                <h6>5-0</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H Conf</h6>
+                <h6>4-2</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>Away</h6>
+                <h6>8-6</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>3-2</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Dog</h6>
+                <h6>5-4</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A Conf</h6>
+                <h6>4-5</h6>
+            </div>
+        </div>
+        <div class="vr-custom-for-table"></div>
+        <div class="">
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>H off Away</h6>
+                <h6>7-3</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Home</h6>
+                <h6>3-0</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>A off Home</h6>
+                <h6>6-5</h6>
+            </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
+                <h6>2nd BB Away</h6>
+                <h6>2-1</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-light-red-light-blue-solid-header-oklahoma-st">
+        <h6>COWBOYS DIVISION DATA SINCE 2021</h6>
+
+
+        <div class="border-light-red-light-blue-solid-header-oklahoma-st-between mt-2">
+            <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white">
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>Home</h6>
+                    <h6>2-3</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>H Fav</h6>
+                    <h6>1-1</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>H Dog</h6>
+                    <h6>1-2</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>HvRvg</h6>
+                    <h6>0-1</h6>
+                </div>
+            </div>
+          
+            <div class="vr-custom-for-table"></div>
+            <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white">
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>Away</h6>
+                    <h6>4-3</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>A&nbsp;Fav</h6>
+                    <h6>1-0</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>A Dog</h6>
+                    <h6>3-3</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>A&nbsp;wRvg</h6>
+                    <h6>1-1</h6>
+                </div>
+            </div>
+            <div class="vr-custom-for-table"></div>
+            <div class="">
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>Off Win</h6>
+                    <h6>3-5</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>Off Loss</h6>
+                    <h6>2-1</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>vs Conf</h6>
+                    <h6>4-6</h6>
+                </div>
+                <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
+                    <h6>Vs NConf</h6>
+                    <h6>2-0</h6>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
