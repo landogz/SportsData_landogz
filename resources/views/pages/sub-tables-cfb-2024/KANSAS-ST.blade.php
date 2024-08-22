@@ -30,7 +30,7 @@
     }
 
     .light-red-light-blue-table-wildcats thead tr { 
-        background-color: black;
+        background-color: #A7A7A7;
         border-bottom: 1px solid #083050;
         color: white;
     }
