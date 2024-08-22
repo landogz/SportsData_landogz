@@ -30,7 +30,7 @@
     }
 
     .light-red-light-blue-table-tennesse thead tr { 
-        background-color: black;
+        background-color: #58595B;
         border-bottom: 1px solid #083050;
         color: white;
     }

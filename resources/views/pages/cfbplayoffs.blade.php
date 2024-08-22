@@ -250,6 +250,30 @@
         .orange-violet-table-lsu{
             grid-area: 27;
         }
+
+
+        .light-red-light-blue-table{
+            grid-area: 30;
+        }
+        .light-red-light-blue-table-clemson{
+            grid-area: 32;
+        }
+        .light-red-light-blue-table-tennesse{
+            grid-area: 34;
+        }
+        .sky-blue-black-table{
+            grid-area: 36;
+        }
+        
+        .light-red-light-blue-table-wildcats{
+            grid-area: 38;
+        }
+        .light-red-light-blue-table-oklahoma-st{
+            grid-area: 40;
+        }
+
+
+
        
     }
     .categories-border-right{
