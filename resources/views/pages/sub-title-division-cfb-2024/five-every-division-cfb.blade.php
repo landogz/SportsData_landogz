@@ -121,7 +121,7 @@
                             <h6>0-0</h6>
                         </div>
                         <div class="py-1">
-                            <h3>Dirty Dozen Second Six</h3>  
+                            <h3>Dirty Dozen 2nd Six</h3>  
                         </div>
                         
                     </div>     

@@ -1,51 +1,51 @@
-<style> .border-dark-red-light-brown-outline-header {
+<style> .border-dark-red-light-brown-outline-header-iowa {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #C55E18;
+        border: 1px solid #E11547;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
     }
 
-    .border-dark-red-light-brown-outline-header h6 { 
+    .border-dark-red-light-brown-outline-header-iowa h6 { 
         font-size: 10px;
-        color: #C55E18;
+        color: #E11547;
         font-weight: 800;
     }
 
-    .border-dark-red-light-brown-outline-header small { 
+    .border-dark-red-light-brown-outline-header-iowa small { 
         /* font-size: 80% !important; */
-        color: #C55E18;
+        color: #E11547;
     }
 
-    .dark-red-light-brown-table th{ 
+    .dark-red-light-brown-table-iowa th{ 
         font-size: 9px;
         white-space: nowrap;
     }
 
-    .dark-red-light-brown-table table { 
+    .dark-red-light-brown-table-iowa table { 
     margin: 20px auto;
         border: 2px solid #000000;
     }
-    .dark-red-light-brown-table thead tr { 
-        background-color: transparent;
+    .dark-red-light-brown-table-iowa thead tr { 
+        background-color: black;
         border-bottom: 1px solid #000;
-        color: #C55E18;
+        color: white;
     }
 
-    .dark-red-light-brown-table table tbody tr .first-column {
+    .dark-red-light-brown-table-iowa table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #C55E18;
+        background-color: #E11547;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
 
-    .dark-red-light-brown-table table tbody tr {
+    .dark-red-light-brown-table-iowa table tbody tr {
         border-bottom: 1px solid #AFBFCE;
     }
 
-    .dark-red-light-brown-table table tbody tr td {
+    .dark-red-light-brown-table-iowa table tbody tr td {
         font-size: 9px;
         font-weight: 800;
         white-space: nowrap;
@@ -53,8 +53,8 @@
     padding: 0px 5px !important;
     }
 
-    .border-dark-red-light-brown-solid-header { 
-        background-color: #C55E18;
+    .border-dark-red-light-brown-solid-header-iowa { 
+        background-color: #E11547;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -67,24 +67,24 @@
         font-weight: 700;
     }
 
-    .tendencies-dark-red-light-brown-wrapper {
+    .tendencies-dark-red-light-brown-wrapper-iowa {
         display: flex;
         gap: 10px;
         align-items: center;
         justify-content: space-between;
     }
 
-    .tendencies-dark-red-light-brown-wrapper .outline-tendencies {
+    .tendencies-dark-red-light-brown-wrapper-iowa .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #C55E18;
+        border: 2px solid #E11547;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
 
-    .tendencies-dark-red-light-brown-wrapper .outline-tendencies h6 {
+    .tendencies-dark-red-light-brown-wrapper-iowa .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #C55E18;
+        color: #E11547;
         font-weight: 800;
     }
 
@@ -123,23 +123,23 @@
         text-align: left;
     }
 
-    .border-dark-red-light-brown-solid-header-between { 
+    .border-dark-red-light-brown-solid-header-iowa-between { 
         display: flex;
         justify-content: center;
         /* padding-inline: 20px; */
     }
 
-    .border-dark-red-light-brown-solid-header-between div {
+    .border-dark-red-light-brown-solid-header-iowa-between div {
         padding-inline: 5px;
     } 
 
 
-    .border-dark-red-light-brown-solid-header-between-white-inside {
+    .border-dark-red-light-brown-solid-header-iowa-between-white-inside {
         display: flex;
         gap: 10px;
     }
     
-    .border-dark-red-light-brown-solid-header-between-white-inside h6 { 
+    .border-dark-red-light-brown-solid-header-iowa-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
         color: white;
@@ -154,8 +154,8 @@
 </style>
 
 <!--dark-red-light-brown TABLE OUTLINE COLOR-->
-<div class="dark-red-light-brown-table">
-    <div class="border-dark-red-light-brown-outline-header">
+<div class="dark-red-light-brown-table-iowa">
+    <div class="border-dark-red-light-brown-outline-header-iowa">
         <div>
             <h6>RUSH: 0</h6>
             <h6>OYPR: 0</h6>
@@ -189,7 +189,7 @@
         </thead>
 
         <tbody>
-        <tr style="background-color: #C55E18;color:white;">
+        <tr style="background-color: #E11547;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
@@ -280,7 +280,7 @@
         </tbody>
     </table>
 
-    <div class="tendencies-dark-red-light-brown-wrapper"  style="margin-top:10px;">
+    <div class="tendencies-dark-red-light-brown-wrapper-iowa"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
             <h6 style="text-align:center;">HAWKEYES ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
@@ -347,12 +347,12 @@
 
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
-    <div class="border-dark-red-light-brown-solid-header">
+    <div class="border-dark-red-light-brown-solid-header-iowa">
         <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 1-1 • FAVS: 4-3 • DOGS: 2-0</h6>
     </div>
 
-    <div class="tendencies-dark-red-light-brown-wrapper">
+    <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div>
             <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
@@ -383,7 +383,7 @@
         </div>
     </div>
 
-    <div class="tendencies-dark-red-light-brown-wrapper">
+    <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div class="outline-tendencies w-100">
             <h6>HAWKEYES ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
         </div>
@@ -448,63 +448,63 @@
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header">
+    <div class="border-dark-red-light-brown-solid-header-iowa">
         <h6>LONGHORNS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-between mt-2">
-            <div class="border-dark-red-light-brown-solid-header-between-white">
-            <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+        <div class="border-dark-red-light-brown-solid-header-iowa-between mt-2">
+            <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
+            <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Home</h6>
                     <h6>1-2</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Favs</h6>
                     <h6>0-1</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Dogs</h6>
                     <h6>1-1</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>HvRvg</h6>
                     <h6>0-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
-            <div class="border-dark-red-light-brown-solid-header-between-white">
-            <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
+            <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Away</h6>
                     <h6>8-7</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Favs</h6>
                     <h6>1-4</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Dogs</h6>
                     <h6>7-3</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>AwRvg</h6>
                     <h6>6-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Off Win</h6>
                     <h6>6-8</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6> Off Loss</h6>
                     <h6>3-1</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>vs Conf</h6>
                     <h6>6-6</h6>
                 </div>
-                <div class="border-dark-red-light-brown-solid-header-between-white-inside">
+                <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Non Conf </h6>
                     <h6>3-3</h6>
                 </div>

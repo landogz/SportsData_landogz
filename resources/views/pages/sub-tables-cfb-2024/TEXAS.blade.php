@@ -226,8 +226,9 @@
             </tr> <tr>
                 <td class="first-column">vs Oklahoma •*</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"3-1 ATS Game Six></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4</td>
+                <td colspan="3" style="color: black !important;">3-1 ATS Game Six</td>
             </tr> <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">10/19</td>

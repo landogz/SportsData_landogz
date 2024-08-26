@@ -113,7 +113,10 @@
     .border-blue-light-gray-with-darker-solid-header .fourteen-px,
     .border-yellow-orange-with-blueish-solid-header .fourteen-px,.border-orange-violet-solid-header-misso .fourteen-px,.border-orange-violet-solid-header-lsu .fourteen-px,
     .border-light-red-light-blue-solid-header-clemson .fourteen-px,.border-light-red-light-blue-solid-header-tennesse .fourteen-px,.border-light-red-light-blue-solid-header-wildcats .fourteen-px
-    ,.border-light-red-light-blue-solid-header-oklahoma-st .fourteen-px{
+    ,.border-light-red-light-blue-solid-header-oklahoma-st .fourteen-px ,.border-dark-red-light-brown-solid-header-texas-a-m .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-arizona-w .fourteen-px ,.border-dark-red-light-brown-solid-header-nc-st .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-usc-t .fourteen-px ,.border-dark-red-light-brown-solid-header-kansas-j .fourteen-px
+    ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px{
         font-size: 14px !important;
     }
 
@@ -272,6 +275,30 @@
             grid-area: 40;
         }
 
+        .orange-violet-table{
+            grid-area: 43;
+        }
+        .dark-red-light-brown-table-texas-a-m{
+            grid-area: 45;
+        }
+        .dark-red-light-brown-table-arizona-w{
+            grid-area: 47;
+        }
+        .dark-red-light-brown-table-nc-st{
+            grid-area: 49;
+        }
+        
+        .dark-red-light-brown-table-usc-t{
+            grid-area: 51;
+        }
+        .dark-red-light-brown-table-kansas-j{
+            grid-area: 53;
+        }
+        
+        .dark-red-light-brown-table-iowa{
+            grid-area: 55;
+        }
+
 
 
        
@@ -379,7 +406,9 @@
         <!-- @include('pages.sub-tables-cfb-2024.USC') -->
         <!-- @include('pages.sub-tables-cfb-2024.KANSAS') -->
         <!-- @include('pages.sub-tables-cfb-2024.IOWA') -->
-       
+         
+        @include('pages.sub-tables-cfb-2024.IOWA')
+        --}}
 
         
         <div class="column-span-every-division">
@@ -392,9 +421,8 @@
         @include('pages.sub-tables-cfb-2024.NC-ST')
         @include('pages.sub-tables-cfb-2024.USC')
         @include('pages.sub-tables-cfb-2024.KANSAS')
-        @include('pages.sub-tables-cfb-2024.IOWA')
         
-        --}}
+
     </div>
 </div>
 

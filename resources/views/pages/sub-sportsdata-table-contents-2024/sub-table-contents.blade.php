@@ -216,6 +216,13 @@ h4.interactive {
 
 }
 
+
+.table-of-contents-grid p {
+    font-size: 14px !important;
+}
+.in-this-issue-below-row h6 {
+    font-size: 13px !important;
+}
 </style>
 <div class="sports-data-table-contents-wrapper">
 
@@ -417,8 +424,6 @@ h4.interactive {
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
-                    Our Plans to update these pages Wednesdays by 9pm EST which illuminates emerging Tendencies enhancing our Winning Experience
-                    <br><br>
                     Best of all .... Thanks for joining SportsData for your winning information this 2024 NFL football season ...
                     <br><br>
                     May The Ball Bounce Our Way! 
@@ -427,7 +432,7 @@ h4.interactive {
             </div>
 
             <div class="table-contents-issue-bg">
-                <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
+                <h6 style="margin-bottom:20px;text-align:center;margin-top: 50px;">Table of Contents</h6>
 
                 <div class="in-this-issue-below">
                     {{-- <div class="in-this-issue-below-row">
@@ -467,7 +472,7 @@ h4.interactive {
             </div>
         </div>
 
-        <div class="abbreviations-legend-wrapper">
+        <div class="abbreviations-legend-wrapper" style="margin-top: 20px;">
             <div class="sports-data-header">
                 <h2>Abbreviations Legend</h2>
             </div>

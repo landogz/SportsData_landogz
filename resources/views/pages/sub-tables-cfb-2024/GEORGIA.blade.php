@@ -212,17 +212,20 @@
             </tr> <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">9/14</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-4 L5</td>
                 <td colspan="3" style="color: black !important;">30-0 SU Game Three</td>
             </tr> <tr>
                 <td class="first-column">@ Alabama •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4</td>
                 <td colspan="3" style="color: black !important;">1-5 ATS Game Four</td>
             </tr> <tr>
                 <td class="first-column">AUBURN •</td>
                 <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">6-1 L7</td>
                 <td colspan="3" style="color: black !important;">1-3 oU Game Five</td>
             </tr> <tr>
                 <td class="first-column">MISS STATE •</td>
@@ -237,7 +240,8 @@
             </tr> <tr>
                 <td class="first-column">vs Florida •**</td>
                 <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">5-2 L7</td>
                 <td colspan="3" style="color: black !important;">6-1 ATS Game Eight</td>
             </tr> <tr>
                 <td class="first-column">at Ole Miss •</td>
@@ -247,7 +251,8 @@
             </tr> <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td class="categories-border-right">11/16</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">5-0 L5 | 3-1 L4H</td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Ten</td>
             </tr> <tr>
                 <td class="first-column">UMASS</td>
@@ -257,7 +262,8 @@
             </tr> <tr>
                 <td class="first-column">GA TECH</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">6-0 SU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

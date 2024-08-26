@@ -231,7 +231,8 @@
             </tr> <tr>
                 <td class="first-column">@ Lsu •</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-5 L5A</td>
                 <td colspan="3" style="color: black !important;">4-0 SU Game Seven</td>
             </tr> <tr>
                 <td class="first-column">OKLAHOMA •</td>
@@ -256,7 +257,8 @@
             </tr> <tr>
                 <td class="first-column">MISS STATE •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-4 L4H</td>
                 <td colspan="3" style="color: black !important;">0-6 oU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

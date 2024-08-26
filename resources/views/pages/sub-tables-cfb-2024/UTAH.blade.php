@@ -223,12 +223,14 @@
             </tr> <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3H</td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Five</td>
             </tr> <tr>
                 <td class="first-column">@ Arizona St •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-0 L4 | 3-1 L4A</td>
                 <td colspan="3" style="color: black !important;">13-1 ATS Game Six</td>
             </tr> <tr>
                 <td class="first-column">TCU •</td>
@@ -248,7 +250,8 @@
             </tr> <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">11/16</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">6-2 L8 | 4-0 L4A</td>
                 <td colspan="3" style="color: black !important;">6-1 Ou Game Ten</td>
             </tr> <tr>
                 <td class="first-column">IOWA ST •</td>

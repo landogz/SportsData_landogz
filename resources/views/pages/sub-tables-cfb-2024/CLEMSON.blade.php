@@ -213,7 +213,8 @@
             </tr> <tr>
                 <td class="first-column">NC STATE •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4H</td>
                 <td colspan="3" style="color: black !important;">9-0 SU Game Three</td>
             </tr> <tr>
                 <td class="first-column">STANFORD •</td>
@@ -223,12 +224,14 @@
             </tr> <tr>
                 <td class="first-column">@ Florida St •</td>
                 <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">5-1 L6 | 3-1 L4A</td>
                 <td colspan="3" style="color: black !important;">13-0 SU Game Five</td>
             </tr> <tr>
                 <td class="first-column">@ Wake Forest •</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4 | 1-4 L5A</td>
                 <td colspan="3" style="color: black !important;">1-4 oU Game Six</td>
             </tr> <tr>
                 <td class="first-column">VIRGINIA •</td>
@@ -238,7 +241,8 @@
             </tr> <tr>
                 <td class="first-column"> LOUISVILLE •</td>
                 <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">6-0 L6 | 3-0 L3H</td>
                 <td colspan="3" style="color: black !important;">11-2 SU Game Eight</td>
             </tr> <tr>
                 <td class="first-column">@ Va Tech •</td>
@@ -258,7 +262,8 @@
             </tr> <tr>
                 <td class="first-column">S CAROLINA</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">8-2 SU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

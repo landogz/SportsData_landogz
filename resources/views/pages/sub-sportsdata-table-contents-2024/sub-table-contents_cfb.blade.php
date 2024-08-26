@@ -361,7 +361,7 @@ h4.interactive {
           </div>
 
           <br>
-          <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;">
+          <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 20px;">
 
           <div class="container_score1">
 				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">

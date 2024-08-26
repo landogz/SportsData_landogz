@@ -223,7 +223,8 @@
             </tr> <tr>
                 <td class="first-column">OKLA STATE •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3</td>
                 <td colspan="3" style="color: black !important;">3-1 ATS Game Five</td>
             </tr> <tr>
                 <td class="first-column">@ Colorado •</td>
@@ -238,7 +239,8 @@
             </tr> <tr>
                 <td class="first-column">KANSAS •</td>
                 <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;">0-7 oU Game Eight</td>
             </tr> <tr>
                 <td class="first-column">@ Houston •</td>
@@ -258,7 +260,8 @@
             </tr> <tr>
                 <td class="first-column">@ Iowa St •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-4 L4 | 1-4 L5A</td>
                 <td colspan="3" style="color: black !important;">6-0 SU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

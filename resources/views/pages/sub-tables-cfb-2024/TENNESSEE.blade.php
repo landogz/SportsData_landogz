@@ -227,17 +227,20 @@
             </tr> <tr>
                 <td class="first-column">FLORIDA •</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-3 L3</td>
                 <td colspan="3" style="color: black !important;">5-0 ATS Game Six</td>
             </tr> <tr>
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">10/19</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4 | 1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">1-6 ATS Game Seven</td>
             </tr> <tr>
                 <td class="first-column">KENTUCKY •</td>
                 <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3</td>
                 <td colspan="3" style="color: black !important;">6-1 ATS Game Eight</td>
             </tr> <tr>
                 <td class="first-column">MISS STATE •</td>
@@ -247,7 +250,8 @@
             </tr> <tr>
                 <td class="first-column">@ Georgia •</td>
                 <td class="categories-border-right">11/16</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-5 L5 | 1-3 L4A</td>
                 <td colspan="3" style="color: black !important;">1-3 ATS Game Ten</td>
             </tr> <tr>
                 <td class="first-column">UTEP</td>
@@ -257,7 +261,8 @@
             </tr> <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">2-5-1 L8</td>
                 <td colspan="3" style="color: black !important;">61-5 ATS Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

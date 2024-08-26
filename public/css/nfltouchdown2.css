@@ -583,7 +583,8 @@ padding: 0px 5px !important;
 .tendecies-yellow-orange-with-blueish-wrapper-table-between,
 .tendecies-red-wrapper-table-between,
 .border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between,.border-light-red-light-blue-solid-header-clemson-between,.border-light-red-light-blue-solid-header-tennesse-between
-,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between {
+,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between,.border-dark-red-light-brown-solid-header-texas-a-m-between,.border-dark-red-light-brown-solid-header-arizona-w-between
+,.border-dark-red-light-brown-solid-header-nc-st-between,.border-dark-red-light-brown-solid-header-usc-t-between,.border-dark-red-light-brown-solid-header-kansas-j-between,.border-dark-red-light-brown-solid-header-iowa-between {
     justify-content: space-between !important;
     /* gap: 11px;
     width: 90% !important; */
@@ -622,7 +623,12 @@ padding: 0px 5px !important;
 .border-crimson-yellow-crimson-red-solid-header-between-white-inside,
 .border-blue-light-gray-with-darker-solid-header-between-white-inside,
 .border-yellow-orange-with-blueish-solid-header-between-white-inside,
-.border-orange-violet-solid-header-misso-between-white-inside{
+.border-orange-violet-solid-header-misso-between-white-inside,
+.border-orange-violet-solid-header-lsu-between-white-inside,.border-light-red-light-blue-solid-header-clemson-between-white-inside
+,.border-light-red-light-blue-solid-header-tennesse-between-white-inside,.border-light-red-light-blue-solid-header-wildcats-between-white-inside
+,.border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside,.border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside
+,.border-dark-red-light-brown-solid-header-arizona-w-between-white-inside,.border-dark-red-light-brown-solid-header-nc-st-between-white-inside
+,.border-dark-red-light-brown-solid-header-usc-t-between-white-inside,.border-dark-red-light-brown-solid-header-kansas-j-between-white-inside{
     display: grid !important;
     grid-template-columns: 75px 1fr !important;
     gap: 0 !important;
@@ -661,7 +667,8 @@ padding: 0px 5px !important;
 .border-blue-light-gray-with-darker-solid-header-between,
 .border-yellow-orange-with-blueish-solid-header-between,
 .border-orange-violet-solid-header-misso-between,.border-orange-violet-solid-header-lsu-between,.border-light-red-light-blue-solid-header-clemson-between,.border-light-red-light-blue-solid-header-tennesse-between
-,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between{
+,.border-light-red-light-blue-solid-header-wildcats-between,.border-light-red-light-blue-solid-header-oklahoma-st-between,.border-dark-red-light-brown-solid-header-texas-a-m-between,.border-dark-red-light-brown-solid-header-arizona-w-between
+,.border-dark-red-light-brown-solid-header-nc-st-between,.border-dark-red-light-brown-solid-header-usc-t-between,.border-dark-red-light-brown-solid-header-kansas-j-between,.border-dark-red-light-brown-solid-header-iowa-between{
     gap: 0px !important;
 }
 
@@ -697,6 +704,11 @@ padding: 0px 5px !important;
 .border-crimson-yellow-crimson-red-solid-header-between-white-inside h6,
 .border-blue-light-gray-with-darker-solid-header-between-white-inside h6,
 .border-yellow-orange-with-blueish-solid-header-between-white-inside h6,
-.border-orange-violet-solid-header-misso-between-white-inside h6{
+.border-orange-violet-solid-header-misso-between-white-inside h6,.border-orange-violet-solid-header-lsu-between-white-inside h6
+,.border-light-red-light-blue-solid-header-clemson-between-white-inside h6
+,.border-light-red-light-blue-solid-header-tennesse-between-white-inside h6,.border-light-red-light-blue-solid-header-wildcats-between-white-inside h6
+,.border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside h6,.border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside h6
+,.border-dark-red-light-brown-solid-header-arizona-w-between-white-inside h6,.border-dark-red-light-brown-solid-header-nc-st-between-white-inside h6
+,.border-dark-red-light-brown-solid-header-usc-t-between-white-inside h6,.border-dark-red-light-brown-solid-header-kansas-j-between-white-inside h6{
     text-align: start !important;
 }

@@ -223,12 +223,14 @@
             </tr> <tr>
                 <td class="first-column">@ Kansas St •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-3 L3</td>
                 <td colspan="3" style="color: black !important;">16-1 SU Game Five</td>
             </tr> <tr>
                 <td class="first-column">W VIRGINIA •</td>
                 <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">7-1-1 L9</td>
                 <td colspan="3" style="color: black !important;">6-2 Ou Game Six</td>
             </tr> <tr>
                 <td class="first-column">@ Byu •</td>
@@ -238,7 +240,8 @@
             </tr> <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">7-2 ATS Game Eight</td>
             </tr> <tr>
                 <td class="first-column">ARIZONA ST •</td>
@@ -248,12 +251,14 @@
             </tr> <tr>
                 <td class="first-column">@ Tcu •</td>
                 <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">4-1 ATS Game Ten</td>
             </tr> <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-6 L7 | 0-5 L5H</td>
                 <td colspan="3" style="color: black !important;">4-1 ATS Game Eleven</td>
             </tr> <tr>
                 <td class="first-column">@ Colorado •</td>

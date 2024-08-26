@@ -208,7 +208,8 @@
             <tr>
                 <td class="first-column">BOSTON COLL •</td>
                 <td class="categories-border-right">9/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5 | 3-0 L3H</td>
                 <td colspan="3" style="color: black !important;">3-1 Ou Game Two</td>
             </tr> <tr>
                 <td class="first-column">MEMPHIS</td>
@@ -228,7 +229,8 @@
             </tr> <tr>
                 <td class="first-column">CLEMSON •</td>
                 <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-5 L6 | 1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">0-5 oU Game Six</td>
             </tr> <tr>
                 <td class="first-column">@ Duke •</td>
@@ -238,7 +240,8 @@
             </tr> <tr>
                 <td class="first-column">@ Miami Fla •</td>
                 <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5A</td>
                 <td colspan="3" style="color: black !important;">8-2 Ou Game Eight</td>
             </tr> <tr>
                 <td class="first-column">N CAROLINA •</td>
@@ -258,7 +261,8 @@
             </tr> <tr>
                 <td class="first-column">FLORIDA</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4H</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr> <tr>
                 <td class="first-column"></td>

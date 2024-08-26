@@ -214,12 +214,14 @@
             </tr> <tr>
                 <td class="first-column">@ Oregon St</td>
                 <td class="categories-border-right">9/14</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4A</td>
                 <td colspan="3" style="color: black !important;">7-0 SU Game Three</td>
             </tr> <tr>
                 <td class="first-column">@ Ucla •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">2-8 ATS Game Four</td>
             </tr> <tr>
                 <td class="first-column">MICHIGAN ST •</td>
