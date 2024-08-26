@@ -436,8 +436,8 @@ h4.interactive {
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">KNOCKIN ON THE DOOR</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">5) Alabama • 6) Ole Miss  • 7) Notre Dame  • 8) Michigan</h6>
                 <br>
-                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">BEST OF THE REST</h6>
-                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">9) Penn St • 10) Florida St • 11) Missouri  • 12) Lsu  • </h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">LAST FOUR</h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">9) Penn St • 10) Florida St • 11) Missouri • 12) Lsu • </h6>
                 <br>
                 <h6 style="margin-bottom:10px;text-align:center;font-size: 17px;">COMING SOON</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 17px;">THE DIRTY DOZEN</h6>

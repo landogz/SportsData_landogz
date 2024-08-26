@@ -371,14 +371,30 @@
         @include('pages.sub-tables-cfb-2024.KANSAS-ST')
         @include('pages.sub-tables-cfb-2024.OKLAHOMA-ST')
         {{--  @include('pages.sub-tables-cfb-2024.MIAMI')
+ 
+
           <!-- @include('pages.sub-tables-cfb-2024.MIAMI-A-M') -->
         <!-- @include('pages.sub-tables-cfb-2024.ARIZONA') -->
         <!-- @include('pages.sub-tables-cfb-2024.NC-ST') -->
         <!-- @include('pages.sub-tables-cfb-2024.USC') -->
         <!-- @include('pages.sub-tables-cfb-2024.KANSAS') -->
         <!-- @include('pages.sub-tables-cfb-2024.IOWA') -->
-        --}}
+       
 
+        
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2024.five-every-division-cfb')
+        </div>
+
+        @include('pages.sub-tables-cfb-2024.MIAMI')
+        @include('pages.sub-tables-cfb-2024.TEXAS-A&M')
+        @include('pages.sub-tables-cfb-2024.ARIZONA')
+        @include('pages.sub-tables-cfb-2024.NC-ST')
+        @include('pages.sub-tables-cfb-2024.USC')
+        @include('pages.sub-tables-cfb-2024.KANSAS')
+        @include('pages.sub-tables-cfb-2024.IOWA')
+        
+        --}}
     </div>
 </div>
 
