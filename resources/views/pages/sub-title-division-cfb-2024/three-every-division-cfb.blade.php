@@ -121,7 +121,7 @@
                             <h6>0-0</h6>
                         </div>
                         <div class="py-1">
-                            <h3>Best Of The Rest</h3>  
+                            <h3>Last Four</h3>  
                         </div>
                         
                     </div>     

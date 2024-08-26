@@ -254,7 +254,7 @@
                 <td class="categories-border-right">11/30</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr>
+            </tr> <tr> 
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
