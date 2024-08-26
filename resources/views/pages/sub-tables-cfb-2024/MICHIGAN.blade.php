@@ -222,7 +222,8 @@
             </tr> <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3</td>
                 <td colspan="3" style="color: black !important;">4-1 ATS Game Five</td>
             </tr> <tr>
                 <td class="first-column">@ Washington •</td>
@@ -232,12 +233,14 @@
             </tr> <tr>
                 <td class="first-column">@ Illinois •</td>
                 <td class="categories-border-right">10/19</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-3 L3</td>
                 <td colspan="3" style="color: black !important;">5-0 ATS Game Seven</td>
             </tr> <tr>
                 <td class="first-column">MICHIGAN ST •</td>
                 <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4 | 1-4 L5H</td>
                 <td colspan="3" style="color: black !important;">7-2 Ou Game Eigh</td>
             </tr> <tr>
                 <td class="first-column">OREGON •</td>
@@ -247,7 +250,8 @@
             </tr> <tr>
                 <td class="first-column">@ Indiana •</td>
                 <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3-1 L5A</td>
                 <td colspan="3" style="color: black !important;">4-0 ATS Game Ten</td>
             </tr> <tr>
                 <td class="first-column">N’WESTERN •</td>
@@ -257,7 +261,8 @@
             </tr> <tr>
                 <td class="first-column">@ Ohio St •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3 | 3-1 L4A</td>
                 <td colspan="3" style="color: black !important;">10-0 Ou Game Twelve
                 </td>
             </tr> <tr>

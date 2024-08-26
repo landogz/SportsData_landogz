@@ -212,7 +212,8 @@ padding: 0px 5px !important;
             </tr> <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">5-0 ATS Game Four</td>
             </tr> <tr>
                 <td class="first-column">@ Vanderbilt •</td>
@@ -227,7 +228,8 @@ padding: 0px 5px !important;
             </tr> <tr>
                 <td class="first-column">@ Tennessee •</td>
                 <td class="categories-border-right">10/19</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4 / 3-1 L4A</td>
                 <td colspan="3" style="color: black !important;">19-2 SU Game Seven</td>
             </tr> <tr>
                 <td class="first-column">MISSOURI •</td>
@@ -237,7 +239,8 @@ padding: 0px 5px !important;
             </tr> <tr>
                 <td class="first-column">@ Lsu •</td>
                 <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5A</td>
                 <td colspan="3" style="color: black !important;">4-1 Ou Game Nine</td>
             </tr> <tr>
                 <td class="first-column"> MERCER</td>
@@ -252,7 +255,8 @@ padding: 0px 5px !important;
             </tr> <tr>
                 <td class="first-column">AUBURN •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3H</td>
                 <td colspan="3" style="color: black !important;">1-4 ATS Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

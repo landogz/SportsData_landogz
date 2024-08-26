@@ -227,12 +227,14 @@
             </tr> <tr>
                 <td class="first-column">LOUISVILLE</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-4 L4</td>
                 <td colspan="3" style="color: black !important;">8-2 ATS Game Five</td>
             </tr> <tr>
                 <td class="first-column">STANFORD</td>
                 <td class="categories-border-right">10/12</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;">6-1 SU Game Six</td>
             </tr> <tr>
                 <td class="first-column">vs Ga Tech*</td>
@@ -262,7 +264,8 @@
             </tr> <tr>
                 <td class="first-column">@ Usc</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-4 L4A</td>
                 <td colspan="3" style="color: black !important;">4-1 Ou Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

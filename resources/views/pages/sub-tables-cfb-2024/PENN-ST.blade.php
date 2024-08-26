@@ -215,7 +215,8 @@
             </tr> <tr>
                 <td class="first-column">ILLINOIS •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;">0-4 oU Game Four</td>
             </tr> <tr>
                 <td class="first-column">UCLA •</td>
@@ -230,12 +231,14 @@
             </tr> <tr>
                 <td class="first-column">@ Wisconsin •</td>
                 <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3</td>
                 <td colspan="3" style="color: black !important;">6-2 SU Game Seven</td>
             </tr> <tr>
                 <td class="first-column">OHIO ST •</td>
                 <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">6-2 L8 | 4-1 L5H</td>
                 <td colspan="3" style="color: black !important;">7-1 ATS Game Eight</td>
             </tr> <tr>
                 <td class="first-column">WASHINGTON •</td>
@@ -255,7 +258,8 @@
             </tr> <tr>
                 <td class="first-column">MARYLAND •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-0 L3 | 3-1 L4H</td>
                 <td colspan="3" style="color: black !important;">1-4 oU Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

@@ -219,7 +219,8 @@
             </tr> <tr>
                 <td class="first-column">VANDERBILT •</td>
                 <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4HA</td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Four</td>
             </tr> <tr>
                 <td class="first-column">@ Texas A&M •</td>
@@ -249,7 +250,8 @@
             </tr> <tr>
                 <td class="first-column">@ South Carolina •</td>
                 <td class="categories-border-right">11/16</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">5-0 L5</td>
                 <td colspan="3" style="color: black !important;">3-1 Ou Game Ten</td>
             </tr> <tr>
                 <td class="first-column">@ Miss State •</td>
@@ -259,7 +261,8 @@
             </tr> <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5H</td>
                 <td colspan="3" style="color: black !important;">3-1 ATS Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>

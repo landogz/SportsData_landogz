@@ -227,7 +227,8 @@
             </tr> <tr>
                 <td class="first-column">@ Michigan St •</td>
                 <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">7-0 L7 | 3-0 L3A</td>
                 <td colspan="3" style="color: black !important;">31-2 SU Game Four</td>
             </tr> <tr>
                 <td class="first-column">IOWA •</td>
@@ -247,7 +248,8 @@
             </tr> <tr>
                 <td class="first-column">@ Penn St •</td>
                 <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">2-6 L8 | 1-4 L5A</td>
                 <td colspan="3" style="color: black !important;">0-4 ATS Game Eight</td>
             </tr> <tr>
                 <td class="first-column">PURDUE •</td>
@@ -262,12 +264,14 @@
             </tr> <tr>
                 <td class="first-column">INDIANA •</td>
                 <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-4 L5H</td>
                 <td colspan="3" style="color: black !important;">2-8 ATS Game Eleven</td>
             </tr> <tr>
                 <td class="first-column">MICHIGAN •</td>
                 <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="1" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-3 L3 | 1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">10-0 Ou Game Twelve</td>
             </tr> <tr>
                 <td class="first-column"></td>
