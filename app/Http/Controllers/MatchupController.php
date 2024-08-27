@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Models\Teams;
+use App\Models\Odds;
 
 
 
@@ -56,6 +57,17 @@ class MatchupController extends Controller
     public function yourMethod($id)
 {
     $team = Teams::where('team_id', $id)->first();
+            // Access the database using the DB facade
+         
+    
+            // Process the result or perform any database-related logic
+            return $team;
+}
+public function getLines($id, $rot)
+{
+    $team = Odds::where('event_id', $id)
+    ->where('rot', $rot) // Assuming there's a 'rotation' column
+    ->first();
             // Access the database using the DB facade
          
     
