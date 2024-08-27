@@ -441,6 +441,8 @@ $controller = app()->make('App\Http\Controllers\MatchupController');
 // echo $item['iTeamID'];
 $result1 = $controller->yourMethod($pair[0]['iTeamID']);
 $result2 = $controller->yourMethod($pair[1]['iTeamID']);
+$line1 =  $controller->getLines($pair[0]['iTeamID'],$pair[0]['rot']);
+$line2 =  $controller->getLines($pair[1]['iTeamID'],$pair[1]['rot']);
 $filter1 = $pair[0]['colGameRoles'][0] . '|' .  $pair[0]['colGameRoles'][1] .'|'.  $pair[0]['colGameRoles'][2] . '|' . $pair[0]['colGameRoles'][3] ;
 $filter2 = $pair[1]['colGameRoles'][0] . '|' .  $pair[1]['colGameRoles'][1] .'|'.  $pair[1]['colGameRoles'][2] . '|' . $pair[1]['colGameRoles'][3] ;
 $rot1 =    $pair[0]['rot'];
@@ -1592,11 +1594,11 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                 
                     <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line1->game ?? "0.00"}}</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line1->game ?? "0.00"}}</strong></h6>
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line1->ov_un ?? "0.00"}}</strong></h6>
                     </div>
                     <div class="teams">
                     <h5 class="text-center mb-3"><strong>{{$rot1}}</strong></h5>
@@ -1644,11 +1646,11 @@ $filter5SERIES2 = $pair[1][($rule2_5 . '|SERIES')] ?? 'NULL';
                     </div>
                     <div class="lines">
                         <h5 class="text-center"><strong>SU</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line2->game ?? "0.00"}}</strong></h6>
                         <h5 class="text-center mt-3"><strong>ATS</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line2->game ?? "0.00"}}</strong></h6>
                         <h5 class="text-center mt-3"><strong>OU</strong></h5>
-                        <h6 class="text-center"><strong>99.99</strong></h6>
+                        <h6 class="text-center"><strong>{{$line2->ov_un ?? "0.00"}}</strong></h6>
                     </div>
                
                 </div>
