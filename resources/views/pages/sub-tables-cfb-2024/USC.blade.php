@@ -1,7 +1,7 @@
 <style> .border-dark-red-light-brown-outline-header-usc-t {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #A90432;
+        border: 1px solid #FEBF41;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -28,9 +28,9 @@
         border: 2px solid #000000;
     }
     .dark-red-light-brown-table-usc-t thead tr { 
-        background-color: transparent;
+        background-color: #FEBF41;
         border-bottom: 1px solid #000;
-        color: #A90432;
+        color: white;
     }
 
     .dark-red-light-brown-table-usc-t table tbody tr .first-column {
@@ -76,7 +76,7 @@
 
     .tendencies-dark-red-light-brown-wrapper-usc-t .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #A90432;
+        border: 2px solid #FEBF41;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -355,7 +355,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/usc.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
@@ -449,7 +449,7 @@
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-usc-t">
+    <div class="border-dark-red-light-brown-solid-header-usc-t" style="background-color:#FEBF41">
         <h6>TROJANS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
