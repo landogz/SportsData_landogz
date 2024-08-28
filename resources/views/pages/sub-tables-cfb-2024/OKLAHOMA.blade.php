@@ -160,20 +160,20 @@
 <div class="sky-blue-black-table">
     <div class="border-sky-blue-black-outline-header">
         <div>
-            <h6>RUSH: 170</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 288</h6>
+            <h6>RUSH: 182</h6>
+            <h6>OYPR: 4.6</h6>
+            <h6>PASS: 325</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">OKLAHOMA SOONERS</h6>
-            <small class="team_rank">BIG 12 • CFP RANK #15</small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG12  •  Rank #16</small>
         </div>
 
         <div>
-            <h6>RUSH: 118</h6>
-            <h6>DYPR: 3.6</h6>
-            <h6>PASS: 292</h6>
+            <h6>RUSH: 139</h6>
+            <h6>DYPR: 3.9</h6>
+            <h6>PASS: 250</h6>
         </div>
     </div>
 

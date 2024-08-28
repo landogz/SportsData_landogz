@@ -297,6 +297,10 @@ b.text-danger {
     font-size: 110% !important;
 }
 
+.title_align small { 
+    font-size: 14px !important;
+}
+
 .blue-table th{ 
     font-size: 9px;
     white-space: nowrap;

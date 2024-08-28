@@ -160,20 +160,20 @@
 <div class="orange-violet-table-lsu">
     <div class="border-orange-violet-outline-header-lsu">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 196</h6>
+            <h6>OYPR: 6.2</h6>
+            <h6>PASS: 341</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">LSU TIGERS</h6>
-            <small class="team_rank">SEC • CFP RANK #12</small>
+            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #12</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 161</h6>
+            <h6>DYPR: 4.4</h6>
+            <h6>PASS: 265</h6>
         </div>
     </div>
 

@@ -163,20 +163,20 @@
 <div class="red-black-table">
     <div class="border-red-black-outline-header">
         <div>
-            <h6>RUSH: 130</h6>
-            <h6>OYPR: 3.0</h6>
-            <h6>PASS: 260</h6>
+            <h6>RUSH: 183</h6>
+            <h6>OYPR: 5.2</h6>
+            <h6>PASS: 239</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">NOTRE DAME FIGHTING IRISH</h6>
-            <small class="team_rank">INDEPENDENT • CFP RANK #7</small>
+            <small class="team_rank">2024 Wins 10.5  •  INDEP  •  Rank #7</small>
         </div>
 
         <div>
-            <h6>RUSH: 136</h6>
-            <h6>DYPR: 4.0</h6>
-            <h6>PASS: 258</h6>
+            <h6>RUSH: 123</h6>
+            <h6>DYPR: 3.7</h6>
+            <h6>PASS: 165</h6>
         </div>
     </div>
 

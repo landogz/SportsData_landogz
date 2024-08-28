@@ -157,20 +157,20 @@
 <div class="dark-red-light-brown-table">
     <div class="border-dark-red-light-brown-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 188</h6>
+            <h6>OYPR: 5.0</h6>
+            <h6>PASS: 289</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #3</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 83</h6>
+            <h6>DYPR: 2.9</h6>
+            <h6>PASS: 255</h6>
         </div>
     </div>
 

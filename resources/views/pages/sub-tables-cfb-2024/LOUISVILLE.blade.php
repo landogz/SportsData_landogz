@@ -165,7 +165,7 @@
             <h6>PASS: 0</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">LOUISVILLE CARDINALS</h6>
             <small class="team_rank">ACC • CFP RANK #15</small>
         </div>

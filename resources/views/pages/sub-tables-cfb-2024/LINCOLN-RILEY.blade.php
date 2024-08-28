@@ -161,7 +161,7 @@
             <h6>PASS: 223</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">SAN FRANCISCO 49ERS • NFC WEST</h6>
             <small class="team_rank">2022 • 13-4 | 1st • Win Total: 11.5</small>
         </div>

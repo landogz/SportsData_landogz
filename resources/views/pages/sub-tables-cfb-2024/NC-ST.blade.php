@@ -157,20 +157,20 @@
 <div class="dark-red-light-brown-table-nc-st">
     <div class="border-dark-red-light-brown-outline-header-nc-st">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 150</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 188</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">NC STATE WOLFPACK</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank #22</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 125</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 219</h6>
         </div>
     </div>
 

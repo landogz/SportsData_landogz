@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-tennesse">
     <div class="border-light-red-light-blue-outline-header-tennesse">
         <div>
-            <h6>RUSH: 134</h6>
-            <h6>OYPR: 5.1</h6>
-            <h6>PASS: 261</h6>
+            <h6>RUSH: 202</h6>
+            <h6>OYPR: 5.3</h6>
+            <h6>PASS: 245</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">TENNESSEE VOLUNTEERS</h6>
-            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 8.5</small>
+            <small class="team_rank">2024 Wins 8.5  •  SEC  •  Rank #15</small>
         </div>
 
         <div>
-            <h6>RUSH: 105</h6>
-            <h6>DYPR: 4.3</h6>
-            <h6>PASS: 215</h6>
+            <h6>RUSH: 117</h6>
+            <h6>DYPR: 3.3</h6>
+            <h6>PASS: 218</h6>
         </div>
     </div>
 

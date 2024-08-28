@@ -167,20 +167,20 @@
 <div class="purple-yellow-table">
     <div class="border-purple-yellow-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 140</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 261</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">OHIO STATE BUCKEYES</h6>
-            <small class="team_rank">BIG 10 • CFP RANK #2</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #2</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 121</h6>
+            <h6>DYPR: 3.5</h6>
+            <h6>PASS: 146</h6>
         </div>
     </div>
 

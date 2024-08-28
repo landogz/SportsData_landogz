@@ -160,20 +160,20 @@
 <div class="orange-violet-table">
     <div class="border-orange-violet-outline-header">
         <div>
-            <h6>RUSH: 239</h6>
-            <h6>OYPR: 5.3</h6>
-            <h6>PASS: 216</h6>
+            <h6>RUSH: 168</h6>
+            <h6>OYPR: 5.0</h6>
+            <h6>PASS: 250</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">MIAMI FL HURRICANES</h6>
-            <small class="team_rank">ACC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #19</small>
         </div>
 
         <div>
-            <h6>RUSH: 126</h6>
-            <h6>DYPR: 3.8</h6>
-            <h6>PASS: 184</h6>
+            <h6>RUSH: 112</h6>
+            <h6>DYPR: 3.5</h6>
+            <h6>PASS: 223</h6>
         </div>
     </div>
 

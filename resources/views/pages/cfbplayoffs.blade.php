@@ -124,6 +124,9 @@
         /* font-size: 14px !important; */
     }
 
+    .title_align{
+        display: flex;    align-items: center;    flex-direction: column;    justify-content: center;
+    }
     
 
     @media only screen and (max-width: 1439px){

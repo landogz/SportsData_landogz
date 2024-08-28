@@ -162,7 +162,7 @@
             <h6>PASS: 0</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">IOWA HAWKEYES</h6>
             <small class="team_rank">SEC • CFP RANK #3</small>
         </div>

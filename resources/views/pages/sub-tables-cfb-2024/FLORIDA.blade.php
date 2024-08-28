@@ -160,20 +160,20 @@
 <div class="red-table">
     <div class="border-red-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 142</h6>
+            <h6>OYPR: 4.4</h6>
+            <h6>PASS: 250</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">FLORIDA ST SEMINOLES</h6>
-            <small class="team_rank">ACC • CFP RANK #10</small>
+            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #10</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 152</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 187</h6>
         </div>
     </div>
 
@@ -192,18 +192,32 @@
         </thead>
 
         <tbody>
-        <tr  style="background-color: #6F1931;color: white;">
+            <tr>
+                <td class="first-column">vs Ga Tech •*</td>
+                <td class="categories-border-right">8/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-24</td>
+                <td style="text-align: center;">-10</td>
+                <td class="categories-border-right">AFL</td>
+                <td>54'</td>
+                <td class="categories-border-right">UND</td>
+            </tr>
+            <tr>
+                <td class="first-column">BOSTON COLL •</td>
+                <td class="categories-border-right">9/2</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-16</td>
+                <td class="categories-border-right"></td>
+                <td>50</td>
+                <td class="categories-border-right"></td>
+            </tr>
+                
+            <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        
-        <tr>
-                <td class="first-column">vs Ga Tech •*</td>
-                <td class="categories-border-right">8/24</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 ATS Game One</td>
             </tr>
             <tr>
                 <td class="first-column">BOSTON COLL •</td>
@@ -211,7 +225,8 @@
                 <td colspan="1" style="color: black !important;"></td>
                 <td colspan="2" style="color: black !important;">4-1 L5 | 3-0 L3H</td>
                 <td colspan="3" style="color: black !important;">3-1 Ou Game Two</td>
-            </tr> <tr>
+            </tr>
+            <tr>
                 <td class="first-column">MEMPHIS</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -354,7 +369,7 @@
 <div class="red-solid-table">
     <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 2-2 • FAVS: 3-1 • DOGS: 3-1
+        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 2-3 • FAVS: 3-2 • DOGS: 3-1
              </h6>
     </div>
 
@@ -418,11 +433,11 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-4</h6>
+                <h6>8-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-2</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -481,11 +496,11 @@
             <div class="border-red-solid-header-between-white">
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>5-8</h6>
+                    <h6>13-6</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>1-1</h6>
+                    <h6>6-4</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>A Dog</h6>

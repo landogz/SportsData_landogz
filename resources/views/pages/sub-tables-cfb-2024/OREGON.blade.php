@@ -159,20 +159,20 @@
 <div class="gold-black-table">
     <div class="border-gold-black-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 172</h6>
+            <h6>OYPR: 5.5</h6>
+            <h6>PASS: 344</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">BIG 10 • CFP RANK #4</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 99</h6>
+            <h6>DYPR: 3.5</h6>
+            <h6>PASS: 228</h6>
         </div>
     </div>
 

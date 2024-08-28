@@ -157,20 +157,20 @@
 <div class="dark-red-light-brown-table-usc-t">
     <div class="border-dark-red-light-brown-outline-header-usc-t">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 136</h6>
+            <h6>OYPR: 4.8</h6>
+            <h6>PASS: 333</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">USC TROJANS</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG10  •  Rank #23</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 186</h6>
+            <h6>DYPR: 4.8</h6>
+            <h6>PASS: 245</h6>
         </div>
     </div>
 
