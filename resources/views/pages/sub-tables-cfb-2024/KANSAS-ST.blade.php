@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-wildcats">
     <div class="border-light-red-light-blue-outline-header-wildcats">
         <div>
-            <h6>RUSH: 134</h6>
-            <h6>OYPR: 5.1</h6>
-            <h6>PASS: 261</h6>
+            <h6>RUSH: 202</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 231</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">KANSAS STATE WILDCATS</h6>
-            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 8.5</small>
+            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #17</small>
         </div>
 
         <div>
-            <h6>RUSH: 105</h6>
-            <h6>DYPR: 4.3</h6>
-            <h6>PASS: 215</h6>
+            <h6>RUSH: 159</h6>
+            <h6>DYPR: 5.1</h6>
+            <h6>PASS: 225</h6>
         </div>
     </div>
 

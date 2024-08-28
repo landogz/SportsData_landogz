@@ -159,20 +159,20 @@
 <div class="sky-blue-table">
     <div class="border-sky-blue-outline-header">
         <div>
-            <h6>RUSH: 251</h6>
-            <h6>OYPR: 5.1</h6>
-            <h6>PASS: 275</h6>
+            <h6>RUSH: 179</h6>
+            <h6>OYPR: 4.3</h6>
+            <h6>PASS: 265</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">OLE MISS REBELS</h6>
-            <small class="team_rank">SEC • CFP RANK #6</small>
+            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #6</small>
         </div>
 
         <div>
-            <h6>RUSH: 192</h6>
-            <h6>DYPR: 4.3</h6>
-            <h6>PASS: 238</h6>
+            <h6>RUSH: 158</h6>
+            <h6>DYPR: 4.1</h6>
+            <h6>PASS: 237</h6>
         </div>
     </div>
 

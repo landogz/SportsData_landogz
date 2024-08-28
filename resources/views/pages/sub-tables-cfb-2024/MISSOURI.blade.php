@@ -160,20 +160,20 @@
 <div class="orange-violet-table-misso">
     <div class="border-orange-violet-outline-header-misso">
         <div>
-            <h6>RUSH: 0</h6>
+            <h6>RUSH: 168</h6>
             <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>PASS: 264</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">MISSOURI TIGERS</h6>
-            <small class="team_rank">SEC • CFP RANK #11</small>
+            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #11</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 129</h6>
+            <h6>DYPR: 4.0</h6>
+            <h6>PASS: 218</h6>
         </div>
     </div>
 

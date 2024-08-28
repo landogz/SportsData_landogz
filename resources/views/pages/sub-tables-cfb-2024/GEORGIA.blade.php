@@ -158,20 +158,20 @@
 <div class="dark-light-green-table">
     <div class="border-dark-light-green-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 193</h6>
+            <h6>OYPR: 5.3</h6>
+            <h6>PASS: 298</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">GEORGIA BULLDOGS</h6>
-            <small class="team_rank">SEC • CFP RANK #1</small>
+            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #1</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 112</h6>
+            <h6>DYPR: 3.7</h6>
+            <h6>PASS: 179</h6>
         </div>
     </div>
 

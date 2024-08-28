@@ -157,20 +157,20 @@
 <div class="dark-red-light-brown-table-texas-a-m">
     <div class="border-dark-red-light-brown-outline-header-texas-a-m">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 133</h6>
+            <h6>OYPR: 3.9</h6>
+            <h6>PASS: 270</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">TEXAS A&M AGGIES</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 8.5  •  SEC  •  Rank #20</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 110</h6>
+            <h6>DYPR: 3.3</h6>
+            <h6>PASS: 212</h6>
         </div>
     </div>
 

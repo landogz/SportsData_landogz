@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table">
     <div class="border-light-red-light-blue-outline-header">
         <div>
-            <h6>RUSH: 134</h6>
-            <h6>OYPR: 5.1</h6>
-            <h6>PASS: 261</h6>
+            <h6>RUSH: 178</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 163</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">UTAH UTES</h6>
-            <small class="team_rank">2022 • 13-3 | 1st • 2023 Win Total: 9.5</small>
+            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #13</small>
         </div>
 
         <div>
-            <h6>RUSH: 105</h6>
-            <h6>DYPR: 4.3</h6>
-            <h6>PASS: 215</h6>
+            <h6>RUSH: 85</h6>
+            <h6>DYPR: 3.1</h6>
+            <h6>PASS: 237</h6>
         </div>
     </div>
 

@@ -158,7 +158,7 @@
             <h6>PASS: 260</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6>WASHINGTON HUSKIES</h6>
             <small>PAC 12 • CFP RANK #8</small>
         </div>

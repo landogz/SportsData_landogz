@@ -165,7 +165,7 @@
             <h6>PASS: 183</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">SOUTHERN CAL TROJANS</h6>
             <small class="team_rank">BIG 10 EAST • CFP RANK #7</small>
         </div>

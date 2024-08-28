@@ -158,7 +158,7 @@
             <h6>PASS: 231</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6>WASHINGTON HUSKIES</h6>
             <small>2022 • 9-8 | 2nd • Win Total: 8.5</small>
         </div>

@@ -164,7 +164,7 @@
             <h6>PASS: 346</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">NORTH CAROLINA TAR HEELS</h6>
             <small class="team_rank">ACC • CFP RANK #4</small>
         </div>

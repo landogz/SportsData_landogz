@@ -159,20 +159,20 @@
 <div class="red-yellow-table">
     <div class="border-red-yellow-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 169</h6>
+            <h6>OYPR: 4.5</h6>
+            <h6>PASS: 214</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">MICHIGAN WOLVERINES</h6>
-            <small class="team_rank">BIG 10 • CFP RANK #8</small>
+            <small class="team_rank">2024 Wins 9.5  •  BIG10  •  Rank #8</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 90</h6>
+            <h6>DYPR: 3.0</h6>
+            <h6>PASS: 157</h6>
         </div>
     </div>
 

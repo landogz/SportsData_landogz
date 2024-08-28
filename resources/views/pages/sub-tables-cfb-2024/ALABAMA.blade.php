@@ -151,20 +151,20 @@ padding: 0px 5px !important;
 <div class="blue-table">
     <div class="border-blue-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 162</h6>
+            <h6>DYPR: 4.0</h6>
+            <h6>PASS: 217</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">ALABAMA CRIMSON TIDE</h6>
-            <small class="team_rank">SEC • CFP RANK #5</small>
+            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 125</h6>
+            <h6>DYPR: 3.7</h6>
+            <h6>PASS: 198</h6>
         </div>
     </div>
     <table class="table_ou">

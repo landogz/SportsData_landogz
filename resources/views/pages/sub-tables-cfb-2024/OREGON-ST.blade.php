@@ -165,7 +165,7 @@
             <h6>PASS: 0</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">OREGON ST BEAVERS</h6>
             <small class="team_rank">PAC 12 • CFP RANK #19</small>
         </div>

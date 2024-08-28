@@ -157,20 +157,20 @@
 <div class="dark-red-light-brown-table-kansas-j">
     <div class="border-dark-red-light-brown-outline-header-kansas-j">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 203</h6>
+            <h6>OYPR: 5.3</h6>
+            <h6>PASS: 237</h6>
         </div>
 
-        <div>
+        <div class="title_align">
             <h6 class="team_name">KANSAS JAYHAWKS</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 8.5  •  BIG12  •  Rank #24</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 169</h6>
+            <h6>DYPR: 4.6</h6>
+            <h6>PASS: 222</h6>
         </div>
     </div>
 
