@@ -357,7 +357,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/texasa&m.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
@@ -365,23 +365,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 vs foe off DD Loss > Pts</h6>
-                <h6>( 4-0 Dogs vs foe off Home )</h6>
+                <h6>4-0 Dogs vs foe off Home</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Dogs vs foe off Home</h6>
-                <h6>( 7-3 Home Games )</h6>
+                <h6>7-3 Home Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-7 off Home vs Ncon</h6>
-                <h6>( 7-1 vs Ncon ( 1-5 vs SEC ) )</h6>
+                <h6>7-1 vs Ncon ( 1-5 vs SEC )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 vs foe w/ rev</h6>
-                <h6>( 3-11 oU Favs )</h6>
+                <h6>3-11 oU Favs</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

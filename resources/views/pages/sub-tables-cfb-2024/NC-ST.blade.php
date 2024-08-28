@@ -356,7 +356,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-nc-st">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/ncstate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
