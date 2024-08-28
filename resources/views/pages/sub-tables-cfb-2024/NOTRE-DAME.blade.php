@@ -392,7 +392,7 @@
 
     <div class="tendencies-red-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>IRISH ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6>IRISH ATS RESULTS VS INDEPENDENT SINCE 2021</h6>
         </div>
     </div>
 
@@ -456,7 +456,7 @@
     </div>
 
     <div class="border-red-black-solid-header" style="background-color:#009448">
-        <h6>vs CFB PLAYOFFS TEAMS 2014</h6>
+        <h6>IRISH vs CFB PLAYOFFS TEAMS 2014</h6>
         
 
         <div class="border-red-black-solid-header-between mt-2">

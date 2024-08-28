@@ -388,7 +388,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 

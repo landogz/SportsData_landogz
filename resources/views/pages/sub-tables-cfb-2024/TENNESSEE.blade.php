@@ -389,7 +389,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
         <div class="outline-tendencies w-100">
-            <h6>VOLUNTEERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6>VOLUNTEERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -453,7 +453,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-tennesse">
-        <h6>vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>VOLUNTEERS vs CFB PLAYOFF TEAMS 2014</h6>
 
 
         
