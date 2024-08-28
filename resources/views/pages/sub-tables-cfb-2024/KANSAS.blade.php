@@ -358,7 +358,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-kansas-j">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/kansas.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
