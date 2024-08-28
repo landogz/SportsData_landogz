@@ -362,7 +362,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>VOLUNTEERS Q3 TENDENCIES</h6>
+                <h6>VOLUNTEERS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -389,7 +389,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6>VOLUNTEERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -453,7 +453,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-tennesse">
-        <h6>VOLUNTEERS DIVISION DATA SINCE 2021</h6>
+        <h6>vs CFB PLAYOFF TEAMS 2014</h6>
 
 
         

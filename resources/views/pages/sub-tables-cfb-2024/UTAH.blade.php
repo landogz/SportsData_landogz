@@ -285,7 +285,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BILLS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">UTES ATS RESULTS vs ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -351,7 +351,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">UTES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-0 • AWAY: 0-3 • FAVS: 2-3 • DOGS: 0-0</h6>
     </div>
 
@@ -361,7 +361,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BILLS Q3 TENDENCIES</h6>
+                <h6>UTES Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -388,7 +388,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BILLS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6>UTES ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -452,7 +452,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header">
-        <h6>BILLS DIVISION DATA SINCE 2021</h6>
+        <h6>UTES vs CFB PLAYOFF TEAMS 2014</h6>
         
         <div class="border-light-red-light-blue-solid-header-between mt-2">
             <div class="border-light-red-light-blue-solid-header-between-white">
