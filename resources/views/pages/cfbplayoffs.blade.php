@@ -258,46 +258,49 @@
         }
 
 
-        .light-red-light-blue-table{
+        .dark-red-light-brown-table-arizona-w{
             grid-area: 30;
         }
         .light-red-light-blue-table-clemson{
             grid-area: 32;
         }
-        .light-red-light-blue-table-tennesse{
+        .dark-red-light-brown-table-kansas-j{
             grid-area: 34;
         }
-        .sky-blue-black-table{
+        .light-red-light-blue-table-wildcats{
             grid-area: 36;
         }
         
-        .light-red-light-blue-table-wildcats{
+        .orange-violet-table{
             grid-area: 38;
         }
-        .light-red-light-blue-table-oklahoma-st{
+        .dark-red-light-brown-table-nc-st{
             grid-area: 40;
         }
 
-        .orange-violet-table{
+
+        .sky-blue-black-table{
             grid-area: 43;
         }
-        .dark-red-light-brown-table-texas-a-m{
+        .light-red-light-blue-table-oklahoma-st{
             grid-area: 45;
         }
-        .dark-red-light-brown-table-arizona-w{
+        .light-red-light-blue-table-tennesse{
             grid-area: 47;
         }
-        .dark-red-light-brown-table-nc-st{
+        .dark-red-light-brown-table-texas-a-m{
             grid-area: 49;
         }
         
         .dark-red-light-brown-table-usc-t{
             grid-area: 51;
         }
-        .dark-red-light-brown-table-kansas-j{
+        .light-red-light-blue-table{
             grid-area: 53;
         }
         
+
+
         .dark-red-light-brown-table-iowa{
             grid-area: 55;
         }
@@ -394,21 +397,17 @@
         </div> 
 
         
-        @include('pages.sub-tables-cfb-2024.UTAH')
+        @include('pages.sub-tables-cfb-2024.ARIZONA')
         @include('pages.sub-tables-cfb-2024.CLEMSON')
-        @include('pages.sub-tables-cfb-2024.TENNESSEE')
-        @include('pages.sub-tables-cfb-2024.OKLAHOMA')
+        @include('pages.sub-tables-cfb-2024.KANSAS')
         @include('pages.sub-tables-cfb-2024.KANSAS-ST')
-        @include('pages.sub-tables-cfb-2024.OKLAHOMA-ST')
+        @include('pages.sub-tables-cfb-2024.MIAMI')
+        @include('pages.sub-tables-cfb-2024.NC-ST')
+
+
+
         {{--  @include('pages.sub-tables-cfb-2024.MIAMI')
  
-
-          <!-- @include('pages.sub-tables-cfb-2024.MIAMI-A-M') -->
-        <!-- @include('pages.sub-tables-cfb-2024.ARIZONA') -->
-        <!-- @include('pages.sub-tables-cfb-2024.NC-ST') -->
-        <!-- @include('pages.sub-tables-cfb-2024.USC') -->
-        <!-- @include('pages.sub-tables-cfb-2024.KANSAS') -->
-        <!-- @include('pages.sub-tables-cfb-2024.IOWA') -->
          
         @include('pages.sub-tables-cfb-2024.IOWA')
         --}}
@@ -418,12 +417,12 @@
             @include('pages.sub-title-division-cfb-2024.five-every-division-cfb')
         </div>
 
-        @include('pages.sub-tables-cfb-2024.MIAMI')
+        @include('pages.sub-tables-cfb-2024.OKLAHOMA')
+        @include('pages.sub-tables-cfb-2024.OKLAHOMA-ST')
+        @include('pages.sub-tables-cfb-2024.TENNESSEE')
         @include('pages.sub-tables-cfb-2024.TEXAS-A&M')
-        @include('pages.sub-tables-cfb-2024.ARIZONA')
-        @include('pages.sub-tables-cfb-2024.NC-ST')
         @include('pages.sub-tables-cfb-2024.USC')
-        @include('pages.sub-tables-cfb-2024.KANSAS')
+        @include('pages.sub-tables-cfb-2024.UTAH')
         
 
     </div>
