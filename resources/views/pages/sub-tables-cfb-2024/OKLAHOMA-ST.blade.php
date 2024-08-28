@@ -390,7 +390,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
         <div class="outline-tendencies w-100">
-            <h6>COWBOYS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6>COWBOYS vs BIG 12 FOES SINCE 2021</h6>
         </div>
     </div>
 
