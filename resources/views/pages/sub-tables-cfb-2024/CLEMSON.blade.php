@@ -363,7 +363,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TIGERS Q3 TENDENCIES</h6>
+                <h6>TIGERS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -390,7 +390,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6>TIGERS ATS RESULTS vs ACC FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -454,7 +454,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-clemson" style="background-color:#F5821F !important;">
-        <h6>TIGERS DIVISION DATA SINCE 2021</h6>
+        <h6>TIGERS vs CFB Playoff teams 2014</h6>
 
         
         <div class="border-light-red-light-blue-solid-header-clemson-between mt-2">

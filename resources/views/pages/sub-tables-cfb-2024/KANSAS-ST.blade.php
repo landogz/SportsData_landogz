@@ -452,12 +452,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6>vs CFB PLAYOFFS TEAMS 2014</h6>
-
-
-        
-
-
+        <h6>WILDCATS vs CFB PLAYOFFS TEAMS 2014</h6>
         <div class="border-light-red-light-blue-solid-header-wildcats-between mt-2">
             <div class="border-light-red-light-blue-solid-header-wildcats-between-white">
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">

@@ -277,7 +277,7 @@
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">HURRICANES vs CFB FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">HURRICANES ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">

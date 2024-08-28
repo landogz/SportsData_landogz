@@ -388,7 +388,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
         <div class="outline-tendencies w-100">
-            <h6>AGGIES ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>AGGIES ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 
