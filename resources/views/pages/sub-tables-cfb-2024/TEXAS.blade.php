@@ -450,7 +450,7 @@
     </div>
 
     <div class="border-dark-red-light-brown-solid-header">
-        <h6>LONGHORNS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>vs CFB PLAYOFF TEAMS 2014</h6>
         
 
         <div class="border-dark-red-light-brown-solid-header-between mt-2">

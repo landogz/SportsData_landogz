@@ -363,7 +363,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COWBOYS Q3 TENDENCIES</h6>
+                <h6>COWBOYS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -454,7 +454,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
-        <h6>COWBOYS DIVISION DATA SINCE 2021</h6>
+        <h6>COWBOYS vs CFB PLAYOFF TEAMS 2014</h6>
 
 
         <div class="border-light-red-light-blue-solid-header-oklahoma-st-between mt-2">

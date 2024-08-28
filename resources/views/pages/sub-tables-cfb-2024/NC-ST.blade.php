@@ -387,7 +387,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-nc-st">
         <div class="outline-tendencies w-100">
-            <h6>WOLFPACK ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>WOLFPACK ATS RESULTS VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 

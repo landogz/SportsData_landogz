@@ -453,7 +453,7 @@
     </div>
 
     <div class="border-dark-red-light-brown-solid-header-kansas-j">
-        <h6>LONGHORNS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>JAYHAWKS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
         <div class="border-dark-red-light-brown-solid-header-kansas-j-between mt-2">

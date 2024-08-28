@@ -285,7 +285,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">WILDCATS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">WILDCATS ATS RESULTS vs BIG 12 FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -361,7 +361,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WILDCATS Q3 TENDENCIES</h6>
+                <h6>WILDCATS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -452,7 +452,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6>WILDCATS DIVISION DATA SINCE 2021</h6>
+        <h6>vs CFB PLAYOFFS TEAMS 2014</h6>
 
 
         

@@ -380,7 +380,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>HURRICANES ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>HURRICANES ATS RESULTS VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -444,7 +444,7 @@
     </div>
 
     <div class="border-orange-violet-solid-header">
-        <h6>HURRICANES COLLEGE PLAYOFF TOP 16 SINCE 2014</h6>
+        <h6>HURRICANES vs CFB PLAYOFF TEAMS 2014</h6>
         
 
         <div class="border-orange-violet-solid-header-between mt-2">
