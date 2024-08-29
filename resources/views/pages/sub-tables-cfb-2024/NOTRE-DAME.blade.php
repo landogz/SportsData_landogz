@@ -292,7 +292,7 @@
         </div>
     </div>
     <div class="tendecies-red-black-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">11-7</h6>
@@ -306,31 +306,31 @@
                 <h6 style="margin-top:0px;">2-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">4-1</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
-                <h6 style="margin-top:0px;">9-5</h6>
+                <h6 style="margin-top:0px;">A Favs</h6>
+                <h6 style="margin-top:0px;">10-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">A Dogs</h6>
                 <h6 style="margin-top:0px;">4-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">1-0</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">17-10</h6>
@@ -400,38 +400,38 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-7</h6>
-            </div>
-            <div class="tendecies-red-black-wrapper-table-between-inside">
-                <h6>H Fav</h6>
                 <h6>11-7</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
+                <h6>H Fav</h6>
+                <h6>9-6</h6>
+            </div>
+            <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>1-0</h6>
+                <h6>2-1</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>4-5</h6>
+                <h6>4-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-12</h6>
+                <h6>14-6</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
-                <h6>A Fav</h6>
-                <h6>7-8</h6>
+                <h6>A Favs</h6>
+                <h6>10-4</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
-                <h6>A Dog</h6>
-                <h6>1-4</h6>
+                <h6>A Dogs</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>5-5</h6>
+                <h6>1-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -500,19 +500,19 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
             <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>Vs Top 16</h6>
+                    <h6>Off Win</h6>
                     <h6>8-7</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>Home</h6>
+                    <h6>Off Loss</h6>
                     <h6>1-1</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>Away</h6>
+                    <h6>vs Conf</h6>
                     <h6>0-0</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>N Conf</h6>
+                    <h6>vs NConf</h6>
                     <h6>10-9</h6>
                 </div>
             </div>

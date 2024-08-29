@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
+            <small class="team_rank">2024 Wins 10.5  •  PAC12  •  Rank #4</small>
         </div>
 
         <div>
@@ -289,7 +289,7 @@
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">10-7</h6>
@@ -303,12 +303,12 @@
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">HvRvg</h6>
                 <h6 style="margin-top:0px;">4-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">11-10</h6>
@@ -322,12 +322,12 @@
                 <h6 style="margin-top:0px;">3-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">1-2</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">19-10</h6>
@@ -388,7 +388,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -407,7 +407,7 @@
                 <h6>1-0</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
-                <h6>H vs Rvng</h6>
+                <h6>HvRvg</h6>
                 <h6>4-4</h6>
             </div>
         </div>
@@ -426,7 +426,7 @@
                 <h6>2-2</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
-                <h6>Aconf</h6>
+                <h6>AwRvg</h6>
                 <h6>1-1</h6>
             </div>
         </div>
@@ -463,7 +463,7 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>0-1/h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Dog</h6>
