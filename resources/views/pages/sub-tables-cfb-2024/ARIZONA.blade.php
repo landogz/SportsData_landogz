@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA WILDCATS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  BIG12  •  Rank #21</small>
+            <small class="team_rank">2024 Wins 7.5  •  PAC12  •  Rank #21</small>
         </div>
 
         <div>
@@ -289,7 +289,7 @@
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">10-6</h6>
@@ -303,12 +303,12 @@
                 <h6 style="margin-top:0px;">7-3</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">1-0</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">11-8</h6>
@@ -322,12 +322,12 @@
                 <h6 style="margin-top:0px;">9-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">8-3</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">8-7</h6>
@@ -388,7 +388,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-w">
         <div class="outline-tendencies w-100">
-            <h6>WILDCATS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>WILDCATS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -433,7 +433,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>H off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>7-2</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
@@ -441,7 +441,7 @@
                 <h6>2-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>A off Home</h6>
+                <h6>Aw off Home</h6>
                 <h6>5-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">

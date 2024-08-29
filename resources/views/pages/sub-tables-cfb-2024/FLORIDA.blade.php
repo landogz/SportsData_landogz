@@ -307,7 +307,7 @@
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">11-8</h6>
@@ -321,12 +321,12 @@
                 <h6 style="margin-top:0px;">3-2</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">3-2</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">13-5</h6>
@@ -340,11 +340,12 @@
                 <h6 style="margin-top:0px;">7-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
+            <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">5-2</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">18-8</h6>
@@ -444,14 +445,14 @@
                 <h6>3-2</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>A wRv</h6>
+                <h6>AwRvg</h6>
                 <h6>4-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>H off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>1-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
@@ -459,7 +460,7 @@
                 <h6>4-2</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
-                <h6>A off Home</h6>
+                <h6>Aw off Home</h6>
                 <h6>5-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">

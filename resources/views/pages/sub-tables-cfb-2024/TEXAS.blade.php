@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #3</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG12  •  Rank #3</small>
         </div>
 
         <div>
@@ -287,7 +287,7 @@
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">12-7</h6>
@@ -301,12 +301,12 @@
                 <h6 style="margin-top:0px;">1-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">4-5</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">8-12</h6>
@@ -320,12 +320,12 @@
                 <h6 style="margin-top:0px;">1-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">5-5</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">12-12</h6>
@@ -386,7 +386,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LONGHORNS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>LONGHORNS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -431,7 +431,7 @@
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>H off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>5-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
@@ -439,7 +439,7 @@
                 <h6>1-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>A off Home</h6>
+                <h6>Aw off Home</h6>
                 <h6>4-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">

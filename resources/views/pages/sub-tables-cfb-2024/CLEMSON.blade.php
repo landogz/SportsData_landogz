@@ -291,7 +291,7 @@
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">9-8</h6>
@@ -305,12 +305,12 @@
                 <h6 style="margin-top:0px;">1-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">6-6</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">10-10</h6>
@@ -324,12 +324,12 @@
                 <h6 style="margin-top:0px;">1-1</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">1-0</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">13-15</h6>
@@ -428,14 +428,14 @@
                 <h6>1-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>A Conf</h6>
+                <h6>AwRvg</h6>
                 <h6>0-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>H off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>3-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
@@ -443,7 +443,7 @@
                 <h6>4-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>A off Home</h6>
+                <h6>Aw off Home</h6>
                 <h6>5-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
@@ -492,7 +492,7 @@
                     <h6>6-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
-                    <h6>A&nbsp;wRvg</h6>
+                    <h6>AwRvg</h6>
                     <h6>4-0</h6>
                 </div>
             </div>

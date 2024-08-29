@@ -301,7 +301,7 @@
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
-    <div class="col-sm-4" style="width:25%;">
+    <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
                 <h6 style="margin-top:0px;">13-6</h6>
@@ -315,12 +315,12 @@
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">H vs Rvng</h6>
+                <h6 style="margin-top:0px;">H vRvg</h6>
                 <h6 style="margin-top:0px;">7-1</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:25%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
                 <h6 style="margin-top:0px;">5-11</h6>
@@ -334,12 +334,12 @@
                 <h6 style="margin-top:0px;">1-1</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">A w/ Rvng</h6>
+                <h6 style="margin-top:0px;">AwRvg</h6>
                 <h6 style="margin-top:0px;">0-1</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
-        <div class="col-sm-4"  style="width:50%;">
+        <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
                 <h6 style="margin-top:0px;">17-12</h6>
@@ -364,7 +364,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 0-1 • FAVS: 2-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 0-1 • FAVS: 2-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -438,7 +438,7 @@
                 <h6>0-1</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
-                <h6>A wRv</h6>
+                <h6>AwRvg</h6>
                 <h6>0-1</h6>
             </div>
         </div>
@@ -502,7 +502,7 @@
                     <h6>4-3</h6>
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
-                    <h6>A&nbsp;wRvg</h6>
+                    <h6>AwRvg</h6>
                     <h6>1-2</h6>
                 </div>
             </div>
