@@ -207,7 +207,7 @@
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-16</td>
+                <td style="text-align: center;">-15.5</td>
                 <td class="categories-border-right"></td>
                 <td>50</td>
                 <td class="categories-border-right"></td>
