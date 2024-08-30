@@ -190,6 +190,17 @@
             </tr>
         </thead>
         <tbody>
+            
+        <tr>
+                <td class="first-column">FURMAN</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+            </tr>
+
         <tr style="background-color: #1B2B4C;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

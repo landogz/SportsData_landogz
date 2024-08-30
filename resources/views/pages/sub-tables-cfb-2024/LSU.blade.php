@@ -192,6 +192,18 @@
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">vs Usc*</td>
+                <td class="categories-border-right">9/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-4.5</td>
+                <td class="categories-border-right"></td>
+                <td>64.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         <tr style="background-color: #4E2984;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

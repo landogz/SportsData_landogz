@@ -189,6 +189,18 @@
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">@ West Virginia</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-8</td>
+                <td class="categories-border-right"></td>
+                <td>52</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

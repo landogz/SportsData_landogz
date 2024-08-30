@@ -192,6 +192,28 @@
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">MURRAY ST</td>
+                <td class="categories-border-right">8/29</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>51-0</td>
+                <td style="text-align: center;">-47.5</td>
+                <td class="categories-border-right">HFW</td>
+                <td>57'</td>
+                <td class="categories-border-right">UND</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column"> BUFFALO</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #BD8927;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -200,12 +222,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
           
-        <tr>
-                <td class="first-column">MURRAY ST</td>
-                <td class="categories-border-right">8/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-1 Ou Game One</td>
-            </tr>
             <tr>
                 <td class="first-column"> BUFFALO</td>
                 <td class="categories-border-right">9/7</td>
@@ -293,11 +309,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-9</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">4-7</h6>
+                <h6 style="margin-top:0px;">5-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -353,7 +369,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 0-2 • FAVS: 1-2 • DOGS: 1-2 </h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-2 • FAVS: 2-2 • DOGS: 1-2 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

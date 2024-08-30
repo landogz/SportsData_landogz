@@ -191,13 +191,25 @@
         </thead>
 
         <tbody>
-        </tr>
+            
+        <tr>
+                <td class="first-column">IDAHO</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+
+
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
-                <td >DATE</td>
-                <td></td>
-                <td colspan="2">ATS SERIES</td>                
-                <td colspan="3" >GAME NO. MRT</td>
+                <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">0WL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>          
           
         <tr>

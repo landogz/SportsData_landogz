@@ -182,6 +182,18 @@ padding: 0px 5px !important;
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">W KENTUCKY</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-32</td>
+                <td class="categories-border-right"></td>
+                <td>59.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         </tr> 
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
