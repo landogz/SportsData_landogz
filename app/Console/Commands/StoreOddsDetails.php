@@ -185,6 +185,7 @@ class StoreOddsDetails extends Command
     */
     public function storeOddsDetails($odds = array())
 {
+    //try
     $odds_details = array();
     
     if (count($odds) > 0) {
@@ -287,7 +288,7 @@ class StoreOddsDetails extends Command
 
                                                             // Upsert in batches of 1000
                                                             if (count($odds_details) == 1000) {
-                                                                Odds::upsert($odds_details, ['event_id'], array_keys($data));
+                                                                Odds::upsert($odds_details, ['rot','rot','event_id'], array_keys($data));
                                                                 $odds_details = array();
                                                             }
                                                         }
@@ -307,7 +308,7 @@ class StoreOddsDetails extends Command
 
     // Insert any remaining data
     if (count($odds_details) > 0) {
-        Odds::upsert($odds_details, ['event_id'], array_keys($data));
+        Odds::upsert($odds_details, ['rot', 'rot','event_id'], array_keys($data));
     }
 }
 
@@ -413,7 +414,7 @@ public function storeOpenOddsDetails($odds = array())
 
                                                             // Perform upsert in batches
                                                             if (count($odds_details) == 1000) {
-                                                                OpenOdds::upsert($odds_details, ['event_id', 'team_id'], array_keys($data));
+                                                                OpenOdds::upsert($odds_details, ['event_id', 'rot', 'team_id'], array_keys($data));
                                                                 $odds_details = array();
                                                             }
                                                         }
@@ -432,7 +433,7 @@ public function storeOpenOddsDetails($odds = array())
 
         // Final batch upsert
         if (count($odds_details) > 0) {
-            OpenOdds::upsert($odds_details, ['event_id', 'team_id'], array_keys($data));
+            OpenOdds::upsert($odds_details, ['event_id','rot', 'team_id'], array_keys($data));
         }
     }
 
