@@ -185,18 +185,29 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
 
         <tbody>
             
+        <tr>
+                <td class="first-column">vs Georgia*</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">13.5</td>
+                <td class="categories-border-right"></td>
+                <td>48.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
+            
             <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
                     <td colspan="3" style="color: white !important;">ATS SERIES</td>
-                    
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
         <tr>

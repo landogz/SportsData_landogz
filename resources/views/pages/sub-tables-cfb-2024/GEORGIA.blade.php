@@ -190,6 +190,18 @@
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">vs Clemson*</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-13.5</td>
+                <td class="categories-border-right"></td>
+                <td>48.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

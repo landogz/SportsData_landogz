@@ -185,12 +185,23 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">SOUTHERN UTAH</td>
+                <td class="categories-border-right">8/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             
         <tr style="background-color: #C41230;color:white !important;">
                 <td class="first-column"></td>

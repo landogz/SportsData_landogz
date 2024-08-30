@@ -189,6 +189,18 @@
         </thead>
 
         <tbody>
+            
+        <tr>
+                <td class="first-column">COLORADO ST</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-32</td>
+                <td class="categories-border-right"></td>
+                <td>60.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>

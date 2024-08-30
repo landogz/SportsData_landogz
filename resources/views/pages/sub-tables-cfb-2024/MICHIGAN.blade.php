@@ -190,7 +190,20 @@
             </tr>
         </thead>
 
-        <tbody> <tr style="background-color: #002E5E;color: white;">
+        <tbody>
+            
+        <tr>
+                <td class="first-column">FRESNO ST</td>
+                <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right"></td>
+                <td>45.5</td>
+                <td class="categories-border-right"></td>
+            </tr>
+
+            <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
