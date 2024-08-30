@@ -344,6 +344,7 @@
                 <h6 style="margin-top:0px;">9-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
+            <h6 style="margin-top:0px;">Off Loss</h6>
                 <h6 style="margin-top:0px;">5-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
