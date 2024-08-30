@@ -202,6 +202,7 @@
                 <td>54</td>
                 <td class="categories-border-right">UND</td>
             </tr>
+
             
         <tr>
                 <td class="first-column">BAYLOR •</td>
@@ -213,11 +214,13 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-        <tr>
-                <td class="first-column">SOUTHERN UTAH</td>
-                <td class="categories-border-right">8/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game One</td>
+            
+        <tr style="background-color: #C41230;color: white;">
+                <td class="first-column"></td>
+                <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">0WL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             <tr>
                 <td class="first-column">BAYLOR •</td>
