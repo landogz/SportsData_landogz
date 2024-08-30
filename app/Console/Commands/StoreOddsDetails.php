@@ -185,6 +185,7 @@ class StoreOddsDetails extends Command
     */
     public function storeOddsDetails($odds = array())
 {
+    //try
     $odds_details = array();
     
     if (count($odds) > 0) {
