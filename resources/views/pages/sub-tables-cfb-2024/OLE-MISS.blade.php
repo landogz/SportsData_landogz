@@ -185,7 +185,7 @@
                 <th>PF-PA</th>
                 <th>LINE</th>
                 <th>ROLE</th>
-                <th>OU RESULTS</th>
+                <th colspan="2">OU RESULTS</th>
 
             </tr>
         </thead>
@@ -196,9 +196,10 @@
                 <td class="categories-border-right">8/31</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-42'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>60'</td>
+                <td class="categories-border-right"></td>
             </tr>
 
         <tr style="background-color: #1B2B4C;color: white;">
