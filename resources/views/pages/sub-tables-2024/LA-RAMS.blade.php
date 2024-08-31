@@ -336,22 +336,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Division Foes</h6>
+                <h6>7-1 vs 500+ foe w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Home Games</h6>
+                <h6>8-2 vs foe off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off NDiv & BB Wins vs +500</h6>
+                <h6>7-3 Away off NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU Away -500 vs +500</h6>
+                <h6>2-7 vs foe off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

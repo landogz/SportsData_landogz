@@ -332,22 +332,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 off Div Loss vs Non Div</h6>
+                <h6>1-4 RD's vs NFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 off Win vs Foe off Win</h6>
+                <h6>1-7 L8 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-21 off Non Div vs Foe off A</h6>
+                <h6>2-8 HF's aft < 9 Wins LY</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Ou RD's off Loss</h6>
+                <h6>11-3 Ou -500 vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

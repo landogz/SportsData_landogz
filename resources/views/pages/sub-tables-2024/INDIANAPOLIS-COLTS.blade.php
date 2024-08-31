@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-18 off Win vs Foe off Home</h6>
+                <h6>8-1 vs 500+ foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-15 +500 2nd BB Non Div</h6>
+                <h6>7-2 -500 Win-Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 Favs off DD ATS Win</h6>
+                <h6>6-1 off Division foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 oU w/ Rvg</h6>
+                <h6>1-7 vs Division foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

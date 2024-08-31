@@ -346,22 +346,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 A vs Non Div w/ Rvg</h6>
+                <h6>1-6 off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 off Su Fav Loss</h6>
+                <h6>2-8 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 off Win 2nd BB Non Div</h6>
+                <h6>2-7 vs foe w/ revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU vs Foe off Dog Win</h6>
+                <h6>0-4 vs foe off Su Dog Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 vs Foe off ATS Dog Win</h6>
+                <h6>6-2 off Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 RD's vs Foe off Win</h6>
+                <h6>6-2 vs AFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 vs -500 Foes</h6>
+                <h6>1-7 vs -500 foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 vs Division ( 2-6 H )</h6>
+                <h6>2-7 L9 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

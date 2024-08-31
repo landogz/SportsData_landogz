@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Favs vs Foe off Win</h6>
+                <h6>11-2 RD's vs foes w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off Non Div & BB Wins</h6>
+                <h6>10-4 G1 Away vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 -500 Dogs</h6>
+                <h6>1-6 off NDiv DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-18 vs Foe off Loss</h6>
+                <h6>7-17 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

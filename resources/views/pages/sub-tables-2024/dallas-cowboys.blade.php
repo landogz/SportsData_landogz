@@ -198,22 +198,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs Div ( 6-0 H )</h6>
+                <h6>9-1 vs Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 Non Div HF's</h6>
+                <h6>10-3 vs foe off Loss w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs Foe off H & BB Loss</h6>
+                <h6>10-4 HF's</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU Away vs Foe off Ndiv</h6>
+                <h6>10-4 vs foe off Dog role</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

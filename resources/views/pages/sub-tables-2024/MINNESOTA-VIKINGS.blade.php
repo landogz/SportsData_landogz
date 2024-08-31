@@ -342,22 +342,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off Non Div Foe</h6>
+                <h6>5-1 vs NFC West</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 Dogs</h6>
+                <h6>6-2 -500 off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 Ou vs Foe off SuATS Win</h6>
+                <h6>0-8 off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Ou off Loss</h6>
+                <h6>2-9 500+ Win-Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

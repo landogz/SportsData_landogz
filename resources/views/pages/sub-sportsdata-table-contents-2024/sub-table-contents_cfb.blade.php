@@ -431,16 +431,21 @@ h4.interactive {
                 <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">FIRST FOUR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">1) Georgia • 2) Ohio St  • 3) Texas  • 4) Oregon</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Georgia • Ohio St  • Texas  • Oregon</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">KNOCKIN ON THE DOOR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">5) Alabama • 6) Ole Miss  • 7) Notre Dame  • 8) Michigan</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Alabama • Ole Miss  • Notre Dame  • Michigan</h6>
                 <br>
                  <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">LAST FOUR</h6>
-                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">9) Penn St • 10) Florida St • 11) Missouri • 12) Lsu • </h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Penn St • Florida St • Missouri • Lsu • </h6>
                 <br>
-                <h6 style="margin-bottom:10px;text-align:center;font-size: 17px;">COMING SOON</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 17px;">THE DIRTY DOZEN</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 17px;">Dirty Dozen 1st Six</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Arizona • Clemson • Kansas • </h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Kansas State • Miami Florida • NC State • </h6>
+                <br>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 17px;">Dirty Dozen 2nd Six</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Oklahoma • Oklahoma State • Tennessee • </h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Texas A&M • USC • UTAH • </h6>
 
                
             </div>

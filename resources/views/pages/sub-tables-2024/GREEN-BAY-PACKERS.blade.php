@@ -333,22 +333,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 off Su Fav Loss vs NFC</h6>
+                <h6>9-2 vs foe off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-4 off Non Div Foes</h6>
+                <h6>7-2 Away Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 off DD ATS Win</h6>
+                <h6>11-4 Home Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-2 Ou Away w/ Rvg</h6>
+                <h6>10-4 vs foe w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

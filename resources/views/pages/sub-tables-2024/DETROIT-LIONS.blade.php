@@ -332,22 +332,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 vs Foe w/ Rvg</h6>
+                <h6>9-1 off NDiv vs 500+</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Dogs < 8 or Favs off Ndiv</h6>
+                <h6>8-1 vs 500+ NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-9 +500 vs Foe off Loss</h6>
+                <h6>6-1 Away vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Ou Away vs Foe off Win</h6>
+                <h6>1-6 Favs vs -500 foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

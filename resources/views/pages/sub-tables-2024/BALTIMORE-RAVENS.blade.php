@@ -340,22 +340,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-1 vs +500 Foe off Away</h6>
+                <h6>1-5 Not Playing on Sundays</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 off Win</h6>
+                <h6>4-0 Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Foe w/ Rvg</h6>
+                <h6>5-1 vs 10+ Wins LY foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 vs Non Div Foe</h6>
+                <h6>4-1 Game Away One</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

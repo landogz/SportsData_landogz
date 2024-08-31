@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 Favs off Su Fav Loss</h6>
+                <h6>7-0 Away w/ revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-5 vs -500 Division Foes</h6>
+                <h6>9-2 vs Division foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off Dog Win vs +500 Foe</h6>
+                <h6>1-5 bef Kansas City</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 oU Home off Division</h6>
+                <h6>3-11 oU off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

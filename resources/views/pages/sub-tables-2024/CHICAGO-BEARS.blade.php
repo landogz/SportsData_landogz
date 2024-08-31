@@ -339,22 +339,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-13 off Ndiv Loss ( 1-7 DD )</h6>
+                <h6>4-1 Home vs 500+ ( 0-5 A )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 vs Foe off Home</h6>
+                <h6>4-10 Away ( 0-5 vs 500+ )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 aft allow 35 > Pts</h6>
+                <h6>1-6 off Su$ Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 vs Foe off Fav Loss ( 1-10 A )</h6>
+                <h6>4-10 oU Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

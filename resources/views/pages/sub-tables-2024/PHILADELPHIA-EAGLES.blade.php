@@ -341,22 +341,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-8 Home vs Foe w/ Rvg</h6>
+                <h6>5-1 vs foes off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 off Ndiv SuATS Loss</h6>
+                <h6>2-9Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 +500 vs Foe off Loss</h6>
+                <h6>1-7 off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 off Ndiv vs Div ( 1-8 H )</h6>
+                <h6>1-6 vs foe off Su Dog Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
