@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG12  •  Rank #3</small>
+            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #3</small>
         </div>
 
         <div>
