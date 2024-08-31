@@ -333,22 +333,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 vs Division</h6>
+                <h6>4-1 Home vs NFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs Foe off SuATS Win</h6>
+                <h6>13-4 vs 10+ Wins LY foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 vs Foe w/ Rvg</h6>
+                <h6>1-7 HF's G1 ( 5-3 Dogs )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 off Win</h6>
+                <h6>3-7 oU Home vs NFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

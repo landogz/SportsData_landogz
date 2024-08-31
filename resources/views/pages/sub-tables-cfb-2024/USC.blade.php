@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">USC TROJANS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  PAC12  •  Rank #23</small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG10  •  Rank #23</small>
         </div>
 
         <div>

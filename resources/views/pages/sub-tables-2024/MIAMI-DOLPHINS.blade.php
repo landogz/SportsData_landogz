@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-8 vs Non Div w/ Rvg</h6>
+                <h6>3-0 Home bef Bills</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 +500 HF's</h6>
+                <h6>8-2 Game 1 Favs < 4 ( any D )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs NDiv  off Loss ( 2-9 Fav )</h6>
+                <h6>3-10 vs foes off NFC ( 1-9 D )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Ou vs Div w/ Rvg</h6>
+                <h6>5-15 vs foes Won 9+ LY</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

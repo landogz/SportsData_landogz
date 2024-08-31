@@ -332,22 +332,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs Division off DD Win</h6>
+                <h6>2-10 G1 HFs < 4 or any Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-3 HF's off Loss</h6>
+                <h6>11-2 vs AFC NDiv foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 vs Foe off Div w/ Rvg</h6>
+                <h6>14-4 Ou vs AFC NDiv foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 Ou RF's</h6>
+                <h6>10-4 Ou vs AFC North foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

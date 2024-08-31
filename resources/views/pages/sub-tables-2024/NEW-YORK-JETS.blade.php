@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-6 Dogs off SuATS Loss</h6>
+                <h6>0-8 vs foes off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 off Home ( 2-10 A )</h6>
+                <h6>2-11 Dogs off Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU off Dog vs +500 Foe</h6>
+                <h6>2-9 vs NFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 oU DD Div Dogs</h6>
+                <h6>9-22 vs NDiv ( 4-11 Away )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

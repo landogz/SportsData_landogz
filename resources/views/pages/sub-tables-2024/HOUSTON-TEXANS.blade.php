@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 vs Div Foe off Away</h6>
+                <h6>5-1 off Division foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off BB Wins</h6>
+                <h6>0-5 Home Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 off Div vs Non Div Foe</h6>
+                <h6>1-10 2nd BB NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 Favs off Home</h6>
+                <h6>1-5 vs foes off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

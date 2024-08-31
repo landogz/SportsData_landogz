@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-25 -500 off Home</h6>
+                <h6>12-4 vs foes w/ revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-18 -500 off ATS Win</h6>
+                <h6>10-22 vs foes off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 A vs Foe off BB Wins</h6>
+                <h6>2-8 L10 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 -500 off Su Dog Win</h6>
+                <h6>1-7 oU vs Division foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

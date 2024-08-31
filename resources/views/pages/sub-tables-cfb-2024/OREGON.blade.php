@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  PAC12  •  Rank #4</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
         </div>
 
         <div>

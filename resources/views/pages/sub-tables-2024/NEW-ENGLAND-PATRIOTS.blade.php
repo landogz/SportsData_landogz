@@ -333,22 +333,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 off Home & BB Losses</h6>
+                <h6>1-11 off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 off Non Div</h6>
+                <h6>2-7 Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Dogs vs Foe off DD Win</h6>
+                <h6>1-10 oU vs Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Ou off DD Loss</h6>
+                <h6>2-8 oU w/ revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

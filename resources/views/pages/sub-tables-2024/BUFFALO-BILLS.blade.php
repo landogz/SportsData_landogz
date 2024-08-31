@@ -343,22 +343,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 off Non Div</h6>
+                <h6>8-1 L9 Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 +500 Favs vs -500 Foe</h6>
+                <h6>11-2 vs NFC foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs -500 off Loss</h6>
+                <h6>15-6 vs foes w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs Foe off DD Win</h6>
+                <h6>4-14 oU Away off NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

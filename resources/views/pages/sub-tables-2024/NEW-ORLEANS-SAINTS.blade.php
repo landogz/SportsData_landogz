@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 off Non Div Games</h6>
+                <h6>1-8 L9 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 Away Games</h6>
+                <h6>2-9 Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 Road Dogs off Win</h6>
+                <h6>4-12 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-4 vs Foe off BB Wins</h6>
+                <h6>2-7 oU off Division</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

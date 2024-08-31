@@ -332,22 +332,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 off BB SuATS Losses</h6>
+                <h6>1-7 off Su$ Loss vs NDiv </h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 off SuATS Win</h6>
+                <h6>2-8 Home 2nd BB NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 Dogs vs Non Div</h6>
+                <h6>3-12 500+ vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 -500 off L vs Foe off L</h6>
+                <h6>3-10 Home vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

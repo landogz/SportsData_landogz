@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-0 vs Non Div off Win</h6>
+                <h6>9-2 vs foes off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-7 Away Games</h6>
+                <h6>14-6 Dogs ( 1-4 w/ rev )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 vs Div off Loss</h6>
+                <h6>14-3 Away vs foes w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 oU Away vs +500 Foe</h6>
+                <h6>4-0 vs AFC East foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

@@ -335,22 +335,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off Win vs -500 Foes</h6>
+                <h6>7-1 aft score 35 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 500+ W-L %</h6>
+                <h6>10-2 vs foes off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 vs Foe off Win</h6>
+                <h6>11-3 vs 500+ foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 oU off Non Div</h6>
+                <h6>10-4 off Su$ Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

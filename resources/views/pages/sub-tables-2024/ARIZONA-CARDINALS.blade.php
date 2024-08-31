@@ -334,22 +334,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 Home off Loss vs -500</h6>
+                <h6>7-2 Away Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs NDIv off Win ( 5-10 / L )</h6>
+                <h6>7-3 L10 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 off BB SuATS Losses</h6>
+                <h6>2-8 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 Ou -500 vs Non Div</h6>
+                <h6>2-9 oU vs foe w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
