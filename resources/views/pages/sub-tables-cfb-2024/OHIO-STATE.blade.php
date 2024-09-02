@@ -208,7 +208,7 @@
                 <td style="text-align: center;">-48'</td>
                 <td class="categories-border-right">HFL</td>
                 <td>56</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
                 <td class="first-column"> W MICHIGAN</td>
