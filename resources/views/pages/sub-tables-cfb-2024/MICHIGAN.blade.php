@@ -195,14 +195,24 @@
         <tr>
                 <td class="first-column">FRESNO ST</td>
                 <td class="categories-border-right">8/31</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-10</td>
                 <td style="text-align: center;">-21</td>
-                <td class="categories-border-right"></td>
-                <td>45.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
+                <td>45</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
 
+            <tr>
+                <td class="first-column">TEXAS</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -210,18 +220,14 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr> 
-        <tr>
-                <td class="first-column">FRESNO ST</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-1 ATS Game One</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">TEXAS</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-4 ATS Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column"> ARKANSAS ST</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -318,11 +324,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">12-9</h6>
+                <h6 style="margin-top:0px;">12-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">11-9</h6>
+                <h6 style="margin-top:0px;">11-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -378,7 +384,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">WOLVERINES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 0-0 • FAVS: 5-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 0-0 • FAVS: 5-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">

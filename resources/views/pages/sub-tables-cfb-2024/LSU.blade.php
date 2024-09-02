@@ -196,13 +196,24 @@
         <tr>
                 <td class="first-column">vs Usc*</td>
                 <td class="categories-border-right">9/1</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-27</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">AFL</td>
+                <td>66'</td>
+                <td class="categories-border-right"> Und</td
+            </tr>
+            </tr>
+        
+        <td class="first-column">NICHOLLS</td>
+        <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-4.5</td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right">AFL</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-                <td>64.5</td>
-                <td class="categories-border-right"></td>
-            </tr>
+    </tr> 
 
         <tr style="background-color: #4E2984;color:white !important;">
                 <td class="first-column"></td>
@@ -211,17 +222,13 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">vs Usc*</td>
-                <td class="categories-border-right">9/1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game One</td>
-            <tr>
+        
                 <td class="first-column">NICHOLLS</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">6-0 ATS Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">@ South Carolina •</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -325,11 +332,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">6-12</h6>
+                <h6 style="margin-top:0px;">6-13</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Afavs</h6>
-                <h6 style="margin-top:0px;">4-7</h6>
+                <h6 style="margin-top:0px;">4-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Adogs</h6>
@@ -366,7 +373,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 1-2 • FAVS: 2-3 • DOGS: 1-0 </h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 1-3 • FAVS: 2-4 • DOGS: 1-0 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

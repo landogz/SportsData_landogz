@@ -196,13 +196,23 @@
         <tr>
                 <td class="first-column">@ Florida</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-17</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">AFW</td>
+                <td>54</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">FLORIDA A&M</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2.5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>54</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+            </tr> 
 
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
@@ -213,18 +223,14 @@
             </tr>
 
 
-        <tr>
-                <td class="first-column">@ Florida</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 oU Game One</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">FLORIDA A&M</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">10-1 SU Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">BALL ST</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -324,11 +330,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">7-9</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Afavs</h6>
-                <h6 style="margin-top:0px;">7-7</h6>
+                <h6 style="margin-top:0px;">8-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Adogs</h6>
@@ -365,7 +371,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 0-2 • FAVS: 1-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-2 • FAVS: 2-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -393,8 +399,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6>( 0-3 away vs SEC)</h6>
+                <h6>1-3</h6>
+                <h6>( 1-0)</h6>
             </div>
         </div>
     </div>

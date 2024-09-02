@@ -200,14 +200,24 @@
         <tr>
                 <td class="first-column">@ Texas A&M</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-13</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">ADW</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NO ILLINOIS</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46.5</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-            
+
         <tr style="background-color: #001641;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -215,18 +225,14 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ Texas A&M</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game One</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">NO ILLINOIS</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-3 ATS Game Two</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ Purdue</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -326,7 +332,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">14-6</h6>
+                <h6 style="margin-top:0px;">15-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Favs</h6>
@@ -334,7 +340,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dogs</h6>
-                <h6 style="margin-top:0px;">4-2</h6>
+                <h6 style="margin-top:0px;">5-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -368,7 +374,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FIGHTING IRISH Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-1 • FAVS: 3-4 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 4-1 • FAVS: 3-4 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
