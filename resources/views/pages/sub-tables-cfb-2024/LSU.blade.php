@@ -201,8 +201,7 @@
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">AFL</td>
                 <td>66'</td>
-                <td class="categories-border-right"> Und</td
-            </tr>
+                <td class="categories-border-right">Und</td>
             </tr>
         
         <td class="first-column">NICHOLLS</td>
@@ -210,7 +209,7 @@
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
-                <td class="categories-border-right">AFL</td>
+                <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
     </tr> 

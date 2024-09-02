@@ -200,19 +200,19 @@
                 <td style="text-align: center;">-10</td>
                 <td class="categories-border-right">AFL</td>
                 <td>54'</td>
-                <td class="categories-border-right">UND</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">BOSTON COLL •</td>
                 <td class="categories-border-right">9/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-15.5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-                
+                 
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
