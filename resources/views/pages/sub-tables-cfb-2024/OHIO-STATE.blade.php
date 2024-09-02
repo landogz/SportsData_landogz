@@ -203,13 +203,23 @@
         <tr>
                 <td class="first-column">AKRON</td>
                 <td class="categories-border-right">8/31</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-50</td>
-                <td class="categories-border-right"></td>
-                <td>58</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-6</td>
+                <td style="text-align: center;">-48'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>56</td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column"> W MICHIGAN</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
 
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
@@ -220,18 +230,14 @@
             
             </tr>
           
-        <tr>
-                <td class="first-column">AKRON</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game One</td>
-            </tr>
+       
             <tr>
                 <td class="first-column"> W MICHIGAN</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-7 oU Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">MARSHALL</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -316,11 +322,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-6</h6>
+                <h6 style="margin-top:0px;">13-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">13-6</h6>
+                <h6 style="margin-top:0px;">13-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -376,7 +382,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 0-1 • FAVS: 2-5 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 0-1 • FAVS: 2-6 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">

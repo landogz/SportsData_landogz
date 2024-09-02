@@ -196,15 +196,25 @@
         <tr>
                 <td class="first-column"> TEMPLE</td>
                 <td class="categories-border-right">8/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-42.5</td>
-                <td class="categories-border-right"></td>
-                <td>59.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>51-3</td>
+                <td style="text-align: center;">-42'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>58</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
 
-            
+            <tr>
+                <td class="first-column">HOUSTON</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
+
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -212,18 +222,14 @@
                     
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
-        <tr>
-                <td class="first-column"> TEMPLE</td>
-                <td class="categories-border-right">8/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-1 ATS Game One</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-3 ATS Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">TULANE</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -303,11 +309,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-9</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">10-8</h6>
+                <h6 style="margin-top:0px;">11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -363,7 +369,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-0 • FAVS: 5-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-0 • FAVS: 6-3 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">

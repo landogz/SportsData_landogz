@@ -194,14 +194,23 @@
         <tr>
                 <td class="first-column">FURMAN</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>76-0</td>
+                <td style="text-align: center;">-42'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>60 </td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">MID TENN ST</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-42'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>60'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
-
+            </tr> 
         <tr style="background-color: #1B2B4C;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -209,18 +218,14 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">FURMAN</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game One</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">MID TENN ST</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">5-0 ATS Game Two</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">@ Wake Forest</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -299,11 +304,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">8-9</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">5-9</h6>
+                <h6 style="margin-top:0px;">6-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -359,7 +364,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">REBELS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY:3-0 • FAVS: 5-1• DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-1 • AWAY:3-0 • FAVS: 6-1• DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">

@@ -193,11 +193,22 @@
         <tr>
                 <td class="first-column">NEW MEXICO</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>61-39</td>
+                <td style="text-align: center;">-28</td>
+                <td class="categories-border-right">HFL</td>
+                <td>60</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+
+            <tr>
+                <td class="first-column">NO ARIZONA</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-31</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>58.5</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -208,13 +219,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-          
-        <tr>
-                <td class="first-column">NEW MEXICO</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
             <tr>
                 <td class="first-column">NO ARIZONA</td>
                 <td class="categories-border-right">9/7</td>
@@ -304,11 +308,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-6</h6>
+                <h6 style="margin-top:0px;">10-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">3-3</h6>
+                <h6 style="margin-top:0px;">3-4</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -364,7 +368,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-arizona-w">
         <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY:3-0 • FAVS: 1-2 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY:3-0 • FAVS: 1-3 • DOGS: 3-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-w">

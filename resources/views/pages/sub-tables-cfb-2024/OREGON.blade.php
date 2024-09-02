@@ -195,14 +195,23 @@
         <tr>
                 <td class="first-column">IDAHO</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-14</td>
+                <td style="text-align: center;">-43'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>59</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">BOISE ST</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-43'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>59'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
 
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -212,18 +221,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>          
           
-        <tr>
-                <td class="first-column">IDAHO</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game One</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">BOISE ST</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-0 ATS Game Two</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ Oregon St</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -304,11 +309,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-7</h6>
+                <h6 style="margin-top:0px;">10-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">9-7</h6>
+                <h6 style="margin-top:0px;">9-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -364,7 +369,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY:2-1 • FAVS: 3-1 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY:2-1 • FAVS: 3-2• DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">

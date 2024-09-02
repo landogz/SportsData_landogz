@@ -195,14 +195,24 @@
         <tr>
                 <td class="first-column">vs Georgia*</td>
                 <td class="categories-border-right">8/31</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">13.5</td>
-                <td class="categories-border-right"></td>
-                <td>48.5</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-34</td>
+                <td style="text-align: center;">10'</td>
+                <td class="categories-border-right">ADL</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
 
+            <tr>
+                <td class="first-column">APP’CHIAN ST</td>
+                <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             
             <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
@@ -210,18 +220,14 @@
                     <td colspan="3" style="color: white !important;">ATS SERIES</td>
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
-        <tr>
-                <td class="first-column">vs Georgia*</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 oU Game One</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">APP’CHIAN ST</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-3 ATS Game Two</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">NC STATE •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -324,7 +330,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">10-10</h6>
+                <h6 style="margin-top:0px;">10-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Afavs</h6>
@@ -332,7 +338,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Adogs</h6>
-                <h6 style="margin-top:0px;">1-1</h6>
+                <h6 style="margin-top:0px;">1-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -365,7 +371,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 1-2 • FAVS: 2-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 1-3 • FAVS: 2-4 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
@@ -492,7 +498,7 @@
             <div class="border-light-red-light-blue-solid-header-clemson-between-white">
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Away</h6>
-                    <h6>11-7</h6>
+                    <h6>11-8</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
@@ -500,7 +506,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>6-2</h6>
+                    <h6>6-3</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>AwRvg</h6>
@@ -523,7 +529,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>9-6</h6>
+                    <h6>9-7</h6>
                 </div>
             </div>
         </div>

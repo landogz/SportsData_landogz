@@ -186,11 +186,23 @@ padding: 0px 5px !important;
         <tr>
                 <td class="first-column">W KENTUCKY</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>63-0</td>
+                <td style="text-align: center;">-34'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>63</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+
+            
+            <tr>
+                <td class="first-column">USF</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-32</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>59.5</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -202,21 +214,13 @@ padding: 0px 5px !important;
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        
-        <tr>
-                <td class="first-column">W KENTUCKY</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game One</td>
-            </tr>
-            </tr>
             <tr>
                 <td class="first-column">USF</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-1 Ou Game Two</td>
             </tr>
-            </tr> <tr>
+             <tr>
                 <td class="first-column">@ Wisconsin</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -297,11 +301,11 @@ padding: 0px 5px !important;
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-5</h6>
+                <h6 style="margin-top:0px;">14-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">13-5</h6>
+                <h6 style="margin-top:0px;">14-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -357,7 +361,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES  1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 0-3 • FAVS:4-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 0-3 • FAVS: 5-4 • DOGS: 0-0</h6>
         
     </div>
 

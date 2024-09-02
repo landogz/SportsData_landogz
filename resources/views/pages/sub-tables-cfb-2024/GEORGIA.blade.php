@@ -194,14 +194,23 @@
         <tr>
                 <td class="first-column">vs Clemson*</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-3</td>
+                <td style="text-align: center;">-10'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENN TECH</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-13.5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48.5</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -210,18 +219,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-        <tr>
-                <td class="first-column">vs Clemson*</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-1 ATS Game One</td>
-            </tr>
+      
             <tr>
                 <td class="first-column">TENN TECH</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-0 ATS Game Two</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -306,11 +311,11 @@
         <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">8-9</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">8-9</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Hdogs</h6>
@@ -367,7 +372,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-0 • FAVS: 3-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-0 • FAVS: 4-2 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -386,7 +391,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>8-2 Home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>( 9-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -474,11 +479,11 @@
             <div class="border-dark-light-green-solid-header-between-white">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>1-2</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>1-2</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Dog</h6>
@@ -524,7 +529,7 @@
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>5-2</h6>
+                    <h6>6-2</h6>
                 </div>
             </div>
         </div>

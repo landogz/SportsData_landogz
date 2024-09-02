@@ -193,11 +193,21 @@
         <tr>
                 <td class="first-column">@ West Virginia</td>
                 <td class="categories-border-right">8/31</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-12</td>
+                <td style="text-align: center;">-8</td>
+                <td class="categories-border-right">AFW</td>
+                <td>48'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">BOWL GREEN</td>
+                <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-8</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -208,18 +218,14 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ West Virginia</td>
-                <td class="categories-border-right">8/31</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game One</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">BOWL GREEN</td>
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-1 ATS Game Two</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">KENT ST</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -324,11 +330,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">12-6</h6>
+                <h6 style="margin-top:0px;">13-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Afavs</h6>
-                <h6 style="margin-top:0px;">10-3</h6>
+                <h6 style="margin-top:0px;">11-3</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Adogs</h6>
@@ -336,7 +342,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6 style="margin-top:0px;">3-2</h6>
+                <h6 style="margin-top:0px;">4-2</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -365,7 +371,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 4-0 • FAVS: 7-0 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 5-0 • FAVS: 8-0 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
