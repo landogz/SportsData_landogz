@@ -198,7 +198,7 @@
                 <td style="text-align: center;">-45.5</td>
                 <td class="categories-border-right">HFL</td>
                 <td>58'</td>
-                <td class="categories-border-right">UND</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr>
                 <td class="first-column">@ Illinois</td>
@@ -223,7 +223,8 @@
                 <td class="categories-border-right">9/7</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">UNLV*</td>
                 <td class="categories-border-right">9/13</td>
                 <td colspan="3" style="color: black !important;"></td>

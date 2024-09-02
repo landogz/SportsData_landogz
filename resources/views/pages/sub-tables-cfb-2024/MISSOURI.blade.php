@@ -201,7 +201,7 @@
                 <td style="text-align: center;">-47.5</td>
                 <td class="categories-border-right">HFW</td>
                 <td>57'</td>
-                <td class="categories-border-right">UND</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             
         <tr>

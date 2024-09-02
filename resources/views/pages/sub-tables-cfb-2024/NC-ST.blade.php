@@ -198,7 +198,7 @@
                 <td style="text-align: center;">-32.5</td>
                 <td class="categories-border-right">HFL</td>
                 <td>61</td>
-                <td class="categories-border-right">UND</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr>
                 <td class="first-column">vs Tennessee*</td>

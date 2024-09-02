@@ -200,7 +200,7 @@
                 <td style="text-align: center;">-38.5</td>
                 <td class="categories-border-right">HFW</td>
                 <td>54</td>
-                <td class="categories-border-right">UND</td>
+                <td class="categories-border-right">Und</td>
             </tr>
 
             
