@@ -384,23 +384,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0</h6>
-                <h6>( 3-0 vs Mac foes )</h6>
+                <h6>3-0 vs Mac foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6>( 9-3 vs foe off Home )</h6>
+                <h6>9-3 vs foe off Home</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6>(2-7 Road Dogs )</h6>
+                <h6>2-7 Road Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-3</h6>
-                <h6>( 1-0)</h6>
+                <h6>1-3 away vs SEC</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
