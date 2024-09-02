@@ -196,7 +196,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>13-23</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 <td>46'</td>
                 <td class="categories-border-right">Und</td>
             </tr>
