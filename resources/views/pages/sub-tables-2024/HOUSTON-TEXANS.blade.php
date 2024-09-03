@@ -189,8 +189,12 @@
         <tr>
                 <td class="first-column">@ Indianapolis •</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right"></td>
+                <td>49</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>

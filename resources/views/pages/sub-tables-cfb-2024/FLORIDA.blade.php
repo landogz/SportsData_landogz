@@ -205,6 +205,17 @@
             <tr>
                 <td class="first-column">BOSTON COLL •</td>
                 <td class="categories-border-right">9/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-28</td>
+                <td style="text-align: center;">-16</td>
+                <td class="categories-border-right">HFL</td>
+                <td>51'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+                 
+            <tr>
+                <td class="first-column">MEMPHIS</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -212,26 +223,21 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-                 
+
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">BOSTON COLL •</td>
-                <td class="categories-border-right">9/2</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-1 L5 | 3-0 L3H</td>
-                <td colspan="3" style="color: black !important;">3-1 Ou Game Two</td>
-            </tr>
+           
             <tr>
                 <td class="first-column">MEMPHIS</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-5 ATS Game Three</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">CALIFORNIA •</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -310,19 +316,19 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-8</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
-                <h6 style="margin-top:0px;">8-6</h6>
+                <h6 style="margin-top:0px;">H Fav </h6>
+                <h6 style="margin-top:0px;">8-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">3-2</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">3-2</h6>
+                <h6 style="margin-top:0px;">3-3</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -332,11 +338,11 @@
                 <h6 style="margin-top:0px;">13-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">6-3</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">A Dog</h6>
                 <h6 style="margin-top:0px;">7-2</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -352,7 +358,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">3-5</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -370,7 +376,7 @@
 <div class="red-solid-table">
     <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 2-3 • FAVS: 3-2 • DOGS: 3-1
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 3-1
              </h6>
     </div>
 
@@ -389,8 +395,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 < 500 Win-loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-7 < 500 Win-loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -415,11 +421,11 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -427,7 +433,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>2-2</h6>
+                <h6>2-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -500,7 +506,7 @@
                     <h6>13-6</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>A Fav</h6>
                     <h6>6-4</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">

@@ -189,8 +189,12 @@
         <tr>
                 <td class="first-column">@ Atlanta</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right"></td>
+                <td>40'</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
