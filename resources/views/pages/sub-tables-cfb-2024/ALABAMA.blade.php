@@ -200,9 +200,9 @@ padding: 0px 5px !important;
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-31</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>64</td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -304,11 +304,11 @@ padding: 0px 5px !important;
                 <h6 style="margin-top:0px;">14-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">H Fav</h6>
                 <h6 style="margin-top:0px;">14-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
@@ -323,11 +323,11 @@ padding: 0px 5px !important;
                 <h6 style="margin-top:0px;">10-12</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">8-9</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">A Dog</h6>
                 <h6 style="margin-top:0px;">2-3</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -428,7 +428,7 @@ padding: 0px 5px !important;
                 <h6>6-8</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
-                <h6>A Favs</h6>
+                <h6>A Fav</h6>
                 <h6>5-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
@@ -472,7 +472,7 @@ padding: 0px 5px !important;
                     <h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H Favs</h6>
+                    <h6>H Fav</h6>
                     <h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
@@ -491,7 +491,7 @@ padding: 0px 5px !important;
                     <h6>9-11</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>A Fav</h6>
                     <h6>7-9</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">

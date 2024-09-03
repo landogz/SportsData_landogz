@@ -186,8 +186,12 @@
         <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"> -3'</td>
+                <td class="categories-border-right"></td>
+                <td> 44 </td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>

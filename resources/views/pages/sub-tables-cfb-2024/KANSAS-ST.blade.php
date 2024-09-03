@@ -207,9 +207,9 @@
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-9'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>49'</td>
                 <td class="categories-border-right"></td>
             </tr>
             
@@ -312,11 +312,11 @@
                 <h6 style="margin-top:0px;">11-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">H Fav</h6>
                 <h6 style="margin-top:0px;">4-3</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">7-4</h6>
             </div>
             <div class="tendecies-score-data-flex">
@@ -331,11 +331,11 @@
                 <h6 style="margin-top:0px;">7-10</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">1-3</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">A Dog</h6>
                 <h6 style="margin-top:0px;">6-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -382,22 +382,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9  Favs vs Nconf</h6>
+                <h6>10-2 aft FCS Foes</h6>
                 <h6>( 0-1  )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8   Home Favs</h6>
+                <h6>9-2 aft allow 10 < pts</h6>
                 <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 500 > vs < 500 foes</h6>
+                <h6>14-7 Away off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 500 > 2nd BB Nconf</h6>
+                <h6>11-4 Ou vs Foe off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -424,7 +424,7 @@
                 <h6>7-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
-                <h6>H Conf</h6>
+                <h6>H vRvg</h6>
                 <h6>0-1</h6>
             </div>
         </div>
@@ -485,7 +485,7 @@
                     <h6>5-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
-                    <h6>HvRvg</h6>
+                    <h6>H vRvg</h6>
                     <h6>0-0</h6>
                 </div>
             </div>

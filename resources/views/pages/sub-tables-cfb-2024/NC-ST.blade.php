@@ -205,9 +205,9 @@
                 <td class="categories-border-right">9/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">7'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>59'</td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -310,11 +310,11 @@
                 <h6 style="margin-top:0px;">11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">H Fav</h6>
                 <h6 style="margin-top:0px;">5-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">6-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
@@ -329,11 +329,11 @@
                 <h6 style="margin-top:0px;">6-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">3-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;"> A Dog</h6>
                 <h6 style="margin-top:0px;">3-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -422,7 +422,7 @@
                 <h6>6-0</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>HvRvg</h6>
+                <h6>H vRvg</h6>
                 <h6>2-1</h6>
             </div>
         </div>
@@ -477,15 +477,15 @@
                     <h6>7-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">
-                    <h6>H Favs</h6>
+                    <h6>H Fav</h6>
                     <h6>2-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">
-                    <h6>H Dogs</h6>
+                    <h6>H Dog</h6>
                     <h6>5-3</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">
-                    <h6>HvRvg</h6>
+                    <h6>H vRvg</h6>
                     <h6>1-1</h6>
                 </div>
             </div>
@@ -496,11 +496,11 @@
                     <h6>3-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>A Fav</h6>
                     <h6>1-0</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">
-                    <h6>A Dogs</h6>
+                    <h6>A Dog</h6>
                     <h6>2-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-nc-st-between-white-inside">

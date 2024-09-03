@@ -93,7 +93,7 @@
                                 <div class="row col-6">
                                     <div class="col-6"><h6>H Favs</h6>
                                     </div>
-                                    <div class="col-6"><h6>1-2</h6>
+                                    <div class="col-6"><h6>2-1</h6>
                                     </div>
                                     </div>
                                 <div class="row col-6">

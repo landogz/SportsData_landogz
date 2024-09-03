@@ -283,11 +283,11 @@
                 <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">H Fav</h6>
                 <h6 style="margin-top:0px;">8-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
@@ -302,11 +302,11 @@
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;"> A Dog</h6>
                 <h6 style="margin-top:0px;">0-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -395,7 +395,7 @@
                 <h6>1-0</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H Conf</h6>
+                <h6>H vRvg</h6>
                 <h6>12-9</h6>
             </div>
         </div>
@@ -414,7 +414,7 @@
                 <h6>0-0</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>A Conf</h6>
+                <h6>AwRvg</h6>
                 <h6>13-10
             </div>
         </div>

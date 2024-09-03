@@ -315,11 +315,11 @@
                 <h6 style="margin-top:0px;">13-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hfavs</h6>
+                <h6 style="margin-top:0px;">H Fav</h6>
                 <h6 style="margin-top:0px;">8-4</h6>
             </div>
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Hdogs</h6>
+                <h6 style="margin-top:0px;">H Dog</h6>
                 <h6 style="margin-top:0px;">5-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
@@ -334,11 +334,11 @@
                 <h6 style="margin-top:0px;">6-13</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Afavs</h6>
+                <h6 style="margin-top:0px;">A Fav</h6>
                 <h6 style="margin-top:0px;">4-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
-                <h6 style="margin-top:0px;">Adogs</h6>
+                <h6 style="margin-top:0px;">A Dog</h6>
                 <h6 style="margin-top:0px;">2-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
@@ -501,7 +501,7 @@
                     <h6>6-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-lsu-between-white-inside">
-                    <h6>A Favs</h6>
+                    <h6>A Fav</h6>
                     <h6>3-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-lsu-between-white-inside">
