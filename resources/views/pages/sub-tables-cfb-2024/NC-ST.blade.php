@@ -213,7 +213,7 @@
 
 
         <tr style="background-color: #E1393E;color:white;">
-                <td class="first-column">SITE/ FOE </td>
+                <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
