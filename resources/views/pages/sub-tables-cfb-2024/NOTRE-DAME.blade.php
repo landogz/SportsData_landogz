@@ -488,7 +488,7 @@
                     <h6>1-3</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
-                    <h6>A Dog</h6>
+                    <h6>H Dog</h6>
                     <h6>3-1</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
