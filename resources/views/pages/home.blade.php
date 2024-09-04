@@ -233,10 +233,10 @@
 	font-size:20px !important;
 }
 .col-md-2 {
-        width: 30%;
+        width: 25%;
     }
 	.col-md-10 {
-        width: 50%;
+        width: 70%;
         padding: 5px;
     }
 	#timeevent{
@@ -431,7 +431,7 @@
       </div>
    </div>
 	<!-- upcoming match begin -->
-	<div class="upcoming-match" id="spotlight"  style="margin-top:100px;">
+	<div class="upcoming-match" id="spotlight"  style="margin-top:50px;">
 	    <div class="container">
 	        <div class="row justify-content-center">
 	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
@@ -510,7 +510,7 @@
 	                                <span class="time" id="timeevent"></span>
 	                            </div>
 	                           <div class="d-flex flex-column">
-									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px !important;">
+									<img class="img-fluid rounded-circle d-block mx-auto" src="{{ asset('/img/nbalogo/noimage.png') }}" alt="" id="maincapper-image" width="50" style="width: 90px !important;    margin-top: 80px;">
 									<a href="#" class="title" id="mainCapperUrl" style="margin-top: 45px;"></a>
 							   </div>
 	                            <div class="buttons">
@@ -787,7 +787,7 @@
 					            </div>
 					            <div class="home-container6">
 					              <div class="home-container7">
-									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result1_mobile">
+									<img class="" width="80" src="" alt="" id="result1_mobile">
 					                <h1 class="home-text2" id="sdx1paw_mobile">$30</h1>
 					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx1streak_mobile">24-6 NBA</p></h1>
 					              </div>
@@ -837,7 +837,7 @@
 					            </div>
 					            <div class="home-container6">
 					              <div class="home-container7">
-									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result2_mobile">
+									<img  class="" width="80" src="" alt="" id="result2_mobile">
 					                <h1 class="home-text2" id="sdx2paw_mobile">$30</h1>
 					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx2streak_mobile">24-6 NBA</p></h1>
 					              </div>
@@ -887,7 +887,7 @@
 					            </div>
 					            <div class="home-container6">
 					              <div class="home-container7">
-									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result3_mobile">
+									<img  class="" width="80"  src="" alt="" id="result3_mobile">
 					                <h1 class="home-text2" id="sdx3paw_mobile">$30</h1>
 					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx3streak_mobile">24-6 NBA</p></h1>
 					              </div>
@@ -937,7 +937,7 @@
 					            </div>
 					            <div class="home-container6">
 					              <div class="home-container7">
-									<img class="logo-team-img-fluid" width="40" height="40" src="" alt="" id="result4_mobile">
+									<img  class="" width="80"  src="" alt="" id="result4_mobile">
 					                <h1 class="home-text2" id="sdx4paw_mobile">$30</h1>
 					                <h1 class="home-text3"><p>STREAK</p><p   id="sdx4streak_mobile">24-6 NBA</p></h1>
 					              </div>

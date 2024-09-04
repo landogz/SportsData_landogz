@@ -1345,7 +1345,13 @@
 
     /* upcoming match */
     .upcoming-match {
-        padding: 70px 0 44px;
+        padding: 20px 0 44px;
+    }
+    #spotlight{
+        margin-top:0px !important;
+    }
+    #maincapper-image{        
+    margin-top: 22px !important;
     }
     .upcoming-match .single-match .part-team {
         padding: 30px 0;
