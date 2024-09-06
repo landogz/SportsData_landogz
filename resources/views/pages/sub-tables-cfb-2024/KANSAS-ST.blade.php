@@ -383,12 +383,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>10-2 aft FCS Foes</h6>
-                <h6>( 0-1  )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>9-2 aft allow 10 < pts</h6>
-                <h6>(  0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
