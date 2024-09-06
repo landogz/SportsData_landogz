@@ -245,6 +245,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/spotlight', [AllTimeController::class, 'spotlight'])->name('spotlight');
 	Route::post('/store_spotlight', [AllTimeController::class, 'store_spotlight'])->name('store_spotlight');
 	Route::get('/editspotlight', [AllTimeController::class, 'editspotlight'])->name('editspotlight');
+	Route::delete('/deletespotlight', [AllTimeController::class, 'deletespotlight'])->name('deletespotlight');
 	Route::post('/updateSettings_spot', [AllTimeController::class, 'updateSettings_spot'])->name('updateSettings_spot');
 
 	// 2minutes	
@@ -265,6 +266,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/sdxperts_list', [AllTimeController::class, 'sdxperts_list'])->name('sdxperts_list');
 	Route::post('/store_sdxperts', [AllTimeController::class, 'store_sdxperts'])->name('store_sdxperts');
 	Route::get('/editsdxperts', [AllTimeController::class, 'editsdxperts'])->name('editsdxperts');
+	Route::delete('/deletesdxperts', [AllTimeController::class, 'deletesdxperts'])->name('deletesdxperts');
 	Route::post('/updateSettings_sdxperts', [AllTimeController::class, 'updateSettings_sdxperts'])->name('updateSettings_sdxperts');
 
 	

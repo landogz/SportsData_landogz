@@ -225,6 +225,13 @@ public function editspotlight_mlb(Request $request) {
     return response()->json($emp);
 }
 
+    // delete an spotlight ajax request
+    public function deletespotlight(Request $request) {
+        $id = $request->id;
+        $emp = alltime::find($id);
+    $emp->delete();
+    }
+
 public function updateSettings_mlb(Request $request) {
     $emp = alltime::find($request->header_id);
 
@@ -271,6 +278,8 @@ public function spotlight() {
             <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+        
             </td>
         </tr>';
         }
@@ -311,7 +320,8 @@ public function twominutes() {
             <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
-            </td>
+                       <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+         </td>
         </tr>';
         }
         $output .= '</tbody></table>';
@@ -351,7 +361,8 @@ public function sdxperts_list() {
             <td>' . $rs->profit .'</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
-            </td>
+            <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
+         </td>
         </tr>';
         }
         $output .= '</tbody></table>';
