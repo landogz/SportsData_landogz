@@ -190,11 +190,22 @@
         <tr>
                 <td class="first-column">@ Kansas City T</td>
                 <td style="color: black !important;" class="categories-border-right">9/5</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-27</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">ADL</td>
+                <td>46</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column"> LAS VEGAS</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe-baltimore">
@@ -202,12 +213,6 @@
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Kansas City T</td>
-                <td style="color: black !important;" class="categories-border-right">9/5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-1 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column"> LAS VEGAS</td>
@@ -331,7 +336,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-2 • FAVS: 6-5 • DOGS: 4-0</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-3 • FAVS: 6-5 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -344,23 +349,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 Not Playing on Sundays</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 Not Playing on Sundays</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 Dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-1 Dogs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs 10+ Wins LY foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 vs 10+ Wins LY foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Game Away One</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 Game Away One</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -394,7 +399,7 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-13</h6>
+                <h6>20-14</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -402,11 +407,11 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-3</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-9</h6>
+                <h6>16-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
