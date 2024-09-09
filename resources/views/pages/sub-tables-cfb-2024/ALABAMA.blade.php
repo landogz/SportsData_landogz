@@ -198,11 +198,21 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">USF</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-16</td>
+                <td style="text-align: center;">-30</td>
+                <td class="categories-border-right">HFL</td>
+                <td>64</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+             <tr>
+                <td class="first-column">@ Wisconsin</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-31</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>64</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -213,12 +223,6 @@ padding: 0px 5px !important;
                 <td style="color: white !important;">0WL</td>
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">USF</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Two</td>
             </tr>
              <tr>
                 <td class="first-column">@ Wisconsin</td>
@@ -339,7 +343,7 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">18-14</h6>
+                <h6 style="margin-top:0px;">18-15</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -347,7 +351,7 @@ padding: 0px 5px !important;
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">1-5</h6>
+                <h6 style="margin-top:0px;">1-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -361,7 +365,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES  1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 0-3 • FAVS: 5-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 0-3 • FAVS: 5-5 • DOGS: 0-0</h6>
         
     </div>
 
@@ -380,13 +384,13 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs foe off Home w/ rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-4 vs Foe off H w/ rvg</h6>
+                <h6>( 0-1 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 off Home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 off Home</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
