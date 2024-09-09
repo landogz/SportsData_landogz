@@ -203,11 +203,21 @@
         <tr>
                 <td class="first-column">@ Illinois</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-23</td>
+                <td style="text-align: center;">-5'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>58' </td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">UNLV*</td>
+                <td class="categories-border-right">9/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>55'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -229,7 +239,8 @@
                 <td class="categories-border-right">9/13</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-3 ATS Game Three</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ West Virginia •</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -328,11 +339,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">7-10</h6>
+                <h6 style="margin-top:0px;">7-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6 style="margin-top:0px;">1-3</h6>
+                <h6 style="margin-top:0px;">1-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -347,7 +358,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">9-6</h6>
+                <h6 style="margin-top:0px;">9-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -369,7 +380,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-kansas-j">
         <h6 class="fourteen-px">JAYHAWKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-1 • FAVS: 1-3 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-2 • FAVS: 1-4• DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-kansas-j">
@@ -382,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 Favs vs Nconf</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-10 Favs vs Nconf</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -397,8 +408,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 500 > 2nd BB Nconf</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-12 500 > 2nd BB Nconf</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

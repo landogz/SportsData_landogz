@@ -206,13 +206,23 @@
             <tr>
                 <td class="first-column">FLORIDA A&M</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-9</td>
+                <td style="text-align: center;">-44</td>
+                <td class="categories-border-right">HFW</td>
+                <td>53</td>
+                <td class="categories-border-right">OVR</td>
+            </tr> 
+            <tr>
+                <td class="first-column">BALL ST</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
-            </tr> 
+            </tr>
 
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
@@ -236,7 +246,8 @@
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">10-2 SU Game Three
                 </td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ Usf</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -311,11 +322,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">5-13</h6>
+                <h6 style="margin-top:0px;">6-13</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">2-11</h6>
+                <h6 style="margin-top:0px;">3-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -349,7 +360,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">4-13</h6>
+                <h6 style="margin-top:0px;">5-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -371,7 +382,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-2 • FAVS: 2-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-2 • FAVS: 3-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

@@ -206,14 +206,23 @@
         
         <td class="first-column">NICHOLLS</td>
         <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>44-21</td>
+                <td style="text-align: center;">-48</td>
+                <td class="categories-border-right">HFL</td>
+                <td>58</td>
+                <td class="categories-border-right">OVR</td>
+    </tr> 
+    <tr>
+                <td class="first-column">@ South Carolina •</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
-    </tr> 
-
+            </tr> 
         <tr style="background-color: #4E2984;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -232,7 +241,8 @@
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-1 ATS Game Three</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">UCLA</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -312,11 +322,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-5</h6>
+                <h6 style="margin-top:0px;">13-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">8-4</h6>
+                <h6 style="margin-top:0px;">8-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -354,7 +364,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">6-3</h6>
+                <h6 style="margin-top:0px;">6-4</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -362,7 +372,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">6-5</h6>
+                <h6 style="margin-top:0px;">6-6</h6>
             </div> 
         </div> 
    </div>
@@ -372,7 +382,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 1-3 • FAVS: 2-4 • DOGS: 1-0 </h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-3 • FAVS: 2-5 • DOGS: 1-0 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

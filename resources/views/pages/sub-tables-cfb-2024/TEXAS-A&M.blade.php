@@ -204,13 +204,23 @@
             <tr>
                 <td class="first-column">MCNEESE</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-10</td>
+                <td style="text-align: center;">-56</td>
+                <td class="categories-border-right">HFL</td>
+                <td>66</td>
+                <td class="categories-border-right">Und</td>
+            </tr> 
+            <tr>
+                <td class="first-column">@ Florida •</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
-            </tr> 
+            </tr>
 
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
@@ -218,21 +228,13 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-       
-          
-      
-            <tr>
-                <td class="first-column">MCNEESE</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
-            </tr> 
             <tr>
                 <td class="first-column">@ Florida •</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">7-0 ATS Game Three</td>
-            </tr> <tr>
+            </tr>
+            <tr>
                 <td class="first-column">BOWL GREEN</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -311,11 +313,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-7</h6>
+                <h6 style="margin-top:0px;">11-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">9-6</h6>
+                <h6 style="margin-top:0px;">9-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -353,7 +355,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">5-8</h6>
+                <h6 style="margin-top:0px;">5-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -371,7 +373,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">AGGIES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 0-2 • FAVS: 5-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 0-2 • FAVS: 5-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
@@ -389,18 +391,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-4 Home Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs Ncon ( 1-5 vs SEC )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 vs Ncon ( 1-5 vs SEC )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 oU Favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-12 oU Favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>

@@ -204,13 +204,24 @@
             <tr>
                 <td class="first-column">TENN TECH</td>
                 <td class="categories-border-right">9/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>48-3</td>
+                <td style="text-align: center;">-55</td>
+                <td class="categories-border-right">HFL</td>
+                <td>67</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Kentucky •</td>
+                <td class="categories-border-right">9/14</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+            </tr> 
+
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -232,7 +243,8 @@
                 <td colspan="1" style="color: black !important;"></td>
                 <td colspan="2" style="color: black !important;">1-4 L5</td>
                 <td colspan="3" style="color: black !important;">30-0 SU Game Three</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">@ Alabama •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -311,11 +323,11 @@
         <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">9-9</h6>
+                <h6 style="margin-top:0px;">9-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">9-9</h6>
+                <h6 style="margin-top:0px;">9-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -372,7 +384,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-0 • FAVS: 4-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-0 • FAVS: 4-3 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -385,18 +397,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 off Ncon Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 off Ncon Game</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Home</h6>
-                <h6>( 9-2 )</h6>
+                <h6>8-3 Home</h6>
+                <h6>(  1-1  )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

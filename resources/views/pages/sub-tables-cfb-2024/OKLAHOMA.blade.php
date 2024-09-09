@@ -207,12 +207,12 @@
             <tr>
                 <td class="first-column">HOUSTON</td>
                 <td class="categories-border-right">9/7</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-29'</td>
-                <td class="categories-border-right"></td>
-                <td>52</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>16-12</td>
+                <td style="text-align: center;">-27</td>
+                <td class="categories-border-right">HFL</td>
+                <td>50</td>
+                <td class="categories-border-right">Und</td>
             </tr> 
 
         <tr style="background-color: #A90533;color:white !important;">
@@ -309,11 +309,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-9</h6>
+                <h6 style="margin-top:0px;">11-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">11-8</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -347,7 +347,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">13-13</h6>
+                <h6 style="margin-top:0px;">13-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -359,7 +359,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-10</h6>
+                <h6 style="margin-top:0px;">9-11</h6>
             </div> 
         </div> 
    </div>
@@ -369,7 +369,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-0 • FAVS: 6-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 2-0 • FAVS: 6-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -382,8 +382,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-6 off Win vs Ncon</h6>
-                <h6>( 0-0 )</h6>
+                <h6>19-7 off Win vs Ncon</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
