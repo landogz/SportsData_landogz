@@ -230,13 +230,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-      
-            <tr>
-                <td class="first-column">TENN TECH</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Two</td>
-            </tr>
              <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">9/14</td>
