@@ -224,12 +224,6 @@
                 </tr>
         
             <tr>
-                <td class="first-column">ARKANSAS</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Two</td>
-            </tr> 
-            <tr>
                 <td class="first-column">@ Tulsa</td>
                 <td class="categories-border-right">9/14</td>
                 <td colspan="3" style="color: black !important;"></td>

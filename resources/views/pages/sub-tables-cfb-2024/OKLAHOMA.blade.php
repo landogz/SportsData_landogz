@@ -214,6 +214,17 @@
                 <td>50</td>
                 <td class="categories-border-right">Und</td>
             </tr> 
+            
+            <tr>
+                <td class="first-column">TULANE</td>
+                <td class="categories-border-right">9/14</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
 
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
@@ -223,12 +234,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
         
-            <tr>
-                <td class="first-column">HOUSTON</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game Two</td>
-            </tr> 
             <tr>
                 <td class="first-column">TULANE</td>
                 <td class="categories-border-right">9/14</td>
