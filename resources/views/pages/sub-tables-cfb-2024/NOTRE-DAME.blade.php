@@ -235,12 +235,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-            <tr>
-                <td class="first-column">NO ILLINOIS</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-3 ATS Game Two</td>
-            </tr>
              <tr>
                 <td class="first-column">@ Purdue</td>
                 <td class="categories-border-right">9/14</td>

@@ -232,14 +232,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-
-        
-            <tr>
-                <td class="first-column">FLORIDA A&M</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">10-1 SU Game Two</td>
-            </tr> 
             <tr>
                 <td class="first-column">BALL ST</td>
                 <td class="categories-border-right">9/14</td>

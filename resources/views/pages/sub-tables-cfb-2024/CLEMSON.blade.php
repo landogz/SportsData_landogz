@@ -231,13 +231,6 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
        
-                
-            <tr>
-                <td class="first-column">APP’CHIAN ST</td>
-                <td class="categories-border-right">9/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game Two</td>
-            </tr>
              <tr>
                 <td class="first-column">NC STATE •</td>
                 <td class="categories-border-right">9/28</td>
