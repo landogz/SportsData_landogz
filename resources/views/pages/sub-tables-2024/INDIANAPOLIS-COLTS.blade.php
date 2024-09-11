@@ -189,11 +189,21 @@
         <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>27-29</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">HDW</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Green Bay</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-colts">
@@ -202,12 +212,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">HOUSTON •</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">1-3 L4 / 1-3 L4H</td>
-                <td colspan="3" style="color: black !important;">0-3 oU Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Green Bay</td>
@@ -325,7 +329,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 3-4 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-4 • FAVS: 3-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -353,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Division foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 vs Division foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -369,7 +373,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-20</h6>
+                <h6>15-20</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -377,11 +381,11 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-7</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-15</h6>
+                <h6>10-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -436,7 +440,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>1-2</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

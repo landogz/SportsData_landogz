@@ -1381,13 +1381,13 @@ padding: 0px;
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
-                        <li><h6>Last Week Home:  0-0</h6></li>
-                        <li><h6>YTD Home:  0-0</h6></li>
+                        <li><h6>Last Week Home:  8-7</h6></li>
+                        <li><h6>YTD Home:  8-7</h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
-                        <li><h6>Last Week HF’s:  0-0 </h6></li>
-                        <li><h6>YTD Home Favs:  0-0 </h6></li>
+                        <li><h6>Last Week HF’s:  7-6 </h6></li>
+                        <li><h6>YTD Home Favs:  7-6 </h6></li>
                       </ul>
                     </div>
                   </div>
@@ -1415,13 +1415,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week Dogs:  0-0</h6></li>
-                      <li><h6>YTD Dogs:  0-0 </h6></li>
+                      <li><h6>Last Week Dogs: 7-9</h6></li>
+                      <li><h6>YTD Dogs:  7-9 </h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week HD’s:  0-0 </h6></li>
-                      <li><h6>YTD Home Dogs:  0-0 </h6></li>
+                      <li><h6>Last Week HD’s:  1-1 </h6></li>
+                      <li><h6>YTD Home Dogs:  1-1 </h6></li>
                     </ul>
                   </div>
               </div>

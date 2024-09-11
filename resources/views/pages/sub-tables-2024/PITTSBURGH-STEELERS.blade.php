@@ -189,11 +189,22 @@
         <tr>
                 <td class="first-column">@ Atlanta</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>18-10</td>
+                <td style="text-align: center;">4</td>
+                <td class="categories-border-right">ADW</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column">@ Denver</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-pitts">
@@ -202,12 +213,6 @@
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Atlanta</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Denver</td>
@@ -325,7 +330,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 3-5 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 3-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -338,13 +343,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 Game Away One</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-0 Game Away One</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Away vs NFC foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-1 Away vs NFC foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -353,8 +358,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 oU Away vs NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 oU Away vs NDiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -388,7 +393,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-15</h6>
+                <h6>21-16</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,7 +401,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-12</h6>
+                <h6>16-12</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>

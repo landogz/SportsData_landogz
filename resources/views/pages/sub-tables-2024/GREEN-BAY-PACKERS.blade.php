@@ -188,12 +188,12 @@
         <tr>
                 <td class="first-column">n Philadelphia* F</td>
                 <td style="color: black !important;" class="categories-border-right">9/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">3</td>
-                <td class="categories-border-right"></td>
-                <td>48'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>29-34</td>
+                <td style="text-align: center;">1'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>49'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
@@ -324,7 +324,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 6-1 • FAVS: 6-2 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 6-2 • FAVS: 6-2 • DOGS: 6-3</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -342,8 +342,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Away Dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-3 Away Dogs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -387,7 +387,7 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-15</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -395,11 +395,11 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-5</h6>
+                <h6>14-6</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

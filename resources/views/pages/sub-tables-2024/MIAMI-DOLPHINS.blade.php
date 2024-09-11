@@ -189,11 +189,21 @@
         <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-17</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+        <tr>
+                <td class="first-column">BUFFALO • T</td>
+                <td style="color: black !important;" class="categories-border-right">9/12</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td> 50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
@@ -202,12 +212,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">9-2 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column">BUFFALO • T</td>
@@ -338,13 +342,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 Home bef Bills</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-1 Home bef Bills</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Game 1 Favs < 4 ( any D )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 Game 1 Favs < 4 ( any D )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -353,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-15 vs foes Won 9+ LY</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-16 vs foes Won 9+ LY</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -369,11 +373,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-11</h6>
+                <h6>22-12</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-6</h6>
+                <h6>14-7</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -381,7 +385,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-7</h6>
+                <h6>16-8</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -462,7 +466,7 @@
             <div class="">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-12</h6>
+                    <h6>10-13</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

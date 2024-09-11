@@ -190,11 +190,22 @@
         <tr>
                 <td class="first-column">DENVER</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-20</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">HFL</td>
+                <td> 42' </td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column">@ New England</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"> -5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td> 41' </td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #083050;color:white;">
@@ -203,12 +214,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">DENVER</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">@ New England</td>
@@ -326,7 +331,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 7-2 • FAVS: 6-4 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-2 • FAVS: 6-5 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -370,11 +375,11 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-16</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
