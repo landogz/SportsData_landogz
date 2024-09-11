@@ -374,7 +374,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-2 • FAVS: 1-4 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-2 • FAVS: 3-4 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats">
