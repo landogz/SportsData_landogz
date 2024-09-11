@@ -189,11 +189,21 @@
         <tr>
                 <td class="first-column">TENNESSEE</td> 
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-17</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Houston</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-4'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #26445f;color:white;">
@@ -201,12 +211,6 @@
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">TENNESSEE</td> 
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-8 SU Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Houston</td>
@@ -330,7 +334,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-6 • FAVS: 2-2 • DOGS: 3-7</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-6 • FAVS: 3-2 • DOGS: 3-7</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -358,8 +362,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 oU Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 oU Home Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -374,11 +378,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-18</h6>
+                <h6>14-18</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-6</h6>
+                <h6>6-6</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -386,7 +390,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-15</h6>
+                <h6>10-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

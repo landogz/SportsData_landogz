@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>0-0</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>0-0</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>0-0</h6>
+                    <h6>1-3</h6>
                 </div>
                 
             </div>
@@ -124,7 +124,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 3
+                    Rank 2
                 </h6>
             </div>
         </div>

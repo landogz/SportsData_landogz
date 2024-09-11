@@ -188,11 +188,21 @@
         <tr>
                 <td class="first-column">n Green Bay* F</td>
                 <td style="color: black !important;" class="categories-border-right">9/6</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-29</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>49'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+        <tr>
+                <td class="first-column">ATLANTA M</td>
+                <td style="color: black !important;" class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #2B6B6B;color: white;">
@@ -201,12 +211,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">n Green Bay* F</td>
-                <td style="color: black !important;" class="categories-border-right">9/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game One</td>
             </tr>
         <tr>
                 <td class="first-column">ATLANTA M</td>
@@ -332,7 +336,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-3 • FAVS: 5-6 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 6-3 • FAVS: 6-6 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -395,11 +399,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-23</h6>
+                <h6>13-23</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-14</h6>
+                <h6>8-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -407,7 +411,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>8-17</h6>
+                <h6>9-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

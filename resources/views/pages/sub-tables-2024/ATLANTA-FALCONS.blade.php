@@ -190,11 +190,21 @@
             <tr>
                 <td class="first-column">PITTSBURGH</td>                
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-18</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Philadelphia M</td>
+                <td style="color: black !important;" class="categories-border-right">9/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: black;color:white;">
@@ -203,12 +213,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-            <tr>
-                <td class="first-column">PITTSBURGH</td>                
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
             </tr>
             <tr>
                 <td class="first-column">@ Philadelphia M</td>
@@ -337,7 +341,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-3 • FAVS: 1-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 1-5 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -355,8 +359,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -381,11 +385,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>11-21</h6>
+                <h6>11-22</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-14</h6>
+                <h6>5-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>

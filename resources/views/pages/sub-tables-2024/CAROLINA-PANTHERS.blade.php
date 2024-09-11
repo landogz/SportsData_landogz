@@ -189,11 +189,21 @@
         <tr>
                 <td class="first-column">@ New Orleans •</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-40</td>
+                <td style="text-align: center;">3'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+        <tr>
+                <td class="first-column">LA CHARGERS</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"> 4 </td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td> 40 </td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
@@ -203,12 +213,6 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr> 
-        <tr>
-                <td class="first-column">@ New Orleans •</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game One</td>
-            </tr>
         <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
@@ -325,7 +329,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 2-5 • FAVS: 2-3 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 2-5 • FAVS: 2-3 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -353,8 +357,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 L9 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-8 L9 Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -388,7 +392,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-18</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -396,11 +400,11 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-15</h6>
+                <h6>14-16</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -451,11 +455,11 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>6-6</h6>
+                    <h6>6-7</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-2</h6>
+                    <h6>5-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

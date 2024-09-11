@@ -389,7 +389,7 @@
                 <h6>3-2</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>H Conf</h6>
+                <h6>H vRvg</h6>
                 <h6>20-19</h6>
             </div>
         </div>
@@ -408,7 +408,7 @@
                 <h6>12-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>A Conf</h6>
+                <h6>AwRvg</h6>
                 <h6>16-13</h6>
             </div>
         </div>

@@ -190,11 +190,22 @@
         <tr>
                 <td class="first-column">@ Detroit</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>20-26</td>
+                <td style="text-align: center;">5'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>53</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column">@ Arizona •</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"> 3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td> 51 </td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
@@ -203,12 +214,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Detroit</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Arizona •</td>
@@ -327,7 +332,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-3 • FAVS: 3-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 3-4 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -390,7 +395,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-18</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -398,11 +403,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-10</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -464,7 +469,7 @@
             <div class="">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-15</h6>
+                    <h6>10-16</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

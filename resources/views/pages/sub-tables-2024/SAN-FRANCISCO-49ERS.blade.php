@@ -186,11 +186,21 @@
         <tr>
                 <td class="first-column">NY JETS M</td>
                 <td style="color: black !important;" class="categories-border-right">9/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>32-19</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>43'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Minnesota</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"> -4</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td> 44 </td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #891829;color:white;">
@@ -199,12 +209,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">NY JETS M</td>
-                <td style="color: black !important;" class="categories-border-right">9/9</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-9 oU Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Minnesota</td>
@@ -321,7 +325,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 8-8 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-4 • FAVS: 9-8 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -365,11 +369,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-16</h6>
+                <h6>19-16</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>15-14</h6>
+                <h6>16-14</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>

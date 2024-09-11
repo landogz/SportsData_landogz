@@ -188,11 +188,22 @@
         <tr>
                 <td class="first-column">DALLAS</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-33</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">HFL</td>
+                <td>42</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column">@ Jacksonville</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cleveland">
@@ -201,12 +212,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">DALLAS</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">@ Jacksonville</td>
@@ -324,7 +329,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-3 • FAVS: 5-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-3 • FAVS: 5-6 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -337,23 +342,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Home vs NFC foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 Home vs NFC foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 vs 10+ Wins LY foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-5 vs 10+ Wins LY foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 HF's G1 ( 5-3 Dogs )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 HF's G1 ( 5-3 Dogs )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 oU Home vs NFC foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-7 oU Home vs NFC foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>

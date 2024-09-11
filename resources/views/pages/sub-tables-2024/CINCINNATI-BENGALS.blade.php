@@ -189,11 +189,22 @@
         <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-17</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>43</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            
+        <tr>
+                <td class="first-column">@ Kansas City</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>40'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -202,12 +213,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Kansas City</td>
@@ -325,7 +330,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -353,8 +358,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 vs AFC East foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-1 vs AFC East foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
