@@ -13,7 +13,7 @@ public function nba_spotlight() {
         ->where('alltimes.sport', 'nba')
         ->where('alltimes.category', 'spotlight')
         ->orderBy('date', 'desc')
-        ->get();???
+        ->get();
 
     $output = '';
     if ($employee->count() > 0) {
