@@ -308,7 +308,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -341,7 +341,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -380,7 +380,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -414,7 +414,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -454,7 +454,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -488,7 +488,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -528,7 +528,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -561,7 +561,7 @@
 					</div>
 					<div class="row_score performance_height" style="height: 50px;">
 						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+							<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
 						</div>
 					</div>
 				</div>
@@ -636,7 +636,7 @@
 					      <div class="col col-display" id="scoreGuest"  style="width: 70px; padding: 22px 0px; margin-top: 9px;font-family: Poppins !important;">{{ $lossCount }}</div>
 					    </div>
 					    <div class="col-heading row_score">					      
-					      <h1 ><a href="javascript:void();"  style="color:white !important;" >ALL<br>TIME</a></h1>
+					      <h1 ><a href="/alltime"  style="color:white !important;" >ALL<br>TIME</a></h1>
 					    </div>
 					  </div>
 	            </div>
