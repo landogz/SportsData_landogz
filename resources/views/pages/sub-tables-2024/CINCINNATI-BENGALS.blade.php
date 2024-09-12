@@ -189,8 +189,8 @@
         <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td>24-17</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-16</td>
                 <td style="text-align: center;">-4</td>
                 <td class="categories-border-right">HFW</td>
                 <td>43</td>
@@ -374,11 +374,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-14</h6>
+                <h6>19-15</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-6</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -386,7 +386,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-8</h6>
+                <h6>14-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
