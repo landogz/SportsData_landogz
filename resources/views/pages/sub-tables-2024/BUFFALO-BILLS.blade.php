@@ -204,7 +204,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/12</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>31-10</td>
-                <td style="text-align: center;">2'</td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right">ADW</td>
                 <td>49'</td>
                 <td class="categories-border-right">Und</td>

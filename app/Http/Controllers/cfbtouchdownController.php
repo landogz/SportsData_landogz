@@ -9,12 +9,10 @@ use Illuminate\Http\Request;
 class cfbtouchdownController extends Controller
 {
     public function index(){
-
-           
         $fourcore = DB::table('alltimes')
-        ->where('alltimes.sport', '4core')
+        ->where('alltimes.sport', '4core CFB')
         ->where('alltimes.category', '4core')
-        ->orderBy('date', 'desc')
+         ->orderBy('id', 'desc')
         ->limit(1)
         ->first(); 
 
@@ -23,19 +21,40 @@ class cfbtouchdownController extends Controller
     $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
     $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
     $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = isset($fourcore->date) ? Carbon::parse($fourcore->date)->format('m/d') : '00/00';
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
 
 
 
     return view('pages.cfbplayoffs', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
-        return view('pages.cfbplayoffs');
+        // return view('pages.cfbplayoffs');
     }
 
     public function index2023(){
 
+        $fourcore = DB::table('alltimes')
+        ->where('alltimes.sport', 'LYear CFB')
+        ->where('alltimes.category', '4core')
+        // ->orderBy('date', 'desc')
+        ->limit(1)
+        ->first(); 
+
         
-        return view('pages.cfbplayoffs2023');
+    // Prepare data for the view
+    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
+    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
+    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
+    $fourcorerecordDate = isset($fourcore->date_week) 
+    ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+    : 'Week 00';
+
+
+
+    return view('pages.cfbplayoffs2023', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+   
+        // return view('pages.cfbplayoffs2023');
     }
 
 }

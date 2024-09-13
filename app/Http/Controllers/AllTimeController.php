@@ -417,7 +417,7 @@ public function fourcore() {
     $employee = DB::table('alltimes')
     // ->where('alltimes.sport', '4core')
     ->where('alltimes.category', '4core')
-    ->orderBy('date', 'desc')
+    ->orderBy('id', 'desc')
     ->get();
 
     $output = '';
@@ -436,7 +436,7 @@ public function fourcore() {
         <tbody>';
         foreach ($employee as $rs) {
             $output .= '<tr>
-            <td>' . $rs->date .'</td>
+            <td>' . $rs->date_week .'</td>
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
             <td>' . $rs->profit .'</td>
@@ -552,7 +552,7 @@ public function store_sdxperts(Request $request) {
 public function store_fourcore(Request $request) {   
     // Create a new  record
     alltime::create([
-        'date' => $request->date,
+        'date_week' => $request->date,
         'win' => $request->win,
         'loss' => $request->loss,
         'profit' => $request->profit,
@@ -588,7 +588,7 @@ public function updateSettings_fourcore(Request $request) {
     $emp = alltime::find($request->header_id);
 
     $empDatas =[
-    'date' => $request->date_update,
+    'date_week' => $request->date_update,
     'win' => $request->win_update,
     'loss' => $request->loss_update,
     'profit' => $request->profit_update,

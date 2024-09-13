@@ -47,35 +47,36 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
-        $fourcore = DB::table('alltimes')
-        ->where('alltimes.sport', '4core')
-        ->where('alltimes.category', '4core')
-        ->orderBy('date', 'desc')
-        ->limit(1)
-        ->first(); 
-
+// Retrieve the data
+$fourcore = DB::table('alltimes')
+    ->whereIn('sport', ['4core CFB', '4core NFL'])
+    ->where('category', '4core')
+    ->orderBy('id', 'desc')
+    ->limit(2)
+    ->get();
+    
         $winCount = 0;
-$lossCount = 0;
-$recordDate = null;
-$winCount_per = 0;
-$lossCount_per = 0;
-$profit_per = 0;
-$recordDate_per = null;
-$formattedRecordDate_per = '';
-$sdxwinCounts = 0;
-$sdxlossCounts = 0;
-$sdxprofit = 0;
-$sdxrecordDate = '';
-$twominwinCount = 0;
-$twominlossCount = 0;
-$twominprofit = 0;
-$twominrecordDate = '';
-$fourcorewinCount = 0;
-$fourcorelossCount = 0;
-$fourcoreprofit = 0;
-$fourcorerecordDate = '';
-$formattedRecordDate = '';
-$dateString = '';
+        $lossCount = 0;
+        $recordDate = null;
+        $winCount_per = 0;
+        $lossCount_per = 0;
+        $profit_per = 0;
+        $recordDate_per = null;
+        $formattedRecordDate_per = '';
+        $sdxwinCounts = 0;
+        $sdxlossCounts = 0;
+        $sdxprofit = 0;
+        $sdxrecordDate = '';
+        $twominwinCount = 0;
+        $twominlossCount = 0;
+        $twominprofit = 0;
+        $twominrecordDate = '';
+        $fourcorewinCount = 0;
+        $fourcorelossCount = 0;
+        $fourcoreprofit = 0;
+        $fourcorerecordDate = '';
+        $formattedRecordDate = '';
+        $dateString = '';
        
     // Prepare data for the view
     $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
@@ -104,11 +105,25 @@ $dateString = '';
     $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
 
     
-    // Prepare data for the view
-    $fourcorewinCount = $fourcore->win ?? 0; // Assuming win is a column
-    $fourcorelossCount = $fourcore->loss ?? 0; // Assuming loss is a column
-    $fourcoreprofit = $fourcore->profit ?? 0; // Assuming loss is a column
-    $fourcorerecordDate = Carbon::parse($fourcore->date)->format('m/d');
+// Initialize variables to hold aggregated data
+$fourcorewinCount = 0;
+$fourcorelossCount = 0;
+$fourcoreprofit = 0;
+$fourcorerecordDate = 'Week 00'; // Default value
+// Check if the collection is not empty
+if ($fourcore->isNotEmpty()) {
+    foreach ($fourcore as $record) {
+        // Sum up wins, losses, and profit
+        $fourcorewinCount += $record->win ?? 0;
+        $fourcorelossCount += $record->loss ?? 0;
+        $fourcoreprofit += $record->profit ?? 0;
+
+        $fourcorerecordDate = isset($record->date_week) 
+        ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
+        : 'Week 00';
+    }
+}
+
 
     // Format the date to 'mm/dd'
     $formattedRecordDate = $recordDate->format('m/d');
