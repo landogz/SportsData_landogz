@@ -202,11 +202,21 @@
         <tr>
                 <td class="first-column">@ Miami • T</td>
                 <td style="color: black !important;" class="categories-border-right">9/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-10</td>
+                <td style="text-align: center;">2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+        <tr>
+                <td class="first-column">JACKSONVILLE M</td>
+                <td style="color: black !important;" class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
@@ -215,12 +225,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">@ Miami • T</td>
-                <td style="color: black !important;" class="categories-border-right">9/12</td>
-                <td colspan="3" style="color: black !important;">1-3 L4A</td>
-                <td colspan="3" style="color: black !important;">1-4 SU Game Two</td>
             </tr>
         <tr>
                 <td class="first-column">JACKSONVILLE M</td>
@@ -339,7 +343,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 4-4 • FAVS: 11-6 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-4 • FAVS: 11-6 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -362,13 +366,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-6 vs foes w/ rev</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-6 vs foes w/ rev</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 oU Away off NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-15 oU Away off NDiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -402,7 +406,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-16</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -410,11 +414,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>4-4</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -429,7 +433,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-12</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -465,7 +469,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>1-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
