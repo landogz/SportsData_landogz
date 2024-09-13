@@ -201,9 +201,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td>28-34</td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-1</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>47'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">

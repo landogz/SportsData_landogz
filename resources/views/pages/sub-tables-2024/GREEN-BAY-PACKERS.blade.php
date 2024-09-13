@@ -195,18 +195,22 @@
                 <td>49'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+        <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right"></td>
+                <td>41</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column">SITE/ FOE</td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">n Philadelphia* F</td>
-                <td style="color: black !important;" class="categories-border-right">9/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">INDIANAPOLIS</td>
