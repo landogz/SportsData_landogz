@@ -191,9 +191,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-16</td>
-                <td style="text-align: center;">-4</td>
-                <td class="categories-border-right">HFW</td>
-                <td>43</td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41</td>
                 <td class="categories-border-right">Und</td>
             </tr>
             
@@ -202,9 +202,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">5</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>47'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">

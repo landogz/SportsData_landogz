@@ -196,18 +196,22 @@
                 <td>40'</td>
                 <td class="categories-border-right"> Und</td>
             </tr>
+        <tr>
+                <td class="first-column">@ Carolina</td>
+                <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right"></td>
+                <td>38'</td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">LAS VEGAS •</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">3-0 L3H</td>
-                <td colspan="3" style="color: black !important;">8-2 ATS Game One</td>
             </tr>
         <tr>
                 <td class="first-column">@ Carolina</td>
