@@ -92,7 +92,7 @@
           <div class="row mb-4">
             <div class="col-lg">
               <label for="fname">Date</label>
-               <input type="date" name="date" class="form-control" placeholder="date">
+               <input type="week" name="date" class="form-control" placeholder="date">
             </div>
             <div class="col-lg">
               <label for="one_loss">Win</label>
@@ -110,8 +110,10 @@
             <div class="col-lg">
               <label for="core">For</label>
               <select name="core" id="core" class="form-control">
-                  <option value="4core">4core</option>
-                  <option value="LYear">Last Year</option>
+                  <option value="4core CFB">4core - CFB</option>
+                  <option value="LYear CFB">Last Year - CFB</option>
+                  <option value="4core NFL">4core - NFL</option>
+                  <option value="LYear NFL">Last Year - NFL</option>
               </select>
             </div>          
           </div>
@@ -148,7 +150,7 @@
           <div class="row mb-4">
                 <div class="col-lg">
                     <label for="fname">Date</label>
-                    <input type="date" name="date_update" id="date_update" class="form-control" placeholder="date">
+                    <input type="week" name="date_update" id="date_update" class="form-control" placeholder="date">
                 </div>
                 <div class="col-lg">
                     <label for="one_loss">Win</label>
@@ -166,8 +168,10 @@
             <div class="col-lg">
               <label for="core">For</label>
               <select name="core_update" id="core_update" class="form-control">
-                  <option value="4core">4core</option>
-                  <option value="LYear">Last Year</option>
+                  <option value="4core CFB">4core - CFB</option>
+                  <option value="LYear CFB">Last Year - CFB</option>
+                  <option value="4core NFL">4core - NFL</option>
+                  <option value="LYear NFL">Last Year - NFL</option>
               </select>
             </div>        
             </div>
@@ -291,7 +295,7 @@
             _token: '{{ csrf_token() }}'
           },
           success: function(response) {
-            $("#date_update").val(response.date);
+            $("#date_update").val(response.date_week);
             $("#win_update").val(response.win);
             $("#loss_update").val(response.loss);
             $("#category_update").val(response.category);

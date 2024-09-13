@@ -11,6 +11,7 @@ class alltime extends Model
 
     protected $fillable = [
         'date',
+        'date_week',
         'win',
         'loss',
         'profit',
