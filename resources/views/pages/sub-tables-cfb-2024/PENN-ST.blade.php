@@ -375,7 +375,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 5-0 • FAVS: 8-1 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-1 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -388,22 +388,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 vs foe off Su$ Loss</h6>
+                <h6>17-6 aft B10 vs Foe off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-4 vs foe off Home</h6>
+                <h6>14-3 off $ATS Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-7  500 > DD Favs</h6>
+                <h6>5-16 off DD Su Nconf Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 vs foe off SU Away Win</h6>
+                <h6>7-19 oU Home Favs</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
