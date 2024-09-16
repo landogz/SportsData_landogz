@@ -216,13 +216,23 @@
             <tr>
                <td class="first-column">KENT ST</td>
                <td class="categories-border-right">9/14</td>
+               <td class="categories-border-right" style="text-align: center !important;">W</td>
+               <td>71-0</td>
+               <td style="text-align: center;">-49</td>
+               <td class="categories-border-right">HFW</td>
+               <td>62</td>
+               <td class="categories-border-right">OVR</td>
+           </tr>
+           <tr>
+                <td class="first-column">@ Oklahoma •</td>
+                <td class="categories-border-right">9/21</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
                <td></td>
-               <td style="text-align: center;">-49</td>
+               <td style="text-align: center;"></td>
                <td class="categories-border-right"></td>
-               <td>62'</td>
+               <td></td>
                <td class="categories-border-right"></td>
-           </tr>
+            </tr>
              <tr>
         <tr style="background-color: #EA892C;color:white !important;">
                     <td class="first-column"></td>
@@ -232,17 +242,14 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
        
-             <tr>
-                <td class="first-column">KENT ST</td>
-                <td class="categories-border-right">9/14</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-9 ATS Game Three</td>
-            </tr> <tr>
+             
+            <tr>
                 <td class="first-column">@ Oklahoma •</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-6 ATS Game Four</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ Arkansas •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -316,11 +323,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">12-3</h6>
+                <h6 style="margin-top:0px;">13-3</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -354,7 +361,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">11-13</h6>
+                <h6 style="margin-top:0px;">12-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -366,7 +373,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-5</h6>
+                <h6 style="margin-top:0px;">10-5</h6>
             </div> 
         </div> 
    </div>
@@ -376,7 +383,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
         <h6 class="fourteen-px">VOLUNTEERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 6-2 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 2-1 • FAVS: 5-1 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
@@ -389,22 +396,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 L7  ( 20-36 L56 ) Games</h6>
+                <h6>15-5 Away Games</h6>
                 <h6>(  2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs foe off $ATS Win</h6>
+                <h6>13-5 vs Foe off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-14 Away Games</h6>
+                <h6>7-2 500+ w Rest</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-20 off DD Win</h6>
+                <h6>4-13 vs Foe off $ATS Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

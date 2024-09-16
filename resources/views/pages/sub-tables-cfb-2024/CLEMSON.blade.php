@@ -376,7 +376,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-3 • FAVS: 3-4 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 3-2 • FAVS: 3-4 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
@@ -389,22 +389,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 H vs foe off BB Wins</h6>
+                <h6>8-0 RFs vs Foe off Su$ Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 HF's < 7 or 4-1 H Dogs</h6>
+                <h6>11-4 vs -500 Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6  vs foe off Home</h6>
+                <h6>0-7 oU RD's aft ACC</h6>
                 <h6>(  1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6  vs foe off Win</h6>
+                <h6>7-21 oU vs Foe off BB Wins</h6>
                 <h6>(  1-0 )</h6>
             </div>
         </div>

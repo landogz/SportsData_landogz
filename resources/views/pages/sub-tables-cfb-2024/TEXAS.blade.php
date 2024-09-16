@@ -213,31 +213,37 @@
             <tr>
                <td class="first-column">UTSA</td>
                <td class="categories-border-right">9/14</td>
+               <td class="categories-border-right" style="text-align: center !important;">W</td>
+               <td>56-7</td>
+               <td style="text-align: center;">-35</td>
+               <td class="categories-border-right">HFW</td>
+               <td>56</td>
+               <td class="categories-border-right">OVR</td>
+           </tr>
+           <tr>
+                <td class="first-column">UL MONROE</td>
+                <td class="categories-border-right">9/21</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
                <td></td>
-               <td style="text-align: center;">-35</td>
+               <td style="text-align: center;"></td>
                <td class="categories-border-right"></td>
-               <td>54'</td>
+               <td></td>
                <td class="categories-border-right"></td>
-           </tr>
+            </tr>
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-             <tr>
-                <td class="first-column">UTSA</td>
-                <td class="categories-border-right">9/14</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 oU Game Three</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">UL MONROE</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-3 SU Game Four</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">MISS STATE •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -309,11 +315,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">12-7</h6>
+                <h6 style="margin-top:0px;">13-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -321,7 +327,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">4-5</h6>
+                <h6 style="margin-top:0px;">5-5</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -347,7 +353,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">13-12</h6>
+                <h6 style="margin-top:0px;">14-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -359,7 +365,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">6-7</h6>
+                <h6 style="margin-top:0px;">7-7</h6>
             </div> 
         </div> 
    </div>
@@ -369,7 +375,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 2-1 • FAVS: 6-3• DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 3-0 • AWAY: 3-3 • FAVS: 6-2• DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -382,22 +388,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 vs foe off DD Loss > Pts</h6>
+                <h6>24-13 vs Foe off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Dogs vs foe off Home</h6>
+                <h6>12-5 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-7 off Home vs Ncon</h6>
+                <h6>15-6 vs Foe w/ revenge</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 vs foe w/ rev</h6>
+                <h6>17-11 w/ rev ( 7-8 Dogs )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

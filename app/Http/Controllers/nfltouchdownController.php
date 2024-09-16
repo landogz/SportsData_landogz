@@ -54,8 +54,6 @@ class nfltouchdownController extends Controller
     ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
     : 'Week 00';
 
-
-
     return view('pages.nfltouchdown-2024', compact('fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
    
         // return view('pages.cfbplayoffs2023');
