@@ -378,7 +378,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
-        <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 3-2 • DOGS: 2-2</h6>
     </div>
 

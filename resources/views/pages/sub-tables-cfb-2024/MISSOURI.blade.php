@@ -381,7 +381,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
-        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-2 • AWAY: 5-1 • FAVS: 4-3 • DOGS: 1-0</h6>
     </div>
 

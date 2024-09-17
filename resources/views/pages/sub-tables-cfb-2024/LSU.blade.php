@@ -385,7 +385,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-3 • FAVS: 3-4 • DOGS: 0-2 </h6>
     </div>
 

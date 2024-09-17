@@ -381,7 +381,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">BULLDOGS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">BULLDOGS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 5-4 • DOGS: 0-0</h6>
     </div>
 

@@ -378,7 +378,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-nc-st">
-        <h6 class="fourteen-px">WOLFPACK Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">WOLFPACK Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-2 • FAVS: 2-4 • DOGS: 2-1</h6>
     </div>
 
