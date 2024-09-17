@@ -379,7 +379,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-kansas-j">
-        <h6 class="fourteen-px">JAYHAWKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">JAYHAWKS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 0-3 • FAVS: 2-0• DOGS: 3-4</h6>
     </div>
 
@@ -389,7 +389,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>JAYHAWKS Q1 TRENDS</h6>
+                <h6>JAYHAWKS Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

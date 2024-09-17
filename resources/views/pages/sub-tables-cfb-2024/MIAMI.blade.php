@@ -378,7 +378,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-4 • AWAY: 2-2 • FAVS: 1-5 • DOGS: 1-1</h6>
     </div>
 
@@ -388,7 +388,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HURRICANES Q1 TRENDS</h6>
+                <h6>HURRICANES Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

@@ -379,7 +379,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">WILDCATS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 2-3 • FAVS: 2-2 • DOGS: 3-2</h6>
     </div>
 
@@ -389,7 +389,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WILDCATS Q1 TENDENCIES</h6>
+                <h6>WILDCATS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

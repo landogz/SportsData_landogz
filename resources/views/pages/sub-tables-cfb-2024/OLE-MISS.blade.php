@@ -374,7 +374,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">REBELS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 1-4 • AWAY: 2-2 • FAVS: 2-4• DOGS: 1-2</h6>
     </div>
 
@@ -384,7 +384,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>REBELS Q1 TRENDS</h6>
+                <h6>REBELS Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

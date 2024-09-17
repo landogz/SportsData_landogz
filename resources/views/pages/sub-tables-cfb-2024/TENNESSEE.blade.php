@@ -382,7 +382,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
-        <h6 class="fourteen-px">VOLUNTEERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">VOLUNTEERS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 2-1 • FAVS: 5-1 • DOGS: 2-1</h6>
     </div>
 
@@ -392,7 +392,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>VOLUNTEERS Q1 TENDENCIES</h6>
+                <h6>VOLUNTEERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

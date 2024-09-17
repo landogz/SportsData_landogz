@@ -198,11 +198,21 @@
         <tr>
                 <td class="first-column">SEATTLE</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;">L  OT</td>
+                <td>20-23</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>39</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ NY Jets • T</td>
+                <td style="color: black !important;" class="categories-border-right">9/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>38</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -212,12 +222,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>   
-        <tr>
-                <td class="first-column">SEATTLE</td>
-                <td style="color: black !important;" class="categories-border-right">9/15</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ NY Jets • T</td>
                 <td style="color: black !important;" class="categories-border-right">9/19</td>

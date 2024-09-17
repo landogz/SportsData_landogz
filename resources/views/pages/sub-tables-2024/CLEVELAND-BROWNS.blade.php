@@ -199,13 +199,24 @@
         <tr>
                 <td class="first-column">@ Jacksonville</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>18-13</td>
+                <td style="text-align: center;">3</td>
+                <td class="categories-border-right">ADW</td>
+                <td>41</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -213,12 +224,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ Jacksonville</td>
-                <td style="color: black !important;" class="categories-border-right">9/15</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">NY GIANTS</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
@@ -329,7 +335,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-3 • FAVS: 5-6 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-3 • FAVS: 5-6 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -392,7 +398,7 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>14-21</h6>
+                <h6>15-21</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -400,11 +406,11 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-13</h6>
+                <h6>10-14</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>9-18</h6>
+                <h6>10-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -419,7 +425,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-9</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

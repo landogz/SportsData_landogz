@@ -370,7 +370,7 @@ padding: 0px 5px !important;
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">ROLL TIDE Q1 • ATS RESULTS GAMES  1-4 • 2021</h6>
+        <h6 class="fourteen-px">ROLL TIDE Q2 • ATS RESULTS GAMES  3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 7-2 • DOGS: 0-0</h6>
         
     </div>
@@ -381,7 +381,7 @@ padding: 0px 5px !important;
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>ROLL TIDE Q1 TRENDS</h6>
+                <h6>ROLL TIDE Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

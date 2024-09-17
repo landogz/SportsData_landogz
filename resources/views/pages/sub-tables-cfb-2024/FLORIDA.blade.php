@@ -381,7 +381,7 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-red-solid-header">
-        <h6 class="fourteen-px">SEMINOLES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">SEMINOLES Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 3-0 • FAVS: 3-4 • DOGS: 2-0
              </h6>
     </div>
@@ -392,7 +392,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SEMINOLES Q1 TRENDS</h6>
+                <h6>SEMINOLES Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

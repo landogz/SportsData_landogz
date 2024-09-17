@@ -377,7 +377,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">DUCKS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 4-4 • DOGS: 1-0</h6>
     </div>
 
@@ -387,7 +387,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>DUCKS Q1 TRENDS</h6>
+                <h6>DUCKS Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
