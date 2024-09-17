@@ -91,11 +91,11 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 2-0</h6>
-                    <h6>RF 0-0</h6>
+                    <h6>HF 2-1</h6>
+                    <h6>RF 1-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-0</h6>
+                    <h6>HD 2-0</h6>
                     <h6>RD 0-1</h6>
                 </div>
             </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>3-1</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>3-1</h6>
+                    <h6>6-2</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>1-3</h6>
+                    <h6>1-7</h6>
                 </div>
                 
             </div>
@@ -135,11 +135,11 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC WEST</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0-0</h6>
+                    <h6>HF 1-0</h6>
                     <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-0</h6>
+                    <h6>HD 1-0</h6>
                     <h6>RD 0-0</h6>
                 </div>
             </div>
@@ -149,11 +149,11 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC SOUTH</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0-0</h6>
+                    <h6>HF 1-0</h6>
                     <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-0</h6>
+                    <h6>HD 1-0</h6>
                     <h6>RD 0-0</h6>
                 </div>
             </div>

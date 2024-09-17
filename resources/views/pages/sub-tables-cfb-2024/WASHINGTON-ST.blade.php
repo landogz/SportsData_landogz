@@ -365,7 +365,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 favs (( 5-0 vs 500 > ))</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

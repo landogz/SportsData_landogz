@@ -408,22 +408,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-0 off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>8-1 Dogs vs Foe off Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 Dogs vs Foe w/ Rvng</h6>
-                <h6>( 0-1 )</h6>
+                <h6>(0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-7 Home vs Foe w/ Rvng</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

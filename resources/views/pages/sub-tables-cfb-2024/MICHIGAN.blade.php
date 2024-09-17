@@ -416,12 +416,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>6-2 H vs No rev ( New Foe )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-11 Home bef Minnesota</h6>
-                <h6>( 0-1 )</h6>
+                <h6>(0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

@@ -402,7 +402,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-3 RD's ( 7-15 RF's )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

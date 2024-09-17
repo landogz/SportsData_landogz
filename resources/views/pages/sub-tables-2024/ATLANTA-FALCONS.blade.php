@@ -200,13 +200,24 @@
             <tr>
                 <td class="first-column">@ Philadelphia M</td>
                 <td style="color: black !important;" class="categories-border-right">9/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>22-21</td>
+                <td style="text-align: center;">6</td>
+                <td class="categories-border-right">ADW</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+
         <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -214,12 +225,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@ Philadelphia M</td>
-                <td style="color: black !important;" class="categories-border-right">9/16</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;">4-0 Ou Game Two</td>
-            </tr>
+          
             <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
@@ -341,7 +347,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-3 • FAVS: 1-5 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-3 • FAVS: 1-5 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -404,7 +410,7 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-17</h6>
+                <h6>16-17</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -412,11 +418,11 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

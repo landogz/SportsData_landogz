@@ -408,7 +408,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>8-19 off $ATS Win ( 4-13 H )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>(0-0 )</h6>
             </div>
         </div>
     </div>

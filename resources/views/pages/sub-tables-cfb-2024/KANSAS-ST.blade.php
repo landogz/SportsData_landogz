@@ -394,22 +394,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-0 Away off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-0 Home off DD $ATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>6-1 vs B12 off DD Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>10-4 vs Foe off Su Away Loss</h6>
-                <h6>(  1-0 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
         </div>
     </div>

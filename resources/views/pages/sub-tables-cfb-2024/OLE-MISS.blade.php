@@ -389,12 +389,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>9-3 off Su Fav Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>12-4 Dogs off $ATS Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

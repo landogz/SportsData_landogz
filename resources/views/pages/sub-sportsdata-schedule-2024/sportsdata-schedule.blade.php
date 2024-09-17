@@ -1042,7 +1042,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>15-17</td>
                     <td>14-18</td>
-                    <td>7-22</td>
+                    <td>7-23</td>
                     <td>8-14</td>
                     <td>7-12</td>
                     <td>17-13</td>
@@ -1053,7 +1053,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>12-19</td>
                     <td>15-17</td>
-                    <td>11-17</td>
+                    <td>11-18</td>
                     <td>9-13</td>
                     <td>7-10</td>
                     <td>14-16</td>
@@ -1064,7 +1064,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>11-20</td>
                     <td>19-12</td>
-                    <td>12-17</td>
+                    <td>12-18</td>
                     <td>15-7</td>
                     <td>7-12</td>
                     <td>8-13</td>
@@ -1086,7 +1086,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT WIN</th>
                     <td>8-8</td>
                     <td>9-8</td>
-                    <td>6-7</td>
+                    <td>6-8</td>
                     <td>6-6</td>
                     <td>1-6</td>
                     <td>7-6</td>
@@ -1151,7 +1151,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT SU</th>
                     <td>14-14</td>
                     <td>11-17</td>
-                    <td>9-12</td>
+                    <td>9-13</td>
                     <td>10-15</td>
                     <td>13-20</td>
                     <td>22-8</td>
@@ -1162,7 +1162,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT ATS</th>
                     <td>12-16</td>
                     <td>14-14</td>
-                    <td>9-12</td>
+                    <td>9-13</td>
                     <td>14-11</td>
                     <td>16-16</td>
                     <td>23-7</td>
@@ -1173,7 +1173,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">AFT OT O/U</th>
                     <td>15-11</td>
                     <td>14-14</td>
-                    <td>10-10</td>
+                    <td>11-10</td>
                     <td>15-10</td>
                     <td>18-13</td>
                     <td>11-19</td>
@@ -1217,7 +1217,7 @@ padding: 0px;
                     <th class="aft-border ps-1" scope="row">OFF OT LOSS</th>
                     <td>5-10</td>
                     <td>11-7</td>
-                    <td>3-6</td>
+                    <td>3-7</td>
                     <td>6-4</td>
                     <td>5-7</td>
                     <td>8-5</td>
@@ -1381,13 +1381,13 @@ padding: 0px;
                   <div class="box-hr-line mt-2">
                     <div class="box-lightblue-small home mt-3">
                       <ul class="list-unstyled mb-3">
-                        <li><h6>Last Week Home:  8-7</h6></li>
-                        <li><h6>YTD Home:  8-7</h6></li>
+                        <li><h6>Last Week Home:  4-10</h6></li>
+                        <li><h6>YTD Home:  12-17</h6></li>
                       </ul>
 
                       <ul class="list-unstyled">
-                        <li><h6>Last Week HF’s:  7-6 </h6></li>
-                        <li><h6>YTD Home Favs:  7-6 </h6></li>
+                        <li><h6>Last Week HF’s:  1-7 </h6></li>
+                        <li><h6>YTD Home Favs:  8-13 </h6></li>
                       </ul>
                     </div>
                   </div>
@@ -1415,13 +1415,13 @@ padding: 0px;
               <div class="col-10 col-sm-10 col-md-8">
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
-                      <li><h6>Last Week Dogs: 7-9</h6></li>
-                      <li><h6>YTD Dogs:  7-9 </h6></li>
+                      <li><h6>Last Week Dogs: 10-4</h6></li>
+                      <li><h6>YTD Dogs:  17-13 </h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
-                      <li><h6>Last Week HD’s:  1-1 </h6></li>
-                      <li><h6>YTD Home Dogs:  1-1 </h6></li>
+                      <li><h6>Last Week HD’s: 3-3 </h6></li>
+                      <li><h6>YTD Home Dogs:  4-4 </h6></li>
                     </ul>
                   </div>
               </div>
@@ -1448,12 +1448,12 @@ padding: 0px;
                   <div class="box-lightblue-small home mt-3">
                     <ul class="list-unstyled mb-3">
                       <li><h6>Last Week SuFL:	 0-0 </h6></li>
-                      <li><h6>YTD Su Fav Loss:	 0-0 </h6></li>
+                      <li><h6>YTD Su Fav Loss:	 3-0 </h6></li>
                     </ul>
 
                     <ul class="list-unstyled">
                       <li><h6>Last Week SuDW: 0-0 </h6></li>
-                      <li><h6>YTD Su Dog Win:	 0-0 </h6></li>
+                      <li><h6>YTD Su Dog Win:	1-1 </h6></li>
                     </ul>
                   </div>
               </div>

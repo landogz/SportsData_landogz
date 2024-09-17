@@ -397,7 +397,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>15-5 Away Games</h6>
-                <h6>(  2-0 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -407,12 +407,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 500+ w Rest</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-13 vs Foe off $ATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
