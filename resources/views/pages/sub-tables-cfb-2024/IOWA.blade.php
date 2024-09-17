@@ -348,7 +348,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HAWKEYES Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 1-1 • FAVS: 4-3 • DOGS: 2-0</h6>
     </div>
 
@@ -358,7 +358,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HAWKEYES Q1 TRENDS</h6>
+                <h6>HAWKEYES Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

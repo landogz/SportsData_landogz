@@ -333,7 +333,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-7 • FAVS: 4-8 • DOGS: 4-3</h6>
     </div>
 

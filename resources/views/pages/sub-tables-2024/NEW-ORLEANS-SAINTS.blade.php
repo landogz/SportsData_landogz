@@ -198,11 +198,21 @@
         <tr>
                 <td class="first-column">@ Dallas</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>44-19</td>
+                <td style="text-align: center;">6'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>47'</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">PHILADELPHIA</td>
+                <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">6</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #827136;color:white;">
@@ -212,12 +222,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
-        <tr>
-                <td class="first-column">@ Dallas</td>
-                <td style="color: black !important;" class="categories-border-right">9/15</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-7 ATS Game Two</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
@@ -329,7 +334,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 2-5 • FAVS: 3-3 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-5 • FAVS: 3-3 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -342,22 +347,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 L10 Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-8 L11 Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-9 Home Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>5-12 Favorites</h6>
-                <h6>( 1-0 )</h6>
+                <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 oU off Division</h6>
+                <h6>4-7 oU off Division</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -392,7 +397,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-17</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -400,11 +405,11 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-6</h6>
+                <h6>10-6</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -419,7 +424,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-9</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

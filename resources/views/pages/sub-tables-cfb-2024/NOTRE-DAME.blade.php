@@ -384,7 +384,7 @@
 <!--### red-black TABLE SOLID COLOR-->
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">FIGHTING IRISH Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">FIGHTING IRISH Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 1-3 • AWAY: 5-0 • FAVS: 2-2 • DOGS: 4-1</h6>
     </div>
 
@@ -394,7 +394,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>FIGHTING IRISH Q1 TRENDS</h6>
+                <h6>FIGHTING IRISH Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

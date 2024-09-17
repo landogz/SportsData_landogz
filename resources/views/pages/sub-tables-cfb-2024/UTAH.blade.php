@@ -332,7 +332,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">5-5</h6>
+                <h6 style="margin-top:0px;">5-5</h6> 
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>

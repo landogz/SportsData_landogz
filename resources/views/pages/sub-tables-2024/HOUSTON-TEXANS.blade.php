@@ -200,13 +200,22 @@
         <tr>
                 <td class="first-column">CHICAGO</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>19-13</td>
                 <td style="text-align: center;">-6</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFT</td>
+                <td>45'</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
+            <tr>
+                <td class="first-column">@ Minnesota</td>
+                <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -214,12 +223,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">CHICAGO</td>
-                <td style="color: black !important;" class="categories-border-right">9/15</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 Ou Game Two</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
