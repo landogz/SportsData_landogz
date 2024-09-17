@@ -374,7 +374,7 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">REBELS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">REBELS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 1-4 • AWAY: 2-2 • FAVS: 2-4• DOGS: 1-2</h6>
     </div>
 

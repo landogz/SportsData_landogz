@@ -339,7 +339,7 @@
 <!--### green-yellow TABLE SOLID COLOR-->
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
-        <h6 class="fourteen-px">TAR HEELS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">TAR HEELS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-4 • FAVS: 6-7 • DOGS: 0-1</h6>
     </div>
 

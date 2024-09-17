@@ -374,7 +374,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">LONGHORNS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">LONGHORNS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-0 • AWAY: 3-3 • FAVS: 6-2• DOGS: 0-1</h6>
     </div>
 

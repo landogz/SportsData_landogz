@@ -382,7 +382,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
-        <h6 class="fourteen-px">VOLUNTEERS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">VOLUNTEERS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 2-1 • FAVS: 5-1 • DOGS: 2-1</h6>
     </div>
 

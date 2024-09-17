@@ -393,7 +393,7 @@
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
-        <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 3-6 • 2021</h6>
+        <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
         <h6 class="fourteen-px">HOME: 6-4 • AWAY: 3-4 • FAVS: 4-5 • DOGS: 5-3</h6>
     </div>
 
