@@ -348,7 +348,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-15 vs -500 Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -358,12 +358,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-6 Home Favorites</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>17-6 Ou vs Non Div ( 9-0 H )</h6>
-                <h6>( 1-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

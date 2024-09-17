@@ -394,12 +394,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 off DD Su Win</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-6 aft Score 35 > Pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -409,7 +409,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-1 Ou Favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>(0-0 )</h6>
             </div>
         </div>
     </div>

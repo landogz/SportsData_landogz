@@ -408,12 +408,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>14-5 vs Foe off Su$ Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>14-5 Ou off DD $ATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
