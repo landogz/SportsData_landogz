@@ -227,7 +227,7 @@
             <tr>
                 <td class="first-column">@ Oklahoma St •</td>
                 <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td class="categories-border-right" style="text-align: c enter !important;"></td>
                 <td></td>
                 <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right"></td>
@@ -235,7 +235,7 @@
                 <td class="categories-border-right"></td>
             </tr> 
         <tr style="background-color: #C41230;color: white;">
-                <td class="first-column"></td>
+                <td class="first-column"></td> 
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>                
