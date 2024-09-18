@@ -211,9 +211,9 @@
                 <td class="first-column">@ Minnesota</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-1</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>45</td>
                 <td class="categories-border-right"></td>
 
             <tr class="site-foe-texas">

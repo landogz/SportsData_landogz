@@ -199,7 +199,7 @@
                 <td class="first-column">INDIANAPOLIS</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
-                <td></td>
+                <td>16-10</td>
                 <td style="text-align: center;">2</td>
                 <td class="categories-border-right">HDW</td>
                 <td>41'</td>
@@ -212,14 +212,14 @@
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">2'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>36'</td>
                 <td class="categories-border-right"></td>
             </tr>
 
             <tr style="background-color: #FFECBC;color: #005F40;">
-                <td class="first-column">SITE/ FOE</td>
+                <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
