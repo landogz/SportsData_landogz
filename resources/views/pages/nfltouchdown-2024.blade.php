@@ -201,6 +201,118 @@
          .bulk-various-color-table-wrapper table tr .first-column {
             color: white !important;
         }
+
+
+        .blue-table {
+        grid-area: 3;
+    }
+
+    .red-table {
+        grid-area: 5;
+    }
+
+.dark-light-green-table {
+    grid-area: 7;
+}
+
+.red-yellow-table {
+    grid-area:9;
+}
+
+        .orange-violet-table {
+            grid-area: 12;
+        }
+        .sky-blue-table {
+            grid-area: 14;
+        }
+        .green-yellow-table{
+            grid-area: 16;
+        }
+        .purple-yellow-table{
+            grid-area: 18;
+        }
+
+
+        .red-black-table{
+            grid-area: 21;
+        }
+        .sky-blue-black-table{
+            grid-area: 23;
+        }
+        .gold-black-table{
+            grid-area: 25;
+        }
+        .red-brown-table{
+            grid-area: 27;
+        }
+
+        .light-gold-red-table{
+            grid-area: 30;
+        }
+        .light-blue-yellow-table{
+            grid-area: 32;
+        }
+        .dark-red-light-brown-table{
+            grid-area: 34;
+        }
+        .light-green-dark-blue-table{
+            grid-area: 36;
+        }
+
+        .light-red-light-blue-table{
+            grid-area: 39;
+        }
+        .light-blue-orange-blue-green-table{
+            grid-area: 41;
+        }
+        .dark-blue-light-red-table{
+            grid-area: 43;
+        }
+        .medium-green-table{
+            grid-area: 45;
+        }
+
+        .light-brown-light-purple-table{
+            grid-area: 48;
+        }
+        .light-orange-with-dark-color-table{
+            grid-area: 50;
+        }
+        .pure-orange-with-dark-color-table{
+            grid-area: 52;
+        }
+        .pure-yellow-with-black-color-table{
+            grid-area: 54;
+        }
+
+        .pure-dark-purple-with-crimson-red-table{
+            grid-area: 57;
+        }
+        .pure-slight-blue-with-slight-grey-table{
+            grid-area: 59;
+        }
+        .golden-with-blue-green-black-table{
+            grid-area: 61;
+        }
+        .crimson-dark-bluey-table{
+            grid-area: 63;
+        }
+
+        .crimson-orange-with-darky-blue-table{
+            grid-area: 66;
+        }
+        .crimson-yellow-crimson-red-table{
+            grid-area: 68;
+        }
+        .blue-light-gray-with-darker-table{
+            grid-area: 70;
+        }
+        .yellow-orange-with-blueish-table{
+            grid-area: 72;
+        }
+
+
+        
     }
     .categories-border-right{
         border-right: 1px solid black !important;
