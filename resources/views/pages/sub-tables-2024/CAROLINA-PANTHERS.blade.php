@@ -210,8 +210,12 @@
             <tr>
                 <td class="first-column">@ Las Vegas</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Three</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">5'</td>
+                <td class="categories-border-right"></td>
+                <td>40'</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>

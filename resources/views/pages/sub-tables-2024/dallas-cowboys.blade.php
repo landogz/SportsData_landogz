@@ -69,9 +69,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">1</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>49</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe">
@@ -197,7 +197,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-3 • FAVS: 6- • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-3 • FAVS: 6-5 • DOGS: 5-2</h6>
         
     </div>
 

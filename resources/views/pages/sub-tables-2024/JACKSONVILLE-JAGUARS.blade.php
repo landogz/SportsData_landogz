@@ -197,13 +197,24 @@
         <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-18</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+            <td class="first-column">@ Buffalo M</td>
+            <td style="color: black !important;" class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;">5'</td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td>45'</td>
                 <td class="categories-border-right"></td>
             </tr>
+  
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -327,7 +338,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-4 • FAVS: 2-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-4 • FAVS: 2-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -345,13 +356,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 HF's | 5-12 HD's</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-5 HF's | 5-12 HD's</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-23 vs NDiv foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-24 vs NDiv foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -371,11 +382,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-18</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-7</h6>
+                <h6>3-8</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -383,7 +394,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -409,7 +420,7 @@
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>7-16</h6>
+                <h6>7-17</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
