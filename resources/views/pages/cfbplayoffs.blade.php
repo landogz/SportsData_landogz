@@ -194,7 +194,7 @@
         }
 
         .every-division-column-left h6, .every-division-column-right h6{
-            font-size: 10px !important;
+            font-size: 13px !important;
         }
 
         .every-division-wrapper {
