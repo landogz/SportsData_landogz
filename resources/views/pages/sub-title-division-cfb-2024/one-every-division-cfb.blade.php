@@ -22,9 +22,17 @@
     }
 
     .every-division-column-left, .every-division-column-right {
-        /* border: 8px solid #1f4328; */
+         border: 8px solid #1f4328; 
+         align-content: center;
         padding: 1rem 0;
     }
+    .every-division-wrapper h6 {
+    color:black;
+
+}
+.equal_left_side h6{
+    font-size:1rem;
+}
 
     .every-division-column-middle {
         background-image: url('/img/division.png');
@@ -79,16 +87,13 @@
 .equal_left_side{
     color: white;justify-content: center;align-items: center;font-weight: 600;margin-top:8px;margin-left:42px;
 }
-.equal_left_side h6{
-    font-size:12px;
-}
 .col-6{
     padding:0px 0px !important;
 }
 </style>
 
 <div class="every-division-wrapper" id="division_1">
-    <div class="every-division-column-left every-division-column-middle" style="height: 100%;">
+    <div class="every-division-column-left" style="height: 100%;">
                             <div class="row equal_left_side">
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Favs</h6>
@@ -144,7 +149,7 @@
             </div>
         </div>
 
-    <div class="every-division-column-right every-division-column-middle" style="height: 100%;">
+    <div class="every-division-column-right" style="height: 100%;">
     <div class="row equal_left_side">
                                 <div class="row col-6">
                                     <div class="col-6"><h6>Dogs</h6>
