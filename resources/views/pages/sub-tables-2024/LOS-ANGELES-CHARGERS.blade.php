@@ -227,7 +227,6 @@
         <tr>
                 <td class="first-column">@ Pittsburgh</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td style="color: black !important;" class="categories-border-right">1-3 L4</td>
                 <td colspan="3" style="color: black !important;">1-3 L4</td>
                 <td colspan="3" style="color: black !important;">1-4 oU Game Three</td>
             </tr>
