@@ -22,7 +22,7 @@
     }
 
     .every-division-column-left, .every-division-column-right {
-         border: 8px solid #1f4328; 
+         border: 17px solid #1f4328 !important; 
          align-content: center;
         padding: 1rem 0;
     }

@@ -122,6 +122,10 @@ if ($fourcore->isNotEmpty()) {
         ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
         : 'Week 00';
     }
+    
+    if ($fourcoreprofit > 0) {
+        $fourcoreprofit = '+' . $fourcoreprofit;
+    }
 }
 
 
