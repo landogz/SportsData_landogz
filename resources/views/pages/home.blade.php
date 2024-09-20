@@ -1181,7 +1181,7 @@
 	        <div class="row justify-content-xl-between justify-content-lg-between justify-content-md-center">
 	            <div class="col-xl-5 col-lg-5">
 	                <div class="part-img">
-	                    <img class="app" src="{{ asset('img/app1.png') }}" alt="">
+	                   <a href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=1190&SITE_ID=0" target="_blank" > <img class="app" src="{{ asset('img/app1.png') }}" alt=""></a>
 	                    <img class="app" src="{{ asset('img/app.png') }}" alt="">
 	                </div>
 	            </div>
@@ -1191,7 +1191,7 @@
 	                        <h4>Marc Lawrence's Playbook Sports Handicapping</h4>
 	                        <h3>PLAYBOOKSPORTS PUBLICATIONS</h3>
 	                        <p>PlaybookSports Is Your Source For Fresh Winning Information Get Into The Game ... Get Into The Know ... Every Edge Imaginable</p>
-	                        <a href="https://www.picksite.com/picks" target="_blank" class="vew-more-news bet-btn bet-btn-dark-light">
+	                        <a href="https://www.playbooksports.com/index_store.php" target="_blank" class="vew-more-news bet-btn bet-btn-dark-light">
 				                Get Yours Today
 				            </a>
 	                    </div>	                   
