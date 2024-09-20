@@ -94,35 +94,31 @@
 
 <div class="every-division-wrapper" id="division_1">
     <div class="every-division-column-left" style="height: 100%;">
-                            <div class="row equal_left_side">
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>Favs</h6>
-                                    </div>
-                                    <div class="col-6"><h6>6-5</h6>
-                                    </div>
-                                </div>
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>DD HF</h6>
-                                    </div>
-                                    <div class="col-6"><h6>4-4</h6>
-                                    </div>
-                                </div>
-                            </div>
-            
-                            <div class="row equal_left_side">
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>H Favs</h6>
-                                    </div>
-                                    <div class="col-6"><h6>4-4</h6>
-                                    </div>
-                                    </div>
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>H Dogs</h6>
-                                    </div>
-                                    <div class="col-6"><h6>0-0</h6>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="d-flex justify-content-evenly align-items-center">
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>Favs</h6>
+                    <h6>6-5</h6>
+                </div>
+                <div class="d-flex-col-one-inside">
+                    <h6>H Favs</h6>
+                    <h6>4-4</h6>
+                </div>
+            </div>
+
+            <div class="vertical-line-custom"></div>
+
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>DD HF</h6>
+                    <h6>4-4</h6>
+                </div>
+                <div class="d-flex-col-one-inside">
+                    <h6>H Dogs</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+        </div>
     </div>
 
         <div class="every-division-column-middle" style="height: 100%;">
@@ -149,35 +145,32 @@
             </div>
         </div>
 
-    <div class="every-division-column-right" style="height: 100%;">
-    <div class="row equal_left_side">
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>Dogs</h6>
-                                    </div>
-                                    <div class="col-6"><h6>0-0</h6>
-                                    </div>
-                                </div>
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>DD RF</h6>
-                                    </div>
-                                    <div class="col-6"><h6>1-1</h6>
-                                    </div>
-                                </div>
-                            </div>
-            
-                            <div class="row equal_left_side">
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>R Dog</h6>
-                                    </div>
-                                    <div class="col-6"><h6>0-0</h6>
-                                    </div>
-                                    </div>
-                                <div class="row col-6">
-                                    <div class="col-6"><h6>R Favs</h6>
-                                    </div>
-                                    <div class="col-6"><h6>2-1</h6>
-                                    </div>
-                                </div>
-                            </div>
+    <div class="every-division-column-left" style="height: 100%;">
+        <div class="d-flex justify-content-evenly align-items-center">
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>Dogs</h6>
+                    <h6>0-0</h6>
+                </div>
+                <div class="d-flex-col-one-inside">
+                    <h6>R Dog</h6>
+                    <h6>0-0</h6>
+                </div>
+            </div>
+
+            <div class="vertical-line-custom"></div>
+
+            <div class="d-flex-col-one">
+                <div class="d-flex-col-one-inside">
+                    <h6>DD RF</h6>
+                    <h6>1-1</h6>
+                </div>
+                <div class="d-flex-col-one-inside">
+                    <h6>R Favs</h6>
+                    <h6>2-1</h6>
+                </div>
+            </div>
+        </div>
     </div>
+
 </div>
