@@ -215,6 +215,17 @@
                 <td>39</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
+        <tr>
+                <td class="first-column">DENVER</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -223,12 +234,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">N ENGLAND • T</td>
-                <td style="color: black !important;" class="categories-border-right">9/19</td>
-                <td colspan="3" style="color: black !important;">1-6 L7 / 0-3 L3H</td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game Three</td>
-            </tr>
         <tr>
                 <td class="first-column">DENVER</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
