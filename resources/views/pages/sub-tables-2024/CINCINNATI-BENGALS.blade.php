@@ -202,7 +202,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>25-26</td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;">&nbsp;6'</td>
                 <td class="categories-border-right">RDW</td>
                 <td>47'</td>
                 <td class="categories-border-right">OVR</td>

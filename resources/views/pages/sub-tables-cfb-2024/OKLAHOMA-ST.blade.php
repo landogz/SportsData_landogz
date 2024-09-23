@@ -227,14 +227,23 @@
             <tr>
                 <td class="first-column">UTAH •</td>
                 <td class="categories-border-right">9/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-22</td>
+                <td style="text-align: center;">P</td>
+                <td class="categories-border-right">HPL</td>
+                <td>54</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Kansas St •</td>
+                <td class="categories-border-right">9/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>53'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
         <tr style="background-color: #F26522;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -245,18 +254,13 @@
         
         
              <tr>
-                <td class="first-column">UTAH •</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Four</td>
-            </tr>
-             <tr>
                 <td class="first-column">@ Kansas St •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="1" style="color: black !important;"></td>
                 <td colspan="2" style="color: black !important;">0-3 L3</td>
                 <td colspan="3" style="color: black !important;">16-1 SU Game Five</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">W VIRGINIA •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -324,7 +328,7 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">12-8</h6>
+                <h6 style="margin-top:0px;">12-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -362,7 +366,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">17-10</h6>
+                <h6 style="margin-top:0px;">17-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -370,7 +374,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">16-5</h6>
+                <h6 style="margin-top:0px;">16-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -384,7 +388,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
         <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 2-1 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 3-1 • FAVS: 2-1 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
@@ -407,13 +411,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 vs Foe off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-6 vs Foe off Su$ Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 Ou off DD $ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-6 Ou off DD $ATS Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -428,7 +432,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>10-3</h6>
+                <h6>10-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -466,7 +470,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>7-3</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

@@ -192,7 +192,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L OT</td>
                 <td>20-26</td>
-                <td style="text-align: center;">5'</td>
+                <td style="text-align: center;">&nbsp;5'</td>
                 <td class="categories-border-right">RDL</td>
                 <td>53</td>
                 <td class="categories-border-right">Und</td>
@@ -214,7 +214,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">7</td>
+                <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right"></td>
                 <td>44</td>
                 <td class="categories-border-right"></td>

@@ -190,7 +190,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>20-37</td>
-                <td style="text-align: center;">4</td>
+                <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">RDL</td>
                 <td>42</td>
                 <td class="categories-border-right">OVR</td>
@@ -210,7 +210,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">7'</td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right"></td>
                 <td>48'</td>
                 <td class="categories-border-right"></td>

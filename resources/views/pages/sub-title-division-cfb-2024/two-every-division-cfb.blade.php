@@ -90,11 +90,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
-                    <h6>6-4</h6>
+                    <h6>7-5</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>3-4</h6>
+                    <h6>4-5</h6>
                 </div>
             </div>
 
@@ -103,11 +103,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>DD HF</h6>
-                    <h6>3-4</h6>
+                    <h6>6-5</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-1</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
         </div>
@@ -119,15 +119,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>10-2</h6>
+                            <h6>13-2</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>7-5</h6>
+                            <h6>9-6</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>5-7</h6>
+                            <h6>6-9</h6>
                         </div>
                         <div class="py-1">
                         <h3>Knockin On The Door</h3>     
@@ -142,7 +142,7 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>1-1</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>

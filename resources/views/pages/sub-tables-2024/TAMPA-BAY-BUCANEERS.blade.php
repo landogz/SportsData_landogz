@@ -198,7 +198,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-16</td>
-                <td style="text-align: center;">7'</td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right">ADW</td>
                 <td>52</td>
                 <td class="categories-border-right">Und</td>

@@ -224,14 +224,24 @@
             <tr>
                 <td class="first-column">MARSHALL</td>
                 <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-40</td>
-                <td class="categories-border-right"></td>
-                <td>52</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>49-14</td>
+                <td style="text-align: center;">-39</td>
+                <td class="categories-border-right">HFL</td>
+                <td>56'</td>
+                <td class="categories-border-right"> OVR</td>
             </tr>
 
+            <tr>
+                <td class="first-column">@ Michigan St •</td>
+                <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -241,19 +251,15 @@
             
             </tr>
           
-            <tr>
-                <td class="first-column">MARSHALL</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-0 Ou Game Three</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@ Michigan St •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="1" style="color: black !important;"></td>
                 <td colspan="2" style="color: black !important;">7-0 L7 | 3-0 L3A</td>
                 <td colspan="3" style="color: black !important;">31-2 SU Game Four</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">IOWA •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -386,8 +392,8 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 0-1 • FAVS: 3-6 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">BUCKEYES Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 3-1 • FAVS: 7-1 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -396,26 +402,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BUCKEYES Q1 TRENDS</h6>
+                <h6>BUCKEYES Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>25-14 Favs BB Ncon</h6>
+                <h6>7-0 vs 500- Foe</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 vs foe off Fav role</h6>
+                <h6>7-1 off BB Su$ Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 vs foe off Away</h6>
+                <h6>13-2 vs Foe off Su Loss</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 oU vs foe off Su$ Win</h6>
+                <h6>12-4 Away vs B10 Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

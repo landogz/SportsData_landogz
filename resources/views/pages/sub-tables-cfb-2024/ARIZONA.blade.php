@@ -217,7 +217,7 @@
                 <td class="categories-border-right">9/13</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>7-31</td>
-                <td style="text-align: center;">7</td>
+                <td style="text-align: center;">&nbsp;7</td>
                 <td class="categories-border-right">ADL</td>
                 <td>61</td>
                 <td class="categories-border-right">Und</td>
