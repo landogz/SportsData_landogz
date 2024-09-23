@@ -376,7 +376,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
         <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 1-3 • FAVS: 2-7 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 1-3 • FAVS: 2-7 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
