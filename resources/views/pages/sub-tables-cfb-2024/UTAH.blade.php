@@ -229,7 +229,7 @@
                 <td class="categories-border-right">9/21</td>
                 <td class="categories-border-right" style="text-align: c enter !important;">W</td>
                 <td>22-19</td>
-                <td style="text-align: center;">P</td>
+                <td style="text-align: center;">&nbsp;P</td>
                 <td class="categories-border-right">RPW</td>
                 <td>54</td>
                 <td class="categories-border-right">Und</td>

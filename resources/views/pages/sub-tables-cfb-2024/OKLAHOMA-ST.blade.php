@@ -229,7 +229,7 @@
                 <td class="categories-border-right">9/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>19-22</td>
-                <td style="text-align: center;">P</td>
+                <td style="text-align: center;">&nbsp;P</td>
                 <td class="categories-border-right">HPL</td>
                 <td>54</td>
                 <td class="categories-border-right"> Und</td>

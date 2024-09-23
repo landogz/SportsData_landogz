@@ -225,7 +225,7 @@
                 <td class="categories-border-right">9/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>28-32</td>
-                <td style="text-align: center;">1</td>
+                <td style="text-align: center;">&nbsp;1</td>
                 <td class="categories-border-right">RDL</td>
                 <td>55</td>
                 <td class="categories-border-right">OVR</td>
