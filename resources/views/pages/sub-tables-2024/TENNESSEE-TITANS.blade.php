@@ -211,14 +211,24 @@
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
-                <td>36'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L/td>
+                <td>14-30</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
 
+            <tr>
+                <td class="first-column">@ Miami M</td>
+                <td style="color: black !important;" class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -226,13 +236,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-       
-        <tr>
-                <td class="first-column">GREEN BAY</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-9 ATS Game Three</td>
-            </tr>
+
         <tr>
                 <td class="first-column">@ Miami M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
@@ -337,7 +341,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-6 • FAVS: 1-6 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-6 • FAVS: 1-7 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -365,8 +369,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-17 Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-18 Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -381,11 +385,11 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-17</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-11</h6>
+                <h6>9-12</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -423,7 +427,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>3-5</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A off Home</h6>

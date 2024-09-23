@@ -212,14 +212,27 @@
         <tr>
                 <td class="first-column"> LA CHARGERS</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-10</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>36</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            </tr>
+    
+    <tr>
+            <td class="first-column">@ Indianapolis</td>
+            <td style="color: black !important;" class="categories-border-right">9/29</td>
+            <td colspan="3" style="color: black !important;">3-1 L4</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>35'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
+        </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -227,13 +240,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-     
-        <tr>
-                <td class="first-column"> LA CHARGERS</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ Indianapolis</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>

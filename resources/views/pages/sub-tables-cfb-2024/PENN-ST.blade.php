@@ -400,12 +400,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>8-2 off DD Su B10 Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 vs Foes off Dog Role</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

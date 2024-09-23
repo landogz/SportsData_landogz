@@ -212,14 +212,25 @@
         <tr>
                 <td class="first-column">MIAMI</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5</td>
-                <td class="categories-border-right"></td>
-                <td>41'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>24-3</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFW</td>
+                <td>42</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
 
+            <tr>
+                <td class="first-column">@ Detroit M</td>
+                <td style="color: black !important;" class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -228,12 +239,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">MIAMI</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Three</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Detroit M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
@@ -338,7 +343,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-2 • FAVS: 6-5 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 7-2 • FAVS: 7-5 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -361,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs 500+ foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 vs 500+ foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -382,11 +387,11 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-17</h6>
+                <h6>19-17</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -420,7 +425,7 @@
         <div class="">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

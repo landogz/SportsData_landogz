@@ -67,11 +67,21 @@
             <tr>
                 <td class="first-column">BALTIMORE</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>25-28</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFL</td>
+                <td> 47'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ NY Giants • T</td>
+                <td style="color: black !important;" class="categories-border-right">9/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe">
@@ -81,12 +91,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">BALTIMORE</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ NY Giants • T</td>
                 <td style="color: black !important;" class="categories-border-right">9/26</td>
@@ -197,7 +202,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-3 • FAVS: 6-5 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 5-2</h6>
         
     </div>
 
@@ -221,8 +226,8 @@
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 HF's</h6>
-                <h6>( 0-1 )</h6>
+                <h6>10-6 HF's</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -242,11 +247,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-15</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>16-14</h6>
+                <h6>16-15</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -284,7 +289,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-4</h6>
+                <h6>8-5</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
@@ -335,7 +340,7 @@
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-8</h6>
+                    <h6>15-9</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

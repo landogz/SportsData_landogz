@@ -206,11 +206,22 @@
             <tr>
                 <td class="first-column">@ Arizona</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-13</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFW</td>
+                <td>51'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+
+            <tr>
+                <td class="first-column">SEATTLE M</td>
+                <td style="color: black !important;" class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -222,12 +233,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
      
-        <tr>
-                <td class="first-column">@ Arizona</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="4" style="color: black !important;">6-0 ATS Game Three</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">SEATTLE M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
@@ -333,7 +339,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 4-3 • FAVS: 3-4 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 5-3 • FAVS: 4-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -346,18 +352,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 off NDiv vs 500+</h6>
-                <h6>( 0-1 )</h6>
+                <h6>10-2 off NDiv vs 500+</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs 500+ NDiv</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-2 vs 500+ NDiv</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Away vs NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 Away vs NDiv</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -396,11 +402,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-13</h6>
+                <h6>22-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-2</h6>
+                <h6>7-2</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -408,7 +414,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-9</h6>
+                <h6>16-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -423,7 +429,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-8</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
