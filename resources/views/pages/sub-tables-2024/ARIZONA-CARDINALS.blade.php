@@ -210,7 +210,7 @@
                 <td class="first-column">DETROIT</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td13-20></td>
+                <td>13-20</td>
                 <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDL</td>
                 <td>51'</td>
@@ -227,6 +227,7 @@
                 <td class="categories-border-right"></td>
                 <td></td>
                 <td class="categories-border-right"></td>
+                </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
                 <td>DATE</td>
