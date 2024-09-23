@@ -404,12 +404,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>13-3 Away Games</h6>
-                <h6>(  1-0 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>7-17 oU vs Foe off BB Wins</h6>
-                <h6>(  1-0 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
         </div>
     </div>

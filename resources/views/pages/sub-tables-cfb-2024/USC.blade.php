@@ -376,7 +376,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
         <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 1-3 • FAVS: 7-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 1-3 • FAVS: 2-7 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
@@ -390,22 +390,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-8 off DD Su Win</h6>
-                <h6>( 2-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-8 DD Favorites</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-7 vs Foe off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-6 H aft score 35 > pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

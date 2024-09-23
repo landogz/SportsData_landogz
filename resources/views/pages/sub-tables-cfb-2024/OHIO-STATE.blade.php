@@ -407,7 +407,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-0 vs 500- Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -417,7 +417,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>13-2 vs Foe off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

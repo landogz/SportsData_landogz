@@ -216,6 +216,15 @@
                 <td>38'</td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@ Las Vegas</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
 
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
@@ -225,12 +234,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">NY GIANTS</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Three</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Las Vegas</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
@@ -335,7 +339,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-3 • FAVS: 5-6 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-3 • FAVS: 5-7 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -348,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-2 Home vs NFC foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-3 Home vs NFC foes</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -363,8 +367,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-7 oU Home vs NFC foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-8 oU Home vs NFC foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -379,11 +383,11 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-16</h6>
+                <h6>17-17</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -417,7 +421,7 @@
         <div class="">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-10</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

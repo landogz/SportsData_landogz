@@ -209,14 +209,24 @@
             <tr>
                 <td class="first-column">DETROIT</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td13-20></td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDL</td>
+                <td>51'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+  
+   
+            <tr>
+                <td class="first-column">WASHINGTON</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
-
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -225,18 +235,14 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">DETROIT</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+   
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td colspan="3" style="color: black !important;">3-1 L4H</td>
                 <td colspan="3" style="color: black !important;">2-7 ATS Game Four</td>
             </tr>
+
             <tr>
                 <td class="first-column">@ San Francisco •</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
@@ -335,7 +341,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 8-2 • FAVS: 2-3 • DOGS: 10-3</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 8-2 • FAVS: 2-3 • DOGS: 10-4</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -353,8 +359,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 L12 Games</h6>
-                <h6>( 2-0 )</h6>
+                <h6>9-4 L12 Games</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -379,7 +385,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-18</h6>
+                <h6>19-19</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -387,11 +393,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-7</h6>
+                <h6>10-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -421,7 +427,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>1-6</h6>
+                <h6>1-7</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -480,7 +486,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-10</h6>
+                    <h6>11-11</h6>
                 </div>
             </div>
         </div>

@@ -210,11 +210,21 @@
         <tr>
                 <td class="first-column">@ Seattle</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>3-24</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>42</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TENNESSEE M</td>
+                <td style="color: black !important;" class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
@@ -224,12 +234,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ Seattle</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Three</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">TENNESSEE M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
@@ -334,7 +339,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-3 • FAVS: 3-2 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-4 • FAVS: 3-2 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -357,13 +362,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs foes off NFC ( 1-9 D )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-4 Favs | 10-22 Dogs w/ rev </h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-17 vs foes Won 9+ LY</h6>
-                <h6>( 0-2 )</h6>
+                <h6>5-18 vs foes Won 9+ LY</h6>
+                <h6>( 0-3 )</h6>
             </div>
         </div>
     </div>
@@ -397,7 +402,7 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -405,7 +410,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-9</h6>
+                <h6>10-10</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -424,7 +429,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-8</h6>
+                <h6>11-9</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -479,7 +484,7 @@
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-7</h6>
+                    <h6>15-8</h6>
                 </div>
             </div>
         </div>

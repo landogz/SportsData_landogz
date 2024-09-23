@@ -210,14 +210,24 @@
             <tr>
                 <td class="first-column">CHICAGO</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-16</td>
                 <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 <td>42'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right"> Und</td>
             </tr>
 
+            <tr>
+                <td class="first-column">PITTSBURGH</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
                 <td>DATE</td>
@@ -226,12 +236,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">CHICAGO</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Three</td>
-            </tr>
         <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
@@ -336,7 +340,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-5 • FAVS: 3-5 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 4-5 • FAVS: 4-5 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -349,8 +353,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs 500+ foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-2 vs 500+ foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
