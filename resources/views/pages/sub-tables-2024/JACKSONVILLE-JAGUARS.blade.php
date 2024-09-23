@@ -189,7 +189,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>17-20</td>
-                <td style="text-align: center;">3'</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">RDW</td>
                 <td>49'</td>
                 <td class="categories-border-right">Und</td>
@@ -209,7 +209,7 @@
             <td style="color: black !important;" class="categories-border-right">9/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">5'</td>
+                <td style="text-align: center;">&nbsp;5'</td>
                 <td class="categories-border-right"></td>
                 <td>45'</td>
                 <td class="categories-border-right"></td>

@@ -195,7 +195,7 @@
                 <td class="categories-border-right">9/1</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>27-20</td>
-                <td style="text-align: center;">4</td>
+                <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">ADW</td>
                 <td>66'</td>
                 <td class="categories-border-right">Und</td>
@@ -213,32 +213,37 @@
             <tr>
                <td class="first-column">@ Michigan •</td>
                <td class="categories-border-right">9/21</td>
+               <td class="categories-border-right" style="text-align: center !important;">L</td>
+               <td>24-27</td>
+               <td style="text-align: center;">-4</td>
+               <td class="categories-border-right">RFL</td>
+               <td>44</td>
+               <td class="categories-border-right">OVR</td>
+           </tr> 
+           <tr>
+                <td class="first-column">WISCONSIN •</td>
+                <td class="categories-border-right">9/28</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
                <td></td>
-               <td style="text-align: center;">-6</td>
+               <td style="text-align: center;"></td>
                <td class="categories-border-right"></td>
-               <td>46'</td>
-               <td class="categories-border-right"></td>
-           </tr> 
-
+               <td></td>
+               <td class="categories-border-right"> </td>
+            </tr> 
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-             <tr>
-                <td class="first-column">@ Michigan •</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Three</td>
-            </tr> 
+     
             <tr>
                 <td class="first-column">WISCONSIN •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">2-6 ATS Game Four</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">@ Minnesota •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -370,8 +375,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
-        <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 3-0 • FAVS: 8-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">TROJANS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 1-3 • FAVS: 7-2 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
@@ -380,26 +385,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies"> 
-                <h6>TROJANS Q1 TRENDS</h6>
+                <h6>TROJANS Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 L9 Games</h6>
+                <h6>2-8 off DD Su Win</h6>
                 <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 vs foe off Home</h6>
+                <h6>2-8 DD Favorites</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 off Win</h6>
+                <h6>2-7 vs Foe off Su Loss</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Favs</h6>
+                <h6>1-6 H aft score 35 > pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

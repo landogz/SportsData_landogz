@@ -224,6 +224,17 @@
             <tr>
                 <td class="first-column">BOWL GREEN</td>
                 <td class="categories-border-right">9/21</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-20</td>
+                <td style="text-align: center;">-20'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>50'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr> 
+
+            <tr>
+                <td class="first-column">vs Arkansas •*</td>
+                <td class="categories-border-right">9/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -231,7 +242,6 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr> 
-
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -239,18 +249,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
-            <tr>
-                <td class="first-column">BOWL GREEN</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-3 oU Game Four</td>
-            </tr> 
+    
             <tr>
                 <td class="first-column">vs Arkansas •*</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-4 ATS Game Five</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">MISSOURI •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -319,11 +325,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-8</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">9-7</h6>
+                <h6 style="margin-top:0px;">9-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -357,7 +363,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">9-9</h6>
+                <h6 style="margin-top:0px;">9-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -369,7 +375,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">2-7</h6>
+                <h6 style="margin-top:0px;">2-8</h6>
             </div> 
         </div> 
    </div>
@@ -379,7 +385,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 3-2 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 3-2 • FAVS: 3-3 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
@@ -397,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 aft SEC vs F off $ATS W</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-5 aft SEC vs F off $ATS W</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

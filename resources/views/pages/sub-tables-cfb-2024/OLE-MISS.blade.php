@@ -224,14 +224,24 @@
             <tr>
                 <td class="first-column">GA SOUTHERN</td>
                 <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-35'</td>
-                <td class="categories-border-right"></td>
-                <td>66</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>52-13</td>
+                <td style="text-align: center;">-35</td>
+                <td class="categories-border-right">HFW</td>
+                <td>68' </td>
+                <td class="categories-border-right"> Und</td>
             </tr> 
 
+            <tr>
+                <td class="first-column"> KENTUCKY •</td>
+                <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #1B2B4C;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -240,18 +250,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-            <tr>
-                <td class="first-column">GA SOUTHERN</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-6 ATS Game Four</td>
-            </tr> 
+        
             <tr>
                 <td class="first-column"> KENTUCKY •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">6-2 Ou Game Five</td>
-            </tr> <tr>
+            </tr>
+             <tr>
                 <td class="first-column">@ South Carolina •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>

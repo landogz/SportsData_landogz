@@ -191,7 +191,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>17-24</td>
-                <td style="text-align: center;">4</td>
+                <td style="text-align: center;">&nbsp;4</td>
                 <td class="categories-border-right">RDL</td>
                 <td>43</td>
                 <td class="categories-border-right">Und</td>
@@ -201,7 +201,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>17-24</td>
-                <td style="text-align: center;">3'</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">HDL</td>
                 <td>41'</td>
                 <td class="categories-border-right">  Und</td>

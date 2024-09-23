@@ -213,14 +213,23 @@
             <tr>
                <td class="first-column">KENT ST</td>
                <td class="categories-border-right">9/21</td>
+               <td class="categories-border-right" style="text-align: center !important;">W</td>
+               <td>56-0</td>
+               <td style="text-align: center;">-49</td>
+               <td class="categories-border-right">HFW</td>
+               <td>58</td>
+               <td class="categories-border-right">Und</td>
+           </tr> 
+           <tr>
+                <td class="first-column">ILLINOIS •</td>
+                <td class="categories-border-right">9/28</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
                <td></td>
-               <td style="text-align: center;">-49</td>
+               <td style="text-align: center;"></td>
                <td class="categories-border-right"></td>
-               <td>57</td>
+               <td></td>
                <td class="categories-border-right"></td>
-           </tr> 
-
+            </tr> 
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -229,18 +238,15 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
+      
              <tr>
-                <td class="first-column">KENT ST</td>
-                <td class="categories-border-right">9/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Three</td>
-            </tr> <tr>
                 <td class="first-column">ILLINOIS •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="1" style="color: black !important;"></td>
                 <td colspan="2" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;">0-4 oU Game Four</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column">UCLA •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -374,7 +380,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-1 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 
@@ -384,26 +390,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NITTANY LIONS Q1 TRENDS</h6>
+                <h6>NITTANY LIONS Q2 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-6 aft B10 vs Foe off Home</h6>
+                <h6>14-4 off Win vs 500+ Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-3 off $ATS Win</h6>
+                <h6>8-2 off DD Su B10 Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-16 off DD Su Nconf Win</h6>
+                <h6>7-2 vs Foes off Dog Role</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-19 oU Home Favs</h6>
+                <h6>4-12 oU HF's</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
