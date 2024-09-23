@@ -326,6 +326,12 @@
     text-align: left !important;    
     padding: 0px 10px !important;
 }
+.vertical-line-custom {
+    height: 58px !important;
+}
+.d-flex-col-one-inside{
+    padding:4px 0px;
+}
 </style>
 
 <!-- breadcrumb begin -->
