@@ -360,7 +360,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-4 L12 Games</h6>
+                <h6>9-4 L13 Games</h6>
                 <h6>( 2-1 )</h6>
             </div>
 
