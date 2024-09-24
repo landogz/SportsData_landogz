@@ -220,9 +220,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;7</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>40</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
 

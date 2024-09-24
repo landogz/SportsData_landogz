@@ -209,13 +209,23 @@
             <tr>
                 <td class="first-column">@ Indianapolis</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-21</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            </tr>
+            <tr>
+                <td class="first-column">LA RAMS</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
             </tr>
         <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
@@ -224,12 +234,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">@ Indianapolis</td>
-                <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Three</td>
-            </tr>
         <tr>
                 <td class="first-column">LA RAMS</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
@@ -340,7 +344,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-6 • FAVS: 3-2 • DOGS: 3-7</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-7 • FAVS: 3-2 • DOGS: 3-8</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -358,8 +362,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 Away ( 0-5 vs 500+ )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 Away ( 0-6 vs 500+ )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -403,7 +407,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>14-20</h6>
+                <h6>14-21</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -411,7 +415,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-19</h6>
+                <h6>13-20</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -434,7 +438,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
         </div>
     </div>

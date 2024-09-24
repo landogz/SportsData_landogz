@@ -214,6 +214,12 @@ h4.interactive {
 		padding-bottom: 0px !important;
 	}
 
+    #first_image{
+
+    }
+    .box-violet-top {
+    margin: 0rem 1rem;
+}
 }
 
 
@@ -246,7 +252,7 @@ h4.interactive {
                 <div class="box-violet-top">
                     <div class="row">
                       <div class="col-md-3">
-                        <img src="{{ asset('img/helmets/sportsdata.png') }}" class="d-block mx-auto" alt="Image">
+                        <img id="first_image" src="{{ asset('img/helmets/sportsdata.png') }}" class="d-block mx-auto" alt="Image">
                       </div> 
                       <div class="col-md-9">
                           <h4 class="sportsdata"><i>Sportsdata</i></h4>
