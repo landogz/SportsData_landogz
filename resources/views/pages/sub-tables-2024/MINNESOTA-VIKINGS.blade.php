@@ -377,7 +377,7 @@
 
             <div class="tendecies-score-data-flex"> 
                 <h6>4-9 500+ Win-Loss</h6>
-                <h6>( 0-02 )</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>

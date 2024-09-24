@@ -220,6 +220,7 @@
         <tr>
                 <td class="first-column">@ Tampa Bay</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>

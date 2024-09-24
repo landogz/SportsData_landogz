@@ -212,11 +212,21 @@
         <tr>
                 <td class="first-column">JACKSONVILLE M</td>
                 <td style="color: black !important;" class="categories-border-right">9/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>47-10</td>
+                <td style="text-align: center;">-5</td>
+                <td class="categories-border-right">HFW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+        <tr>
+                <td class="first-column">@ Baltimore</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
@@ -225,12 +235,6 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
-            </tr>
-        <tr>
-                <td class="first-column">JACKSONVILLE M</td>
-                <td style="color: black !important;" class="categories-border-right">9/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game Three</td>
             </tr>
         <tr>
                 <td class="first-column">@ Baltimore</td>
@@ -343,7 +347,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-4 • FAVS: 11-6 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 5-4 • FAVS: 12-6 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -356,7 +360,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 L9 Home Games</h6>
+                <h6>9-2 L11 Games</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
@@ -387,11 +391,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-18</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -399,7 +403,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-13</h6>
+                <h6>17-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -425,7 +429,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-10</h6>
+                <h6>13-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -488,7 +492,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-15</h6>
+                    <h6>10-15</h6>
                 </div>
             </div>
         </div>
