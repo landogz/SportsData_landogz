@@ -211,14 +211,24 @@
         <tr>
                 <td class="first-column">WASHINGTON M</td>
                 <td style="color: black !important;" class="categories-border-right">9/23</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-7'</td>
-                <td class="categories-border-right"></td>
-                <td>48'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>33-38</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFL</td>
+                <td>46</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
 
+            <tr>
+                <td class="first-column">@ Carolina</td>
+                <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -227,12 +237,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">WASHINGTON M</td>
-                <td style="color: black !important;" class="categories-border-right">9/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Three</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
@@ -337,7 +341,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 3-7 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 3-8 • DOGS: 5-1</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -381,11 +385,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-15</h6>
+                <h6>19-16</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-7</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -419,7 +423,7 @@
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-6</h6>
+                <h6>14-7</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

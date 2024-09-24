@@ -211,7 +211,7 @@
             <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td style="color: black !important;" class="categories-border-right">9/22</td>
-                <td class="categories-border-right" style="text-align: center !important;">L/td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>14-30</td>
                 <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right">HFL</td>
