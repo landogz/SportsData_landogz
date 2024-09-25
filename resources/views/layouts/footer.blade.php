@@ -22,7 +22,7 @@
         <div class="row justify-content-between">
             <div class="col-xl-4 col-lg-5 col-md-10">
                 <div class="about-widget">
-                    <a class="logo" href="index.html">
+                    <a class="logo" href="#">
                         <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
                     </a>
                     <p style="display:none;">Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
@@ -104,8 +104,10 @@
                                 </li>
                     </ul>
                 </div>
-                <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 20px;border: 13px solid white;">
-
+                
+                <a class="logo" href="https://www.youtube.com/@OurladsFootballl" target="_blank">
+                    <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 20px;border: 13px solid white;">
+                </a>
                 <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                     <p>HTML Designs by <br> 'ROLAN'</p>
