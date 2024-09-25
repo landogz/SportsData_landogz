@@ -105,7 +105,7 @@
                     </ul>
                 </div>
                 
-                <a class="logo" href="https://www.youtube.com/@OurladsFootballl" target="_blank">
+                <a class="logo" href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg" target="_blank">
                     <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 20px;border: 13px solid white;">
                 </a>
                 <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
