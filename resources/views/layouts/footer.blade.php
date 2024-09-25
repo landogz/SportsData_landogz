@@ -25,7 +25,7 @@
                     <a class="logo" href="index.html">
                         <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
                     </a>
-                    <p>Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
+                    <p style="display:none;">Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
                     <div class="social">
                         <ul>
                             <li>
@@ -104,6 +104,8 @@
                                 </li>
                     </ul>
                 </div>
+                <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 20px;border: 13px solid white;">
+
                 <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                     <p>HTML Designs by <br> 'ROLAN'</p>

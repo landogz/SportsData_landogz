@@ -234,7 +234,7 @@ h4.interactive {
 
     <div class="sports-data-division-wrapper">
         <div class="sports-data-header">
-            <h2>SportsData NFL Divisions</h2>
+            <h2>SportsData NFL Touchdown</h2>
         </div>
         <div class="box-lightblue-top box-top-3"  style="display: none;">
             <div class="row">
