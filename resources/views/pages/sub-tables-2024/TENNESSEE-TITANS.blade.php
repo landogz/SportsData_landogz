@@ -224,9 +224,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-0'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>37</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -359,7 +359,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 G1 Away vs NDiv</h6>
+                <h6>1-8 Favs vs 500- Foes off A</h6>
                 <h6>( 0-1 )</h6>
             </div>
 

@@ -224,9 +224,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>46'</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
@@ -361,7 +361,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>9-2 L11 Games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

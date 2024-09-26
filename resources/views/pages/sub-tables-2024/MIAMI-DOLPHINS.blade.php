@@ -222,9 +222,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;0'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>37</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
@@ -352,8 +352,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-1 Home bef Bills</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-4 Favs | 10-22 Dogs w/ rvg</h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

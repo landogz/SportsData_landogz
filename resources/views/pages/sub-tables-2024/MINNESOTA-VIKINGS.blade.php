@@ -223,9 +223,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;2'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>43'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
@@ -366,17 +366,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 -500 off Su Loss</h6>
+                <h6>20-7 off AFC Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 off Su Win</h6>
-                <h6>( 0-2 )</h6>
+                <h6>3-18 oU off DD Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex"> 
-                <h6>4-9 500+ Win-Loss</h6>
+                <h6>1-6 oU vs Division</h6>
                 <h6>( 0-2 )</h6>
             </div>
         </div>

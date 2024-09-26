@@ -220,9 +220,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-8</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>39</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -351,17 +351,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 G1 HFs < 4 or any Dogs</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-2 2nd BB Away Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs AFC NDiv foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>0-6 Favs vs Foe off 1-Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 Ou vs AFC NDiv foes</h6>
+                <h6>1-7 oU Undefeated vs Div</h6>
                 <h6>( 2-0 )</h6>
             </div>
 

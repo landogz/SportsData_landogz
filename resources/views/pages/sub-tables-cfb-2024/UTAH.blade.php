@@ -239,9 +239,9 @@
                 <td class="categories-border-right">9/28</td>
                 <td class="categories-border-right" style="text-align: c enter !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-11</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>47'</td>
                 <td class="categories-border-right"> </td>
             </tr> 
 

@@ -239,9 +239,9 @@
                 <td class="categories-border-right">9/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;5</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>55</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #F26522;color:white !important;">

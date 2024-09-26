@@ -220,9 +220,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;</td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>38'</td>
                 <td class="categories-border-right"></td>
             </tr>
 
@@ -352,23 +352,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-4 RD's vs NFC foes</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-8 L11 Games</h6>
-                <h6>( 2-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-8 HF's aft < 9 Wins LY</h6>
+                <h6>1-8 500- aft NFC Foes </h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-5 Ou -500 vs NDiv</h6>
-                <h6>( 0-2 )</h6>
+                <h6>1-5 vs 500+ AFC Foes</h6>
+                <h6>( 0-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-8  L11 Games</h6>
+                <h6>( 2-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>8-2 Ou Away off NFC</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
