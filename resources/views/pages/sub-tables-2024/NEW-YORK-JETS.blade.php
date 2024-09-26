@@ -363,7 +363,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>5-15 off Div vs Non Div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
