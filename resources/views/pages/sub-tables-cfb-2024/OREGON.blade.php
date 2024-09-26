@@ -391,12 +391,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 DD Favs vs 500- Foes</h6>
+                <h6>10-2 off BB Su$ Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-3 BB H vs Foe off Su$ W</h6>
+                <h6>11-4 vs Foe off DD Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
