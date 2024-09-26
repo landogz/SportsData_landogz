@@ -220,7 +220,7 @@
                <td>58</td>
                <td class="categories-border-right">Und</td>
            </tr> 
-           <tr>
+           <tr> 
                 <td class="first-column">ILLINOIS •</td>
                 <td class="categories-border-right">9/28</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
