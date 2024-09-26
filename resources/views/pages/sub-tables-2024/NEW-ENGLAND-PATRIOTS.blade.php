@@ -351,8 +351,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-4 Favs | 10-22 Dogs w/ rvg</h6>
-                <h6>( 0-3 )</h6>
+                <h6>1-11 off Su Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
