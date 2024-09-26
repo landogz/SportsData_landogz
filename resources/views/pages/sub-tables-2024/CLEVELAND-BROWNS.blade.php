@@ -221,9 +221,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;2</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>37</td>
                 <td class="categories-border-right"></td>
 
             <tr class="site-foe-cleveland">
@@ -352,23 +352,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-3 Home vs NFC foes</h6>
-                <h6>( 0-2 )</h6>
+                <h6>11-2 -500 vs -500 N Div</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-5 vs 10+ Wins LY foes</h6>
+                <h6>13-3 -500 vs Foe off Su$ L</h6>
+                <h6>( 1-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>13-5 vs 10+ LY Foes</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 HF's G1 ( 5-3 Dogs )</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-8 oU Home vs NFC foes</h6>
-                <h6>( 1-1 )</h6>
+                <h6>17-6 vs Foe off Fav role</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

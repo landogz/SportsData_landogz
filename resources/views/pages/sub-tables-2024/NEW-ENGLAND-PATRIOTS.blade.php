@@ -190,7 +190,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>16-10</td>
-                <td style="text-align: center;">7'</td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right">ADW</td>
                 <td>41</td>
                 <td class="categories-border-right">Und</td>
@@ -200,7 +200,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/15</td>
                 <td class="categories-border-right" style="text-align: center !important;">L  OT</td>
                 <td>20-23</td>
-                <td style="text-align: center;">3</td>
+                <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDT</td>
                 <td>39</td>
                 <td class="categories-border-right">OVR</td>
@@ -210,7 +210,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/19</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>3-24</td>
-                <td style="text-align: center;">6'</td>
+                <td style="text-align: center;">&nbsp;6'</td>
                 <td class="categories-border-right">RDL</td>
                 <td>39</td>
                 <td class="categories-border-right">Und</td>
@@ -221,9 +221,9 @@
               <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;10</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>39</td>
                 <td class="categories-border-right"></td>
           </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -351,8 +351,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 off Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-4 Favs | 10-22 Dogs w/ rvg</h6>
+                <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

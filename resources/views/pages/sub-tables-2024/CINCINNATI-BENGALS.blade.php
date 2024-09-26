@@ -224,9 +224,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>48'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -354,13 +354,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs foes off Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-1 bef AFC Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-6 Dogs ( 2-4 w/ rev )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-1 off Non Div vs NFC Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

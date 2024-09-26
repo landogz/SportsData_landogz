@@ -190,7 +190,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>19-32</td>
-                <td style="text-align: center;">3'</td>
+                <td style="text-align: center;">&nbsp;3'</td>
                 <td class="categories-border-right">RDL</td>
                 <td>43'</td>
                 <td class="categories-border-right">OVR</td>
@@ -221,9 +221,9 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-7'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>38'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
@@ -352,17 +352,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-8 vs foes off Su Fav Loss</h6>
+                <h6>5-0 vs Foe off Dog W w/ rev</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-5 off HFW</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 Dogs off Division</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-10 vs NFC foes</h6>
+                <h6>5-15 off Div vs Non Div</h6>
                 <h6>( 0-1 )</h6>
             </div>
 

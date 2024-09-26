@@ -227,9 +227,9 @@
                 <td class="categories-border-right">9/28</td>
                <td class="categories-border-right" style="text-align: center !important;"></td>
                <td></td>
-               <td style="text-align: center;"></td>
+               <td style="text-align: center;">-25'</td>
                <td class="categories-border-right"></td>
-               <td></td>
+               <td>55'</td>
                <td class="categories-border-right"></td>
             </tr>
 
@@ -391,12 +391,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off BB Su$ Wins</h6>
+                <h6>7-1 DD Favs vs 500- Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 vs Foe off DD Loss</h6>
+                <h6>13-3 BB H vs Foe off Su$ W</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

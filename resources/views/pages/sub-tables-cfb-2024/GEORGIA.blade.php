@@ -226,9 +226,9 @@
                 <td class="categories-border-right">9/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-2</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>48'</td>
                 <td class="categories-border-right"></td>
             </tr> 
 
@@ -395,12 +395,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 Away off $ATS Win</h6>
+                <h6>5-1 RF's off SEC Bash</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 H vs Foe off $ATS Loss</h6>
+                <h6>3-13 off DD $ATS L ( 1-7 A )</h6>
                 <h6>(  0-0  )</h6>
             </div>
 
