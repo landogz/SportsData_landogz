@@ -221,7 +221,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">1</td>
+                <td style="text-align: center;">&nbsp;1</td>
                 <td class="categories-border-right"></td>
                 <td>42'</td>
                 <td class="categories-border-right"></td>
