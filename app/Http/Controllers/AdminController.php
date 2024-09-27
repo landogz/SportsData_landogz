@@ -55,12 +55,38 @@ public function fetchAll() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -75,6 +101,7 @@ public function fetchAll() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -122,12 +149,38 @@ public function fetchAll_bad() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -142,6 +195,7 @@ public function fetchAll_bad() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -189,12 +243,38 @@ public function fetchAll_ugly() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -209,6 +289,7 @@ public function fetchAll_ugly() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -258,12 +339,38 @@ public function fetchAll_misc() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -278,6 +385,7 @@ public function fetchAll_misc() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -681,6 +789,9 @@ public function fetchAll_misc_yday() {
     }
 }
 
+
+
+
 // NFL SETTINGS
 // todays tab
 public function fetchAll_nfl() {
@@ -714,12 +825,39 @@ public function fetchAll_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -734,6 +872,7 @@ public function fetchAll_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -781,12 +920,39 @@ public function fetchAll_bad_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -801,6 +967,7 @@ public function fetchAll_bad_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -848,12 +1015,39 @@ public function fetchAll_ugly_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -868,6 +1062,7 @@ public function fetchAll_ugly_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -916,12 +1111,39 @@ public function fetchAll_misc_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+               switch ($rs->status) {
+                   case 'Win':
+                       $image_display = 'money.png';
+                       break;
+                   case 'Loss':
+                       $image_display = 'trash.png';
+                       break;
+                   case 'Rain':
+                       $image_display = 'rain.png';
+                       break;
+                   case 'Rain1':
+                       $image_display = 'rain1.png';
+                       break;
+                   case 'Push':
+                       $image_display = 'push.png';
+                       break;
+                   case 'Ghost':
+                       $image_display = 'ghost.png';
+                       break;
+                   default:
+                       $image_display = 'null.png'; 
+                       break;
+               }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -936,6 +1158,7 @@ public function fetchAll_misc_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -1454,12 +1677,37 @@ public function fetchAll_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -1474,6 +1722,7 @@ public function fetchAll_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -1521,12 +1770,37 @@ public function fetchAll_bad_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -1541,6 +1815,7 @@ public function fetchAll_bad_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -1588,12 +1863,37 @@ public function fetchAll_ugly_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -1608,6 +1908,7 @@ public function fetchAll_ugly_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -1658,12 +1959,37 @@ public function fetchAll_misc_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
-        foreach ($employee as $rs) {
+        foreach ($employee as $rs) { 
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -1678,6 +2004,7 @@ public function fetchAll_misc_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -2377,12 +2704,37 @@ public function fetchAll_overs_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -2397,6 +2749,7 @@ public function fetchAll_overs_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -2445,12 +2798,37 @@ public function fetchAll_unders_cfb() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
 
 
 
@@ -2468,6 +2846,7 @@ public function fetchAll_unders_cfb() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -2951,12 +3330,39 @@ public function fetchAll_overs() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -2971,6 +3377,7 @@ public function fetchAll_overs() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -3019,12 +3426,39 @@ public function fetchAll_overs_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -3039,6 +3473,7 @@ public function fetchAll_overs_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -3278,12 +3713,38 @@ public function fetchAll_unders() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
 
 
 
@@ -3301,6 +3762,7 @@ public function fetchAll_unders() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -3348,12 +3810,38 @@ public function fetchAll_unders_nfl() {
                     <th>Avg Line</th>
                     <th>Avg LDiff</th>
                     <th>YTD</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+
+            $image_display = '';
+                switch ($rs->status) {
+                    case 'Win':
+                        $image_display = 'money.png';
+                        break;
+                    case 'Loss':
+                        $image_display = 'trash.png';
+                        break;
+                    case 'Rain':
+                        $image_display = 'rain.png';
+                        break;
+                    case 'Rain1':
+                        $image_display = 'rain1.png';
+                        break;
+                    case 'Push':
+                        $image_display = 'push.png';
+                        break;
+                    case 'Ghost':
+                        $image_display = 'ghost.png';
+                        break;
+                    default:
+                        $image_display = 'null.png'; 
+                        break;
+                }
 
 
 
@@ -3371,6 +3859,7 @@ public function fetchAll_unders_nfl() {
                 <td>' . $rs->avg_line . '</td>
                 <td>' . $rs->avg_ldiff . '</td>
                 <td>' . $rs->ytd . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>

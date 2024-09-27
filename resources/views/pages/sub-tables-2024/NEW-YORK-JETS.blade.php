@@ -357,7 +357,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off HFW</h6>
+                <h6>1-5 off Home Fav Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

@@ -8,13 +8,22 @@ use Illuminate\Support\Facades\DB; // Import the DB facade
 class CFBmins extends Controller
 {
      public function index(){
-        $combinedData = DB::table('teams')
-    ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
-  //  ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
-   // ->where('teams.league_id', 1) // Additional condition on 'league_id'
-        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
-    ->get();
+//         $combinedData = DB::table('teams')
+//     ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
+//     ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
+//   //  ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
+//    // ->where('teams.league_id', 1) // Additional condition on 'league_id'
+//         ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+//     ->get();
+
+    $combinedData = DB::table('cfbmins')
+    ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
+    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+    ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+    ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+    ->get(); 
 
 // dd($combinedData);
         return view('pages.cfb', compact('combinedData'));
@@ -22,13 +31,14 @@ class CFBmins extends Controller
     }
 
     public function index1(){
-        $combinedData = DB::table('teams')
-    ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
-    // ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
-    // ->where('teams.league_id', 1) // Additional condition on 'league_id'
+        $combinedData = DB::table('cfbmins')
+        ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
+        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+        ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
-    ->get();
+        ->get(); 
 
 // dd($combinedData);
         return view('pages.cfby', compact('combinedData'));
@@ -36,13 +46,14 @@ class CFBmins extends Controller
     }
 
      public function cfb2minsou(){
-        $combinedData = DB::table('teams')
-    ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
-    // ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
-    // ->where('teams.league_id', 1) // Additional condition on 'league_id'
-        ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
-    ->get();
+        $combinedData = DB::table('cfbmins')
+    ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
+    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+    ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+    ->where('cfbmins.game', 'today') // Additional condition on 'game yday/today'
+    ->get(); 
 
 // dd($combinedData);
         return view('pages.cfbsou', compact('combinedData'));
@@ -50,13 +61,14 @@ class CFBmins extends Controller
     }
 
          public function cfb2minsou1(){
-        $combinedData = DB::table('teams')
-    ->join('cfbmins', 'teams.id', '=', 'cfbmins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'cfbmins.*') // Select all columns from both tables
-    // ->where('teams.sport_id', 1) // Additional condition on 'sport_id'
-    // ->where('teams.league_id', 1) // Additional condition on 'league_id'
-        ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
-    ->get();
+            $combinedData = DB::table('cfbmins')
+            ->join('teams', 'teams.id', '=', 'cfbmins.team_id') // Join teams based on team_id
+            ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+            ->select('teams.*', 'cfbmins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+            // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+            // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+            ->where('cfbmins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get(); 
 
 // dd($combinedData);
         return view('pages.cfbsouy', compact('combinedData'));

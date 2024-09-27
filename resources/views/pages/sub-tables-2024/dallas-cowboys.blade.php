@@ -77,13 +77,24 @@
             <tr>
                 <td class="first-column">@ NY Giants • T</td>
                 <td style="color: black !important;" class="categories-border-right">9/26</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-15</td>
                 <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFT</td>
                 <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">@ Pittsburgh</td>
+            <td style="color: black !important;" class="categories-border-right">10/6</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -91,13 +102,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-    
-        <tr>
-                <td class="first-column">@ NY Giants • T</td>
-                <td style="color: black !important;" class="categories-border-right">9/26</td>
-                <td colspan="3" style="color: black !important;">5-1 L6 / 3-0 L3A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+
         <tr>
                 <td class="first-column">@ Pittsburgh</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>

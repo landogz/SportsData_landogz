@@ -38,12 +38,38 @@ public function fetchall_mlb() {
                     <th>Middle Text</th>
                     <th>Series MRT</th>
                     <th>Series Site</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
+
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -56,6 +82,7 @@ public function fetchall_mlb() {
                 <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -102,12 +129,37 @@ public function fetchall_mlb_bad() {
                     <th>Middle Text</th>
                     <th>Series MRT</th>
                     <th>Series Site</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -120,6 +172,7 @@ public function fetchall_mlb_bad() {
                 <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -166,12 +219,37 @@ public function fetchall_mlb_ugly() {
                     <th>Middle Text</th>
                     <th>Series MRT</th>
                     <th>Series Site</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -184,6 +262,7 @@ public function fetchall_mlb_ugly() {
                 <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -230,12 +309,37 @@ public function fetchall_mlb_misc() {
                     <th>Middle Text</th>
                     <th>Series MRT</th>
                     <th>Series Site</th>
+                    <th>Status</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>';
 
         foreach ($employee as $rs) {
+            $image_display = '';
+            switch ($rs->status) {
+                case 'Win':
+                    $image_display = 'money.png';
+                    break;
+                case 'Loss':
+                    $image_display = 'trash.png';
+                    break;
+                case 'Rain':
+                    $image_display = 'rain.png';
+                    break;
+                case 'Rain1':
+                    $image_display = 'rain1.png';
+                    break;
+                case 'Push':
+                    $image_display = 'push.png';
+                    break;
+                case 'Ghost':
+                    $image_display = 'ghost.png';
+                    break;
+                default:
+                    $image_display = 'null.png'; 
+                    break;
+            }
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
@@ -248,7 +352,8 @@ public function fetchall_mlb_misc() {
                 <td>' . $rs->Middle_text . '</td>
                 <td>' . $rs->Np . '</td>
                 <td>' . $rs->Series_Text . '</td>
-                <td>
+                <td><img height="50" src="' . asset('img/adds/' . $image_display) . '" alt="' . $rs->status . '"></td>
+                 <td>
                     <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIcon" data-bs-toggle="modal" data-bs-target="#editEmployeeModal"><i class="bi-pencil-square h4"></i></a>
                     <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
                 </td>

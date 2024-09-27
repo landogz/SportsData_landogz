@@ -360,23 +360,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Not Playing on Sundays</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
                 <h6>5-1 Dogs</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>6-2 vs 10+ Wins LY foes</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-2 Game Away One</h6>
+                <h6> 6-2 vs 10+ Wins LY Foes</h6>
+                <h6>( 1-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-6 Not Playing on Sunday</h6>
                 <h6>( 0-1 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-1 Ou off Win w DBL rev</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
