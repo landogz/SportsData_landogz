@@ -12,13 +12,15 @@ class NBAmins extends Controller
     // }
 
     public function index(){
-        $combinedData = DB::table('teams')
-    ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'nbamins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
-        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
-    ->get();
+    
+    $combinedData = DB::table('nbamins')
+    ->join('teams', 'teams.id', '=', 'nbamins.team_id') // Join teams based on team_id
+    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+    ->select('teams.*', 'nbamins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+    ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->get(); 
 
 // dd($combinedData);
         return view('pages.nba', compact('combinedData'));
@@ -26,13 +28,14 @@ class NBAmins extends Controller
     }
 
     public function index1(){
-        $combinedData = DB::table('teams')
-    ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'nbamins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
+        $combinedData = DB::table('nbamins')
+        ->join('teams', 'teams.id', '=', 'nbamins.team_id') // Join teams based on team_id
+        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+        ->select('teams.*', 'nbamins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+        // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+        // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
-    ->get();
+        ->get(); 
 
 // dd($combinedData);
         return view('pages.nbay', compact('combinedData'));
@@ -40,13 +43,14 @@ class NBAmins extends Controller
     }
 
      public function nba2minsou(){
-        $combinedData = DB::table('teams')
-    ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'nbamins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
-        ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
-    ->get();
+        $combinedData = DB::table('nbamins')
+    ->join('teams', 'teams.id', '=', 'nbamins.team_id') // Join teams based on team_id
+    ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+    ->select('teams.*', 'nbamins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+    // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+    // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+    ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->get(); 
 
 // dd($combinedData);
         return view('pages.nbasou', compact('combinedData'));
@@ -54,13 +58,14 @@ class NBAmins extends Controller
     }
 
          public function nba2minsou1(){
-        $combinedData = DB::table('teams')
-    ->join('nbamins', 'teams.id', '=', 'nbamins.team_id') // Left join on 'team_id'
-    ->select('teams.*', 'nbamins.*') // Select all columns from both tables
-    ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
-    ->where('teams.league_id', 3) // Additional condition on 'league_id'
-        ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
-    ->get();
+            $combinedData = DB::table('nbamins')
+            ->join('teams', 'teams.id', '=', 'nbamins.team_id') // Join teams based on team_id
+            ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+            ->select('teams.*', 'nbamins.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+            // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
+            // ->where('teams.league_id', 5) // Additional condition on 'league_id'
+            ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->get(); 
 
 // dd($combinedData);
         return view('pages.nbasouy', compact('combinedData'));

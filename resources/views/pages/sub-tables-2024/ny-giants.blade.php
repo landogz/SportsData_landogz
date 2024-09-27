@@ -219,11 +219,21 @@
             <tr>
                 <td class="first-column">DALLAS • T</td>
                 <td style="color: black !important;" class="categories-border-right">9/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>15-20</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">HDT</td>
+                <td>45'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Seattle</td>
+                <td style="color: black !important;" class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe">
@@ -234,12 +244,7 @@
             </tr>
        
      
-        <tr>
-                <td class="first-column">DALLAS • T</td>
-                <td style="color: black !important;" class="categories-border-right">9/26</td>
-                <td colspan="3" style="color: black !important;">1-5 L6 / 0-3 L3H</td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Four</td>
-            </tr>
+
         <tr>
                 <td class="first-column">@ Seattle</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>

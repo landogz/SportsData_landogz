@@ -352,22 +352,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-4 Favs | 10-22 Dogs w/ rvg</h6>
+                <h6>w/ rev:  9-4 Favs | 10-22 Dogs</h6>
                 <h6>( 0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-3 Game 1 Favs < 4 ( any D )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-5 vs Foes off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-4 Favs | 10-22 Dogs w/ rev </h6>
-                <h6>( 0-3 )</h6>
+                <h6>4-11 H off DD Loss </h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-18 vs foes Won 9+ LY</h6>
+                <h6>5-18 vs 9+ Wins LY Foes</h6>
                 <h6>( 0-3 )</h6>
             </div>
         </div>
