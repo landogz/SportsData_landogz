@@ -221,7 +221,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/26</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>15-20</td>
-                <td style="text-align: center;">&nbsp;5'</td>
+                <td style="text-align: center;">&nbsp;5</td>
                 <td class="categories-border-right">HDT</td>
                 <td>45'</td>
                 <td class="categories-border-right">Und</td>

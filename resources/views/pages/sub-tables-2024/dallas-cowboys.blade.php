@@ -79,7 +79,7 @@
                 <td style="color: black !important;" class="categories-border-right">9/26</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>20-15</td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;">&nbsp;5</td>
                 <td class="categories-border-right">RFT</td>
                 <td>45'</td>
                 <td class="categories-border-right">Und</td>
