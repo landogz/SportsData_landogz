@@ -218,11 +218,22 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-34</td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>49'</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr> 
+               
+            <tr>
+                <td class="first-column">@ Vanderbilt •</td>
+                <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr> 
         </tr> 
@@ -234,19 +245,14 @@ padding: 0px 5px !important;
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
            
-             <tr>
-                <td class="first-column">GEORGIA •</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Four</td>
-            </tr> 
+        
             <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-0 ATS Game Five</td>
-            </tr> <tr>
+            </tr> 
+            <tr>
                 <td class="first-column"> S CAROLINA •</td>
                 <td class="categories-border-right">10/12</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -311,7 +317,7 @@ padding: 0px 5px !important;
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">14-5</h6>
+                <h6 style="margin-top:0px;">15-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -319,11 +325,11 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6 style="margin-top:0px;">0-0</h6>
+                <h6 style="margin-top:0px;">1-0</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">7-4</h6>
+                <h6 style="margin-top:0px;">8-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -349,7 +355,7 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">19-15</h6>
+                <h6 style="margin-top:0px;">20-15</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -357,7 +363,7 @@ padding: 0px 5px !important;
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">2-6</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -371,7 +377,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q2 • ATS RESULTS GAMES  4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 7-2 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 3-1 • FAVS: 7-2 • DOGS: 1-0</h6>
         
     </div>
 
@@ -390,18 +396,18 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 vs Foe off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-4 vs Foe off BB Wins</h6>
+                <h6>( 1-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>22-11 vs 500+ Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>23-11 vs 500+ Foe</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 oU H vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 oU H vs Foe off Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -416,7 +422,7 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-4</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -424,11 +430,11 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>1-0</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>5-3</h6>
+                <h6>2-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -454,7 +460,7 @@ padding: 0px 5px !important;
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>3-2</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -479,7 +485,7 @@ padding: 0px 5px !important;
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>2-3</h6>
+                    <h6>3-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Fav</h6>
@@ -487,11 +493,11 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>1-0</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>1-3</h6>
+                    <h6>2-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -517,7 +523,7 @@ padding: 0px 5px !important;
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>9-14</h6>
+                    <h6>10-14</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
@@ -525,7 +531,7 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>5-6</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
