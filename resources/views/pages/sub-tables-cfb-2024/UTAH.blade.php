@@ -227,7 +227,7 @@
             <tr>
                 <td class="first-column">@ Oklahoma St •</td>
                 <td class="categories-border-right">9/21</td>
-                <td class="categories-border-right" style="text-align: c enter !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>22-19</td>
                 <td style="text-align: center;">&nbsp;P</td>
                 <td class="categories-border-right">RPW</td>
@@ -237,7 +237,7 @@
             <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td class="categories-border-right">9/28</td>
-                <td class="categories-border-right" style="text-align: c enter !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-23</td>
                 <td style="text-align: center;">-7</td>
                 <td class="categories-border-right">HFL</td>
@@ -247,7 +247,7 @@
             <tr>
                 <td class="first-column">@ Arizona St •</td>
                 <td class="categories-border-right">10/11</td>
-                <td class="categories-border-right" style="text-align: c enter !important;"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
