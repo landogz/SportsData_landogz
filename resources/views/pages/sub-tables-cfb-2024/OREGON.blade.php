@@ -225,14 +225,23 @@
            <tr>
                 <td class="first-column">@ Ucla •</td>
                 <td class="categories-border-right">9/28</td>
-               <td class="categories-border-right" style="text-align: center !important;"></td>
-               <td></td>
-               <td style="text-align: center;">-25'</td>
-               <td class="categories-border-right"></td>
-               <td>55'</td>
-               <td class="categories-border-right"></td>
+               <td class="categories-border-right" style="text-align: center !important;">W</td>
+               <td>34-13</td>
+               <td style="text-align: center;">-23'</td>
+               <td class="categories-border-right">RFL</td>
+               <td>54</td>
+               <td class="categories-border-right">Und</td>
             </tr>
-
+            <tr>
+                <td class="first-column">MICHIGAN ST •</td>
+                <td class="categories-border-right">10/4</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -242,13 +251,7 @@
             </tr>          
           
           
-            <tr>
-                <td class="first-column">@ Ucla •</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">2-8 ATS Game Four</td>
-            </tr>
+          
              <tr>
                 <td class="first-column">MICHIGAN ST •</td>
                 <td class="categories-border-right">10/4</td>
@@ -378,7 +381,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 3-2 • FAVS: 4-4 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-2 • FAVS: 4-5 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -396,8 +399,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 vs Foe off DD Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-5 vs Foe off DD Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

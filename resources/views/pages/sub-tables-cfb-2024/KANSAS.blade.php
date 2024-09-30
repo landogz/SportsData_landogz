@@ -233,13 +233,23 @@
             <tr>
                 <td class="first-column">TCU •**</td>
                 <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>28-37</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFL</td>
+                <td>59</td>
+                <td class="categories-border-right">OVR</td>
+            </tr> 
+            <tr>
+                <td class="first-column">@ Arizona St •</td>
+                <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>59</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr> 
+            </tr>
         <tr style="background-color: #E11837;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -249,13 +259,7 @@
        
          
          
-             <tr>
-                <td class="first-column">TCU •**</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-1-1 L5H</td>
-                <td colspan="3" style="color: black !important;">1-6 ATS Game Five</td>
-            </tr> 
+            
             <tr>
                 <td class="first-column">@ Arizona St •</td>
                 <td class="categories-border-right">10/5</td>
@@ -324,11 +328,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-8</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">4-4</h6>
+                <h6 style="margin-top:0px;">4-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -366,7 +370,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">9-11</h6>
+                <h6 style="margin-top:0px;">9-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -374,7 +378,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-8</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div> 
         </div> 
    </div>
@@ -384,7 +388,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-kansas-j">
         <h6 class="fourteen-px">JAYHAWKS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 0-4 • FAVS: 2-0• DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 0-4 • FAVS: 2-1• DOGS: 3-5</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-kansas-j">
@@ -412,8 +416,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 Ou Favs</h6>
-                <h6>(0-0 )</h6>
+                <h6>6-1 Ou Favs</h6>
+                <h6>(1-0 )</h6>
             </div>
         </div>
     </div>
@@ -428,11 +432,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-5</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-1</h6>
+                <h6>2-2</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -466,7 +470,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>5-5</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -491,11 +495,11 @@
             <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white">
             <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6>Home</h6>
-                    <h6>5-1</h6>
+                    <h6>5-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>0-0</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6>H Dog</h6>
@@ -533,11 +537,11 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>7-3</h6>
+                    <h6>7-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>8-4</h6>
+                    <h6>8-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-kansas-j-between-white-inside">
                     <h6>Non Conf </h6>

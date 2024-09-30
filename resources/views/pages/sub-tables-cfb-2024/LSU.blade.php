@@ -239,14 +239,23 @@
             <tr>
                 <td class="first-column">S ALABAMA</td>
                 <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-10</td>
+                <td style="text-align: center;">-21</td>
+                <td class="categories-border-right">HFW</td>
+                <td>64</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OLE MISS •</td>
+                <td class="categories-border-right">10/12</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-21'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>65'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
         <tr style="background-color: #4E2984;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -256,13 +265,7 @@
             </tr>
 
            
-          
-            <tr>
-                <td class="first-column">S ALABAMA</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 ATS Game Five</td>
-            </tr>
+ 
              <tr>
                 <td class="first-column">OLE MISS •</td>
                 <td class="categories-border-right">10/12</td>
@@ -333,11 +336,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">8-6</h6>
+                <h6 style="margin-top:0px;">9-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -371,7 +374,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">13-13</h6>
+                <h6 style="margin-top:0px;">14-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -379,7 +382,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">13-12</h6>
+                <h6 style="margin-top:0px;">14-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -393,7 +396,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
         <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 2-3 • FAVS: 3-5 • DOGS: 0-2 </h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 2-3 • FAVS: 3-4 • DOGS: 0-2 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

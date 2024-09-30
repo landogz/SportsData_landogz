@@ -235,11 +235,21 @@
             <tr>
                 <td class="first-column"> KENTUCKY •</td>
                 <td class="categories-border-right">9/28</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-16</td>
+                <td class="categories-border-right">HFL</td>
+                <td>51'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ South Carolina •</td>
+                <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-17'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>53</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #1B2B4C;color: white;">
@@ -251,12 +261,7 @@
             </tr>
         
         
-            <tr>
-                <td class="first-column"> KENTUCKY •</td>
-                <td class="categories-border-right">9/28</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-2 Ou Game Five</td>
-            </tr>
+         
              <tr>
                 <td class="first-column">@ South Carolina •</td>
                 <td class="categories-border-right">10/5</td>
@@ -321,11 +326,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-9</h6>
+                <h6 style="margin-top:0px;">10-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">7-9</h6>
+                <h6 style="margin-top:0px;">7-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -333,7 +338,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">2-3</h6>
+                <h6 style="margin-top:0px;">2-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -359,7 +364,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">15-11</h6>
+                <h6 style="margin-top:0px;">15-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -371,7 +376,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">5-6</h6>
+                <h6 style="margin-top:0px;">5-7</h6>
             </div> 
         </div> 
    </div>
@@ -381,7 +386,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">REBELS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 2-2 • FAVS: 2-4• DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 1-5 • AWAY: 2-2 • FAVS: 2-5• DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -425,11 +430,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-8</h6>
+                <h6>5-9</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-6</h6>
+                <h6>2-7</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -437,7 +442,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>1-3</h6>
+                <h6>1-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -467,7 +472,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>1-3</h6>
+                <h6>1-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
