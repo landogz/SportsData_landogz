@@ -242,7 +242,7 @@
                 <td style="text-align: center;">-10'</td>
                 <td class="categories-border-right">HFL</td>
                 <td>35</td>
-                <td class="categories-border-right"> Ovr</td>
+                <td class="categories-border-right"> OVR</td>
                 </td>
             </tr>
             
