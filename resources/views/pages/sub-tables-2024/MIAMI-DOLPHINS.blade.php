@@ -344,7 +344,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-4 • FAVS: 5-3 • DOGS: 3-4/h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 3-4 • FAVS: 5-3 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
