@@ -359,7 +359,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-11 off BB Su Wins</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
