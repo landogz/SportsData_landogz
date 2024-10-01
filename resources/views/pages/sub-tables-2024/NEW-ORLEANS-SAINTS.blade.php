@@ -358,22 +358,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>13-0 w/ Revenge</h6>
-                <h6>( 1-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>17-2 vs Foe off Su Win</h6>
-                <h6>(  1-1 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>15-4 Dogs</h6>
-                <h6>(  1-1 )</h6>
+                <h6>(  0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>20-5 vs 500+ Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
