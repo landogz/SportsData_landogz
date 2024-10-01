@@ -221,11 +221,21 @@
             <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td style="color: black !important;" class="categories-border-right">9/29</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>29-31</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>44</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ LA Rams</td>
+                <td style="color: black !important;" class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
@@ -236,12 +246,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
      
-        <tr>
-                <td class="first-column">MINNESOTA •</td>
-                <td style="color: black !important;" class="categories-border-right">9/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">12-2 SU Game Four</td>
-            </tr>
         <tr>
                 <td class="first-column">@ LA Rams</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
@@ -339,8 +343,8 @@
 <!--### green-yellow TABLE SOLID COLOR-->
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
-        <h6 class="fourteen-px">PACKERS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 7-2 • FAVS: 6-2 • DOGS: 8-3</h6>
+        <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 6-5 • FAVS: 6-7 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -349,26 +353,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PACKERS Q1 TENDENCIES</h6>
+                <h6>PACKERS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs foe off Su Win</h6>
+                <h6>11-2 vs Foe off DD Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-3 Away Dogs</h6>
-                <h6>(1-1 )</h6>
+                <h6>13-4 Favs off DD $ATS Win</h6>
+                <h6>(0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 Home Favorites</h6>
+                <h6>A vs 500+ 24-8 | vs 500- 6-10</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 vs foe w/ rev</h6>
+                <h6>2-9 Home vs Ndiv Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

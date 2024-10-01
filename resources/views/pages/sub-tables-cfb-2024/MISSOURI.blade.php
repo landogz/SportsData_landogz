@@ -244,6 +244,7 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr> 
+            
         <tr style="background-color: #BD8927;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>

@@ -223,11 +223,21 @@
             <tr>
                 <td class="first-column">@ Detroit M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>29-42</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>47</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">NY GIANTS</td>
+                <td style="color: black !important;" class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             </tr>
@@ -239,12 +249,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">@ Detroit M</td>
-                <td style="color: black !important;" class="categories-border-right">9/30</td>
-                <td colspan="3" style="color: black !important;">5-0 L5 / 3-0 L3A</td>
-                <td colspan="3" style="color: black !important;">7-0 ATS Game Four</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">NY GIANTS</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
@@ -342,8 +347,8 @@
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
-        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 7-2 • FAVS: 7-5 • DOGS: 5-1</h6>
+        <h6 class="fourteen-px">SEAHWAKS Q2 • ATS RESULTS GAMES 5-8  • 2020</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 2-5 • FAVS: 5-3 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">
@@ -352,26 +357,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SEAHAWKS Q1 TENDENCIES</h6>
+                <h6>SEAHAWKS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 aft score 35 > pts</h6>
+                <h6>1-8 off DD Win vs Foe off H</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 vs foes off Su Win</h6>
+                <h6>2-8 vs Ndiv off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs 500+ foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-10 Home off Su Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 off Su$ Loss</h6>
+                <h6>6-16 500+ Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -406,7 +411,7 @@
         <div class="tendecies-light-green-dark-blue-wrapper-table-between-border">
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-18</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -414,11 +419,11 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-9</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-14</h6>
+                <h6>10-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -433,7 +438,7 @@
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-light-green-dark-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

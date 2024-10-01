@@ -95,6 +95,7 @@
             <td></td>
             <td class="categories-border-right"></td>
         </tr>
+
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -206,8 +207,8 @@
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 4-5 • FAVS: 6-3 • DOGS: 2-5</h6>
         
     </div>
 
@@ -217,26 +218,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COWBOYS Q1 TENDENCIES</h6>
+                <h6>COWBOYS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs Division</h6>
+                <h6>13-5 off Su$ Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 vs foe off Loss w/ rev</h6>
+                <h6>7-2 vs Foe off Su$ Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>10-6 HF's</h6>
-                <h6>( 0-2 )</h6>
+                <h6>10-3 vs Ndiv off Away</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 vs foe off Dog role</h6>
+                <h6>1-5 off DD $ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

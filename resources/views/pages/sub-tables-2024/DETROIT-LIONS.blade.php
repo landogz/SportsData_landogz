@@ -217,14 +217,23 @@
             <tr>
                 <td class="first-column">SEATTLE M</td>
                 <td style="color: black !important;" class="categories-border-right">9/30</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-29</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>47</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -234,12 +243,7 @@
             </tr>
      
     
-        <tr>
-                <td class="first-column">SEATTLE M</td>
-                <td style="color: black !important;" class="categories-border-right">9/30</td>
-                <td colspan="2" style="color: black !important;">0-5 L5 / 0-3 L3H</td>
-                <td colspan="4" style="color: black !important;">5-1 Ou Game Four</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">10/6</td>
@@ -338,8 +342,8 @@
 <!--### sky-blue TABLE SOLID COLOR-->
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
-        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 5-3 • FAVS: 4-4 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 4-0 • DOGS: 4-8</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -348,26 +352,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LIONS Q1 TENDENCIES</h6>
+                <h6>LIONS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off NDiv vs 500+</h6>
-                <h6>( 1-0 )</h6>
+                <h6>14-4 vs Foe off Su Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs 500+ NDiv</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-9 500+ off Su Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Away vs NDiv</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-19 vs NFC Foes off Su Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 Favs vs -500 foes</h6>
+                <h6>20-8 Ou vs Foe w/ rev</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -383,11 +387,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-14</h6>
+                <h6>24-14</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-7</h6>
+                <h6>12-7</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -395,7 +399,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>18-10</h6>
+                <h6>19-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -421,7 +425,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-10</h6>
+                <h6>13-10</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

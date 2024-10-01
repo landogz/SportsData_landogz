@@ -350,8 +350,8 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-8 • AWAY: 6-3 • FAVS: 1-3 • DOGS: 7-8</h6>
+        <h6 class="fourteen-px">NY GIANTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 5-3 • FAVS: 0-1 • DOGS: 10-4</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -360,27 +360,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY GIANTS Q1 TENDENCIES</h6>
+                <h6>NY GIANTS Q2 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-12 Home Games</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-6 Favorites</h6>
+                <h6>vs 500- Foes 1-5 H | 6-1 A</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 w/ revenge</h6>
-                <h6>( 1-0 )</h6>
+                <h6>5-1 Dogs vs Foes off BB Ls</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-13 oU vs NDiv foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-8 vs Foes off BB Wins</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-10 oU Dogs vs AFC</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
