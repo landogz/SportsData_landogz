@@ -367,7 +367,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>8-17 vs Foe off Home Win</h6>
-                <h6>( 0-0)</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
