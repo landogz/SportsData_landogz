@@ -247,9 +247,9 @@
                 <td class="categories-border-right">10/5</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-20</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>41'</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #CD1446;color: white;">
