@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
+            'logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -71,7 +71,10 @@ class AuthLoginRegisterController extends Controller
     {
         return view('auth.login');
     }
-
+    public function logintest()
+    {
+        return view('contents.auth.login');
+    }
     /**
      * Authenticate the user.
      *

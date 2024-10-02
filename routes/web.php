@@ -75,6 +75,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
     // Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
+    Route::get('/logintest', 'logintest')->name('logintest');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
