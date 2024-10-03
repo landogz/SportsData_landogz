@@ -431,7 +431,7 @@ h4.interactive {
                     <br><br>
                     Thanks for choosing SportsData 2024 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
                     <br><br>
-                </p>
+                </p> 
             </div>
 
             <div class="table-contents-issue-bg">

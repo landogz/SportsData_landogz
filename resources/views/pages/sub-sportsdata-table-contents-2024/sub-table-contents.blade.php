@@ -420,7 +420,7 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the 2nd Quarter of the 2024 football season
+                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the 2nd Quarter of the 2024 football season 
                     </p>
                 </div>
                 <p>
