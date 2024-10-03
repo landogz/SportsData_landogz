@@ -1,7 +1,5 @@
 @include('contents.header')
 
-<meta name="csrf-token" content="{{ csrf_token() }}">
-<main class="main" id="top">
     <div class="container-fluid">
       <div class="row min-vh-100 flex-center g-0">
         <div class="col-lg-8 col-xxl-5 py-3 position-relative"><img class="bg-auth-circle-shape" src="{{ asset('falcon/assets/img/icons/spot-illustrations/bg-shape.png') }}" alt="" width="250"><img class="bg-auth-circle-shape-2" src="{{ asset('falcon/assets/img/icons/spot-illustrations/shape-1.png') }}" alt="" width="150">
@@ -70,6 +68,5 @@
         </div>
       </div>
     </div>
-  </main>
 
 @include('contents.footer')
