@@ -348,7 +348,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-7 • FAVS: 3-2 • DOGS: 3-8</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 0-0 • DOGS: 8-8</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

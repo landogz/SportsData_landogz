@@ -347,7 +347,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-5 • FAVS: 3-5 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-4 • FAVS: 6-7 • DOGS: 0-2</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">

@@ -351,7 +351,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-7 • AWAY: 7-3 • FAVS: 6-7 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 3-5 • FAVS: 6-4 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">

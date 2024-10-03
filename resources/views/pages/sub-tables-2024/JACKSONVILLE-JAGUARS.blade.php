@@ -341,7 +341,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-5 • FAVS: 2-4 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-5 • FAVS: 2-3 • DOGS: 5-6</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">

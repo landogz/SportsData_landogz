@@ -356,7 +356,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 5-3 • FAVS: 1-5 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 7-2 • FAVS: 2-7 • DOGS: 6-1</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
