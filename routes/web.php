@@ -78,6 +78,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
     Route::get('/logintest', 'logintest')->name('logintest');
     Route::post('/authenticate', 'authenticate')->name('authenticate');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard_v2', 'dashboard_v2')->name('dashboard_v2');
     Route::get('/sousettings', 'sousettings')->name('sousettings');
     Route::get('/mlbsettings', 'mlbsettings')->name('mlbsettings');
     Route::get('/nflsettings', 'nflsettings')->name('nflsettings');

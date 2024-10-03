@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
+            'dashboard_v2','logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -75,6 +75,20 @@ class AuthLoginRegisterController extends Controller
     {
         return view('contents.auth.login');
     }
+
+    public function dashboard_v2()
+    {
+        if(Auth::check())
+        {
+        return view('contents.pages.dashboard');
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
     /**
      * Authenticate the user.
      *
@@ -98,7 +112,6 @@ class AuthLoginRegisterController extends Controller
         return back()->withErrors([
             'email' => 'Your provided credentials do not match in our records.',
         ])->onlyInput('email');
-
     } 
     
     /**
