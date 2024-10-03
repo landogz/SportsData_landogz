@@ -240,7 +240,7 @@
                 <td class="categories-border-right"></td>
             </tr>
 
-        class="site-foe-baltimore">
+            <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                

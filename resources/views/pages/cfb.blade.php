@@ -32,6 +32,14 @@ a:hover{
 .nba-container07{
     background-color: #369434  !important;
 }
+@media (max-width: 767px) {
+   .team-name-custom-font-size{
+      font-size: 10px;
+   }
+   .image-left {
+        margin-right: 0px;
+    }
+}
 </style>
 
 @php
