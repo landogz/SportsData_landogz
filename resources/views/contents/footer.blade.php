@@ -16,6 +16,7 @@
 <script src="{{ asset('falcon/assets/vendors/bootstrap/bootstrap.min.js') }}"></script>
 <script src="{{ asset('falcon/assets/vendors/anchorjs/anchor.min.js') }}"></script>
 <script src="{{ asset('falcon/assets/vendors/is/is.min.js') }}"></script>
+<script src="{{ asset('falcon/assets/vendors/echarts/echarts.min.js') }}"></script>
 <script src="{{ asset('falcon/assets/vendors/fontawesome/all.min.js') }}"></script>
 <script src="{{ asset('falcon/assets/vendors/lodash/lodash.min.js') }}"></script>
 <script src="{{ asset('falcon/assets/vendors/polyfill.io/v3/polyfill.min58be.js?features=window.scroll') }}"></script>

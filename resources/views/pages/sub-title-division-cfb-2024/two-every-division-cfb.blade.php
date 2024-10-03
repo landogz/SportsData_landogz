@@ -94,7 +94,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>5-7/h6>
+                    <h6>5-7</h6>
                 </div>
             </div>
 
