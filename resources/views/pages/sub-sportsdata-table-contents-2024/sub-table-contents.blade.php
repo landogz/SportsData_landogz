@@ -420,13 +420,13 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the 2nd Quarter of the 2024 football season 
+                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the 2nd Quarter of the 2024 football season
                     </p>
                 </div>
                 <p>
                     Our unique approach emulates the Quarterly format of football game play by quarters. We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory. This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective highlights the First Quarter Team Tendencies in Games 1-4 dating back to 2020 season revealing individual Team profiles while isolating home and away characteristics previously unknown.
+                    This perspective highlights the Second Quarter Team Tendencies in Games 5-9 dating back to 2020 season revealing individual Team profiles while isolating home and away characteristics previously unknown.
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
