@@ -198,7 +198,7 @@ h4.interactive {
 	height: 50px !important;
 }
 .profit_text{
-	font-size:20px !important;
+	font-size:19px !important;
 }
 .col-md-2 {
         width: 30%;
@@ -344,14 +344,11 @@ h4.interactive {
             </div>
             <div class="col-md-7 my-3">
                 <div class="box-lightblue-col-top">
-                  <ul class="list-unstyled mb-4">
-                    <li><h4 class="interactive">2024 SPORTSDATA</h4></li>
-                    <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
-                  </ul>
                   <ul class="list-unstyled">
-                    <li><h4 class="interactive">NFL</h4></li>
-                    <li><h4 class="interactive">DIVISION</h4></li>
-                    <li><h4 class="interactive">DATA</h4></li>
+                    <li><h4 class="interactive  mb-4 mt-4">2024 SPORTSDATA</h4></li>
+                    <li><h4 class="interactive  mb-4">NFL TOUCHDOWN</h4></li>
+                    <li><h4 class="interactive  mb-4">DIVISION DATA</h4></li>
+                    <!-- <li><h4 class="interactive">NFL INTERACTIVE</h4></li> -->
                   </ul>
                 </div>
 
@@ -360,10 +357,10 @@ h4.interactive {
 
                 <div class="box-lightblue-col-bottom bottom">
                   <ul class="list-unstyled">
-                    <li><h4 class="interactive">QUARTERLY TENDENCIES</h4></li>
-                    <li><h4 class="interactive">SERIES HEAD TO HEAD</h4></li>
-                    <li><h4 class="interactive">TRENDING THIS WEEK</h4></li>
-                    <li><h4 class="interactive">8 DIVISION VIEWS</h4></li>
+                    <li><h4 class="interactive mb-4 mt-4">QUARTERLY TENDENCIES</h4></li>
+                    <li><h4 class="interactive mb-4">SERIES HEAD TO HEAD</h4></li>
+                    <li><h4 class="interactive mb-4">TRENDING THIS WEEK</h4></li>
+                    <li><h4 class="interactive mb-4">8 DIVISION VIEWS</h4></li>
                   </ul>
                 </div>
             </div>
@@ -386,7 +383,7 @@ h4.interactive {
 						</div>
 					</div>
 				</div>
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 15px;      ">
+				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
 							<h1> Wins </h1>

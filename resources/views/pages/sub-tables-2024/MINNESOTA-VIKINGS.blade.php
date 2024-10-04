@@ -331,13 +331,13 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
 
-            <tr style="background-color: #F6AF25;color: #fff;">
+            {{-- <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
+            </tr> --}}
             <!-- <tr>
                 <td class="first-column">@Detroit •</td>
                 <td>1/7</td>

@@ -16,6 +16,29 @@
     height: 24px; /* Adjust as needed */
     display: inline-block;
 }
+
+.footer .about-widget a.logo {
+    margin-bottom: 0px !important;
+}
+.footer {
+        padding: 40px 0 40px !important;
+    }
+@media only screen and (min-width: 320px) and (max-width: 479px) {
+    .logo_lan{        
+        display: flex;
+        /* flex-direction: column; */
+        justify-content: center;
+        align-items: center;
+    }
+    .logo_lan img,.logo img {
+        width: auto !important;
+        height: auto  !important;
+    }
+
+    .footer .useful-links {
+        margin-bottom: 20px !important;
+    }
+}
 </style>
 <div class="footer" id="contact">
     <div class="container">
@@ -104,9 +127,8 @@
                                 </li>
                     </ul>
                 </div>
-                
-                <a class="logo" href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg" target="_blank">
-                    <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 20px;border: 13px solid white;">
+                <a class="logo_lan" href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg" target="_blank">
+                    <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 0px;margin-bottom:20px;border: 13px solid white;">
                 </a>
                 <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
