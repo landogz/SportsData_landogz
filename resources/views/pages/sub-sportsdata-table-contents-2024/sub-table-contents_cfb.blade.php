@@ -198,7 +198,7 @@ h4.interactive {
 	height: 50px !important;
 }
 .profit_text{
-	font-size:20px !important;
+	font-size:19px !important;
 }
 .col-md-2 {
         width: 30%;
@@ -356,14 +356,16 @@ h4.interactive {
 
                 <div class="border-line"></div>
                 <div class="border-line"></div>
-
-                <div class="box-lightblue-col-bottom bottom">
-                  <ul class="list-unstyled">
-                    <li><h4 class="interactive">CHAMPIONSHIP REPORT</h4></li>
-                    <li><h4 class="interactive">4CORE TEAM TENDENCIES</h4></li>
-                    <li><h4 class="interactive">YTD SEASON SCHEDULES</h4></li>
-                    <li><h4 class="interactive">COLLEGE PLAYOFF SPOTLIGHT</h4></li>
-                  </ul>
+                
+                <div class="col-md-12 my-3">
+                    <div class="box-lightblue-col-top">
+                      <ul class="list-unstyled">                        
+                        <li><h4 class="interactive  mb-4 mt-4">CHAMPIONSHIP REPORT</h4></li>
+                        <li><h4 class="interactive mb-4">4CORE TEAM TENDENCIES</h4></li>
+                        <li><h4 class="interactive mb-4">YTD SEASON SCHEDULES</h4></li>
+                        <li><h4 class="interactive mb-4">COLLEGE PLAYOFF SPOTLIGHT</h4></li>
+                      </ul>
+                    </div>
                 </div>
             </div>
           </div>
@@ -384,7 +386,7 @@ h4.interactive {
 						</div>
 					</div>
 				</div>
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 15px;      ">
+				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
 					<div class="row_score" style="height: 139px;width: 30%;">
 						<div class="col col-heading">
 							<h1> Wins </h1>

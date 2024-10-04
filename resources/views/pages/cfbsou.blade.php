@@ -196,7 +196,8 @@ a:hover{
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-         <span class="team-name team-name-custom-font-size">{{ $data->team_name }}</span>
+         <span class="team-name team-name-custom-font-size desktop">{{ $data->team_name }}</span>
+         <span class="team-name team-name-custom-font-size mobile">{{ $data->team_name_mobile }}</span>
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->mrt }}
@@ -346,7 +347,8 @@ a:hover{
    <div class="nba-container18">
       <div class="nba-container19">
          <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-         <span class="team-name team-name-custom-font-size">{{ $data->team_name }}</span>
+         <span class="team-name team-name-custom-font-size desktop">{{ $data->team_name }}</span>
+         <span class="team-name team-name-custom-font-size mobile">{{ $data->team_name_mobile }}</span>
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->mrt }}

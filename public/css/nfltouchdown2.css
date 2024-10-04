@@ -2,6 +2,12 @@
 body{
     background-color: white !important;
 }
+.desktop{
+    display: block;
+ }
+  .mobile{
+    display: none;
+ }
 .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
 /* background-color: #000000; */
 background-color: #ff6000;
@@ -69,7 +75,7 @@ border-radius: 50%;
     text-align: center;
     color: #717171;
     font-weight: 700;
-    padding: 0.9rem;
+    /* padding: 0.9rem; */
 }
 
 .box-violet-top h4.sportsdata {
@@ -467,6 +473,12 @@ padding: 0px 5px !important;
 }
 
 @media only screen and (max-width: 767px) { 
+    .desktop{
+        display: none;
+     }
+      .mobile{
+        display: block;
+     }
     .sports-data-table-contents-wrapper { 
         display: unset !important;
     }
