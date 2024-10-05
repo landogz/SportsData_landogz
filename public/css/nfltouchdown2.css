@@ -477,7 +477,7 @@ padding: 0px 5px !important;
         display: none;
      }
       .mobile{
-        display: block;
+        display: none;
      }
     .sports-data-table-contents-wrapper { 
         display: unset !important;

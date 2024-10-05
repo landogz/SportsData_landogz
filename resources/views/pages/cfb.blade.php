@@ -49,7 +49,7 @@ a:hover{
       display: none;
    }
     .mobile{
-      display: block;
+      display: none;
    }
 }
 </style>
