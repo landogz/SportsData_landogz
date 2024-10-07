@@ -391,7 +391,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
         <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-2 • FAVS: 5-4 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 3-3 • FAVS: 4-5 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
