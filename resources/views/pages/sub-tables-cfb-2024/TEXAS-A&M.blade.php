@@ -245,13 +245,23 @@
             <tr>
                 <td class="first-column">MISSOURI •</td>
                 <td class="categories-border-right">10/5</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-10</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Miss State •</td>
+                <td class="categories-border-right">10/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>60</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+            </tr> 
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -260,12 +270,7 @@
             </tr>
          
     
-            <tr>
-                <td class="first-column">MISSOURI •</td>
-                <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-1 ATS Game Six</td>
-            </tr> <tr>
+          <tr>
                 <td class="first-column">@ Miss State •</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -329,11 +334,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-9</h6>
+                <h6 style="margin-top:0px;">12-9</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">9-8</h6>
+                <h6 style="margin-top:0px;">10-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -367,7 +372,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">9-11</h6>
+                <h6 style="margin-top:0px;">10-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -375,7 +380,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">12-11</h6>
+                <h6 style="margin-top:0px;">13-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -389,7 +394,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 3-2 • FAVS: 3-4 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-2 • FAVS: 4-4 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
@@ -417,8 +422,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-16 vs Foe off Home Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-16 vs Foe off Home Game</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -433,11 +438,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -471,7 +476,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>2-3</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

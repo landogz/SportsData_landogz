@@ -229,14 +229,24 @@ padding: 0px 5px !important;
             <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">10/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-22'</td>
-                <td class="categories-border-right"></td>
-                <td>55'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>35-40</td>
+                <td style="text-align: center;">-23</td>
+                <td class="categories-border-right">RFL</td>
+                <td>54</td>
+                <td class="categories-border-right"> OVR</td>
             </tr> 
         </tr> 
+        <tr>
+            <td class="first-column"> S CAROLINA •</td>
+            <td class="categories-border-right">10/12</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -246,12 +256,7 @@ padding: 0px 5px !important;
             </tr>
            
         
-            <tr>
-                <td class="first-column">@ Vanderbilt •</td>
-                <td class="categories-border-right">10/5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Five</td>
-            </tr> 
+       
             <tr>
                 <td class="first-column"> S CAROLINA •</td>
                 <td class="categories-border-right">10/12</td>
@@ -336,11 +341,11 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">11-12</h6>
+                <h6 style="margin-top:0px;">11-13</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6 style="margin-top:0px;">9-9</h6>
+                <h6 style="margin-top:0px;">9-10</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -355,7 +360,7 @@ padding: 0px 5px !important;
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">20-15</h6>
+                <h6 style="margin-top:0px;">20-16</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -367,7 +372,7 @@ padding: 0px 5px !important;
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">6-6</h6>
+                <h6 style="margin-top:0px;">6-7</h6>
             </div> 
         </div> 
    </div>
@@ -377,7 +382,7 @@ padding: 0px 5px !important;
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">ROLL TIDE Q2 • ATS RESULTS GAMES  4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 3-1 • FAVS: 7-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 3-2 • FAVS: 7-3 • DOGS: 1-0</h6>
         
     </div>
 
@@ -391,8 +396,8 @@ padding: 0px 5px !important;
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 Away Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-5 Away Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -401,8 +406,8 @@ padding: 0px 5px !important;
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>23-11 vs 500+ Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>23-12 vs 500+ Foe</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,11 +446,11 @@ padding: 0px 5px !important;
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>6-8</h6>
+                <h6>6-9</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -468,7 +473,7 @@ padding: 0px 5px !important;
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>3-6</h6>
+                <h6>3-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
