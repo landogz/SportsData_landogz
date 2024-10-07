@@ -90,11 +90,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
-                    <h6>12-11</h6>
+                    <h6>13-14</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>8-9</h6>
+                    <h6>9-10</h6>
                 </div>
             </div>
 
@@ -119,15 +119,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>22-6</h6>
+                            <h6>23-9</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>15-13</h6>
+                            <h6>16-16</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>12-16</h6>
+                            <h6>13-19</h6>
                         </div>
                         <div class="py-1">
                             <h3>Dirty Dozen 2nd Six</h3>  
@@ -155,11 +155,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>DD RF</h6>
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
-                    <h6>4-2</h6>
+                    <h6>4-4</h6>
                 </div>
             </div>
         </div>

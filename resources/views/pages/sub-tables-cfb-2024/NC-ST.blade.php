@@ -244,11 +244,21 @@
             <tr>
                 <td class="first-column">WAKE FOREST •</td>
                 <td class="categories-border-right">10/5</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>30-34</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFL</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">SYRACUSE •</td>
+                <td class="categories-border-right">10/12</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>54'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #E1393E;color:white;">
@@ -261,13 +271,7 @@
           
       
           
-             <tr>
-                <td class="first-column">WAKE FOREST •</td>
-                <td class="categories-border-right">10/5</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-1 L5H</td>
-                <td colspan="3" style="color: black !important;">2-10 oU Game Six</td>
-            </tr> <tr>
+            <tr>
                 <td class="first-column">SYRACUSE •</td>
                 <td class="categories-border-right">10/12</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -328,11 +332,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">11-11</h6>
+                <h6 style="margin-top:0px;">11-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">5-9</h6>
+                <h6 style="margin-top:0px;">5-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -340,7 +344,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">2-2</h6>
+                <h6 style="margin-top:0px;">2-3</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -366,7 +370,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">11-15</h6>
+                <h6 style="margin-top:0px;">11-16</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -378,7 +382,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-10</h6>
+                <h6 style="margin-top:0px;">9-11</h6>
             </div> 
         </div> 
    </div>
@@ -387,8 +391,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-nc-st">
-        <h6 class="fourteen-px">WOLFPACK Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 1-3 • FAVS: 2-5 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">WOLFPACK Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 1-3 • FAVS: 2-2 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-nc-st">
@@ -397,27 +401,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WOLFPACK Q2 TRENDS</h6>
+                <h6>WOLFPACK Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>HF vs F/ W 7-1 | 2-10 L </h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-7 Home off Su Dog Win</h6>
+                <h6>12-4 Dogs vs Foe off Away </h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 500+ vs -500 Foes</h6>
+                <h6>12-4 w/ Rest</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 Ou vs Nconf</h6>
-                <h6>( 0-1 )</h6>
+                <h6>vs New Foe 1-4 H | 1-8 oU A</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>BB:  14-5 Dogs | 4-11 Favs</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -432,11 +436,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-3</h6>
+                <h6>8-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-3</h6>
+                <h6>2-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -444,7 +448,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>2-1</h6>
+                <h6>2-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
