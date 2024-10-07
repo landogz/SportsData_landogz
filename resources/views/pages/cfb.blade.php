@@ -44,6 +44,10 @@ a:hover{
    }
    .image-left {
         margin-right: 0px;
+        margin-top: 5px;
+    }
+   .image-right {
+        margin-top: 5px;
     }
     .desktop{
       display: none;
