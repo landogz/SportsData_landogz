@@ -232,11 +232,21 @@
             <tr>
                 <td class="first-column">BALTIMORE •</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
+                <td class="categories-border-right" style="text-align: center !important;">L  OT</td>
+                <td>38-41</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>48'</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ NY Giants</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -248,12 +258,7 @@
             </tr>
       
      
-        <tr>
-                <td class="first-column">BALTIMORE •</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;">0-3 L3/1-4-1 L6H</td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Five</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ NY Giants</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
