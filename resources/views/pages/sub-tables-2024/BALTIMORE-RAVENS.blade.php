@@ -232,14 +232,25 @@
             <tr>
                 <td class="first-column">@ Cincinnati •</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>41-38</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFT</td>
+                <td>48'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+  
+      
+            <tr>
+                <td class="first-column">WASHINGTON</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
-
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -249,12 +260,7 @@
    
        
       
-        <tr>
-                <td class="first-column">@ Cincinnati •</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;">3-0 L3 / 4-1-1 L6A</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Five</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
