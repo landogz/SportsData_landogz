@@ -228,14 +228,23 @@
                 <tr>
                     <td class="first-column">@ Washington</td>
                     <td style="color: black !important;" class="categories-border-right">10/6</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>13-34</td>
+                    <td style="text-align: center;">&nbsp;3</td>
+                    <td class="categories-border-right">RDL</td>
+                    <td>43'</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Philadelphia</td>
+                    <td style="color: black !important;" class="categories-border-right">10/13</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;3</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>44'</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
-
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -245,12 +254,7 @@
             </tr>
        
     
-        <tr>
-                <td class="first-column">@ Washington</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Philadelphia</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
@@ -343,7 +347,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-5 • FAVS: 2-6 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-6 • FAVS: 2-6 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -366,13 +370,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 Dogs vs 500+ Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 Dogs vs 500+ Ndiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 Away ( 0-6 if 500+ )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-13 Away ( 0-6 if 500+ )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -406,7 +410,7 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-22</h6>
+                <h6>15-23</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -414,7 +418,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-14</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -437,7 +441,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-11</h6>
+                <h6>2-12</h6>
             </div>
         </div>
     </div>

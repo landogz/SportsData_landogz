@@ -230,13 +230,23 @@
             <tr>
                 <td class="first-column">BUFFALO</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
-                <td class="categories-border-right"></td>
-                <td>47'</td>
-                <td class="categories-border-right"></td>
-            </tr>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-20</td>
+                <td style="text-align: center;">-1'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>48</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>  
+        <tr>
+            <td class="first-column">@ New England</td>
+            <td style="color: black !important;" class="categories-border-right">10/13</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -245,12 +255,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">BUFFALO</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game Five</td>
-            </tr>
         <tr>
                 <td class="first-column">@ New England</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
@@ -343,7 +347,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 2-6 • FAVS: 1-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 2-6 • FAVS: 2-3 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -387,11 +391,11 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-20</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>3-7</h6>
+                <h6>4-7</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -399,7 +403,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-13</h6>
+                <h6>14-13</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
@@ -410,7 +414,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-6</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -488,7 +492,7 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-10</h6>
+                    <h6>12-10</h6>
                 </div>
             </div>
         </div>

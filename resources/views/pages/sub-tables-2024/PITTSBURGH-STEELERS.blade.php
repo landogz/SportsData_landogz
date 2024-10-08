@@ -234,11 +234,21 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td style="color: black !important;" class="categories-border-right">10/6</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Las Vegas</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         </tr>
@@ -251,12 +261,7 @@
             </tr>
     
      
-        <tr>
-                <td class="first-column">DALLAS</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Five</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">@ Las Vegas</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
@@ -349,7 +354,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-3 • FAVS: 2-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-3 • FAVS: 2-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -362,18 +367,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> Home Favs 14-7 | 6-2 Dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6> Home Favs 14-8 | 6-2 Dogs</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>29-11 vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>29-12 vs 500+ Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> vs Ndiv 27-19 $ | 14-30 oU</h6>
-                <h6>( 0-0 )</h6>
+                <h6> vs Ndiv 27-20 $ | 14-31 oU</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,11 +398,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-16</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-13</h6>
+                <h6>10-14</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -431,7 +436,7 @@
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
