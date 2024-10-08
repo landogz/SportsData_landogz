@@ -288,7 +288,7 @@ class StoreOddsDetails extends Command
 
                                                             // Upsert in batches of 1000
                                                             if (count($odds_details) == 1000) {
-                                                                Odds::upsert($odds_details, ['rot','rot','event_id'], array_keys($data));
+                                                                Odds::upsert($odds_details, ['team_id','team_id','event_id'], array_keys($data));
                                                                 $odds_details = array();
                                                             }
                                                         }
@@ -308,7 +308,7 @@ class StoreOddsDetails extends Command
 
     // Insert any remaining data
     if (count($odds_details) > 0) {
-        Odds::upsert($odds_details, ['rot', 'rot','event_id'], array_keys($data));
+        Odds::upsert($odds_details, ['team_id', 'rot','event_id'], array_keys($data));
     }
 }
 
