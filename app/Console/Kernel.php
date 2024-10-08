@@ -25,9 +25,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        // $schedule->command('oddsscores:store')->everyFiveMinutes()->runInBackground();
-        // $schedule->command('clear:old_records')->daily()->runInBackground();
-        //   $schedule->command('cache:clear')->hourly()->runInBackground();
+        $schedule->command('oddsscores:store')->everyFiveMinutes()->runInBackground();
+        $schedule->command('clear:old_records')->daily()->runInBackground();
+        $schedule->command('cache:clear')->hourly()->runInBackground();
 
         //test
     }
