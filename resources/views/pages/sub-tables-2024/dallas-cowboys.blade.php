@@ -88,14 +88,23 @@
         <tr>
             <td class="first-column">@ Pittsburgh</td>
             <td style="color: black !important;" class="categories-border-right">10/6</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>20-17</td>
+            <td style="text-align: center;">&nbsp;2'</td>
+            <td class="categories-border-right">ADW</td>
+            <td>43'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">DETROIT</td>
+            <td style="color: black !important;" class="categories-border-right">10/13</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;2'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
-
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -104,12 +113,7 @@
             </tr>
        
 
-        <tr>
-                <td class="first-column">@ Pittsburgh</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Five</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">DETROIT</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
@@ -208,7 +212,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 4-5 • FAVS: 6-3 • DOGS: 2-5</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-5 • FAVS: 6-3 • DOGS: 3-5</h6>
         
     </div>
 
@@ -227,13 +231,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs Foe off Su$ Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-2 vs Foe off Su$ Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 vs Ndiv off Away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-3 vs Ndiv off Away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -272,7 +276,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-17</h6>
+                <h6>21-17</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -280,7 +284,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-10</h6>
+                <h6>8-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -303,7 +307,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>8-5</h6>
+                <h6>9-5</h6>
             </div>
         </div>
     </div>
@@ -354,7 +358,7 @@
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-9</h6>
+                    <h6>15-9</h6>
                 </div>
             </div>
         </div>

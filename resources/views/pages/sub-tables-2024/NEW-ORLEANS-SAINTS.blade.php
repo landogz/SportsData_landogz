@@ -229,11 +229,21 @@
             <tr>
                 <td class="first-column">@ Kansas City M</td>
                 <td style="color: black !important;" class="categories-border-right">10/7</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-23</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">RDL</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TAMPA BAY •</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #827136;color:white;">
@@ -244,13 +254,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
      
-       
-        <tr>
-                <td class="first-column">@ Kansas City M</td>
-                <td style="color: black !important;" class="categories-border-right">10/7</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-1 ATS Game Five</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
@@ -344,7 +348,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-4 • FAVS: 3-7 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-5 • FAVS: 3-7 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -357,23 +361,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-0 w/ Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-1 w/ Revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-2 vs Foe off Su Win</h6>
-                <h6>(  0-0 )</h6>
+                <h6>17-3 vs Foe off Su Win</h6>
+                <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-4 Dogs</h6>
-                <h6>(  0-0 )</h6>
+                <h6>15-5 Dogs</h6>
+                <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>20-5 vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>20-6 vs 500+ Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -407,7 +411,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-17</h6>
+                <h6>19-18</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -415,7 +419,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-6</h6>
+                <h6>11-7</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -434,7 +438,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -481,7 +485,7 @@
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-13</h6>
+                    <h6>11-14</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -489,7 +493,7 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-10</h6>
+                    <h6>11-11</h6>
                 </div>
             </div>
         </div>
