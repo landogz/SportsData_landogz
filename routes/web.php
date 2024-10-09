@@ -146,6 +146,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 	Route::get('/fetchsettings_sou_nfl', [AdminController::class, 'fetchsettings_sou_nfl'])->name('fetchsettings_sou_nfl');
 	Route::get('/fetchSettings_sou_yday_nfl', [AdminController::class, 'fetchSettings_sou_yday_nfl'])->name('fetchSettings_sou_yday_nfl');
+	Route::delete('/setghost_nfl_ou', [AdminController::class, 'setghost_nfl_ou'])->name('setghost_nfl_ou');
 
 
 // CFB SETTINGS
@@ -160,7 +161,6 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchAll_misc_yday_cfb', [AdminController::class, 'fetchAll_misc_yday_cfb'])->name('fetchAll_misc_yday_cfb');
 	Route::get('/fetchAll_misc_cfb_ou', [AdminController::class, 'fetchAll_misc_cfb_ou'])->name('fetchAll_misc_cfb_ou');
 	Route::get('/fetchAll_misc_cfb_ou_yday', [AdminController::class, 'fetchAll_misc_cfb_ou_yday'])->name('fetchAll_misc_cfb_ou_yday');
-	Route::delete('/setghost_nfl_ou', [AdminController::class, 'setghost_nfl_ou'])->name('setghost_nfl_ou');
 
 
 	Route::get('/fetchSettings_cfb', [AdminController::class, 'fetchSettings_cfb'])->name('fetchSettings_cfb');
