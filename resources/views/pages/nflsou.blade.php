@@ -439,7 +439,7 @@ a:hover{
          <h1 class="nba-text025">Type</h1>
       </div>
       <div class="nba-container13">
-         <h1 class="nba-text025">The Unders</h1>
+         <h1 class="nba-text025">Misc</h1>
       </div>
       <div class="nba-container14">
          <h1 class="nba-text025">Line</h1>

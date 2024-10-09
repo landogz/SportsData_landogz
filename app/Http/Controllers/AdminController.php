@@ -1533,7 +1533,7 @@ public function fetchAll_misc_yday_nfl() {
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->team_fullname . '</td>
-                <td>' . $rs->category . '</td>
+                <td>' . 	'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
@@ -1628,7 +1628,7 @@ public function fetchAll_misc_nfl_ou() {
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->team_fullname . '</td>
-                <td>' . $rs->category . '</td>
+                <td>' . 	'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
@@ -1724,7 +1724,7 @@ public function fetchAll_misc_nfl_ou_yday() {
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->team_fullname . '</td>
-                <td>' . $rs->category . '</td>
+                <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
@@ -2280,7 +2280,7 @@ public function fetchAll_misc_cfb_ou() {
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->team_fullname . '</td>
-                <td>' . $rs->category . '</td>
+                <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
@@ -2374,7 +2374,7 @@ public function fetchAll_misc_cfb_ou_yday() {
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
                 <td>' . $rs->team_fullname . '</td>
-                <td>' . $rs->category . '</td>
+                <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
                 <td>' . $rs->one_loss . '</td>
                 <td>' . $rs->two_loss . '</td>
