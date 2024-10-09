@@ -93,6 +93,29 @@
                                         </div>
                                       </div>
 
+                                      <div class="card">
+                                        <div class="card-body">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title">Misc</h5>
+                                          <div>
+                                                  <button type="button" class="btn btn-primary rounded-pill set_ghost">
+                                                      <i class="bi-bookmark-plus-fill me-2"></i>Set All to Ghost
+                                                  </button>
+                                              </div>
+                                          </div>
+                                          
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_misc_ou">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
                           </div>
                         </div>
                     </section>
@@ -138,6 +161,30 @@
                                           <h5 class="card-title">The Unders</h5>
                                           <!-- Table with stripped rows -->
                                           <div class="card-body" id="show_all_employees_unders_yday">
+                                            <div style="text-align:center;">
+                                              <div class="spinner-grow" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <!-- End Table with stripped rows -->
+                                        </div>
+                                      </div>
+
+                                     
+                                      <div class="card">
+                                        <div class="card-body">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                        <h5 class="card-title">Misc</h5>
+                                          <div>
+                                                  <button type="button" class="btn btn-primary rounded-pill set_ghost">
+                                                      <i class="bi-bookmark-plus-fill me-2"></i>Set All to Ghost
+                                                  </button>
+                                              </div>
+                                          </div>
+                                          
+                                          <!-- Table with stripped rows -->
+                                          <div class="card-body" id="show_all_employees_misc_ou_yday">
                                             <div style="text-align:center;">
                                               <div class="spinner-grow" role="status">
                                                 <span class="visually-hidden">Loading...</span>
@@ -200,6 +247,7 @@
               <select name="category" class="form-control" required>
                     <option value="The Overs">The Overs</option>
                     <option value="The Unders">The Unders</option>
+                    <option value="Misc_ou">Misc</option>
             </select>
             </div>
 
@@ -368,6 +416,7 @@
               <select name="category_update" id="category_update" class="form-control" required>
                     <option value="The Overs">The Overs</option>
                     <option value="The Unders">The Unders</option>
+                    <option value="Misc_ou">Misc</option>
             </select>
             </div>
 
@@ -468,7 +517,8 @@
                 'Team Added Successfully!',
                 'success'
               )
-              fetchAllEmployees();
+      fetchSettings();
+      fetchAllEmployees();
             }
             $("#add_employee_btn").text('Add NFL2Mins');
             $("#add_employee_form")[0].reset();
@@ -530,7 +580,8 @@
                 'Team Updated Successfully!',
                 'success'
               )
-              fetchAllEmployees();
+      fetchSettings();
+      fetchAllEmployees();
             }
             $("#edit_employee_btn").text('Update NFL2Mins');
             $("#edit_employee_form")[0].reset();
@@ -564,6 +615,7 @@
                 'success'
               )
       fetchSettings();
+      fetchAllEmployees();
             }
             $("#edit_header_btn").text('Update Header Settings');
             $("#edit_header_form")[0].reset();
@@ -604,7 +656,8 @@
                   'Your file has been deleted.',
                   'success'
                 )
-                fetchAllEmployees();
+      fetchSettings();
+      fetchAllEmployees();
               }
             });
           }
@@ -665,6 +718,9 @@
         });
       }
 
+
+      
+
       function fetchSettings() {
         $.ajax({
           url: '{{ route('fetchsettings_sou_cfb') }}',
@@ -685,6 +741,30 @@
             $("#show_settings_yday").html(response);
              $("#settings_yday").DataTable();
 
+          }
+        });
+        
+        $.ajax({
+          url: '{{ route('fetchAll_misc_cfb_ou') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_misc_ou").html(response);
+            $("#list_fetchAll_misc_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_misc_cfb_ou_yday') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_employees_misc_ou_yday").html(response);
+            $("#list_fetchAll_misc_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
           }
         });
       }
@@ -714,6 +794,63 @@
           }
         });
       });
+
+
+      
+$(document).on('click', '.set_ghost', function(e) {
+    e.preventDefault();
+    let id = $(this).attr('id');
+    let csrf = '{{ csrf_token() }}';
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Move it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Processing...',
+                html: 'Please wait while we update the data.',
+                allowOutsideClick: false,
+                onBeforeOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            $.ajax({
+                url: '{{ route('setghost_cfb_ou') }}',
+                method: 'delete',
+                data: {
+                    id: id,
+                    _token: csrf
+                },
+                success: function(response) {
+                    console.log(response);
+                    Swal.fire(
+                        'Success',
+                        'All Misc record set to Ghost Status ',
+                        'success'
+                    )
+                    // fetch all  ajax request
+                    fetchAllEmployees();
+                    fetchSettings();
+                },
+                error: function(xhr, textStatus, errorThrown) {
+                    // Handle error
+                    console.error(xhr.responseText);
+                    Swal.fire(
+                        'Error!',
+                        'An error occurred while processing your request.',
+                        'error'
+                    )
+                }
+            });
+        }
+    });
+});
 
 
 function show_load(){  
