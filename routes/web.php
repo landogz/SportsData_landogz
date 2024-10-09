@@ -119,6 +119,9 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchAll_ugly_yday_nfl', [AdminController::class, 'fetchAll_ugly_yday_nfl'])->name('fetchAll_ugly_yday_nfl');
 	Route::get('/fetchAll_misc_yday_nfl', [AdminController::class, 'fetchAll_misc_yday_nfl'])->name('fetchAll_misc_yday_nfl');
 
+	Route::get('/fetchAll_misc_nfl_ou', [AdminController::class, 'fetchAll_misc_nfl_ou'])->name('fetchAll_misc_nfl_ou');
+	Route::get('/fetchAll_misc_nfl_ou_yday', [AdminController::class, 'fetchAll_misc_nfl_ou_yday'])->name('fetchAll_misc_nfl_ou_yday');
+
 
 	Route::get('/fetchsettings_nfl', [AdminController::class, 'fetchSettings_nfl'])->name('fetchSettings_nfl');
 	Route::get('/fetchSettings_yday_nfl', [AdminController::class, 'fetchSettings_yday_nfl'])->name('fetchSettings_yday_nfl');
@@ -155,6 +158,9 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchAll_bad_yday_cfb', [AdminController::class, 'fetchAll_bad_yday_cfb'])->name('fetchAll_bad_yday_cfb');
 	Route::get('/fetchAll_ugly_yday_cfb', [AdminController::class, 'fetchAll_ugly_yday_cfb'])->name('fetchAll_ugly_yday_cfb');
 	Route::get('/fetchAll_misc_yday_cfb', [AdminController::class, 'fetchAll_misc_yday_cfb'])->name('fetchAll_misc_yday_cfb');
+	Route::get('/fetchAll_misc_cfb_ou', [AdminController::class, 'fetchAll_misc_cfb_ou'])->name('fetchAll_misc_cfb_ou');
+	Route::get('/fetchAll_misc_cfb_ou_yday', [AdminController::class, 'fetchAll_misc_cfb_ou_yday'])->name('fetchAll_misc_cfb_ou_yday');
+	Route::delete('/setghost_nfl_ou', [AdminController::class, 'setghost_nfl_ou'])->name('setghost_nfl_ou');
 
 
 	Route::get('/fetchSettings_cfb', [AdminController::class, 'fetchSettings_cfb'])->name('fetchSettings_cfb');
@@ -169,6 +175,7 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::post('/updateSettings_cfb', [AdminController::class, 'updateSettings_cfb'])->name('updateSettings_cfb');
 	Route::delete('/setYesterday_cfb', [AdminController::class, 'setYesterday_cfb'])->name('setYesterday_cfb');
 	Route::delete('/setghost_cfb', [AdminController::class, 'setghost_cfb'])->name('setghost_cfb');
+	Route::delete('/setghost_cfb_ou', [AdminController::class, 'setghost_cfb_ou'])->name('setghost_cfb_ou');
 
 
 	Route::get('/fetchAll_overs_cfb', [AdminController::class, 'fetchAll_overs_cfb'])->name('fetchAll_overs_cfb');
