@@ -229,9 +229,9 @@
                 <td class="categories-border-right">10/6</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr>
@@ -239,9 +239,9 @@
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">-3'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>52</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
