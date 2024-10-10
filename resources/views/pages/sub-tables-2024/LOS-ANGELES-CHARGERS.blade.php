@@ -236,6 +236,16 @@
                 <td>36</td> 
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@ Denver •</td>
+                <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td> 
+                <td></td> 
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -245,11 +255,7 @@
             </tr>
        
     
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">10/6</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Denver •</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
