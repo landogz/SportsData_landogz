@@ -237,6 +237,17 @@
                 <td>43</td>
                 <td class="categories-border-right"></td>
                 
+                <tr>
+                    <td class="first-column">CLEVELAND</td>
+                    <td style="color: black !important;" class="categories-border-right">10/13</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;"></td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
+
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -246,12 +257,7 @@
             </tr>
    
      
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td style="color: black !important;" class="categories-border-right">10/6</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-6 oU Game Five</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
