@@ -240,7 +240,7 @@
                     <td style="color: black !important;" class="categories-border-right">10/13</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;9'</td>
+                    <td style="text-align: center;">-9'</td>
                     <td class="categories-border-right"></td>
                     <td>43</td>
                     <td class="categories-border-right"></td>
