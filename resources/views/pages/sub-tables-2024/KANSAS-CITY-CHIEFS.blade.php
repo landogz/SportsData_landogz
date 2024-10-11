@@ -254,7 +254,7 @@
             <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
             <td></td>
-            <td class="categories-border-right"></td>>
+            <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -263,10 +263,6 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-     
-        
-      
-     
     
         <tr>
                 <td class="first-column">@ San Francisco</td>
