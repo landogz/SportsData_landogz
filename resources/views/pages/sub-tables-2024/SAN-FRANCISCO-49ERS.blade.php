@@ -236,12 +236,12 @@
         <tr>
             <td class="first-column">@ Seattle • T</td>
             <td style="color: black !important;" class="categories-border-right">10/10</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>36-24</td>
             <td style="text-align: center;">-3'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RFW</td>
             <td>49'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -345,7 +345,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-5 • FAVS: 3-7 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-5 • FAVS: 4-7 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -358,13 +358,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-13 Home | 4-13 Favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-13 Home | 5-13 Favs</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-18 off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-18 off Su Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -373,8 +373,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs Division Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 vs Division Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -408,11 +408,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -420,7 +420,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-13</h6>
+                <h6>17-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -435,7 +435,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-9</h6>
+                <h6>13-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -467,7 +467,7 @@
             <div class="border-dark-red-light-brown-solid-header-between-white">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>3-3</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -490,7 +490,7 @@
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-8</h6>
+                    <h6>18-8</h6>
                 </div>
             </div>
         </div>

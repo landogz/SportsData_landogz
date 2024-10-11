@@ -225,7 +225,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>35-10</td>
                 <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right">HFL</td>
+                <td class="categories-border-right">HFW</td>
                 <td>47'</td>
                 <td class="categories-border-right">Und</td>
         <tr>
