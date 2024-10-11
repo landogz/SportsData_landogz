@@ -243,6 +243,16 @@
             <td>49'</td>
             <td class="categories-border-right">OVR</td>
         </tr>
+        <tr>
+            <td class="first-column">KANSAS CITY</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -254,12 +264,6 @@
   
       
       
-        <tr>
-                <td class="first-column">@ Seattle • T</td>
-                <td style="color: black !important;" class="categories-border-right">10/10</td>
-                <td colspan="3" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Six</td>
-            </tr>
         <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
