@@ -814,6 +814,7 @@ public function fetchAll_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -861,6 +862,7 @@ public function fetchAll_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -909,6 +911,7 @@ public function fetchAll_bad_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -956,6 +959,7 @@ public function fetchAll_bad_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1004,6 +1008,7 @@ public function fetchAll_ugly_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1051,6 +1056,7 @@ public function fetchAll_ugly_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1100,6 +1106,7 @@ public function fetchAll_misc_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1147,6 +1154,7 @@ public function fetchAll_misc_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1197,6 +1205,7 @@ public function fetchAll_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1244,6 +1253,7 @@ public function fetchAll_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1292,6 +1302,7 @@ public function fetchAll_bad_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1339,6 +1350,7 @@ public function fetchAll_bad_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1387,6 +1399,7 @@ public function fetchAll_ugly_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1435,6 +1448,7 @@ public function fetchAll_ugly_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1484,6 +1498,7 @@ public function fetchAll_misc_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1532,6 +1547,7 @@ public function fetchAll_misc_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . 	'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1579,6 +1595,7 @@ public function fetchAll_misc_nfl_ou() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1627,6 +1644,7 @@ public function fetchAll_misc_nfl_ou() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . 	'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1675,6 +1693,7 @@ public function fetchAll_misc_nfl_ou_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1723,6 +1742,7 @@ public function fetchAll_misc_nfl_ou_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1856,6 +1876,7 @@ public function fetchAll_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1901,6 +1922,7 @@ public function fetchAll_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -1949,6 +1971,7 @@ public function fetchAll_bad_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -1994,6 +2017,7 @@ public function fetchAll_bad_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2042,6 +2066,7 @@ public function fetchAll_ugly_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2087,6 +2112,7 @@ public function fetchAll_ugly_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2138,6 +2164,7 @@ public function fetchAll_misc_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2183,6 +2210,7 @@ public function fetchAll_misc_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2234,6 +2262,7 @@ public function fetchAll_misc_cfb_ou() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2279,6 +2308,7 @@ public function fetchAll_misc_cfb_ou() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2328,6 +2358,7 @@ public function fetchAll_misc_cfb_ou_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2373,6 +2404,7 @@ public function fetchAll_misc_cfb_ou_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . 'Misc' . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2423,6 +2455,7 @@ public function fetchAll_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2470,6 +2503,7 @@ public function fetchAll_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2518,6 +2552,7 @@ public function fetchAll_bad_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2565,6 +2600,7 @@ public function fetchAll_bad_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2613,6 +2649,7 @@ public function fetchAll_ugly_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2661,6 +2698,7 @@ public function fetchAll_ugly_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2710,6 +2748,7 @@ public function fetchAll_misc_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -2758,6 +2797,7 @@ public function fetchAll_misc_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -2884,6 +2924,7 @@ public function store_cfb(Request $request) {
         'line' => $request->line,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
         'ytd' => $request->ytd,
     ]);
 
@@ -2922,6 +2963,7 @@ public function update_cfb(Request $request) {
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,
+        'Game_Number' => $request->game_update,
         'status' => $request->team_status,
     ];
  
@@ -3108,6 +3150,7 @@ public function fetchAll_overs_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3153,6 +3196,7 @@ public function fetchAll_overs_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3202,6 +3246,7 @@ public function fetchAll_unders_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3250,6 +3295,7 @@ public function fetchAll_unders_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3299,6 +3345,7 @@ public function fetchAll_overs_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3347,6 +3394,7 @@ public function fetchAll_overs_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3395,6 +3443,7 @@ public function fetchAll_unders_yday_cfb() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3442,6 +3491,7 @@ public function fetchAll_unders_yday_cfb() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3563,6 +3613,7 @@ public function store_nfl(Request $request) {
         'line' => $request->line,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
         'ytd' => $request->ytd,
     ]);
 
@@ -3595,6 +3646,7 @@ public function update_nfl(Request $request) {
         'line' => $request->line_update,
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
+        'Game_Number' => $request->game_update,
         'ytd' => $request->ytd_update,
         'status' => $request->team_status,
     ];
@@ -3830,6 +3882,7 @@ public function fetchAll_overs_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3877,6 +3930,7 @@ public function fetchAll_overs_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4021,6 +4075,7 @@ public function fetchAll_overs_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4069,6 +4124,7 @@ public function fetchAll_overs_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4214,6 +4270,7 @@ public function fetchAll_unders_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4263,6 +4320,7 @@ public function fetchAll_unders_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4407,6 +4465,7 @@ public function fetchAll_unders_yday_nfl() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4454,6 +4513,7 @@ public function fetchAll_unders_yday_nfl() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>

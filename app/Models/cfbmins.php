@@ -21,7 +21,8 @@ class cfbmins extends Model
         'avg_line',
         'avg_ldiff',
         'ytd',
-        'status'
+        'status',
+        'Game_Number'
 
     ];
 }
