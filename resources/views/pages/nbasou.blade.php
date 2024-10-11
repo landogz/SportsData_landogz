@@ -245,6 +245,9 @@ a:hover{
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+      @endif
       </div>
    </div>
         @endif
@@ -396,6 +399,9 @@ a:hover{
       </div>
       <div class="nba-container19 dupimage">
       <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+      @endif
       </div>
    </div>
         @endif
