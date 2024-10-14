@@ -411,7 +411,7 @@
 <!--### RED YELLOW TABLE SOLID COLOR-->
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
-        <h6 class="fourteen-px">WOLVERINES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
+        <h6 class="fourteen-px">WOLVERINES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 6-3 • DOGS: 0-0</h6>
     </div>
 
@@ -421,7 +421,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WOLVERINES Q2 TRENDS</h6>
+                <h6>WOLVERINES Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

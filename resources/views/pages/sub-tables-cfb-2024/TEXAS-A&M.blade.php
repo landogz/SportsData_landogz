@@ -393,7 +393,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
-        <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
+        <h6 class="fourteen-px">AGGIES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-2 • FAVS: 3-3 • DOGS: 0-1</h6>
     </div>
 
@@ -403,7 +403,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>AGGIES Q2 TRENDS</h6>
+                <h6>AGGIES Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

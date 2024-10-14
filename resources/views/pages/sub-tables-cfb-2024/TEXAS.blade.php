@@ -247,7 +247,7 @@
                 <td class="categories-border-right">10/12</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>34-3</td>
-                <td style="text-align: center;">-14</td>
+                <td style="text-align: center;">-16'</td>
                 <td class="categories-border-right">NFW</td>
                 <td>49'</td>
                 <td class="categories-border-right">Und</td>
