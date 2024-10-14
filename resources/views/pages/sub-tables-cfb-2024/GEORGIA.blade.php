@@ -248,7 +248,7 @@
                 <td>41-31</td>
                 <td style="text-align: center;">-34</td>
                 <td class="categories-border-right">HFL</td>
-                <td>54'5</td>
+                <td>54'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
