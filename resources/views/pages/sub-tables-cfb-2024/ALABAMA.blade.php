@@ -255,7 +255,7 @@ padding: 0px 5px !important;
             <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
             <td></td>
-            <td class="categories-border-right">OVR</td>
+            <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
