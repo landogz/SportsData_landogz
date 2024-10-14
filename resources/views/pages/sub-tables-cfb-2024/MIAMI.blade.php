@@ -393,7 +393,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-5 • AWAY: 3-3 • FAVS: 2-7 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-2 • FAVS: 0-5 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -406,22 +406,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-11 aft ACC vs Foe off Dog</h6>
+                <h6>4-0 Both off Su Away Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 off Su Win vs Foe off A</h6>
+                <h6>6-1 off W vs Foe off RF role</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 HF's vs Foe off $ATS W</h6>
+                <h6>4-13 RF's vs ACC Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-20 off $ATS Win ( 4-14 H )</h6>
+                <h6>6-15 oU w Rev ( 2-8 A )</h6>
                 <h6>(1-1 )</h6>
             </div>
         </div>

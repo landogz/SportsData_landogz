@@ -397,8 +397,8 @@
 <!--### RED BLUE TABLE SOLID COLOR-->
 <div class="red-solid-table">
     <div class="border-red-solid-header">
-        <h6 class="fourteen-px">SEMINOLES Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-1 • FAVS: 4-4 • DOGS: 3-1
+        <h6 class="fourteen-px">SEMINOLES Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 5-1 • DOGS: 0-3
              </h6>
     </div>
 
@@ -408,27 +408,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SEMINOLES Q2 TRENDS</h6>
+                <h6>SEMINOLES Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 off DD $ATS Loss</h6>
-                <h6>( 2-0 )</h6>
+                <h6>1-5 -500 Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-4 RD's ( 7-15 RF's )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-9 vs Foes off Su Fav Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-24 vs 500+ Foes</h6>
-                <h6>( 2-1 )</h6>
+                <h6>3-13 Away vs Foes off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 vs Foe off Su HD Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-1 Ou w Rest</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

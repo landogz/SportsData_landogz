@@ -396,7 +396,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
         <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-2 • FAVS: 2-2 • DOGS: 5-2</h6>
+        <h6 class="fourteen-px">HOME: 4-0 • AWAY: 3-2 • FAVS: 3-0 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
@@ -409,22 +409,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Away both off Su Win</h6>
+                <h6>21-9 vs Foes w Revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-6 vs Foe off Away w/ rev</h6>
+                <h6>10-4 off Su Loss vs 500+</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 vs Foe off Su$ Win</h6>
+                <h6>2-7 RD's > 7 pts</h6>
                 <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-6 Ou off DD $ATS Win</h6>
+                <h6>5-1 Ou w Rest</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>
