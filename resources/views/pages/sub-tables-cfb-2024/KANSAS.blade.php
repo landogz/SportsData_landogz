@@ -393,7 +393,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-kansas-j">
         <h6 class="fourteen-px">JAYHAWKS Q2 • ATS RESULTS GAMES 4-6 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 0-5 • FAVS: 2-1• DOGS: 3-6</h6>
+        <h6 class="fourteen-px">HOME: 3-1• AWAY: 2-3 • FAVS: 1-1 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-kansas-j">
@@ -406,22 +406,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off DD Su Win</h6>
+                <h6>7-2 Home vs 500- Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 aft Score 35 > Pts</h6>
+                <h6>0-5 vs Foes w Rest</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 Away Games</h6>
+                <h6>4-10 H vs Foes off Su Win</h6>
                 <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 Ou Favs</h6>
+                <h6>8-2 Ou H vs Foes off Away</h6>
                 <h6>(1-0 )</h6>
             </div>
         </div>

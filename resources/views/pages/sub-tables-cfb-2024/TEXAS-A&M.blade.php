@@ -394,7 +394,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
         <h6 class="fourteen-px">AGGIES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 3-2 • FAVS: 4-4 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-2 • FAVS: 3-3 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
@@ -407,22 +407,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 DD Favs vs Foe off Su W</h6>
+                <h6>17-8 off $ATS Win ( 12-5 F )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 aft SEC vs F off $ATS W</h6>
+                <h6>0-5 vs Foes off BB Ls w rev</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 off Home Game</h6>
+                <h6>2-10 w Revenge</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-16 vs Foe off Home Game</h6>
+                <h6>2-7 Favs w Rest</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

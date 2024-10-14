@@ -247,13 +247,23 @@
             <tr>
                 <td class="first-column">@ Arizona St •</td>
                 <td class="categories-border-right">10/11</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-27</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">RFL</td>
+                <td>47</td>
+                <td class="categories-border-right">Und</td>
+            </tr> 
+            <tr>
+                <td class="first-column">TCU •</td>
+                <td class="categories-border-right">10/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-4'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td></td>
                 <td class="categories-border-right"> </td>
-            </tr> 
+            </tr>
         <tr style="background-color: #C41230;color: white;">
                 <td class="first-column"></td> 
                 <td style="color: white !important;">DATE</td>
@@ -263,13 +273,7 @@
             </tr>
      
   
-            <tr>
-                <td class="first-column">@ Arizona St •</td>
-                <td class="categories-border-right">10/11</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-0 L4 | 3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">13-1 ATS Game Six</td>
-            </tr> <tr>
+        <tr>
                 <td class="first-column">TCU •</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -388,8 +392,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">UTES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 3-2 • FAVS: 5-3• DOGS: 1-1</h6>
+        <h6 class="fourteen-px">UTES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 4-3 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -398,27 +402,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>UTES Q2 TENDENCIES</h6>
+                <h6>UTES Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-3 vs Foe off DD Su Win</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>14-5 Dogs  ( 11 -3 Away )</h6>
+                <h6>5-0 vs No Rev ( New Foe )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 vs Foe off DD Loss </h6>
-                <h6>( 0-1 )</h6>
+                <h6>12-3 H vs Foe off Su Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-11 Away Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>16-5 Favs vs Foe off Home </h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>22-11 H ( 20-8 F | 13-3 DDs )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

@@ -412,7 +412,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">WOLVERINES Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-2 • FAVS: 2-3 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 2-1 • FAVS: 6-3 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -425,22 +425,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 off $ATS Loss vs 500+</h6>
+                <h6>7-2 RF's vs Foes w Revenge</h6>
                 <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 H vs No rev ( New Foe )</h6>
+                <h6>2-8 Dogs vs Foes off Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-11 Home bef Minnesota</h6>
+                <h6>3-7 w Rest ( 0-4 Away )</h6>
                 <h6>(0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 oU H vs Foe off BB Ws</h6>
+                <h6>15-6 Ou off Loss ( 6-1 A )</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>

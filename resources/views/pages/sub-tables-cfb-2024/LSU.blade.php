@@ -249,11 +249,21 @@
             <tr>
                 <td class="first-column">OLE MISS •</td>
                 <td class="categories-border-right">10/12</td>
+                <td class="categories-border-right" style="text-align: center !important;">W  OT</td>
+                <td>29-26</td>
+                <td style="text-align: center;">&nbsp;4</td>
+                <td class="categories-border-right">HDW</td>
+                <td>64'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Arkansas •</td>
+                <td class="categories-border-right">10/19</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>62</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #4E2984;color:white !important;">
@@ -266,13 +276,7 @@
 
            
  
-             <tr>
-                <td class="first-column">OLE MISS •</td>
-                <td class="categories-border-right">10/12</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">5-0 L5H</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Six</td>
-            </tr> <tr>
+       <tr>
                 <td class="first-column">@ Arkansas •</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -336,7 +340,7 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">14-7</h6>
+                <h6 style="margin-top:0px;">15-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -344,7 +348,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6 style="margin-top:0px;">5-1</h6>
+                <h6 style="margin-top:0px;">6-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
@@ -374,7 +378,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">14-13</h6>
+                <h6 style="margin-top:0px;">15-13</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -382,7 +386,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">14-12</h6>
+                <h6 style="margin-top:0px;">15-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -395,8 +399,8 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS Q2 • ATS RESULTS GAMES 4-6  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 2-3 • FAVS: 4-5 • DOGS: 0-2 </h6>
+        <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 5-0 • AWAY: 2-2 • FAVS: 2-0 • DOGS: 5-2 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -405,26 +409,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies-lsu" style="margin-bottom: 1rem;">
-                <h6>TIGERS Q2 TRENDS</h6>
+                <h6>TIGERS Q3 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 off Su Loss </h6>
+                <h6>15-3 Favs </h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 off Su$ Win vs SEC</h6>
+                <h6>12-2 Away off SEC Clash</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-16 H off Su Win vs 500+</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-1 Favs Both off Su Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 Favs w/ rev ( 4-0 Dogs )</h6>
+                <h6>28-11 vs 500+ Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -440,7 +444,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-3</h6>
+                <h6>9-3</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -448,7 +452,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-1</h6>
+                <h6>6-1</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
@@ -482,7 +486,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-0</h6>
+                <h6>5-0</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
