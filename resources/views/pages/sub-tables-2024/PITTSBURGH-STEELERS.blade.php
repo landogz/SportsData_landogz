@@ -244,13 +244,23 @@
             <tr>
                 <td class="first-column">@ Las Vegas</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>36'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>32-13</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+        </tr>
+        <tr>
+            <td class="first-column"> NY JETS</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -261,13 +271,7 @@
             </tr>
     
      
-        
-        <tr>
-                <td class="first-column">@ Las Vegas</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Six</td>
-            </tr>
+      
         <tr>
                 <td class="first-column"> NY JETS</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -354,7 +358,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 5-3 • FAVS: 2-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-3 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -377,13 +381,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> vs Ndiv 27-20 $ | 14-31 oU</h6>
-                <h6>( 1-1 )</h6>
+                <h6> vs Ndiv 28-20 $ | 15-31 oU</h6>
+                <h6>( 2-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Away 22-13 $ | 10-24 oU</h6>
-                <h6>( 0-0 )</h6>
+                <h6>Away 23-13 $ | 11-24 oU</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -417,11 +421,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -429,7 +433,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-12</h6>
+                <h6>17-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -444,7 +448,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-9</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

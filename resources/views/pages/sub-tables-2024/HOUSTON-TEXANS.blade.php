@@ -240,11 +240,22 @@
         <tr>
             <td class="first-column">@ New England</td>
             <td style="color: black !important;" class="categories-border-right">10/13</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>41-21</td>
+            <td style="text-align: center;">-7</td>
+            <td class="categories-border-right">RFW</td>
+            <td>39'</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+          
+        <tr>
+            <td class="first-column">@ Green Bay</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-7</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>38</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-texas">
@@ -255,12 +266,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">@ New England</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;">3-0 L3 / 1-3 L4A</td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Six</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Green Bay</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -347,7 +353,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 2-6 • FAVS: 2-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-6 • FAVS: 3-3 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -375,8 +381,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-17 Away vs Ndiv Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-17 Away vs Ndiv Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -410,11 +416,11 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-18</h6>
+                <h6>17-18</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-6</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -422,7 +428,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-12</h6>
+                <h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -437,7 +443,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

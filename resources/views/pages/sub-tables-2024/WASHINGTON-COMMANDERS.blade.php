@@ -239,11 +239,21 @@
             <tr>
                 <td class="first-column">@ Baltimore</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-30</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">RDT</td>
+                <td>50'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">CAROLINA</td>
+                <td style="color: black !important;" class="categories-border-right">10/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>51</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #913A3E;color: white;">
@@ -255,12 +265,6 @@
             </tr>
    
    
-        <tr>
-                <td class="first-column">@ Baltimore</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-6 oU Game Six</td>
-            </tr>
         <tr>
                 <td class="first-column">CAROLINA</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>

@@ -407,12 +407,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-0 Both off Su Away Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>6-1 off W vs Foe off RF role</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -422,7 +422,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>6-15 oU w Rev ( 2-8 A )</h6>
-                <h6>(1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

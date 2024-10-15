@@ -426,22 +426,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>7-2 RF's vs Foes w Revenge</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-8 Dogs vs Foes off Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-7 w Rest ( 0-4 Away )</h6>
-                <h6>(0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>15-6 Ou off Loss ( 6-1 A )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

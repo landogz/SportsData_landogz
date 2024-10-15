@@ -238,11 +238,21 @@
             <tr>
                 <td class="first-column">LA CHARGERS •</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-23</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDL</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ New Orleans T</td>
+                <td style="color: black !important;" class="categories-border-right">10/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>36</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
@@ -256,12 +266,7 @@
     
         
      
-        <tr>
-                <td class="first-column">LA CHARGERS •</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;">3-1 L4 / 4-1 L5H</td>
-                <td colspan="3" style="color: black !important;">2-6 oU Game Six</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ New Orleans T</td>
                 <td style="color: black !important;" class="categories-border-right">10/17</td>
@@ -348,7 +353,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-4 • FAVS: 2-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 3-4 • FAVS: 2-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -361,8 +366,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 H vs Foe off Home Loss </h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-11 H vs Foe off Home Loss </h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -376,8 +381,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 oU L10 Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-9 oU L10 Games</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -392,7 +397,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-19</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -400,11 +405,11 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>10-6</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-14</h6>
+                <h6>12-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -459,11 +464,11 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>6-1</h6>
+                    <h6>6-2</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-0</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -489,11 +494,11 @@
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>3-4</h6>
+                    <h6>3-5</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-11</h6>
+                    <h6>9-12</h6>
                 </div>
             </div>
         </div>

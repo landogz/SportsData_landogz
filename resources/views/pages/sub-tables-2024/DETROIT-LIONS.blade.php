@@ -237,13 +237,24 @@
             <tr>
                 <td class="first-column">@ Dallas</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>47-9</td>
                 <td style="text-align: center;">-3'</td>
-                <td class="categories-border-right"></td>
-                <td>52</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFW</td>
+                <td>53'</td>
+                <td class="categories-border-right"> OVR</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">@ Minnesota •</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -254,12 +265,7 @@
      
     
        
-        <tr>
-                <td class="first-column">@ Dallas</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="4" style="color: black !important;">5-1 ATS Game Five</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">@ Minnesota •</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -348,7 +354,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-4 • FAVS: 4-0 • DOGS: 4-8</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 5-0 • DOGS: 4-8</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -361,8 +367,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 vs Foe off Su Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>15-4 vs Foe off Su Dog Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -411,11 +417,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-13</h6>
+                <h6>23-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-2</h6>
+                <h6>8-2</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -423,7 +429,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -438,7 +444,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-8</h6>
+                <h6>16-8</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -485,7 +491,7 @@
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-9</h6>
+                    <h6>15-9</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

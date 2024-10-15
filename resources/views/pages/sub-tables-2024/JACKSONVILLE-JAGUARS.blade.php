@@ -238,11 +238,21 @@
             <tr>
                 <td class="first-column">n Chicago*</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-35</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">NFL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">n New England **</td>
+                <td style="color: black !important;" class="categories-border-right">10/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;2</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-jaguars">
@@ -254,12 +264,7 @@
             </tr>
      
  
-        <tr>
-                <td class="first-column">n Chicago*</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-12 SU Game Six</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">n New England **</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -346,7 +351,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-5 • FAVS: 2-4 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-6 • FAVS: 2-4 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -374,8 +379,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-4 oU L4 London</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-4 oU L4 London</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -409,7 +414,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-20</h6>
+                <h6>15-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -417,7 +422,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-17</h6>
+                <h6>11-18</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -436,7 +441,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -491,7 +496,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-13</h6>
+                    <h6>9-14</h6>
                 </div>
             </div>
         </div>

@@ -241,11 +241,21 @@
                 <tr>
                     <td class="first-column">@ Green Bay</td>
                     <td style="color: black !important;" class="categories-border-right">10/13</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>13-34</td>
+                    <td style="text-align: center;">&nbsp;5'</td>
+                    <td class="categories-border-right">RDL</td>
+                    <td>47</td>
+                    <td class="categories-border-right"> TIE</td>
+                </tr>
+                <tr>
+                    <td class="first-column">LA CHARGERS M</td>
+                    <td style="color: black !important;" class="categories-border-right">10/21</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;5</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>48</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
@@ -260,12 +270,7 @@
          
 
        
-            <tr>
-                <td class="first-column">@ Green Bay</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+         
             <tr>
                 <td class="first-column">LA CHARGERS M</td>
                 <td style="color: black !important;" class="categories-border-right">10/21</td>
@@ -352,7 +357,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-4 • FAVS: 4-3 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-5 • FAVS: 4-3 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -415,7 +420,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -423,11 +428,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>18-11</h6>
+                <h6>18-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -446,7 +451,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-3</h6>
+                <h6>5-4</h6>
             </div>
         </div>
     </div>
@@ -497,7 +502,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-11</h6>
+                    <h6>11-12</h6>
                 </div>
             </div>
         </div>
