@@ -234,7 +234,7 @@
                 <td></td>
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
                 
                 <tr>
