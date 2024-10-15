@@ -239,11 +239,22 @@
         <tr>
             <td class="first-column">HOUSTON</td>
             <td style="color: black !important;" class="categories-border-right">10/13</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>21-41</td>
+            <td style="text-align: center;">&nbsp;7</td>
+            <td class="categories-border-right">HDL</td>
+            <td>39'</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        
+        <tr>
+            <td class="first-column">n Jacksonville*</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;7</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>38</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -256,12 +267,15 @@
       
    
 
-        <tr>
-                <td class="first-column">HOUSTON</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;">0-3 L3 / 3-1 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+
+
+
+
+
+
+
+
+
         <tr>
                 <td class="first-column">n Jacksonville*</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -348,7 +362,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-4 • FAVS: 3-6 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -366,8 +380,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-9 vs Foe w/ Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>23-10 vs Foe w/ Revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -376,8 +390,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Ou Dogs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-2 Ou Dogs</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -392,7 +406,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>14-20</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -400,11 +414,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-9</h6>
+                <h6>4-10</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -434,7 +448,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-3</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -493,7 +507,7 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-13</h6>
+                    <h6>8-14</h6>
                 </div>
             </div>
         </div>

@@ -417,12 +417,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-10 H vs Foes off Su Win</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>8-2 Ou H vs Foes off Away</h6>
-                <h6>(1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

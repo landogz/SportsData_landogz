@@ -98,11 +98,22 @@
         <tr>
             <td class="first-column">DETROIT</td>
             <td style="color: black !important;" class="categories-border-right">10/13</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>9-47</td>
+            <td style="text-align: center;">&nbsp;3' </td>
+            <td class="categories-border-right">HDL</td>
+            <td>53'</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+         
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td style="color: black !important;" class="categories-border-right">10/20</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-3' </td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr class="site-foe">
@@ -114,12 +125,7 @@
        
 
         
-        <tr>
-                <td class="first-column">DETROIT</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -212,7 +218,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-5 • FAVS: 6-3 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-5 • FAVS: 6-3 • DOGS: 3-6</h6>
         
     </div>
 
@@ -226,8 +232,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-5 off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>13-6 off Su$ Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -236,8 +242,8 @@
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 vs Ndiv off Away</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-4 vs Ndiv off Away</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -257,7 +263,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-16</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -265,11 +271,11 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-1</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-12</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -295,7 +301,7 @@
         <div class="">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

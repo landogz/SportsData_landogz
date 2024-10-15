@@ -242,11 +242,21 @@
             <tr>
                 <td class="first-column">@ NY Giants</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-7</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>46'</td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Cleveland •</td>
+                <td style="color: black !important;" class="categories-border-right">10/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -259,12 +269,7 @@
       
      
     
-        <tr>
-                <td class="first-column">@ NY Giants</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 Ou Game Six</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">@ Cleveland •</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -351,7 +356,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 7-3 • FAVS: 6-2 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 8-3 • FAVS: 7-2 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -369,8 +374,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 off Div vs 500- Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 off Div vs 500- Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -414,11 +419,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>26-14</h6>
+                <h6>27-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>10-6</h6>
+                <h6>11-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -441,7 +446,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-9</h6>
+                <h6>16-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -488,7 +493,7 @@
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-7</h6>
+                    <h6>15-7</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -496,7 +501,7 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-9</h6>
+                    <h6>14-9</h6>
                 </div>
             </div>
         </div>

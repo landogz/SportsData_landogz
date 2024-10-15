@@ -240,13 +240,24 @@
             <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td>36'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-32</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>37</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">@ LA Rams</td>
+            <td class="categories-border-right" style="text-align: center !important;">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -254,16 +265,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-      
-   
-   
-    
-        <tr>
-                <td class="first-column">PITTSBURGH</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Ten</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">@ LA Rams</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
@@ -350,7 +352,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 5-6 • FAVS: 5-5 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-6 • FAVS: 5-5 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -378,8 +380,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-24 oU off DD Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-24 oU off DD Su Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -394,7 +396,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-15</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -402,11 +404,11 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-7</h6>
+                <h6>9-8</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

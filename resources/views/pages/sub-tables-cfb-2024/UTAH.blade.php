@@ -415,8 +415,7 @@
                 <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>16-5 Favs vs Foe off Home </h6>
+                   <h6>16-5 Favs vs Foe off Home </h6>
                 <h6>( 0-0 )</h6>
             </div>
 

@@ -425,11 +425,11 @@ h4.interactive {
                 <p>
                     A collection of unique College Football team information carefully designed to help you reach the winning circle.
                     <br><br>
-                    The Quarterly Trends report continues the 2024 season revealing the 4-Core Home | Away | Fav | Dog results for teams playing their second quarter of the season games 4-6.
+                    The Quarterly Trends report continues the 2024 season revealing the 4-Core Home | Away | Fav | Dog results for teams playing their third quarter of the season games 7-9.
                     <br><br>
                     We focus the spotlight on the prowess of each team in conference play since the 2021 season identifying their home and away tendencies
                     <br><br>
-                    Finally, you will discover insights on how the teams perform vs fellow College Football Playoff participants since the 2014 campaigns.
+                    Additionally, Head-to-Head series and team Game Number MRTs are highlighted.  Finally, you will discover insights on how the teams perform vs fellow College Football Playoff participants since the 2014 campaigns.
                     <br><br>
                     Thanks for choosing SportsData 2024 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
                     <br><br>

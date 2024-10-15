@@ -244,11 +244,21 @@
             <tr>
                 <td class="first-column">WASHINGTON</td>
                 <td style="color: black !important;" class="categories-border-right">10/13</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-23</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFT</td>
+                <td>50'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Tampa Bay M</td>
+                <td style="color: black !important;" class="categories-border-right">10/21</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>51</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-baltimore">
@@ -260,13 +270,9 @@
    
        
       
+
       
-        <tr>
-                <td class="first-column">WASHINGTON</td>
-                <td style="color: black !important;" class="categories-border-right">10/13</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 oU Game Six</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">@ Tampa Bay M</td>
                 <td style="color: black !important;" class="categories-border-right">10/21</td>
