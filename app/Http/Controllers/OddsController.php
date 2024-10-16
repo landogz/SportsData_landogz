@@ -681,43 +681,21 @@ class OddsController extends Controller
 
                 if(strtoupper($game_period->name) == '1ST Q'):
 
-                    if ($odd->side == 'AWAY') {
-                        // Check if the game_period object and properties are set
-                        if (isset($game_period->away_score)) {
-                            $qt1 = $game_period->away_score;  // For 1st Q if AWAY
-                        } else {
-                            $qt1 = 0;  // Set to 0 if away_score is not available
-                        }
-                    } else {
-                        // Check if the game_period object and properties are set
-                        if (isset($game_period->home_score)) {
-                            $qt1 = $game_period->home_score;  // For 1st Q if HOME
-                        } else {
-                            $qt1 = 0;  // Set to 0 if home_score is not available
-                        }
-                    }
-                    
-                    if (strtoupper($game_period->name) == '2ND Q') {
-                        if ($odd->side == 'AWAY') {
-                            // Check if the game_period object and properties are set
-                            if (isset($game_period->away_score)) {
-                                $qt2 = $game_period->away_score;  // For 2nd Q if AWAY
-                            } else {
-                                $qt2 = 0;  // Set to 0 if away_score is not available
-                            }
-                        } else {
-                            // Check if the game_period object and properties are set
-                            if (isset($game_period->home_score)) {
-                                $qt2 = $game_period->home_score;  // For 2nd Q if HOME
-                            } else {
-                                $qt2 = 0;  // Set to 0 if home_score is not available
-                            }
-                        }
-                    } else {
-                        // If the game period is not '2ND Q', set qt2 to 0
-                        $qt2 = 0;
-                    }
-                    
+                    if($odd->side == 'AWAY'):
+                        $qt1 = $game_period->away_score;
+                    else:
+                        $qt1 = $game_period->home_score;
+                    endif;
+
+                elseif(strtoupper($game_period->name) == '2ND Q'):
+
+                    if($odd->side == 'AWAY'):
+                        $qt2 = $game_period->away_score;
+                    else:
+                        $qt2 = $game_period->home_score;
+                    endif;
+
+                endif;
 
             elseif((int)$odd->league_id == 7):
 
