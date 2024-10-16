@@ -252,9 +252,9 @@
             <td style="color: black !important;" class="categories-border-right">10/21</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;"></td>
+            <td style="text-align: center;">-2'</td>
             <td class="categories-border-right"></td> 
-            <td></td> 
+            <td>44</td> 
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #0080C6;color: white;">
@@ -456,7 +456,7 @@
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6>CHARGERS DIVISION DATA SINCE 2020</h6>
         
-
+ 
         <div class="border-yellow-orange-with-blueish-solid-header-between mt-2">
             <div class="border-yellow-orange-with-blueish-solid-header-between-white">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
