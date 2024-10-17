@@ -20,6 +20,7 @@ class NBAmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->orderBy('nbamins.Game_Number') // Order by Game_Number
     ->get(); 
 
 // dd($combinedData);
@@ -35,6 +36,7 @@ class NBAmins extends Controller
         // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
         // ->where('teams.league_id', 5) // Additional condition on 'league_id'
         ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+        ->orderBy('nbamins.Game_Number') // Order by Game_Number
         ->get(); 
 
 // dd($combinedData);
@@ -50,6 +52,7 @@ class NBAmins extends Controller
     // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
     // ->where('teams.league_id', 5) // Additional condition on 'league_id'
     ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
+    ->orderBy('nbamins.Game_Number') // Order by Game_Number
     ->get(); 
 
 // dd($combinedData);
@@ -65,6 +68,7 @@ class NBAmins extends Controller
             // ->where('teams.sport_id', 3) // Additional condition on 'sport_id'
             // ->where('teams.league_id', 5) // Additional condition on 'league_id'
             ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
+            ->orderBy('nbamins.Game_Number') // Order by Game_Number
             ->get(); 
 
 // dd($combinedData);

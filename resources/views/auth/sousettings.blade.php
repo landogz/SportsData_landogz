@@ -248,6 +248,15 @@
             </div>            
           </div>
 
+          
+          <div class="row mb-4"> 
+
+            <div class="col-lg">
+              <label for="fname">Game Number</label>
+               <input type="text" name="game" id="game" class="form-control" placeholder="Game Rotation Number">
+            </div>          
+          </div>
+
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -415,6 +424,17 @@
                <input type="text" name="ytd_update" id="ytd_update" class="form-control" placeholder="YTD">
             </div>            
           </div>
+
+          
+          <div class="row mb-4"> 
+
+            <div class="col-lg">
+              <label for="fname">Game Number</label>
+               <input type="text" name="game_update" id="game_update" class="form-control" placeholder="Game Rotation Number">
+            </div>          
+          </div>
+
+
           <div class="col-lg" id="stat">
               <label for="team_update">Status</label>
               <select name="team_status" id="team_status"  class="form-control">
@@ -504,6 +524,7 @@
             $("#avg_ldiff_update").val(response.avg_ldiff);
             $("#ytd_update").val(response.ytd);
             $("#team_status").val(response.status);
+            $("#game_update").val(response.Game_Number);
             $("#emp_id").val(response.id);
             hide_load();
           }

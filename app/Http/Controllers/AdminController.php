@@ -44,6 +44,7 @@ public function fetchAll() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -90,6 +91,7 @@ public function fetchAll() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -138,6 +140,7 @@ public function fetchAll_bad() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -184,6 +187,7 @@ public function fetchAll_bad() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -232,6 +236,7 @@ public function fetchAll_ugly() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -278,6 +283,7 @@ public function fetchAll_ugly() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -328,6 +334,7 @@ public function fetchAll_misc() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -374,6 +381,7 @@ public function fetchAll_misc() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -425,6 +433,7 @@ public function fetchAll_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -472,6 +481,7 @@ public function fetchAll_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -520,6 +530,7 @@ public function fetchAll_bad_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -567,6 +578,7 @@ public function fetchAll_bad_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -615,6 +627,7 @@ public function fetchAll_ugly_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -663,6 +676,7 @@ public function fetchAll_ugly_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -713,6 +727,7 @@ public function fetchAll_misc_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -761,6 +776,7 @@ public function fetchAll_misc_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3786,6 +3802,7 @@ public function fetchAll_overs() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -3833,6 +3850,7 @@ public function fetchAll_overs() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -3979,6 +3997,7 @@ public function fetchAll_overs_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4027,6 +4046,7 @@ public function fetchAll_overs_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4173,6 +4193,7 @@ public function fetchAll_unders() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4222,6 +4243,7 @@ public function fetchAll_unders() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4370,6 +4392,7 @@ public function fetchAll_unders_yday() {
                 <tr>
                     <th>ID</th>
                     <th>Team ID</th>
+                    <th>Game Number</th>
                     <th style="width:200px;">Team Name</th>
                     <th>Category</th>
                     <th>MRT</th>
@@ -4417,6 +4440,7 @@ public function fetchAll_unders_yday() {
             $output .= '<tr>
                 <td>' . $rs->id . '</td>
                 <td>' . $rs->team_id . '</td>
+                <td>' . $rs->Game_Number . '</td>
                 <td>' . $rs->team_fullname . '</td>
                 <td>' . $rs->category . '</td>
                 <td>' . $rs->mrt . '</td>
@@ -4795,6 +4819,7 @@ public function store(Request $request) {
         'line' => $request->line,
         'avg_line' => $request->avg_line,
         'avg_ldiff' => $request->avg_ldiff,
+        'Game_Number' => $request->game,
         'ytd' => $request->ytd,
     ]);
 
@@ -4837,6 +4862,7 @@ public function store(Request $request) {
         'avg_line' => $request->avg_line_update,
         'avg_ldiff' => $request->avg_ldiff_update,
         'ytd' => $request->ytd_update,
+        'Game_Number' => $request->game_update,
         'status' => $request->team_status,
     ];
  
