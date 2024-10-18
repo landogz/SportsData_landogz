@@ -250,13 +250,24 @@
         <tr>
             <td class="first-column">DENVER T</td>
             <td style="color: black !important;" class="categories-border-right">10/17</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-33</td>
             <td style="text-align: center;">&nbsp;2'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HDL</td>
             <td>37</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
+        <tr>
+                <td class="first-column">@ LA Chargers</td>
+                <td style="color: black !important;" class="categories-border-right">10/27</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+
         <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -265,13 +276,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
      
-    
-        <tr>
-                <td class="first-column">DENVER T</td>
-                <td style="color: black !important;" class="categories-border-right">10/17</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 Ou Game Seven</td>
-            </tr>
         <tr>
                 <td class="first-column">@ LA Chargers</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -353,7 +357,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-5 • FAVS: 3-7 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-5 • FAVS: 3-7 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -439,7 +443,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-6</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -498,7 +502,7 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-11</h6>
+                    <h6>11-12</h6>
                 </div>
             </div>
         </div>
