@@ -255,7 +255,7 @@
             <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td class="categories-border-right" style="text-align: center !important;">L<td>
                 <td>15-30</td>
                 <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right">HFL</td>
@@ -270,7 +270,7 @@
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td class="categories-border-right"></td>>
+                <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
