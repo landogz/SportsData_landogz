@@ -255,15 +255,25 @@
                 <td class="categories-border-right"> OVR</td>
             </tr>
             <tr>
-                <td class="first-column">at West Virginia •</td>
+                <td class="first-column">@ West Virginia •</td>
                 <td class="categories-border-right">10/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>45-18</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>56</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS •</td>
+                <td class="categories-border-right">10/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>55</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+            </tr> 
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -275,11 +285,6 @@
       
           
             <tr>
-                <td class="first-column">at West Virginia •</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game Seven</td>
-            </tr> <tr>
                 <td class="first-column">KANSAS •</td>
                 <td class="categories-border-right">10/26</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -395,7 +400,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 2-1 • FAVS: 5-0 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 6-0 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats">
@@ -413,18 +418,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 A vs Foes off DD Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-4 A vs Foes off DD Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>21-5 vs 500 or Worse Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>22-5 vs 500 or Worse Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-5 off $ATS Loss</h6>
-                <h6>(  0-0 )</h6>
+                <h6>17-5 off $ATS Loss</h6>
+                <h6>(  1-0 )</h6>
             </div>
         </div>
     </div>
@@ -458,11 +463,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>6-8</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-5</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -489,7 +494,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-1</h6>
+                <h6>3-1</h6>
             </div>
         </div>
     </div>

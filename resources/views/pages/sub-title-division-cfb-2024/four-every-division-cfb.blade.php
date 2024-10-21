@@ -89,11 +89,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
-                    <h6>10-18</h6>
+                    <h6>13-20</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>7-12</h6>
+                    <h6>8-14</h6>
                 </div>
             </div>
 
@@ -102,7 +102,7 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>DD HF</h6>
-                    <h6>5-7</h6>
+                    <h6>5-8</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Dogs</h6>
@@ -119,15 +119,15 @@
                     <div class="su-ats-ou">
                         <div class="py-1">
                             <h6 class="h6-border-right-white">SU</h6>
-                            <h6>23-14</h6>
+                            <h6>28-15</h6>
                         </div>
                         <div class="py-1">
                             <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>11-26</h6>
+                            <h6>15-28</h6>
                         </div>
                         <div class="py-1">
                             <h6>OU</h6>
-                            <h6>19-16</h6>
+                            <h6>24-17</h6>
                         </div>
                         <div class="py-1">
                             <h3>Dirty Dozen 1st Six</h3>  
@@ -142,11 +142,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>1-8</h6>
+                    <h6>2-8</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>
-                    <h6>1-6</h6>
+                    <h6>2-6</h6>
                 </div>
             </div>
 
@@ -159,7 +159,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
-                    <h6>3-6</h6>
+                    <h6>5-6</h6>
                 </div>
             </div>
         </div>
