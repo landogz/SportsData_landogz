@@ -257,13 +257,23 @@
             <tr>
                 <td class="first-column">AUBURN •</td>
                 <td class="categories-border-right">10/19</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-17</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">HFT</td>
+                <td>52</td>
+                <td class="categories-border-right">Und</td>
+            </tr> 
+            <tr>
+                <td class="first-column">@ Alabama •</td>
+                <td class="categories-border-right">10/26</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-4'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr> 
+            </tr>
         <tr style="background-color: #BD8927;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -275,12 +285,7 @@
            
       
          
-            <tr>
-                <td class="first-column">AUBURN •</td>
-                <td class="categories-border-right">10/19</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Seven</td>
-            </tr> <tr>
+           <tr>
                 <td class="first-column">@ Alabama •</td>
                 <td class="categories-border-right">10/26</td>
                 <td colspan="3" style="color: black !important;"></td>
