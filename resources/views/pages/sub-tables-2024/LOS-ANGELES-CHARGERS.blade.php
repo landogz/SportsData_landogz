@@ -250,11 +250,21 @@
         <tr>
             <td class="first-column">@ Arizona M</td>
             <td style="color: black !important;" class="categories-border-right">10/21</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>15-17</td>
+            <td style="text-align: center;">-1</td>
+            <td class="categories-border-right">RFL</td> 
+            <td>44'</td> 
+            <td class="categories-border-right"> Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">NEW ORLEANS</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-2'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td> 
-            <td>44</td> 
+            <td></td> 
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #0080C6;color: white;">
@@ -267,12 +277,7 @@
        
     
       
-        <tr>
-                <td class="first-column">@ Arizona M</td>
-                <td style="color: black !important;" class="categories-border-right">10/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Seven</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">NEW ORLEANS</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -354,7 +359,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 7-4 • DOGS: 1-4</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 7-5 • DOGS: 1-4</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -417,11 +422,11 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-16</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>9-8</h6>
+                <h6>9-9</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -448,7 +453,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-3</h6>
+                <h6>3-4</h6>
             </div>
         </div>
     </div>
@@ -499,7 +504,7 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-12</h6>
+                    <h6>10-13</h6>
                 </div>
             </div>
         </div>

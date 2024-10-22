@@ -380,13 +380,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-6 Dogs</h6>
-                <h6>(  0-2 )</h6>
+                <h6>15-7 Dogs</h6>
+                <h6>(  0-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>20-7 vs 500+ Foes</h6>
-                <h6>( 0-2 )</h6>
+                <h6>20-8 vs 500+ Foes</h6>
+                <h6>( 0-3 )</h6>
             </div>
         </div>
     </div>
@@ -401,7 +401,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-21</h6>
+                <h6>14-22</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -409,7 +409,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-8</h6>
+                <h6>2-9</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>

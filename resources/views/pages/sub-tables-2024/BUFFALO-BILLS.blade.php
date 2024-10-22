@@ -252,11 +252,21 @@
             <tr>
                 <td class="first-column">TENNESSEE</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-10</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Seattle</td>
+                <td style="color: black !important;" class="categories-border-right">10/27</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-8'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
@@ -271,14 +281,6 @@
 
 
 
-
-
-        <tr>
-                <td class="first-column">TENNESSEE</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-8 oU Game Seven</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Seattle</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -366,7 +368,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-9 • FAVS: 6-12 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-9 • FAVS: 7-12 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -384,18 +386,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 vs Foe off Su Loss</h6>
+                <h6>4-13 vs Foe off Su Loss</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-17 Favs > -4 pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-17 Favs > -4 pts</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>7-19 500+ ( 2-12 vs rev )</h6>
-                <h6>( 1-1 )</h6>
+                <h6>8-19 500+ ( 3-12 vs rev )</h6>
+                <h6>( 2-1 )</h6>
             </div>
         </div>
     </div>
@@ -410,11 +412,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-18</h6>
+                <h6>23-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>20-17</h6>
+                <h6>21-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -422,7 +424,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-13</h6>
+                <h6>18-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +450,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-10</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -511,7 +513,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-15</h6>
+                    <h6>11-15</h6>
                 </div>
             </div>
         </div>

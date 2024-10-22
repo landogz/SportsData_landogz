@@ -251,11 +251,21 @@
                 <tr>
                     <td class="first-column">@ Washington</td>
                     <td style="color: black !important;" class="categories-border-right">10/20</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>7-40</td>
+                    <td style="text-align: center;">&nbsp;9'</td>
+                    <td class="categories-border-right">RDL</td>
+                    <td>50'</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Denver</td>
+                    <td style="color: black !important;" class="categories-border-right">10/27</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;7'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>51'</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
@@ -269,12 +279,7 @@
      
        
       
-        <tr>
-                <td class="first-column">@ Washington</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">9-2 ATS Game Eight</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Denver</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>

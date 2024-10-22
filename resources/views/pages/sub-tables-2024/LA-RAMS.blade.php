@@ -253,11 +253,21 @@
             <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>20-15</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFL</td>
+                <td>43'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA T</td>
+                <td style="color: black !important;" class="categories-border-right">10/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-7</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
@@ -269,12 +279,7 @@
             </tr>
      
      
-        <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;">0-6 oU Game Six</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">MINNESOTA T</td>
                 <td style="color: black !important;" class="categories-border-right">10/24</td>
@@ -357,7 +362,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-4 • FAVS: 6-7 • DOGS: 0-3</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 3-4 • FAVS: 6-8 • DOGS: 0-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -370,8 +375,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Home 4-9 $ATS | 2-12 oU</h6>
-                <h6>( 0-2 )</h6>
+                <h6>Home 4-10 $ATS | 2-13 oU</h6>
+                <h6>( 0-4 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -385,8 +390,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-19 oU Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-20 oU Favorites</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -401,11 +406,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-18</h6>
+                <h6>20-19</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -443,7 +448,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-6</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>

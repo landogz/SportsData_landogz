@@ -248,13 +248,24 @@
             <tr>
                 <td class="first-column">n New England **</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>32-16</td>
+                <td style="text-align: center;">-6'</td>
+                <td class="categories-border-right">NFW</td>
                 <td>42'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">GREEN BAY</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -265,12 +276,7 @@
      
  
     
-        <tr>
-                <td class="first-column">n New England **</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+   
         <tr>
                 <td class="first-column">GREEN BAY</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -351,7 +357,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-6 • FAVS: 2-4 • DOGS: 5-7</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-6 • FAVS: 3-4 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -364,8 +370,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-13 off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>5-13 off Su Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -374,13 +380,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 Favs vs Foe off Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-16 Favs vs Foe off Home</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 oU L4 London</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-4 oU L4 London</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -414,11 +420,11 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-21</h6>
+                <h6>16-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -426,7 +432,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -445,7 +451,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-5</h6>
+                <h6>4-3</h6>
             </div>
         </div>
     </div>

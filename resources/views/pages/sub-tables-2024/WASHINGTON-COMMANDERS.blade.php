@@ -249,11 +249,21 @@
             <tr>
                 <td class="first-column">CAROLINA</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>40-7</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>50'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">CHICAGO</td>
+                <td style="color: black !important;" class="categories-border-right">10/27</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-7'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>51'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #913A3E;color: white;">
@@ -265,12 +275,7 @@
             </tr>
    
    
-        <tr>
-                <td class="first-column">CAROLINA</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">1-5 oU Game Seven</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">CHICAGO</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -358,7 +363,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q2 • ATS RESULTS GAMES 5-8  • 2020</h6>
-        <h6 class="fourteen-px">HOME:  3-6  • AWAY:  4-3  • FAVS:  3-3  • DOGS:  4-6</h6>
+        <h6 class="fourteen-px">HOME:  4-6  • AWAY:  4-3  • FAVS:  4-3  • DOGS:  4-6</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -371,13 +376,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 Home vs 500- Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-13 Home vs 500- Foes</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-13 Favs vs Ndiv Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-13 Favs vs Ndiv Foes</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,11 +407,11 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-19</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-8</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -414,7 +419,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -440,7 +445,7 @@
         <div class="">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-11</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
