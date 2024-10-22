@@ -259,7 +259,7 @@
                 <td class="categories-border-right">10/19</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-18</td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;">-2'</td> 
                 <td class="categories-border-right">RFW</td>
                 <td>56</td>
                 <td class="categories-border-right">OVR</td>
