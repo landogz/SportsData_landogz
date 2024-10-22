@@ -255,13 +255,13 @@
             <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;">L<td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>15-30</td>
                 <td style="text-align: center;">-4'</td>
                 <td class="categories-border-right">HFL</td>
                 <td>56'</td>
                 <td class="categories-border-right">Und</td>
-            </tr>
+            </tr> 
             <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">10/26</td>
