@@ -250,11 +250,21 @@
         <tr>
             <td class="first-column">@ Indianapolis</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-16</td>
+            <td style="text-align: center;">&nbsp;3</td>
+            <td class="categories-border-right">RDL</td>
+            <td>44</td>
+            <td class="categories-border-right"> Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">ARIZONA</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;3</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>44</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #005778;color: #fff;">
@@ -268,12 +278,7 @@
        
      
      
-        <tr>
-                <td class="first-column">@ Indianapolis</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-2 ATS Game Six</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">ARIZONA</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -355,7 +360,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-4 • FAVS: 6-3 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 4-5 • FAVS: 6-3 • DOGS: 3-5</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -378,13 +383,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-5 500- Dogs </h6>
-                <h6>( 0-0 )</h6>
+                <h6>17-6 500- Dogs </h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU Away off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-9 oU Away off Su$ Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -418,7 +423,7 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-16</h6>
+                <h6>18-17</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -426,11 +431,11 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-10</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -449,7 +454,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
         </div>
     </div>
@@ -500,7 +505,7 @@
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-8</h6>
+                    <h6>15-9</h6>
                 </div>
             </div>
         </div>

@@ -252,11 +252,21 @@
             <tr>
                 <td class="first-column">@ Cleveland •</td>
                 <td style="color: black !important;" class="categories-border-right">10/20</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-14</td>
+                <td style="text-align: center;">-5</td>
+                <td class="categories-border-right">RFW</td>
+                <td>42'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">PHILADELPHIA</td>
+                <td style="color: black !important;" class="categories-border-right">10/27</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>42</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cincinnati">
@@ -270,12 +280,7 @@
      
     
      
-        <tr>
-                <td class="first-column">@ Cleveland •</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">4-1-1 L6A</td>
-                <td colspan="3" style="color: black !important;">1-6 ATS Game Seven</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -356,7 +361,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 8-3 • FAVS: 7-2 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 9-3 • FAVS: 8-2 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -384,8 +389,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 oU off Su Win vs Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-11 oU off Su Win vs Div</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -419,11 +424,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>27-14</h6>
+                <h6>28-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-6</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -431,7 +436,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>18-11</h6>
+                <h6>19-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -450,7 +455,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>10-4</h6>
+                <h6>11-4</h6>
             </div>
         </div>
     </div>
@@ -467,7 +472,7 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>2-2</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

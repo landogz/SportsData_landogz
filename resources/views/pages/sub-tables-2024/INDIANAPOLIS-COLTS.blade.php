@@ -252,11 +252,21 @@
         <tr>
             <td class="first-column">MIAMI</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>16-10</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">HFW</td>
+            <td>44</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Houston •</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-3</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>44</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-colts">
@@ -270,12 +280,7 @@
     
     
      
-        <tr>
-                <td class="first-column">MIAMI</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-9 ATS Game Seven</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">@ Houston •</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -356,7 +361,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-3 • FAVS: 3-4 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-3 • FAVS: 4-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -400,11 +405,11 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-20</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-13</h6>
+                <h6>10-13</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -412,7 +417,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>11-15</h6>
+                <h6>12-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -438,7 +443,7 @@
         <div class="">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>9-12</h6>
+                <h6>10-12</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -493,7 +498,7 @@
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-10</h6>
+                    <h6>14-10</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -501,7 +506,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-6</h6>
+                    <h6>17-6</h6>
                 </div>
             </div>
         </div>

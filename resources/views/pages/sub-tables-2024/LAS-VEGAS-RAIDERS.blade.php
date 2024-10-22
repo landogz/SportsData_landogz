@@ -251,11 +251,21 @@
         <tr>
             <td class="first-column">@ LA Rams</td>
             <td class="categories-border-right" style="text-align: center !important;">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>15-20</td>
+            <td style="text-align: center;">&nbsp;7</td>
+            <td class="categories-border-right">RDW</td>
+            <td>43'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">KANSAS CITY •</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;7</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -266,12 +276,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-        <tr>
-                <td class="first-column">@ LA Rams</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -352,7 +357,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 5-6 • FAVS: 5-5 • DOGS: 4-4</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-6 • FAVS: 5-5 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -380,8 +385,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-24 oU off DD Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-25 oU off DD Su Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -415,7 +420,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-21</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -423,7 +428,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-11</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -442,7 +447,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -489,7 +494,7 @@
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-10</h6>
+                    <h6>13-10</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

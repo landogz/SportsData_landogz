@@ -250,11 +250,21 @@
         <tr>
             <td class="first-column"> PHILADELPHIA •</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>3-28</td>
+            <td style="text-align: center;">&nbsp;3</td>
+            <td class="categories-border-right">HDL</td>
+            <td>42</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Pittsburgh M</td>
+            <td style="color: black !important;" class="categories-border-right">10/28</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;3</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr class="site-foe">
@@ -267,12 +277,7 @@
      
 
        
-        <tr>
-                <td class="first-column"> PHILADELPHIA •</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">0-8 oU Game Seven</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Pittsburgh M</td>
                 <td style="color: black !important;" class="categories-border-right">10/28</td>
@@ -361,7 +366,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-3 • FAVS: 0-1 • DOGS: 11-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-3 • FAVS: 0-1 • DOGS: 11-6</h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -405,7 +410,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-17</h6>
+                <h6>17-18</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -417,7 +422,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -447,7 +452,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -472,11 +477,11 @@
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>6-4</h6>
+                    <h6>6-5</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

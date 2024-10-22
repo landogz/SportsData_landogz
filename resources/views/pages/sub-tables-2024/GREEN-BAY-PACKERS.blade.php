@@ -252,11 +252,22 @@
         <tr>
             <td class="first-column">HOUSTON</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>24-22</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">HFL</td>
+            <td>47'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        
+        <tr>
+            <td class="first-column">@ Jacksonville</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-3</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>47'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
@@ -269,12 +280,7 @@
      
      
    
-        <tr>
-                <td class="first-column">HOUSTON</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+        
         <tr>
                 <td class="first-column">@ Jacksonville</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -355,7 +361,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 7-5 • FAVS: 8-7 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-5 • FAVS: 8-8 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -368,13 +374,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 vs Foe off DD Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-3 vs Foe off DD Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-4 Favs off DD $ATS Win</h6>
-                <h6>(0-0 )</h6>
+                <h6>13-5 Favs off DD $ATS Win</h6>
+                <h6>(0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -383,8 +389,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 Home vs Ndiv Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-10 Home vs Ndiv Foes</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -399,11 +405,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-13</h6>
+                <h6>24-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>19-12</h6>
+                <h6>19-13</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -441,7 +447,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-4</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>

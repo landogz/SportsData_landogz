@@ -248,11 +248,21 @@
         <tr>
             <td class="first-column">@ Minnesota •</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>31-29</td>
+            <td style="text-align: center;">&nbsp;1'</td>
+            <td class="categories-border-right">ADW</td>
+            <td>50</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column"> TENNESSEE</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;2'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>50'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
@@ -266,12 +276,6 @@
     
        
    
-        <tr>
-                <td class="first-column">@ Minnesota •</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="2" style="color: black !important;">7-0 L7</td>
-                <td colspan="4" style="color: black !important;">0-4 oU Game Six</td>
-            </tr>
         <tr>
                 <td class="first-column"> TENNESSEE</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -354,7 +358,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-4 • FAVS: 5-0 • DOGS: 4-8</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-4 • FAVS: 5-0 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -382,8 +386,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>20-8 Ou vs Foe w/ rev</h6>
-                <h6>( 0-0 )</h6>
+                <h6>21-8 Ou vs Foe w/ rev</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -417,11 +421,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-13</h6>
+                <h6>24-13</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-2</h6>
+                <h6>9-2</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -429,7 +433,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-9</h6>
+                <h6>18-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +452,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-5</h6>
+                <h6>7-5</h6>
             </div>
         </div>
     </div>
@@ -480,7 +484,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>5-4</h6>
+                    <h6>6-4</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

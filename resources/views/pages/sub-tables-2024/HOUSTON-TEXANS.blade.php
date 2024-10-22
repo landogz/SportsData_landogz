@@ -251,11 +251,21 @@
         <tr>
             <td class="first-column">@ Green Bay</td>
             <td style="color: black !important;" class="categories-border-right">10/20</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>22-24</td>
+            <td style="text-align: center;">&nbsp;3</td>
+            <td class="categories-border-right">RDW</td>
+            <td>47'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">INDIANAPOLIS •</td>
+            <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;3</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>44</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-texas">
@@ -266,13 +276,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-      
-        <tr>
-                <td class="first-column">@ Green Bay</td>
-                <td style="color: black !important;" class="categories-border-right">10/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Seven</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">INDIANAPOLIS •</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
@@ -353,7 +357,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-6 • FAVS: 3-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-6 • FAVS: 3-3 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -366,22 +370,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 Away off DD ATS$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 Away off DD ATS$ Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 Dogs off Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-16 Dogs off Su Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-17 vs Foe off Home Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-17 vs Foe off Home Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-17 Away vs Ndiv Foes</h6>
+                <h6>10-17 Away vs Ndiv Foes</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -416,7 +420,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-18</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -424,7 +428,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -447,7 +451,7 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-2</h6>
+                <h6>5-2</h6>
             </div>
         </div>
     </div>
@@ -490,7 +494,7 @@
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>6-17</h6>
+                    <h6>7-17</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
