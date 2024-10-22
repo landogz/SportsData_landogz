@@ -408,22 +408,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 off BB Su$ Wins</h6>
+                <h6>6-0 Favs off Su Win No $$$</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>21-9 vs Foe off Away Gm</h6>
+                <h6>17-7 aft B10  ( 7-1 w rev )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>20-7 off DD Win ( 12-3 H )</h6>
+                <h6>1-8 off Su$ Loss vs Foe off H</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 Ou Away w Rest</h6>
+                <h6>4-10 Dogs of 12 < pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
