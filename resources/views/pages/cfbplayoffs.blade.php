@@ -326,6 +326,13 @@
             grid-area: 66;
         }
 
+        .first-col{
+   width: 40% !important;
+}
+.second-col{
+   width: 30%;
+}
+
        
     }
     .categories-border-right{
@@ -350,6 +357,12 @@
 }
 .d-flex-col-one-inside{
     padding:4px 0px;
+}
+.first-col{
+   width: 30%;
+}
+.second-col{
+   width: 40%;
 }
 </style>
 

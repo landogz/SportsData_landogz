@@ -114,28 +114,35 @@
     </div>
 
 
-    <div class="every-division-column-middle"  style="height: 100%;">
-            <div class="d-flex justify-content-center align-items-center custom-gap-division"  style="margin-top: 10px;">
-                    <div class="su-ats-ou">
-                        <div class="py-1">
-                            <h6 class="h6-border-right-white">SU</h6>
-                            <h6>26-16</h6>
-                        </div>
-                        <div class="py-1">
-                            <h6 class="h6-border-right-white">ATS</h6>
-                            <h6>19-23</h6>
-                        </div>
-                        <div class="py-1">
-                            <h6>OU</h6>
-                            <h6>17-24</h6>
-                        </div>
-                        <div class="py-1">
-                            <h3>Dirty Dozen 2nd Six</h3>  
-                        </div>
-                        
-                    </div>     
-            </div>
-    </div>
+
+    <div class="every-division-column-middle" style="height: 100%;">
+        <div class="d-flex justify-content-center align-items-center custom-gap-division" style="margin-top: 10px;">
+           <div class="first-col">
+              <div class="su-ats-ou">
+                <div class="py-1">
+                    <h6 class="h6-border-right-white">SU</h6>
+                    <h6>26-16</h6>
+                </div>
+                <div class="py-1">
+                    <h6 class="h6-border-right-white">ATS</h6>
+                    <h6>19-23</h6>
+                </div>
+                <div class="py-1">
+                    <h6>OU</h6>
+                    <h6>17-24</h6>
+                </div>
+              </div>
+           </div>
+           <div class="second-col">
+              <div class="su-ats-ou" style="justify-content: center;">
+                 <div class="py-1">
+                    <h3>Dirty Dozen 2nd Six</h3>   
+                 </div>
+              </div>
+           </div>
+        </div>
+     </div>
+
 
     <div class="every-division-column-left" style="height: 100%;">
         <div class="d-flex justify-content-evenly align-items-center">
