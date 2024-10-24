@@ -364,6 +364,10 @@
 .second-col{
    width: 40%;
 }
+.custom-gap-division {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    }
 </style>
 
 <!-- breadcrumb begin -->
