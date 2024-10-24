@@ -265,7 +265,7 @@
                                             <td style="text-align: center;">-5</td>
                                             <td class="categories-border-right"></td>
                                             <td>60'</td>
-                                            <td class="categories-border-right">Und</td>
+                                            <td class="categories-border-right"></td>
                                         </tr>
                                           <tr style="background-color: #FFB81C;color: white;">
                                             <td class="first-column"></td> 
