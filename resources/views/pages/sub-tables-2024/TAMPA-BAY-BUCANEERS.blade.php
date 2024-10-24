@@ -260,9 +260,9 @@
                     <td style="color: black !important;" class="categories-border-right">10/27</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;"></td>
+                    <td style="text-align: center;">&nbsp;2'</td>
                     <td class="categories-border-right"></td>
-                    <td></td>
+                    <td>48</td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -356,7 +356,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-7 • FAVS: 4-9 • DOGS: 3-3/h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-7 • FAVS: 4-9 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
