@@ -116,7 +116,8 @@
     ,.border-light-red-light-blue-solid-header-oklahoma-st .fourteen-px ,.border-dark-red-light-brown-solid-header-texas-a-m .fourteen-px
     ,.border-dark-red-light-brown-solid-header-arizona-w .fourteen-px ,.border-dark-red-light-brown-solid-header-nc-st .fourteen-px
     ,.border-dark-red-light-brown-solid-header-usc-t .fourteen-px ,.border-dark-red-light-brown-solid-header-kansas-j .fourteen-px
-    ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px{
+    ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
+    ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px{
         font-size: 14px !important;
     }
 
@@ -430,6 +431,16 @@
         @include('pages.sub-tables-cfb-2024.USC')
         @include('pages.sub-tables-cfb-2024.UTAH')
         
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2024.six-every-division-cfb')
+        </div>
+
+        @include('pages.sub-tables-cfb-2024.BOISE-STATE')
+        @include('pages.sub-tables-cfb-2024.BYU')
+        @include('pages.sub-tables-cfb-2024.ILLINOIS')
+        @include('pages.sub-tables-cfb-2024.INDIANA')
+        @include('pages.sub-tables-cfb-2024.IOWA-STATE')
+        @include('pages.sub-tables-cfb-2024.PITT')
 
     </div>
 </div>
