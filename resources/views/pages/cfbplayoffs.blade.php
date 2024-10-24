@@ -306,7 +306,25 @@
             grid-area: 55;
         }
 
+        .light-red-light-blue-table-boise{
+            grid-area: 56;
+        }
 
+        .light-red-light-blue-table-byu{
+            grid-area: 58;
+        }
+        .light-red-light-blue-table-ill{
+            grid-area: 60;
+        }
+        .light-red-light-blue-table-indiana{
+            grid-area: 62;
+        }
+        .light-red-light-blue-table-iowa-st{
+            grid-area: 64;
+        }
+        .light-red-light-blue-table-pitt{
+            grid-area: 66;
+        }
 
        
     }
