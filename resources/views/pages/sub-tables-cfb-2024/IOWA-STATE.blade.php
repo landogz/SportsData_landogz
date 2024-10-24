@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">IOWA STATE CYCLONES</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG 12  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #13</small>
         </div>
 
         <div>
@@ -268,6 +268,20 @@
                                                     <td>48.5</td>
                                                     <td class="categories-border-right"></td>
                                                 </tr>
+
+                                                <tr style="background-color: #F1BE48;color: white;">
+                                                    <td class="first-column"></td> 
+                                                    <td style="color: white !important;">DATE</td>
+                                                    <td style="color: white !important;">0WL</td>
+                                                    <td colspan="2" style="color: white !important;">ATS SERIES</td>                
+                                                    <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="first-column">UCF •</td>
+                                                    <td class="categories-border-right">10/19</td>
+                                                          <td colspan="3" style="color: black !important;"></td>
+                                                          <td colspan="3" style="color: black !important;">0-3 oU Game Seven</td>
+                                                      </tr>
   
                                                 <tr>
                                                           <td class="first-column">TEXAS TECH •</td>
