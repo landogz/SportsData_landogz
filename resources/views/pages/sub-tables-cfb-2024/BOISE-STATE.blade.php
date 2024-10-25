@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-boise">
     <div class="border-light-red-light-blue-outline-header-boise">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 279</h6>
+            <h6>OYPR: 7.4</h6>
+            <h6>PASS: 226</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">BOISE STATE BRONCOS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  MWST  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 8.5  •  MWST  •  Rank #25</small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 98</h6>
+            <h6>DYPR: 2.9</h6>
+            <h6>PASS: 305</h6>
         </div>
     </div>
 
@@ -412,22 +412,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs No Rev ( New Foe )</h6>
+                <h6>1-9 500+ Home vs 500+ Foe</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
+                <h6>2-9 H off DD Su Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
+                   <h6>3-10 H vs Foes w Revenge</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
+                <h6>11-2 Ou Road Favs</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

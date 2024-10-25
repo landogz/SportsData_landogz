@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-iowa-st">
     <div class="border-light-red-light-blue-outline-header-iowa-st">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 202</h6>
+            <h6>OYPR: 4.8</h6>
+            <h6>PASS: 249</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">IOWA STATE CYCLONES</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG12  •  Rank </small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 170</h6>
+            <h6>DYPR: 5.2</h6>
+            <h6>PASS: 136</h6>
         </div>
     </div>
 
@@ -261,14 +261,23 @@
                                           <tr>
                                                     <td class="first-column">UCF •</td>
                                                     <td class="categories-border-right">10/19</td>
+                                                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                                    <td>38-35</td>
+                                                    <td style="text-align: center;">-13'</td>
+                                                    <td class="categories-border-right">HFL</td>
+                                                    <td>49'</td>
+                                                    <td class="categories-border-right"> OVR</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="first-column">TEXAS TECH •</td>
+                                                    <td class="categories-border-right">11/2</td>
                                                     <td class="categories-border-right" style="text-align: center !important;"></td>
                                                     <td></td>
-                                                    <td style="text-align: center;">-12.5</td>
+                                                    <td style="text-align: center;"></td>
                                                     <td class="categories-border-right"></td>
-                                                    <td>48.5</td>
-                                                    <td class="categories-border-right"></td>
+                                                    <td></td>
+                                                    <td class="categories-border-right"> </td
                                                 </tr>
-
                                                 <tr style="background-color: #F1BE48;color: white;">
                                                     <td class="first-column"></td> 
                                                     <td style="color: white !important;">DATE</td>
@@ -276,12 +285,7 @@
                                                     <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                                                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                                                 </tr>
-                                                <tr>
-                                                    <td class="first-column">UCF •</td>
-                                                    <td class="categories-border-right">10/19</td>
-                                                          <td colspan="3" style="color: black !important;"></td>
-                                                          <td colspan="3" style="color: black !important;">0-3 oU Game Seven</td>
-                                                      </tr>
+                                               
   
                                                 <tr>
                                                           <td class="first-column">TEXAS TECH •</td>
@@ -406,7 +410,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-iowa-st">
         <h6 class="fourteen-px">CYCLONES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-4 • AWAY: 3-1 • FAVS: 2-3 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 1-5 • AWAY: 3-1 • FAVS: 2-4 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-iowa-st">
@@ -419,22 +423,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs No Rev ( New Foe )</h6>
+                <h6>5-0 500+ w Rest</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
+                <h6>10-4 2nd BB Home vs B12</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
+                   <h6>13-5 500+ vs Foes off Away </h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
+                <h6>2-9 oU off $ATS Loss</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>
@@ -458,7 +462,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-3</h6>
+                <h6>2-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
@@ -492,7 +496,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>1-4</h6>
+                <h6>1-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
