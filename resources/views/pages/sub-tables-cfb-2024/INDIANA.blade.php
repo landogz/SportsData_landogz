@@ -30,9 +30,9 @@
     }
 
     .light-red-light-blue-table-indiana thead tr { 
-        background-color: black;
+        background-color: #EEEDEB;;
         border-bottom: 1px solid #083050;
-        color: white;
+        color: black;
     }
     .light-red-light-blue-table-indiana table tbody tr .first-column {
         font-size:9px;
