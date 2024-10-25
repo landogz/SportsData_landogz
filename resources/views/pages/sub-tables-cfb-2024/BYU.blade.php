@@ -418,22 +418,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-8 off DD $ATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-6 vs Foes off Su Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                    <h6>1-6 off Su Loss </h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-8 A vs New Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

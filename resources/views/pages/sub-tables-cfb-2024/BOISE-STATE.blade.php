@@ -413,22 +413,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-9 500+ Home vs 500+ Foe</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-9 H off DD Su Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                    <h6>3-10 H vs Foes w Revenge</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>11-2 Ou Road Favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
