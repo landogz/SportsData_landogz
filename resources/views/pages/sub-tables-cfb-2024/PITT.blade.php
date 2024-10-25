@@ -10,13 +10,13 @@
 
     .border-light-red-light-blue-outline-header-pitt h6 { 
         font-size: 10px;
-        color: #FFB81C;
+        color: #003263;
         font-weight: 800;
     }
 
     .border-light-red-light-blue-outline-header-pitt small { 
         /* font-size: 80% !important; */
-        color: #FFB81C;
+        color: #003263;
     }
 
     .light-red-light-blue-table-pitt th{ 
