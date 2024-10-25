@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-byu">
     <div class="border-light-red-light-blue-outline-header-byu">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 153</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 225</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">BYU COUGARS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG 12  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 5  •  BIG 12  •  Rank </small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 144</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 196</h6>
         </div>
     </div>
 
@@ -255,12 +255,12 @@
                                   <tr>
                                             <td class="first-column">OKLA STATE • •</td>
                                             <td class="categories-border-right">10/19</td>
-                                            <td class="categories-border-right" style="text-align: center !important;"></td>
-                                            <td></td>
-                                            <td style="text-align: center;">-8.5</td>
-                                            <td class="categories-border-right"></td>
-                                            <td>55.5</td>
-                                            <td class="categories-border-right"></td>
+                                            <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                            <td>38-35</td>
+                                            <td style="text-align: center;">-8'</td>
+                                            <td class="categories-border-right">HFL</td>
+                                            <td>55</td>
+                                            <td class="categories-border-right">OVR</td>
                                         </tr>
                                         <tr>
                                             <td class="first-column">@ Ucf  •</td>
@@ -417,22 +417,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs No Rev ( New Foe )</h6>
+                <h6>1-8 off DD $ATS Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
+                <h6>1-6 vs Foes off Su Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
+                   <h6>1-6 off Su Loss </h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
+                <h6>2-8 A vs New Foe</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

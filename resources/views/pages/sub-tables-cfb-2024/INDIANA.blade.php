@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-indiana">
     <div class="border-light-red-light-blue-outline-header-indiana">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 182</h6>
+            <h6>OYPR: 5.0</h6>
+            <h6>PASS: 299</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">INDIANA HOOSIERS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG 10  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 5.5  •  BIG 10  •  Rank </small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 93</h6>
+            <h6>DYPR: 3.3</h6>
+            <h6>PASS: 192</h6>
         </div>
     </div>
 
@@ -262,12 +262,12 @@
                                           <tr>
                                                     <td class="first-column">NEBRASKA •</td>
                                                     <td class="categories-border-right">10/19</td>
-                                                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                                                    <td></td>
-                                                     <td style="text-align: center;">-5.5</td>
-                                                     <td class="categories-border-right"></td>
-                                                      <td>51</td>
-                                                      <td class="categories-border-right"></td>
+                                                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                                    <td>52-7</td>
+                                                     <td style="text-align: center;">-6'</td>
+                                                     <td class="categories-border-right">HFW</td>
+                                                      <td>49</td>
+                                                      <td class="categories-border-right"> OVR</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="first-column">WASHINGTON •</td>
@@ -409,7 +409,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
         <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 2-2 • FAVS: 0-0 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-2 • FAVS: 1-0 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
@@ -422,22 +422,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs No Rev ( New Foe )</h6>
+                <h6>4-0 vs Foe off DD $ATS Loss</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
+                <h6>4-1 vs New Foe</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
+                   <h6>0-4 500+ Favs vs F off Away </h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
+                <h6>10-3 Ou H off H vs F off Loss</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>

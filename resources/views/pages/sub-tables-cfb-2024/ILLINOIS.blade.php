@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-ill">
     <div class="border-light-red-light-blue-outline-header-ill">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 130</h6>
+            <h6>OYPR: 3.7</h6>
+            <h6>PASS: 3.7</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">ILLINOIS ILLINI</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG 10  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 5.5  •  BIG 10  •  Rank </small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 161</h6>
+            <h6>DYPR: 4.5</h6>
+            <h6>PASS: 208</h6>
         </div>
     </div>
 
@@ -246,12 +246,12 @@
             <tr>
                 <td class="first-column">MICHIGAN •</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1.5</td>
-                <td class="categories-border-right"></td>
-                <td>43</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-7</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>44</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
             <tr>
                 <td class="first-column">@ Oregon •</td>
@@ -395,7 +395,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-ill">
         <h6 class="fourteen-px"> ILLINI Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-0 • FAVS: 1-0 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-0 • FAVS: 1-0 • DOGS: 6-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-ill">
@@ -408,22 +408,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs No Rev ( New Foe )</h6>
+                <h6>6-1 vs Foes off Su Dog Win</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
+                <h6>off DD W  5-1 A | 5-1 Dogs</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
+                   <h6>7-1 off DD Su$ Win </h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
+                <h6>1-7 oU off BB Su Wins</h6>
                 <h6>( 0-1 )</h6>
             </div>
         </div>
@@ -439,7 +439,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-10</h6>
+                <h6>6-10</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -447,7 +447,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>4-4</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
@@ -501,7 +501,7 @@
             <div class="border-light-red-light-blue-solid-header-ill-between-white">
                 <div class="border-light-red-light-blue-solid-header-ill-between-white-inside">
                     <h6>Home</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-ill-between-white-inside">
                     <h6>H Fav</h6>
@@ -509,11 +509,11 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-ill-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-ill-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>1-0</h6>
                 </div>
             </div>
           

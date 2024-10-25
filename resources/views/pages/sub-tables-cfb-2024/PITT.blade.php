@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-pitt">
     <div class="border-light-red-light-blue-outline-header-pitt">
         <div>
-            <h6>RUSH: 178</h6>
-            <h6>OYPR: 4.2</h6>
-            <h6>PASS: 163</h6>
+            <h6>RUSH: 136</h6>
+            <h6>OYPR: 4.6</h6>
+            <h6>PASS: 271</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">PITTSBURGH PANTHERS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #13</small>
+            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank </small>
         </div>
 
         <div>
-            <h6>RUSH: 85</h6>
-            <h6>DYPR: 3.1</h6>
-            <h6>PASS: 237</h6>
+            <h6>RUSH: 98</h6>
+            <h6>DYPR: 2.6</h6>
+            <h6>PASS: 259</h6>
         </div>
     </div>
 

@@ -263,12 +263,12 @@
             <tr>
                 <td class="first-column">MINNESOTA T</td>
                 <td style="color: black !important;" class="categories-border-right">10/24</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td>48</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-20</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">HDW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -362,7 +362,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 3-4 • FAVS: 6-8 • DOGS: 0-3</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 3-4 • FAVS: 6-8 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -375,8 +375,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Home 4-10 $ATS | 2-13 oU</h6>
-                <h6>( 0-4 )</h6>
+                <h6>Home 5-10 $ATS | 3-13 oU</h6>
+                <h6>( 2-4 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -385,8 +385,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 off Win vs Foe w/ rev</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 off Win vs Foe w/ rev</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -406,7 +406,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-19</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -414,11 +414,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>7-3</h6>
+                <h6>8-3</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-12</h6>
+                <h6>18-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +448,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-7</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -499,7 +499,7 @@
             <div class="">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-17</h6>
+                    <h6>11-17</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
