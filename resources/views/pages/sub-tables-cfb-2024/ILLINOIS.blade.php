@@ -431,7 +431,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-ill">
         <div class="outline-tendencies w-100">
-            <h6> ILLINI ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6> ILLINI ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 
