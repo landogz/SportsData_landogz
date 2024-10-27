@@ -316,7 +316,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($goodCount > 0 && $data->category == 'The Unders')  
+        @if ($badCount > 0 && $data->category == 'The Unders')  
         @php
             $image_display = '';
 
