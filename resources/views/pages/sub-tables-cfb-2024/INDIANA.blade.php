@@ -445,7 +445,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
         <div class="outline-tendencies w-100">
-            <h6>HOOSIERS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>HOOSIERS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 

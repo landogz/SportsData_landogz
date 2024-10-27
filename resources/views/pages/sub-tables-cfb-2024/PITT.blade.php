@@ -443,7 +443,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-pitt">
         <div class="outline-tendencies w-100">
-            <h6>PANTHERS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>PANTHERS ATS RESULTS VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 
