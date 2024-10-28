@@ -265,11 +265,21 @@
             <tr>
                 <td class="first-column">NEBRASKA •</td>
                 <td class="categories-border-right">10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>21-17</td>
+                <td style="text-align: center;">-25</td>
+                <td class="categories-border-right">HFL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Penn St •</td>
+                <td class="categories-border-right">11/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-25</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #CD1446;color: white;">
@@ -282,12 +292,7 @@
             </tr>
           
 
-          <tr>
-                <td class="first-column">NEBRASKA •</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Seven</td>
-            </tr> <tr>
+         <tr>
                 <td class="first-column">@ Penn St •</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -346,11 +351,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">15-7</h6>
+                <h6 style="margin-top:0px;">15-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">15-7</h6>
+                <h6 style="margin-top:0px;">15-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -388,7 +393,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">1-3</h6>
+                <h6 style="margin-top:0px;">2-3</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -396,7 +401,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-5</h6>
+                <h6 style="margin-top:0px;">9-11</h6>
             </div> 
         </div> 
    </div>
@@ -406,7 +411,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 1-4 • FAVS: 3-5 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-4 • FAVS: 3-6 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -419,18 +424,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 off Su Loss vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 off Su Loss vs 500+ Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-7 vs Foes off A ( 7-0 H )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>17-8 vs Foes off A ( 7-1 H )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off RF $ATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 off RF $ATS Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -450,11 +455,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>11-2</h6>
+                <h6>11-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-2</h6>
+                <h6>11-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -488,7 +493,7 @@
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home off Away</h6>
-                <h6>8-2</h6>
+                <h6>8-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB H</h6>

@@ -267,11 +267,21 @@
             <tr>
                 <td class="first-column">@ Alabama •</td>
                 <td class="categories-border-right">10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-34</td>
+                <td style="text-align: center;">14</td>
+                <td class="categories-border-right">RDL</td>
+                <td>56</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">OKLAHOMA •</td>
+                <td class="categories-border-right">11/9</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">13'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>55</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #BD8927;color:white !important;">
@@ -285,12 +295,7 @@
            
       
          
-           <tr>
-                <td class="first-column">@ Alabama •</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-10 oU Game Eight</td>
-            </tr> <tr>
+       <tr>
                 <td class="first-column">OKLAHOMA •</td>
                 <td class="categories-border-right">11/9</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -360,7 +365,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">11-8</h6>
+                <h6 style="margin-top:0px;">11-9</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -368,7 +373,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6 style="margin-top:0px;">8-7</h6>
+                <h6 style="margin-top:0px;">8-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -379,7 +384,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">13-13</h6>
+                <h6 style="margin-top:0px;">13-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -391,7 +396,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">7-12</h6>
+                <h6 style="margin-top:0px;">7-13</h6>
             </div> 
         </div> 
    </div>
@@ -401,7 +406,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-misso">
         <h6 class="fourteen-px">TIGERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 4-1 • FAVS: 1-3 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 4-2 • FAVS: 1-3 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -464,7 +469,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -472,7 +477,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>5-4</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -491,7 +496,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>7-6</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -527,7 +532,7 @@
             <div class="border-orange-violet-solid-header-misso-between-white">
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>Away</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>A Favs</h6>
@@ -535,7 +540,7 @@
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>AwRvg</h6>
@@ -546,7 +551,7 @@
             <div class="">
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>Off Loss</h6>
@@ -554,7 +559,7 @@
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>7-5</h6>
+                    <h6>7-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-misso-between-white-inside">
                     <h6>Non Conf</h6>

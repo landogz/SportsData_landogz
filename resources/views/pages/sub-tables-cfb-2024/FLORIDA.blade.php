@@ -268,11 +268,21 @@
             <tr>
                 <td class="first-column">@ Miami Fla •</td>
                 <td class="categories-border-right">10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-36</td>
+                <td style="text-align: center;">&nbsp;22'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>54</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">N CAROLINA •</td>
+                <td class="categories-border-right">11/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">21</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>54'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
@@ -285,13 +295,7 @@
         
        
          
-          <tr>
-                <td class="first-column">@ Miami Fla •</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;">8-2 Ou Game Eight</td>
-            </tr> <tr>
+       <tr>
                 <td class="first-column">N CAROLINA •</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -362,7 +366,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-7</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -370,7 +374,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6 style="margin-top:0px;">7-4</h6>
+                <h6 style="margin-top:0px;">8-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
             <h6 style="margin-top:0px;">AwRvg</h6>
@@ -385,11 +389,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">5-8</h6>
+                <h6 style="margin-top:0px;">6-8</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">14-9</h6>
+                <h6 style="margin-top:0px;">15-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -403,7 +407,7 @@
 <div class="red-solid-table">
     <div class="border-red-solid-header">
         <h6 class="fourteen-px">SEMINOLES Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-3 • FAVS: 5-1 • DOGS: 0-4
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-3 • FAVS: 5-1 • DOGS: 1-4
              </h6>
     </div>
 
@@ -417,8 +421,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 -500 Dogs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-6 -500 Dogs</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -467,7 +471,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-7</h6>
+                <h6>9-7</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -475,7 +479,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>3-4</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -498,7 +502,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-1</h6>
+                <h6>5-1</h6>
             </div>
         </div>
     </div>
