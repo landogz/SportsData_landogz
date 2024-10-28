@@ -265,7 +265,7 @@
                 <td style="text-align: center;">-14</td>
                 <td class="categories-border-right">NFW</td>
                 <td>49'</td>
-                <td class="categories-border-right"Und></td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr>
                 <td class="first-column">vs Navy**</td>
