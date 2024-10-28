@@ -265,11 +265,21 @@
             <tr>
                 <td class="first-column">OKLAHOMA •</td>
                 <td class="categories-border-right">10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-14</td>
+                <td style="text-align: center;">-18.5</td>
+                <td class="categories-border-right">HFL</td>
+                <td>50</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Arkansas •</td>
+                <td class="categories-border-right">11/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-20</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #1B2B4C;color: white;">
@@ -282,11 +292,6 @@
         
         
           <tr>
-                <td class="first-column">OKLAHOMA •</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-6 ATS Game Eight</td>
-            </tr> <tr>
                 <td class="first-column">@ Arkansas •</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -334,11 +339,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">10-10</h6>
+                <h6 style="margin-top:0px;">10-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">7-10</h6>
+                <h6 style="margin-top:0px;">7-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -376,7 +381,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">3-5</h6>
+                <h6 style="margin-top:0px;">3-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -384,7 +389,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">5-7</h6>
+                <h6 style="margin-top:0px;">5-8</h6>
             </div> 
         </div> 
    </div>
@@ -394,7 +399,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">REBELS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 1-3 • FAVS: 4-3• DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-3 • FAVS: 4-4• DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -417,13 +422,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 off SEC Clash</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-17 off SEC Clash</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 Home Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -438,11 +443,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-9</h6>
+                <h6>5-10</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-7</h6>
+                <h6>2-8</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -476,7 +481,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>4-3</h6>
+                <h6>4-4</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -501,11 +506,11 @@
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>7-1</h6>
+                    <h6>7-2</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>1-0</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>H Dog</h6>
@@ -543,11 +548,11 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>9-8</h6>
+                    <h6>9-9</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>

@@ -267,13 +267,23 @@
             <tr>
                 <td class="first-column">KANSAS •</td>
                 <td class="categories-border-right">10/26</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>29-27</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>56</td>
+                <td class="categories-border-right">Tie</td>
+            </tr> 
+            <tr>
+                <td class="first-column">@ Houston •</td>
+                <td class="categories-border-right">11/2</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>55'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr> 
+            </tr>
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -285,12 +295,6 @@
       
           
             <tr>
-                <td class="first-column">KANSAS •</td>
-                <td class="categories-border-right">10/26</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;">0-7 oU Game Eight</td>
-            </tr> <tr>
                 <td class="first-column">@ Houston •</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -340,11 +344,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">15-6</h6>
+                <h6 style="margin-top:0px;">15-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">13-4</h6>
+                <h6 style="margin-top:0px;">13-5</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -352,7 +356,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">6-1</h6>
+                <h6 style="margin-top:0px;">6-2</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -378,7 +382,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">14-14</h6>
+                <h6 style="margin-top:0px;">14-15</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -386,7 +390,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">16-11</h6>
+                <h6 style="margin-top:0px;">16-12</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -400,7 +404,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 3-1 • FAVS: 6-0 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 3-1 • FAVS: 6-1 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats">
@@ -413,8 +417,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>26-8 Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>26-9 Home Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -423,8 +427,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-5 vs 500 or Worse Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>22-6 vs 500 or Worse Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -444,11 +448,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-5</h6>
+                <h6>12-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-2</h6>
+                <h6>11-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -456,7 +460,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>6-1</h6>
+                <h6>6-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -482,7 +486,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>11-1</h6>
+                <h6>11-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
