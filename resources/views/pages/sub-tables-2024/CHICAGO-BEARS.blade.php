@@ -260,13 +260,24 @@
             <tr>
                 <td class="first-column">@ Washington</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1'</td>
-                <td class="categories-border-right"></td>
-                <td>44</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>15-18</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">RDL</td>
+                <td>46</td>
+                <td class="categories-border-right">Und</td>
             </tr>
+             
+        <tr>
+            <td class="first-column">@ Arizona</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -277,12 +288,7 @@
      
    
         
-        <tr>
-                <td class="first-column">@ Washington</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-8 oU Game Seven</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Arizona</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
@@ -364,7 +370,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-4 • FAVS: 2-0 • DOGS: 8-8</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-5 • FAVS: 2-0 • DOGS: 8-9</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -387,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Ou A vs Foe off Home</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-3 Ou A vs Foe off Home</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -427,7 +433,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-21</h6>
+                <h6>15-22</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -435,11 +441,11 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-20</h6>
+                <h6>13-21</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -458,7 +464,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
         </div>
     </div>

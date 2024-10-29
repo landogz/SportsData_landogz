@@ -259,11 +259,21 @@
         <tr>
             <td class="first-column">@ New England •</td>
             <td style="color: black !important;" class="categories-border-right">10/27</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>22-25</td>
+            <td style="text-align: center;">-7</td>
+            <td class="categories-border-right">RFL</td>
+            <td>41</td>
+            <td class="categories-border-right"> OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">HOUSTON T</td>
+            <td style="color: black !important;" class="categories-border-right">10/31</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-7'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>42</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #0D6953;color: white;">
@@ -278,12 +288,7 @@
     
        
       
-        <tr>
-                <td class="first-column">@ New England •</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="3" style="color: black !important;">^1-6 L7</td>
-                <td colspan="3" style="color: black !important;">0-6 ATS Game Eight</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">HOUSTON T</td>
                 <td style="color: black !important;" class="categories-border-right">10/31</td>
@@ -358,8 +363,8 @@
 <!--### medium-green TABLE SOLID COLOR-->
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
-        <h6 class="fourteen-px">NY JETS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 3-6 • FAVS: 1-0 • DOGS: 6-10</h6>
+        <h6 class="fourteen-px">NY JETS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 2-4 • FAVS: 1-1 • DOGS: 5-9</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -368,27 +373,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NY JETS Q2 TENDENCIES</h6>
+                <h6>NY JETS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-0 off DD Su Win</h6>
+                <h6>3-11 Favs ( 0-4 500- WL )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 vs Foe off DD Su Win</h6>
-                <h6>( 0-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>6-1 Favs vs Foe off Su Loss</h6>
+                <h6>2-10 off Su$ Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 A vs Foe off Su$ Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-10 off Su Fav Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-0 Ou Home Favs</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -422,11 +427,11 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-22</h6>
+                <h6>12-23</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-6</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -434,7 +439,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -453,7 +458,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-2</h6>
+                <h6>5-3</h6>
             </div>
         </div>
     </div>
@@ -481,7 +486,7 @@
             <div class="border-medium-green-solid-header-between-white">
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

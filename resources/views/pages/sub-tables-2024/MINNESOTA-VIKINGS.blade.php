@@ -269,6 +269,16 @@
             <td>46'</td>
             <td class="categories-border-right"> OVR</td>
         </tr>
+        <tr>
+            <td class="first-column">INDIANAPOLIS</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"> </td>
+        </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -281,12 +291,7 @@
    
      
        
-        <tr>
-                <td class="first-column">@ LA Rams T</td>
-                <td style="color: black !important;" class="categories-border-right">10/24</td>
-                <td colspan="3" style="color: black !important;">3-1-1 L5</td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game Seven</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>

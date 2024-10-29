@@ -262,13 +262,24 @@
             <tr>
                 <td class="first-column">@ Detroit</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">11</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-52</td>
+                <td style="text-align: center;">1&nbsp;12'</td>
+                <td class="categories-border-right">RDL</td>
                 <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">NEW ENGLAND</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">1&nbsp;</td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -277,14 +288,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-   
-      
-        <tr>
-                <td class="first-column">@ Detroit</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-6 ATS Game Seven</td>
-            </tr>
         <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
@@ -360,7 +363,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-5 • FAVS: 6-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-6 • FAVS: 6-4 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -373,8 +376,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 off Ndiv vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-5 off Ndiv vs Foe off Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -388,8 +391,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou off BB Loss vs Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-3 Ou off BB Loss vs Ndiv</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -423,7 +426,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-19</h6>
+                <h6>16-20</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -431,7 +434,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -454,7 +457,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-3</h6>
+                <h6>5-4</h6>
             </div>
         </div>
     </div>
