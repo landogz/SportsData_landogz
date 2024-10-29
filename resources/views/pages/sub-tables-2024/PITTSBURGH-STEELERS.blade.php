@@ -265,11 +265,21 @@
         <tr>
             <td class="first-column">NY GIANTS M</td>
             <td style="color: black !important;" class="categories-border-right">10/28</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>26-18</td>
+            <td style="text-align: center;">-6</td>
+            <td class="categories-border-right">HFW</td>
+            <td>37'</td> 
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">11/3</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-6'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>36'</td> 
+            <td></td> 
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-pitts">
@@ -282,12 +292,7 @@
     
      
       
-        <tr>
-                <td class="first-column">NY GIANTS M</td>
-                <td style="color: black !important;" class="categories-border-right">10/28</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Eight</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/3</td>
@@ -362,7 +367,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-3 • FAVS: 3-4 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 6-3 • FAVS: 4-4 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -375,8 +380,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> Home Favs 14-8 | 7-2 Dogs</h6>
-                <h6>( 1-1 )</h6>
+                <h6> Home Favs 15-8 | 7-2 Dogs</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -385,13 +390,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> vs Ndiv 29-20 $ | 16-31 oU</h6>
+                <h6> vs Ndiv 30-20 $ | 17-31 oU</h6>
                 <h6>( 3-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>Away 23-13 $ | 11-24 oU</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 4-4 )</h6>
             </div>
         </div>
     </div>
@@ -406,11 +411,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-14</h6>
+                <h6>11-14</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -448,7 +453,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>6-6</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>

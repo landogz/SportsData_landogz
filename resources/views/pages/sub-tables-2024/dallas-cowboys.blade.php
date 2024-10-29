@@ -119,11 +119,21 @@
         <tr>
             <td class="first-column">@ San Francisco</td>
             <td style="color: black !important;" class="categories-border-right">10/27</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>24-30</td>
+            <td style="text-align: center;">&nbsp;6</td>
+            <td class="categories-border-right">RDT</td>
+            <td>47'</td>
+            <td class="categories-border-right"> OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Atlanta</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">4</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>46'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr class="site-foe">
@@ -137,12 +147,7 @@
         
     
  
-        <tr>
-                <td class="first-column">@ San Francisco</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">1-5 oU Game Seven</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ Atlanta</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>

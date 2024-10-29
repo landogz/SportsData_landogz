@@ -258,11 +258,21 @@
         <tr>
             <td class="first-column"> TENNESSEE</td>
             <td style="color: black !important;" class="categories-border-right">10/27</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>52-14</td>
+            <td style="text-align: center;">-12'</td>
+            <td class="categories-border-right">HFW</td>
+            <td>45'</td>
+            <td class="categories-border-right"> OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Houston</td>
+            <td style="color: black !important;" class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-11</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>45'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
@@ -276,12 +286,6 @@
     
        
    
-        <tr>
-                <td class="first-column"> TENNESSEE</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="4" style="color: black !important;">1-6 ATS Game Seven</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Green Bay •</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
@@ -358,7 +362,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 7-4 • FAVS: 5-0 • DOGS: 5-8</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-4 • FAVS: 6-0 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -376,8 +380,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 500+ off Su Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 500+ off Su Dog Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,7 +406,7 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-14</h6>
+                <h6>25-14</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -410,7 +414,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>12-7</h6>
+                <h6>13-7</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -440,7 +444,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-10</h6>
+                <h6>14-10</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -495,7 +499,7 @@
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-9</h6>
+                    <h6>16-9</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -503,7 +507,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-7</h6>
+                    <h6>15-7</h6>
                 </div>
             </div>
         </div>
