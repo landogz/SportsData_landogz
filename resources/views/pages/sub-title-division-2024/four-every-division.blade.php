@@ -94,8 +94,8 @@
                     <h6>RF 0-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-2</h6>
-                    <h6>RD 2-4</h6>
+                    <h6>HD 2-3</h6>
+                    <h6>RD 3-4</h6>
                 </div>
             </div>
         </div>
@@ -106,15 +106,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>12-15</h6>
+                    <h6>15-16</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>10-16</h6>
+                    <h6>12-17</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>15-11</h6>
+                    <h6>18-12</h6>
                 </div>
                 
             </div>
@@ -123,7 +123,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 6
+                    Rank 5
                 </h6>
             </div>
         </div>
@@ -138,7 +138,7 @@
                     <h6>RF 0-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-2</h6>
+                    <h6>HD 1-2</h6>
                     <h6>RD 0-4</h6>
                 </div>
             </div>
@@ -152,8 +152,8 @@
                     <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-0</h6>
-                    <h6>RD 1-0</h6>
+                    <h6>HD 0-1</h6>
+                    <h6>RD 2-0</h6>
                 </div>
             </div>
         </div>
