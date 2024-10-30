@@ -626,7 +626,7 @@ class OddsController extends Controller
     /*
      * Function Process Half Time Score
     */
-    public function process_halftime_score($odd){
+    public function process_halftime_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0){
         foreach(json_decode($odd->period_summary) as $game_period):
             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
                 if((int)$game_period->period_id == 176):
