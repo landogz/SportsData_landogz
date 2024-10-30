@@ -509,11 +509,11 @@
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>10-13</h6>
+                    <h6>2-5</h6>
                 </div>
                 <div class="border-light-green-dark-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>2-5</h6>
+                    <h6>10-13</h6>
                 </div>
             </div>
         </div>
