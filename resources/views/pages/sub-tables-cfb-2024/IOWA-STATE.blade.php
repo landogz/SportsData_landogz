@@ -415,7 +415,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-iowa-st">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/iowastate.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/2020 Iowa St.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
