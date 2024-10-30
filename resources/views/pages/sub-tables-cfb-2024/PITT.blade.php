@@ -417,7 +417,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-pitt">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/pittsburgh.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/2020 Pitt.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">

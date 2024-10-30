@@ -405,7 +405,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-ill">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/illinois.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/2020 Illinois.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
