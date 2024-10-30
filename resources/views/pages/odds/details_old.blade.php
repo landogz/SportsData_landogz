@@ -16,7 +16,7 @@
     usort($odds, 'sortByRot');
 @endphp
 @forelse ($odds as $odd)
-   @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || $odd[0]->sportsbook_id == 52)   
+   @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5) || $odd[0]->sportsbook_id == 52)   
       @if ($odd[0]->league_id != $current_league)
         <!--  <h4 class="title text-center">
             <div class="container">
