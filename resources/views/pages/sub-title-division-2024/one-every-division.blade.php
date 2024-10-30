@@ -95,7 +95,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 0-3</h6>
-                    <h6>RD 8-1</h6>
+                    <h6>RD 8-2</h6>
                 </div>
             </div>
         </div>
