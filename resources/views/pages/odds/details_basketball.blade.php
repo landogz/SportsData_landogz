@@ -24,7 +24,7 @@ $dataFound = false;
  @endphp
 @foreach ($numbers as $number)
       @forelse ($odds as $odd)
-   @if ($odd[0]->sportsbook_id == 52)   
+   @if ($odd[0]->sportsbook_id == 158)   
       @if (!isset($leagueCounters[$odd[0]->league_id]))
          @php
             $leagueCounters[$odd[0]->league_id] = 0;
