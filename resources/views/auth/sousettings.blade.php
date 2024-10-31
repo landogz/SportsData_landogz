@@ -241,7 +241,7 @@
               <select name="category" class="form-control" required>
                     <option value="The Overs">The Overs</option>
                     <option value="The Unders">The Unders</option>
-                    <option value="Misc">Misc</option>
+                    <option value="Misc_ou">Misc</option>
             </select>
             </div>
 
@@ -419,7 +419,7 @@
               <select name="category_update" id="category_update" class="form-control" required>
                     <option value="The Overs">The Overs</option>
                     <option value="The Unders">The Unders</option>
-                    <option value="Misc">Misc</option>
+                    <option value="Misc_ou">Misc</option>
             </select>
             </div>
 
