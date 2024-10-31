@@ -100,12 +100,14 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/fetchAll_bad', [AdminController::class, 'fetchAll_bad'])->name('fetchAll_bad');
 	Route::get('/fetchAll_ugly', [AdminController::class, 'fetchAll_ugly'])->name('fetchAll_ugly');
 	Route::get('/fetchAll_misc', [AdminController::class, 'fetchAll_misc'])->name('fetchAll_misc');
+	Route::get('/fetchAll_misc_ou', [AdminController::class, 'fetchAll_misc_ou'])->name('fetchAll_misc_ou');
 
 
 	Route::get('/fetchAll_yday', [AdminController::class, 'fetchAll_yday'])->name('fetchAll_yday');
 	Route::get('/fetchAll_bad_yday', [AdminController::class, 'fetchAll_bad_yday'])->name('fetchAll_bad_yday');
 	Route::get('/fetchAll_ugly_yday', [AdminController::class, 'fetchAll_ugly_yday'])->name('fetchAll_ugly_yday');
 	Route::get('/fetchAll_misc_yday', [AdminController::class, 'fetchAll_misc_yday'])->name('fetchAll_misc_yday');
+	Route::get('/fetchAll_misc_yday_ou', [AdminController::class, 'fetchAll_misc_yday_ou'])->name('fetchAll_misc_yday_ou');
 
 	// NFL SETTINGS
 

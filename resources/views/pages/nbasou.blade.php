@@ -31,6 +31,7 @@ a:hover{
     $goodCount = 0; // Initialize counter variable
     $badCount = 0; // Initialize counter variable
     $uglyCount = 0; // Initialize counter variable
+    $miscCount = 0; // Initialize counter variable
     $date_database = '';
     // Calculate the count of items where the category is 'The Good'
     foreach ($combinedData as $data) {
@@ -42,6 +43,9 @@ a:hover{
         }
         if ($data->category == 'The Unders') {
             $badCount++;
+        }
+        if ($data->category == 'Misc') {
+            $miscCount++;
         }
     }
 @endphp
@@ -317,6 +321,160 @@ a:hover{
 @endif 
 @foreach ($combinedData as $data)
         @if ($badCount > 0 && $data->category == 'The Unders')  
+        @php
+            $image_display = '';
+
+            switch ($data->status) {
+              case 'Win':
+                  $image_display = 'img/adds/money.png';
+                  break;
+              case 'Loss':
+                  $image_display = 'img/adds/trash.png';
+                  break;
+              case 'Rain':
+                  $image_display = 'img/adds/rain.png';
+                  break;
+              case 'Rain1':
+                  $image_display = 'img/adds/rain1.png';
+                  break;
+              case 'Push':
+                  $image_display = 'img/adds/push.png';
+                  break;
+              case 'Ghost':
+                  $image_display = 'img/adds/ghost.png';
+                  break;
+              default:
+                  $image_display = $data->logo; // You can set a default image here if needed
+                  break;
+          }
+        @endphp
+   <div class="nba-container18">
+      <div class="nba-container19">
+      {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
+         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+      <span class="team-name team-name-custom-font-size">{{ $data->team_nickname }}</span>
+      </div>
+      <div class="nba-container20">
+         <h1 class="nba-text044"> {{ $data->mrt }}
+         </h1>
+      </div>
+      <div class="nba-container21">
+         <h1 class="nba-text045">
+            <span>{{ $data->one_loss }}
+            </span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container22">
+         <h1 class="nba-text048">
+            <span>{{ $data->two_loss }}
+            </span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container23">
+         <h1 class="nba-text051">{{ $data->type }}</h1>
+      </div>
+      <div class="nba-container24">
+         <h1 class="nba-text052">{!! $data->the_category !!}
+         </h1>
+      </div>
+      <div class="nba-container25">
+         <h1 class="nba-text053">{{ $data->line }}
+         </h1>
+      </div>
+      <div class="nba-container26">
+         <h1 class="nba-text054">
+            <span>{{ $data->avg_line }}
+            </span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container27">
+         <h1 class="nba-text057">
+            <span>{{ $data->avg_ldiff }}
+            </span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container28">
+         <h1 class="nba-text060">{{ $data->ytd }}
+         </h1>
+      </div>
+      <div class="nba-container19 dupimage">
+      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+      @endif
+      </div>
+   </div>
+        @endif
+
+@endforeach
+
+
+
+<!-- misc -->
+@if ($miscCount > 0) 
+<div class="nba-container06">
+   <div class="nba-container07">
+      <div class="nba-container08">
+         <h1 class="nba-text025"></h1>
+      </div>
+      <div class="nba-container09">
+         <h1 class="nba-text025">MRT</h1>
+      </div>
+      <div class="nba-container10">
+         <h1 class="nba-text025">
+            <span>One</span>
+            <br>
+            <span>Loss</span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container11">
+         <h1 class="nba-text025">
+            <span>Two</span>
+            <br>
+            <span>Loss</span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container12">
+         <h1 class="nba-text025">Type</h1>
+      </div>
+      <div class="nba-container13">
+         <h1 class="nba-text025">Misc</h1>
+      </div>
+      <div class="nba-container14">
+         <h1 class="nba-text025">Line</h1>
+      </div>
+      <div class="nba-container15">
+         <h1 class="nba-text025">
+            <span>Avg</span>
+            <br>
+            <span>Line</span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container16">
+         <h1 class="nba-text025">
+            <span>Avg</span>
+            <br>
+            <span>LDiff</span>
+            <br>
+         </h1>
+      </div>
+      <div class="nba-container17">
+         <h1 class="nba-text025">YTD</h1>
+      </div>
+      <div class="nba-container08 dupimage">
+         <h1 class="nba-text025"></h1>
+      </div>
+   </div>
+@endif 
+@foreach ($combinedData as $data)
+        @if ($miscCount > 0 && $data->category == 'Misc')  
         @php
             $image_display = '';
 
