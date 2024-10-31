@@ -272,9 +272,9 @@
             <td style="color: black !important;" class="categories-border-right">11/3</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;"></td>
+            <td style="text-align: center;">&nbsp;3'</td>
             <td class="categories-border-right"></td>
-            <td></td>
+            <td>43'</td>
             <td class="categories-border-right"></td>
         <tr class="site-foe">
                 <td class="first-column"></td>

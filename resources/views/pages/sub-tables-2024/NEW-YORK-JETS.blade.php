@@ -271,9 +271,9 @@
             <td style="color: black !important;" class="categories-border-right">10/31</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;"></td>
+            <td style="text-align: center;">-2</td>
             <td class="categories-border-right"></td>
-            <td></td>
+            <td>42</td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #0D6953;color: white;">

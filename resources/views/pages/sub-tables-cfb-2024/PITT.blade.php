@@ -208,7 +208,7 @@
                       <td class="categories-border-right">9/7</td>
                       <td class="categories-border-right" style="text-align: center !important;">W</td>
                       <td>28-27</td>
-                      <td style="text-align: center;">&nbsp1.5</td>
+                      <td style="text-align: center;">&nbsp;1.5</td>
                       <td class="categories-border-right">ADW</td>
                       <td>63.5</td>
                       <td class="categories-border-right">Und</td>
@@ -219,7 +219,7 @@
                             <td class="categories-border-right">9/14</td>
                             <td class="categories-border-right" style="text-align: center !important;">W</td>
                             <td>38-34</td>
-                            <td style="text-align: center;">&nbsp2.5</td>
+                            <td style="text-align: center;">&nbsp;2.5</td>
                             <td class="categories-border-right">HDW</td>
                             <td>62</td>
                             <td class="categories-border-right">OVR</td>
@@ -230,7 +230,7 @@
                                   <td class="categories-border-right">9/21</td>
                                   <td class="categories-border-right" style="text-align: center !important;">W</td>
                                   <td>73-17</td>
-                                  <td style="text-align: center;">&nbsp0</td>
+                                  <td style="text-align: center;">&nbsp;0</td>
                                   <td class="categories-border-right"></td>
                                   <td>0</td>
                                   <td class="categories-border-right">OVR</td>
@@ -272,9 +272,9 @@
                                             <td class="categories-border-right">11/2</td>
                                             <td class="categories-border-right" style="text-align: center !important;"></td>
                                             <td></td>
-                                            <td style="text-align: center;"></td>
+                                            <td style="text-align: center;">&nbsp;7'</td>
                                             <td class="categories-border-right"></td>
-                                            <td></td>
+                                            <td>58</td>
                                             <td class="categories-border-right"></td>
                                         </tr>
                                           <tr style="background-color: #FFB81C;color: white;">

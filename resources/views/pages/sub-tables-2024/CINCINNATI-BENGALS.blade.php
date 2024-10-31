@@ -269,6 +269,17 @@
                 <td>48</td>
                 <td class="categories-border-right"></td>
             </tr>
+              
+        <tr>
+            <td class="first-column">LAS VEGAS</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">-7'</td>
+            <td class="categories-border-right"></td>
+            <td>46</td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -281,12 +292,7 @@
     
      
      
-        <tr>
-                <td class="first-column">PHILADELPHIA</td>
-                <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-6 ATS Game Eight</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
