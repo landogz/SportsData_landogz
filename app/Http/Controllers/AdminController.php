@@ -417,7 +417,7 @@ public function fetchAll_misc_ou() {
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
-        ->where('nbamins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc_ou') // Additional condition on 'team_id'
         ->where('nbamins.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
@@ -906,7 +906,7 @@ public function fetchAll_misc_yday_ou() {
         ->where('teams.sport_id', 2) // Additional condition on 'sport_id'
         ->where('teams.league_id', 3) // Additional condition on 'league_id'
         ->where('nbamins.team_id', '!=', 506) // Additional condition on 'team_id'
-        ->where('nbamins.category', 'Misc') // Additional condition on 'team_id'
+        ->where('nbamins.category', 'Misc_ou') // Additional condition on 'team_id'
         ->where('nbamins.game', 'yesterday') // Additional condition on 'game yday/today'
         ->orderBy('nbamins.id')
         ->get();
