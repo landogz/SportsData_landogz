@@ -44,7 +44,7 @@ a:hover{
         if ($data->category == 'The Unders') {
             $badCount++;
         }
-        if ($data->category == 'Misc') {
+        if ($data->category == 'Misc_ou') {
             $miscCount++;
         }
     }
@@ -474,7 +474,7 @@ a:hover{
    </div>
 @endif 
 @foreach ($combinedData as $data)
-        @if ($miscCount > 0 && $data->category == 'Misc')  
+        @if ($miscCount > 0 && $data->category == 'Misc_ou')  
         @php
             $image_display = '';
 
