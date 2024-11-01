@@ -262,12 +262,12 @@
             <tr>
                 <td class="first-column">PHILADELPHIA</td>
                 <td style="color: black !important;" class="categories-border-right">10/27</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-37</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFL</td>
                 <td>48</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
               
         <tr>
@@ -366,7 +366,7 @@
 <!--### light-orange-with-dark-color TABLE SOLID COLOR-->
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
-        <h6 class="fourteen-px">BENGALS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
+        <h6 class="fourteen-px">BENGALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 9-3 • FAVS: 8-2 • DOGS: 6-2</h6>
     </div>
 
@@ -376,7 +376,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BENGALS Q2 TENDENCIES</h6>
+                <h6>BENGALS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
