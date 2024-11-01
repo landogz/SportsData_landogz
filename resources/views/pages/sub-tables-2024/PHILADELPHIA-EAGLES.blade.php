@@ -262,9 +262,9 @@
             <td class="first-column">@ Cincinnati</td>
             <td style="color: black !important;" class="categories-border-right">10/27</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
-            <td>17-37</td>
+            <td>37-17</td>
             <td style="text-align: center;">-3</td>
-            <td class="categories-border-right">HFL</td>
+            <td class="categories-border-right">ADW</td>
             <td>48</td>
             <td class="categories-border-right"> OVR</td>
         </tr>
