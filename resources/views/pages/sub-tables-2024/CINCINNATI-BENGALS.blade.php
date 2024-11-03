@@ -386,7 +386,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>3-11 off Div vs 500- Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -396,7 +396,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-11 oU off Su Win vs Div</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

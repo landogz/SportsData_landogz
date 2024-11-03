@@ -385,12 +385,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>17-7 vs Foes off BB Losses</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>off Win 18-7 H | 8-18 A</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -400,7 +400,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-12 oU vs Foe off DD Loss</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
