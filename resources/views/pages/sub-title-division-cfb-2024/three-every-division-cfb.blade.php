@@ -118,15 +118,15 @@
               <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>20-11</h6>
+                    <h6>20-13</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>12-18</h6>
+                    <h6>12-20</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>10-21</h6>
+                    <h6>10-23</h6>
                 </div>
               </div>
            </div>
@@ -146,7 +146,7 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>3-5</h6>
+                    <h6>3-7</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>

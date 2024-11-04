@@ -282,11 +282,21 @@
                                                 <tr>
                                                     <td class="first-column"> @ Michigan St •</td>
                                                     <td class="categories-border-right">11/2</td>
+                                                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                                    <td>47-10</td>
+                                                     <td style="text-align: center;">-8</td>
+                                                     <td class="categories-border-right">RFW</td>
+                                                      <td>50'</td>
+                                                      <td class="categories-border-right"> OVR</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="first-column">MICHIGAN •</td>
+                                                    <td class="categories-border-right">11/9</td>
                                                     <td class="categories-border-right" style="text-align: center !important;"></td>
                                                     <td></td>
-                                                     <td style="text-align: center;">-7'</td>
+                                                     <td style="text-align: center;"></td>
                                                      <td class="categories-border-right"></td>
-                                                      <td>51'</td>
+                                                      <td></td>
                                                       <td class="categories-border-right"></td>
                                                 </tr>
                                                 <tr style="background-color: #A71C20;color: white;">
@@ -297,12 +307,7 @@
                                                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                                                 </tr>
                                              
-                                                      <tr>
-                                                        <td class="first-column"> @ Michigan St •</td>
-                                                        <td class="categories-border-right">11/2</td>
-                                                        <td colspan="3" style="color: black !important;"></td>
-                                                        <td colspan="3" style="color: black !important;">2-6 ATS Game Nine</td>
-                                                    </tr>
+                                          
                   
                                                     <tr>
                                                               <td class="first-column">MICHIGAN •</td>
@@ -372,11 +377,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">7-11</h6>
+                <h6 style="margin-top:0px;">8-11</h6>
             </div>    
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6 style="margin-top:0px;">2-1</h6>
+                <h6 style="margin-top:0px;">3-1</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -384,14 +389,14 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6 style="margin-top:0px;">3-5</h6>
+                <h6 style="margin-top:0px;">4-5</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">9-6</h6>
+                <h6 style="margin-top:0px;">10-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -403,7 +408,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">8-9</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div> 
         </div> 
    </div>
@@ -414,7 +419,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
         <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 2-2 • FAVS: 2-0 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-2 • FAVS: 3-0 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
@@ -437,8 +442,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>1-4 500+ Favs vs F off Away </h6>
-                <h6>( 1-0 )</h6>
+                   <h6>2-4 500+ Favs vs F off Away </h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -477,11 +482,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>7-9</h6>
+                <h6>8-9</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-0</h6>
+                <h6>3-0</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -489,7 +494,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>3-4</h6>
+                <h6>4-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -504,7 +509,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -540,11 +545,11 @@
             <div class="border-light-red-light-blue-solid-header-indiana-between-white">
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Away</h6>
-                    <h6>7-6</h6>
+                    <h6>8-6</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
-                    <h6>1-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>A Dog</h6>
@@ -552,14 +557,14 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>7-4</h6>
+                    <h6>8-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
             <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>7-4</h6>
+                    <h6>8-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Off Loss</h6>
@@ -567,7 +572,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>12-11</h6>
+                    <h6>13-11</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-indiana-between-white-inside">
                     <h6>Vs NConf</h6>
