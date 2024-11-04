@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Models\Teams;
+use App\Models\Odds;
 
 
 
@@ -16,23 +17,39 @@ class MatchupController extends Controller
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
-
+        $countNotVs = 0;
+        
         // Check if the request was successful (status code 2xx)
         if ($response->successful()) {
             // Decode JSON data into PHP array
             $decodedData = $response->json();
             
-            // // Access data in the array
+            // Access data in the array
             foreach ($decodedData as $timestampKey => $timestampData) {
                 $length = strlen($timestampKey);
-           
+                
                 // Splice 3 characters from the end
                 $splicedString = substr($timestampKey, 0, $length - 3);
                 $lastThreeCharacters = substr($timestampKey, -3);
                 $decodedData[$timestampKey]['event_id'] = $splicedString;
                 $decodedData[$timestampKey]['rot'] = $lastThreeCharacters;
+        
+                // Reset countNotVs for each timestampKey
+                $countNotVs = 0;
+        
+                foreach ($decodedData[$timestampKey]['colGameRoles'] as $role) {
+                    // Count instances of game roles that do not contain "vs"
+                    if (strpos($role, 'vs') === false) {
+                        $countNotVs++;
+                    }
+                }
+        
+                // Assign the count to 'novs'
+                $decodedData[$timestampKey]['novs'] = $countNotVs;
             }
-            // dd($decodedData);
+        
+        //    dd($decodedData);
+            
             // You can return the data or perform additional actions as needed
             return view('pages.matchup')->with('data', $decodedData);
         } 
@@ -40,6 +57,17 @@ class MatchupController extends Controller
     public function yourMethod($id)
 {
     $team = Teams::where('team_id', $id)->first();
+            // Access the database using the DB facade
+         
+    
+            // Process the result or perform any database-related logic
+            return $team;
+}
+public function getLines($id, $rot)
+{
+    $team = Odds::where('event_id', $id)
+    ->where('rot', $rot) // Assuming there's a 'rotation' column
+    ->first();
             // Access the database using the DB facade
          
     
