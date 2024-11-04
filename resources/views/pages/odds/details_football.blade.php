@@ -23,7 +23,7 @@
 @endphp
 
 @forelse ($odds as $odd_league1)
-@if ($odd_league1[0]->sportsbook_id == 52)   
+@if ($odd_league1[0]->sportsbook_id == 158)   
       @php  
          $eventDate = \Carbon\Carbon::parse($odd_league1[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
@@ -53,7 +53,7 @@
 @endforelse
 
 @forelse ($odds as $odd)
-   @if ($odd[0]->sportsbook_id == 52)   
+   @if ($odd[0]->sportsbook_id == 158)   
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
