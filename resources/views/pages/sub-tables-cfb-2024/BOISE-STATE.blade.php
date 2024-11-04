@@ -266,11 +266,21 @@
             <tr>
                 <td class="first-column">SAN DIEGO ST • •</td>
                 <td class="categories-border-right">11/1</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-24</td>
+                <td style="text-align: center;">-24'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>55'</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">NEVADA •</td>
+                <td class="categories-border-right">11/9</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-23'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>57'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F47940;color: white;">
@@ -282,12 +292,7 @@
             </tr>
 
        
-            <tr>
-                <td class="first-column">SAN DIEGO ST • •</td>
-                <td class="categories-border-right">11/1</td>
-                <td colspan="3" style="color: black !important;">2-7 L9</td>
-                <td colspan="3" style="color: black !important;">3-0 ATS Game Eight</td>
-            </tr>
+         
   
       <tr>
                 <td class="first-column">NEVADA •</td>
@@ -343,11 +348,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">13-7</h6>
+                <h6 style="margin-top:0px;">14-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">12-7</h6>
+                <h6 style="margin-top:0px;">13-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -355,7 +360,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">8-4</h6> 
+                <h6 style="margin-top:0px;">9-4</h6> 
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -381,7 +386,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">12-14</h6>
+                <h6 style="margin-top:0px;">13-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -393,7 +398,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-9</h6>
+                <h6 style="margin-top:0px;">10-9</h6>
             </div> 
         </div> 
    </div>
@@ -404,7 +409,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-boise">
         <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-2 • FAVS: 4-3 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-2 • FAVS: 5-3 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-boise">
@@ -427,8 +432,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>3-10 H vs Foes w Revenge</h6>
-                <h6>( 0-0 )</h6>
+                   <h6>4-10 H vs Foes w Revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -448,11 +453,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>10-5</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>10-5</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -460,7 +465,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>8-3</h6>
+                <h6>9-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -486,7 +491,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

@@ -279,6 +279,16 @@
             <tr>
                 <td class="first-column">MAINE</td>
                 <td class="categories-border-right">11/2</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>59-7</td>
+                <td style="text-align: center;">-37'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>48'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Missouri •</td>
+                <td class="categories-border-right">11/9</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -296,12 +306,7 @@
         
     
           
-       <tr>
-                <td class="first-column">MAINE</td>
-                <td class="categories-border-right">11/2</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">8-1 SU Game Nine</td>
-            </tr> <tr>
+    <tr>
                 <td class="first-column">@ Missouri •</td>
                 <td class="categories-border-right">11/9</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -345,11 +350,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">12-12</h6>
+                <h6 style="margin-top:0px;">13-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">12-10</h6>
+                <h6 style="margin-top:0px;">13-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -387,7 +392,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">7-6</h6>
+                <h6 style="margin-top:0px;">8-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -395,7 +400,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">12-12</h6>
+                <h6 style="margin-top:0px;">13-12</h6>
             </div> 
         </div> 
    </div>
@@ -404,8 +409,8 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">SOONERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 3-3 • FAVS: 4-6 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">SOONERS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 4-1 • AWAY: 0-3 • FAVS: 4-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -414,27 +419,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SOONERS Q3 TRENDS</h6>
+                <h6>SOONERS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 H vs Foe off Dog role</h6>
-                <h6>( 0-1 )</h6>
+                <h6>5-1 Dogs  ( 5-2 Ou Dogs )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 vs Conf w No Revenge</h6>
-                <h6>( 1-1 )</h6>
+                <h6>10-4 off DD Win vs 500+</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Ou off Su Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>2-8 vs Foe off Su Away Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-7 Ou Favs vs Foe off A</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-4 L5 Away Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
