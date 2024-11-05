@@ -266,7 +266,7 @@
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>30-27</td>
             <td style="text-align: center;">-3'</td>
-            <td class="categories-border-right">HFL</td>
+            <td class="categories-border-right">RFL</td>
             <td>48'</td>
             <td class="categories-border-right"> OVR</td>
         </tr>
