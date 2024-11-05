@@ -269,11 +269,21 @@
                 <tr>
                     <td class="first-column">@ Baltimore</td>
                     <td style="color: black !important;" class="categories-border-right">11/3</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>10-41</td>
+                    <td style="text-align: center;">&nbsp;9</td>
+                    <td class="categories-border-right">RDL</td>
+                    <td>46'</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Kansas City</td>
+                    <td style="color: black !important;" class="categories-border-right">11/10</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;9'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>45'</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #002A5C;color: white;">
@@ -284,12 +294,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
            
-        <tr>
-                <td class="first-column">@ Baltimore</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-5 Ou Game Nine</td>
-            </tr>
+     
+
+
+
+
+
+
+
         <tr>
                 <td class="first-column">@ Kansas City</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -358,7 +370,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-5 • FAVS: 1-3 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-6 • FAVS: 1-4 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">
@@ -371,8 +383,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 RD's 5+ pts</h6>
-                <h6>( 0-0)</h6>
+                <h6>10-3 RD's 5+ pts</h6>
+                <h6>( 0-1)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -381,13 +393,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-16 oU vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-16 oU vs 500+ Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 oU off Su Wn</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-10 oU off Su Wn</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -421,7 +433,7 @@
         <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-border">
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-18</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -429,11 +441,11 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-14</h6>
+                <h6>15-14</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-13</h6>
+                <h6>13-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +460,7 @@
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>8-13</h6>
+                <h6>9-13</h6>
             </div>
             <div class="tendecies-crimson-orange-with-darky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -495,7 +507,7 @@
             <div class="">
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-16</h6>
+                    <h6>9-17</h6>
                 </div>
                 <div class="border-crimson-orange-with-darky-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

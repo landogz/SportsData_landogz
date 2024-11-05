@@ -366,8 +366,8 @@
 <!--### pure-yellow-with-black-color TABLE SOLID COLOR-->
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
-        <h6 class="fourteen-px">STEELERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 6-3 • FAVS: 4-4 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-2 • FAVS: 6-4 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>STEELERS Q2 TENDENCIES</h6>
+                <h6>STEELERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> Home Favs 15-8 | 7-2 Dogs</h6>
-                <h6>( 2-1 )</h6>
+                <h6> 7-2 off Su$ Loss vs Div</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>29-12 vs 500+ Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>5-1 vs Div off DD Su Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> vs Ndiv 30-20 $ | 17-31 oU</h6>
-                <h6>( 3-3 )</h6>
+                <h6> 2-10 if 667+ vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Away 23-13 $ | 11-24 oU</h6>
-                <h6>( 4-4 )</h6>
+                <h6>4-17 oU vs Foe off DD Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

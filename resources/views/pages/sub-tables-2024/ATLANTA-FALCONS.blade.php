@@ -270,11 +270,21 @@
             <tr>
                 <td class="first-column">DALLAS</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-21</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">HFW</td>
+                <td>52</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ New Orleans •</td>
+                <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-2'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: black;color:white;">
@@ -294,12 +304,7 @@
 
         
        
-            <tr>
-                <td class="first-column">DALLAS</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@ New Orleans •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -379,7 +384,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9=12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 2-5 • FAVS: 4-3 • DOGS: 2-7 </h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 2-5 • FAVS: 5-3 • DOGS: 2-7 </h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -392,8 +397,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-1 vs Foe off 1 Score Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-1 vs Foe off 1 Score Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -423,11 +428,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-25</h6>
+                <h6>13-25</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-17</h6>
+                <h6>7-17</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -435,7 +440,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>8-19</h6>
+                <h6>10-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -461,7 +466,7 @@
         <div class="">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-15</h6>
+                <h6>9-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -516,7 +521,7 @@
             <div class="">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-17</h6>
+                    <h6>9-17</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -524,7 +529,7 @@
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-9</h6>
+                    <h6>15-9</h6>
                 </div>
             </div>
         </div>

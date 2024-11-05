@@ -274,11 +274,21 @@
             <tr>
                 <td class="first-column">DENVER</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>41-10</td>
+                <td style="text-align: center;">-9</td>
+                <td class="categories-border-right">HFW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column"> CINCINNATI • T</td>
+                <td style="color: black !important;" class="categories-border-right">11/7</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-9'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-baltimore">
@@ -295,12 +305,7 @@
      
       
      
-        <tr>
-                <td class="first-column">DENVER</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 oU Game Nine</td>
-            </tr>
+       
         <tr>
                 <td class="first-column"> CINCINNATI • T</td>
                 <td style="color: black !important;" class="categories-border-right">11/7</td>
@@ -375,7 +380,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 7-8 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-4 • FAVS: 8-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -388,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 vs off Div Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>15-4 vs off Div Game</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -457,7 +462,7 @@
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-11</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -512,7 +517,7 @@
             <div class="">
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-8</h6>
+                    <h6>17-8</h6>
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -520,7 +525,7 @@
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-7</h6>
+                    <h6>16-7</h6>
                 </div>
             </div>
         </div>

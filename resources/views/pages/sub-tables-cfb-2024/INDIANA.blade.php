@@ -418,8 +418,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
-        <h6 class="fourteen-px">HOOSIERS Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-2 • FAVS: 3-0 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOOSIERS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 0-4 • AWAY: 3-2 • FAVS: 0-2 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
@@ -428,27 +428,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HOOSIERS Q3 TENDENCIES</h6>
+                <h6>HOOSIERS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs Foe off DD $ATS Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-10 vs Foes off Home</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs New Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-10 Home Games ( 0-6 L6 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>2-4 500+ Favs vs F off Away </h6>
-                <h6>( 1-1 )</h6>
+                   <h6>18-5 Ou vs Foes off $ATS W</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-4 Ou H off H vs F off Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>12-4 Ou A vs Foe off Away</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

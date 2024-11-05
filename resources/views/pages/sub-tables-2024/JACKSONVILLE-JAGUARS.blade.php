@@ -269,11 +269,21 @@
         <tr>
                 <td class="first-column">@ Philadelphia</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-28</td>
+                <td style="text-align: center;">&nbsp;7'</td>
+                <td class="categories-border-right">RDW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">MINNESOTA</td>
+                <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;7'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-jaguars">
@@ -283,12 +293,13 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ Philadelphia</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">0-5 oU Game Nine</td>
-            </tr>
+      
+
+
+
+
+
+
         <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -357,7 +368,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 2-1 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-3 • FAVS: 2-1 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -375,8 +386,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 vs NFC  ( 1-6 Home )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-12 vs NFC  ( 1-6 Home )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -420,7 +431,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-21</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -428,7 +439,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-18</h6>
+                <h6>12-18</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -447,7 +458,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

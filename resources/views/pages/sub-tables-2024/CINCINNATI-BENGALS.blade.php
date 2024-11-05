@@ -273,11 +273,21 @@
         <tr>
             <td class="first-column">LAS VEGAS</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>41-24</td>
+            <td style="text-align: center;">-8</td>
+            <td class="categories-border-right">HFW</td>
+            <td>44</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Baltimore • T</td>
+            <td style="color: black !important;" class="categories-border-right">11/7</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-7'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>46</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-cincinnati">
@@ -293,12 +303,7 @@
      
      
      
-        <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">5-0 L5</td>
-                <td colspan="3" style="color: black !important;">1-8 oU Game Nine</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Baltimore • T</td>
                 <td style="color: black !important;" class="categories-border-right">11/7</td>
@@ -367,7 +372,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 9-3 • FAVS: 8-2 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 9-3 • FAVS: 8-2 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -380,8 +385,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 Favs off DD Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-8 Favs off DD Su Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -411,11 +416,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-16</h6>
+                <h6>20-16</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-8</h6>
+                <h6>13-8</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -423,7 +428,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>14-9</h6>
+                <h6>15-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -453,7 +458,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-3</h6>
+                <h6>5-3</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -504,7 +509,7 @@
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-7</h6>
+                    <h6>16-7</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

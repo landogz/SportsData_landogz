@@ -272,11 +272,21 @@
         <tr>
             <td class="first-column">@ Cincinnati</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>24-41</td>
+            <td style="text-align: center;">&nbsp;8</td>
+            <td class="categories-border-right">RDL</td>
+            <td>44</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;7'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>46</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -287,12 +297,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-        <tr>
-                <td class="first-column">@ Cincinnati</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">0-5 L5</td>
-                <td colspan="3" style="color: black !important;">0-5 ATS Game Thirteen</td>
-            </tr>
+    
+
+
+
+
+
+
+
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/10</td>
@@ -361,7 +373,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-2 • FAVS: 3-4 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-3 • FAVS: 3-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -374,13 +386,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>25-14 Away ( 11-2 vs Div )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>25-15 Away ( 11-2 vs Div )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>16-4 Away off BB Losses</h6>
-                <h6>( 0-0 )</h6>
+                <h6>16-5 Away off BB Losses</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -389,8 +401,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 L7 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-2 L8 Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -424,7 +436,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-21</h6>
+                <h6>17-22</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -432,11 +444,11 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-11</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -506,7 +518,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-9</h6>
+                    <h6>12-10</h6>
                 </div>
             </div>
         </div>
