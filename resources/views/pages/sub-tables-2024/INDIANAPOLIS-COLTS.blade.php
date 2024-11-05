@@ -379,7 +379,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COLTS Q2 TENDENCIES</h6>
+                <h6>COLTS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
