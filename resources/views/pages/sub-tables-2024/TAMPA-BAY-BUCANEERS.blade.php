@@ -268,13 +268,24 @@
                 <tr>
                     <td class="first-column">@ Kansas City M</td>
                     <td style="color: black !important;" class="categories-border-right">11/4</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;9'</td>
-                    <td class="categories-border-right"></td>
-                    <td>45'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                    <td>24-30</td>
+                    <td style="text-align: center;">&nbsp;8</td>
+                    <td class="categories-border-right">RDW</td>
+                    <td>46</td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
+                
+        <tr>
+            <td class="first-column">SAN FRANCISCO</td>
+            <td style="color: black !important;" class="categories-border-right">11/10</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -286,12 +297,7 @@
       
        
   
-        <tr>
-                <td class="first-column">@ Kansas City M</td>
-                <td style="color: black !important;" class="categories-border-right">11/4</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">0-4 oU Game Nine</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -361,7 +367,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 6-6 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 6-3 • FAVS: 6-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -424,7 +430,7 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-20</h6>
+                <h6>22-20</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -432,7 +438,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-6</h6>
+                <h6>11-6</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -451,7 +457,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-11</h6>
+                <h6>12-11</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -506,7 +512,7 @@
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-13</h6>
+                    <h6>15-13</h6>
                 </div>
             </div>
         </div>

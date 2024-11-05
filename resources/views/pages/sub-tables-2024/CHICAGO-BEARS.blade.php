@@ -271,11 +271,21 @@
         <tr>
             <td class="first-column">@ Arizona</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>9-29</td>
+            <td style="text-align: center;">&nbsp;1</td>
+            <td class="categories-border-right">RDL</td>
+            <td>45</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">NEW ENGLAND</td>
+            <td style="color: black !important;" class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">Pk</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>44'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #26445f;color:white;">
@@ -289,12 +299,7 @@
    
         
        
-        <tr>
-                <td class="first-column">@ Arizona</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Eight</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">NEW ENGLAND</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -369,8 +374,8 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">BEARS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-5 • FAVS: 2-0 • DOGS: 8-9</h6>
+        <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 4-5 • FAVS: 0-4 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -379,26 +384,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BEARS Q2 TENDENCIES</h6>
+                <h6>BEARS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 500+ vs Foe off Div</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-8 off Su Fav Loss vs Ndiv</h6>
+                <h6>HFs  5-3 vs Div | 1-8 vs NDiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou A vs Foe off Home</h6>
-                <h6>( 1-1 )</h6>
+                <h6>1-10 Favs vs Ndiv Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-16 oU Dogs vs Foe off Loss</h6>
+                <h6>2-10 vs Foe off DD Su Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>5-12 off Div ( 1-6 Dogs )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -433,7 +438,7 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>15-22</h6>
+                <h6>15-23</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -441,11 +446,11 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-21</h6>
+                <h6>13-22</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-16</h6>
+                <h6>10-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -464,7 +469,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-6</h6>
+                <h6>4-7</h6>
             </div>
         </div>
     </div>

@@ -270,11 +270,21 @@
             <tr>
                 <td class="first-column">@ Carolina •</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>22-23</td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right">RFL</td>
+                <td>43</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">ATLANTA •</td>
+                <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-7</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #827136;color:white;">
@@ -286,12 +296,7 @@
             </tr>  
      
      
-        <tr>
-                <td class="first-column">@ Carolina •</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">^1-3 L4 / 0-3 L3A</td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Nine</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">ATLANTA •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -361,7 +366,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-5 • FAVS: 5-3 • DOGS: 1-7</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-5 • FAVS: 5-4 • DOGS: 1-7</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -379,8 +384,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 L11 Games</h6>
-                <h6>(  0-0 )</h6>
+                <h6>1-11 L11 Games</h6>
+                <h6>(  0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -389,8 +394,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 oU vs Div off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 oU vs Div off Su Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -424,11 +429,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>4-6</h6>
+                <h6>19-20</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-11</h6>
+                <h6>8-12</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -436,7 +441,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>4-6</h6>
+                <h6>4-7</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -455,7 +460,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-6</h6>
+                <h6>7-7</h6>
             </div>
         </div>
     </div>
@@ -483,7 +488,7 @@
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>3-5</h6>
+                    <h6>3-6</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -498,7 +503,7 @@
             <div class="">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>11-15</h6>
+                    <h6>11-16</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

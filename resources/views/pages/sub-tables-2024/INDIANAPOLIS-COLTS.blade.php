@@ -272,11 +272,21 @@
         <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td style="color: black !important;" class="categories-border-right">11/3</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-21</td>
+                <td style="text-align: center;">&nbsp;5'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>46'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column"> BUFFALO</td>
+                <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-colts">
@@ -286,12 +296,12 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-        <tr>
-                <td class="first-column">@ Minnesota</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;">2-6 ATS Game Nine</td>
-            </tr>
+       
+
+
+
+
+
         <tr>
                 <td class="first-column"> BUFFALO</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -360,7 +370,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-1 • FAVS: 7-3 • DOGS: 3-2</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-2 • FAVS: 7-3 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -373,13 +383,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-10 vs Ndiv ( 13-3 A )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>23-11 vs Ndiv ( 13-4 A )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>20-8 vs Foes off Ndiv Gm</h6>
-                <h6>( 0-0 )</h6>
+                <h6>20-9 vs Foes off Ndiv Gm</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -388,8 +398,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs NFC Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 vs NFC Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -423,7 +433,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -431,7 +441,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>14-8</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -454,7 +464,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-3</h6>
+                <h6>7-4</h6>
             </div>
         </div>
     </div>
@@ -505,7 +515,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-6</h6>
+                    <h6>17-7</h6>
                 </div>
             </div>
         </div>

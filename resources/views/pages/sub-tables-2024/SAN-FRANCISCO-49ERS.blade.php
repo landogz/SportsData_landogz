@@ -358,8 +358,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 5-5 • FAVS: 4-8 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-3 • FAVS: 8-4 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -368,27 +368,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>49ERS Q2 TENDENCIES</h6>
+                <h6>49ERS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-14 Home | 5-14 Favs</h6>
-                <h6>( 1-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>8-19 off Su Loss</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-15 vs 500- Foes</h6>
+                <h6>7-0 vs Foes off BB Su$ Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 vs Division Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>5-1 off Su Fav Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>off Ndiv 10-4 500+ | 2-8 500-</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-10 oU 2nd BB Ndiv</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

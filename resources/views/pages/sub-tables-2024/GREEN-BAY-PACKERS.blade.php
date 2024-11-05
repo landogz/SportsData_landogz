@@ -273,11 +273,21 @@
         <tr>
             <td class="first-column">DETROIT •</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>14-24</td>
+            <td style="text-align: center;">&nbsp;2'</td>
+            <td class="categories-border-right">HDL</td>
+            <td>48'</td>
+            <td class="categories-border-right"> Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;3'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>48'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
@@ -292,12 +302,7 @@
    
         
     
-        <tr>
-                <td class="first-column">DETROIT •</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
-                <td colspan="3" style="color: black !important;">1-5 oU Game Nine</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/10</td>
@@ -366,7 +371,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q3 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 6-3</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -384,8 +389,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 Home Games</h6>
-                <h6>(0-0 )</h6>
+                <h6>11-5 Home Games</h6>
+                <h6>(0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -410,7 +415,7 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>24-14</h6>
+                <h6>24-15</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -418,11 +423,11 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-1</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-8</h6>
+                <h6>19-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -448,7 +453,7 @@
         <div class="">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>18-8</h6>
+                <h6>18-9</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -477,11 +482,11 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-1</h6>
+                    <h6>0-2</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>6-2</h6>
+                    <h6>6-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -503,7 +508,7 @@
             <div class="">
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-8</h6>
+                    <h6>15-9</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

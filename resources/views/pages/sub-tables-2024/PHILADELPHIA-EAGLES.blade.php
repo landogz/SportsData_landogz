@@ -271,11 +271,21 @@
         <tr>
             <td class="first-column">JACKSONVILLE</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>28-23</td>
+            <td style="text-align: center;">-7'</td>
+            <td class="categories-border-right">HFL</td>
+            <td>46'</td>
+            <td class="categories-border-right"> OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Dallas •</td>
+            <td style="color: black !important;" class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-7'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>45'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
@@ -289,12 +299,7 @@
      
       
       
-        <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ Dallas •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -371,7 +376,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-5 • FAVS: 7-5 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 2-5 • FAVS: 4-4 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -384,22 +389,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-7 vs Foes off BB Losses</h6>
+                <h6>13-4 Favs off DD $ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>off Win 18-7 H | 8-18 A</h6>
+                <h6>9-2 500+ aft Score 35 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 RD's vs 500+ Foes</h6>
+                <h6>Rvng:  w 13-7 | vs 6-13</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU vs Foe off DD Loss</h6>
+                <h6>17-6 Ou HF's off Ndiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -415,11 +420,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-17</h6>
+                <h6>17-18</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -453,7 +458,7 @@
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-12</h6>
+                <h6>11-13</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -508,7 +513,7 @@
             <div class="">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-14</h6>
+                    <h6>9-15</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

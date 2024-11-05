@@ -77,12 +77,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC North</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 2-2</h6>
-                    <h6>RF 3-3</h6>
+                    <h6>HF 0-0</h6>
+                    <h6>RF 1-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 3-3</h6>
-                    <h6>RD 2-2</h6>
+                    <h6>HD 1-1</h6>
+                    <h6>RD 0-0</h6>
                 </div>
             </div>
 
@@ -91,12 +91,12 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 13-5</h6>
-                    <h6>RF 5-4</h6>
+                    <h6>HF 5-7</h6>
+                    <h6>RF 5-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-2</h6>
-                    <h6>RD 6-5</h6>
+                    <h6>HD 1-1</h6>
+                    <h6>RD 5-2</h6>
                 </div>
             </div>
         </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>41-23</h6>
+                    <h6>18-17</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>35-26</h6>
+                    <h6>18-14</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>27-27</h6>
+                    <h6>21-14</h6>
                 </div>
                 
             </div>
@@ -124,7 +124,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 1
+                    Rank 3
                 </h6>
             </div>
         </div>
@@ -135,12 +135,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC South</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 5-2</h6>
-                    <h6>RF 3-3</h6>
+                    <h6>HF 3-1</h6>
+                    <h6>RF 2-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 0-1</h6>
-                    <h6>RD 1-2</h6>
+                    <h6>RD 1-1</h6>
                 </div>
             </div>
 
@@ -149,12 +149,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC West</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 3-2</h6>
-                    <h6>RF 1-1</h6>
+                    <h6>HF 1-5</h6>
+                    <h6>RF 1-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-1</h6>
-                    <h6>RD 4-2</h6>
+                    <h6>HD 0-0</h6>
+                    <h6>RD 2-1</h6>
                 </div>
             </div>
         </div>

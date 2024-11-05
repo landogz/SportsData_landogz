@@ -129,11 +129,21 @@
         <tr>
             <td class="first-column">@ Atlanta</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>21-27</td>
+            <td style="text-align: center;">&nbsp;3</td>
+            <td class="categories-border-right">RDL</td>
+            <td>52</td>
+            <td class="categories-border-right"> Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">PHILADELPHIA •</td>
+            <td style="color: black !important;" class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;2'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>52</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr class="site-foe">
@@ -148,12 +158,7 @@
     
  
     
-        <tr>
-                <td class="first-column">@ Atlanta</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">PHILADELPHIA •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
@@ -228,8 +233,8 @@
 <!--### BLUE TABLE SOLID COLOR-->
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
-        <h6 class="fourteen-px">COWBOYS Q2 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-5 • FAVS: 6-3 • DOGS: 3-6</h6>
+        <h6 class="fourteen-px">COWBOYS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 4-3 • FAVS: 7-5 • DOGS: 2-2 </h6>
         
     </div>
 
@@ -239,26 +244,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>COWBOYS Q2 TENDENCIES</h6>
+                <h6>COWBOYS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-6 off Su$ Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-2 vs 500- WL Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 vs Foe off Su$ Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-2 vs 500+ Foe off Su Win</h6>
+                <h6>( 0-0 )</h6>
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 vs Ndiv off Away</h6>
-                <h6>( 1-1 )</h6>
+                <h6>7-0 Ou vs Division Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 off DD $ATS Loss</h6>
+                <h6>10-4 Ou Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

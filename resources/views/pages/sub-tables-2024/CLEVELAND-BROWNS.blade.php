@@ -269,11 +269,21 @@
         <tr>
             <td class="first-column">LA CHARGERS</td>
             <td style="color: black !important;" class="categories-border-right">11/3</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-27</td>
+            <td style="text-align: center;">&nbsp;2</td>
+            <td class="categories-border-right">HDL</td>
+            <td>41'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">11/10</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;1</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-cleveland">
@@ -358,7 +368,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 4-7• FAVS: 3-3 • DOGS: 4-6</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-7• FAVS: 3-3 • DOGS: 4-7</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -376,13 +386,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 off Su$ Win vs Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 off Su$ Win vs Ndiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 Dogs off Su Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-7 Dogs off Su Dog Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -402,7 +412,7 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-18</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -410,11 +420,11 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>6-3</h6>
+                <h6>6-4</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -444,7 +454,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -503,7 +513,7 @@
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-12</h6>
+                    <h6>12-13</h6>
                 </div>
             </div>
         </div>
