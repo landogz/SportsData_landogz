@@ -374,7 +374,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TEXANS Q2 TENDENCIES</h6>
+                <h6>TEXANS Q3 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
