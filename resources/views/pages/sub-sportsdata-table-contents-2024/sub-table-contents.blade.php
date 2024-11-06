@@ -423,13 +423,13 @@ h4.interactive {
                 <p>
                     Our unique approach emulates the Quarterly format of football game play by quarters. We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory. This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective highlights the Second Quarter Team Tendencies in Games 5-9 dating back to 2020 season revealing individual Team profiles while isolating home and away characteristics previously unknown.
+                    This perspective moves to the Third Quarter Team Tendencies with a spotlight on Games 9-12 dating back to 2020 season revealing individual performances while isolating home and away characteristics previously unseen.
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
                     Best of all .... Thanks for joining SportsData for your winning information this 2024 NFL football season ...
                     <br><br>
-                    May The Ball Bounce Our Way!
+                    May The Ball Bounce Our Way! 
                     <br><br>
                 </p>
             </div>
