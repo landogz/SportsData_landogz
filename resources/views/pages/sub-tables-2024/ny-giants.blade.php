@@ -420,7 +420,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-18</h6>
+                <h6>17-19</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -428,11 +428,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>14-12</h6>
+                <h6>14-13</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-14</h6>
+                <h6>12-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -458,7 +458,7 @@
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-9</h6>
+                <h6>12-10</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -487,7 +487,7 @@
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>6-5</h6>
+                    <h6>6-6</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>

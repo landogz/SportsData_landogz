@@ -293,15 +293,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
      
-    
-       
-   
-        <tr>
-                <td class="first-column">@ Green Bay •</td>
-                <td style="color: black !important;" class="categories-border-right">11/3</td>
-                <td colspan="2" style="color: black !important;">4-1 L5</td>
-                <td colspan="4" style="color: black !important;"></td>
-            </tr>
+
         <tr>
                 <td class="first-column">@ Houston</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
