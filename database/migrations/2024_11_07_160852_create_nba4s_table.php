@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateNba4sTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('nba4s', function (Blueprint $table) {
+            $table->id();
+            $table->integer('team_id');
+            $table->string('line');
+            $table->string('home');
+            $table->string('away');
+            $table->date('day');
+            $table->string('favs');
+            $table->string('dogs');
+            $table->string('dup_line'); 
+            $table->timestamps();
+        });
+    }
+    
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('nba4s');
+    }
+}

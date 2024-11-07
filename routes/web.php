@@ -93,6 +93,9 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
     Route::get('/cfbsousettings', 'cfbsousettings')->name('cfbsousettings');
     Route::post('/logout', 'logout')->name('logout');
 
+	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4');
+	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update');
+	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear');
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
 
