@@ -106,7 +106,6 @@
                                             <th>Day</th>
                                             <th>Favs</th>
                                             <th>Dogs</th>
-                                            <th>Dup Line</th>
                                             <th>Actions</th>
                                         </tr>
                             
@@ -127,7 +126,7 @@
                                                 <td contenteditable="true" class="editable" data-column="day">{{ $team->day }}</td>
                                                 <td contenteditable="true" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                 <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
-                                                <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td>
+                                                {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
                                                 <td width="200">
                                                     <!-- Save Button with Icon -->
                                                     {{-- <button class="btn btn-success btn-save">
