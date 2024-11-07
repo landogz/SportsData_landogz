@@ -272,7 +272,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W  OT</td>
                 <td>30-24</td>
                 <td style="text-align: center;">-8</td>
-                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">HFL</td>
                 <td>46</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
