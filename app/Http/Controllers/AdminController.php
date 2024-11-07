@@ -23,6 +23,102 @@ class AdminController extends Controller
         // return view('pages.admin')->with('teams',$teams);
     }
 
+    public function nba4(){
+         // Perform the INNER JOIN between nba4 and teams based on team_id and id
+         $teamsWithNba4 = DB::table('nba4s')
+         ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+         ->select('nba4s.*', 'teams.*') // Select columns from both tables
+         ->get();
+
+// dd( $teamsWithNba4);
+     // Pass the results to the view using compact()
+     return view('auth.admin.nba4', compact('teamsWithNba4'));
+  }
+
+//   public function nba4update(Request $request)
+// {
+  
+
+//     // Find the team by ID from the nba4s table
+//     $team = DB::table('nba4s')->where('team_id', $request->id)->first();
+
+//     // Check if the team exists before trying to update
+//     if (!$team) {
+//         return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+//     }
+
+//     // Perform the update on the found team
+//     DB::table('nba4s')
+//         ->where('team_id', $request->id)
+//         ->update([
+//             'line' => $request->line,
+//             'home' => $request->home,
+//             'away' => $request->away,
+//             'day' => $request->day,
+//             'favs' => $request->favs,
+//             'dogs' => $request->dogs,
+//             'dup_line' => $request->dup_line,
+//         ]);
+
+//     // Return a success response
+//     return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+// }
+
+
+public function nba4clear(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
+    ]);
+
+    // Find the team by ID from the nba4s table
+    $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+
+    DB::table('nba4s')
+    ->where('team_id', $validated['id'])
+        ->update([
+            'line' => '',
+            'home' => '',
+            'away' =>'',
+            'day' => '',
+            'favs' =>'',
+            'dogs' =>'',
+            'dup_line' => '',
+        ]);
+
+    // Return a success response
+    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+
+}
+
+public function nba4update(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
+        'column' => '', // Validate column name
+        'value' => '', // Validate new value
+    ]);
+
+    // Find the team by ID from the nba4s table
+    $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+
+    // Check if the team exists before trying to update
+    if (!$team) {
+        return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+    }
+
+    // Perform the dynamic update on the specific column
+    DB::table('nba4s')
+        ->where('team_id', $validated['id'])
+        ->update([$validated['column'] => $validated['value']]);
+
+    // Return a success response
+    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+}
+
+ 
 // todays tab
 public function fetchAll() {
     $employee = DB::table('teams') 

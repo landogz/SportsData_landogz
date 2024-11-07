@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'dashboard_v2','logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
+            'nba4','dashboard_v2','logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -88,6 +88,19 @@ class AuthLoginRegisterController extends Controller
             'email' => 'Please login to access the dashboard.',
         ])->onlyInput('email');
     } 
+
+    // public function nba4()
+    // {
+    //     if(Auth::check())
+    //     {
+    //     return view('auth.admin.nba4');
+    //     }
+        
+    //     return redirect()->route('login')
+    //         ->withErrors([
+    //         'email' => 'Please login to access the dashboard.',
+    //     ])->onlyInput('email');
+    // } 
 
     /**
      * Authenticate the user.

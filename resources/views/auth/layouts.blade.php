@@ -115,6 +115,12 @@
               <span>NBA2MinsSou</span>
             </a>
           </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('nba4') }}">
+              <i class="bi bi-card-list"></i>
+              <span>NBA 4 Point Play</span>
+            </a>
+          </li>
         </ul>
       </li>
 
