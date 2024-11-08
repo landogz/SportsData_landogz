@@ -370,7 +370,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-3 • FAVS: 2-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 2-4 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">

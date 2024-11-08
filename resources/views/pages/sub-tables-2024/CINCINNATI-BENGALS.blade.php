@@ -283,12 +283,12 @@
         <tr>
             <td class="first-column">@ Baltimore • T</td>
             <td style="color: black !important;" class="categories-border-right">11/7</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>34-35</td>
             <td style="text-align: center;">&nbsp;6</td>
-            <td class="categories-border-right"></td>
-            <td>53'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RDW</td>
+            <td>54</td>
+            <td class="categories-border-right"> OVR</td>
         </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
@@ -372,7 +372,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 9-3 • FAVS: 8-2 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-4 • FAVS: 6-3 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -400,8 +400,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 oU off Su Win vs Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 oU off Su Win vs Div</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -435,7 +435,7 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>28-14</h6>
+                <h6>29-14</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -443,11 +443,11 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-8</h6>
+                <h6>16-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>19-11</h6>
+                <h6>20-11</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -462,7 +462,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-9</h6>
+                <h6>17-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -498,11 +498,11 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>5-3</h6>
+                    <h6>6-3</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>3-5</h6>
+                    <h6>4-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
