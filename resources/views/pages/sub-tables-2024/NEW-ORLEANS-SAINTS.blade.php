@@ -366,7 +366,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 3-5 • FAVS: 5-4 • DOGS: 1-7</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-6 • FAVS: 5-4 • DOGS: 1-7</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
