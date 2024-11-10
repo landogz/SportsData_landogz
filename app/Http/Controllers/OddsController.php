@@ -308,10 +308,15 @@ class OddsController extends Controller
                             leagues.league_abbreviation,
                             leagues.logo_one,
                             teams.logo,
-                            teams.team_abbreviation")
+                            teams.team_abbreviation.
+                            last_hour.last_hour_value")
                         ->leftJoin('open_odds', function($join){
                             $join->on('open_odds.event_id', '=', 'odds.event_id');
                             $join->on('open_odds.rot', '=', 'odds.rot');
+                        })
+                        ->leftJoin('last_hour', function($join){
+                            $join->on('last_hour.event_id', '=', 'odds.event_id');
+                            $join->on('last_hour.rot', '=', 'odds.rot');
                         })
                         ->leftJoin('scores','scores.event_id', 'odds.event_id')
                         ->leftJoin('teams', 'teams.team_id', 'odds.team_id')
