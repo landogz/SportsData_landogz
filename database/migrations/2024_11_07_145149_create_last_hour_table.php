@@ -15,12 +15,10 @@ class CreateLastHourTable extends Migration
     {
         Schema::create('last_hour', function (Blueprint $table) {
             $table->id();
-            $table->integer('event_id',)->nullable()->default('NULL');
-            $table->integer('rot',)->nullable()->default('NULL');
-            $table->string('last_hour_value',45)->nullable()->default('NULL');
-            $table->datetime('created_at')->nullable()->default('NULL');
-            $table->timestamp('updated_at')->nullable()->default('NULL');
-            $table->primary('id');
+            $table->integer('event_id')->nullable()->index();
+            $table->integer('rot')->nullable()->unique();
+            $table->string('last_hour_value',45)->nullable();
+            $table->timestamps();
         });
     }
 
