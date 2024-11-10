@@ -14,7 +14,7 @@ class CreateLastHourTable extends Migration
     public function up()
     {
         Schema::create('last_hour', function (Blueprint $table) {
-            $table->increments(id);
+            $table->id();
             $table->integer('event_id',)->nullable()->default('NULL');
             $table->integer('rot',)->nullable()->default('NULL');
             $table->string('last_hour_value',45)->nullable()->default('NULL');
