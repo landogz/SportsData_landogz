@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateLastHoursTable extends Migration
+class CreateLastHourTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,14 @@ class CreateLastHoursTable extends Migration
      */
     public function up()
     {
-        Schema::create('last_hours', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('last_hour', function (Blueprint $table) {
+            $table->increments(id);
+            $table->integer('event_id',)->nullable()->default('NULL');
+            $table->integer('rot',)->nullable()->default('NULL');
+            $table->string('last_hour_value',45)->nullable()->default('NULL');
+            $table->datetime('created_at')->nullable()->default('NULL');
+            $table->timestamp('updated_at')->nullable()->default('NULL');
+            $table->primary('id');
         });
     }
 
@@ -26,6 +31,6 @@ class CreateLastHoursTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('last_hours');
+        Schema::dropIfExists('last_hour');
     }
 }
