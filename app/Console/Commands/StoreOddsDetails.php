@@ -75,6 +75,8 @@ class StoreOddsDetails extends Command
         $this->storeOddsDetails($current_odds_data);
         $this->storeOpenOddsDetails($open_odds_data);
         $this->storeScoresDetails($this->getSportsScores()->data);
+
+        $this->info("Storing last hour details into database...");
         $this->storeLastHourValue($this->last_hour_details);
 
         $this->info("Process successfully ");
@@ -525,7 +527,7 @@ class StoreOddsDetails extends Command
     public function storeLastHourValue($last_hour_details = array()) 
     {
         if(count($last_hour_details) > 0):
-            LastHour::upsert($last_hour_details, ['event_id','rot'], array_keys($last_hour_details));
+            LastHour::upsert($last_hour_details, ['event_id','rot'], ['event_id', 'rot', 'last_hour_value', 'created_at']);
         endif;
     }
 

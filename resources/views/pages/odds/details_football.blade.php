@@ -122,7 +122,7 @@ $today = \Carbon\Carbon::now();
                     <div class="desktop-container32">
                         <div class="desktop-container33">
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
-                            <span class="desktop-text32">{{ ($odd_team_data->last_hour === '+0' || $odd_team_data->last_hour === '-0') ? 'pk' : $odd_team_data->last_hour }}</span>
+                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
                             <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
                             <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
                             <span class="desktop-text35">

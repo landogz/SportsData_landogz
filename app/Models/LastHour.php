@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class LastHour extends Model
 {
     use HasFactory;
+
+    protected $table = 'last_hour';
 }

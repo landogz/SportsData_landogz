@@ -7,6 +7,7 @@ use App\Libraries\RequestResponse;
 use App\Models\Odds;
 use App\Models\OpenOdds;
 use App\Models\Scores;
+use App\Models\LastHour;
 use Carbon\Carbon;
 
 class ClearOldRecords extends Command
@@ -27,6 +28,7 @@ class ClearOldRecords extends Command
         Odds::where('created_at', '<', $threeDaysAgo)->delete();
         OpenOdds::where('created_at', '<', $threeDaysAgo)->delete();
         Scores::where('created_at', '<', $threeDaysAgo)->delete();
+        LastHour::where('created_at', '<', $threeDaysAgo)->delete();
 
         $this->info('Old records deleted from all three tables successfully.');
     }
