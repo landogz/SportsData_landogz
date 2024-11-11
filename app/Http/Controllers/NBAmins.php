@@ -75,4 +75,19 @@ class NBAmins extends Controller
         return view('pages.nbasouy', compact('combinedData'));
         // return view('pages.admin')->with('teams',$teams);
     }
+
+    public function nba4core(){
+    
+        $combinedData = DB::table('nba4s')
+        ->join('teams', 'teams.id', '=', 'nba4s.team_id') // Join teams based on team_id
+        ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
+        ->select('teams.*', 'nba4s.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+        ->orderBy('nba4s.id') // Order by Game_Number
+        ->get(); 
+    
+    // dd($combinedData);
+            return view('pages.nba4core', compact('combinedData'));
+            // return view('pages.admin')->with('teams',$teams);
+        }
+
 }

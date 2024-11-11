@@ -1,0 +1,485 @@
+@extends('layouts.default')
+@section('content')
+
+<link rel="stylesheet" href="{{ asset('css/nba.css') }}">
+<link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
+
+
+<style>
+   body{
+     font-family: 'Times New Roman', sans-serif;
+                                                
+   }
+   h1, h2, h3, h4, h5, h6,span {
+    font-family: 'Times New Roman', sans-serif;
+}
+   span a{
+    font-family: 'Times New Roman', sans-serif;
+}
+.sports-data-header {
+    background-image: url(/img/helmets/matchup.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 4.5rem 0;
+}
+a:hover{
+   color:#f28500;
+}
+.nba-container{
+       overflow: hidden;
+}
+.nba-container01 {
+    padding: 0px;
+}
+.nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
+ {
+    width: 12.5%;
+    height: 30px;
+   padding-top: 25px;
+   padding-bottom: 25px;
+   justify-content: center;
+}
+.nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
+   width: 12.5%;
+   height: 30px;
+   padding-top: 25px;
+   padding-bottom: 25px;
+   justify-content: center;
+   border-width: 0px !important;
+}
+.nba-container06 {
+    gap: 10px;
+}
+.nba-container18 {
+    height: 30px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.nba-container07 {   
+   height: 40px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.nba-image1 {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+}
+
+@media (max-width: 479px) {
+   .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
+ {    width: 12.5% !important;
+    height: unset!important;
+
+   display: block;
+}
+.nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
+   display: block;width: 12.5% !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px!important; 
+}
+.nba-text051 {
+     margin-top: 0px; 
+     margin-bottom: 0px; 
+}
+.nba-container19{
+   padding: 0px 12px !important;
+}
+.team-name{
+   display: none;
+}
+}
+</style>
+
+<style>
+   .matchup-padding {
+   padding-top: 43px !important;
+}
+   .dashed-number { 
+       color: #ff6000;
+       border: 2px dotted #ff6000;
+       font-size: 16px;
+       border-radius: 5px;
+       height: 30px;
+       line-height: 30px;
+       text-align: center
+   }
+
+   .border-dotted { 
+       display: block;
+       margin-inline: auto;
+   }
+
+   .nbalogo-custom { 
+       
+   }
+
+   .smaller-text { 
+       font-size: 9px;
+       font-weight: bold;
+   }
+
+   .last-nba-font-size { 
+       font-size: 16px;
+   }
+
+   .card-rounded { 
+       border-radius: 10px !important;
+   }
+
+   span.d-block { 
+       font-size: 12px !important;
+   }
+
+   select.bet-btn.bet-btn-base.text-uppercase.custom-select {
+       background-color: #FF5400;
+       color: white;
+       font-weight: 600;
+       height: 50px;
+       width: 45% !important;
+   }
+
+   .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
+       /* background-color: #000000; */
+       background-color: #ff6000;
+       border: unset;
+       border-radius: 50%;
+       /* padding: 0.7rem; */
+   }
+
+   .custom-control-label::before {
+       top: 0.4rem !important;
+       left: -1.6rem !important;
+       width: 1.6rem !important;
+       height: 1.5rem !important;
+       border: 4px solid #ff6000;
+   }
+
+   .slider {
+       border: 4px solid #ff6000;
+   }
+
+   .custom-control-label::after {
+       top: 0.4rem !important;
+       left: -1.6rem !important;
+       width: 1.6rem !important;
+       height: 1.5rem !important;
+   }
+
+   .custom-control-input:checked~.custom-control-label::before {
+       border-color: unset !important;
+   }
+
+   .custom-control-input:checked~.custom-control-label::before {
+       border-color: unset !important;
+   }
+
+   .custom-control {
+       margin-right: 0.5rem;
+   padding-bottom: 2rem;
+   }
+
+   .custom-checkbox .custom-control-label::before {
+       border-radius: 50% !important;
+   }
+
+   .matchup-padding {
+       padding-top: 120px;
+   }
+
+   .matchup-padding .filter-menu .form-control {
+       padding: 0 20px;
+       height: 55px;
+   }
+
+   .rounded-circle {
+       background-color: white !important;
+   }
+
+   .bg-header-custom.d-flex.align-items-center.flex-wrap.h-100 {
+       justify-content: space-evenly;
+   }
+
+ 
+
+   @media only screen and (max-width: 400px) { 
+       small b { 
+           font-size: 11px
+       }
+
+       small.d-block { 
+           font-size: 10px;
+       }
+
+       .last-nba-font-size { 
+           font-size: 9px;
+       }
+
+       .dashed-number { 
+           font-size: 11px;
+       }
+
+       .number-below-dashed {
+           font-size: 16px;
+       }
+   }
+
+   @media only screen and (min-width: 401px) and (max-width: 767px) { 
+       .last-nba-font-size { 
+           font-size: 13px;
+       }
+
+       .sports-data-header {
+       padding: 1.5rem 0 !important;
+}
+
+
+       .sports-data-header h2 {
+           font-size: 20px !important;
+       }
+
+       .spor{
+           justify-content: center !important;
+       }
+       .part-icon{
+           text-align:center !important;
+           margin-bottom: 12px;
+       }
+       .lines h5{
+           font-size: 15px;
+       }
+
+       .lines h6{
+           font-size: 13px;
+       }
+       .lines{
+           padding: 0px 10px;
+       }
+       .nbalogo-custom{
+           width:50px;
+       }
+       .sched h5{
+           font-size: 18px;
+       }
+       .btn {
+           font-size: 11px;
+           padding: 6px 13px;
+       }
+       .teams h5{
+           font-size: 15px;
+       }
+       .four-boxes{
+       margin-top: .5rem!important;
+       margin-bottom: .5rem!important;
+   }
+   .desktop-view{
+       display:none;
+   }
+   .mobile-view{
+   display:block !important;
+}
+   }
+   @media only screen and (max-width: 767px) {
+       .row.matchup-padding-row {
+           display: block !important;
+       }
+
+       .row.select-row-padding {
+           margin: 0 !important;
+       }
+
+       /* .d-flex.justify-content-center.mb-5 {
+           display: flex !important;
+           flex-wrap: wrap !important;
+           align-items: center !important;
+       } */
+       .sports-data-header {
+       padding: 1.5rem 0 !important;
+}
+
+
+       .sports-data-header h2 {
+           font-size: 20px !important;
+       }
+
+       .spor{
+           justify-content: center !important;
+       }
+       .part-icon{
+           text-align:center !important;
+           margin-bottom: 12px;
+       }
+       .lines h5{
+           font-size: 15px;
+       }
+
+       .lines h6{
+           font-size: 13px;
+       }
+       .lines{
+           padding: 0px 10px;
+       }
+       .nbalogo-custom{
+           width:50px;
+       }
+       .p-3 {
+           padding: 10px !important;
+       }
+
+       .sched h5{
+           font-size: 18px;
+       }
+       .btn {
+           font-size: 11px;
+           padding: 6px 13px;
+       }
+       .teams h5{
+           font-size: 15px;
+       }
+       .four-boxes{
+       margin-top: .5rem!important;
+       margin-bottom: .5rem!important;
+   }
+   
+   .desktop-view{
+       display:none;
+   }
+   .mobile-view{
+   display:block !important;
+}
+.desktop-view{
+   
+   display:none !important;
+}
+     
+   }
+
+.sports-data-header h2 {
+   color: white;
+   text-align: center;
+   padding-top: 0px;
+   font-size: 40px;
+   margin:10px 0px;
+}
+.four-boxes{
+   margin-top: 43px;
+   margin-bottom: 15px;
+}
+.mobile-view{
+   display:none;
+}
+
+.single-upcoming-match{
+   box-shadow: 0 0 8px 6px rgba(0, 0, 0, 0.04);
+   padding: 10px;
+}
+ 
+.center-box {
+   width: 63% !important;
+}
+</style>
+    <div>
+<div class="nba-container">
+   <div class="nba-container01">
+      
+      <div class="sports-data-division-wrapper" id="overtime" style="    width: 100%;">
+         <div class="sports-data-header">
+             <h2>NBA 4 Point Play</h2>
+         </div>
+     </div> 
+
+
+
+ 
+      <div class="nba-container06">
+         @php
+             // Division names array
+             $divisions = ['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest'];
+             $divisionIndex = 0;
+         @endphp
+     
+         @foreach ($combinedData as $index => $data)
+             @if ($index % 5 == 0)
+                 <!-- Display division header every 5 teams -->
+                 <div class="nba-container07">
+                     <div class="nba-container08">
+                         <h1 class="nba-text025">{{ $divisions[$divisionIndex] }}</h1>
+                     </div>
+                     <div class="nba-container09">
+                         <h1 class="nba-text025">Line</h1>
+                     </div>
+                     <div class="nba-container10">
+                         <h1 class="nba-text025">Home</h1>
+                     </div>
+                     <div class="nba-container11">
+                         <h1 class="nba-text025">Away</h1>
+                     </div>
+                     <div class="nba-container12">
+                         <h1 class="nba-text025">Day</h1>
+                     </div>
+                     <div class="nba-container12">
+                         <h1 class="nba-text025">Favs</h1>
+                     </div>
+                     <div class="nba-container14">
+                         <h1 class="nba-text025">Dogs</h1>
+                     </div>
+                     <div class="nba-container15">
+                         <h1 class="nba-text025">Line</h1>
+                     </div>
+                 </div>
+                 @php
+                     // Move to the next division name
+                     $divisionIndex = ($divisionIndex + 1) % count($divisions);
+                 @endphp
+             @endif
+     
+             <!-- Team row -->
+             <div class="nba-container18">
+                 <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
+                     <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span>
+                 </div>
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text044">{{ $data->line }}</h1>
+                 </div>
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text044">{{ $data->home }}</h1>
+                 </div>
+                 <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text045">{{ $data->away }}</h1>
+                 </div>
+                 <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text048">{{ $data->day }}</h1>
+                 </div>
+                 <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text048">{{ $data->favs }}</h1>
+                 </div>
+                 <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text052">{!! $data->dogs !!}</h1>
+                 </div>
+                 <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text053">{{ $data->line }}</h1>
+                 </div>
+             </div>
+         @endforeach
+     </div>
+     
+
+<div class="" style="text-align: center;    width: 100%;">
+       <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
+</div>
+{{-- <div class="nba-container18">
+      <p><a href="{{url('nba2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nba2minsouy')}}">Today</p></a>
+</div> --}}
+
+      
+   </div>
+</div>
+    </div>
+
+
+
+
+
+@endsection
