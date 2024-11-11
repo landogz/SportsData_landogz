@@ -94,7 +94,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>12-14</h6>
+                    <h6>12-15</h6>
                 </div>
             </div>
 
@@ -103,11 +103,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>DD HF</h6>
-                    <h6>9-7</h6>
+                    <h6>9-8</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Dogs</h6>
-                    <h6>2-2</h6>
+                    <h6>3-2</h6>
                 </div>
             </div>
         </div>
@@ -121,15 +121,15 @@
               <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>30-22</h6>
+                    <h6>31-25</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>23-29</h6>
+                    <h6>24-32</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>24-29</h6>
+                    <h6>25-30</h6>
                 </div>
               </div>
            </div>
@@ -149,11 +149,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>7-5</h6>
+                    <h6>8-6</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>
-                    <h6>6-4</h6>
+                    <h6>5-4</h6>
                 </div>
             </div>
 
@@ -166,7 +166,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
-                    <h6>4-10</h6>
+                    <h6>4-11</h6>
                 </div>
             </div>
         </div>
