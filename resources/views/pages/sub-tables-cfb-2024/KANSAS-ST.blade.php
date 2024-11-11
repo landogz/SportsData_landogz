@@ -408,7 +408,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6 class="fourteen-px">WILDCATS Q4 • ATS RESULTS GAMES 10-21 • 2021</h6>
+        <h6 class="fourteen-px">WILDCATS Q4 • ATS RESULTS GAMES 10-12 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-2 • FAVS: 4-3 • DOGS: 1-1</h6>
     </div>
 
