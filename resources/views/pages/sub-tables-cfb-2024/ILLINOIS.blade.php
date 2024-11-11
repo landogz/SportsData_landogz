@@ -404,8 +404,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-ill">
-        <h6 class="fourteen-px"> ILLINI Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 4-1 • FAVS: 1-0 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px"> ILLINI Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 5-0 • FAVS: 2-3 • DOGS: 4-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-ill">
@@ -414,27 +414,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6> ILLINI Q3 TENDENCIES</h6>
+                <h6> ILLINI Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 vs Foes off Su Dog Win</h6>
+                <h6>8-0 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>off DD W  5-2 A | 5-2 Dogs</h6>
-                <h6>( 0-2 )</h6>
+                <h6>7-0 Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>7-2 off DD Su$ Win </h6>
-                <h6>( 0-1 )</h6>
+                   <h6>9-4 off B10 ( 7-2 vs 500+ )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 oU off BB Su Wins</h6>
-                <h6>( 0-1 )</h6>
+                <h6>13-5 vs Foes off BB Wins</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

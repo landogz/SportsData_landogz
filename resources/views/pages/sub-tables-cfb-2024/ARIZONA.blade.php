@@ -409,8 +409,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-arizona-w">
-        <h6 class="fourteen-px">WILDCATS Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 3-2 • FAVS: 0-2   • DOGS: 8-2</h6>
+        <h6 class="fourteen-px">WILDCATS Q4 • ATS RESULTS GAMES 10-12 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-3 • FAVS: 2-2  • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-w">
@@ -419,27 +419,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WILDCATS Q3 TRENDS</h6>
+                <h6>WILDCATS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-4 H vs Foes off Su Loss</h6>
-                <h6>( 0-2 )</h6>
+                <h6>4-1 vs Foes off Su Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 500+ off DD Su Loss</h6>
-                <h6>( 0-2 )</h6>
+                <h6>0-5 vs New Foes ( No Rvng )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 off Su$ L & Allow 40 ></h6>
-                <h6>( 0-1 )</h6>
+                <h6>5-13 vs Foes off Home Gm</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 oU H vs Foe off Home</h6>
-                <h6>( 1-1 )</h6>
+                <h6>3-12 vs foes off Rvng Gm</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

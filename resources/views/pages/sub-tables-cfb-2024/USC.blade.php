@@ -405,8 +405,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
-        <h6 class="fourteen-px">TROJANS Q3 • ATS RESULTS GAMES 7-9 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 1-7 • FAVS: 1-7 • DOGS: 1-3</h6>
+        <h6 class="fourteen-px">TROJANS Q4 • ATS RESULTS GAMES 10-12 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-1 • FAVS: 3-1 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
@@ -415,27 +415,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies"> 
-                <h6>TROJANS Q3 TRENDS</h6>
+                <h6>TROJANS Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Score 30 < vs F off DD L</h6>
-                <h6>( 0-1 )</h6>
+                <h6>16-4 w Revenge</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 Favs off Su Loss 10 <</h6>
-                <h6>( 1-1 )</h6>
+                <h6>16-6 vs Foes off Su$ Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 RF's off $ATS Win</h6>
-                <h6>( 0-2 )</h6>
+                <h6>9-3 vs Non Conf Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 vs Foe off Home</h6>
-                <h6>( 1-1 )</h6>
+                <h6>7-2 w Rest</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

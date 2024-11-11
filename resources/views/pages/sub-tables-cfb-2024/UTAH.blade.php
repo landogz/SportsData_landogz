@@ -277,12 +277,12 @@
             <tr>
                 <td class="first-column">BYU •</td>
                 <td class="categories-border-right">11/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td>40'</td>
-                <td class="categories-border-right"> </td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-22</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDW</td>
+                <td>41</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #C41230;color: white;">
                 <td class="first-column"></td> 
@@ -343,7 +343,7 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">12-8</h6>
+                <h6 style="margin-top:0px;">13-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -385,11 +385,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">4-7</h6>
+                <h6 style="margin-top:0px;">5-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">10-11</h6>
+                <h6 style="margin-top:0px;">11-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -403,8 +403,8 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">UTES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-3 • FAVS: 4-5 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">UTES Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -413,27 +413,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>UTES Q3 TENDENCIES</h6>
+                <h6>UTES Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-2 vs No Rev ( New Foe )</h6>
-                <h6>( 0-2 )</h6>
+                <h6>7-1 DD Dogs</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 H vs Foe off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-7 Team WL 500-</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>16-6 Favs vs Foe off Home </h6>
-                <h6>( 0-1 )</h6>
+                   <h6>1-6 aft New Foe ( No Rvng )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>22-12 H ( 20-9 F | 13-3 DDs )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-2 Ou vs Foe off Dog Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -448,7 +448,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-8</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -460,7 +460,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>5-4</h6>
+                <h6>2-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -486,7 +486,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>6-6</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

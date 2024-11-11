@@ -406,8 +406,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
-        <h6 class="fourteen-px">AGGIES Q3 • ATS RESULTS GAMES 7-9  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 1-4 • FAVS: 4-5 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">AGGIES Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 0-4 • FAVS: 1-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-texas-a-m">
@@ -416,27 +416,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>AGGIES Q3 TRENDS</h6>
+                <h6>AGGIES Q4 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>18-10 off $ATS Win ( 13-7 F )</h6>
-                <h6>( 1-2 )</h6>
+                <h6>7-0 DD Favs vs Foe off Hm</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 vs Foes off BB Ls w rev</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-2 Home ( 5-1 vs 500+ )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 w Revenge</h6>
-                <h6>( 1-0 )</h6>
+                <h6>2-7 oU vs Foes w Revnge</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 Favs w Rest</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-7oU w Rest</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
