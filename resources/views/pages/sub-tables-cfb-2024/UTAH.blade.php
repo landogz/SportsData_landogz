@@ -284,6 +284,16 @@
                 <td>41</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">11/16</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
         <tr style="background-color: #C41230;color: white;">
                 <td class="first-column"></td> 
                 <td style="color: white !important;">DATE</td>
@@ -293,12 +303,7 @@
             </tr>
      
   
-      <tr>
-                <td class="first-column">BYU •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Nine</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="1" style="color: black !important;"></td>

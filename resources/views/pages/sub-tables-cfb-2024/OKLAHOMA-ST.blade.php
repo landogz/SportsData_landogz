@@ -289,10 +289,20 @@
                 <td class="categories-border-right">11/9</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>13-38</td>
-                <td style="text-align: center;">10'</td>
+                <td style="text-align: center;">&nbsp;10'</td>
                 <td class="categories-border-right">RDL</td>
                 <td>68'</td>
                 <td class="categories-border-right"> Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">TEXAS TECH •</td>
+                <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right">RDL</td>
+                <td></td>
+                <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #F26522;color:white !important;">
                     <td class="first-column"></td>
@@ -303,13 +313,7 @@
                 </tr>
         
         
-     <tr>
-                <td class="first-column">@ Tcu •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Ten</td>
-            </tr> <tr>
+ <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="1" style="color: black !important;"></td>

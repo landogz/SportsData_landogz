@@ -287,6 +287,16 @@
                                             <td>57</td>
                                             <td class="categories-border-right">Und</td>
                                         </tr>
+                                        <tr>
+                                            <td class="first-column">CLEMSON • </td>
+                                            <td class="categories-border-right">11/16</td>
+                                            <td class="categories-border-right" style="text-align: center !important;"></td>
+                                            <td></td>
+                                            <td style="text-align: center;"></td>
+                                            <td class="categories-border-right"></td>
+                                            <td></td>
+                                            <td class="categories-border-right"></td>
+                                        </tr>
                                           <tr style="background-color: #FFB81C;color: white;">
                                             <td class="first-column"></td> 
                                             <td style="color: white !important;">DATE</td>
@@ -297,12 +307,7 @@
                                        
   
                                             
-                                                      <tr>
-                                                        <td class="first-column">VIRGINIA •</td>
-                                                        <td class="categories-border-right">11/9</td>
-                                                        <td colspan="3" style="color: black !important;"></td>
-                                                        <td colspan="3" style="color: black !important;">7-0 ATS Game Nine</td>
-                                                    </tr>
+                                                 
                         
                                                     <tr>
                                                               <td class="first-column">CLEMSON • </td>
