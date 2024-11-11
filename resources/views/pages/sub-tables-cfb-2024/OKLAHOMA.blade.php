@@ -296,6 +296,16 @@
                 <td>42</td>
                 <td class="categories-border-right"> OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">ALABAMA •</td>
+                <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -306,12 +316,7 @@
         
     
           
-    <tr>
-                <td class="first-column">@ Missouri •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">10-2 SU Game Ten</td>
-            </tr> <tr>
+   <tr>
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="3" style="color: black !important;"></td>

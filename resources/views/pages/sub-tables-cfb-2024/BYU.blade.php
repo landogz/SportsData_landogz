@@ -282,6 +282,16 @@
                                             <td>41</td>
                                             <td class="categories-border-right">OVR</td>
                                         </tr>
+                                        <tr>
+                                            <td class="first-column">KANSAS •</td>
+                                            <td class="categories-border-right">11/16</td>
+                                            <td class="categories-border-right" style="text-align: center !important;"></td>
+                                            <td></td>
+                                            <td style="text-align: center;"></td>
+                                            <td class="categories-border-right"></td>
+                                            <td></td>
+                                            <td class="categories-border-right"></td>
+                                        </tr>
                                         <tr style="background-color: #002D65;color: white;">
                                             <td class="first-column"></td> 
                                             <td style="color: white !important;">DATE</td>
@@ -293,11 +303,6 @@
      
   
       <tr>
-                <td class="first-column">@ Utah •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;">3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Nine</td>
-            </tr> <tr>
                 <td class="first-column">KANSAS •</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="3" style="color: black !important;"></td>

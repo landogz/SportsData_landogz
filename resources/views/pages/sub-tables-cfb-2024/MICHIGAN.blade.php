@@ -296,6 +296,16 @@
                 <td>47'</td>
                 <td class="categories-border-right"> Und</td>
             </tr>
+            <tr>
+                <td class="first-column">N’WESTERN •</td>
+                <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"> Und</td>
+            </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -305,14 +315,7 @@
             </tr> 
         
          
-          
-      <tr>
-                <td class="first-column">@ Indiana •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">1-3-1 L5A</td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Ten</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column">N’WESTERN •</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="3" style="color: black !important;"></td>

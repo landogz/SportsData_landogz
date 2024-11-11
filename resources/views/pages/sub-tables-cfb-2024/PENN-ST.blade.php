@@ -282,6 +282,16 @@
                 <td>48</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">@ Purdue •</td>
+                <td class="categories-border-right">11/16</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -290,12 +300,11 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-  <tr>
-                <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 Ou ATS Game Nine</td>
-            </tr> <tr>
+
+
+
+
+ <tr>
                 <td class="first-column">@ Purdue •</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="3" style="color: black !important;"></td>

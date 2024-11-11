@@ -277,6 +277,16 @@ padding: 0px 5px !important;
             <td>60</td>
             <td class="categories-border-right"> Und</td>
         </tr>
+        <tr>
+            <td class="first-column"> MERCER</td>
+            <td class="categories-border-right">11/16</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -288,12 +298,6 @@ padding: 0px 5px !important;
         
        
       <tr>
-                <td class="first-column">@ Lsu •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Nine</td>
-            </tr> <tr>
                 <td class="first-column"> MERCER</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="3" style="color: black !important;"></td>

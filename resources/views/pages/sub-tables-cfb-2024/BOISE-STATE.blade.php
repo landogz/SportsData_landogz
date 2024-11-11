@@ -283,6 +283,16 @@
                 <td>61</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column"> @ San Jose St •</td>
+                <td class="categories-border-right">11/16</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #F47940;color: white;">
                 <td class="first-column"></td> 
                 <td style="color: white !important;">DATE</td>
@@ -294,12 +304,7 @@
        
          
   
-      <tr>
-                <td class="first-column">NEVADA •</td>
-                <td class="categories-border-right">11/9</td>
-                <td colspan="3" style="color: black !important;">1-5 L6H</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Nine</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column"> @ San Jose St •</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="3" style="color: black !important;">0-4 L4</td>
