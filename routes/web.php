@@ -48,6 +48,8 @@ Route::get('/nba2minsou', 'NBAmins@nba2minsou');
 Route::get('/nba2minsy', 'NBAmins@index1');
 Route::get('/nba2minsouy', 'NBAmins@nba2minsou1');
 
+Route::get('/nba4core', 'NBAmins@nba4core');
+
 
 Route::get('/mlb2mins', 'MLBmins@index');
 Route::get('/mlb2minsy', 'MLBmins@index1');
