@@ -287,12 +287,12 @@
             <tr>
                 <td class="first-column">@ Tcu •</td>
                 <td class="categories-border-right">11/9</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">11</td>
-                <td class="categories-border-right"></td>
-                <td>66'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-38</td>
+                <td style="text-align: center;">10'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>68'</td>
+                <td class="categories-border-right"> Und</td>
             </tr>
         <tr style="background-color: #F26522;color:white !important;">
                     <td class="first-column"></td>
@@ -368,7 +368,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">10-8</h6>
+                <h6 style="margin-top:0px;">10-9</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -376,11 +376,11 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6 style="margin-top:0px;">8-8</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6 style="margin-top:0px;">3-0</h6>
+                <h6 style="margin-top:0px;">3-1</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -391,7 +391,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">8-8</h6>
+                <h6 style="margin-top:0px;">8-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -399,7 +399,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">8-11</h6>
+                <h6 style="margin-top:0px;">8-12</h6>
             </div> 
         </div> 
    </div>
@@ -409,7 +409,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-2 • FAVS: 3-3 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
@@ -422,13 +422,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 Sub 500 WL ( 7-1 Ou )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-3 Sub 500 WL ( 7-2 Ou )</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 off BB Su Losses</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 off BB Su Losses</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -437,8 +437,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-8 Ou aft allow 35 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>19-9 Ou aft allow 35 > pts</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -472,7 +472,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>9-8</h6>
+                <h6>9-9</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -480,11 +480,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-6</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -499,7 +499,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>7-6</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -536,7 +536,7 @@
             <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white">
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>Away</h6>
-                    <h6>4-3</h6>
+                    <h6>4-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
@@ -544,11 +544,11 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>1-1</h6>
+                    <h6>1-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -559,11 +559,11 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside">
                     <h6>Vs NConf</h6>
