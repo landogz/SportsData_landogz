@@ -281,11 +281,21 @@
                 <tr>
                     <td class="first-column">NY JETS</td>
                     <td style="color: black !important;" class="categories-border-right">11/10</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>31-6</td>
+                    <td style="text-align: center;">&nbsp;2</td>
+                    <td class="categories-border-right">HDW</td>
+                    <td>46</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">OPEN DATE</td>
+                    <td class="categories-border-right">11/17</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-1</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>45</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
@@ -302,12 +312,7 @@
        
       
       
-            <tr>
-                <td class="first-column">NY JETS</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">8-1 Ou Game Ten</td>
-            </tr>
+         
             <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/17</td>
@@ -370,7 +375,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-4 • FAVS: 2-4 • DOGS: 6-5</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-4 • FAVS: 2-4 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -383,8 +388,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-12 Any Favs or Dogs 2 <</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-12 Any Favs or Dogs 2 <</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -398,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 Ou Home Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-5 Ou Home Games</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -414,7 +419,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-20</h6>
+                <h6>22-20</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -422,7 +427,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-8</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -456,7 +461,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>1-8</h6>
+                <h6>2-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -507,7 +512,7 @@
             <div class="">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-11</h6>
+                    <h6>16-11</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

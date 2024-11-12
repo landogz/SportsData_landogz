@@ -280,11 +280,21 @@
             <tr>
                 <td class="first-column">@ New Orleans •</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right">RFL</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Denver</td>
+                <td style="color: black !important;" class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: black;color:white;">
@@ -305,12 +315,7 @@
         
        
        
-            <tr>
-                <td class="first-column">@ New Orleans •</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;">^3-1 L4</td>
-                <td colspan="3" style="color: black !important;">2-10 ATS Game Ten</td>
-            </tr>
+       
             <tr>
                 <td class="first-column">@ Denver</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -384,7 +389,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9=12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 2-5 • FAVS: 5-3 • DOGS: 2-7 </h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 2-6 • FAVS: 5-4 • DOGS: 2-7 </h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -397,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-1 vs Foe off 1 Score Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>12-2 vs Foe off 1 Score Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -447,11 +452,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-17</h6>
+                <h6>18-18</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-4</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -459,7 +464,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -474,7 +479,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -506,7 +511,7 @@
             <div class="border-red-black-solid-header-between-white">
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>2-2</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-red-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>

@@ -282,11 +282,21 @@
         <tr>
                 <td class="first-column">DETROIT</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>23-26</td>
+                <td style="text-align: center;">&nbsp;3'</td>
+                <td class="categories-border-right">HDT</td>
+                <td>49</td>
+                <td class="categories-border-right">TIE</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Dallas M</td>
+                <td style="color: black !important;" class="categories-border-right">11/18</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-texas">
@@ -297,12 +307,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">DETROIT</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-8 ATS Game Ten</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">@ Dallas M</td>
                 <td style="color: black !important;" class="categories-border-right">11/18</td>

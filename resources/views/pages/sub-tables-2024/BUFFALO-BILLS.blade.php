@@ -282,11 +282,21 @@
             <tr>
                 <td class="first-column">@ Indianapolis</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-20</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td style="color: black !important;" class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
@@ -303,12 +313,6 @@
 
   
     
-        <tr>
-                <td class="first-column">@ Indianapolis</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">9-1 Ou Game Ten</td>
-            </tr>
         <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -378,7 +382,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-2 • FAVS: 6-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 7-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -391,8 +395,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 vs Foes off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-1 vs Foes off Su Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -401,8 +405,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-3 vs 500- Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-3 vs 500- Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,11 +445,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-17</h6>
+                <h6>20-17</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -453,7 +457,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-16</h6>
+                <h6>14-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -468,7 +472,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-13</h6>
+                <h6>14-13</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -523,7 +527,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-15</h6>
+                    <h6>12-15</h6>
                 </div>
             </div>
         </div>

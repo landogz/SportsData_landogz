@@ -278,11 +278,21 @@
         <tr>
             <td class="first-column">@ Houston</td>
             <td style="color: black !important;" class="categories-border-right">11/10</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>26-23</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">RFT</td>
+            <td>49</td>
+            <td class="categories-border-right">Tie</td>
+        </tr>
+        <tr>
+            <td class="first-column">JACKSONVILLE</td>
+            <td style="color: black !important;" class="categories-border-right">11/17</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-3'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>49</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
@@ -294,12 +304,7 @@
             </tr>
      
 
-        <tr>
-                <td class="first-column">@ Houston</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="4" style="color: black !important;">4-0 ATS Game Nine</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>

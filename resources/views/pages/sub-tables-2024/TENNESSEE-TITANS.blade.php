@@ -283,11 +283,21 @@
         <tr>
             <td class="first-column">@ LA Chargers</td>
             <td style="color: black !important;" class="categories-border-right">11/10</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>17-27</td>
+            <td style="text-align: center;">&nbsp;8'</td>
+            <td class="categories-border-right">RDL</td>
+            <td>39'</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">MINNESOTA</td>
+            <td style="color: black !important;" class="categories-border-right">11/17</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;7'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>39</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -306,12 +316,6 @@
 
 
 
-        <tr>
-                <td class="first-column">@ LA Chargers</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Nine</td>
-            </tr>
         <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -375,7 +379,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-4 • FAVS: 2-3 • DOGS: 4-6</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-5 • FAVS: 2-3 • DOGS: 4-7</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">
@@ -398,13 +402,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 vs Foes off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-13 vs Foes off BB Wins</h6>
+                <h6>( 0-1)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-18 WL 500- ( 2-10 A )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-19 WL 500- ( 2-11 A )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -438,7 +442,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-20</h6>
+                <h6>16-21</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -446,11 +450,11 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -465,7 +469,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-14</h6>
+                <h6>10-15</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

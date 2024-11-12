@@ -280,13 +280,24 @@
             <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-6'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L  OT</td>
+                <td>17-20</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">RFL</td>
                 <td>40</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right"> Und</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">11/17</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -300,12 +311,7 @@
       
       
      
-        <tr>
-                <td class="first-column">@ Carolina</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;">4-0 L4</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Ten</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/17</td>
@@ -376,7 +382,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q3 • ATS RESULTS GAMES 9-12  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 4-5 • FAVS: 1-2 • DOGS: 9-4 </h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 4-6 • FAVS: 1-3 • DOGS: 9-4 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -394,8 +400,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 Favs off Div Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-8 Favs off Div Game</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -439,11 +445,11 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-18</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>0-2</h6>
+                <h6>0-3</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -451,7 +457,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-11</h6>
+                <h6>15-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -466,7 +472,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -521,7 +527,7 @@
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-10</h6>
+                    <h6>13-11</h6>
                 </div>
             </div>
         </div>
