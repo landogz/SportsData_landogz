@@ -279,7 +279,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>28-21</td>
                 <td style="text-align: center;">-23'</td>
-                <td class="categories-border-right">HFW</td>
+                <td class="categories-border-right">HFL</td>
                 <td>61</td>
                 <td class="categories-border-right">Und</td>
             </tr>

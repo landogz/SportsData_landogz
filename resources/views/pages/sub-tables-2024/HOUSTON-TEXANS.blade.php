@@ -284,7 +284,7 @@
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>23-26</td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right">HDT</td>
                 <td>49</td>
                 <td class="categories-border-right">TIE</td>
