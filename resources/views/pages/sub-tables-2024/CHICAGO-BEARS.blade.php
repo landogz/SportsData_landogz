@@ -281,11 +281,21 @@
         <tr>
             <td class="first-column">NEW ENGLAND</td>
             <td style="color: black !important;" class="categories-border-right">11/10</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>3-19</td>
+            <td style="text-align: center;">-6</td>
+            <td class="categories-border-right">HFL</td>
+            <td>37</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">GREEN BAY •</td>
+            <td style="color: black !important;" class="categories-border-right">11/17</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-6</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>39</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #26445f;color:white;">
@@ -300,12 +310,7 @@
         
        
      
-        <tr>
-                <td class="first-column">NEW ENGLAND</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Nine</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">GREEN BAY •</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -375,7 +380,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 1-6 • AWAY: 4-5 • FAVS: 0-4 • DOGS: 5-7</h6>
+        <h6 class="fourteen-px">HOME: 1-7 • AWAY: 4-5 • FAVS: 0-5 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -388,13 +393,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>HFs  5-3 vs Div | 1-8 vs NDiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>HFs  5-3 vs Div | 1-9 vs NDiv</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 Favs vs Ndiv Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 Favs vs Ndiv Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -419,11 +424,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-18</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-6</h6>
+                <h6>8-7</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -457,7 +462,7 @@
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-15</h6>
+                <h6>8-16</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -520,7 +525,7 @@
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>8-11</h6>
+                    <h6>8-12</h6>
                 </div>
             </div>
         </div>

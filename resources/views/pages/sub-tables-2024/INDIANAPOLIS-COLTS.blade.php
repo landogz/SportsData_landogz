@@ -282,11 +282,21 @@
             <tr>
                 <td class="first-column"> BUFFALO</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-30</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ NY Jets</td>
+                <td style="color: black !important;" class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-colts">
@@ -302,12 +312,7 @@
 
 
 
-        <tr>
-                <td class="first-column"> BUFFALO</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Ten</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ NY Jets</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -370,7 +375,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-2 • FAVS: 7-3 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 7-3 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -383,8 +388,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-11 vs Ndiv ( 13-4 A )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>23-12 vs Ndiv ( 13-4 A )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,8 +398,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-9 off $ATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>19-10 off $ATS Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -414,7 +419,7 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-20</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -422,18 +427,18 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>7-7</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-15</h6>
+                <h6>12-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-16</h6>
+                <h6>10-13</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>

@@ -280,11 +280,21 @@
         <tr>
             <td class="first-column">@ Chicago</td>
             <td style="color: black !important;" class="categories-border-right">11/10</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>19-3</td>
+            <td style="text-align: center;">&nbsp;6</td>
+            <td class="categories-border-right">ADW</td>
+            <td>37</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">LA RAMS</td>
+            <td style="color: black !important;" class="categories-border-right">11/17</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;6</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>39</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -302,12 +312,7 @@
      
        
      
-        <tr>
-                <td class="first-column">@ Chicago</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-8 oU Game Ten</td>
-            </tr>
+
         <tr>
                 <td class="first-column">LA RAMS</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -370,7 +375,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-4 • FAVS: 6-3 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-4 • FAVS: 6-3 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -388,18 +393,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs Foes off Su$ Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 vs Foes off Su$ Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 L6 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 L7 Games</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-13 oU vs 500- Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-14 oU vs 500- Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -433,7 +438,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-21</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -441,7 +446,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-15</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -464,7 +469,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>2-8</h6>
+                <h6>3-8</h6>
             </div>
         </div>
     </div>

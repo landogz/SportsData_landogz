@@ -279,11 +279,21 @@
         <tr>
                 <td class="first-column">@ Arizona</td>
                 <td style="color: black !important;" class="categories-border-right">11/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>6-31</td>
+                <td style="text-align: center;">-2</td>
+                <td class="categories-border-right">RFL</td>
+                <td>46</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">INDIANAPOLIS</td>
+                <td style="color: black !important;" class="categories-border-right">11/17</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #0D6953;color: white;">
@@ -294,12 +304,9 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">@ Arizona</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">2-7 ATS Game Ten</td>
-            </tr>
+     
+
+
         <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -363,7 +370,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 2-4 • FAVS: 2-1 • DOGS: 5-9</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 2-5 • FAVS: 2-2 • DOGS: 5-9</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -376,13 +383,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 Favs ( 1-4 500- WL )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-12 Favs ( 1-5 500- WL )</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-11 off Su$ Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -426,11 +433,11 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-23</h6>
+                <h6>12-24</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -453,7 +460,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>7-16</h6>
+                <h6>8-16</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

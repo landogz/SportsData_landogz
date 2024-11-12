@@ -281,11 +281,21 @@
                 <tr>
                     <td class="first-column">NY GIANTS</td>
                     <td style="color: black !important;" class="categories-border-right">11/10</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                    <td>20-17</td>
+                    <td style="text-align: center;">&nbsp;7</td>
+                    <td class="categories-border-right">ADW</td>
+                    <td>40</td>
+                    <td class="categories-border-right"> Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">OPEN DATE</td>
+                    <td class="categories-border-right">11/17</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;6'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>40</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
@@ -299,12 +309,7 @@
      
        
     
-        <tr>
-                <td class="first-column">NY GIANTS</td>
-                <td style="color: black !important;" class="categories-border-right">11/10</td>
-                <td colspan="3" style="color: black !important;">0-4 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/17</td>
@@ -367,7 +372,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-3 • FAVS: 2-2 • DOGS: 8-5</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-3 • FAVS: 2-2 • DOGS: 9-5</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -385,7 +390,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-0 w Rvng vs Foe off BB Ls</h6>
+                <h6>9-0 w Rvng vs Foe off BB Ls</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
@@ -430,7 +435,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-21</h6>
+                <h6>18-21</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -438,11 +443,11 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>15-17</h6>
+                <h6>16-17</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -512,7 +517,7 @@
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-10</h6>
+                    <h6>11-10</h6>
                 </div>
             </div>
         </div>
