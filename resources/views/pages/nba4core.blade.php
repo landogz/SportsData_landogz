@@ -46,10 +46,11 @@ a:hover{
    padding-top: 25px;
    padding-bottom: 25px;
    justify-content: center;
-   border-width: 0px !important;
+   border-width: 1px !important;
+   border-color: #cbccce;
 }
 .nba-container06 {
-    gap: 10px;
+    gap: 0px;
 }
 .nba-container18 {
     height: 30px;
@@ -59,15 +60,25 @@ a:hover{
 .nba-container07 {   
    height: 40px;
     margin-top: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 .nba-image1 {
     width: 30px;
     height: 30px;
     object-fit: cover;
 }
+.nba-image-header {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
 
 @media (max-width: 479px) {
+    .nba-image-header {
+    width: 30px;
+    height: 30px;
+}
+
    .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
  {    width: 12.5% !important;
     height: unset!important;
@@ -86,7 +97,7 @@ a:hover{
 .nba-container19{
    padding: 0px 12px !important;
 }
-.team-name{
+.team-name,.division-name{
    display: none;
 }
 }
@@ -393,18 +404,26 @@ a:hover{
 
  
       <div class="nba-container06">
-         @php
-             // Division names array
-             $divisions = ['Atlantic', 'Central', 'Southeast', 'Northwest', 'Pacific', 'Southwest'];
-             $divisionIndex = 0;
-         @endphp
+        @php
+            $divisions = [
+                'Atlantic' => asset('img/eastern_logo.png'),
+                'Central' => asset('img/eastern_logo.png'),
+                'Southeast' => asset('img/eastern_logo.png'),
+                'Northwest' => asset('img/western_logo.png'),
+                'Pacific' => asset('img/western_logo.png'),
+                'Southwest' => asset('img/western_logo.png'),
+            ];
+            $divisionKeys = array_keys($divisions);
+            $divisionIndex = 0;
+        @endphp
      
          @foreach ($combinedData as $index => $data)
              @if ($index % 5 == 0)
                  <!-- Display division header every 5 teams -->
-                 <div class="nba-container07">
-                     <div class="nba-container08">
-                         <h1 class="nba-text025">{{ $divisions[$divisionIndex] }}</h1>
+                 <div class="nba-container07" style="height: 70px;">
+                     <div class="nba-container08" style="padding: 25px 12px;justify-content: left !important;flex-direction: row;">
+                        <img src="{{ asset($divisions[$divisionKeys[$divisionIndex]]) }}" alt="{{ $divisionKeys[$divisionIndex] }} logo" class="nba-image-header image-left">
+                        <h1 class="nba-text025 division-name" style="text-align: left ;padding-left: 12px;">{{ $divisionKeys[$divisionIndex] }}</h1>
                      </div>
                      <div class="nba-container09">
                          <h1 class="nba-text025">Line</h1>
@@ -429,9 +448,9 @@ a:hover{
                      </div>
                  </div>
                  @php
-                     // Move to the next division name
-                     $divisionIndex = ($divisionIndex + 1) % count($divisions);
-                 @endphp
+                    // Move to the next division name
+                    $divisionIndex = ($divisionIndex + 1) % count($divisionKeys);
+                @endphp
              @endif
      
              <!-- Team row -->
