@@ -229,23 +229,13 @@ class StoreOddsDetails extends Command
                                                                 switch ((int)$league->league_id) {
                                                                     case 5:
                                                                     case 7:
-                                                                        if ((int)$participant_team->event_value->game > 0):
-                                                                            $data['game'] = substr($participant_team->event_value->ov_un, 1);
-                                                                            $last_hour = $participant_team->event_value->ov_un;
-                                                                        else:
-                                                                            $data['game'] = $participant_team->event_value->money_line;
-                                                                             $last_hour = $participant_team->event_value->money_line;
-                                                                        endif;
+                                                                            $data['game']   = ((int)$participant_team->event_value->game > 0) ? substr($participant_team->event_value->ov_un, 1) : $participant_team->event_value->money_line;
+                                                                            $last_hour      = ((int)$participant_team->event_value->game > 0) ? $participant_team->event_value->ov_un : $participant_team->event_value->money_line;
                                                                         break;
 
                                                                     case 11:
-                                                                        if ((int)$participant_team->event_value->strokes > 0):
-                                                                            $data['game'] = substr(explode(" ", $participant_team->event_value->draw)[0], 1);
-                                                                            $last_hour = $participant_team->event_value->draw;
-                                                                        else:
-                                                                            $data['game'] = $participant_team->event_value->strokes;
-                                                                            $last_hour = $participant_team->event_value->strokes;
-                                                                        endif;
+                                                                            $data['game']   = ((int)$participant_team->event_value->strokes > 0) ? substr(explode(" ", $participant_team->event_value->draw)[0], 1) : $participant_team->event_value->strokes;
+                                                                            $last_hour      = ((int)$participant_team->event_value->strokes > 0) ? substr(explode(" ", $participant_team->event_value->draw)[0], 1) : $participant_team->event_value->strokes;
                                                                         break;
 
                                                                     case 115:
@@ -260,7 +250,7 @@ class StoreOddsDetails extends Command
 
                                                                     default:
                                                                         $data['game'] = $participant_team->event_value->game ?? null;
-                                                                        $last_hour = $participant_team->event_value->game ?? null;
+                                                                        $last_hour = ((int)$participant_team->event_value->game > 0 ) ? $participant_team->event_value->ov_un : $participant_team->event_value->game;
                                                                         break;
                                                                 }
 
