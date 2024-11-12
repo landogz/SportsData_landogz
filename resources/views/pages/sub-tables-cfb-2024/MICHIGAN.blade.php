@@ -304,7 +304,7 @@
                 <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
                 <td></td>
-                <td class="categories-border-right"> Und</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
