@@ -462,14 +462,14 @@ a:hover{
                      <div class="nba-container10">
                          <h1 class="nba-text025">Home</h1>
                      </div>
-                     <div class="nba-container11">
-                         <h1 class="nba-text025">Away</h1>
+                     <div class="nba-container12">
+                         <h1 class="nba-text025">Favs</h1>
                      </div>
                      <div class="nba-container12">
                          <h1 class="nba-text025">Day</h1>
                      </div>
-                     <div class="nba-container12">
-                         <h1 class="nba-text025">Favs</h1>
+                     <div class="nba-container11">
+                         <h1 class="nba-text025">Away</h1>
                      </div>
                      <div class="nba-container14">
                          <h1 class="nba-text025">Dogs</h1>
@@ -497,14 +497,14 @@ a:hover{
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{{ $data->home }}</h1>
                  </div>
-                 <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text045">{{ $data->away }}</h1>
+                 <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text048">{{ $data->favs }}</h1>
                  </div>
                  <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{{ $data->day }}</h1>
                  </div>
-                 <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{{ $data->favs }}</h1>
+                 <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                     <h1 class="nba-text045">{{ $data->away }}</h1>
                  </div>
                  <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
