@@ -156,9 +156,9 @@
                                                                 <th>Logo</th>
                                                                 <th>Line</th>
                                                                 <th>Home</th>
-                                                                <th>Away</th>
-                                                                <th>Day</th>
                                                                 <th>Favs</th>
+                                                                <th>Day</th>
+                                                                <th>Away</th>
                                                                 <th>Dogs</th>
                                                                 <th>Actions</th>
                                                             </tr>
@@ -290,9 +290,9 @@
                                                                     <th>Logo</th>
                                                                     <th>Line</th>
                                                                     <th>Home</th>
-                                                                    <th>Away</th>
-                                                                    <th>Day</th>
                                                                     <th>Favs</th>
+                                                                    <th>Day</th>
+                                                                    <th>Away</th>
                                                                     <th>Dogs</th>
                                                                     <th>Actions</th>
                                                                 </tr>
