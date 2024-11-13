@@ -421,9 +421,9 @@ a:hover{
              @if ($index % 5 == 0)
                  <!-- Display division header every 5 teams -->
                  <div class="nba-container07" style="height: 70px;">
-                     <div class="nba-container08" style="padding: 25px 12px;justify-content: left !important;flex-direction: row;">
+                     <div class="nba-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
                         <img src="{{ asset($divisions[$divisionKeys[$divisionIndex]]) }}" alt="{{ $divisionKeys[$divisionIndex] }} logo" class="nba-image-header image-left">
-                        <h1 class="nba-text025 division-name" style="text-align: left ;padding-left: 12px;">{{ $divisionKeys[$divisionIndex] }}</h1>
+                        <h1 class="nba-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $divisionKeys[$divisionIndex] }}</h1>
                      </div>
                      <div class="nba-container09">
                          <h1 class="nba-text025">Line</h1>
@@ -457,7 +457,8 @@ a:hover{
              <div class="nba-container18">
                  <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
-                     <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span>
+                     {{-- <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span> --}}
+                     <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{{ $data->line }}</h1>
