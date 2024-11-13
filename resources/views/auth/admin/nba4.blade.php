@@ -156,9 +156,9 @@
                                                                 <th>Logo</th>
                                                                 <th>Line</th>
                                                                 <th>Home</th>
-                                                                <th>Away</th>
-                                                                <th>Day</th>
                                                                 <th>Favs</th>
+                                                                <th>Day</th>
+                                                                <th>Away</th>
                                                                 <th>Dogs</th>
                                                                 <th>Actions</th>
                                                             </tr>
@@ -290,9 +290,9 @@
                                                                     <th>Logo</th>
                                                                     <th>Line</th>
                                                                     <th>Home</th>
-                                                                    <th>Away</th>
-                                                                    <th>Day</th>
                                                                     <th>Favs</th>
+                                                                    <th>Day</th>
+                                                                    <th>Away</th>
                                                                     <th>Dogs</th>
                                                                     <th>Actions</th>
                                                                 </tr>
@@ -309,10 +309,10 @@
                                                                             @endif
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>>
+                                                                        <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
-                                                                        <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td
+                                                                        <td contenteditable="false" class="editable" data-column="away">{{ $team->away }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="dogs">{{ $team->dogs }}</td>
                                                                         {{-- <td contenteditable="true" class="editable" data-column="dup_line">{{ $team->dup_line }}</td> --}}
                                                                         <td width="200">
