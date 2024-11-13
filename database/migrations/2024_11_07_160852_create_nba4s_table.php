@@ -23,6 +23,7 @@ class CreateNba4sTable extends Migration
             $table->string('favs');
             $table->string('dogs');
             $table->string('dup_line'); 
+            $table->string('game'); 
             $table->timestamps();
         });
     }

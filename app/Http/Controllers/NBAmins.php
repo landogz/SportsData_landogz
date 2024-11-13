@@ -82,11 +82,20 @@ class NBAmins extends Controller
         ->join('teams', 'teams.id', '=', 'nba4s.team_id') // Join teams based on team_id
         ->join('teams_name', 'teams.team_id', '=', 'teams_name.team_id') // Join teams_name based on team_id
         ->select('teams.*', 'nba4s.*', 'teams_name.team_location', 'teams_name.team_nickname') // Select all columns from both tables plus specific columns from teams_name
+        ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
         ->orderBy('nba4s.id') // Order by Game_Number
         ->get(); 
+
+        // Fetch records where team_id = 0 and select only the line and home columns
+    $zeroTeamData = DB::table('nba4s')
+    ->where('team_id', 0)
+    ->select('line', 'home')
+    ->where('game', 'today') // Additional condition on 'game yday/today'
+    ->get();
     
     // dd($combinedData);
-            return view('pages.nba4core', compact('combinedData'));
+            
+    return view('pages.nba4core', compact('combinedData', 'zeroTeamData'));
             // return view('pages.admin')->with('teams',$teams);
         }
 
