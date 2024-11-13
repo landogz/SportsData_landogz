@@ -21,7 +21,26 @@
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
-    padding: 4.5rem 0;
+    padding: 4.5rem 7rem;
+    display: flex;
+}
+.sports-data-header span{
+    color:white;
+    font-weight: 900;
+    font-size: 16px;
+}
+.sports-flex-start{
+    align-content: end;
+}
+.sports-flex-center{
+    align-content: center;
+    justify-items: center;
+}
+.sports-flex-end{
+    display: flex;
+    align-items: end;
+    flex-direction: column;
+    justify-content: space-between;
 }
 a:hover{
    color:#f28500;
@@ -242,12 +261,18 @@ a:hover{
        }
 
        .sports-data-header {
-       padding: 1.5rem 0 !important;
+       padding: 1.5rem 33px !important;
 }
 
+.sports-data-header span{
+    font-size: 12px;
+}
+.sports-data-header .col-sm-4 {
+    padding: 0px !important;
+}
 
        .sports-data-header h2 {
-           font-size: 20px !important;
+           font-size: 14px !important;
        }
 
        .spor{
@@ -305,14 +330,6 @@ a:hover{
            flex-wrap: wrap !important;
            align-items: center !important;
        } */
-       .sports-data-header {
-       padding: 1.5rem 0 !important;
-}
-
-
-       .sports-data-header h2 {
-           font-size: 20px !important;
-       }
 
        .spor{
            justify-content: center !important;
@@ -395,10 +412,24 @@ a:hover{
    <div class="nba-container01">
       
       <div class="sports-data-division-wrapper" id="overtime" style="    width: 100%;">
-         <div class="sports-data-header">
+         {{-- <div class="sports-data-header">
              <h2>NBA 4 Point Play</h2>
-         </div>
+         </div> --}}
+         <div class="sports-data-header">
+            <div class="col-sm-4 sports-flex-start">
+                <span>Y'Day</span>
+            </div>
+            <div class="col-sm-4 sports-flex-center">
+                <h2>NBA 4 Point Play</h2>
+                <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
+            </div>
+            <div class="col-sm-4 sports-flex-end">
+                <span>OU</span>
+                <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
+            </div>
+        </div>
      </div> 
+    
 
 
 

@@ -98,6 +98,11 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 	Route::get('/nba4', [AdminController::class, 'nba4'])->name('nba4');
 	Route::post('/nba4/nba4update', 'AdminController@nba4update')->name('nba4.nba4update');
 	Route::post('/nba4/nba4clear', 'AdminController@nba4clear')->name('nba4.nba4clear');
+	Route::post('/nba4/setyesterday_nba4', 'AdminController@setyesterday_nba4')->name('nba4.setyesterday_nba4');	
+	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4');	
+	Route::get('/editSettings_nba4', [AdminController::class, 'editSettings_nba4'])->name('editSettings_nba4');
+	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
+
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');
 

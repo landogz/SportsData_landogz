@@ -28,69 +28,125 @@ class AdminController extends Controller
          $teamsWithNba4 = DB::table('nba4s')
          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
          ->select('nba4s.*', 'teams.*') // Select columns from both tables
+         ->where('nba4s.game', 'today') // Additional condition on 'game yday/today'
          ->get();
 
+          // Perform the INNER JOIN between nba4 and teams based on team_id and id
+          $teamsWithNba4_yesterday = DB::table('nba4s')
+          ->join('teams', 'nba4s.team_id', '=', 'teams.id')
+          ->select('nba4s.*', 'teams.*') // Select columns from both tables
+          ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
+          ->get();
+
 // dd( $teamsWithNba4);
-     // Pass the results to the view using compact()
-     return view('auth.admin.nba4', compact('teamsWithNba4'));
+     return view('auth.admin.nba4', compact('teamsWithNba4'), compact('teamsWithNba4_yesterday'));
   }
 
-//   public function nba4update(Request $request)
-// {
+  public function nba4clear(Request $request)
+  {
+      // Validate the incoming request
+      $validated = $request->validate([
+          'id' => 'required|string', // Ensure id is provided and is a string
+      ]);
+  
+      // Check if the request_id is "alldata"
+      if ($validated['id'] === 'alldata') {
+          // Update records where game is 'today' and team_id is not 0
+          DB::table('nba4s')
+              ->where('game', 'today')
+              ->where('team_id', '!=', 0)
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+              ]);
+  
+          // Return a success response for clearing data with game = 'today' and team_id != 0
+          return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+      }
+  
+      // For other cases, where specific team data needs to be cleared
+      $team = DB::table('nba4s')
+          ->where('team_id', $validated['id'])
+          ->where('game', 'today')
+          ->first();
+  
+      if ($team) {
+          // Update the specific team record to clear data
+          DB::table('nba4s')
+              ->where('team_id', $validated['id'])
+              ->where('game', 'today')
+              ->update([
+                  'line' => null,
+                  'home' => null,
+                  'away' => null,
+                  'day' => null,
+                  'favs' => null,
+                  'dogs' => null,
+                  'dup_line' => null,
+              ]);
+  
+          // Return a success response for clearing the team data
+          return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+      }
+  
+      // Return an error if the team does not exist
+      return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+  }
   
 
-//     // Find the team by ID from the nba4s table
-//     $team = DB::table('nba4s')->where('team_id', $request->id)->first();
-
-//     // Check if the team exists before trying to update
-//     if (!$team) {
-//         return response()->json(['success' => false, 'message' => 'Team not found'], 404);
-//     }
-
-//     // Perform the update on the found team
-//     DB::table('nba4s')
-//         ->where('team_id', $request->id)
-//         ->update([
-//             'line' => $request->line,
-//             'home' => $request->home,
-//             'away' => $request->away,
-//             'day' => $request->day,
-//             'favs' => $request->favs,
-//             'dogs' => $request->dogs,
-//             'dup_line' => $request->dup_line,
-//         ]);
-
-//     // Return a success response
-//     return response()->json(['success' => true, 'message' => 'Team updated successfully']);
-// }
-
-
-public function nba4clear(Request $request)
+public function setyesterday_nba4(Request $request)
 {
-    // Validate the incoming request
+    // Validate the incoming request, ensuring the action is legitimate
     $validated = $request->validate([
-        'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
+        '_token' => 'required',  // Ensure CSRF token is valid
     ]);
 
-    // Find the team by ID from the nba4s table
-    $team = DB::table('nba4s')->where('team_id', $validated['id'])->first();
+    // Step 1: Delete all existing records where 'game' column is 'yesterday'
+    $deleted = DB::table('nba4s')
+        ->where('game', 'yesterday')
+        ->delete();
 
-    DB::table('nba4s')
-    ->where('team_id', $validated['id'])
+    // Step 2: Update all records and set the 'game' column to 'yesterday' for the old data
+    $updated = DB::table('nba4s')
         ->update([
-            'line' => '',
-            'home' => '',
-            'away' =>'',
-            'day' => '',
-            'favs' =>'',
-            'dogs' =>'',
-            'dup_line' => '',
+            'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
         ]);
 
-    // Return a success response
-    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+    // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
+    $copied = DB::table('nba4s')
+        ->select('team_id', 'line', 'home')  // Also select line and home columns
+        ->get()
+        ->each(function ($record) {
+            // Prepare data for insertion
+            $newData = [
+                'team_id' => $record->team_id,  // Copy the team_id
+                'line' => ($record->team_id == 0) ? $record->line : null,  // Copy line if team_id is 0
+                'home' => ($record->team_id == 0) ? $record->home : null,  // Copy home if team_id is 0
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'dup_line' => null,
+                'game' => 'today',  // Set the game column to 'today' for the new record
+            ];
 
+            // Insert a new record with the specified data
+            DB::table('nba4s')->insert($newData);
+        });
+
+    // Check if the update and copy were successful
+    if ($updated && $copied) {
+        return response()->json(['success' => true, 'message' => 'All game dates updated to yesterday, and new records created']);
+    } else {
+        return response()->json(['success' => false, 'message' => 'No records were updated or copied']);
+    }
 }
+
 
 public function nba4update(Request $request)
 {
@@ -112,11 +168,96 @@ public function nba4update(Request $request)
     // Perform the dynamic update on the specific column
     DB::table('nba4s')
         ->where('team_id', $validated['id'])
+        ->where('game', 'today')
         ->update([$validated['column'] => $validated['value']]);
 
     // Return a success response
     return response()->json(['success' => true, 'message' => 'Team updated successfully']);
 }
+
+public function fetchSettings_nba4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('nba4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+
+
+public function editSettings_nba4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('nba4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+
+   // Update header ajax request
+public function updateSettings_nba4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('nba4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
+
+
 
  
 // todays tab
