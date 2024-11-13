@@ -291,6 +291,17 @@
             <td></td>
             <td class="categories-border-right"></td>
         </tr>
+        
+        <tr>
+            <td class="first-column">@ San Francisco •</td>
+            <td style="color: black !important;" class="categories-border-right">11/17</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -299,16 +310,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-       
-    
-        
-       
-    
-        <tr>
-                <td class="first-column"> OPEN DATE</td>
-                <td class="categories-border-right">11/10</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">@ San Francisco •</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
