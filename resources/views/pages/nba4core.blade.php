@@ -265,7 +265,7 @@ a:hover{
 }
 
 .sports-data-header span{
-    font-size: 12px;
+    font-size:8px;
 }
 .sports-data-header .col-sm-4 {
     padding: 0px !important;
@@ -486,30 +486,30 @@ a:hover{
      
              <!-- Team row -->
              <div class="nba-container18">
-                 <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
                      {{-- <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span> --}}
                      <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
                  </div>
-                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{{ $data->line }}</h1>
                  </div>
-                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text044">{{ $data->home }}</h1>
                  </div>
-                 <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{{ $data->favs }}</h1>
                  </div>
-                 <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{{ $data->day }}</h1>
                  </div>
-                 <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text045">{{ $data->away }}</h1>
                  </div>
-                 <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
                  </div>
-                 <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#FDFBD4' : '#F2F0EF' }};">
+                 <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text053">{{ $data->line }}</h1>
                  </div>
              </div>
