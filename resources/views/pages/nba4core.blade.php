@@ -92,20 +92,22 @@ a:hover{
     object-fit: cover;
 }
 
-@media (max-width: 479px) {
+@media (max-width: 991px) {
     .nba-image-header {
     width: 30px;
     height: 30px;
 }
-
+.image-left {
+        margin-right: 2px;
+    }
    .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
  {    width: 12.5% !important;
     height: unset!important;
-
-   display: block;
+   display: flex;
 }
 .nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
-   display: block;width: 12.5% !important;
+   display: flex;
+   width: 12.5% !important;
     padding-top: 0px !important;
     padding-bottom: 0px!important; 
 }
@@ -113,11 +115,31 @@ a:hover{
      margin-top: 0px; 
      margin-bottom: 0px; 
 }
+.nba-image1 {
+    width: 25px !important;
+    height: 25px !important;
+}
 .nba-container19{
    padding: 0px 12px !important;
 }
 .team-name,.division-name{
-   display: none;
+   display: block;
+}
+.sports-data-header{    
+    padding: 2.5rem 4rem !important;
+}
+.sports-data-header h2{
+    font-size: 28px !important;
+    margin: 0px 0px !important;
+}
+.sports-data-header span {
+    font-size: 17px !important;
+}
+.sports-flex-start{
+    padding-top: 3px !important; 
+}
+.sports-flex-end{
+    padding: 3px 0px !important;
 }
 }
 </style>
@@ -264,9 +286,6 @@ a:hover{
        padding: 1.5rem 33px !important;
 }
 
-.sports-data-header span{
-    font-size:8px;
-}
 .sports-data-header .col-sm-4 {
     padding: 0px !important;
 }
@@ -315,6 +334,38 @@ a:hover{
    .mobile-view{
    display:block !important;
 }
+
+
+.nba-image-header {
+    width: 30px;
+    height: 30px;
+}
+
+   .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
+ {    width: 12.5% !important;
+    height: unset!important;
+
+   display: block;
+}
+.nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
+   display: block;width: 12.5% !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px!important; 
+}
+.nba-text051 {
+     margin-top: 0px; 
+     margin-bottom: 0px; 
+}
+.nba-container19{
+   padding: 0px 12px !important;
+}
+.team-name,.division-name{
+   display: none !important;
+}
+.sports-data-header span{
+    font-size:9px !important;
+}
+
    }
    @media only screen and (max-width: 767px) {
        .row.matchup-padding-row {
