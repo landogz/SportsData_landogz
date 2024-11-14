@@ -143,7 +143,7 @@ a:hover{
     margin: 0px 0px !important;
 }
 .sports-data-header span {
-    font-size: 15px !important;
+    font-size: 14px !important;
 }
 .sports-flex-start{
     padding-top: 3px !important; 
