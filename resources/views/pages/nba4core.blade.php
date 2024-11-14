@@ -95,11 +95,13 @@ a:hover{
 @media (max-width: 991px) {
     .sports-flex-start,
 .sports-flex-end {
-    width: 20%;
+        flex: 0 0 25%;
+        max-width: 25%;
 }
 
 .sports-flex-center {
-    width: 60%;
+        flex: 0 0 50%;
+        max-width: 50%;
     text-align: center; /* Centers the content within this section */
 }
 
@@ -377,11 +379,13 @@ a:hover{
 }
 .sports-flex-start,
 .sports-flex-end {
-    width: 20%;
+        flex: 0 0 25%;
+        max-width: 25%;
 }
 
 .sports-flex-center {
-    width: 60%;
+        flex: 0 0 50%;
+        max-width: 50%;
     text-align: center; /* Centers the content within this section */
 }
 
