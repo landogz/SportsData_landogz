@@ -262,7 +262,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 <!-- the bad -->
 @if ($badCount > 0) 
@@ -573,7 +572,6 @@ a:hover{
 
 
 
-
 <!-- misc -->
 @if ($miscCount > 0) 
 <div class="nba-container06">
@@ -726,7 +724,6 @@ a:hover{
 
 @endforeach
 
-</div>
 <div class="" style="text-align: center;    width: 100%;">
        <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
 </div>
