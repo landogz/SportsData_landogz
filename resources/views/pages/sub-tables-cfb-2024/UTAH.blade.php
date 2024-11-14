@@ -289,9 +289,9 @@
                 <td class="categories-border-right">11/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;11</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>46'</td>
                 <td class="categories-border-right"></td>
             </tr> 
         <tr style="background-color: #C41230;color: white;">

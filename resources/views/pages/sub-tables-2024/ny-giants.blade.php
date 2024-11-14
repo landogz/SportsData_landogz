@@ -306,11 +306,6 @@
             </tr>
        
      
-
-       
-      
-      
-     
     
         <tr>
                 <td class="first-column">OPEN DATE</td>
