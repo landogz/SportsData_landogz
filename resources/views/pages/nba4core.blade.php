@@ -93,6 +93,16 @@ a:hover{
 }
 
 @media (max-width: 991px) {
+    .sports-flex-start,
+.sports-flex-end {
+    width: 20%;
+}
+
+.sports-flex-center {
+    width: 60%;
+    text-align: center; /* Centers the content within this section */
+}
+
     .nba-image-header {
     width: 30px;
     height: 30px;
