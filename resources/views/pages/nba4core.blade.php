@@ -363,7 +363,16 @@ a:hover{
    display: none !important;
 }
 .sports-data-header span{
-    font-size:8px !important;
+    font-size:9px !important;
+}
+.sports-flex-start,
+.sports-flex-end {
+    width: 20%;
+}
+
+.sports-flex-center {
+    width: 60%;
+    text-align: center; /* Centers the content within this section */
 }
 
    }
