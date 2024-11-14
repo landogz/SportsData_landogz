@@ -295,9 +295,9 @@
             <td style="color: black !important;" class="categories-border-right">11/17</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;"></td>
+            <td style="text-align: center;">&nbsp;6</td>
             <td class="categories-border-right"></td>
-            <td></td>
+            <td>39'</td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #4495D1;color:white;">
@@ -309,12 +309,6 @@
             </tr>
 
       
-
-
-
-
-
-
 
         <tr>
                 <td class="first-column">MINNESOTA</td>
