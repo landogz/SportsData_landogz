@@ -131,7 +131,7 @@ select option:disabled {
                                           <option selected disabled>4 Square</option>
                                           <option value="CFB" onclick="{{url('cfbplayoffs')}}">CFB PLAYOFFS</option>
                                           <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
-                                          <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 Point Play</option>
+                                          <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 POINT PLAY</option>
                                        </select>
                                     </div>
                                 </li> 
