@@ -36,6 +36,7 @@
 .sports-flex-center{
     align-content: center;
     justify-items: center !important;
+    text-align: center;
 }
 .sports-flex-center span{
    text-align: center;
