@@ -204,7 +204,7 @@ a:hover{
     .nba-container15 {
         width: 12.5% !important;
         height: unset !important;
-        display: block;
+        display: flex;
     }
 
     .nba-container19,
@@ -214,7 +214,7 @@ a:hover{
     .nba-container23,
     .nba-container24,
     .nba-container25 {
-        display: block;
+        display: flex;
         width: 12.5% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
@@ -575,6 +575,8 @@ a:hover{
 @media (max-width: 767px) {
     .nba-container18 {
         display: flex; /* Show all teams */
+        margin-top: 0px !important;
+        margin-bottom: 0px !important;
     }
 
     .nba-container18[data-active="no"] {
