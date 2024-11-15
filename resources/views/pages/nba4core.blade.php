@@ -185,6 +185,16 @@ a:hover{
         padding: 0px !important;
 
     }
+    .nba-container07{
+    height: 35px !important; 
+    }
+    .image-left {
+        margin-right: 0px !important;
+    }
+    .nba-container08{
+        padding: 0px 12px !important;
+    }
+
 }
 
 /* For screens with a maximum width of 768px and minimum width of 250px */
@@ -227,6 +237,9 @@ a:hover{
 
     .nba-container19 {
         padding: 0 8px !important;
+    }
+    .nba-container07{
+    height: 35px !important; 
     }
 
     .team-name,
@@ -276,6 +289,12 @@ a:hover{
     .sports-data-header .col-sm-4 {
         padding: 0px !important;
 
+    }
+    .image-left {
+        margin-right: 0px !important;
+    }
+    .nba-container08{
+        padding: 2px 12px !important;
     }
 }
 
@@ -593,6 +612,8 @@ a:hover{
 @media (min-width: 768px) and (max-width: 1024px) {
     .nba-container18 {
         display: flex; /* Show all teams */
+        margin-top: 0px !important;
+        margin-bottom: 0px !important;
     }
 
     .nba-container18[data-active="no"] {
