@@ -36,7 +36,12 @@
     cursor: pointer;
 }
 
-
+.active-checkbox {
+    transform: scale(1.5); /* Adjust the scale to make it bigger */
+    -webkit-transform: scale(1.5); /* For Safari */
+    -moz-transform: scale(1.5); /* For Firefox */
+    margin: 5px; /* Optional: Add some spacing around the checkbox */
+}
   </style>
 
   <div class="pagetitle">
@@ -152,6 +157,7 @@
                                                             </tr>
 
                                                             <tr>
+                                                                <th  width="20">Active</th>
                                                                 <th>Team Name</th>
                                                                 <th>Logo</th>
                                                                 <th>Line</th>
@@ -166,6 +172,9 @@
                                                             <!-- Team Rows -->
                                                             @foreach ($chunk as $team)
                                                                 <tr data-id="{{ $team->id }}">
+                                                                    <td>
+                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                    </td>
                                                                     <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                     <td contenteditable="false" class="editable" data-column="logo">
                                                                         @if($team->logo)
@@ -286,6 +295,7 @@
                                                                 </tr>
     
                                                                 <tr>
+                                                                    <th  width="20">Active</th>
                                                                     <th>Team Name</th>
                                                                     <th>Logo</th>
                                                                     <th>Line</th>
@@ -300,6 +310,9 @@
                                                                 <!-- Team Rows -->
                                                                 @foreach ($chunk as $team)
                                                                     <tr data-id="{{ $team->id }}">
+                                                                        <td>
+                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                        </td>
                                                                         <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="logo">
                                                                             @if($team->logo)
@@ -482,6 +495,47 @@ data-bs-backdrop="static" aria-hidden="true">
             });
         }
     });
+
+    // Listen for changes in the Active checkbox
+$('input.active-checkbox').on('change', function () {
+    var row = $(this).closest('tr');
+    var id = $(this).data('id'); // Get the team ID
+    var isActive = $(this).prop('checked') ? 'yes' : 'no'; // Determine whether active or not
+
+    // Prepare data for saving
+    var data = {
+        id: id,
+        column: 'active',
+        value: isActive,
+        _token: '{{ csrf_token() }}'  // CSRF token for security
+    };
+
+    // Send AJAX request to save the data
+    $.ajax({
+        url: '{{ route("nba4.nba4update") }}',  // Your update route
+        method: 'POST',
+        data: data,
+        success: function (response) {
+            if (response.success) {
+                toastr.success('Active status updated successfully.', 'Success', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            } else {
+                toastr.error('Failed to update Active status.', 'Error', {
+                    positionClass: 'toast-top-right',
+                    timeOut: 5000
+                });
+            }
+        },
+        error: function () {
+            toastr.error('There was an error updating the Active status.', 'Error', {
+                positionClass: 'toast-top-right',
+                timeOut: 5000
+            });
+        }
+    });
+});
 
 
          // Clear button action

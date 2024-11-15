@@ -63,6 +63,7 @@ class AdminController extends Controller
                   'favs' => null,
                   'dogs' => null,
                   'dup_line' => null,
+                  'Active' => 'no',
               ]);
   
           // Return a success response for clearing data with game = 'today' and team_id != 0
@@ -153,8 +154,8 @@ public function nba4update(Request $request)
     // Validate the incoming request
     $validated = $request->validate([
         'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
-        'column' => '', // Validate column name
-        'value' => '', // Validate new value
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'required|string',  // Ensure new value is provided
     ]);
 
     // Find the team by ID from the nba4s table
@@ -168,12 +169,13 @@ public function nba4update(Request $request)
     // Perform the dynamic update on the specific column
     DB::table('nba4s')
         ->where('team_id', $validated['id'])
-        ->where('game', 'today')
+        ->where('game', 'today')  // You may want to adjust this condition if needed
         ->update([$validated['column'] => $validated['value']]);
 
     // Return a success response
     return response()->json(['success' => true, 'message' => 'Team updated successfully']);
 }
+
 
 public function fetchSettings_nba4(Request $request) {
     // Get the 'game' parameter from the request, default to 'today' if not provided
