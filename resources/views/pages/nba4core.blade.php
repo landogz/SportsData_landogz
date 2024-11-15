@@ -91,69 +91,182 @@ a:hover{
     height: 50px;
     object-fit: cover;
 }
-
-@media (max-width: 991px) {
+/* For screens with a maximum width of 1024px */
+@media (max-width: 1024px) {
+    .sports-data-header h2 {
+        font-size: 27px !important;
+        margin: 0;
+    }
+    
     .sports-flex-start,
-.sports-flex-end {
+    .sports-flex-end {
         flex: 0 0 25%;
         max-width: 25%;
-}
+    }
 
-.sports-flex-center {
+    .sports-flex-center {
         flex: 0 0 50%;
         max-width: 50%;
-    text-align: center; /* Centers the content within this section */
-}
+        text-align: center;
+    }
 
     .nba-image-header {
-    width: 30px;
-    height: 30px;
-}
-.image-left {
-        margin-right: 2px;
+        width: 30px;
+        height: 30px;
     }
-   .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
- {    width: 12.5% !important;
-    height: unset!important;
-   display: flex;
+
+    .nba-container08,
+    .nba-container09,
+    .nba-container10,
+    .nba-container11,
+    .nba-container12,
+    .nba-container13,
+    .nba-container14,
+    .nba-container15 {
+        width: 12.5% !important;
+        height: unset !important;
+        display: flex;
+    }
+
+    .nba-container19,
+    .nba-container20,
+    .nba-container21,
+    .nba-container22,
+    .nba-container23,
+    .nba-container24,
+    .nba-container25 {
+        display: flex;
+        width: 12.5% !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+
+    .nba-text051 {
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    .nba-image1 {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    .nba-container19 {
+        padding: 0px 12px !important;
+    }
+
+    .team-name,
+    .division-name {
+        display: block;
+    }
+
+    .sports-data-header {
+        padding: 2.5rem 4rem !important;
+    }
+
+    .sports-data-header span {
+        font-size: 14px !important;
+    }
+
+    .sports-flex-start {
+        padding-top: 3px !important;
+    }
+
+    .sports-flex-end {
+        padding: 3px 0px !important;
+    }
 }
-.nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
-   display: flex;
-   width: 12.5% !important;
-    padding-top: 0px !important;
-    padding-bottom: 0px!important; 
+
+/* For screens with a maximum width of 768px and minimum width of 250px */
+@media (max-width: 768px) and (min-width: 250px) {
+    .nba-image-header {
+        width: 25px;
+        height: 25px;
+    }
+
+    .nba-container08,
+    .nba-container09,
+    .nba-container10,
+    .nba-container11,
+    .nba-container12,
+    .nba-container13,
+    .nba-container14,
+    .nba-container15 {
+        width: 12.5% !important;
+        height: unset !important;
+        display: block;
+    }
+
+    .nba-container19,
+    .nba-container20,
+    .nba-container21,
+    .nba-container22,
+    .nba-container23,
+    .nba-container24,
+    .nba-container25 {
+        display: block;
+        width: 12.5% !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .nba-text051 {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .nba-container19 {
+        padding: 0 8px !important;
+    }
+
+    .team-name,
+    .division-name {
+        display: none !important;
+    }
+
+    .sports-data-header span {
+        font-size: 8px !important;
+    }
+
+    .sports-data-header h2 {
+        font-size: 11px !important;
+        margin: 0px 0px !important;
+    }
+
+    .sports-flex-start,
+    .sports-flex-end {
+        flex: 0 0 30%;
+        max-width: 30%;
+        text-align: left;
+    }
+
+    .sports-flex-center {
+        flex: 0 0 40%;
+        max-width: 40%;
+        text-align: center;
+    }
+
+    .sports-data-header {
+        padding: 1rem 2.2rem !important;
+    }
+
+    .sports-flex-start span,
+    .sports-flex-end span {
+        font-size: 8px !important;
+    }
+
+    .nba-image1 {
+        width: 20px !important;
+        height: 20px !important;
+    }
+    .sports-flex-start {
+        padding-top: 0px !important;
+    }
+    .sports-data-header .col-sm-4 {
+padding: 0px !important;
+    }
 }
-.nba-text051 {
-     margin-top: 0px; 
-     margin-bottom: 0px; 
-}
-.nba-image1 {
-    width: 25px !important;
-    height: 25px !important;
-}
-.nba-container19{
-   padding: 0px 12px !important;
-}
-.team-name,.division-name{
-   display: block;
-}
-.sports-data-header{    
-    padding: 2.5rem 4rem !important;
-}
-.sports-data-header h2{
-    font-size: 27px !important;
-    margin: 0px 0px !important;
-}
-.sports-data-header span {
-    font-size: 14px !important;
-}
-.sports-flex-start{
-    padding-top: 3px !important; 
-}
-.sports-flex-end{
-    padding: 3px 0px !important;
-}
-}
+
 </style>
 
 <style>
@@ -302,10 +415,6 @@ a:hover{
     padding: 0px !important;
 }
 
-       .sports-data-header h2 {
-           font-size: 14px !important;
-       }
-
        .spor{
            justify-content: center !important;
        }
@@ -348,46 +457,6 @@ a:hover{
 }
 
 
-.nba-image-header {
-    width: 30px;
-    height: 30px;
-}
-
-   .nba-container08,.nba-container09,.nba-container10,.nba-container11,.nba-container12,.nba-container13,.nba-container14,.nba-container15
- {    width: 12.5% !important;
-    height: unset!important;
-
-   display: block;
-}
-.nba-container19,.nba-container20,.nba-container21,.nba-container22,.nba-container23,.nba-container24,.nba-container25{
-   display: block;width: 12.5% !important;
-    padding-top: 0px !important;
-    padding-bottom: 0px!important; 
-}
-.nba-text051 {
-     margin-top: 0px; 
-     margin-bottom: 0px; 
-}
-.nba-container19{
-   padding: 0px 12px !important;
-}
-.team-name,.division-name{
-   display: none !important;
-}
-.sports-data-header span{
-    font-size:9px !important;
-}
-.sports-flex-start,
-.sports-flex-end {
-        flex: 0 0 25%;
-        max-width: 25%;
-}
-
-.sports-flex-center {
-        flex: 0 0 50%;
-        max-width: 50%;
-    text-align: center; /* Centers the content within this section */
-}
 
    }
    @media only screen and (max-width: 767px) {
