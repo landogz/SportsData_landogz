@@ -30,7 +30,7 @@
     font-size: 21px;
 }
 .sports-flex-start{
-    align-content: start;
+    align-content: center;
 }
 .sports-flex-center{
     align-content: center;
@@ -166,6 +166,7 @@ a:hover{
 
     .sports-data-header span {
         font-size: 14px !important;
+        padding: 5px 0px !important;
     }
 
     .sports-flex-start {
@@ -174,6 +175,10 @@ a:hover{
 
     .sports-flex-end {
         padding: 3px 0px !important;
+    }
+    .sports-data-header .col-sm-4 {
+        padding: 0px !important;
+
     }
 }
 
@@ -226,6 +231,7 @@ a:hover{
 
     .sports-data-header span {
         font-size: 8px !important;
+        padding: 5px 0px !important;
     }
 
     .sports-data-header h2 {
@@ -263,7 +269,8 @@ a:hover{
         padding-top: 0px !important;
     }
     .sports-data-header .col-sm-4 {
-padding: 0px !important;
+        padding: 0px !important;
+
     }
 }
 
