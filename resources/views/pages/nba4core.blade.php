@@ -28,13 +28,17 @@
     color:white;
     font-weight: 900;
     font-size: 21px;
+    text-align: center;
 }
 .sports-flex-start{
     align-content: center;
 }
 .sports-flex-center{
     align-content: center;
-    justify-items: center;
+    justify-items: center !important;
+}
+.sports-flex-center span{
+   text-align: center;
 }
 .sports-flex-end{
     display: flex;
@@ -556,6 +560,31 @@ a:hover{
 .center-box {
    width: 63% !important;
 }
+
+/* Default behavior */
+#toggle-view {
+    display: block;
+}
+.nba-filter-buttons {
+    margin: auto auto;
+}
+
+
+
+@media (max-width: 767px) {
+    /* Mobile: Show all teams by default */
+    .nba-container18 {
+        display: flex;
+    }
+
+    .nba-container18[data-active="no"] {
+        display: none;
+    }
+}
+
+
+
+
 </style>
     <div>
 <div class="nba-container">
@@ -580,7 +609,9 @@ a:hover{
         </div>
      </div> 
     
-
+     <div class="nba-filter-buttons">        
+        <button id="toggle-view" class="btn btn-primary">Show Active</button>
+    </div>
 
 
  
@@ -599,6 +630,10 @@ a:hover{
         @endphp
      
          @foreach ($combinedData as $index => $data)
+            @php
+                // Determine if the team is active or not
+                $isActive = $data->Active == 'yes';  // Adjust this based on your database column
+            @endphp
              @if ($index % 5 == 0)
                  <!-- Display division header every 5 teams -->
                  <div class="nba-container07" style="height: 70px;">
@@ -635,7 +670,7 @@ a:hover{
              @endif
      
              <!-- Team row -->
-             <div class="nba-container18">
+             <div class="nba-container18" data-active="{{ $isActive ? 'yes' : 'no' }}">
                  <div class="nba-container19"  style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left" >
                      {{-- <span class="team-name team-name-custom-font-size" style="padding-left: 12px !important;">{{ $data->team_nickname }}</span> --}}
@@ -680,7 +715,72 @@ a:hover{
     </div>
 
 
+<script>
+$(document).ready(function () {
+    // Function to update the button text based on the screen size
+    function updateButtonText() {
+        if ($(window).width() < 768) {
+            // Mobile view
+            $('#toggle-view').text('View All');
+        } else {
+            // Desktop view
+            $('#toggle-view').text('View Active');
+        }
+    }
 
+    // Update button text on page load based on the current screen size
+    updateButtonText();
+
+    // Update button text on window resize
+    $(window).resize(function () {
+        updateButtonText();
+    });
+
+    // Function to update division headers visibility
+    function updateDivisionHeaders() {
+        $('.nba-container07').each(function () {
+            // Check if there's any visible .nba-container18 after the header
+            const hasVisibleTeams = $(this)
+                .nextUntil('.nba-container07', '.nba-container18')
+                .filter(function () {
+                    return $(this).css('display') === 'flex';
+                }).length > 0;
+
+            // Show or hide the header based on visible teams
+            $(this).css('display', hasVisibleTeams ? 'flex' : 'none');
+        });
+    }
+
+    // Toggle the view button functionality
+    $('#toggle-view').on('click', function () {
+        var isActiveView = $(this).text() === "View Active"; // Check if currently active teams are being shown
+
+        if (isActiveView) {
+            // Show only active teams
+            $('.nba-container18').each(function () {
+                if ($(this).data('active') === 'yes') {
+                    $(this).css('display', 'flex'); // Set display to flex for active teams
+                } else {
+                    $(this).css('display', 'none'); // Hide non-active teams
+                }
+            });
+            $(this).text("View All");
+        } else {
+            // Show all teams
+            $('.nba-container18').css('display', 'flex'); // Set display to flex for all teams
+            $(this).text("View Active");
+        }
+
+        // Update division headers visibility
+        updateDivisionHeaders();
+    });
+
+    // Initial division headers update
+    updateDivisionHeaders();
+});
+
+
+</script>
 
 
 @endsection
