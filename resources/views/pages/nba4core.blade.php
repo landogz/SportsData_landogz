@@ -570,17 +570,39 @@ a:hover{
 }
 
 
-
+/* Mobile: Show all teams by default */
 @media (max-width: 767px) {
-    /* Mobile: Show all teams by default */
     .nba-container18 {
-        display: flex;
+        display: flex; /* Show all teams */
     }
 
     .nba-container18[data-active="no"] {
-        display: none;
+        display: none; /* Hide inactive teams */
+    }
+
+    /* Mobile: Button text for mobile */
+    #toggle-view {
+        display: block;
     }
 }
+
+/* Tablet: Display only active teams by default */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .nba-container18 {
+        display: flex; /* Show all teams */
+    }
+
+    .nba-container18[data-active="no"] {
+        display: none; /* Hide inactive teams */
+    }
+
+    /* Tablet: Button text for tablet */
+    #toggle-view {
+        display: block;
+    }
+}
+
+
 
 
 
@@ -721,6 +743,9 @@ $(document).ready(function () {
     function updateButtonText() {
         if ($(window).width() < 768) {
             // Mobile view
+            $('#toggle-view').text('View All');
+        } else if ($(window).width() >= 768 && $(window).width() <= 1024) {
+            // Tablet view
             $('#toggle-view').text('View All');
         } else {
             // Desktop view
