@@ -284,11 +284,21 @@
             <tr>
                 <td class="first-column">TENNESSEE •</td>
                 <td class="categories-border-right">11/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
+                <td style="text-align: center;">-8'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47'</td>
+                <td class="categories-border-right"> OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">UMASS</td>
+                <td class="categories-border-right">11/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-10'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #CD1735;color: white;">
@@ -301,13 +311,7 @@
             
         
          
-        <tr>
-                <td class="first-column">TENNESSEE •</td>
-                <td class="categories-border-right">11/16</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">5-0 L5 | 3-1 L4H</td>
-                <td colspan="3" style="color: black !important;">5-1 ATS Game Ten</td>
-            </tr> <tr>
+         <tr>
                 <td class="first-column">UMASS</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -347,11 +351,11 @@
         <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">9-12</h6>
+                <h6 style="margin-top:0px;">10-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">9-12</h6>
+                <h6 style="margin-top:0px;">10-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -359,7 +363,7 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">5-10</h6>
+                <h6 style="margin-top:0px;">6-10</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -389,11 +393,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">2-2</h6>
+                <h6 style="margin-top:0px;">3-2</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">13-14</h6>
+                <h6 style="margin-top:0px;">14-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -408,7 +412,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q4 • ATS RESULTS GAMES 10-12 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-1 • AWAY: 4-2 • FAVS: 5-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-1 • AWAY: 4-2 • FAVS: 6-3 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -421,23 +425,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-3 vs 500+ Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs Foes w Revenge</h6>
-                <h6>(  0-0  )</h6>
+                <h6>10-3 vs Foes w Revenge</h6>
+                <h6>(  1-0  )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-3 vs Foes off Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 vs Foes off Su Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-6 off Fav $Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>14-6 off Fav $Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -452,11 +456,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>5-8</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-8</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -464,7 +468,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>4-8</h6>
+                <h6>5-8</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -490,7 +494,7 @@
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>2-4</h6>
+                <h6>3-4</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

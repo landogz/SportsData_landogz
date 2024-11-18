@@ -90,11 +90,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
-                    <h6>25-13</h6>
+                    <h6>28-14</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>17-10</h6>
+                    <h6>19-11</h6>
                 </div>
             </div>
 
@@ -107,7 +107,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Dogs</h6>
-                    <h6>4-1</h6>
+                    <h6>5-1</h6>
                 </div>
             </div>
         </div>
@@ -120,15 +120,15 @@
               <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>46-8</h6>
+                    <h6>49-10</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>37-16</h6>
+                    <h6>41-17</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>30-24</h6>
+                    <h6>32-27</h6>
                 </div>
               </div>
            </div>
@@ -148,7 +148,7 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>12-3</h6>
+                    <h6>13-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>
@@ -161,11 +161,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>DD RF</h6>
-                    <h6>2-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
-                    <h6>8-3</h6>
+                    <h6>9-3</h6>
                 </div>
             </div>
         </div>

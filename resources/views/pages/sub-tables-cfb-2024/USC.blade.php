@@ -283,11 +283,21 @@
             <tr>
                 <td class="first-column">NEBRASKA •</td>
                 <td class="categories-border-right">11/16</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-20</td>
+                <td style="text-align: center;">-8</td>
+                <td class="categories-border-right">HFT</td>
+                <td>50'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Ucla •</td>
+                <td class="categories-border-right">11/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-8'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>50'</td>
+                <td></td>
                 <td class="categories-border-right"> </td>
             </tr>
         <tr style="background-color: #A90432;color:white;">
@@ -298,12 +308,7 @@
             </tr>
      
       
-       <tr>
-                <td class="first-column">NEBRASKA •</td>
-                <td class="categories-border-right">11/16</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 Ou Game Ten</td>
-            </tr> <tr>
+      <tr>
                 <td class="first-column">@ Ucla •</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="1" style="color: black !important;"></td>
