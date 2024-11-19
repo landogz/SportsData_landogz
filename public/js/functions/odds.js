@@ -33,13 +33,15 @@ $(document).ready(function(){
         var league = $(this).data('league');
         var ariaControls = $(this).attr('aria-controls');
         $('#leagues').html('');
+        $('#option_week').html('');
     if (sport_id === 1) {
-                $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
-        $('#1stH').text('1stHalf').attr('data-key', '1stH');
+                $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img style="display:none;" src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img style="display:none;" src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img style="display:none;" src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
+                // $('#option_week').html('<a href="javascript:void(0)" id="this-week-btn" class="week-btn active" >This Week</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" id="next-week-btn" class="week-btn"> Next Week</a>');
+                $('#1stH').text('1stHalf').attr('data-key', '1stH');
         $('#mline').text('MLine').attr('data-key', 'mline');
             }
             else if (sport_id === 2) {
-             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
             $('#1stH').text('1stHalf').attr('data-key', '1stH');
         $('#mline').text('MLine').attr('data-key', 'mline');
             }
@@ -83,13 +85,15 @@ else{
         var league = $(this).data('league');
 
         $('#leagues').html('');
+        $('#option_week').html('');
       if (sport_id === 1) {
-                $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
-        $('#1stH').text('1stHalf').attr('data-key', '1stH');
-        $('#mline').text('MLine').attr('data-key', 'mline');
+                $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img style="display:none;" src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img style="display:none;" src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img style="display:none;" src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
+                // $('#option_week').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >This Week</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"> Next Week</a>');
+                $('#1stH').text('1stHalf').attr('data-key', '1stH');
+                $('#mline').text('MLine').attr('data-key', 'mline');
             }
             else if (sport_id === 2) {
-             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
             $('#1stH').text('1stHalf').attr('data-key', '1stH');
         $('#mline').text('MLine').attr('data-key', 'mline');
             }

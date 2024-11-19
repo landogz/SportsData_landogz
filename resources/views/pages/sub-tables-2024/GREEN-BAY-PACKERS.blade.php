@@ -294,26 +294,29 @@
         <tr>
             <td class="first-column">@ Chicago •</td>
             <td style="color: black !important;" class="categories-border-right">11/17</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>20-19</td>
             <td style="text-align: center;">-6</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RFL</td>
             <td>41</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">Und</td>
         </tr>
+        <tr>
+                <td class="first-column">SAN FRANCISCO</td>
+                <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
                 <td>DATE</td>
                 <td colspan="3">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
-            </tr>
-     
-        <tr>
-                <td class="first-column">@ Chicago •</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;">5-0 L5A</td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Ten</td>
             </tr>
         <tr>
                 <td class="first-column">SAN FRANCISCO</td>
@@ -372,7 +375,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q3 • ATS RESULTS GAMES 5-8 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 2-5 • FAVS: 3-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 2-6 • FAVS: 3-5 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">
@@ -385,8 +388,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-5 off Su Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -435,11 +438,11 @@
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-11</h6>
+                <h6>7-12</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -447,7 +450,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-11</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -462,7 +465,7 @@
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -494,7 +497,7 @@
             <div class="border-green-yellow-solid-header-between-white">
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>5-4</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -517,7 +520,7 @@
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>18-6</h6>
+                    <h6>18-7</h6>
                 </div>
             </div>
         </div>

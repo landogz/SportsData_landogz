@@ -1,20 +1,38 @@
 @php
-$current_league = 0;
-// Define a custom comparison function for sorting by rot number
-function sortByRot($a, $b) {
-// Extract the rot numbers from the objects
-$rotA = $a[0]->rot;
-$rotB = $b[0]->rot;
-// Compare the rot numbers and return the result
-return $rotA - $rotB;
-}
-// Sort the odds array using the sortByRot function
-usort($odds, 'sortByRot');
+
+use Carbon\Carbon;
+   $current_league = 0;
+
+
+ // Define a custom comparison function for sorting by rot number
+    function sortByRot($a, $b) {
+        // Extract the rot numbers from the objects
+        $rotA = $a[0]->rot;
+        $rotB = $b[0]->rot;
+
+        // Compare the rot numbers and return the result
+        return $rotA - $rotB;
+    }
+
+    // Sort the odds array using the sortByRot function
+    usort($odds, 'sortByRot');
+
+    // Define Florida timezone
+ $floridaTime = Carbon::now('America/New_York');
+   $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
+
 @endphp
 @forelse ($odds as $odd)
-@if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5) || $odd[0]->sportsbook_id == 52)
-@if ($odd[0]->league_id != $current_league)
-<!--  <h4 class="title text-center">
+  @php  
+    // Parse the event date in the given timezone and format
+    $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+    $eventDateFormatted = $eventDate->format('l m/d');
+  @endphp
+
+   {{-- @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5) || $odd[0]->sportsbook_id == 52)   --}}
+   @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7 && $eventDateFormatted === $todayFormatted) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5)  || $odd[0]->sportsbook_id == 52)    
+      @if ($odd[0]->league_id != $current_league)
+        <!--  <h4 class="title text-center">
             <div class="container">
                <div class="column1" id="header_">
                   <div class="part-icon text-center">

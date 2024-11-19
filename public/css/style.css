@@ -1566,9 +1566,9 @@ ul {
    /*background: #383838;*/
   border-radius: 5px; }
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 {
-    font-size: 16px;
+    font-size: 20px;
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 800;
     color: black;
     padding: 17px 21px;
     margin: 0; }

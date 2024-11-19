@@ -18,7 +18,7 @@
   }
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
         margin-left: 14px !important;
-    font-size: 14px;
+    font-size: 19px;
     font-weight: 600;
 }
 }
@@ -66,14 +66,15 @@
                <div class="tab-content bet-tab-content" id="myTabContent">
                   <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
                      <div class="row sport-content-title">
-                        <div class="col-xl-8 col-lg-6 ">
+                        <div class="col-xl-6 col-lg-6 ">
                            <!-- <h3><span class="sport-content-conter"></span></h3> -->
                            <h3 id="leagues"></h3>
                         </div>
-                        <div class="col-xl-4 col-lg-6" id="spor" style="margin-top: 15px;margin-bottom: 15px;">
-                        <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
-                           <!-- <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a> -->
-                           </span>
+                        <div class="col-xl-6 col-lg-6" id="spor">
+                           <h3 id="option_week" style="text-align: right;"></h3>
+                        {{-- <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
+                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a> 
+                           </span> --}}
                         </div>
                      </div>
                            <div class="sticky-container no-futures margin-top mobile_view">

@@ -1,22 +1,39 @@
 @php
-$current_league = 0;
-$current_sport_id = 0;
-$loopCounter = 0;
-$leagueCounters = [];
-// Define a custom comparison function for sorting by rot number
-function sortByRot($a, $b) {
-// Extract the rot numbers from the objects
-$rotA = $a[0]->rot;
-$rotB = $b[0]->rot;
-// Compare the rot numbers and return the result
-return $rotA - $rotB;
-}
-// Sort the odds array using the sortByRot function
-usort($odds, 'sortByRot');
+
+use Carbon\Carbon;
+   $current_league = 0;
+   $current_sport_id = 0;
+   $loopCounter = 0;
+   $leagueCounters = [];
+
+    // Define a custom comparison function for sorting by rot number
+    function sortByRot($a, $b) {
+        // Extract the rot numbers from the objects
+        $rotA = $a[0]->rot;
+        $rotB = $b[0]->rot;
+
+        // Compare the rot numbers and return the result
+        return $rotA - $rotB;
+    }
+
+    // Sort the odds array using the sortByRot function
+    usort($odds, 'sortByRot');
+
+ // Define Florida timezone
+ $floridaTime = Carbon::now('America/New_York');
+   $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
+
+          
 @endphp
 @forelse ($odds as $odd)
-@if ($odd[0]->sportsbook_id == 158)
-<!-- @if ($odd[0]->league_id != $current_league)
+    @php  
+      // Parse the event date in the given timezone and format
+      $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+      $eventDateFormatted = $eventDate->format('l m/d');
+    @endphp
+
+   @if ($odd[0]->sportsbook_id == 158  && $eventDateFormatted === $todayFormatted)   
+      <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
          @endphp      
@@ -33,18 +50,20 @@ usort($odds, 'sortByRot');
             </div>
          </h4> 
       @endif -->
-@if (!isset($leagueCounters[$odd[0]->league_id]))
-@php
-$leagueCounters[$odd[0]->league_id] = 0;
-@endphp
-@endif
-@php
-$eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
-$today = \Carbon\Carbon::now();
-@endphp
-@if ($odd[0]->league_id == 3 )
-<div class="events desktop_view">
-    <section class="desktop-container">
+      @if (!isset($leagueCounters[$odd[0]->league_id]))
+         @php
+            $leagueCounters[$odd[0]->league_id] = 0;
+
+         @endphp
+      @endif
+      @php
+         $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
+         $today = \Carbon\Carbon::now();
+
+      @endphp
+      @if ($odd[0]->league_id == 3)
+      <div class="events desktop_view">           
+        <section class="desktop-container">
         <div class="desktop-container01">
             <div class="desktop-container02">
                 <div class="desktop-container03">

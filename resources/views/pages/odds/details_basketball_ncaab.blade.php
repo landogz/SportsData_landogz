@@ -1,12 +1,26 @@
 @php
-$current_league = 0;
-$current_sport_id = 0;
-$loopCounter = 0;
-$leagueCounters = [];
+
+use Carbon\Carbon;
+   $current_league = 0;
+   $current_sport_id = 0;
+   $loopCounter = 0;
+   $leagueCounters = [];
+   // Define Florida timezone
+ $floridaTime = Carbon::now('America/New_York');
+   $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
+
+
 @endphp
 @forelse ($odds as $odd)
-@if ($odd[0]->sportsbook_id == 158)
-<!-- @if ($odd[0]->league_id != $current_league)
+
+  @php  
+    // Parse the event date in the given timezone and format
+    $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+    $eventDateFormatted = $eventDate->format('l m/d');
+  @endphp
+
+   @if ($odd[0]->sportsbook_id == 158   && $eventDateFormatted === $todayFormatted)   
+      <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
          @endphp      

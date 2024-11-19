@@ -292,12 +292,12 @@
             <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-2</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-21</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -377,7 +377,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 7-6 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-2 • FAVS: 8-6 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -395,8 +395,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-5 off Ndiv Game</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-5 off Ndiv Game</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -405,8 +405,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 vs Foes off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 vs Foes off BB Wins</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -421,11 +421,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-19</h6>
+                <h6>24-19</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>21-18</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -433,7 +433,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>18-14</h6>
+                <h6>19-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -459,7 +459,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-11</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

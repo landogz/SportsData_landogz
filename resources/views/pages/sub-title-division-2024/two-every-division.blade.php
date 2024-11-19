@@ -77,12 +77,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC NORTH</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 0-2</h6>
-                    <h6>RF 1-0</h6>
+                    <h6>HF 1-3</h6>
+                    <h6>RF 1-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-1</h6>
-                    <h6>RD 2-0</h6>
+                    <h6>HD 1-1</h6>
+                    <h6>RD 3-1</h6>
                 </div>
             </div>
 
@@ -91,12 +91,12 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 8-3</h6>
-                    <h6>RF 6-3</h6>
+                    <h6>HF 9-3</h6>
+                    <h6>RF 7-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 2-0</h6>
-                    <h6>RD 1-3</h6>
+                    <h6>HD 3-0</h6>
+                    <h6>RD 1-4</h6>
                 </div>
             </div>
         </div>
@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>25-11</h6>
+                    <h6>28-12</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>21-13</h6>
+                    <h6>24-14</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>14-20</h6>
+                    <h6>15-23</h6>
                 </div>
                 
             </div>
@@ -149,8 +149,8 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC SOUTH</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 3-1</h6>
-                    <h6>RF 1-1</h6>
+                    <h6>HF 4-1</h6>
+                    <h6>RF 1-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 2-0</h6>
