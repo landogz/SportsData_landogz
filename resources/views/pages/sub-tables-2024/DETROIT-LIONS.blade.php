@@ -288,13 +288,24 @@
         <tr>
             <td class="first-column">JACKSONVILLE</td>
             <td style="color: black !important;" class="categories-border-right">11/17</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-13</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>52-6</td>
+            <td style="text-align: center;">-14</td>
+            <td class="categories-border-right">HFW</td>
             <td>47</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
+     
+        <tr>
+                <td class="first-column">@ Indianapolis</td>
+                <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"><td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -303,14 +314,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
      
-
-       
-        <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="2" style="color: black !important;">3-0 L3</td>
-                <td colspan="4" style="color: black !important;">5-2 ATS Game Ten</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Indianapolis</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
@@ -369,7 +372,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 7-1 • FAVS: 4-2 • DOGS: 8-1</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 7-1 • FAVS: 5-2 • DOGS: 8-1</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -387,8 +390,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>vs AFC  6-1 off W | 4-14 off L</h6>
-                <h6>( 0-0 )</h6>
+                <h6>vs AFC  7-1 off W | 4-14 off L</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -397,8 +400,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-3 Ou Favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-3 Ou Favs</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -413,11 +416,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>25-14</h6>
+                <h6>26-14</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-7</h6>
+                <h6>13-7</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -451,7 +454,7 @@
         <div class="">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-10</h6>
+                <h6>15-10</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

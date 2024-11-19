@@ -293,13 +293,23 @@
         <tr>
             <td class="first-column">MINNESOTA</td>
             <td style="color: black !important;" class="categories-border-right">11/17</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>13-23</td>
             <td style="text-align: center;">&nbsp;6</td>
-            <td class="categories-border-right"></td>
-            <td>39'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HDL</td>
+            <td>40</td>
+            <td class="categories-border-right">Und</td>
         </tr>
+        <tr>
+                <td class="first-column">@ Houston •</td>
+                <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -308,14 +318,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-      
-
-        <tr>
-                <td class="first-column">MINNESOTA</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 ATS Game Ten</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Houston •</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
@@ -386,8 +388,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs 500+ pff 1 Score Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 vs 500+ pff 1 Score Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -396,13 +398,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-13 vs Foes off BB Wins</h6>
-                <h6>( 0-1)</h6>
+                <h6>3-14 vs Foes off BB Wins</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-19 WL 500- ( 2-11 A )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>7-20 WL 500- ( 2-11 A )</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -417,7 +419,7 @@
         <div class="tendecies-crimson-dark-bluey-wrapper-table-between-border">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-19</h6>
+                <h6>18-20</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -425,7 +427,7 @@
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>9-5</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -455,7 +457,7 @@
         <div class="">
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-10</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-crimson-dark-bluey-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -510,7 +512,7 @@
             <div class="">
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-10</h6>
+                    <h6>13-11</h6>
                 </div>
                 <div class="border-crimson-dark-bluey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

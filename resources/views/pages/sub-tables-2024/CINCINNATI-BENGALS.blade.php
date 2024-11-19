@@ -293,13 +293,24 @@
         <tr>
             <td class="first-column">@ LA Chargers</td>
             <td style="color: black !important;" class="categories-border-right">11/17</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>27-34</td>
             <td style="text-align: center;">&nbsp;1</td>
-            <td class="categories-border-right"></td>
-            <td>47</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RDL</td>
+            <td>48</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
+      
+        <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -308,12 +319,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-       
-                <td class="first-column">@ LA Chargers</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-7 ATS Game Eleven</td>
-            </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/24</td>
@@ -370,7 +375,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-4 • FAVS: 6-3 • DOGS: 4-5</h6>
+        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 5-5 • FAVS: 6-3 • DOGS: 4-6</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -433,7 +438,7 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>29-14</h6>
+                <h6>29-15</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -441,11 +446,11 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-9</h6>
+                <h6>16-10</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>20-11</h6>
+                <h6>20-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -464,7 +469,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>11-4</h6>
+                <h6>11-5</h6>
             </div>
         </div>
     </div>
@@ -507,7 +512,7 @@
             <div class="">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-7</h6>
+                    <h6>16-8</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -515,7 +520,7 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>14-9</h6>
+                    <h6>14-10</h6>
                 </div>
             </div>
         </div>

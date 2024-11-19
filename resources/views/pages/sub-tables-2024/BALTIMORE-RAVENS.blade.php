@@ -294,13 +294,23 @@
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>16-18</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFL</td>
                 <td>48</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                    <td class="first-column">@ LA Chargers M</td>
+                    <td style="color: black !important;" class="categories-border-right">11/25</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;"></td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -308,13 +318,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-      
-        <tr>
-                <td class="first-column">@ Pittsburgh •</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;">1-3 L4 SUATS</td>
-                <td colspan="3" style="color: black !important;">11-2 ATS Game Eleven</td>
-            </tr>
         <tr>
                 <td class="first-column">@ LA Chargers M</td>
                 <td style="color: black !important;" class="categories-border-right">11/25</td>
@@ -377,7 +380,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-4 • FAVS: 8-9 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 4-5 • FAVS: 8-10 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -390,8 +393,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-4 vs off Div Game</h6>
-                <h6>( 1-0 )</h6>
+                <h6>15-5 vs off Div Game</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -405,8 +408,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 oU Away Favs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-11 oU Away Favs</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -440,11 +443,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-15</h6>
+                <h6>22-16</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-11</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -452,7 +455,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-11</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -467,7 +470,7 @@
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-8</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -499,7 +502,7 @@
             <div class="border-light-brown-light-purple-solid-header-between-white">
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>3-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -507,7 +510,7 @@
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-4</h6>
+                    <h6>5-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -522,7 +525,7 @@
                 </div>
                 <div class="border-light-brown-light-purple-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-7</h6>
+                    <h6>16-8</h6>
                 </div>
             </div>
         </div>

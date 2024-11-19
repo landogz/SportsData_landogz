@@ -4,6 +4,16 @@
    $current_sport_id = 0;
    $loopCounter = 0;
    $leagueCounters = [];
+
+   use Carbon\Carbon;
+
+// Current date
+$currentDate = Carbon::now();
+
+// Determine start and end of the current week (Tuesday to Monday)
+$startOfWeek = $currentDate->copy()->startOfWeek(Carbon::TUESDAY);
+$endOfWeek = $startOfWeek->copy()->addDays(6);
+
 @endphp
 
 @forelse ($odds as $odd)
@@ -34,7 +44,7 @@
          $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
          $today = \Carbon\Carbon::now();
       @endphp
-      @if ($odd[0]->league_id == 2 )
+      @if ($odd[0]->league_id == 2 && $eventDate->between($startOfWeek, $endOfWeek))
       <div class="events desktop_view">           
          <section class="desktop-container">
         <div class="desktop-container01">

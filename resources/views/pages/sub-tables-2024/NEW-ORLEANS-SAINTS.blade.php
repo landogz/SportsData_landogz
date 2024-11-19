@@ -290,13 +290,23 @@
             <tr>
                 <td class="first-column">CLEVELAND</td>
                 <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-1</td>
-                <td class="categories-border-right"></td>
-                <td>44'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-14</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">HDW</td>
+                <td>43'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                    <td class="first-column">OPEN DATE</td>
+                    <td class="categories-border-right">11/24</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
         <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -305,15 +315,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
      
-     
-      
- 
-        <tr>
-                <td class="first-column">CLEVELAND</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">11/24</td>
@@ -371,7 +372,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-6 • FAVS: 5-4 • DOGS: 2-7</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 3-6 • FAVS: 5-4 • DOGS: 3-7</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -389,13 +390,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 L13 Games</h6>
-                <h6>(  1-1 )</h6>
+                <h6>3-11 L14 Games</h6>
+                <h6>(  2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 Dogs vs Ndiv Foes</h6>
-                <h6>(  0-0 )</h6>
+                <h6>3-11 Dogs vs Ndiv Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -415,7 +416,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-22</h6>
+                <h6>16-22</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -423,7 +424,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-9</h6>
+                <h6>4-9</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -457,7 +458,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>5-7</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -516,7 +517,7 @@
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-12</h6>
+                    <h6>13-12</h6>
                 </div>
             </div>
         </div>
