@@ -88,7 +88,7 @@ else{
         $('#option_week').html('');
       if (sport_id === 1) {
                 $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" ><img style="display:none;" src="/img/logos/NFL.png" alt="NFL Logo" height="30"> NFL</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"><img style="display:none;" src="/img/logos/ncaafb_logo.png" alt="NCAAF Logo" height="30"> NCAAF</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter" data-sportid="1" data-league="CFL"><img style="display:none;" src="/img/logos/ncaafb_logo.png" height="30" alt="CFL Logo"> CFL</a>');
-                // $('#option_week').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >This Week</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"> Next Week</a>');
+                 $('#option_week').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NFL" >This Week</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="1" data-league="NCAAF"> Next Week</a>');
                 $('#1stH').text('1stHalf').attr('data-key', '1stH');
                 $('#mline').text('MLine').attr('data-key', 'mline');
             }
