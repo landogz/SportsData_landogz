@@ -543,9 +543,44 @@ class OddsController extends Controller
     /**
      * Function Get Selected Sports
      **/
+    // In OddsController.php
+
+
+
     public function getOddsData(Request $request){
+        $currentDate = Carbon::now();
+        
         $sport_id = $request->sport_id ?? null;
         $league = $request->league ?? null;
+        $week = $request->week ?? null;
+
+        // Default values
+        $startOfWeek = null;
+        $endOfWeek = null;
+
+        // Check the selected week
+        $week = $request->week ?? null;
+
+        if ($week == 'last') {
+            // Last week: One week before the current week (Tuesday to Monday)
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek();
+            $endOfWeek = $startOfWeek->copy()->addDays(6);
+        } 
+        else if ($week == 'current') {
+            // Current week: Start from the previous Tuesday (current week)
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY);
+            $endOfWeek = $startOfWeek->copy()->addDays(6);
+        } 
+        else if ($week == 'next') {
+            // Next week: One week after the current week (Tuesday to Monday)
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->addWeek();
+            $endOfWeek = $startOfWeek->copy()->addDays(6);
+        } else {
+            // If no week is specified or an invalid value is passed
+            $startOfWeek = null;
+            $endOfWeek = null;
+        }
+
         
         $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
         if ($sport_id === '0'  && $league === null) {
@@ -572,21 +607,36 @@ class OddsController extends Controller
         else if ($sport_id === '1' && $league === null) {
             return view('pages.odds.details_football', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                         'startOfWeek' => $startOfWeek,
+                         'endOfWeek' => $endOfWeek
             ]
         );
         }
+        // else if ($sport_id === '1' && $league === null) {
+        //     return view('pages.odds.details_football', 
+        //     [
+        //         'odds' => $odds,
+        //         'startOfWeek' => $startOfWeek,
+        //         'endOfWeek' => $endOfWeek
+        //     ]
+        // );
+        // }
         else if ($sport_id === '1'  && $league === 'NFL') {
             return view('pages.odds.details_football_nfl', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek,
+                'endOfWeek' => $endOfWeek
             ]
         );
         }
         else if ($sport_id === '1'  && $league === 'NCAAF') {
             return view('pages.odds.details_football_ncaaf', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek,
+                'endOfWeek' => $endOfWeek
             ]
         );
         }
@@ -739,4 +789,3 @@ class OddsController extends Controller
         endif;
     }
 }
-

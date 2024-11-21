@@ -5,15 +5,31 @@
    $leagueCounters = [];
 
 
+    // Define a custom comparison function for sorting by rot number
+    function sortByRot($a, $b) {
+        // Extract the rot numbers from the objects
+        $rotA = $a[0]->rot;
+        $rotB = $b[0]->rot;
+
+        // Compare the rot numbers and return the result
+        return $rotA - $rotB;
+    }
+
+    // Sort the odds array using the sortByRot function
+    usort($odds, 'sortByRot');
+
    use Carbon\Carbon;
+
 
 // Current date
 $currentDate = Carbon::now();
 
-// Determine start and end of the current week (Tuesday to Monday)
-$startOfWeek = $currentDate->copy()->startOfWeek(Carbon::TUESDAY);
-$endOfWeek = $startOfWeek->copy()->addDays(6);
-
+if($startOfWeek == null){
+    $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY);
+}
+if($endOfWeek == null){
+    $endOfWeek = $startOfWeek->copy()->addDays(6);
+}
 
 @endphp
 @forelse ($odds as $odd)

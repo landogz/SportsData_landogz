@@ -70,8 +70,18 @@
                            <!-- <h3><span class="sport-content-conter"></span></h3> -->
                            <h3 id="leagues"></h3>
                         </div>
+                        @php
+                           use Carbon\Carbon;
+                           $currentDate = Carbon::now()->format('l M d'); // Format: Thursday Nov 21
+                        @endphp
                         <div class="col-xl-6 col-lg-6" id="spor">
-                           <h3 id="option_week" style="text-align: right;"></h3>
+                           <h3 id="option_week" style="text-align: right;">
+                              {{-- <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="yesterday">Yesterday</a>
+                              <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+                              <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="today">{{ $currentDate }}</a>
+                              <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+                              <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="tomorrow"> Tomorrow </a> --}}
+                           </h3>
                         {{-- <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
                            <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a> 
                            </span> --}}
@@ -102,6 +112,9 @@
    </div>
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+   const CURRENT_DATE = "{{ $currentDate }}"; // Passing the PHP variable to JavaScript
+</script>
 <script type="text/javascript" src="{{ asset('js/functions/odds.js') }}"></script>
 <!-- betting end -->
 @endsection
