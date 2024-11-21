@@ -616,6 +616,9 @@ html {
 .betting-table .bet-tab-content .tab-pane .sport-content-title h3{
     text-align: center;
 }
+#option_week{
+  text-align: center !important;
+}
 .betting-table .bet-tab-content .tab-pane .sport-content-title a{
     height: 100px !important;
 }
