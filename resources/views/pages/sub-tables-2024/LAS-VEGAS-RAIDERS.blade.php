@@ -305,9 +305,9 @@
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td>v</td>
-                <td style="text-align: center;">&nbsp;</td>
+                <td style="text-align: center;">&nbsp;6</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>41</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
