@@ -17,9 +17,15 @@
    width: 490px !important;
   }
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
-        margin-left: 14px !important;
-    font-size: 19px;
+        margin-left: 0px !important;
+    font-size: 11px;
     font-weight: 600;
+}
+.betting-table .bet-tab-content .tab-pane .sport-content-title h3{   
+   padding: 0px 0px;
+}
+#spor{
+   margin: 0px !important;
 }
 }
 @media only screen and (max-width: 345px) {
