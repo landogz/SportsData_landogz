@@ -5,6 +5,21 @@ use Carbon\Carbon;
    $current_sport_id = 0;
    $loopCounter = 0;
    $leagueCounters = [];
+
+    // Define a custom comparison function for sorting by rot number
+    function sortByRot($a, $b) {
+        // Extract the rot numbers from the objects
+        $rotA = $a[0]->rot;
+        $rotB = $b[0]->rot;
+
+        // Compare the rot numbers and return the result
+        return $rotA - $rotB;
+    }
+
+    // Sort the odds array using the sortByRot function
+    usort($odds, 'sortByRot');
+
+    
    // Define Florida timezone
  $floridaTime = Carbon::now('America/New_York');
    $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
