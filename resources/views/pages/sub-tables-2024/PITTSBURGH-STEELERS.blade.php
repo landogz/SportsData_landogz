@@ -305,13 +305,23 @@
         <tr>
                 <td class="first-column">@ Cleveland • T</td>
                 <td style="color: black !important;" class="categories-border-right">11/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>19-24</td>
                 <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>37</td> 
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RFL</td>
+                <td>36'</td> 
+                <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                    <td class="first-column">@ Cincinnati •</td>
+                    <td style="color: black !important;" class="categories-border-right">12/1</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;"></td>
+                    <td class="categories-border-right"></td>
+                    <td></td> 
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -320,12 +330,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-        <tr>
-                <td class="first-column">@ Cleveland • T</td>
-                <td style="color: black !important;" class="categories-border-right">11/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 SU Game Eleven</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Cincinnati •</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
@@ -377,7 +381,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-2 • FAVS: 6-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 6-3 • FAVS: 6-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -395,18 +399,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs Div off DD Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 vs Div off DD Su Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6> 2-10 if 667+ vs Foe off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6> 2-11 if 667+ vs Foe off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-17 oU vs Foe off DD Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-17 oU vs Foe off DD Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -440,11 +444,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-17</h6>
+                <h6>24-18</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-4</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -452,7 +456,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-12</h6>
+                <h6>17-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -467,7 +471,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-9</h6>
+                <h6>15-10</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -499,7 +503,7 @@
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>2-1</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
@@ -507,14 +511,14 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-1</h6>
+                    <h6>5-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-10</h6>
+                    <h6>15-11</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -522,7 +526,7 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-10</h6>
+                    <h6>12-11</h6>
                 </div>
             </div>
         </div>
