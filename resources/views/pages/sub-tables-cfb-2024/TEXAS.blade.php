@@ -295,11 +295,21 @@
             <tr>
                 <td class="first-column"> KENTUCKY •</td>
                 <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>31-17</td>
+                <td style="text-align: center;">-18</td>
+                <td class="categories-border-right">HFL</td>
+                <td>47</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Texas A&M •</td>
+                <td class="categories-border-right">11/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-20.5</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #C55E18;color:white;">
@@ -309,13 +319,11 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
-     
-     <tr>
-                <td class="first-column"> KENTUCKY •</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-3 oU Game Eleven</td>
-            </tr> <tr>
+
+
+
+
+   <tr>
                 <td class="first-column">@ Texas A&M •</td>
                 <td class="categories-border-right">11/30</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -351,11 +359,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">16-9</h6>
+                <h6 style="margin-top:0px;">16-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">15-9</h6>
+                <h6 style="margin-top:0px;">15-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -389,7 +397,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">17-15</h6>
+                <h6 style="margin-top:0px;">18-15</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -397,7 +405,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">14-13</h6>
+                <h6 style="margin-top:0px;">14-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -411,7 +419,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 2-3 • FAVS: 5-4 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 2-3 • FAVS: 5-5 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -424,8 +432,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-3 vs SEC off Home Gm</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-4 vs SEC off Home Gm</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -434,8 +442,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 aft Allow < 20 pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-9 aft Allow < 20 pts</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -455,11 +463,11 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>7-7</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-7</h6>
+                <h6>7-8</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -493,7 +501,7 @@
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>6-5</h6>
+                <h6>6-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

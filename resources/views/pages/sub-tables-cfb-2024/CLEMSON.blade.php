@@ -296,7 +296,17 @@
             </tr> 
             <tr>
                 <td class="first-column">THE CITADEL</td>
-                <td class="categories-border-right">11/30</td>
+                <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>51-14</td>
+                <td style="text-align: center;">-37</td>
+                <td class="categories-border-right">HFT</td>
+                <td>49'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">S CAROLINA</td>
+                <td class="categories-border-right">11/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;"></td>
@@ -314,12 +324,7 @@
       
           
          
-        <tr>
-                <td class="first-column">THE CITADEL</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 ATS Game Eleven</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column">S CAROLINA</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="1" style="color: black !important;"></td>

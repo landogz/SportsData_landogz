@@ -297,11 +297,21 @@
             <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>48-56</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>63'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">11/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>67</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #F26522;color:white !important;">
@@ -314,12 +324,6 @@
         
         
  <tr>
-                <td class="first-column">TEXAS TECH •</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">1-6 L7 | 0-5 L5H</td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Eleven</td>
-            </tr> <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -353,7 +357,7 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">12-11</h6>
+                <h6 style="margin-top:0px;">12-12</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
@@ -361,11 +365,11 @@
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6 style="margin-top:0px;">5-1</h6>
+                <h6 style="margin-top:0px;">5-2</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6 style="margin-top:0px;">4-5</h6>
+                <h6 style="margin-top:0px;">4-6</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -395,7 +399,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">8-9</h6>
+                <h6 style="margin-top:0px;">8-10</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -403,7 +407,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">8-12</h6>
+                <h6 style="margin-top:0px;">8-13</h6>
             </div> 
         </div> 
    </div>
@@ -413,7 +417,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-oklahoma-st">
@@ -426,13 +430,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-3 Sub 500 WL ( 7-2 Ou )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>6-4 Sub 500 WL ( 8-2 Ou )</h6>
+                <h6>( 1-3 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 off BB Su Losses</h6>
-                <h6>( 0-1 )</h6>
+                <h6>9-3 off BB Su Losses</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,8 +445,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-9 Ou aft allow 35 > pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>20-9 Ou aft allow 35 > pts</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -457,7 +461,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>10-6</h6>
+                <h6>10-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -465,11 +469,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>5-1</h6>
+                <h6>5-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -495,7 +499,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>7-6</h6>
+                <h6>7-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
