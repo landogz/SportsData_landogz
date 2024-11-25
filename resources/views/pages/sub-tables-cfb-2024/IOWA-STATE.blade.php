@@ -522,6 +522,7 @@
                 <h6>Aw off Home</h6>
                 <h6>7-7</h6>
             </div>
+            <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
                 <h6>1-2</h6>
             </div>
