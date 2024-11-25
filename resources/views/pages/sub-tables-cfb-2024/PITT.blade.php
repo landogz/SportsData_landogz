@@ -300,11 +300,21 @@
                                         <tr>
                                             <td class="first-column">@ Louisville •</td>
                                             <td class="categories-border-right">11/23</td>
+                                            <td class="categories-border-right" style="text-align: center !important;">L</td>
+                                            <td>9-37</td>
+                                            <td style="text-align: center;">&nbsp;7</td>
+                                            <td class="categories-border-right">RDL</td>
+                                            <td>57</td>
+                                            <td class="categories-border-right">Und</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="first-column">@ Boston College •</td>
+                                            <td class="categories-border-right">11/30</td>
                                             <td class="categories-border-right" style="text-align: center !important;"></td>
                                             <td></td>
-                                            <td style="text-align: center;">&nbsp;8'</td>
+                                            <td style="text-align: center;"></td>
                                             <td class="categories-border-right"></td>
-                                            <td>57</td>
+                                            <td></td>
                                             <td class="categories-border-right"></td>
                                         </tr>
                                           <tr style="background-color: #FFB81C;color: white;">
@@ -321,12 +331,7 @@
                         
                                                     
                         
-                                                          <tr>
-                                                                    <td class="first-column">@ Louisville •</td>
-                                                                    <td class="categories-border-right">11/23</td>
-                                                                    <td colspan="3" style="color: black !important;">8-2 L10</td>
-                                                                    <td colspan="3" style="color: black !important;">4-0 SU Game Eleven</td>
-                                                                </tr>
+                                                   
                         
                                                                 <tr>
                                                                           <td class="first-column">@ Boston College •</td>
@@ -385,7 +390,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">12-10</h6>
+                <h6 style="margin-top:0px;">12-11</h6>
             </div>    
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -393,7 +398,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6 style="margin-top:0px;">2-7</h6>
+                <h6 style="margin-top:0px;">2-8</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
@@ -408,7 +413,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">8-7</h6>
+                <h6 style="margin-top:0px;">8-8</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -416,7 +421,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">9-8</h6>
+                <h6 style="margin-top:0px;">9-9</h6>
             </div> 
         </div> 
    </div>
@@ -427,7 +432,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-pitt">
         <h6 class="fourteen-px">PANTHERS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-2 • FAVS: 5-3 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 3-3 • FAVS: 5-3 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-pitt">
@@ -445,8 +450,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-0 off Su Loss vs 500+ Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>6-1 off Su Loss vs 500+ Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -455,8 +460,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-3 off Su Loss</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -490,7 +495,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-7</h6>
+                <h6>8-8</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -498,7 +503,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-4</h6>
+                <h6>0-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
@@ -517,7 +522,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>6-6</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

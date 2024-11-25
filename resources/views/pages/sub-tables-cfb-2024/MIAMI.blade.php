@@ -296,13 +296,22 @@
             <tr>
                 <td class="first-column">WAKE FOREST •</td>
                 <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-14</td>
+                <td style="text-align: center;">-25</td>
+                <td class="categories-border-right">HFW</td>
+                <td>67'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Syracuse •</td>
+                <td class="categories-border-right">11/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-25</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>64'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -313,12 +322,7 @@
 
            
        
-    <tr>
-                <td class="first-column">WAKE FOREST •</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 Ou Game Eleven</td>
-            </tr> <tr>
+  <tr>
                 <td class="first-column">@ Syracuse •</td>
                 <td class="categories-border-right">11/30</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -349,11 +353,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">8-15</h6>
+                <h6 style="margin-top:0px;">9-15</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">5-13</h6>
+                <h6 style="margin-top:0px;">6-13</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -391,7 +395,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">7-8</h6>
+                <h6 style="margin-top:0px;">8-8</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -399,7 +403,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6 style="margin-top:0px;">4-13</h6>
+                <h6 style="margin-top:0px;">5-13</h6>
             </div> 
         </div> 
    </div>
@@ -409,7 +413,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">HURRICANES Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 4-3 • FAVS: 3-2 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 2-2 • AWAY: 4-3 • FAVS: 4-2 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -422,8 +426,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-15 Favs -11 > pts</h6>
-                <h6>( 0-1)</h6>
+                <h6>5-15 Favs -11 > pts</h6>
+                <h6>( 1-1)</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -437,8 +441,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Ou Home Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-2 Ou Home Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -453,11 +457,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-11</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>2-9</h6>
+                <h6>3-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -491,7 +495,7 @@
         <div class="">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>3-8</h6>
+                <h6>4-8</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

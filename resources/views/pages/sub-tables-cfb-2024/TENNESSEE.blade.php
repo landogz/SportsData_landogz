@@ -297,13 +297,23 @@
             <tr>
                 <td class="first-column">UTEP</td>
                 <td class="categories-border-right">11/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>56-0</td>
+                <td style="text-align: center;">-41</td>
+                <td class="categories-border-right">HFW</td>
+                <td>55</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Vanderbilt •</td>
+                <td class="categories-border-right">11/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-41'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>52'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
-            </tr>
+            </tr> 
         <tr style="background-color: #EA892C;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -315,12 +325,7 @@
              
         
           
-     <tr>
-                <td class="first-column">UTEP</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr>
+      <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">11/30</td>
                 <td colspan="1" style="color: black !important;"></td>
@@ -355,11 +360,11 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6 style="margin-top:0px;">15-10</h6>
+                <h6 style="margin-top:0px;">16-10</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6 style="margin-top:0px;">13-6</h6>
+                <h6 style="margin-top:0px;">14-6</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
@@ -397,11 +402,11 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6 style="margin-top:0px;">7-3</h6>
+                <h6 style="margin-top:0px;">8-3</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">12-11</h6>
+                <h6 style="margin-top:0px;">13-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -415,7 +420,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
         <h6 class="fourteen-px">VOLUNTEERS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-3 • FAVS: 3-3 • DOGS: 0-3</h6>
+        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-3 • FAVS: 4-3 • DOGS: 0-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
@@ -443,8 +448,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-13 vs Foes off Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-13 vs Foes off Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -497,7 +502,7 @@
         <div class="">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>3-3</h6>
+                <h6>4-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
