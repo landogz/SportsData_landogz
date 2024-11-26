@@ -21,6 +21,19 @@
     usort($odds, 'sortByRot');
 
 $dataFound = false;
+
+
+use Carbon\Carbon;
+
+
+// Current date
+$currentDate = Carbon::now();
+
+if($startOfWeek == null){
+    $startOfWeek = $currentDate;
+}
+
+
  @endphp
 @foreach ($numbers as $number)
       @forelse ($odds as $odd)
@@ -35,7 +48,7 @@ $dataFound = false;
          $today = \Carbon\Carbon::now();
       @endphp
       @if ($odd[0]->league_id == $number)
-      @if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3 )
+      @if ($eventDate->isSameDay($startOfWeek) && $leagueCounters[$odd[0]->league_id] < 3 )
       <div class="events desktop_view">           
         <section class="desktop-container">
         <div class="desktop-container01">

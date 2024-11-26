@@ -24,11 +24,12 @@
 // Current date
 $currentDate = Carbon::now();
 
+
 if($startOfWeek == null){
-    $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY);
+    $startOfWeek = $currentDate->copy();
 }
 if($endOfWeek == null){
-    $endOfWeek = $startOfWeek->copy()->addDays(6);
+    $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); 
 }
 
 @endphp

@@ -1,5 +1,5 @@
 @php
-$sport_here = 0;
+ $sport_here = 0;
 $current_league = 0;
 $current_sport_id = 0;
 $loopCounter = 0;
@@ -29,9 +29,13 @@ $leagueCounters[$odd[0]->league_id] = 0;
 @php
 $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
 $today = \Carbon\Carbon::now();
+
 @endphp
 @if ($odd[0]->league_id == $number)
-@if ($eventDate->isToday() && $leagueCounters[$odd[0]->league_id] < 3 ) <div class="events desktop_view">
+
+@if ($eventDate->isSameDay($startOfWeek) && $leagueCounters[$odd[0]->league_id] < 3)
+
+<div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">
             <div class="desktop-container02">
