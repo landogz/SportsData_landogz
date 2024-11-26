@@ -299,11 +299,21 @@
             <tr>
                     <td class="first-column">@ Carolina</td>
                     <td style="color: black !important;" class="categories-border-right">11/24</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>30-27</td>
+                    <td style="text-align: center;">-11</td>
+                    <td class="categories-border-right">RFL</td>
+                    <td>43</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">LAS VEGAS • F</td>
+                    <td style="color: black !important;" class="categories-border-right">11/29</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-11</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>43</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -314,12 +324,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-        <tr>
-                <td class="first-column">@ Carolina</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Eleven</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">LAS VEGAS • F</td>
                 <td style="color: black !important;" class="categories-border-right">11/29</td>
@@ -371,7 +376,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-6 • FAVS: 7-10 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-7 • FAVS: 7-11 • DOGS: 0-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -384,13 +389,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Foes off BB Wins</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-8 vs Foes off BB Wins</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 Away Games ( 3-9 Fav )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>4-13 Away Games ( 3-9 Fav )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -434,11 +439,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-19</h6>
+                <h6>19-20</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>14-18</h6>
+                <h6>14-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -465,7 +470,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-7</h6>
+                <h6>5-8</h6>
             </div>
         </div>
     </div>
@@ -508,7 +513,7 @@
             <div class="">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-10</h6>
+                    <h6>16-11</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

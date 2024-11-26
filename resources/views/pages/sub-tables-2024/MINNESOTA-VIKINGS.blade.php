@@ -302,11 +302,21 @@
         <tr>
                 <td class="first-column">@ Chicago •</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-27</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">RFT</td>
+                <td>40</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">ARIZONA</td>
+                <td style="color: black !important;" class="categories-border-right">12/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>39'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
@@ -317,12 +327,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-        <tr>
-                <td class="first-column">@ Chicago •</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;">4-0 L4A</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Eleven</td>
-            </tr>
+     
         <tr>
                 <td class="first-column">ARIZONA</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>

@@ -299,11 +299,21 @@
         <tr>
                 <td class="first-column">@ NY Giants</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-7</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">RFW</td>
+                <td>40</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Carolina •</td>
+                <td style="color: black !important;" class="categories-border-right">12/1</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -314,12 +324,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-        <tr>
-                <td class="first-column">@ NY Giants</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;">6-2 L8 / 3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Eleven</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">@ Carolina •</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
@@ -371,7 +376,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-3 • FAVS: 6-6 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-3 • FAVS: 7-6 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -434,11 +439,11 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-20</h6>
+                <h6>23-20</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -446,7 +451,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>16-15</h6>
+                <h6>17-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -461,7 +466,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-11</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -508,7 +513,7 @@
             <div class="">
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>9-18</h6>
+                    <h6>10-18</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

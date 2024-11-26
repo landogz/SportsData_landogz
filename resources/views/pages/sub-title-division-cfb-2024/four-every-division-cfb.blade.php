@@ -124,7 +124,7 @@
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>26-40/h6>
+                    <h6>26-40</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>

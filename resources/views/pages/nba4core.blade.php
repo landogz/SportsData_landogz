@@ -6,6 +6,9 @@
 
 
 <style>
+    .nba-text044,.nba-text048,.nba-text045,.nba-text052,.nba-text053{
+        font-size: 21px !important;
+    }
    body{
      font-family: 'Times New Roman', sans-serif;
                                                 
