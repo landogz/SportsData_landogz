@@ -302,11 +302,21 @@
         <tr>
             <td class="first-column">@ LA Rams</td>
             <td style="color: black !important;" class="categories-border-right">11/24</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>37-20</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">RFW</td>
+            <td>48'</td>
+            <td class="categories-border-right"> OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Baltimore</td>
+            <td style="color: black !important;" class="categories-border-right">12/1</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-2'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>49</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
@@ -317,12 +327,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">@ LA Rams</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;">4-1 L5 / 3-0 L3A</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Twelve</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">@ Baltimore</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
@@ -381,7 +386,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 3-5 • FAVS: 6-4 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-5 • FAVS: 7-4 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -404,8 +409,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Rvng:  w 14-7 | vs 7-13</h6>
-                <h6>( 1-1 )</h6>
+                <h6>Rvng:  w 14-7 | vs 8-13</h6>
+                <h6>( 1-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -444,11 +449,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-24</h6>
+                <h6>18-24</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>10-15</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -456,7 +461,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-18</h6>
+                <h6>13-18</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -471,7 +476,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>11-13</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -526,7 +531,7 @@
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-13</h6>
+                    <h6>13-13</h6>
                 </div>
             </div>
         </div>

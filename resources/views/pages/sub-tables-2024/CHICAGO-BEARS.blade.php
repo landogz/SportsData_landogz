@@ -301,11 +301,21 @@
         <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>27-30</td>
+                <td style="text-align: center;">&nbsp;3</td>
+                <td class="categories-border-right">HDT</td>
+                <td>40</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Detroit • T</td>
+                <td style="color: black !important;" class="categories-border-right">11/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;3'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>39'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #26445f;color:white;">
@@ -315,12 +325,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">MINNESOTA •</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;">0-4 L4H</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Eleven</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">@ Detroit • T</td>
                 <td style="color: black !important;" class="categories-border-right">11/28</td>

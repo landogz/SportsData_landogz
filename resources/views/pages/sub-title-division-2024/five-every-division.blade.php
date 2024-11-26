@@ -76,12 +76,12 @@
             <div class="d-flex-col-one">
                 <h6>Vs AFC East</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 1-2</h6>
+                    <h6>HF 2-2</h6>
                     <h6>RF 2-1</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 1-2</h6>
-                    <h6>RD 2-1</h6>
+                    <h6>RD 2-2</h6>
                 </div>
             </div>
 

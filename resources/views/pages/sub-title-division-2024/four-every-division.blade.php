@@ -77,10 +77,10 @@
                 <h6>Vs NFC West</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 0-2</h6>
-                    <h6>RF 2-2</h6>
+                    <h6>RF 2-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 2-2</h6>
+                    <h6>HD 3-2</h6>
                     <h6>RD 2-0</h6>
                 </div>
             </div>
@@ -94,8 +94,8 @@
                     <h6>RF 1-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 3-3</h6>
-                    <h6>RD 3-4</h6>
+                    <h6>HD 3-4</h6>
+                    <h6>RD 3-5</h6>
                 </div>
             </div>
         </div>
@@ -106,15 +106,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>21-19</h6>
+                    <h6>22-22</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>17-21</h6>
+                    <h6>18-24</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>19-20</h6>
+                    <h6>21-22</h6>
                 </div>
                 
             </div>
@@ -123,7 +123,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 4
+                    Rank 5
                 </h6>
             </div>
         </div>
@@ -139,7 +139,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 1-2</h6>
-                    <h6>RD 0-4</h6>
+                    <h6>RD 0-5</h6>
                 </div>
             </div>
 

@@ -301,11 +301,21 @@
         <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-30</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">HDL</td>
+                <td>40</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Dallas • T</td>
+                <td style="color: black !important;" class="categories-border-right">11/28</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>41'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe">
@@ -315,12 +325,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">TAMPA BAY</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;">4-1-1 L6</td>
-                <td colspan="3" style="color: black !important;">2-7 oU Game Eleven</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Dallas • T</td>
                 <td style="color: black !important;" class="categories-border-right">11/28</td>
@@ -380,7 +385,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q3 • ATS RESULTS GAMES 9-12  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 4-6 • FAVS: 1-3 • DOGS: 9-4 </h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-6 • FAVS: 1-3 • DOGS: 9-5 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -393,8 +398,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 HD's ( 5-2 vs Div )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-5 HD's ( 5-2 vs Div )</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -424,7 +429,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-19</h6>
+                <h6>17-20</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -432,11 +437,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>12-15</h6>
+                <h6>12-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -462,7 +467,7 @@
         <div class="">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-10</h6>
+                <h6>12-11</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -517,7 +522,7 @@
             <div class="">
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-15</h6>
+                    <h6>13-16</h6>
                 </div>
                 <div class="border-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

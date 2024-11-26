@@ -301,11 +301,21 @@
                 <tr>
                         <td class="first-column">KANSAS CITY</td>
                         <td style="color: black !important;" class="categories-border-right">11/24</td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>27-30</td>
+                        <td style="text-align: center;">&nbsp;11</td>
+                        <td class="categories-border-right">HDW</td>
+                        <td>43</td>
+                        <td class="categories-border-right">OVR</td>
+                    </tr>
+                    <tr>
+                        <td class="first-column">TAMPA BAY •</td>
+                        <td style="color: black !important;" class="categories-border-right">12/1</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
-                        <td style="text-align: center;">&nbsp;11</td>
+                        <td style="text-align: center;">&nbsp;</td>
                         <td class="categories-border-right"></td>
-                        <td>43</td>
+                        <td></td>
                         <td class="categories-border-right"></td>
                     </tr>
             <tr style="background-color: #D3DAE4;">
@@ -315,13 +325,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr> 
-     
-        <tr>
-                <td class="first-column">KANSAS CITY</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-0 Ou Game Twelve</td>
-            </tr>
+   
         <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
@@ -373,7 +377,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 7-3 • FAVS: 2-2 • DOGS: 9-5</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 7-3 • FAVS: 2-2 • DOGS: 10-5</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">
@@ -401,8 +405,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 Ou Dogs off Ndiv</h6>
-                <h6>( 1-0 )</h6>
+                <h6>13-4 Ou Dogs off Ndiv</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>
@@ -417,7 +421,7 @@
         <div class="tendecies-sky-blue-black-wrapper-table-between-border">
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-23</h6>
+                <h6>15-23</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -425,7 +429,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
@@ -459,7 +463,7 @@
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-5</h6>
+                <h6>5-5</h6>
             </div>
             <div class="tendecies-sky-blue-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -510,7 +514,7 @@
             <div class="">
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-17</h6>
+                    <h6>9-17</h6>
                 </div>
                 <div class="border-sky-blue-black-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
