@@ -295,27 +295,25 @@
             <td>47</td>
             <td class="categories-border-right">OVR</td>
         </tr>
-     
         <tr>
-                <td class="first-column">@ Indianapolis</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td class="categories-border-right" style="text-align: center !important;">W<td>
-                <td>24-6</td>
-                <td style="text-align: center;">-7</td>
-                <td class="categories-border-right">RFW</td>
-                <td>50</td>
-                <td class="categories-border-right">Und</td>
-            </tr>
-            <tr>
-                <td class="first-column">CHICAGO • T</td>
-                <td style="color: black !important;" class="categories-border-right">11/28</td>
-                <td class="categories-border-right" style="text-align: center !important;"><td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
-            </tr>
+            <td class="first-column">@ Indianapolis</td>
+            <td style="color: black !important;" class="categories-border-right">11/24</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>24-6</td>
+            <td style="text-align: center;">-7</td>
+            <td class="categories-border-right">RFW</td>
+            <td>50</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">CHICAGO • T</td>
+            <td style="color: black !important;" class="categories-border-right">11/28</td>
+            <td class="categories-border-right" style="text-align: center !important;"><td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
                 <td>DATE</td>
