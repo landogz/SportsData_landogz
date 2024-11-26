@@ -23,7 +23,7 @@ class ClearOldRecords extends Command
 
     public function handle()
     {
-        $threeDaysAgo = Carbon::now()->subDays(3);
+        $threeDaysAgo = Carbon::now()->subDays(7);
 
         Odds::where('created_at', '<', $threeDaysAgo)->delete();
         OpenOdds::where('created_at', '<', $threeDaysAgo)->delete();
