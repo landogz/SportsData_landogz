@@ -24,10 +24,10 @@ use Carbon\Carbon;
 $currentDate = Carbon::now();
 
 if($startOfWeek == null){
-    $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY);
+    $startOfWeek = $currentDate->copy();
 }
 if($endOfWeek == null){
-    $endOfWeek = $startOfWeek->copy()->addDays(6);
+    $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); 
 }
 
 @endphp
@@ -44,7 +44,8 @@ $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
 $today = \Carbon\Carbon::now();
 @endphp
 @if ($odd[0]->league_id == $number)
-@if ($eventDate->between($startOfWeek, $endOfWeek) && $leagueCounters[$odd[0]->league_id] < 3 ) <div class="events desktop_view">
+@if ($eventDate->between($startOfWeek, $endOfWeek) && $leagueCounters[$odd[0]->league_id] < 3 )
+<div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">
             <div class="desktop-container02">

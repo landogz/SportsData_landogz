@@ -242,7 +242,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-3 • FAVS: 7-5 • DOGS: 2-4 </h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 5-3 • FAVS: 7-5 • DOGS: 3-4 </h6>
         
     </div>
 
@@ -266,8 +266,8 @@
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou vs Division Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>8-1 Ou vs Division Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -306,7 +306,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-17</h6>
+                <h6>22-17</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -314,11 +314,11 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>8-10</h6>
+                <h6>9-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -333,7 +333,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>9-11</h6>
+                <h6>10-11</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -369,7 +369,7 @@
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>1-3</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
@@ -380,7 +380,7 @@
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>15-10</h6>
+                    <h6>16-10</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

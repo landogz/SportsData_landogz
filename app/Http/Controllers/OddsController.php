@@ -548,7 +548,8 @@ class OddsController extends Controller
 
 
     public function getOddsData(Request $request){
-        $currentDate = Carbon::now();
+        $currentDate = Carbon::now('America/New_York');
+
         
         $sport_id = $request->sport_id ?? null;
         $league = $request->league ?? null;
@@ -566,16 +567,29 @@ class OddsController extends Controller
             $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek();
             $endOfWeek = $startOfWeek->copy()->addDays(6);
         } 
-        else if ($week == 'current') {
-            // Current week: Start from the previous Tuesday (current week)
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY);
-            $endOfWeek = $startOfWeek->copy()->addDays(6);
+        else if ($week == 'current') {            
+            // Current week: Start from today
+            $startOfWeek = $currentDate->copy(); // Set startOfWeek to today's date
+            $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); // Get the next Monday
         } 
         else if ($week == 'next') {
-            // Next week: One week after the current week (Tuesday to Monday)
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->addWeek();
-            $endOfWeek = $startOfWeek->copy()->addDays(6);
-        } else {
+            // Next week: Get the next Tuesday to Monday (next week)
+            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY); // Next Tuesday
+            $endOfWeek = $startOfWeek->copy()->addDays(6); // The next Monday
+        }
+        else if ($week == 'yesterday') {
+            // Yesterday: One day before today
+            $startOfWeek = $currentDate->copy()->subDay();
+        }
+        else if ($week == 'today') {
+            // Today: Current date
+            $startOfWeek = $currentDate->copy();
+        }
+        else if ($week == 'tomorrow') {
+            // Tomorrow: One day after today
+            $startOfWeek = $currentDate->copy()->addDay();
+        } 
+         else {
             // If no week is specified or an invalid value is passed
             $startOfWeek = null;
             $endOfWeek = null;
@@ -586,7 +600,8 @@ class OddsController extends Controller
         if ($sport_id === '0'  && $league === null) {
             return view('pages.odds.details', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }
@@ -643,28 +658,32 @@ class OddsController extends Controller
         else if ($sport_id === '2'  && $league === null) {
             return view('pages.odds.details_basketball', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }
         else if ($sport_id === '2'  && $league === 'NBA') {
             return view('pages.odds.details_basketball_nba', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }
         else if ($sport_id === '2'  && $league === 'NCAAB') {
             return view('pages.odds.details_basketball_ncaab', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }
         else if ($sport_id === '2'  && $league === 'WNBA') {
             return view('pages.odds.details_basketball_wnba', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }

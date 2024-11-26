@@ -25,6 +25,12 @@ use Carbon\Carbon;
    $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
 
 
+// Current date
+$currentDate = Carbon::now();
+
+if($startOfWeek == null){
+    $startOfWeek = $currentDate;
+}
 @endphp
 @forelse ($odds as $odd)
 
@@ -34,7 +40,8 @@ use Carbon\Carbon;
     $eventDateFormatted = $eventDate->format('l m/d');
   @endphp
 
-   @if ($odd[0]->sportsbook_id == 158   && $eventDateFormatted === $todayFormatted)   
+   {{-- @if ($odd[0]->sportsbook_id == 158   && $eventDateFormatted === $todayFormatted)   --}}
+   @if ($odd[0]->sportsbook_id == 158  )  
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
@@ -61,7 +68,7 @@ $leagueCounters[$odd[0]->league_id] = 0;
 $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
 $today = \Carbon\Carbon::now();
 @endphp
-@if ($odd[0]->league_id == 4 )
+@if ($eventDate->isSameDay($startOfWeek) && $odd[0]->league_id == 4 )
 <div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">
