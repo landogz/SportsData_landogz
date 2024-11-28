@@ -202,6 +202,9 @@ a:hover{
 
 /* For screens with a maximum width of 768px and minimum width of 250px */
 @media (max-width: 768px) and (min-width: 250px) {
+    .nba-text044, .nba-text048, .nba-text045, .nba-text052, .nba-text053 {
+    font-size: 10px !important;
+}
     .nba-image-header {
         width: 25px;
         height: 25px;
@@ -437,7 +440,8 @@ a:hover{
    }
 
    @media only screen and (min-width: 401px) and (max-width: 767px) { 
-       .last-nba-font-size { 
+
+    .last-nba-font-size { 
            font-size: 13px;
        }
 
@@ -613,6 +617,10 @@ a:hover{
 
 /* Tablet: Display only active teams by default */
 @media (min-width: 768px) and (max-width: 1024px) {
+    
+    .nba-text044, .nba-text048, .nba-text045, .nba-text052, .nba-text053 {
+    font-size: 12px !important;
+}
     .nba-container18 {
         display: flex; /* Show all teams */
         margin-top: 0px !important;

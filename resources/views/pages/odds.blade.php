@@ -56,7 +56,7 @@
                         </a>
                      </li>
                      @foreach ($sports as $sport)
-                        <li class="nav-item selected-sport" data-sportid="{{ $sport->sport_id }}">
+                        <li class="nav-item selected-sport" data-sportid="{{ $sport->sport_id }}"  @if($sport->sport_id == 1) data-week="current" @endif>
                         <!-- <a class="nav-link {{ ($sport->sport_id == $default_sport[0]->sport_id ? 'active' : null)}}" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true"> -->
                            <a class="nav-link" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true">
                               <i class="{{ $sport->icon }}"></i>

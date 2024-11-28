@@ -257,5 +257,5 @@ $today = \Carbon\Carbon::now();
     @endphp
     @endforeach
     @if (!$dataFound)
-    <p>No data found!</p>
+    <p>No Games Today</p>
     @endif

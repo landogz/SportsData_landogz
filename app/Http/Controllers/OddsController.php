@@ -548,6 +548,7 @@ class OddsController extends Controller
 
 
     public function getOddsData(Request $request){
+        
         $currentDate = Carbon::now('America/New_York');
 
         
@@ -569,7 +570,7 @@ class OddsController extends Controller
         } 
         else if ($week == 'current') {            
             // Current week: Start from today
-            $startOfWeek = $currentDate->copy(); // Set startOfWeek to today's date
+            $startOfWeek = $currentDate->copy()->subDay();
             $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); // Get the next Monday
         } 
         else if ($week == 'next') {

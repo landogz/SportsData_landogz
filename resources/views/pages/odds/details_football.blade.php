@@ -21,7 +21,7 @@ $dataFound = false;
 use Carbon\Carbon;
 
 // Current date
-$currentDate = Carbon::now();
+$currentDate =  Carbon::now('America/New_York');
 
 if($startOfWeek == null){
     $startOfWeek = $currentDate->copy();
@@ -41,7 +41,9 @@ $leagueCounters[$odd[0]->league_id] = 0;
 @endif
 @php
 $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
-$today = \Carbon\Carbon::now();
+$today = \Carbon\Carbon::now('America/New_York');
+
+// dd($odd[0]);
 @endphp
 @if ($odd[0]->league_id == $number)
 @if ($eventDate->between($startOfWeek, $endOfWeek) && $leagueCounters[$odd[0]->league_id] < 3 )
