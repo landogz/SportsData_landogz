@@ -314,7 +314,7 @@
                 <td class="first-column">@ Kansas City • F</td>
                 <td style="color: black !important;" class="categories-border-right">11/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td>v</td>
+                <td></td>
                 <td style="text-align: center;">&nbsp;13</td>
                 <td class="categories-border-right"></td>
                 <td>42'</td>
