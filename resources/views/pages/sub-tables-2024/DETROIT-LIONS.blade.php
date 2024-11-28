@@ -309,9 +309,9 @@
             <td class="first-column">CHICAGO • T</td>
             <td style="color: black !important;" class="categories-border-right">11/28</td>
             <td class="categories-border-right" style="text-align: center !important;"><td>
-            <td style="text-align: center;"></td>
+            <td style="text-align: center;">-9'</td>
             <td class="categories-border-right"></td>
-            <td></td>
+            <td>48</td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">

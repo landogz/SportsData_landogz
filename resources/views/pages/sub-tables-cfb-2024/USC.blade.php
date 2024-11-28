@@ -305,9 +305,9 @@
                 <td class="categories-border-right">11/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;7'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>51'</td>
                 <td class="categories-border-right"> </td>
             </tr>
         <tr style="background-color: #A90432;color:white;">

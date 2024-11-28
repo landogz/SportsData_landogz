@@ -311,6 +311,17 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">PITTSBURGH •</td>
+                <td style="color: black !important;" class="categories-border-right">12/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right"></td>
+                <td>47'</td>
+                <td class="categories-border-right"></td>
+            </tr>
+            </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -319,11 +330,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">11/24</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">PITTSBURGH •</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
