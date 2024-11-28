@@ -307,7 +307,7 @@
                 <td style="color: black !important;" class="categories-border-right">11/24</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>16-6</td>
-                <td style="text-align: center;">&nbsp;1'/td>
+                <td style="text-align: center;">&nbsp;1'</td>
                 <td class="categories-border-right">HDW</td>
                 <td>46'</td>
                 <td class="categories-border-right">Und</td>
