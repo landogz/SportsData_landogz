@@ -302,6 +302,16 @@
                     <td class="categories-border-right">11/24</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
+                    <td style="text-align: center;"></td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
+                <tr>
+                    <td class="first-column"> LA RAMS</td>
+                    <td style="color: black !important;" class="categories-border-right">12/1</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
                     <td style="text-align: center;">&nbsp;2'</td>
                     <td class="categories-border-right"></td>
                     <td>49</td>
@@ -315,11 +325,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
      
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">11/24</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
+       
         <tr>
                 <td class="first-column"> LA RAMS</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
