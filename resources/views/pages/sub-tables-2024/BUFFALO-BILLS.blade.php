@@ -299,6 +299,26 @@
                 <td>47</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/24</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
+            <tr>
+                <td class="first-column">SAN FRANCISCO</td>
+                <td style="color: black !important;" class="categories-border-right">12/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right"></td>
+                <td>44'</td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -308,17 +328,8 @@
             </tr>
   
        
-        <tr>
-                <td class="first-column">KANSAS CITY</td>
-                <td style="color: black !important;" class="categories-border-right">11/17</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">1-7 ATS Game Eleven</td>
-            </tr>
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">11/24</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
+       
+      
         <tr>
                 <td class="first-column">SAN FRANCISCO</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
