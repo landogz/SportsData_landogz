@@ -252,5 +252,5 @@ $current_sport_id = $odd[0]->sport_id;
 @endphp
 @endif
 @empty
-<p>No data found!</p>
+<p>No Games Today!</p>
 @endforelse

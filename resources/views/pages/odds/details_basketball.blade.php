@@ -286,6 +286,6 @@ if($startOfWeek == null){
 @endforeach
 
 @if (!$dataFound)
-    <p>No data found!</p>
+    <p>No Games Today!</p>
 @endif
 

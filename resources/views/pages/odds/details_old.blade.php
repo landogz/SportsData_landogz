@@ -245,5 +245,5 @@ $current_league = $odd[0]->league_id;
 @endphp
 @endif
 @empty
-<p>No data found!</p>
+<p>No Games Today!</p>
 @endforelse
