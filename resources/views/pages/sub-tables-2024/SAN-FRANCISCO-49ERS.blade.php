@@ -265,12 +265,12 @@
         </tr>
         <tr>
             <td class="first-column">OPEN DATE</td>
-            <td class="categories-border-right">11/3</td>
+            <td style="color: black !important;" class="categories-border-right">11/3</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
             <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td><td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr>
@@ -280,9 +280,9 @@
             <td>23-20</td>
             <td style="text-align: center;">-6</td>
             <td class="categories-border-right">RFL</td>
-            <td>50<td>
+            <td>50</td>
             <td class="categories-border-right">Und</td>
-    <tr>
+        </tr>
         <tr>
             <td class="first-column">SEATTLE •</td>
             <td style="color: black !important;" class="categories-border-right">11/17</td>
@@ -290,30 +290,31 @@
             <td>17-20</td>
             <td style="text-align: center;">-6</td>
             <td class="categories-border-right">HFL</td>
-            <td>48'<td>
+            <td>48'</td>
             <td class="categories-border-right">Und</td>
-    <tr>
-        <tr>
-                <td class="first-column">@ Green Bay</td>
-                <td style="color: black !important;" class="categories-border-right">11/24</td>
-                <td class="categories-border-right" style="text-align: center !important;">L</td>
-                <td>10-38</td>
-                <td style="text-align: center;">&nbsp;6</td>
-                <td class="categories-border-right">RDL</td>
-                <td>45<td>
-                <td class="categories-border-right">OVR</td>
-            </tr>
-            <tr>
-                <td class="first-column">@ Buffalo</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;7</td>
-                <td class="categories-border-right"></td>
-                <td>44'<td>
-                <td class="categories-border-right"></td>
-            </tr>
         </tr>
+        <tr>
+            <td class="first-column">@ Green Bay</td>
+            <td style="color: black !important;" class="categories-border-right">11/24</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-38</td>
+            <td style="text-align: center;">&nbsp;6</td>
+            <td class="categories-border-right">RDL</td>
+            <td>45</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Buffalo</td>
+            <td style="color: black !important;" class="categories-border-right">12/1</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">&nbsp;</td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
+       
+        <tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
