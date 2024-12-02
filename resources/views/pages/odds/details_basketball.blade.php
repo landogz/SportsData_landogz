@@ -215,22 +215,22 @@ if($startOfWeek == null){
                <div class="page-container02">
                   <div class="page-container03">
                   <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
-                  <img class="{{ $odd[0]->league_id }} page-image" src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" >
+                  <img class="{{ $odd[0]->league_id }} page-image" src="{{  $imageSrc }}" alt="{{ $odd[0]->league_abbreviation}}" >
                   <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                   <div class="page-container04">
-                     <img
+                     {{-- <img
                         alt="image"
                         src="{{ $imageSrc }}"
                         class="page-image"
-                     />
+                     /> --}}
                      <span class="page-text02 title_row_1">Open</span>
                   </div>
                   <div class="page-container05">
-                     <img
+                     {{-- <img
                         alt="image"
                         src="{{ $imageSrc }}"
                         class="page-image1"
-                     />
+                     /> --}}
                      <span class="page-text03 title_row_2">Current</span>
                   </div>
                   </div>
