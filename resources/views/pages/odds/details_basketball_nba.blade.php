@@ -230,13 +230,14 @@ $imageSrc = asset('/img/image.png');
             <div class="page-container02">
                 <div class="page-container03">
                     <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
+                    <img alt="image" src="{{ $imageSrc }}" class="page-image" />
                     <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                     <div class="page-container04">
-                        <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image" />
+                        {{-- <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image" /> --}}
                         <span class="page-text02 title_row_1">Open</span>
                     </div>
                     <div class="page-container05">
-                        <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image1" />
+                        {{-- <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image1" /> --}}
                         <span class="page-text03 title_row_2">Current</span>
                     </div>
                 </div>
