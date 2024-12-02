@@ -208,8 +208,8 @@ $today = \Carbon\Carbon::now('America/New_York');
             <div class="page-container01">
                 <div class="page-container02">
                     <div class="page-container03">
-                        <h1 class="page-text">{{ $odd[0]->time_input }}</h1>
-                        <img class="{{ $odd[0]->league_id }} page-image" src="{{  $imageSrc }}" alt="{{ $odd[0]->league_abbreviation}}">
+                        <h1 class="page-text">{{ str_replace('EST', '', $odd[0]->time_input) }}</h1>
+                        <img class="{{ $odd[0]->league_id }} page-image" src="{{  $imageSrc }}" alt="{{ $odd[0]->league_abbreviation}}" style="margin-left: 12px;">
                         <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                         <div class="page-container04">
                             {{-- <img alt="image" src="{{ $imageSrc }}" class="page-image" /> --}}
