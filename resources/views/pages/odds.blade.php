@@ -50,7 +50,7 @@
                <div class="bett-menu">
                   <ul class="nav nav-tabs" id="myTab" role="tablist">
                      <li class="nav-item">
-                        <a class="nav-link selected-sport active" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
+                        <a class="nav-link selected-sport active" data-week="today" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
                         <i class="fa-solid fa-medal"></i>
                         <span class="text"> TODAY </span>
                         </a>
