@@ -734,25 +734,25 @@ a:hover{
                      <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">{{ $data->team_nickname }}</h1>
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text044">{{ $data->line }}</h1>
+                     <h1 class="nba-text044">{{!! $data->line !!}}</h1>
                  </div>
                  <div class="nba-container20"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text044">{{ $data->home }}</h1>
+                     <h1 class="nba-text044">{{!! $data->home !!}}</h1>
                  </div>
                  <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{{ $data->favs }}</h1>
+                     <h1 class="nba-text048">{{!! $data->favs !!}}</h1>
                  </div>
                  <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{{ $data->day }}</h1>
+                     <h1 class="nba-text048">{{!! $data->day !! }}</h1>
                  </div>
                  <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text045">{{ $data->away }}</h1>
+                     <h1 class="nba-text045">{{!! $data->away !!}}</h1>
                  </div>
                  <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
                  </div>
                  <div class="nba-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text053">{{ $data->line }}</h1>
+                     <h1 class="nba-text053">{{!! $data->line !!}}</h1>
                  </div>
              </div>
          @endforeach
