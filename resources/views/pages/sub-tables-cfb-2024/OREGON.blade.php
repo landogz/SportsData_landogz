@@ -306,12 +306,12 @@
         <tr>
             <td class="first-column">WASHINGTON •</td>
             <td class="categories-border-right">11/30</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-18</td>
-            <td class="categories-border-right"></td>
-            <td>51</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>49-21</td>
+            <td style="text-align: center;">-17</td>
+            <td class="categories-border-right">HFW</td>
+            <td>50'</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -324,11 +324,6 @@
           
           
  <tr>
-                <td class="first-column">WASHINGTON •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 SU Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

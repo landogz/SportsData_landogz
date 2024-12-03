@@ -305,12 +305,12 @@
             <tr>
                 <td class="first-column">TEXAS •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
-                <td class="categories-border-right"></td>
-                <td>49</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-17</td>
+                <td style="text-align: center;">&nbsp;4'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>50'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
@@ -321,11 +321,6 @@
          
     
  <tr>
-                <td class="first-column">TEXAS •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 Ou Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

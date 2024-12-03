@@ -310,12 +310,12 @@
                                         <tr>
                                             <td class="first-column">@ Boston College •</td>
                                             <td class="categories-border-right">11/30</td>
-                                            <td class="categories-border-right" style="text-align: center !important;"></td>
-                                            <td></td>
-                                            <td style="text-align: center;">&nbsp;5</td>
-                                            <td class="categories-border-right"></td>
-                                            <td>49</td>
-                                            <td class="categories-border-right"></td>
+                                            <td class="categories-border-right" style="text-align: center !important;">L</td>
+                                            <td>23-34</td>
+                                            <td style="text-align: center;">&nbsp;3'</td>
+                                            <td class="categories-border-right">RDL</td>
+                                            <td>51</td>
+                                            <td class="categories-border-right">OVR</td>
                                         </tr>
                                           <tr style="background-color: #FFB81C;color: white;">
                                             <td class="first-column"></td> 
@@ -333,13 +333,7 @@
                         
                                                    
                         
-                                                                <tr>
-                                                                          <td class="first-column">@ Boston College •</td>
-                                                                          <td class="categories-border-right">11/30</td>
-                                                                          <td colspan="3" style="color: black !important;"></td>
-                                                                          <td colspan="3" style="color: black !important;"></td>
-                                                                      </tr>
-                        
+                                                                
                                                               
   
     <tr>

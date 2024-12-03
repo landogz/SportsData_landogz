@@ -311,12 +311,12 @@
                                                 <tr>
                                                     <td class="first-column">KANSAS ST •</td>
                                                     <td class="categories-border-right">11/30</td>
-                                                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                                                    <td></td>
-                                                    <td style="text-align: center;">-2'</td>
-                                                    <td class="categories-border-right"></td>
-                                                    <td>51'</td>
-                                                    <td class="categories-border-right"></td>
+                                                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                                    <td>28-21</td>
+                                                    <td style="text-align: center;">-2</td>
+                                                    <td class="categories-border-right">HFW</td>
+                                                    <td>52</td>
+                                                    <td class="categories-border-right">Und</td>
                                                 </tr>
                                                 <tr style="background-color: #F1BE48;color: white;">
                                                     <td class="first-column"></td> 
@@ -334,12 +334,7 @@
                   
                                                      
                   
-                                                                <tr>
-                                                                          <td class="first-column">KANSAS ST •</td>
-                                                                          <td class="categories-border-right">11/30</td>
-                                                                          <td colspan="3" style="color: black !important;">6-1 L7H</td>
-                                                                          <td colspan="3" style="color: black !important;"></td>
-                                                                      </tr>
+                                                            
  <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>

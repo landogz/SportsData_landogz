@@ -306,12 +306,12 @@
             <tr>
                 <td class="first-column">OREGON ST</td>
                 <td class="categories-border-right">11/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-18</td>
                 <td style="text-align: center;">-18</td>
-                <td class="categories-border-right"></td>
-                <td>57'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
+                <td>59</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #F47940;color: white;">
                 <td class="first-column"></td> 
@@ -324,12 +324,7 @@
        
          
   
-  <tr>
-                <td class="first-column">OREGON ST</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;">0-4 L4</td>
-                <td colspan="3" style="color: black !important;">4-1 SU Game Twelve</td>
-            </tr> <tr>
+<tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

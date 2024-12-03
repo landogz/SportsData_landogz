@@ -305,12 +305,12 @@
             <tr>
                 <td class="first-column">MARYLAND •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-25</td>
-                <td class="categories-border-right"></td>
-                <td>50'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>44-7</td>
+                <td style="text-align: center;">-26'</td>
+                <td class="categories-border-right">HFW</td>
+                <td>50</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
@@ -322,14 +322,7 @@
        
 
 
-
  <tr>
-                <td class="first-column">MARYLAND •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-0 L3 | 3-1 L4H</td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

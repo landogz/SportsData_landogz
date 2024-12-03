@@ -304,12 +304,12 @@
             <tr>
                 <td class="first-column">MISS STATE •</td>
                 <td class="categories-border-right">11/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-26'</td>
-                <td class="categories-border-right"></td>
-                <td>61'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>26-14</td>
+                <td style="text-align: center;">-26</td>
+                <td class="categories-border-right">HFL</td>
+                <td>63'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #1B2B4C;color: white;">
                 <td class="first-column"></td>
@@ -320,13 +320,7 @@
             </tr>
         
         
-       <tr>
-                <td class="first-column">MISS STATE •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">0-4 L4H</td>
-                <td colspan="3" style="color: black !important;">0-6 oU Game Twelve</td>
-            </tr> <tr>
+      <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

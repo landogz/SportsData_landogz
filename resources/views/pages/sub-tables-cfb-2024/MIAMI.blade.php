@@ -306,12 +306,12 @@
             <tr>
                 <td class="first-column">@ Syracuse •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-10'</td>
-                <td class="categories-border-right"></td>
-                <td>67</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>38-42</td>
+                <td style="text-align: center;">-12</td>
+                <td class="categories-border-right">RFL</td>
+                <td>68</td>
+                <td class="categories-border-right">OVR</td>
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -322,12 +322,7 @@
 
            
        
-  <tr>
-                <td class="first-column">@ Syracuse •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr> 
+ <tr> 
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

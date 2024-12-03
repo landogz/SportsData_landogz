@@ -307,12 +307,12 @@
             <tr>
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-10'</td>
-                <td class="categories-border-right"></td>
-                <td>48'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>36-23</td>
+                <td style="text-align: center;">-9'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
             </tr> 
         <tr style="background-color: #EA892C;color:white !important;">
                     <td class="first-column"></td>
@@ -324,14 +324,7 @@
        
              
         
-          
-      <tr>
-                <td class="first-column">@ Vanderbilt •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">2-5-1 L8</td>
-                <td colspan="3" style="color: black !important;">61-5 ATS Game Twelve</td>
-            </tr> <tr>
+   <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

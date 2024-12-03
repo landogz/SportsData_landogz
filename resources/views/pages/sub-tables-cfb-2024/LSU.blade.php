@@ -309,12 +309,12 @@
             <tr>
                 <td class="first-column">OKLAHOMA •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>37-17</td>
                 <td style="text-align: center;">-6</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #4E2984;color:white !important;">
                 <td class="first-column"></td>
@@ -326,11 +326,6 @@
 
            
  <tr>
-                <td class="first-column">OKLAHOMA •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"8-1 ATS Game Twelve></td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
