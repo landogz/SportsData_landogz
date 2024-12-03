@@ -570,9 +570,10 @@ class OddsController extends Controller
             $endOfWeek = $startOfWeek->copy()->addWeek(); // Last Tuesday at 3:00 AM
         } 
         else if ($week == 'current') {            
-            // Current week: From the last Tuesday at 9:00 AM EST to the next Tuesday at 3:00 AM EST
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(9); // Last Tuesday at 9:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek()->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
+            $startOfWeek = $currentDate->is(Carbon::TUESDAY) 
+        ? $currentDate->copy()->startOfDay()->addHours(9) // Today (Tuesday) at 9:00 AM
+        : $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(9); // Last Tuesday at 9:00 AM
+    $endOfWeek = $startOfWeek->copy()->addWeek()->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
         } 
         else if ($week == 'next') {
             // Next week: From next Tuesday at 3:00 AM EST to the Tuesday after that at 3:00 AM EST
