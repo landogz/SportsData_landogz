@@ -55,38 +55,80 @@ class StoreOddsDetails extends Command
     public function storeUpdatedOddsData()
     {
         $this->info("Generating latest odds and scores details...");
-
-        $current_odds_data = array();
-        $open_odds_data = array();
-        foreach($this->sports_list as $key => $sport):
+    
+        $current_odds_data = [];
+        $open_odds_data = [];
+        foreach ($this->sports_list as $key => $sport) {
+            // Fetch current odds
             $odds = $this->getCurrentSportsLinesAllBooks($key);
-            if(isset($odds->data)):
+            if (isset($odds->data)) {
                 array_push($current_odds_data, $odds->data);
-            endif;
-            
+            }
+    
+            // Fetch open odds
             $open_odds = $this->getOpenSportsLinesAllBooks($key);
-            if(isset($open_odds->data)):
+            if (isset($open_odds->data)) {
                 array_push($open_odds_data, $open_odds->data);
-            endif;
-        endforeach;
-
+            }
+        }
+    
         $this->info("Storing odds and scores details into database...");
-
-        $this->storeOddsDetails($current_odds_data);
-        $this->storeOpenOddsDetails($open_odds_data);
-        $this->storeScoresDetails($this->getSportsScores()->data);
-
-        $this->info("Storing last hour details into database...");
-        $this->storeLastHourValue($this->last_hour_details);
-
-        $this->info("Process successfully ");
+        $currentTime = now();
+        $currentHour = $currentTime->hour;
+        $currentMinute = $currentTime->minute;
+    
+        // Execute tasks based on time
+        if ($this->shouldRunTask($currentHour, $currentMinute)) {
+            $this->storeOddsDetails($current_odds_data);
+            $this->storeOpenOddsDetails($open_odds_data);
+            $this->info("Storing last hour details into database...");
+            $this->storeLastHourValue($this->last_hour_details);
+            \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
+        }
+    
+        // Additional scores task for specific time range and minutes
+        if ($this->isAllowedScoreTime($currentTime)) {
+            $this->info("Storing scores details...");
+            $this->storeScoresDetails($this->getSportsScores()->data);
+            \Log::info("Scores stored at {$currentTime->format('H:i')}");
+        }
+    
+        $this->info("Process completed successfully.");
     }
-
+    
     /**
-     * Function Get Current Sports Odds
-     * @return data array
-     *
-    */
+     * Determine if the task should run for odds and open odds.
+     */
+    protected function shouldRunTask($hour, $minute)
+    {
+        if ($hour >= 22 || $hour < 10) {
+            // 10 PM through 10 AM: Every 5 minutes
+            return $minute % 5 === 0;
+        } elseif ($hour >= 10 && $hour < 22) {
+            // 10 AM through 10 PM: Every 20 minutes
+            return $minute % 20 === 0;
+        }
+    
+        return false;
+    }
+    
+    /**
+     * Determine if the task should run for scores.
+     */
+    protected function isAllowedScoreTime($currentTime)
+    {
+        // Define the time range (9:00 AM to 3:00 AM)
+        $startTime = now()->setTime(9, 0);
+        $endTime = now()->addDay()->setTime(3, 0);
+    
+        // Define allowed minutes
+        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+    
+        // Check if the current time is within the allowed range and minutes
+        return $currentTime->between($startTime, $endTime) &&
+               in_array($currentTime->format('i'), $allowedMinutes);
+    }
+    
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
         $get_token_details = $this->requestResponse->get_access_token();
