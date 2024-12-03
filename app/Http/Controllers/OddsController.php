@@ -565,20 +565,20 @@ class OddsController extends Controller
 
         // Check the selected week
         if ($week == 'last') {
-            // Last week: From Tuesday at 3:00 AM EST (last week) to Monday at 3:00 AM EST (this week)
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(3); // Last Tuesday at 3:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Following Monday at 3:00 AM
+             // Last week: From two weeks ago Tuesday at 3:00 AM EST to last week's Tuesday at 3:00 AM EST
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek()->startOfDay()->addHours(3); // Two Tuesdays ago at 3:00 AM
+            $endOfWeek = $startOfWeek->copy()->addWeek(); // Last Tuesday at 3:00 AM
         } 
         else if ($week == 'current') {            
-            // Current week: From the last Tuesday at 9:00 AM EST to next Monday at 3:00 AM EST
+            // Current week: From the last Tuesday at 9:00 AM EST to the next Tuesday at 3:00 AM EST
             $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(9); // Last Tuesday at 9:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Next Monday at 3:00 AM
+            $endOfWeek = $startOfWeek->copy()->addWeek()->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
         } 
         else if ($week == 'next') {
-            // Next week: From next Tuesday at 3:00 AM EST (next week) to the following Monday at 3:00 AM EST
+            // Next week: From next Tuesday at 3:00 AM EST to the Tuesday after that at 3:00 AM EST
             $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Following Monday at 3:00 AM
-        } 
+            $endOfWeek = $startOfWeek->copy()->addWeek(); // Following Tuesday at 3:00 AM
+        }
         else if ($week == 'yesterday') {
             // Yesterday: One day before today
             $startOfWeek = $currentDate->copy()->subDay()->startOfDay()->addHours(9); // 9:00 AM yesterday
@@ -590,9 +590,9 @@ class OddsController extends Controller
             $endOfWeek = $currentDate->copy()->addDay()->startOfDay()->addHours(3); // 3:00 a.m. next day
         } 
         else if ($week == 'tomorrow') {
-            // Tomorrow: One day after today
-            $startOfWeek = $currentDate->copy()->subHours(9)->addDay();
-            $endOfWeek = $startOfWeek->copy()->endOfDay();
+           // Tomorrow: From 9:00 AM tomorrow to 3:00 AM the day after tomorrow
+            $startOfWeek = $currentDate->copy()->addDay()->startOfDay()->addHours(9); // 9:00 AM tomorrow
+            $endOfWeek = $currentDate->copy()->addDays(2)->startOfDay()->addHours(3); // 3:00 AM the day after tomorrow
         } 
          else {
             // If no week is specified or an invalid value is passed
@@ -626,7 +626,7 @@ class OddsController extends Controller
             ]
         );
         }
-        else if ($sport_id === '1' && $league === null) {
+        else if ($sport_id === '1' && $league === null) {    
             return view('pages.odds.details_football', 
             [
                 'odds' => $odds,
@@ -662,7 +662,7 @@ class OddsController extends Controller
             ]
         );
         }
-        else if ($sport_id === '2'  && $league === null) {
+        else if ($sport_id === '2'  && $league === null) {    
             return view('pages.odds.details_basketball', 
             [
                 'odds' => $odds,
