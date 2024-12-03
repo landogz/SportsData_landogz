@@ -250,7 +250,7 @@ $today = \Carbon\Carbon::now();
     @empty
     @endforelse
     @if ($loopCounter != 0)
-    <button data-sportid="{{$sport_here}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league" data-league="{{ ($number == 4) ? 'NCAAB' :   (($number == 3) ? 'NBA' :   (($number == 2) ? 'NCAAF' :   (($number == 1) ? 'NFL' : ''))) }}">More Odds</button>
+    <button data-sportid="{{$sport_here}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league" data-league="{{ ($number == 4) ? 'NCAAB' :   (($number == 3) ? 'NBA' :   (($number == 2) ? 'NCAAF' :   (($number == 1) ? 'NFL' : ''))) }}" data-week="{{ ($number == 4) ? 'today' :   (($number == 3) ? 'today' :   (($number == 2) ? 'current' :   (($number == 1) ? 'current' : ''))) }}">More Odds</button>
     @endif
     @php
     $loopCounter = 0;
@@ -258,5 +258,5 @@ $today = \Carbon\Carbon::now();
     @endphp
     @endforeach
     @if (!$dataFound)
-    <p>No Games Today</p>
+    <p>No Games!</p>
     @endif
