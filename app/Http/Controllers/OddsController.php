@@ -583,12 +583,14 @@ class OddsController extends Controller
             $startOfWeek = $currentDate->copy()->addHours(9)->subDay();
         }
         else if ($week == 'today') {
-            // Today: Current date
-            $startOfWeek = $currentDate->copy()->addHours(9);
+            // Today: Current date           
+             $startOfWeek = $currentDate->copy()->addHours(9);
+
         }
         else if ($week == 'tomorrow') {
             // Tomorrow: One day after today
             $startOfWeek = $currentDate->copy()->subHours(9)->addDay();
+
         } 
          else {
             // If no week is specified or an invalid value is passed

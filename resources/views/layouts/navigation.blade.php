@@ -128,16 +128,6 @@ select option:disabled {
                                 <li class="nav-item" style="display: flex; align-items: center;margin-right:10px">
                                     <div class="select">
                                        <select name="format" id="format" onchange="handleSelection(this)">
-                                          <option selected disabled>4 Square</option>
-                                          <option value="CFB" onclick="{{url('cfbplayoffs')}}">CFB PLAYOFFS</option>
-                                          <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
-                                          <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 POINT PLAY</option>
-                                       </select>
-                                    </div>
-                                </li> 
-                                <li class="nav-item" style="display: flex; align-items: center;">
-                                    <div class="select">
-                                       <select name="format" id="format" onchange="handleSelection(this)">
                                           <option selected disabled>2 Minute Reports</option>
                                           <option value="NFL" onclick="{{url('nfl2mins')}}">NFL</option>
                                           <option value="NBA" onclick="{{url('nba2mins')}}">NBA</option>
@@ -146,7 +136,17 @@ select option:disabled {
                                           <option value="NCAAB" disabled>NCAAB</option>
                                        </select>
                                     </div>
-                                </li> 
+                                </li>
+                                <li class="nav-item" style="display: flex; align-items: center">
+                                    <div class="select">
+                                       <select name="format" id="format" onchange="handleSelection(this)">
+                                          <option selected disabled>4 Square</option>
+                                          <option value="CFB" onclick="{{url('cfbplayoffs')}}">CFB PLAYOFFS</option>
+                                          <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
+                                          <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 POINT PLAY</option>
+                                       </select>
+                                    </div>
+                                </li>  
                             </ul>
                         </div>
                       </nav>
