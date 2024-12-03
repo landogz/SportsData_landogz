@@ -580,17 +580,18 @@ class OddsController extends Controller
         }
         else if ($week == 'yesterday') {
             // Yesterday: One day before today
-            $startOfWeek = $currentDate->copy()->addHours(9)->subDay();
-        }
+            $startOfWeek = $currentDate->copy()->subDay()->startOfDay()->addHours(9); // 9:00 AM yesterday
+            $endOfWeek = $currentDate->copy()->subDay()->addDay()->startOfDay()->addHours(3); // 3:00 AM today
+        } 
         else if ($week == 'today') {
-            // Today: Current date           
-             $startOfWeek = $currentDate->copy()->addHours(9);
-
-        }
+            // Today: From 9:00 a.m. to 3:00 a.m. the next day
+            $startOfWeek = $currentDate->copy()->startOfDay()->addHours(9); // 9:00 a.m. today
+            $endOfWeek = $currentDate->copy()->addDay()->startOfDay()->addHours(3); // 3:00 a.m. next day
+        } 
         else if ($week == 'tomorrow') {
             // Tomorrow: One day after today
             $startOfWeek = $currentDate->copy()->subHours(9)->addDay();
-
+            $endOfWeek = $startOfWeek->copy()->endOfDay();
         } 
          else {
             // If no week is specified or an invalid value is passed
@@ -601,10 +602,12 @@ class OddsController extends Controller
         
         $odds = $this->displayOddsDetails(null, (int)$sport_id, null, $request->default);
         if ($sport_id === '0'  && $league === null) {
+            // dd($currentDate);
             return view('pages.odds.details', 
             [
                 'odds' => $odds,
-                'startOfWeek' => $startOfWeek
+                'startOfWeek' => $startOfWeek,
+                'endOfWeek' => $endOfWeek
             ]
         );
         }
