@@ -563,21 +563,22 @@ class OddsController extends Controller
         // Check the selected week
         $week = $request->week ?? null;
 
+        // Check the selected week
         if ($week == 'last') {
-            // Last week: One week before the current week (Tuesday to Monday)
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek();
-            $endOfWeek = $startOfWeek->copy()->addDays(6);
+            // Last week: From Tuesday at 3:00 AM EST (last week) to Monday at 3:00 AM EST (this week)
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(3); // Last Tuesday at 3:00 AM
+            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Following Monday at 3:00 AM
         } 
         else if ($week == 'current') {            
-            // Current week: Start from today
-            $startOfWeek = $currentDate->copy()->subDay();
-            $endOfWeek = $startOfWeek->copy()->next(Carbon::MONDAY); // Get the next Monday
+            // Current week: From Tuesday at 3:00 AM EST (this week) to next Monday at 3:00 AM EST
+            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay()->addHours(3); // This Tuesday at 3:00 AM
+            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Next Monday at 3:00 AM
         } 
         else if ($week == 'next') {
-            // Next week: Get the next Tuesday to Monday (next week)
-            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY); // Next Tuesday
-            $endOfWeek = $startOfWeek->copy()->addDays(6); // The next Monday
-        }
+            // Next week: From next Tuesday at 3:00 AM EST (next week) to the following Monday at 3:00 AM EST
+            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
+            $endOfWeek = $startOfWeek->copy()->addWeek()->next(Carbon::MONDAY)->addHours(3); // Following Monday at 3:00 AM
+        } 
         else if ($week == 'yesterday') {
             // Yesterday: One day before today
             $startOfWeek = $currentDate->copy()->subDay()->startOfDay()->addHours(9); // 9:00 AM yesterday
