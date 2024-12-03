@@ -296,12 +296,12 @@
             <tr>
                 <td class="first-column">@ Northwestern •*</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-7'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-28</td>
+                <td style="text-align: center;">-8</td>
+                <td class="categories-border-right">RFW</td>
                 <td>43'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #F5821F;color: white;">
                 <td class="first-column"></td> 
@@ -316,12 +316,7 @@
 
 
 
-<tr>
-                <td class="first-column">@ Northwestern •*</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Eleven</td>
-            </tr>
+
             <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>

@@ -308,12 +308,12 @@
             <tr>
                 <td class="first-column">FLORIDA</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>11-31</td>
                 <td style="text-align: center;">&nbsp;17</td>
-                <td class="categories-border-right"></td>
-                <td>45'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HDL</td>
+                <td>46</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr  style="background-color: #6F1931;color: white;">
                 <td class="first-column"></td>
@@ -325,13 +325,7 @@
         
        
          
- <tr>
-                <td class="first-column">FLORIDA</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr>
+<tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>

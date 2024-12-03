@@ -309,12 +309,12 @@
             <tr>
                 <td class="first-column">@ Lsu •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-37</td>
                 <td style="text-align: center;">&nbsp;6</td>
-                <td class="categories-border-right"></td>
-                <td>47</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
@@ -328,11 +328,6 @@
 
         
  <tr>
-                <td class="first-column">@ Lsu •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-0 ATS Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

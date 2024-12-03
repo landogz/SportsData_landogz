@@ -304,12 +304,12 @@
             <tr>
                 <td class="first-column">GA TECH</td>
                 <td class="categories-border-right">11/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-19'</td>
-                <td class="categories-border-right"></td>
-                <td>51'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W  OT</td>
+                <td>44-42</td>
+                <td style="text-align: center;">-18</td>
+                <td class="categories-border-right">HFL</td>
+                <td>49</td>
+                <td class="categories-border-right"> OVR</td>
             </tr> 
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
@@ -320,14 +320,7 @@
             </tr>
             
         
-         
-      <tr>
-                <td class="first-column">GA TECH</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;">6-0 SU Game Twelve</td>
-            </tr> <tr>
+   <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

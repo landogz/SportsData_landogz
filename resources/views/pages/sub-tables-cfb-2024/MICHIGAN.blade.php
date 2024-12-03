@@ -309,12 +309,12 @@
             <tr>
                 <td class="first-column">@ Ohio St •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;19'</td>
-                <td class="categories-border-right"></td>
-                <td>43</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>13-10</td>
+                <td style="text-align: center;">&nbsp;19</td>
+                <td class="categories-border-right">ADW</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
@@ -325,14 +325,7 @@
             </tr> 
         
          
-    <tr>
-                <td class="first-column">@ Ohio St •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-0 L3 | 3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">10-0 Ou Game Twelve
-                </td>
-            </tr> <tr>
+   <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

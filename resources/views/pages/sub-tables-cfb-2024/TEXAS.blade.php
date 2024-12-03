@@ -305,12 +305,12 @@
             <tr>
                 <td class="first-column">@ Texas A&M •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-5'</td>
-                <td class="categories-border-right"></td>
-                <td>49</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-7</td>
+                <td style="text-align: center;">-4'</td>
+                <td class="categories-border-right">RFW</td>
+                <td>50'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
@@ -323,12 +323,7 @@
 
 
 
-   <tr>
-                <td class="first-column">@ Texas A&M •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 SU Game Twelve</td>
-            </tr> <tr>
+  <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

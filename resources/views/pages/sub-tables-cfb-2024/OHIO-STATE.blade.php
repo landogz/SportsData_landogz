@@ -315,12 +315,12 @@
             <tr>
                 <td class="first-column">MICHIGAN •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-19'</td>
-                <td class="categories-border-right"></td>
-                <td>43</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-13</td>
+                <td style="text-align: center;">-19</td>
+                <td class="categories-border-right">HFL</td>
+                <td>41</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
@@ -331,13 +331,7 @@
             
             </tr>
           
- <tr>
-                <td class="first-column">MICHIGAN •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">0-3 L3 | 1-3 L4H</td>
-                <td colspan="3" style="color: black !important;">10-0 Ou Game Twelve</td>
-            </tr> <tr>
+  <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

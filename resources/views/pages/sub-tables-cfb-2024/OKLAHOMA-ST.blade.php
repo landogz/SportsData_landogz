@@ -307,12 +307,12 @@
             <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">11/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;16'</td>
-                <td class="categories-border-right"></td>
-                <td>65'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>0-52</td>
+                <td style="text-align: center;">&nbsp;14'</td>
+                <td class="categories-border-right">RDL</td>
+                <td>68</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #F26522;color:white !important;">
                     <td class="first-column"></td>
@@ -324,11 +324,6 @@
         
         
  <tr>
-                <td class="first-column">@ Colorado •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-6 ATS Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

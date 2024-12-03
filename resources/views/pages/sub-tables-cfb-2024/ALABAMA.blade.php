@@ -300,12 +300,12 @@ padding: 0px 5px !important;
         <tr>
             <td class="first-column">AUBURN •</td>
             <td class="categories-border-right">11/30</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>28-14</td>
             <td style="text-align: center;">-11'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HFW</td>
             <td>52'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
@@ -317,13 +317,7 @@ padding: 0px 5px !important;
            
         
        
-      <tr>
-                <td class="first-column">AUBURN •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-0 L3H</td>
-                <td colspan="3" style="color: black !important;">1-4 ATS Game Twelve</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>

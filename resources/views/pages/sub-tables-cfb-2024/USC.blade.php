@@ -303,12 +303,12 @@
             <tr>
                 <td class="first-column">NOTRE DAME</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;7'</td>
-                <td class="categories-border-right"></td>
-                <td>51'</td>
-                <td class="categories-border-right"> </td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>35-49</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">HDL</td>
+                <td>53</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
@@ -318,13 +318,7 @@
             </tr>
      
       
-      <tr>
-                <td class="first-column">NOTRE DAME</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">4-0 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

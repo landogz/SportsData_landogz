@@ -306,12 +306,12 @@
             <tr>
                 <td class="first-column">ARIZONA ST •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;9</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-49</td>
+                <td style="text-align: center;">&nbsp;8'</td>
+                <td class="categories-border-right">HDL</td>
                 <td>53'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right"> OVR</td>
             </tr>
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
@@ -323,13 +323,7 @@
        
            
  
-       <tr>
-                <td class="first-column">ARIZONA ST •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;">11-2 Ou Game Twelve</td>
-            </tr> <tr>
+    <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

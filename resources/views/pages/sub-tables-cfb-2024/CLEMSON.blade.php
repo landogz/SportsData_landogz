@@ -307,12 +307,12 @@
             <tr>
                 <td class="first-column">S CAROLINA</td>
                 <td class="categories-border-right">11/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-3</td>
-                <td class="categories-border-right"></td>
-                <td>49</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-17</td>
+                <td style="text-align: center;">-2'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>49'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
@@ -324,13 +324,7 @@
       
           
          
-     <tr>
-                <td class="first-column">S CAROLINA</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;">8-2 SU Game Twelve</td>
-            </tr> <tr>
+   <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

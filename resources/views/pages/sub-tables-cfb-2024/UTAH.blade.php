@@ -305,14 +305,14 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">IOWA ST •</td>
-                <td class="categories-border-right">11/23</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">9'</td>
-                <td class="categories-border-right"></td>
-                <td>46'</td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">@ Ucf •</td>
+                <td class="categories-border-right">11/29</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-14</td>
+                <td style="text-align: center;">&nbsp;10</td>
+                <td class="categories-border-right">ADW</td>
+                <td>46</td>
+                <td class="categories-border-right"> Und</td>
             </tr> 
         <tr style="background-color: #C41230;color: white;">
                 <td class="first-column"></td> 
@@ -322,18 +322,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
-  
   <tr>
-                <td class="first-column">IOWA ST •</td>
-                <td class="categories-border-right">11/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Eleven</td>
-            </tr> <tr>
-                <td class="first-column">@ Ucf •</td>
-                <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-0 SU Game Twelve</td>
-            </tr> <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

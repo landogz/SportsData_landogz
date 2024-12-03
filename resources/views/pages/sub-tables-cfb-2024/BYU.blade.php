@@ -305,12 +305,12 @@
                                         <tr>
                                             <td class="first-column">HOUSTON •</td>
                                             <td class="categories-border-right">11/30</td>
-                                            <td class="categories-border-right" style="text-align: center !important;"></td>
-                                            <td></td>
-                                            <td style="text-align: center;">-13</td>
-                                            <td class="categories-border-right"></td>
+                                            <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                            <td>30-18</td>
+                                            <td style="text-align: center;">-12'</td>
+                                            <td class="categories-border-right">HFL</td>
                                             <td>41</td>
-                                            <td class="categories-border-right"></td>
+                                            <td class="categories-border-right">OVR</td>
                                         </tr>
                                         <tr style="background-color: #002D65;color: white;">
                                             <td class="first-column"></td> 
@@ -322,12 +322,7 @@
                                       
      
   
- <tr>
-                <td class="first-column">HOUSTON •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Twelve</td>
-            </tr> <tr>
+<tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

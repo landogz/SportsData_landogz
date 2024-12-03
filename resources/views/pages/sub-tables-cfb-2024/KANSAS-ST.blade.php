@@ -307,12 +307,12 @@
             <tr>
                 <td class="first-column">@ Iowa St •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-29</td>
                 <td style="text-align: center;">&nbsp;2</td>
-                <td class="categories-border-right"></td>
-                <td>51'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
+                <td>52</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
@@ -323,13 +323,7 @@
                 </tr>
       
       
-        <tr>
-                <td class="first-column">@ Iowa St •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="1" style="color: black !important;"></td>
-                <td colspan="2" style="color: black !important;">0-4 L4 | 1-4 L5A</td>
-                <td colspan="3" style="color: black !important;">6-0 SU Game Twelve</td>
-            </tr> <tr>
+       <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

@@ -304,12 +304,12 @@
             <tr>
                 <td class="first-column">@ North Carolina •</td>
                 <td class="categories-border-right">11/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;3</td>
-                <td class="categories-border-right"></td>
-                <td>55'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>35-30</td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right">ADW</td>
+                <td>54</td>
+                <td class="categories-border-right">OVR</td>
             </tr> 
         <tr style="background-color: #E1393E;color:white;">
                 <td class="first-column"> </td>
@@ -321,12 +321,7 @@
           
       
           
-      <tr>
-                <td class="first-column">@ North Carolina •</td>
-                <td class="categories-border-right">11/30</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Twelve</td>
-            </tr> <tr>
+     <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
