@@ -390,7 +390,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TB BUCS Q3 TENDENCIES</h6>
+                <h6>TB BUCS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
