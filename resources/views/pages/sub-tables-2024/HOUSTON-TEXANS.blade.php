@@ -314,11 +314,21 @@
         <tr>
             <td class="first-column">@ Jacksonville •</td>
             <td style="color: black !important;" class="categories-border-right">12/1</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>23-20</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">RFT</td>
+            <td>45</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">OPEN DATE</td>
+            <td class="categories-border-right">12/8</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-4</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>43'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-texas">
@@ -331,12 +341,7 @@
        
    
       
-        <tr>
-                <td class="first-column">@ Jacksonville •</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">12/8</td>

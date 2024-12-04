@@ -312,11 +312,21 @@
         <tr>
             <td class="first-column">@ Baltimore</td>
             <td style="color: black !important;" class="categories-border-right">12/1</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>24-19</td>
+            <td style="text-align: center;">&nbsp;3</td>
+            <td class="categories-border-right">ADW</td>
+            <td>50</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">CAROLINA</td>
+            <td style="color: black !important;" class="categories-border-right">12/8</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;3</td>
+            <td style="text-align: center;">&nbsp;</td>
             <td class="categories-border-right"></td>
-            <td>51</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
@@ -328,12 +338,7 @@
             </tr>
    
    
-        <tr>
-                <td class="first-column">@ Baltimore</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-2 Ou Game Thirteen</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">CAROLINA</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
@@ -385,8 +390,8 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">EAGLES Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 4-5 • FAVS: 7-4 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 2-8 • FAVS: 3-9 • DOGS: 1-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -395,26 +400,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>EAGLES Q3 TENDENCIES</h6>
+                <h6>EAGLES Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-4 Favs off DD $ATS Win</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>9-2 500+ aft Score 35 > pts</h6>
+                <h6>0-8 Home vs Foe w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Rvng:  w 14-7 | vs 8-13</h6>
-                <h6>( 1-2 )</h6>
+                <h6>2-11 off Ndiv SuATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>17-6 Ou HF's off Ndiv</h6>
+                <h6>2-11 +500 vs Foe off Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-12 off Ndiv vs Div ( 1-8 H )</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -449,7 +454,7 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-24</h6>
+                <h6>19-24</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -457,7 +462,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>7-9</h6>
+                <h6>8-9</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -480,7 +485,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-9</h6>
+                <h6>4-9</h6>
             </div>
         </div>
     </div>
