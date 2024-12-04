@@ -312,11 +312,21 @@
             <tr>
                 <td class="first-column">ARIZONA</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>23-22</td>
+                <td style="text-align: center;">-3'</td>
+                <td class="categories-border-right">HFL</td>
+                <td>45</td>
+                <td class="categories-border-right">Tie</td>
+            </tr>
+            <tr>
+                <td class="first-column"> ATLANTA</td>
+                <td style="color: black !important;" class="categories-border-right">12/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
@@ -328,12 +338,7 @@
             </tr>
     
      
-        <tr>
-                <td class="first-column">ARIZONA</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;">5-0 L5 / 3-0 L3H</td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game Twelve</td>
-            </tr>
+   
         <tr>
                 <td class="first-column"> ATLANTA</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
@@ -386,8 +391,8 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">VIKINGS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 6-2 • FAVS: 4-5 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">VIKINGS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 2-7 • FAVS: 3-5 • DOGS: 1-8</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -396,27 +401,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>VIKINGS Q3 TENDENCIES</h6>
+                <h6>VIKINGS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 vs Foe w Rvng off Win</h6>
+                <h6>1-8 off Non Div Foe</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 off Su Loss vs Ndiv</h6>
+                <h6>1-7 Dogs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Off Awy:  7-1 A | 12-2 Dogs</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-0 Ou vs Foe off SuATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex"> 
-                <h6>5-2 Ou vs 500- Ndiv Foes</h6>
-                <h6>( 0-1 )</h6>
+            <div class="tendecies-score-data-flex">
+                <h6>9-1 Ou off Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -431,11 +436,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>15-23</h6>
+                <h6>15-24</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-18</h6>
+                <h6>8-19</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -443,7 +448,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>9-18</h6>
+                <h6>9-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -469,7 +474,7 @@
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>11-14</h6>
+                <h6>11-15</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -532,7 +537,7 @@
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-12</h6>
+                    <h6>10-13</h6>
                 </div>
             </div>
         </div>

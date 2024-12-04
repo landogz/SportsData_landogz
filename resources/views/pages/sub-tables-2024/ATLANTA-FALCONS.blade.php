@@ -310,11 +310,21 @@
             <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td style="color: black !important;" class="categories-border-right">12/1</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-17</td>
+                <td style="text-align: center;">-1</td>
+                <td class="categories-border-right">HFL</td>
+                <td>47</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Minnesota</td>
+                <td style="color: black !important;" class="categories-border-right">12/8</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;1</td>
+                <td style="text-align: center;">&nbsp;</td>
                 <td class="categories-border-right"></td>
-                <td>48</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: black;color:white;">
@@ -326,12 +336,7 @@
             </tr>
         
        
-            <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">1-8 ATS Game Twelve</td>
-            </tr>
+        
             <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
@@ -387,8 +392,8 @@
 <!--### red-black TABLE SOLID COLOR-->
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">FALCONS Q3 • ATS RESULTS GAMES 9=12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 2-7 • FAVS: 5-4 • DOGS: 2-8 </h6>
+        <h6 class="fourteen-px">FALCONS Q4 • ATS RESULTS GAMES 13=17 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-7 • FAVS: 2-4 • DOGS: 4-8 </h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -397,26 +402,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>FALCONS Q3 TENDENCIES</h6>
+                <h6>FALCONS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 vs Foe off 1 Score Loss</h6>
-                <h6>( 1-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-5 aft Score 35 > pts</h6>
+                <h6>8-2 A vs Non Div w/ Rvg</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 w rvng off $ATS Win</h6>
+                <h6>8-2 off Su Fav Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-16 vs Foe off 1 Score Win</h6>
+                <h6>1-9 off Win 2nd BB Non Div</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>2-12 oU vs Foe off Dog Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -432,11 +437,11 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-25</h6>
+                <h6>13-26</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>7-17</h6>
+                <h6>7-18</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -470,7 +475,7 @@
         <div class="">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>9-15</h6>
+                <h6>9-16</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

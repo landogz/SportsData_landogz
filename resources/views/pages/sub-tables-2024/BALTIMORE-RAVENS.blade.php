@@ -314,11 +314,21 @@
                 <tr>
                     <td class="first-column">PHILADELPHIA</td>
                     <td style="color: black !important;" class="categories-border-right">12/1</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>19-24</td>
+                    <td style="text-align: center;">-3</td>
+                    <td class="categories-border-right">HFL</td>
+                    <td>50</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">OPEN DATE</td>
+                    <td class="categories-border-right">12/8</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-3</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>51</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr class="site-foe-baltimore">
@@ -329,12 +339,7 @@
             </tr>
    
      
-        <tr>
-                <td class="first-column">PHILADELPHIA</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">6-1 ATS Game Thirteen</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">OPEN DATE</td>
                 <td class="categories-border-right">12/8</td>
@@ -385,7 +390,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 6-2 • FAVS: 7-3 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 6-2 • FAVS: 7-4 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">
@@ -398,8 +403,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 vs Ndiv Foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-2 vs Ndiv Foes</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -413,8 +418,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>Ou Foe off W 14-5 | 5-14 L</h6>
-                <h6>( 0-0 )</h6>
+                <h6>Ou Foe off W 14-6 | 5-14 L</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -429,11 +434,11 @@
         <div class="tendecies-light-brown-light-purple-wrapper-table-between-border">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>19-19</h6>
+                <h6>19-20</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>15-18</h6>
+                <h6>15-19</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -467,7 +472,7 @@
         <div class="">
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>13-11</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-light-brown-light-purple-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

@@ -306,6 +306,16 @@
         <tr>
             <td class="first-column">@ Buffalo</td>
             <td style="color: black !important;" class="categories-border-right">12/1</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-35</td>
+            <td style="text-align: center;">&nbsp;7</td>
+            <td class="categories-border-right">RDL</td>
+            <td>45'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">CHICAGO</td>
+            <td style="color: black !important;" class="categories-border-right">12/8</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
             <td style="text-align: center;">&nbsp;</td>
@@ -313,7 +323,6 @@
             <td></td>
             <td class="categories-border-right"></td>
         </tr>
-       
         <tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -324,12 +333,7 @@
             </tr>
       
       
-        <tr>
-                <td class="first-column">@ Buffalo</td>
-                <td style="color: black !important;" class="categories-border-right">12/1</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 Ou Game Twelve</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">CHICAGO</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
@@ -374,8 +378,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">49ERS Q3 • ATS RESULTS GAMES 9-12 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 6-5 • FAVS: 8-6 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">49ERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 6-4 • FAVS: 9-7 • DOGS: 3-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -384,27 +388,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>49ERS Q3 TENDENCIES</h6>
+                <h6>49ERS Q4 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-0 vs Foes off BB Su$ Wins</h6>
+                <h6>14-7 off Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-2 off Su Fav Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>10-6 Home Games</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>off Ndiv 10-5 500+ | 2-9 500-</h6>
-                <h6>( 0-2 )</h6>
+                <h6>9-3 vs +500 Foes off Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 oU 2nd BB Ndiv</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-2 Ou 2nd BB Division</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
@@ -438,7 +442,7 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>23-19</h6>
+                <h6>23-20</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -446,7 +450,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -469,7 +473,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>9-5</h6>
+                <h6>9-6</h6>
             </div>
         </div>
     </div>
