@@ -565,20 +565,21 @@ class OddsController extends Controller
 
         // Check the selected week
         if ($week == 'last') {
-             // Last week: From two weeks ago Tuesday at 3:00 AM EST to last week's Tuesday at 3:00 AM EST
-            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek()->startOfDay()->addHours(3); // Two Tuesdays ago at 3:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek(); // Last Tuesday at 3:00 AM
+            // Last week: From two weeks ago Tuesday at midnight to last week's Tuesday at midnight
+            $startOfWeek = $currentDate->copy()->previous(Carbon::TUESDAY)->subWeek()->startOfDay(); // Two Tuesdays ago at midnight
+            $endOfWeek = $startOfWeek->copy()->addWeek(); // Last Tuesday at midnight
         } 
         else if ($week == 'current') {            
+            // Current week: From the last Tuesday at midnight to the next Tuesday at midnight
             $startOfWeek = $currentDate->is(Carbon::TUESDAY) 
-        ? $currentDate->copy()->startOfDay()->addHours(9) // Today (Tuesday) at 9:00 AM
-        : $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay()->addHours(9); // Last Tuesday at 9:00 AM
-    $endOfWeek = $startOfWeek->copy()->addWeek()->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
+                ? $currentDate->copy()->startOfDay() // Today (Tuesday) at midnight
+                : $currentDate->copy()->previous(Carbon::TUESDAY)->startOfDay(); // Last Tuesday at midnight
+            $endOfWeek = $startOfWeek->copy()->addWeek(); // Next Tuesday at midnight
         } 
         else if ($week == 'next') {
-            // Next week: From next Tuesday at 3:00 AM EST to the Tuesday after that at 3:00 AM EST
-            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay()->addHours(3); // Next Tuesday at 3:00 AM
-            $endOfWeek = $startOfWeek->copy()->addWeek(); // Following Tuesday at 3:00 AM
+            // Next week: From next Tuesday at midnight to the Tuesday after that at midnight
+            $startOfWeek = $currentDate->copy()->next(Carbon::TUESDAY)->startOfDay(); // Next Tuesday at midnight
+            $endOfWeek = $startOfWeek->copy()->addWeek(); // Following Tuesday at midnight
         }
         else if ($week == 'yesterday') {
             // Yesterday: One day before today
