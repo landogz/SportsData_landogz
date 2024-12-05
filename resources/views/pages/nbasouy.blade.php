@@ -25,6 +25,33 @@
 a:hover{
    color:#f28500;
 }
+.nba-container02 {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 0;
+}
+@media (max-width: 767px) {
+   .team-name-custom-font-size{
+      font-size: 9px;
+   }
+   .image-left {
+        margin-right: 0px;
+        margin-top: 5px;
+    }
+   .image-right {
+        margin-top: 5px;
+    }
+    .desktop{
+      display: none;
+   }
+    .mobile{
+      display: none;
+   }
+   .nba-container04 {
+        width: 56% !important;
+    }
+}
 </style>
 @php
     $goodCount = 0; // Initialize counter variable

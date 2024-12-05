@@ -30,6 +30,13 @@ a:hover{
        overflow: hidden;
 }
 
+.nba-container02 {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 0;
+}
+
 @media (max-width: 767px) {
    .team-name-custom-font-size{
       font-size: 9px;
@@ -47,6 +54,9 @@ a:hover{
     .mobile{
       display: none;
    }
+   .nba-container04 {
+        width: 56% !important;
+    }
 }
 </style>
 
