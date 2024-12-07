@@ -310,6 +310,16 @@
                 <td class="categories-border-right">HFL</td>
                 <td>49</td>
                 <td class="categories-border-right"> OVR</td>
+            </tr>
+             <tr>
+                <td class="first-column">Texas</td>
+                <td class="categories-border-right">12/07</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2'</td>
+                <td class="categories-border-right"></td>
+                <td>49'</td>
+                <td class="categories-border-right"> </td>
             </tr> 
         <tr style="background-color: #CD1735;color: white;">
                 <td class="first-column"></td>
@@ -319,13 +329,14 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
             
-        
-   <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+            <tr>
+                <td class="first-column">SEC Champ</td>
+                <td class="categories-border-right">12/07</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
+            </tr> 
+        
+   <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>

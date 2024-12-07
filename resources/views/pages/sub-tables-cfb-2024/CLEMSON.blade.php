@@ -314,6 +314,18 @@
                 <td>49'</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">SMU</td>
+            <td class="categories-border-right">12/07</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">&nbsp;2'</td>
+            <td class="categories-border-right"></td>
+            <td>55'</td>
+            <td class="categories-border-right"> </td>
+        </tr> 
+          
             <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -322,6 +334,12 @@
                 </tr>
        
       
+                <tr>
+                    <td class="first-column">ACC Champ</td>
+                    <td class="categories-border-right">12/07</td>
+                    <td colspan="3" style="color: black !important;"></td>
+                    <td colspan="3" style="color: black !important;">&nbsp</td>
+                </tr> 
           
          
    <tr>
@@ -334,12 +352,7 @@
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> 
 
         </tbody>
     </table>
