@@ -317,12 +317,12 @@
         <tr>
             <td class="first-column">Penn St</td>
             <td class="categories-border-right">12/07</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>45-37</td>
             <td style="text-align: center;">-3'</td>
-            <td class="categories-border-right"></td>
-            <td>49'</td>
-            <td class="categories-border-right"> </td>
+            <td class="categories-border-right">NFW</td>
+            <td>51</td>
+            <td class="categories-border-right">OVR</td>
         </tr> 
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
@@ -332,12 +332,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>          
             
-        <tr>
-            <td class="first-column">B10  Champ</td>
-            <td class="categories-border-right">12/07</td>
-            <td colspan="3" style="color: black !important;"></td>
-            <td colspan="3" style="color: black !important;">&nbsp</td>
-        </tr> 
+    
           
           
           
@@ -384,11 +379,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">12-11</h6>
+                <h6 style="margin-top:0px;">13-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6 style="margin-top:0px;">9-6</h6>
+                <h6 style="margin-top:0px;">10-6</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -403,7 +398,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">22-14</h6>
+                <h6 style="margin-top:0px;">23-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -411,7 +406,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">17-9</h6>
+                <h6 style="margin-top:0px;">18-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -425,7 +420,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 10-12  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 1-3 • FAVS: 4-4 • DOGS: 0-2</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-6 • FAVS: 1-4 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -438,17 +433,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-2 aft New Foe ( No Rvng )</h6>
+                <h6>3-8 L11 Games</h6>
                 <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 w Revenge ( 6-1 H )</h6>
+                <h6>1-5 oU DD Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-5 Undefeated vs 500+</h6>
+                <h6>4-10 oU Favs vs Non Conf</h6>
                 <h6>( 0-2 )</h6>
             </div>
 
@@ -488,11 +483,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-5</h6>
+                <h6>12-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>9-3</h6>
+                <h6>10-3</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -515,7 +510,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>9-5</h6>
+                <h6>10-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

@@ -318,12 +318,12 @@
         <tr>
             <td class="first-column">SMU</td>
             <td class="categories-border-right">12/07</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>34-31</td>
             <td style="text-align: center;">&nbsp;2'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">NDW</td>
             <td>55'</td>
-            <td class="categories-border-right"> </td>
+            <td class="categories-border-right">OVR</td>
         </tr> 
           
             <tr style="background-color: #34297B;color:white !important;">
@@ -332,16 +332,14 @@
                     <td colspan="3" style="color: white !important;">ATS SERIES</td>
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
-       
+             
+   <tr>
+    <td class="first-column"></td>
+    <td class="categories-border-right"></td>
+    <td colspan="3" style="color: black !important;"></td>
+    <td colspan="3" style="color: black !important;">&nbsp</td>
+</tr>
       
-                <tr>
-                    <td class="first-column">ACC Champ</td>
-                    <td class="categories-border-right">12/07</td>
-                    <td colspan="3" style="color: black !important;"></td>
-                    <td colspan="3" style="color: black !important;">&nbsp</td>
-                </tr> 
-          
-         
    <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
@@ -426,7 +424,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
         <h6 class="fourteen-px">TIGERS Q4 • ATS RESULTS GAMES 10-12 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-1 • FAVS: 7-3 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-2 • AWAY: 11-5 • FAVS: 7-3 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
