@@ -1362,7 +1362,7 @@ padding: 0px;
             <h6 class="text-start ms-2"> VOLUME 3 • SPORTSDATA NFL TOUCHDOWN</h6>
           </div>
           <div class="col-md-6">
-            <h6 class="text-end me-2">NOVEMBER 2024</h6>
+            <h6 class="text-end me-2">DECEMVER 2024</h6>
           </div>
         </div>
       </div>
