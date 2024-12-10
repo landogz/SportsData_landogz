@@ -216,116 +216,50 @@
         } */
 
         
-        .dark-light-green-table{
+        .gold-black-table{
             grid-area: 3;
         }
         
-        .purple-yellow-table{
+        .dark-light-green-table{
             grid-area: 5;
         }
-        .dark-red-light-brown-table {
+        .light-red-light-blue-table-boise {
             grid-area: 7;
         }
-        .gold-black-table {
+        .dark-red-light-brown-table-arizona-st {
             grid-area: 9;
         }
 
 
 
-        .blue-table {
+        .dark-red-light-brown-table {
             grid-area: 12;
         }
-        .sky-blue-table {
+        .red-brown-table {
             grid-area: 14;
         }
         .red-black-table{
             grid-area: 16;
         }
-        .red-yellow-table{
+        .purple-yellow-table{
             grid-area: 18;
         }
 
 
-        .red-brown-table{
+        .light-red-light-blue-table-tennesse{
             grid-area: 21;
         }
-        .red-table{
+        .light-red-light-blue-table-indiana{
             grid-area: 23;
         }
-        .orange-violet-table-misso{
+        .dark-red-light-brown-table-smu{
             grid-area: 25;
         }
-        .orange-violet-table-lsu{
+        .light-red-light-blue-table-clemson{
             grid-area: 27;
         }
 
 
-        .dark-red-light-brown-table-arizona-w{
-            grid-area: 30;
-        }
-        .light-red-light-blue-table-clemson{
-            grid-area: 32;
-        }
-        .dark-red-light-brown-table-kansas-j{
-            grid-area: 34;
-        }
-        .light-red-light-blue-table-wildcats{
-            grid-area: 36;
-        }
-        
-        .orange-violet-table{
-            grid-area: 38;
-        }
-        .dark-red-light-brown-table-nc-st{
-            grid-area: 40;
-        }
-
-
-        .sky-blue-black-table{
-            grid-area: 43;
-        }
-        .light-red-light-blue-table-oklahoma-st{
-            grid-area: 45;
-        }
-        .light-red-light-blue-table-tennesse{
-            grid-area: 47;
-        }
-        .dark-red-light-brown-table-texas-a-m{
-            grid-area: 49;
-        }
-        
-        .dark-red-light-brown-table-usc-t{
-            grid-area: 51;
-        }
-        .light-red-light-blue-table{
-            grid-area: 53;
-        }
-        
-
-
-        .dark-red-light-brown-table-iowa{
-            grid-area: 55;
-        }
-
-        .light-red-light-blue-table-boise{
-            grid-area: 56;
-        }
-
-        .light-red-light-blue-table-byu{
-            grid-area: 58;
-        }
-        .light-red-light-blue-table-ill{
-            grid-area: 60;
-        }
-        .light-red-light-blue-table-indiana{
-            grid-area: 62;
-        }
-        .light-red-light-blue-table-iowa-st{
-            grid-area: 64;
-        }
-        .light-red-light-blue-table-pitt{
-            grid-area: 66;
-        }
 
         .first-col{
    width: 40% !important;
