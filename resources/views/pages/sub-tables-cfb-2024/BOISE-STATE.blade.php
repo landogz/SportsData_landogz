@@ -159,20 +159,20 @@
 <div class="light-red-light-blue-table-boise">
     <div class="border-light-red-light-blue-outline-header-boise">
         <div>
-            <h6>RUSH: 279</h6>
-            <h6>OYPR: 7.4</h6>
-            <h6>PASS: 226</h6>
+            <h6>RUSH: 242</h6>
+            <h6>OYPR: 6.1</h6>
+            <h6>PASS: 216</h6>
         </div>
 
         <div class="title_align">
             <h6 class="team_name">BOISE STATE BRONCOS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  MWST  •  Rank #25</small>
+            <small class="team_rank">2024 Wins 8.5  •  MWST  •  Rank #52</small>
         </div>
 
         <div>
-            <h6>RUSH: 98</h6>
-            <h6>DYPR: 2.9</h6>
-            <h6>PASS: 305</h6>
+            <h6>RUSH: 112</h6>
+            <h6>DYPR: 3.6</h6>
+            <h6>PASS: 257</h6>
         </div>
     </div>
 
