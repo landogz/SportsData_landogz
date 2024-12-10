@@ -159,9 +159,9 @@
 <div class="light-red-light-blue-table-clemson">
     <div class="border-light-red-light-blue-outline-header-clemson">
         <div>
-            <h6>RUSH: 166</h6>
-            <h6>OYPR: 4.1</h6>
-            <h6>PASS: 214</h6>
+            <h6>RUSH: 171</h6>
+            <h6>OYPR: 4.9</h6>
+            <h6>PASS: 275</h6>
         </div>
 
         <div class="title_align">
@@ -170,9 +170,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 123</h6>
-            <h6>DYPR: 4.0</h6>
-            <h6>PASS: 182</h6>
+            <h6>RUSH: 139</h6>
+            <h6>DYPR: 4.5</h6>
+            <h6>PASS: 224</h6>
         </div>
     </div>
 
