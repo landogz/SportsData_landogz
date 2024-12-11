@@ -324,9 +324,9 @@
                                                     <td class="categories-border-right">12/20</td>
                                                     <td class="categories-border-right" style="text-align: center !important;"></td>
                                                     <td></td>
-                                                    <td style="text-align: center;"></td>
+                                                    <td style="text-align: center;">&nbsp;7'</td>
                                                     <td class="categories-border-right"></td>
-                                                    <td></td>
+                                                    <td>51</td>
                                                     <td class="categories-border-right"></td>
                                                 </tr>
                                                 <tr style="background-color: #A71C20;color: white;">
@@ -346,11 +346,6 @@
                                                              
                 <td class="first-column">@ NOTRE DAME</td>
                 <td class="categories-border-right">12/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
@@ -446,17 +441,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 vs Foes off Home</h6>
+                <h6>4-1 Dogs > 3 Pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 Home Games ( 0-7 L6 )</h6>
+                <h6>3-1 off DD Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>18-5 Ou vs Foes off $ATS W</h6>
+                   <h6>1-4 vs Foe off Away Gm</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
