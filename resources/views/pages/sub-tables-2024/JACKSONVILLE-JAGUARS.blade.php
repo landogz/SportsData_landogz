@@ -319,13 +319,24 @@
                 <tr>
                     <td class="first-column">@ Tennessee •</td>
                     <td style="color: black !important;" class="categories-border-right">12/8</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;3'</td>
-                    <td class="categories-border-right"></td>
-                    <td>39'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>10-6</td>
+                    <td style="text-align: center;">&nbsp;3</td>
+                    <td class="categories-border-right">ADW</td>
+                    <td>40</td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
+                
+        <tr>
+            <td class="first-column">NY JETS</td>
+            <td style="color: black !important;" class="categories-border-right">12/15</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -336,12 +347,7 @@
       
     
      
-        <tr>
-                <td class="first-column">@ Tennessee •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">2-5 L7 / 2-7 L9A</td>
-                <td colspan="3" style="color: black !important;">1-5 ATS Game Thirteen</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">NY JETS</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -381,7 +387,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 4-7 • FAVS: 2-4 • DOGS: 5-8</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-7 • FAVS: 2-4 • DOGS: 6-8</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -405,8 +411,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 RD's vs -500 Foe</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-9 RD's vs -500 Foe</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -445,7 +451,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-22</h6>
+                <h6>18-22</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -453,11 +459,11 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>12-19</h6>
+                <h6>13-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-14</h6>
+                <h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -472,7 +478,7 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-14</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -508,11 +514,11 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-3</h6>
+                    <h6>5-3</h6>
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>6-3</h6>
+                    <h6>7-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -527,7 +533,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-14</h6>
+                    <h6>10-14</h6>
                 </div>
             </div>
         </div>

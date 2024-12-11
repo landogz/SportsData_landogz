@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA STATE SUN DEVILS</h6>
-            <small class="team_rank">2024 Wins 4.5  •  SEC  •  Rank #75</small>
+            <small class="team_rank">2024 Wins 4.5  •  BIG12  •  Rank #75</small>
         </div>
 
         <div>
@@ -255,7 +255,7 @@
             <tr>
                 <td class="first-column">@ Cincinnati</td>
                 <td class="categories-border-right">10/19</td>
-                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>14-24</td>
                 <td style="text-align: center;">5'</td>
                 <td class="categories-border-right">ADL</td>
@@ -331,7 +331,7 @@
          
     
  <tr>
-                <td class="first-column"></td>
+                <td class="first-column">B12 vs Iowa St •</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -416,7 +416,7 @@
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
         <h6 class="fourteen-px">SUN DEVILS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 1-1 • AWAY: 5-7 • FAVS: 3-3 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 1-1 • AWAY: 5-7 • FAVS: 3-3 • DOGS: 3-5</h6> 
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
@@ -435,12 +435,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 Ou Line 62 > pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 oU off DD Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -452,7 +452,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
         <div class="outline-tendencies w-100">
-            <h6>SUN DEVILS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>SUN DEVILS ATS RESULTS VS BIG12  FOES SINCE 2021</h6>
         </div>
     </div>
 

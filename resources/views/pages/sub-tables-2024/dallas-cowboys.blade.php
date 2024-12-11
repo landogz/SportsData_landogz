@@ -180,11 +180,21 @@
             <tr>
                 <td class="first-column">CINCINNATI M</td>
                 <td style="color: black !important;" class="categories-border-right">12/9</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>20-27</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">HDL</td>
+                <td>49</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Carolina</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr class="site-foe">
@@ -196,12 +206,7 @@
        
       
      
-        <tr>
-                <td class="first-column">CINCINNATI M</td>
-                <td style="color: black !important;" class="categories-border-right">12/9</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -247,7 +252,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-3 • AWAY: 6-5 • FAVS: 9-6 • DOGS: 2-2 </h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-5 • FAVS: 9-6 • DOGS: 2-3 </h6>
         
     </div>
 
@@ -271,8 +276,8 @@
             </div>                   
 
             <div class="tendecies-score-data-flex">
-                <h6>2-10 vs Foe off H & BB Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-11 vs Foe off H & BB Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -292,11 +297,11 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-19</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>17-15</h6>
+                <h6>17-16</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -334,7 +339,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-6</h6>
+                <h6>8-7</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
@@ -393,7 +398,7 @@
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-10</h6>
+                    <h6>16-11</h6>
                 </div>
             </div>
         </div>

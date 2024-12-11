@@ -90,11 +90,11 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Div</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 3-1</h6>
+                    <h6>HF 3-2</h6>
                     <h6>RF 3-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-3</h6>
+                    <h6>HD 1-4</h6>
                     <h6>RD 1-3</h6>
                 </div>
             </div>
@@ -106,15 +106,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>25-24</h6>
+                    <h6>26-25</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>22-23</h6>
+                    <h6>23-25</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>26-23</h6>
+                    <h6>26-26</h6>
                 </div>
                 
             </div>
@@ -123,7 +123,7 @@
 
             <div class="text-center">
                 <h6>
-                    Rank 3
+                    Rank 4
                 </h6>
             </div>
         </div>
@@ -134,11 +134,11 @@
             <div class="d-flex-col-one">
                 <h6>Vs NFC SOUTH</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 6-7</h6>
+                    <h6>HF 6-8</h6>
                     <h6>RF 0-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-1</h6>
+                    <h6>HD 1-1</h6>
                     <h6>RD 1-2</h6>
                 </div>
             </div>
@@ -152,7 +152,7 @@
                     <h6>RF 0-0</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 0-1</h6>
+                    <h6>HD 0-2</h6>
                     <h6>RD 5-1</h6>
                 </div>
             </div>

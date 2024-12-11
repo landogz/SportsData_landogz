@@ -319,11 +319,21 @@
             <tr>
                 <td class="first-column">LAS VEGAS</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-13</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">HFW</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ LA Chargers</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -336,12 +346,7 @@
 
     
      
-        <tr>
-                <td class="first-column">LAS VEGAS</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Thirteen</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">@ LA Chargers</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -381,7 +386,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 5-5 • FAVS: 8-5 • DOGS: 3-3</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 5-5 • FAVS: 9-5 • DOGS: 3-3</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -425,11 +430,11 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-21</h6>
+                <h6>22-21</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-16</h6>
+                <h6>15-16</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -437,7 +442,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-15</h6>
+                <h6>16-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -463,7 +468,7 @@
         <div class="">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>15-12</h6>
+                <h6>16-12</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -526,7 +531,7 @@
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>15-13</h6>
+                    <h6>16-13</h6>
                 </div>
             </div>
         </div>

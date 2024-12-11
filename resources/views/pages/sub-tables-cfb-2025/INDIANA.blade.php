@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">INDIANA HOOSIERS</h6>
-            <small class="team_rank">2024 Wins 5.5  •  BIG 10  •  Rank </small>
+            <small class="team_rank">2024 Wins 5.5  •  BIG10  •  Rank #89 </small>
         </div>
 
         <div>
@@ -319,6 +319,16 @@
                                                     <td>56'</td>
                                                     <td class="categories-border-right">OVR</td>
                                                 </tr>
+                                                <tr>
+                                                    <td class="first-column">@ NOTRE DAME</td>
+                                                    <td class="categories-border-right">12/20</td>
+                                                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                                                    <td></td>
+                                                    <td style="text-align: center;"></td>
+                                                    <td class="categories-border-right"></td>
+                                                    <td></td>
+                                                    <td class="categories-border-right"></td>
+                                                </tr>
                                                 <tr style="background-color: #A71C20;color: white;">
                                                     <td class="first-column"></td> 
                                                     <td style="color: white !important;">DATE</td>
@@ -332,10 +342,10 @@
                                                
                   
                                                        
-                  
+                  <tr>
                                                              
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">@ NOTRE DAME</td>
+                <td class="categories-border-right">12/20</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
@@ -423,7 +433,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
         <h6 class="fourteen-px">HOOSIERS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-5 • AWAY: 3-3 • FAVS: 0-3 • DOGS: 3-5</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 2-0 • FAVS: 0-0 • DOGS: 2-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
@@ -437,12 +447,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-11 vs Foes off Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>4-11 Home Games ( 0-7 L6 )</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -452,7 +462,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>13-4 Ou A vs Foe off Away</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

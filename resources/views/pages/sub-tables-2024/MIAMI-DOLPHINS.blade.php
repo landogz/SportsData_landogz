@@ -320,11 +320,21 @@
             <tr>
                 <td class="first-column">NY JETS •</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>32-26</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">HFT</td>
+                <td>45</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Houston</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>45</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #005778;color: #fff;">
@@ -337,12 +347,7 @@
       
    
     
-        <tr>
-                <td class="first-column">NY JETS •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">3-0 L3 / 5-1 L6H</td>
-                <td colspan="3" style="color: black !important;">6-2 ATS Game Thirteen</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Houston</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -400,7 +405,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 +500 HF's</h6>
+                <h6>1-7 Away vs Non Div Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

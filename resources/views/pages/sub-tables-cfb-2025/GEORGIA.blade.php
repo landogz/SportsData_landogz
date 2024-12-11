@@ -313,7 +313,7 @@
             </tr>
              <tr>
                 <td class="first-column">Texas</td>
-                <td class="categories-border-right">12/07</td>
+                <td class="categories-border-right">12/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">W OT</td>
                 <td>19-16</td>
                 <td style="text-align: center;">&nbsp;2'</td>
@@ -332,7 +332,8 @@
        
         
    <tr>
-                <td class="first-column"></td>
+                <td class="first-column">SEC vs Texas •
+                </td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -416,7 +417,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">BULLDOGS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 3-1 • AWAY: 11-5 • FAVS: 8-4 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 11-5 • FAVS: 8-4 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -430,22 +431,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>15-6 vs Non Conf</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>14-6 w Rest</h6>
-                <h6>(  1-0  )</h6>
+                <h6>(  0-0  )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>TBD</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>14-6 off Fav $Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

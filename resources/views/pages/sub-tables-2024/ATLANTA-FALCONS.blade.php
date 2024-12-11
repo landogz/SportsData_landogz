@@ -320,11 +320,21 @@
             <tr>
                 <td class="first-column">@ Minnesota</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-42</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">RDL</td>
+                <td>46'</td>
+                <td class="categories-border-right">OVR</td>
+            </tr>
+            <tr>
+                <td class="first-column">@ Las Vegas M</td>
+                <td style="color: black !important;" class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;5'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: black;color:white;">
@@ -337,12 +347,7 @@
         
        
         
-            <tr>
-                <td class="first-column">@ Minnesota</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">1-5 L6</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+           
             <tr>
                 <td class="first-column">@ Las Vegas M</td>
                 <td style="color: black !important;" class="categories-border-right">12/16</td>
@@ -393,7 +398,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q4 • ATS RESULTS GAMES 13=17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-7 • FAVS: 2-4 • DOGS: 4-8 </h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 3-8 • FAVS: 2-4 • DOGS: 4-9 </h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -411,8 +416,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 off Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-3 off Su Fav Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -456,7 +461,7 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-19</h6>
+                <h6>18-20</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -464,11 +469,11 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>13-14</h6>
+                <h6>13-15</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -483,7 +488,7 @@
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>10-16</h6>
+                <h6>10-17</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

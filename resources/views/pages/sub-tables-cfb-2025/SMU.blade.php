@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SMU MUSTANGS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #41</small>
+            <small class="team_rank">2024 Wins 7.5  •  ACC •  Rank #41</small>
         </div>
 
         <div>
@@ -314,7 +314,7 @@
             </tr>
             <tr>
                 <td class="first-column">vs Clemson</td>
-                <td class="categories-border-right">12/07</td>
+                <td class="categories-border-right">12/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>31-34</td>
                 <td style="text-align: center;">-2'</td>
@@ -327,9 +327,9 @@
                 <td class="categories-border-right">12/21</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;8'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>53'</td>
                 <td class="categories-border-right"></td>
             </tr>
         <tr style="background-color: #005FAF;color:white;">
@@ -339,13 +339,23 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
  <tr>
+                <td class="first-column">ACC vs Clemson •</td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
+            <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr>
-          
-        
+            <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
 
         </tbody>
     </table>
@@ -419,7 +429,7 @@
 <div class="dark-red-light-brown-solid-table-smu">
     <div class="border-dark-red-light-brown-solid-header-smu">
         <h6 class="fourteen-px">MUSTANGS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-1 • AWAY: 1-4 • FAVS: 0-5 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 0-1 • AWAY: 1-4 • FAVS: 0-5 • DOGS: 1-0</h6> 
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu">
@@ -438,12 +448,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-5 L6 Games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-10 oU All Games</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -455,7 +465,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu">
         <div class="outline-tendencies w-100">
-            <h6>MUSTANGS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>MUSTANGS ATS RESULTS  VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 

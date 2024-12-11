@@ -314,6 +314,16 @@
                 <td>46'</td>
                 <td class="categories-border-right">OVR</td>
             </tr> 
+            <tr>
+                <td class="first-column">@ OHIO ST</td>
+                <td class="categories-border-right">12/21</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
         <tr style="background-color: #EA892C;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -325,8 +335,8 @@
              
         
    <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">@ OHIO ST</td>
+                <td class="categories-border-right">12/21</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
@@ -413,7 +423,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
         <h6 class="fourteen-px">VOLUNTEERS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-3 • FAVS: 4-3 • DOGS: 0-3</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 1-3 • FAVS: 4-3 • DOGS: 0-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
@@ -432,7 +442,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>2-10 off SEC w Revenge</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -442,7 +452,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>6-13 vs Foes off Su Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

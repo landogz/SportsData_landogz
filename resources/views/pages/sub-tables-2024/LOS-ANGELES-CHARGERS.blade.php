@@ -399,12 +399,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-5 vs -500 Division Foes</h6>
+                <h6>6-1 Home bef Div Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 off Dog Win vs +500 Foe</h6>
+                <h6>1-6 Favs aft Chiefs</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
