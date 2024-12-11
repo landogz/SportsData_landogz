@@ -322,11 +322,21 @@
         <tr>
             <td class="first-column">CAROLINA</td>
             <td style="color: black !important;" class="categories-border-right">12/8</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>22-16</td>
+            <td style="text-align: center;">-14</td>
+            <td class="categories-border-right">HFL</td>
+            <td>44'</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        <tr>
+            <td class="first-column">PITTSBURGH</td>
+            <td style="color: black !important;" class="categories-border-right">12/15</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-13</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>46</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
@@ -339,12 +349,6 @@
    
    
       
-        <tr>
-                <td class="first-column">CAROLINA</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">PITTSBURGH</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -391,7 +395,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 2-8 • FAVS: 3-9 • DOGS: 1-4</h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 2-8 • FAVS: 3-10 • DOGS: 1-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -404,8 +408,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-8 Home vs Foe w/ Rvg</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-9 Home vs Foe w/ Rvg</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -414,13 +418,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 +500 vs Foe off Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-12 +500 vs Foe off Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 off Ndiv vs Div ( 1-8 H )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-13 off Ndiv vs Div ( 1-9 H )</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -435,11 +439,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-18</h6>
+                <h6>18-19</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -447,7 +451,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -473,7 +477,7 @@
         <div class="">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>

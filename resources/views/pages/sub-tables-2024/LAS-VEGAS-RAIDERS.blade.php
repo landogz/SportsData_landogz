@@ -323,11 +323,21 @@
             <tr>
                 <td class="first-column">@ Tampa Bay</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>13-28</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">RDL</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">ATLANTA M</td>
+                <td style="color: black !important;" class="categories-border-right">12/16</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -339,12 +349,7 @@
             </tr>
         
       
-        <tr>
-                <td class="first-column">@ Tampa Bay</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-1 ATS Game Sixteen</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">ATLANTA M</td>
                 <td style="color: black !important;" class="categories-border-right">12/16</td>
@@ -384,7 +389,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 3-5 • FAVS: 3-5 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 3-6 • FAVS: 3-5 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -402,13 +407,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-18 -500 off ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-19 -500 off ATS Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-11 A vs Foe off BB Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-12 A vs Foe off BB Wins</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -447,7 +452,7 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>18-23</h6>
+                <h6>18-24</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -455,7 +460,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-13</h6>
+                <h6>16-14</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -478,7 +483,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-6</h6>
+                <h6>3-7</h6>
             </div>
         </div>
     </div>
@@ -529,7 +534,7 @@
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-10</h6>
+                    <h6>13-11</h6>
                 </div>
             </div>
         </div>

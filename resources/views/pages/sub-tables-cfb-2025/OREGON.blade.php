@@ -316,7 +316,7 @@
         
         <tr>
             <td class="first-column">Penn St</td>
-            <td class="categories-border-right">12/07</td>
+            <td class="categories-border-right">12/7</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>45-37</td>
             <td style="text-align: center;">-3'</td>
@@ -324,6 +324,7 @@
             <td>51</td>
             <td class="categories-border-right">OVR</td>
         </tr> 
+        
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
                 <td style="color: #104735 !important;">DATE</td>
@@ -337,7 +338,7 @@
           
           
  <tr>
-                <td class="first-column"></td>
+                <td class="first-column">B10 vs Penn St  •</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -420,7 +421,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">DUCKS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-6 • FAVS: 1-4 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 3-6 • FAVS: 1-4 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -434,7 +435,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>3-8 L11 Games</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -444,19 +445,19 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-10 oU Favs vs Non Conf</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>1-8 oU off DD Fav Role</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 

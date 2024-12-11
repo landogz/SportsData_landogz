@@ -319,51 +319,55 @@
                 <tr>
                     <td class="first-column">@ Miami •</td>
                     <td style="color: black !important;" class="categories-border-right">12/8</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                    <td>26-32</td>
+                    <td style="text-align: center;">&nbsp;6</td>
+                    <td class="categories-border-right">RDT</td>
+                    <td>45</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Jacksonville</td>
+                    <td style="color: black !important;" class="categories-border-right">12/15</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;5'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>45</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
-                <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
+                <td colspan="4" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
       
         <tr>
-                <td class="first-column">@ Miami •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">1-4 oU Game Thirteen</td>
-            </tr>
-        <tr>
                 <td class="first-column">@ Jacksonville</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="3" style="color: black !important;">1-3 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4</td>
+                <td colspan="4" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">LA RAMS</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="4" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">@ Buffalo •</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;">^3-1 L4 / 1-3 L4A</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">^3-1 L4 / 1-3 L4A</td>
+                <td colspan="4" style="color: black !important;"></td>
             </tr>
         <tr>
                 <td class="first-column">MIAMI •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-3 L3 / 1-5 L6H</td>
-                <td colspan="3" style="color: black !important;">0-3 oU Game Seventeen</td>
+                <td colspan="2" style="color: black !important;">^0-3 L3 / 1-5 L6H</td>
+                <td colspan="4" style="color: black !important;">0-3 oU Game Seventeen</td>
             </tr>
         
             <!-- <tr>

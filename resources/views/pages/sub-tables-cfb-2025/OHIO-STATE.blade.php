@@ -322,6 +322,16 @@
                 <td>41</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                <td class="first-column">vs Tennesse</td>
+                <td class="categories-border-right">12/21</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-7'</td>
+                <td class="categories-border-right"></td>
+                <td>47'</td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -332,8 +342,8 @@
             </tr>
           
   <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">vs Tennesse</td>
+                <td class="categories-border-right">12/21</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
@@ -422,7 +432,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 0-4 • FAVS: 6-4 • DOGS: 0-1</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 5-5 • FAVS: 4-4 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -435,23 +445,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>19-9 vs Foes off $ATS Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>5-1 vs Foe off BB Su$ Wins</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-14 Favs aft Score 40 > ps</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-4 vs Foe off $ATS Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 vs Foes Scored 14 < pts</h6>
+                <h6>2-7 oU vs Foe off Away</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>11-2 Ou vs Foes off BB Wins</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

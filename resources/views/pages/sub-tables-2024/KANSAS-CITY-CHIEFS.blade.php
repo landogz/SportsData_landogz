@@ -326,6 +326,7 @@
                     <td>43</td>
                     <td class="categories-border-right"></td>
                 </tr>
+                
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -337,11 +338,7 @@
     
       
         <tr>
-                <td class="first-column">LA CHARGERS •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">@ Cleveland</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -399,17 +396,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-3 HF's off Loss</h6>
+                <h6>5-1 Favs aft Chargers</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 vs Foe off Div w/ Rvg</h6>
+                <h6>4-16 vs Foe off Ndiv w Rvng</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-3 Ou RF's</h6>
+                <h6>14-4 Ou 500+ Road Favs</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

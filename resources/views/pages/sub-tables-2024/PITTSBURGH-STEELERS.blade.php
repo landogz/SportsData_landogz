@@ -325,11 +325,21 @@
                 <tr>
                     <td class="first-column">CLEVELAND •</td>
                     <td style="color: black !important;" class="categories-border-right">12/8</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>27-14</td>
+                    <td style="text-align: center;">-6</td>
+                    <td class="categories-border-right">HFW</td>
+                    <td>42'</td> 
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Philadelphia</td>
+                    <td style="color: black !important;" class="categories-border-right">12/15</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-6'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>43</td> 
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr class="site-foe-pitts">
@@ -341,12 +351,7 @@
             </tr>
     
       
-        <tr>
-                <td class="first-column">CLEVELAND •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">3-0 L3H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ Philadelphia</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -386,7 +391,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 6-5 • FAVS: 5-3 • DOGS: 7-4</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-5 • FAVS: 6-3 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -430,11 +435,11 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-17</h6>
+                <h6>22-17</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -442,7 +447,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-10</h6>
+                <h6>17-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -468,7 +473,7 @@
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-10</h6>
+                <h6>15-10</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -493,7 +498,7 @@
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-4</h6>
+                    <h6>4-4</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

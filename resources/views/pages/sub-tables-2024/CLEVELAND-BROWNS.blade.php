@@ -320,11 +320,21 @@
             <tr>
                 <td class="first-column">@ Pittsburgh •</td>
                 <td style="color: black !important;" class="categories-border-right">12/8</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>14-27</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">RDL</td>
+                <td>42'</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">KANSAS CITY</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;6'</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>43'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr class="site-foe-cleveland">
@@ -336,12 +346,7 @@
             </tr>
 
       
-        <tr>
-                <td class="first-column">@ Pittsburgh •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">^3-7 L10 / 0-3 L3A</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Thirteen</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">KANSAS CITY</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -381,7 +386,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-5 • FAVS: 5-6 • DOGS: 3-4</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-6 • FAVS: 5-7 • DOGS: 3-4</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">
@@ -404,12 +409,12 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 vs Foe w/ Rvg</h6>
+                <h6>1-8 vs Foes off BB Su$ Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 off Win</h6>
+                <h6>1-7 off DD Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -444,7 +449,7 @@
         <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>16-25</h6>
+                <h6>16-26</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -452,11 +457,11 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-16</h6>
+                <h6>11-17</h6>
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-20</h6>
+                <h6>10-21</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -475,7 +480,7 @@
             </div>
             <div class="tendecies-pure-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-12</h6>
+                <h6>3-13</h6>
             </div>
         </div>
     </div>
@@ -507,7 +512,7 @@
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-6</h6>
+                    <h6>4-7</h6>
                 </div>
                 <div class="border-pure-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>

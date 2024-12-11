@@ -218,9 +218,9 @@
                 <td class="categories-border-right">9/21</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>56-14</td>
-                <td style="text-align: center;">&nbsp;0</td>
-                <td class="categories-border-right"></td>
-                <td>0</td>
+                <td style="text-align: center;">-41</td>
+                <td class="categories-border-right">HFW</td>
+                <td>69'</td>
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
@@ -315,7 +315,7 @@
             </tr>
             <tr>
                 <td class="first-column">UNLV</td>
-                <td class="categories-border-right">12/06</td>
+                <td class="categories-border-right">12/6</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>21-7</td>
                 <td style="text-align: center;">-4'</td>
@@ -323,6 +323,7 @@
                 <td>57'</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
             <tr style="background-color: #F47940;color: white;">
                 <td class="first-column"></td> 
                 <td style="color: white !important;">DATE</td>
@@ -335,7 +336,7 @@
          
   
 <tr>
-                <td class="first-column"></td>
+                <td class="first-column">MWST • UNLV</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -429,7 +430,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-boise">
         <h6 class="fourteen-px">BRONCOS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-4 • FAVS: 2-5 • DOGS: 1-2</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 2-4 • FAVS: 2-5 • DOGS: 1-2</h6> 
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-boise">
@@ -447,18 +448,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 oU vs Foe off Home Win</h6>
+                <h6>0-7 vs Foes off Away</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>10-4 off BB Su Wins</h6>
-                <h6>( 0-1 )</h6>
+                   <h6>1-9 oU vs Foe off Home Win</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-8 oU Away Games</h6>
-                <h6>( 1-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

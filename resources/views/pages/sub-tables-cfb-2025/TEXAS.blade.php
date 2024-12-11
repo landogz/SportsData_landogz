@@ -315,13 +315,23 @@
             
             <tr>
                 <td class="first-column">Georgia</td>
-                <td class="categories-border-right">12/07</td>
+                <td class="categories-border-right">12/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">L OT</td>
                 <td>16-19</td>
                 <td style="text-align: center;">-2'</td>
                 <td class="categories-border-right">NFL</td>
                 <td>50'</td>
                 <td class="categories-border-right">Und</td>
+            </tr> 
+            <tr>
+                <td class="first-column">vs Clemson</td>
+                <td class="categories-border-right">12/21</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right"></td>
+                <td>52</td>
+                <td class="categories-border-right"></td>
             </tr> 
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
@@ -336,11 +346,17 @@
 
 
   <tr>
-                <td class="first-column"></td>
+                <td class="first-column">SEC vs Georgia •</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> <tr>
+                <td class="first-column"></td>
+                <td class="categories-border-right"></td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr> 
+            <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -420,7 +436,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 3-3 • AWAY: 4-3 • FAVS: 1-2 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 4-3 • FAVS: 1-2 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -434,22 +450,22 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-10 Favorites</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-6 vs Foes off Su$ Win</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>2-7 oU vs Foe +3 < LGm</h6>
-                <h6>( 0-2 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>9-2 Ou off Win 30 > pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

@@ -328,6 +328,16 @@
                 <td></td>
                 <td class="categories-border-right"></td>
             </tr>
+            <tr>
+                <td class="first-column">@ New Orleans</td>
+                <td style="color: black !important;" class="categories-border-right">12/15</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
         <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -338,11 +348,6 @@
    
        
     
-        <tr>
-                <td class="first-column">OPEN DATE</td>
-                <td class="categories-border-right">12/8</td>
-                <td colspan="6" style="text-align: center !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">@ New Orleans</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -402,17 +407,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-15 vs Div ( 3-9 Hm )</h6>
+                <h6>14-3 off BB Su Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 off Div vs Foe of Su W</h6>
+                <h6>4-1 RF's vs Ndiv</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 oU Home off Ndiv</h6>
+                <h6>2-9 off Div vs Foe off Su Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 

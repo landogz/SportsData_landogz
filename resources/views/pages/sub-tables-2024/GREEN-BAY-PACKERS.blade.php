@@ -408,7 +408,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-4 off Non Div Foes</h6>
+                <h6>0-7 Favs vs Foe off Div</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
