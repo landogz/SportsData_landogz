@@ -315,7 +315,7 @@
         </tr>
         
         <tr>
-            <td class="first-column">B10 vs Penn St  •</td>
+            <td class="first-column">BIG10 vs Penn St •</td>
             <td class="categories-border-right">12/7</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>45-37</td>
@@ -334,8 +334,6 @@
             </tr>          
             
     
-          
-          
           
  <tr>
                 <td class="first-column"></td>
