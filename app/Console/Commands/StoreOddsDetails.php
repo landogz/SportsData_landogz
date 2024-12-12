@@ -512,48 +512,76 @@ class StoreOddsDetails extends Command
 
     public function storeScoresDetails($scores = array())
     {
-        $scores_details = array();
+        // $scores_details = array();
         
-        if(count($scores) > 0):
-            foreach($scores as $score_data):
-                $data = array();
-                $data['event_id'] = $score_data->id ?? null;
-                $data['league_id'] = $score_data->league_id ?? null;
-                $data['away_rot'] = $score_data->away_rot ?? null;
-                $data['home_rot'] = $score_data->home_rot ?? null;
-                $data['away_score'] = $score_data->away_score ?? null;
-                $data['home_score'] = $score_data->home_score ?? null;
-                $data['away_score_ext'] = $score_data->away_score_ext ?? null;
-                $data['home_score_ext'] = $score_data->home_score_ext ?? null;
-                $data['description'] = $score_data->description ?? null;
-                $data['time'] = $score_data->time ?? null;
-                $data['period'] = $score_data->period ?? null;
-                $data['period_id'] = $score_data->period_id ?? null;
-                $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
-                $data['created_at'] = date('Y-m-d H:i:s');
+        // if(count($scores) > 0):
+        //     foreach($scores as $score_data):
+        //         $data = array();
+        //         $data['event_id'] = $score_data->id ?? null;
+        //         $data['league_id'] = $score_data->league_id ?? null;
+        //         $data['away_rot'] = $score_data->away_rot ?? null;
+        //         $data['home_rot'] = $score_data->home_rot ?? null;
+        //         $data['away_score'] = $score_data->away_score ?? null;
+        //         $data['home_score'] = $score_data->home_score ?? null;
+        //         $data['away_score_ext'] = $score_data->away_score_ext ?? null;
+        //         $data['home_score_ext'] = $score_data->home_score_ext ?? null;
+        //         $data['description'] = $score_data->description ?? null;
+        //         $data['time'] = $score_data->time ?? null;
+        //         $data['period'] = $score_data->period ?? null;
+        //         $data['period_id'] = $score_data->period_id ?? null;
+        //         $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
+        //         $data['created_at'] = date('Y-m-d H:i:s');
 
-                array_push($scores_details, $data);
+        //         array_push($scores_details, $data);
 
-                if(count($scores_details) == 1000):
-                    $this->upsertScores($scores_details);
-                    $scores_details = array();
-                endif;
-            endforeach;
-        endif;
+        //         if(count($scores_details) == 1000):
+        //             $this->upsertScores($scores_details);
+        //             $scores_details = array();
+        //         endif;
+        //     endforeach;
+        // endif;
 
-        if(count($scores_details) > 0):
+        // if(count($scores_details) > 0):
+        //     $this->upsertScores($scores_details);
+        // endif;
+        foreach (array_chunk($scores, 1000) as $batch) {
+            $scores_details = array_map(function ($score_data) {
+                return [
+                    'event_id' => $score_data->id ?? null,
+                    'league_id' => $score_data->league_id ?? null,
+                    'away_rot' => $score_data->away_rot ?? null,
+                    'home_rot' => $score_data->home_rot ?? null,
+                    'away_score' => $score_data->away_score ?? null,
+                    'home_score' => $score_data->home_score ?? null,
+                    'away_score_ext' => $score_data->away_score_ext ?? null,
+                    'home_score_ext' => $score_data->home_score_ext ?? null,
+                    'description' => $score_data->description ?? null,
+                    'time' => $score_data->time ?? null,
+                    'period' => $score_data->period ?? null,
+                    'period_id' => $score_data->period_id ?? null,
+                    'period_summary' => json_encode($score_data->period_summary ?? []),
+                    'created_at' => date('Y-m-d H:i:s'),
+                ];
+            }, $batch);
             $this->upsertScores($scores_details);
-        endif;
+        }
     }
 
     private function upsertScores($scores_details)
     {
         // Upsert the scores based on event_id and league_id
-        Scores::upsert(
-            $scores_details, // Data to insert or update
-            ['event_id', 'league_id'], // Unique columns to determine if an update is needed
-            ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at'] // Columns to update if the record exists
-        );
+        // Scores::upsert(
+        //     $scores_details, // Data to insert or update
+        //     ['event_id', 'league_id'], // Unique columns to determine if an update is needed
+        //     ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at'] // Columns to update if the record exists
+        // );
+        //NEW CODE
+        try {
+            Scores::upsert($scores_details, ['event_id', 'league_id'], ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at']);
+        } catch (\Exception $e) {
+            // Log the error or handle it
+            Log::error('Failed to upsert scores: ' . $e->getMessage());
+        }
     }
 
     public function storeLastHourValue($last_hour_details = array()) 
