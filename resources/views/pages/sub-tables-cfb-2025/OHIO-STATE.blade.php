@@ -451,10 +451,10 @@
                 <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex">
+            {{-- <div class="tendecies-score-data-flex">
                 <h6>11-2 Ou vs Foes off BB Wins</h6>
                 <h6>( 0-0 )</h6>
-            </div>
+            </div> --}}
         </div>
     </div>
 

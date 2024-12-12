@@ -313,7 +313,7 @@
                 <td class="categories-border-right">OVR</td>
             </tr>
             <tr>
-                <td class="first-column">vs Iowa St</td>
+                <td class="first-column">B12 vs Iowa St •</td>
                 <td class="categories-border-right">12/7</td>
                 <td class="categories-border-right" style="text-align: center !important;">W</td>
                 <td>45-19</td>
@@ -331,7 +331,7 @@
          
     
  <tr>
-                <td class="first-column">B12 vs Iowa St •</td>
+                <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -442,11 +442,11 @@
                 <h6>1-5 oU off DD Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
-
+{{-- 
             <div class="tendecies-score-data-flex">
                 <h6>2-7oU w Rest</h6>
                 <h6>( 0-0 )</h6>
-            </div>
+            </div> --}}
         </div>
     </div>
 

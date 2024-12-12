@@ -324,7 +324,7 @@
                 <td class="categories-border-right">Und</td>
             </tr> 
             <tr>
-                <td class="first-column">vs Clemson</td>
+                <td class="first-column">SEC vs Georgia •</td>
                 <td class="categories-border-right">12/21</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
@@ -346,7 +346,7 @@
 
 
   <tr>
-                <td class="first-column">SEC vs Georgia •</td>
+                <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -457,10 +457,10 @@
                 <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex">
+            {{-- <div class="tendecies-score-data-flex">
                 <h6>9-2 Ou off Win 30 > pts</h6>
                 <h6>( 0-0 )</h6>
-            </div>
+            </div> --}}
         </div>
     </div>
 

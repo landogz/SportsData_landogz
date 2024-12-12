@@ -315,7 +315,7 @@
         </tr>
         
         <tr>
-            <td class="first-column">Penn St</td>
+            <td class="first-column">B10 vs Penn St  •</td>
             <td class="categories-border-right">12/7</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>45-37</td>
@@ -338,7 +338,7 @@
           
           
  <tr>
-                <td class="first-column">B10 vs Penn St  •</td>
+                <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
@@ -448,10 +448,10 @@
                 <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex">
+            {{-- <div class="tendecies-score-data-flex">
                 <h6>1-8 oU off DD Fav Role</h6>
                 <h6>( 0-0 )</h6>
-            </div>
+            </div> --}}
         </div>
     </div>
 

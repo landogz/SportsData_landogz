@@ -455,10 +455,10 @@
                 <h6>( 0-0 )</h6>
             </div>
 
-            <div class="tendecies-score-data-flex">
+            {{-- <div class="tendecies-score-data-flex">
                 <h6>13-4 Ou A vs Foe off Away</h6>
                 <h6>( 0-0 )</h6>
-            </div>
+            </div> --}}
         </div>
     </div>
 
