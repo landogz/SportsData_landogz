@@ -275,6 +275,10 @@
     }
 
     @media only screen and (max-width: 425px){
+        .su-ats-ou {
+    gap: unset !important;
+}
+
 .every-division-column-middle {
     background-size: cover !important;
 }

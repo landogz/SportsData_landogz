@@ -102,11 +102,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Favs</h6>
-                    <h6>20-19</h6>
+                    <h6>22-19</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>H Favs</h6>
-                    <h6>13-11</h6>
+                    <h6>14-11</h6>
                 </div>
             </div>
 
@@ -131,15 +131,15 @@
               <div class="su-ats-ou">
                  <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>43-5</h6>
+                    <h6>47-5</h6>
                  </div>
                  <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>26-21</h6>
+                    <h6>30-21</h6>
                  </div>
                  <div class="py-1">
                     <h6>OU</h6>
-                    <h6>23-25</h6>
+                    <h6>25-27</h6>
                  </div>
               </div>
            </div>
@@ -158,11 +158,11 @@
             <div class="d-flex-col-one">
                 <div class="d-flex-col-one-inside">
                     <h6>Dogs</h6>
-                    <h6>6-2</h6>
+                    <h6>8-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Dog</h6>
-                    <h6>4-2</h6>
+                    <h6>6-2</h6>
                 </div>
             </div>
 
@@ -175,7 +175,7 @@
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>R Favs</h6>
-                    <h6>7-8</h6>
+                    <h6>8-8</h6>
                 </div>
             </div>
         </div>
