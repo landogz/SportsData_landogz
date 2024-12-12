@@ -660,7 +660,7 @@ a:hover{
                 <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
             </div>
             <div class="col-sm-4 sports-flex-end">
-                <span>Y'Day</span>
+                <span style="cursor:pointer" onclick="window.location.href='{{url('nba4corey')}}';">Y'Day</span>
                 <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
             </div>
         </div>
