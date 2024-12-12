@@ -324,7 +324,7 @@
             <td class="categories-border-right">OVR</td>
         </tr> 
         <tr>
-            <td class="first-column">B10 vs Oregon •</td>
+            <td class="first-column"> vs Smu </td>
             <td class="categories-border-right">12/21</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
@@ -345,7 +345,7 @@
 
 
  <tr>
-                <td class="first-column"> </td>
+                <td class="first-column"> B10 vs Oregon •</td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
