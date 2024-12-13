@@ -116,18 +116,21 @@ class StoreOddsDetails extends Command
      */
     protected function isAllowedScoreTime($currentTime)
     {
-        // Define the time range (9:00 AM today to 3:00 AM next day)
+        // Define allowed minutes
+        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+    
+        // Define the time range (9:00 AM today to 3:00 AM the next day)
         $today = now();
         $startTime = $today->copy()->setTime(9, 0);
         $endTime = $today->copy()->addDay()->setTime(3, 0);
     
-        // Define allowed minutes
-        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+        // Handle time range crossing midnight
+        $isInTimeRange = ($currentTime->greaterThanOrEqualTo($startTime) && $currentTime->lessThan($today->copy()->endOfDay())) ||
+                         ($currentTime->lessThanOrEqualTo($endTime) && $currentTime->hour < 9);
     
         // Check if the current time is within the allowed range and matches allowed minutes
-        return $currentTime->between($startTime, $endTime) &&
-               in_array($currentTime->format('i'), $allowedMinutes);
-    }
+        return $isInTimeRange && in_array($currentTime->format('i'), $allowedMinutes);
+    }  
     
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
