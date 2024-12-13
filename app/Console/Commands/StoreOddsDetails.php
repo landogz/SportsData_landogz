@@ -90,7 +90,6 @@ class StoreOddsDetails extends Command
         if ($this->isAllowedScoreTime($currentTime)) {
             $this->info("Storing scores details...");
             $this->storeScoresDetails();
-            \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
         $this->info("Process completed successfully.");
@@ -117,17 +116,19 @@ class StoreOddsDetails extends Command
      */
     protected function isAllowedScoreTime($currentTime)
     {
-        // Define the time range (9:00 AM to 3:00 AM)
-        $startTime = now()->setTime(9, 0);
-        $endTime = now()->addDay()->setTime(3, 0);
+        // Define the time range (9:00 AM today to 3:00 AM next day)
+        $today = now();
+        $startTime = $today->copy()->setTime(9, 0);
+        $endTime = $today->copy()->addDay()->setTime(3, 0);
     
         // Define allowed minutes
         $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
     
-        // Check if the current time is within the allowed range and minutes
+        // Check if the current time is within the allowed range and matches allowed minutes
         return $currentTime->between($startTime, $endTime) &&
                in_array($currentTime->format('i'), $allowedMinutes);
     }
+    
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
