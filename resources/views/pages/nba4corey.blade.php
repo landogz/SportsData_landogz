@@ -672,7 +672,7 @@ a:hover{
 
 
  
-      <div class="nba-container06">
+    <div class="nba-container06">
         @php
             $divisions = [
                 'Atlantic' => asset('img/eastern_logo.png'),
@@ -756,8 +756,37 @@ a:hover{
                  </div>
              </div>
          @endforeach
+
      </div>
      
+
+     <div class="nba-container18" style="display: flex;" id="total">
+        <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;">
+                           
+            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">TOTAL</h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044">{{ $total->first()->line ?? '' }}</h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044">{{ $total->first()->home ?? '' }}</h1>
+        </div>
+        <div class="nba-container23" style="background-color: #ffffff;">
+            <h1 class="nba-text048">{{ $total->first()->away ?? '' }}</h1>
+        </div>
+        <div class="nba-container22" style="background-color: #ffffff;">
+            <h1 class="nba-text048">{{ $total->first()->day ?? '' }}</h1>
+        </div>
+        <div class="nba-container21" style="background-color: #ffffff;">
+            <h1 class="nba-text045">{{ $total->first()->favs ?? '' }}</h1>
+        </div>
+        <div class="nba-container24" style="background-color: #ffffff;">
+            <h1 class="nba-text052">{{ $total->first()->dogs ?? '' }}</h1>
+        </div>
+        <div class="nba-container25" style="background-color: #ffffff;">
+            <h1 class="nba-text053">{{ $total->first()->line ?? '' }}</h1>
+        </div>
+    </div>
 
 <div class="" style="text-align: center;    width: 100%;">
        <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
@@ -811,6 +840,19 @@ $(document).ready(function () {
         });
     }
 
+    // Function to update visibility of the #total element
+function updateTotalVisibility() {
+    // Check if any active team is visible
+    var anyActiveTeamVisible = $('.nba-container18[data-active="yes"]:visible').length > 0;
+
+    // Show or hide the #total element based on the condition
+    if (anyActiveTeamVisible) {
+        $('#total').css('display', 'flex'); // Show #total
+    } else {
+        $('#total').css('display', 'none'); // Hide #total
+    }
+}
+
     // Toggle the view button functionality
     $('#toggle-view').on('click', function () {
         var isActiveView = $(this).text() === "View Active"; // Check if currently active teams are being shown
@@ -833,10 +875,14 @@ $(document).ready(function () {
 
         // Update division headers visibility
         updateDivisionHeaders();
+        updateTotalVisibility();
     });
 
     // Initial division headers update
     updateDivisionHeaders();
+
+// Initial visibility check for #total
+// updateTotalVisibility();
 });
 
 
