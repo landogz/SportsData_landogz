@@ -319,13 +319,23 @@
                 <tr>
                     <td class="first-column">LA CHARGERS •</td>
                     <td style="color: black !important;" class="categories-border-right">12/8</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">-4</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>19-17</td>
+                    <td style="text-align: center;">-4'</td>
+                    <td class="categories-border-right">HFL</td>
                     <td>43</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
+                <tr>
+                        <td class="first-column">@ Cleveland</td>
+                        <td style="color: black !important;" class="categories-border-right">12/15</td>
+                        <td class="categories-border-right" style="text-align: center !important;"></td>
+                        <td></td>
+                        <td style="text-align: center;">-4</td>
+                        <td class="categories-border-right"></td>
+                        <td>43</td>
+                        <td class="categories-border-right"></td>
+                    </tr>
                 
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -335,10 +345,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-    
-      
-        <tr>
-      
         <tr>
                 <td class="first-column">@ Cleveland</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -378,7 +384,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-5 • FAVS: 6-9 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-5 • FAVS: 6-10 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -422,11 +428,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-25</h6>
+                <h6>22-26</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>22-23</h6>
+                <h6>22-24</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -434,7 +440,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-18</h6>
+                <h6>17-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -464,7 +470,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-10</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -485,7 +491,7 @@
             <div class="border-crimson-yellow-crimson-red-solid-header-between-white">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>4-9</h6>
+                    <h6>4-10</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -493,7 +499,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-8</h6>
+                    <h6>4-9</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -523,7 +529,7 @@
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-11</h6>
+                    <h6>16-12</h6>
                 </div>
             </div>
         </div>

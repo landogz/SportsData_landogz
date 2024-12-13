@@ -331,9 +331,9 @@
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;"></td>
+                <td style="text-align: center;">&nbsp;3</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>45'</td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
