@@ -61,6 +61,7 @@ class AdminController extends Controller
           DB::table('nba4s')
               ->where('game', 'today')
               ->where('team_id', '!=', 0)
+              ->where('team_id', '!=', -1)
               ->update([
                   'line' => null,
                   'home' => null,
