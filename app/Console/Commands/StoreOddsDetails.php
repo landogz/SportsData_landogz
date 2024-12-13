@@ -89,7 +89,7 @@ class StoreOddsDetails extends Command
         // Additional scores task for specific time range and minutes
         if ($this->isAllowedScoreTime($currentTime)) {
             $this->info("Storing scores details...");
-            $this->storeScoresDetails($this->getSportsScores()->data);
+            $this->storeScoresDetails();
             \Log::info("Scores stored at {$currentTime->format('H:i')}");
         }
     
@@ -509,8 +509,46 @@ class StoreOddsDetails extends Command
          *
         */
     }
+    private function curl_get_request($url)
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $response = curl_exec($ch);
+        curl_close($ch);
 
-    public function storeScoresDetails($scores = array())
+        return $response;
+    }
+    private function parsePeriodSummary($periodSummary)
+    {
+        $summary = [];
+    
+        // Check if $periodSummary exists and is iterable
+        if (isset($periodSummary) && $periodSummary->period) {
+            foreach ($periodSummary->period as $period) {
+                $scores = [];
+                if (isset($period->score)) {
+                    foreach ($period->score as $score) {
+                        $scores[] = [
+                            'rot' => (int) $score['rot'],
+                            'value' => (int) $score['value'],
+                        ];
+                    }
+                }
+    
+                $summary[] = [
+                    'name' => (string) $period['name'],
+                    'description' => (string) $period['description'],
+                    'time' => (string) $period['time'],
+                    'period_id' => (string) $period['period_id'],
+                    'scores' => $scores,
+                ];
+            }
+        }
+    
+        return $summary;
+    }
+    public function storeScoresDetails()
     {
         // $scores_details = array();
         
@@ -544,26 +582,35 @@ class StoreOddsDetails extends Command
         // if(count($scores_details) > 0):
         //     $this->upsertScores($scores_details);
         // endif;
-        foreach (array_chunk($scores, 1000) as $batch) {
-            $scores_details = array_map(function ($score_data) {
-                return [
-                    'event_id' => $score_data->id ?? null,
-                    'league_id' => $score_data->league_id ?? null,
-                    'away_rot' => $score_data->away_rot ?? null,
-                    'home_rot' => $score_data->home_rot ?? null,
-                    'away_score' => $score_data->away_score ?? null,
-                    'home_score' => $score_data->home_score ?? null,
-                    'away_score_ext' => $score_data->away_score_ext ?? null,
-                    'home_score_ext' => $score_data->home_score_ext ?? null,
-                    'description' => $score_data->description ?? null,
-                    'time' => $score_data->time ?? null,
-                    'period' => $score_data->period ?? null,
-                    'period_id' => $score_data->period_id ?? null,
-                    'period_summary' => json_encode($score_data->period_summary ?? []),
-                    'created_at' => date('Y-m-d H:i:s'),
-                ];
-            }, $batch);
-            $this->upsertScores($scores_details);
+
+        $donbest_url = 'http://xml.donbest.com/v2/';
+        $token = 'H!T-u8!J5hC-I!!i';
+    
+
+    $score_xml = $this->curl_get_request($donbest_url . 'score/?token=' . $token);
+    $Newscore_xml = simplexml_load_string($score_xml);
+
+    foreach (array_chunk($Newscore_xml->event, 1000) as $batch) {
+        $scores_details = array_map(function ($event) {
+            return [
+                'event_id' => (int) $event['id'],
+                'league_id' => (int) $event['league_id'],
+                'away_rot' => (int) $event['away_rot'],
+                'home_rot' => (int) $event['home_rot'],
+                'away_score' => (int) $event->current_score['away_score'],
+                'home_score' => (int) $event->current_score['home_score'],
+                'description' => (string) $event->current_score['description'],
+                'time' => (string) $event->current_score['time'],
+                'period' => (string) $event->current_score['period'],
+                'period_id' => (string) $event->current_score['period_id'],
+                'away_score_ext' => (string) $event->current_score['away_score_ext'],
+                'home_score_ext' => (string) $event->current_score['home_score_ext'],
+                'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)),
+                'created_at' => now(),
+            ];
+        }, $batch);
+    
+        $this->upsertScores($scores_details);
         }
     }
 

@@ -41,20 +41,77 @@ class AdminController extends Controller
 // dd( $teamsWithNba4);
      return view('auth.admin.nba4', compact('teamsWithNba4'), compact('teamsWithNba4_yesterday'));
   }
+  private function curl_get_request($url)
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $response = curl_exec($ch);
+        curl_close($ch);
+
+        return $response;
+    }
+    private function parsePeriodSummary($periodSummary)
+    {
+        $summary = [];
+    
+        // Check if $periodSummary exists and is iterable
+        if (isset($periodSummary) && $periodSummary->period) {
+            foreach ($periodSummary->period as $period) {
+                $scores = [];
+                if (isset($period->score)) {
+                    foreach ($period->score as $score) {
+                        $scores[] = [
+                            'rot' => (int) $score['rot'],
+                            'value' => (int) $score['value'],
+                        ];
+                    }
+                }
+    
+                $summary[] = [
+                    'name' => (string) $period['name'],
+                    'description' => (string) $period['description'],
+                    'time' => (string) $period['time'],
+                    'period_id' => (string) $period['period_id'],
+                    'scores' => $scores,
+                ];
+            }
+        }
+    
+        return $summary;
+    }
+    
   public function getSportsScores($sport = null, $event_id = null)
   {
-      $get_token_details = $this->requestResponse->get_access_token();
-      $headers    = array('headers' => array(
-                          'Accept'     => 'application/json',
-                          'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
-                      )
-                  );
-      $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
-      dd(json_decode($get_sport_score->getBody()));
-      
-      if(gettype($get_sport_score) === "boolean"):
-          return json_encode(array());
-      endif;
+ 
+    $donbest_url = 'http://xml.donbest.com/v2/';
+    $token = 'H!T-u8!J5hC-I!!i';
+    
+
+    $score_xml = $this->curl_get_request($donbest_url . 'score/?token=' . $token);
+    $Newscore_xml = simplexml_load_string($score_xml);
+   
+   foreach ($Newscore_xml->event as $event) {
+        // Prepare data for insertion
+        $eventData = [
+            'event_id' => (int) $event['id'],
+            'league_id' => (int) $event['league_id'],
+            'away_rot' => (int) $event['away_rot'],
+            'home_rot' => (int) $event['home_rot'],
+            'away_score' => (int) $event->current_score['away_score'],
+            'home_score' => (int) $event->current_score['home_score'],
+            'description' => (string) $event->current_score['description'],
+            'time' => (string) $event->current_score['time'],
+            'period' => (string) $event->current_score['period'],
+            'period_id' => (string) $event->current_score['period_id'],
+            'away_score_ext' => (string) $event->current_score['away_score_ext'],
+            'home_score_ext' => (string) $event->current_score['home_score_ext'],
+            'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)),
+            'created_at' => now(),
+        ];
+    }
+        
+
       return json_decode($get_sport_score->getBody());
   }
 
