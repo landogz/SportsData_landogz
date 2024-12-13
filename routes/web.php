@@ -208,7 +208,8 @@ Route::get('/cfb2minsouy', 'CFBmins@cfb2minsou1');
 
 	Route::get('/fetchAll_overs_yday', [AdminController::class, 'fetchAll_overs_yday'])->name('fetchAll_overs_yday');
 	Route::get('/fetchAll_unders_yday', [AdminController::class, 'fetchAll_unders_yday'])->name('fetchAll_unders_yday');
-
+	//TEST SCORES
+	Route::get('/testscore', [AdminController::class, 'getSportsScores'])->name('getSportsScores');
 	// MLB	ADMIN
 	Route::get('/fetchall_mlb', [MLBAdminController::class, 'fetchall_mlb'])->name('fetchall_mlb');
 	Route::get('/fetchall_mlb_bad', [MLBAdminController::class, 'fetchall_mlb_bad'])->name('fetchall_mlb_bad');
