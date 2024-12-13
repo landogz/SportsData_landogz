@@ -316,7 +316,7 @@
             </tr>
             
         <tr>
-            <td class="first-column">SMU</td>
+            <td class="first-column">ACC vs SMU •</td>
             <td class="categories-border-right">12/7</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>34-31</td>
@@ -326,7 +326,7 @@
             <td class="categories-border-right">OVR</td>
         </tr> 
         <tr>
-            <td class="first-column">ACC vs SMU •</td>
+            <td class="first-column">@ TEXAS</td>
             <td class="categories-border-right">12/21</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
@@ -343,8 +343,8 @@
                 </tr>
              
    <tr>
-    <td class="first-column"></td>
-    <td class="categories-border-right"></td>
+    <td class="first-column">@ TEXAS</td>
+    <td class="categories-border-right">12/21</td>
     <td colspan="3" style="color: black !important;"></td>
     <td colspan="3" style="color: black !important;">&nbsp</td>
 </tr>
