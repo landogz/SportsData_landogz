@@ -41,6 +41,22 @@ class AdminController extends Controller
 // dd( $teamsWithNba4);
      return view('auth.admin.nba4', compact('teamsWithNba4'), compact('teamsWithNba4_yesterday'));
   }
+  public function getSportsScores($sport = null, $event_id = null)
+  {
+      $get_token_details = $this->requestResponse->get_access_token();
+      $headers    = array('headers' => array(
+                          'Accept'     => 'application/json',
+                          'Authorization' => $get_token_details->token_type.' '.$get_token_details->access_token
+                      )
+                  );
+      $get_sport_score = $this->requestResponse->get_request($get_token_details->host.env('GET_SPORT_SCORE'), $headers);
+      dd(json_decode($get_sport_score->getBody()));
+      
+      if(gettype($get_sport_score) === "boolean"):
+          return json_encode(array());
+      endif;
+      return json_decode($get_sport_score->getBody());
+  }
 
   public function nba4clear(Request $request)
   {
