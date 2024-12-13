@@ -320,13 +320,24 @@
                 <tr>
                     <td class="first-column">@ Kansas City •</td>
                     <td style="color: black !important;" class="categories-border-right">12/8</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;4</td>
-                    <td class="categories-border-right"></td> 
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>17-19</td>
+                    <td style="text-align: center;">&nbsp;4'</td>
+                    <td class="categories-border-right">RDW</td> 
                     <td>43</td> 
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
+      
+                <tr>
+                        <td class="first-column">TAMPA BAY</td>
+                        <td style="color: black !important;" class="categories-border-right">12/15</td>
+                        <td class="categories-border-right" style="text-align: center !important;"></td>
+                        <td></td>
+                        <td style="text-align: center;">-3</td>
+                        <td class="categories-border-right"></td> 
+                        <td>45'</td> 
+                        <td class="categories-border-right"></td>
+                    </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -336,12 +347,6 @@
             </tr>
     
       
-        <tr>
-                <td class="first-column">@ Kansas City •</td>
-                <td style="color: black !important;" class="categories-border-right">12/8</td>
-                <td colspan="3" style="color: black !important;">3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">4-1 Ou Game Fourteen</td>
-            </tr>
         <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
@@ -381,7 +386,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 4-4 • FAVS: 7-4 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 5-4 • FAVS: 7-4 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -444,7 +449,7 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-17</h6>
+                <h6>21-17</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -452,11 +457,11 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>10-8</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>11-14</h6>
+                <h6>12-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -475,7 +480,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-4</h6>
+                <h6>4-4</h6>
             </div>
         </div>
     </div>
@@ -507,11 +512,11 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-4</h6>
+                    <h6>5-4</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>4-3</h6>
+                    <h6>5-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
