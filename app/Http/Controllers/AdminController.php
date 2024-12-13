@@ -38,8 +38,14 @@ class AdminController extends Controller
           ->where('nba4s.game', 'yesterday') // Additional condition on 'game yday/today'
           ->get();
 
+
+          // Perform the INNER JOIN between nba4 and teams based on team_id and id
+          $total = DB::table('nba4s')
+          ->where('nba4s.team_id', '-1') // Additional condition on 'game yday/today'
+          ->get();
+
 // dd( $teamsWithNba4);
-     return view('auth.admin.nba4', compact('teamsWithNba4'), compact('teamsWithNba4_yesterday'));
+     return view('auth.admin.nba4', compact('teamsWithNba4','total'), compact('teamsWithNba4_yesterday'));
   }
   private function curl_get_request($url)
     {
@@ -128,6 +134,7 @@ class AdminController extends Controller
           DB::table('nba4s')
               ->where('game', 'today')
               ->where('team_id', '!=', 0)
+              ->where('team_id', '!=', -1)
               ->update([
                   'line' => null,
                   'home' => null,
@@ -187,6 +194,7 @@ public function setyesterday_nba4(Request $request)
 
     // Step 2: Update all records and set the 'game' column to 'yesterday' for the old data
     $updated = DB::table('nba4s')
+        ->where('team_id', '!=', -1) // Ensure team_id = -1 is not updated
         ->update([
             'game' => 'yesterday',  // Set the game column to 'yesterday' for all records
         ]);
@@ -194,6 +202,7 @@ public function setyesterday_nba4(Request $request)
     // Step 3: Copy existing records and reset their attributes, or copy line/home if team_id = 0
     $copied = DB::table('nba4s')
         ->select('team_id', 'line', 'home')  // Also select line and home columns
+        ->where('team_id', '!=', -1) // Exclude team_id = -1
         ->get()
         ->each(function ($record) {
             // Prepare data for insertion
