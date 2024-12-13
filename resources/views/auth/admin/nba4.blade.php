@@ -343,6 +343,20 @@
                                                                     </tr>
                                                                 @endforeach
                                                             @endforeach
+
+                                                            @foreach ($total as $total)
+                                                                <!-- Manually Input Total Row -->
+                                                                <tr data-id="-1">
+                                                                    <td colspan="3" style="font-weight: bold;">Total</td>
+                                                                    <td contenteditable="true" data-column="line">{{ $total->line ?? 0 }}</td> <!-- Total for 'line' -->
+                                                                    <td contenteditable="true" data-column="home">{{ $total->home ?? 0 }}</td> <!-- Total for 'home' -->
+                                                                    <td contenteditable="true" data-column="favs">{{ $total->favs ?? 0 }}</td> <!-- Total for 'favs' -->
+                                                                    <td contenteditable="true" data-column="day">{{ $total->day ?? 0 }}</td> <!-- Total for 'day' -->
+                                                                    <td contenteditable="true" data-column="away">{{ $total->away ?? 0 }}</td> <!-- Total for 'away' -->
+                                                                    <td contenteditable="true" data-column="dogs">{{ $total->dogs ?? 0 }}</td> <!-- Total for 'dogs' -->
+                                                                    <td></td>
+                                                                </tr>
+                                                                @endforeach
                                                         </tbody>
                                                     </table>
     

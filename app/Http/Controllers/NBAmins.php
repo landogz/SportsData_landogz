@@ -115,10 +115,15 @@ class NBAmins extends Controller
         ->select('line', 'home')
         ->where('game', 'yesterday') // Additional condition on 'game yday/today'
         ->get();
+
+           // Fetch records where team_id = 0 and select only the line and home columns
+           $total = DB::table('nba4s')
+           ->where('team_id', -1)
+           ->get();
         
         // dd($combinedData);
                 
-        return view('pages.nba4corey', compact('combinedData', 'zeroTeamData'));
+        return view('pages.nba4corey', compact('combinedData', 'zeroTeamData','total'));
                 // return view('pages.admin')->with('teams',$teams);
             }
 
