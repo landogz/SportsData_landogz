@@ -80,8 +80,25 @@ else if (sport_id === 3) {
         $('#mline').text('RLine').attr('data-key', 'RLine');
 }
 else if (sport_id === 4) {
+    $('#option_week').html(`
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday">Yesterday</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today">Today</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
+    `);
+
         $('#1stH').text('1stP').attr('data-key', '1stP');
         $('#mline').text('PLine').attr('data-key', 'PLine');
+}
+else if (sport_id === 5) {
+    $('#option_week').html(`
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday">Yesterday</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today">Today</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
+    `);
 }
 else if (sport_id === 0) {
    $('#option_week').html(`
@@ -173,6 +190,15 @@ else if (sport_id === 4) {
     `);
         $('#1stH').text('1stP').attr('data-key', '1stP');
         $('#mline').text('PLine').attr('data-key', 'PLine');
+}
+else if (sport_id === 5) {
+    $('#option_week').html(`
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday">Yesterday</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today">Today</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
+    `);
 }
 else{
     $('#option_week').html(`
