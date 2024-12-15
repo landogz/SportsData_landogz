@@ -759,7 +759,7 @@ a:hover{
      </div>
      
 
-<div class="" style="text-align: center;    width: 100%;">
+<div class="" style="text-align: center;    width: 100%;margin-top:50px;">
        <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
 </div>
 {{-- <div class="nba-container18">
