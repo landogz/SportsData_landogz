@@ -321,7 +321,7 @@
                                                                                 No logo available
                                                                             @endif
                                                                         </td>
-                                                                        <td contenteditable="false" class="editable" data-column="dup_line">{{ $team->dup_line }}</td>
+                                                                        <td contenteditable="false" class="editable" data-column="line">{{ $team->line }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="home">{{ $team->home }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="favs">{{ $team->favs }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="day">{{ $team->day }}</td>
@@ -348,7 +348,7 @@
                                                                 <!-- Manually Input Total Row -->
                                                                 <tr data-id="-1">
                                                                     <td colspan="2" style="font-weight: bold;">Total</td>
-                                                                    <td contenteditable="true" data-column="line">{{ $total->line ?? 0 }}</td> <!-- Total for 'line' -->
+                                                                    <td contenteditable="true" data-column="dup_line">{{ $total->dup_line ?? 0 }}</td> <!-- Total for 'line' -->
                                                                     <td contenteditable="true" data-column="line">{{ $total->line ?? 0 }}</td> <!-- Total for 'line' -->
                                                                     <td contenteditable="true" data-column="home">{{ $total->home ?? 0 }}</td> <!-- Total for 'home' -->
                                                                     <td contenteditable="true" data-column="favs">{{ $total->favs ?? 0 }}</td> <!-- Total for 'favs' -->
