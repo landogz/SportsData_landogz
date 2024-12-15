@@ -765,7 +765,7 @@ a:hover{
      <div class="nba-container18" style="display: flex;" id="total">
         <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;border-left: 3px solid #000000 !important;">
                            
-            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">TOTALS W-L</h1>
+            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">TOTALS {{ $total->first()->dup_line ?? '' }}</h1>
         </div>
         <div class="nba-container20" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text044">{{ $total->first()->line ?? '' }}</h1>
