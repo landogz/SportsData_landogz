@@ -85,11 +85,15 @@ class StoreOddsDetails extends Command
             $this->storeLastHourValue($this->last_hour_details);
             \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
-    
-        // Additional scores task for specific time range and minutes
-        if ($this->isAllowedScoreTime($currentTime)) {
-            $this->info("Storing scores details...");
-            $this->storeScoresDetails();
+        
+        // Wrap `isAllowedScoreTime` for robustness
+        try {
+            if ($this->isAllowedScoreTime($currentTime)) {
+                $this->info("Storing scores details...");
+                $this->storeScoresDetails();
+            }
+        } catch (\Throwable $e) {
+            \Log::error("Error checking score time: " . $e->getMessage());
         }
     
         $this->info("Process completed successfully.");
@@ -116,17 +120,23 @@ class StoreOddsDetails extends Command
      */
     protected function isAllowedScoreTime($currentTime)
     {
-        // Define the time range (9:00 AM today to 3:00 AM next day)
+        // Define allowed minutes
+        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+    
+        // Define the time range (9:00 AM today to 3:00 AM the next day)
         $today = now();
         $startTime = $today->copy()->setTime(9, 0);
         $endTime = $today->copy()->addDay()->setTime(3, 0);
     
-        // Define allowed minutes
-        $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
+        // Check if current time is in the valid range
+        $isInTimeRange = ($currentTime->between($startTime, $today->copy()->endOfDay())) || 
+                         ($currentTime->between($today->copy()->startOfDay(), $endTime));
     
-        // Check if the current time is within the allowed range and matches allowed minutes
-        return $currentTime->between($startTime, $endTime) &&
-               in_array($currentTime->format('i'), $allowedMinutes);
+        // Check if current minutes are allowed
+        $isAllowedMinute = in_array($currentTime->format('i'), $allowedMinutes);
+    
+        // Return true only if both conditions are satisfied
+        return $isInTimeRange && $isAllowedMinute;
     }
     
     
