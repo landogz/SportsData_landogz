@@ -85,11 +85,15 @@ class StoreOddsDetails extends Command
             $this->storeLastHourValue($this->last_hour_details);
             \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
-    
-        // Additional scores task for specific time range and minutes
-        if ($this->isAllowedScoreTime($currentTime)) {
-            $this->info("Storing scores details...");
-            $this->storeScoresDetails();
+        
+        // Wrap `isAllowedScoreTime` for robustness
+        try {
+            if ($this->isAllowedScoreTime($currentTime)) {
+                $this->info("Storing scores details...");
+                $this->storeScoresDetails();
+            }
+        } catch (\Throwable $e) {
+            \Log::error("Error checking score time: " . $e->getMessage());
         }
     
         $this->info("Process completed successfully.");
@@ -124,13 +128,16 @@ class StoreOddsDetails extends Command
         $startTime = $today->copy()->setTime(9, 0);
         $endTime = $today->copy()->addDay()->setTime(3, 0);
     
-        // Handle time range crossing midnight
-        $isInTimeRange = ($currentTime->greaterThanOrEqualTo($startTime) && $currentTime->lessThan($today->copy()->endOfDay())) ||
-                         ($currentTime->lessThanOrEqualTo($endTime) && $currentTime->hour < 9);
+        // Check if current time is in the valid range
+        $isInTimeRange = ($currentTime->between($startTime, $today->copy()->endOfDay())) || 
+                         ($currentTime->between($today->copy()->startOfDay(), $endTime));
     
-        // Check if the current time is within the allowed range and matches allowed minutes
-        return $isInTimeRange && in_array($currentTime->format('i'), $allowedMinutes);
-    }  
+        // Check if current minutes are allowed
+        $isAllowedMinute = in_array($currentTime->format('i'), $allowedMinutes);
+    
+        // Return true only if both conditions are satisfied
+        return $isInTimeRange && $isAllowedMinute;
+    }
     
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
