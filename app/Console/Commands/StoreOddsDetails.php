@@ -606,21 +606,22 @@ class StoreOddsDetails extends Command
     foreach (array_chunk($Newscore_xml->event, 1000) as $batch) {
         $scores_details = array_map(function ($event) {
             return [
-                'event_id' => (int) $event['id'],
-                'league_id' => (int) $event['league_id'],
-                'away_rot' => (int) $event['away_rot'],
-                'home_rot' => (int) $event['home_rot'],
-                'away_score' => (int) $event->current_score['away_score'],
-                'home_score' => (int) $event->current_score['home_score'],
-                'description' => (string) $event->current_score['description'],
-                'time' => (string) $event->current_score['time'],
-                'period' => (string) $event->current_score['period'],
-                'period_id' => (string) $event->current_score['period_id'],
-                'away_score_ext' => (string) $event->current_score['away_score_ext'],
-                'home_score_ext' => (string) $event->current_score['home_score_ext'],
-                'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)),
+                'event_id' => (int) ($event['id'] ?? 0),
+                'league_id' => (int) ($event['league_id'] ?? 0),
+                'away_rot' => (int) ($event['away_rot'] ?? 0),
+                'home_rot' => (int) ($event['home_rot'] ?? 0),
+                'away_score' => (int) ($event->current_score['away_score'] ?? 0),
+                'home_score' => (int) ($event->current_score['home_score'] ?? 0),
+                'description' => (string) ($event->current_score['description'] ?? ''),
+                'time' => (string) ($event->current_score['time'] ?? ''),
+                'period' => (string) ($event->current_score['period'] ?? ''),
+                'period_id' => (string) ($event->current_score['period_id'] ?? ''),
+                'away_score_ext' => (string) ($event->current_score['away_score_ext'] ?? ''),
+                'home_score_ext' => (string) ($event->current_score['home_score_ext'] ?? ''),
+                'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)) ?: '',
                 'created_at' => now(),
             ];
+            
         }, $batch);
     
         $this->upsertScores($scores_details);
