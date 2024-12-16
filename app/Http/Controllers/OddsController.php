@@ -699,7 +699,8 @@ class OddsController extends Controller
         else{
             return view('pages.odds.details_old', 
             [
-                'odds' => $odds
+                'odds' => $odds,
+                'startOfWeek' => $startOfWeek
             ]
         );
         }

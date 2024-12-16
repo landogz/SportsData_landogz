@@ -14,6 +14,13 @@ use Carbon\Carbon;
         return $rotA - $rotB;
     }
 
+    $currentDate = Carbon::now();
+
+if($startOfWeek == null){
+    $startOfWeek = $currentDate;
+}
+
+
     // Sort the odds array using the sortByRot function
     usort($odds, 'sortByRot');
 
@@ -25,11 +32,12 @@ use Carbon\Carbon;
 @forelse ($odds as $odd)
   @php  
     // Parse the event date in the given timezone and format
-    $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+    // $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+    $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
     $eventDateFormatted = $eventDate->format('l m/d');
   @endphp
-
-   @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5) || $odd[0]->sportsbook_id == 52)  
+ {{-- && ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5) || $odd[0]->sportsbook_id == 52 --}}
+   @if ($eventDate->isSameDay($startOfWeek))  
    {{-- @if (($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 7 && $eventDateFormatted === $todayFormatted) || ($odd[0]->sportsbook_id == 158 && $odd[0]->league_id == 5)  || $odd[0]->sportsbook_id == 52)     --}}
       @if ($odd[0]->league_id != $current_league)
         <!--  <h4 class="title text-center">
@@ -42,6 +50,7 @@ use Carbon\Carbon;
             </div>
          </h4> -->
 @endif
+
 <div class="events desktop_view">
     <section class="desktop-container">
         <div class="desktop-container01">
