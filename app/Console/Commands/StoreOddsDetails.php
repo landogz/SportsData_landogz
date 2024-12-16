@@ -76,6 +76,16 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
+        
+
+        try {
+            if ($this->isAllowedScoreTime($currentTime)) {
+                $this->info("Storing scores details...");
+                $this->storeScoresDetails();
+            }
+        } catch (\Throwable $e) {
+            \Log::error("Error checking score time: " . $e->getMessage());
+        }
     
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
@@ -87,14 +97,6 @@ class StoreOddsDetails extends Command
         }
         
         // Wrap `isAllowedScoreTime` for robustness
-        try {
-            if ($this->isAllowedScoreTime($currentTime)) {
-                $this->info("Storing scores details...");
-                $this->storeScoresDetails();
-            }
-        } catch (\Throwable $e) {
-            \Log::error("Error checking score time: " . $e->getMessage());
-        }
     
         $this->info("Process completed successfully.");
     }
