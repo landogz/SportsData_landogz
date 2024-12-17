@@ -338,7 +338,7 @@
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>30-13</td>
             <td style="text-align: center;">&nbsp;3</td>
-            <td class="categories-border-right">HDL</td>
+            <td class="categories-border-right">RFW</td>
             <td>47</td>
             <td class="categories-border-right">Und</td>
         </tr>

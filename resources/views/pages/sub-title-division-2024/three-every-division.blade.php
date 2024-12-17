@@ -81,7 +81,7 @@
                     <h6>RF 3-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 2-5</h6>
+                    <h6>HD 3-3</h6>
                     <h6>RD 1-2</h6>
                 </div>
             </div>
