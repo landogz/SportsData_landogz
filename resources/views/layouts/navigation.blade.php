@@ -147,6 +147,11 @@ select option:disabled {
                                        </select>
                                     </div>
                                 </li>  
+                                
+                                <li class="nav-item">
+                                    <a class="nav-link" href="https://www.playbooksports.com/sdexperts/">SDXperts</a>
+                                   {{-- <a class="nav-link" href="#">ODDS</a> --}}
+                               </li> 
                             </ul>
                         </div>
                       </nav>
