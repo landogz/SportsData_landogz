@@ -332,13 +332,23 @@
             <tr>
                 <td class="first-column"> CHICAGO • M</td>
                 <td style="color: black !important;" class="categories-border-right">12/16</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-12</td>
                 <td style="text-align: center;">-7</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 <td>44</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                    <td class="first-column">@ Seattle</td>
+                    <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">-7</td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -347,15 +357,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-     
-   
-      
-        <tr>
-                <td class="first-column"> CHICAGO • M</td>
-                <td style="color: black !important;" class="categories-border-right">12/16</td>
-                <td colspan="3" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;">5-1 Ou Game Fourteen</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Seattle</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -397,7 +398,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 2-7 • FAVS: 4-5 • DOGS: 1-8</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 2-7 • FAVS: 5-5 • DOGS: 1-8</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -410,8 +411,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 off Non Div Foe</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-8 off Non Div Foe</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,11 +442,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-24</h6>
+                <h6>17-24</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-19</h6>
+                <h6>10-19</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -453,7 +454,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>10-19</h6>
+                <h6>11-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -483,7 +484,7 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>4-6</h6>
+                <h6>5-6</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -504,7 +505,7 @@
             <div class="border-purple-yellow-solid-header-between-white">
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>3-8</h6>
+                    <h6>4-8</h6>
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -512,7 +513,7 @@
                 </div>
                 <div class="border-purple-yellow-solid-header-between-white-inside">
                     <h6>H vs</h6>
-                    <h6>3-5</h6>
+                    <h6>4-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

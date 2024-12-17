@@ -331,11 +331,21 @@
                 <tr>
                     <td class="first-column"> NEW ENGLAND</td>
                     <td style="color: black !important;" class="categories-border-right">12/15</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>30-17</td>
+                    <td style="text-align: center;">-6</td>
+                    <td class="categories-border-right">HFW</td>
+                    <td>46'</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ Carolina</td>
+                    <td style="color: black !important;" class="categories-border-right">12/22</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-6</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>46'</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
@@ -346,15 +356,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
          
-       
-          
-         
-            <tr>
-                <td class="first-column"> NEW ENGLAND</td>
-                <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;">5-1 Ou Game Fourteen</td>
-            </tr>
             <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -388,7 +389,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 5-5 • FAVS: 2-6 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 5-5 • FAVS: 3-6 • DOGS: 6-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -401,8 +402,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-1 Home off Loss vs -500</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-1 Home off Loss vs -500</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -416,8 +417,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-4 Ou -500 vs Non Div</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-4 Ou -500 vs Non Div</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -432,11 +433,11 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-21</h6>
+                <h6>23-21</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-13</h6>
+                <h6>7-13</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -474,7 +475,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>2-8</h6>
+                <h6>3-8</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -533,7 +534,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>12-12</h6>
+                    <h6>13-12</h6>
                 </div>
             </div>
         </div>

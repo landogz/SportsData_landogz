@@ -331,13 +331,23 @@
         <tr>
             <td class="first-column">@ Arizona</td>
             <td style="color: black !important;" class="categories-border-right">12/15</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>17-30</td>
             <td style="text-align: center;">&nbsp;6</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RDL</td>
             <td>46'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
+        <tr>
+                <td class="first-column">@ Buffalo •</td>
+                <td style="color: black !important;" class="categories-border-right">12/22</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -346,15 +356,6 @@
                 <td colspan="4">GAME NO. MRT</td>
             </tr>   
       
-    
-     
-  
-        <tr>
-                <td class="first-column">@ Arizona</td>
-                <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="2" style="color: black !important;">3-0 L3</td>
-                <td colspan="4" style="color: black !important;">1-4 ATS Game Fourteen</td>
-            </tr>
         <tr>
                 <td class="first-column">@ Buffalo •</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -388,7 +389,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-6 • FAVS: 3-5 • DOGS: 5-6</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-7 • FAVS: 3-5 • DOGS: 5-7</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -451,7 +452,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>4-5</h6>
+                <h6>4-6</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -459,7 +460,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
@@ -478,7 +479,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-12</h6>
+                <h6>13-13</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -525,7 +526,7 @@
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>7-18</h6>
+                    <h6>7-19</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

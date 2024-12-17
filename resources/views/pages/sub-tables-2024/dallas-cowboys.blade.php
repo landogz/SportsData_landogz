@@ -190,13 +190,23 @@
             <tr>
                 <td class="first-column">@ Carolina</td>
                 <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>30-14</td>
                 <td style="text-align: center;">&nbsp;2'</td>
-                <td class="categories-border-right"></td>
-                <td>43</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">ADW</td>
+                <td>42'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                    <td class="first-column">TAMPA BAY</td>
+                    <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -204,15 +214,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-      
-     
-      
-        <tr>
-                <td class="first-column">@ Carolina</td>
-                <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">TAMPA BAY</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -252,7 +253,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 6-5 • FAVS: 9-6 • DOGS: 2-3 </h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 7-5 • FAVS: 9-6 • DOGS: 3-3 </h6>
         
     </div>
 
@@ -281,8 +282,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU Away vs Foe off Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 oU Away vs Foe off Ndiv</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -316,7 +317,7 @@
         <div class="tendecies-blue-wrapper-table-between-border">
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>23-17</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -324,11 +325,11 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>9-10</h6>
+                <h6>10-10</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-12</h6>
+                <h6>16-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -343,7 +344,7 @@
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>10-11</h6>
+                <h6>11-11</h6>
             </div>
             <div class="tendecies-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
