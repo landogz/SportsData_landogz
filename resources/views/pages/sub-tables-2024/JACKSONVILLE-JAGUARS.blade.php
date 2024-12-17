@@ -330,13 +330,24 @@
         <tr>
             <td class="first-column">NY JETS</td>
             <td style="color: black !important;" class="categories-border-right">12/15</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>25-32</td>
             <td style="text-align: center;">&nbsp;3'</td>
-            <td class="categories-border-right"></td>
-            <td>40'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HDL</td>
+            <td>41'</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
+    
+        <tr>
+                <td class="first-column">@ Las Vegas</td>
+                <td style="color: black !important;" class="categories-border-right">12/22</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -346,14 +357,6 @@
             </tr>
       
     
-     
-       
-        <tr>
-                <td class="first-column">NY JETS</td>
-                <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">@ Las Vegas</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -387,7 +390,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-7 • FAVS: 2-4 • DOGS: 6-8</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 5-7 • FAVS: 2-4 • DOGS: 6-9</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">
@@ -432,7 +435,7 @@
         <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-border">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>17-20</h6>
+                <h6>17-21</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -440,11 +443,11 @@
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>13-15</h6>
+                <h6>13-16</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-14</h6>
+                <h6>13-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -470,7 +473,7 @@
         <div class="">
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>8-18</h6>
+                <h6>8-19</h6>
             </div>
             <div class="tendecies-golden-with-blue-green-black-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -533,7 +536,7 @@
                 </div>
                 <div class="border-golden-with-blue-green-black-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>10-14</h6>
+                    <h6>10-15</h6>
                 </div>
             </div>
         </div>

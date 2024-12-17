@@ -329,13 +329,23 @@
                 <tr>
                     <td class="first-column">@ Jacksonville</td>
                     <td style="color: black !important;" class="categories-border-right">12/15</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>32-25</td>
                     <td style="text-align: center;">-3'</td>
-                    <td class="categories-border-right"></td>
-                    <td>40'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">RFW</td>
+                    <td>41'</td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
+                <tr>
+                        <td class="first-column">LA RAMS</td>
+                        <td style="color: black !important;" class="categories-border-right">12/22</td>
+                        <td class="categories-border-right" style="text-align: center !important;"></td>
+                        <td></td>
+                        <td style="text-align: center;"></td>
+                        <td class="categories-border-right"></td>
+                        <td></td>
+                        <td class="categories-border-right"></td>
+                    </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -344,13 +354,6 @@
                 <td colspan="4" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-      
-        <tr>
-                <td class="first-column">@ Jacksonville</td>
-                <td style="color: black !important;" class="categories-border-right">12/15</td>
-                <td colspan="2" style="color: black !important;">1-3 L4</td>
-                <td colspan="4" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">LA RAMS</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
@@ -385,7 +388,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-7 • FAVS: 1-4 • DOGS: 7-7</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 5-7 • FAVS: 2-4 • DOGS: 7-7</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -448,11 +451,11 @@
         <div class="tendecies-medium-green-wrapper-table-between-border">
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-24</h6>
+                <h6>13-24</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-8</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -460,7 +463,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>10-16</h6>
+                <h6>11-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -479,7 +482,7 @@
             </div>
             <div class="tendecies-medium-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>5-3</h6>
+                <h6>5-4</h6>
             </div>
         </div>
     </div>
@@ -530,7 +533,7 @@
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-11</h6>
+                    <h6>12-11</h6>
                 </div>
             </div>
         </div>

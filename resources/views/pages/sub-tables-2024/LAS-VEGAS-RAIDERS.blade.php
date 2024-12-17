@@ -333,13 +333,23 @@
             <tr>
                 <td class="first-column">ATLANTA M</td>
                 <td style="color: black !important;" class="categories-border-right">12/16</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td>44</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>9-15</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">HDT</td>
+                <td>44'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
+            <tr>
+                    <td class="first-column">JACKSONVILLE</td>
+                    <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td class="categories-border-right"></td>
+                    <td></td>
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -348,14 +358,6 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-      
-      
-        <tr>
-                <td class="first-column">ATLANTA M</td>
-                <td style="color: black !important;" class="categories-border-right">12/16</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">JACKSONVILLE</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
