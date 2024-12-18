@@ -77,6 +77,7 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
+        $this->storeScoresDetails();
         
 
         try {
