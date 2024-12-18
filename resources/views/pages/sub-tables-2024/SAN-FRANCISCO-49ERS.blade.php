@@ -401,7 +401,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-6 L18 Games ( 6-3 Div )</h6>
+                <h6>13-6 L19 Games ( 6-3 Div )</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
