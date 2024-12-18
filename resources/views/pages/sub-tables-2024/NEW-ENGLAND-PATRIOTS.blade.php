@@ -412,7 +412,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 vs 500+ off ATS Win</h6>
+                <h6>2-9 vs 500- off ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
