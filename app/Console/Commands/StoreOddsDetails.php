@@ -3,13 +3,12 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
+
 use App\Libraries\RequestResponse;
 use App\Models\Odds;
 use App\Models\OpenOdds;
 use App\Models\Scores;
 use App\Models\LastHour;
-
 
 class StoreOddsDetails extends Command
 {
@@ -77,18 +76,7 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
-        $this->storeScoresDetails();
-        
-
-        try {
-            if ($this->isAllowedScoreTime($currentTime)) {
-                $this->info("Storing scores details...");
-                $this->storeScoresDetails();
-            }
-        } catch (\Throwable $e) {
-            \Log::error("Error checking score time: " . $e->getMessage());
-        }
-    
+        $this->storeScoresDetails($this->getSportsScores()->data);
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
             $this->storeOddsDetails($current_odds_data);
@@ -97,8 +85,13 @@ class StoreOddsDetails extends Command
             $this->storeLastHourValue($this->last_hour_details);
             \Log::info("Odds and open odds stored at {$currentTime->format('H:i')}");
         }
-        
-        // Wrap `isAllowedScoreTime` for robustness
+    
+        // Additional scores task for specific time range and minutes
+        if ($this->isAllowedScoreTime($currentTime)) {
+            $this->info("Storing scores details...");
+            $this->storeScoresDetails($this->getSportsScores()->data);
+            \Log::info("Scores stored at {$currentTime->format('H:i')}");
+        }
     
         $this->info("Process completed successfully.");
     }
@@ -124,25 +117,17 @@ class StoreOddsDetails extends Command
      */
     protected function isAllowedScoreTime($currentTime)
     {
+        // Define the time range (9:00 AM to 3:00 AM)
+        $startTime = now()->setTime(9, 0);
+        $endTime = now()->addDay()->setTime(3, 0);
+    
         // Define allowed minutes
         $allowedMinutes = ['08', '18', '28', '38', '48', '58'];
     
-        // Define the time range (9:00 AM today to 3:00 AM the next day)
-        $today = now();
-        $startTime = $today->copy()->setTime(9, 0);
-        $endTime = $today->copy()->addDay()->setTime(3, 0);
-    
-        // Check if current time is in the valid range
-        $isInTimeRange = ($currentTime->between($startTime, $today->copy()->endOfDay())) || 
-                         ($currentTime->between($today->copy()->startOfDay(), $endTime));
-    
-        // Check if current minutes are allowed
-        $isAllowedMinute = in_array($currentTime->format('i'), $allowedMinutes);
-    
-        // Return true only if both conditions are satisfied
-        return $isInTimeRange && $isAllowedMinute;
+        // Check if the current time is within the allowed range and minutes
+        return $currentTime->between($startTime, $endTime) &&
+               in_array($currentTime->format('i'), $allowedMinutes);
     }
-    
     
     public function getCurrentSportsLines($sport = null, $event_id = null)
     {
@@ -524,126 +509,51 @@ class StoreOddsDetails extends Command
          *
         */
     }
-    private function curl_get_request($url)
-    {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        $response = curl_exec($ch);
-        curl_close($ch);
 
-        return $response;
-    }
-    private function parsePeriodSummary($periodSummary)
+    public function storeScoresDetails($scores = array())
     {
-        $summary = [];
-    
-        // Check if $periodSummary exists and is iterable
-        if (isset($periodSummary) && $periodSummary->period) {
-            foreach ($periodSummary->period as $period) {
-                $scores = [];
-                if (isset($period->score)) {
-                    foreach ($period->score as $score) {
-                        $scores[] = [
-                            'rot' => (int) $score['rot'],
-                            'value' => (int) $score['value'],
-                        ];
-                    }
-                }
-    
-                $summary[] = [
-                    'name' => (string) $period['name'],
-                    'description' => (string) $period['description'],
-                    'time' => (string) $period['time'],
-                    'period_id' => (string) $period['period_id'],
-                    'scores' => $scores,
-                ];
-            }
-        }
-    
-        return $summary;
-    }
-    public function storeScoresDetails()
-    {
-        // $scores_details = array();
+        $scores_details = array();
         
-        // if(count($scores) > 0):
-        //     foreach($scores as $score_data):
-        //         $data = array();
-        //         $data['event_id'] = $score_data->id ?? null;
-        //         $data['league_id'] = $score_data->league_id ?? null;
-        //         $data['away_rot'] = $score_data->away_rot ?? null;
-        //         $data['home_rot'] = $score_data->home_rot ?? null;
-        //         $data['away_score'] = $score_data->away_score ?? null;
-        //         $data['home_score'] = $score_data->home_score ?? null;
-        //         $data['away_score_ext'] = $score_data->away_score_ext ?? null;
-        //         $data['home_score_ext'] = $score_data->home_score_ext ?? null;
-        //         $data['description'] = $score_data->description ?? null;
-        //         $data['time'] = $score_data->time ?? null;
-        //         $data['period'] = $score_data->period ?? null;
-        //         $data['period_id'] = $score_data->period_id ?? null;
-        //         $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
-        //         $data['created_at'] = date('Y-m-d H:i:s');
+        if(count($scores) > 0):
+            foreach($scores as $score_data):
+                $data = array();
+                $data['event_id'] = $score_data->id ?? null;
+                $data['league_id'] = $score_data->league_id ?? null;
+                $data['away_rot'] = $score_data->away_rot ?? null;
+                $data['home_rot'] = $score_data->home_rot ?? null;
+                $data['away_score'] = $score_data->away_score ?? null;
+                $data['home_score'] = $score_data->home_score ?? null;
+                $data['away_score_ext'] = $score_data->away_score_ext ?? null;
+                $data['home_score_ext'] = $score_data->home_score_ext ?? null;
+                $data['description'] = $score_data->description ?? null;
+                $data['time'] = $score_data->time ?? null;
+                $data['period'] = $score_data->period ?? null;
+                $data['period_id'] = $score_data->period_id ?? null;
+                $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
+                $data['created_at'] = date('Y-m-d H:i:s');
 
-        //         array_push($scores_details, $data);
+                array_push($scores_details, $data);
 
-        //         if(count($scores_details) == 1000):
-        //             $this->upsertScores($scores_details);
-        //             $scores_details = array();
-        //         endif;
-        //     endforeach;
-        // endif;
+                if(count($scores_details) == 1000):
+                    $this->upsertScores($scores_details);
+                    $scores_details = array();
+                endif;
+            endforeach;
+        endif;
 
-        // if(count($scores_details) > 0):
-        //     $this->upsertScores($scores_details);
-        // endif;
-
-        $donbest_url = 'http://xml.donbest.com/v2/';
-        $token = 'H!T-u8!J5hC-I!!i';
-    
-
-    $score_xml = $this->curl_get_request($donbest_url . 'score/?token=' . $token);
-    $Newscore_xml = simplexml_load_string($score_xml);
-
-    foreach (array_chunk($Newscore_xml->event, 1000) as $batch) {
-        $scores_details = array_map(function ($event) {
-            return [
-                'event_id' => (int) ($event['id'] ?? 0),
-                'league_id' => (int) ($event['league_id'] ?? 0),
-                'away_rot' => (int) ($event['away_rot'] ?? 0),
-                'home_rot' => (int) ($event['home_rot'] ?? 0),
-                'away_score' => (int) ($event->current_score['away_score'] ?? 0),
-                'home_score' => (int) ($event->current_score['home_score'] ?? 0),
-                'description' => (string) ($event->current_score['description'] ?? ''),
-                'time' => (string) ($event->current_score['time'] ?? ''),
-                'period' => (string) ($event->current_score['period'] ?? ''),
-                'period_id' => (string) ($event->current_score['period_id'] ?? ''),
-                'away_score_ext' => (string) ($event->current_score['away_score_ext'] ?? ''),
-                'home_score_ext' => (string) ($event->current_score['home_score_ext'] ?? ''),
-                'period_summary' => json_encode($this->parsePeriodSummary($event->period_summary)) ?: '',
-                'created_at' => now(),
-            ];
-            
-        }, $batch);
-    
-        $this->batchUpsertScores($scores_details);
-        }
+        if(count($scores_details) > 0):
+            $this->upsertScores($scores_details);
+        endif;
     }
 
-    public function batchUpsertScores($scores_details)
+    private function upsertScores($scores_details)
     {
-        try {
-            $chunks = array_chunk($scores_details, 1000);
-            foreach ($chunks as $chunk) {
-                DB::table('scores')->upsert(
-                    $chunk,
-                    ['event_id', 'league_id'],
-                    ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at']
-                );
-            }
-        } catch (\Exception $e) {
-            Log::error('Failed to batch upsert scores: ' . $e->getMessage());
-        }
+        // Upsert the scores based on event_id and league_id
+        Scores::upsert(
+            $scores_details, // Data to insert or update
+            ['event_id', 'league_id'], // Unique columns to determine if an update is needed
+            ['away_rot', 'home_rot', 'away_score', 'home_score', 'away_score_ext', 'home_score_ext', 'description', 'time', 'period', 'period_id', 'period_summary', 'created_at'] // Columns to update if the record exists
+        );
     }
 
     public function storeLastHourValue($last_hour_details = array()) 
@@ -654,3 +564,4 @@ class StoreOddsDetails extends Command
     }
 
 }
+
