@@ -264,7 +264,1064 @@
 	padding:50px 50px;
 }
 
+.bettor-ranking .ranking-control {
+    margin-bottom: 10px !important;
+    margin-top: -46px;
+}
+.upcoming-match {
+    padding: 0px 0 0px !important;
+}
+
+.authority {
+  padding: 50px 0;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+@media (max-width: 1399.98px) {
+  .authority {
+    padding: 100px 0;
+  }
+}
+@media (max-width: 991.98px) {
+  .authority {
+    padding: 80px 0 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority {
+    padding: 60px 0 30px;
+  }
+}
+.authority:after {
+  position: absolute;
+  content: "";
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  width: 1920px;
+  height: 100%;
+  background: url("../img/authority/shape-3.png") center center no-repeat;
+  background-size: cover;
+  z-index: -1;
+}
+@media (max-width: 1199.98px) {
+  .authority:after {
+    width: 1199px;
+  }
+}
+@media (max-width: 991.98px) {
+  .authority:after {
+    display: none;
+  }
+}
+.authority .all-members {
+  margin: 0 -40px;
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members {
+    margin: 0 -30px;
+  }
+}
+@media (max-width: 991.98px) {
+  .authority .all-members {
+    margin: 0;
+  }
+}
+@media (max-width: 479.98px) {
+  .authority .all-members [class*=col-6] {
+    width: 100%;
+    flex: 100%;
+  }
+}
+.authority .all-members .single-authority-member {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+@media (max-width: 991.98px) {
+  .authority .all-members .single-authority-member {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .single-authority-member {
+    margin-bottom: 30px;
+  }
+}
+.authority .all-members .single-authority-member .part-pic img {
+  width: 190px;
+}
+@media (max-width: 1399.98px) {
+  .authority .all-members .single-authority-member .part-pic img {
+    width: 180px;
+  }
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members .single-authority-member .part-pic img {
+    width: 170px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .authority .all-members .single-authority-member .part-pic img {
+    width: 190px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .single-authority-member .part-pic img {
+    width: 160px;
+  }
+}
+@media (max-width: 479.98px) {
+  .authority .all-members .single-authority-member .part-pic img {
+    width: 170px;
+  }
+}
+.authority .all-members .single-authority-member .part-info {
+  background: url("../img/authority/shape-1.png") center center no-repeat;
+  background-size: contain;
+  padding: 42px 0 25px;
+  display: inline-block;
+  width: 225px;
+  text-align: center;
+  margin-top: 30px;
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members .single-authority-member .part-info {
+    width: 190px;
+    padding: 34px 0 20px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .authority .all-members .single-authority-member .part-info {
+    width: 225px;
+    padding: 39px 0 25px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .single-authority-member .part-info {
+    padding: 32px 0 19px;
+    margin-top: 20px;
+  }
+}
+.authority .all-members .single-authority-member .part-info span {
+  display: block;
+}
+.authority .all-members .single-authority-member .part-info span.member-name {
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 33px;
+  letter-spacing: 0.01em;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+  text-transform: capitalize;
+  margin-bottom: 5px;
+}
+@media (max-width: 1399.98px) {
+  .authority .all-members .single-authority-member .part-info span.member-name {
+    font-size: 21px;
+    line-height: 31px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members .single-authority-member .part-info span.member-name {
+    font-size: 20px;
+    line-height: 30px;
+    margin-bottom: 1px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .single-authority-member .part-info span.member-name {
+    font-size: 18px;
+    line-height: 28px;
+    margin-bottom: 0;
+  }
+}
+.authority .all-members .single-authority-member .part-info span.member-designation {
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 27px;
+  color: rgba(92, 97, 114, 0.8);
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members .single-authority-member .part-info span.member-designation {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .single-authority-member .part-info span.member-designation {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}
+.authority .all-members .row .col-xl-3 {
+  display: flex;
+  justify-content: center;
+}
+.authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info {
+  background: url("../img/authority/shape-2.png") center center no-repeat;
+  background-size: contain;
+  padding: 25px 0 41px;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+@media (max-width: 1199.98px) {
+  .authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info {
+    padding: 19px 0 34px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info {
+    padding: 24px 0 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info {
+    padding: 19px 0 33px;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 575.98px) {
+  .authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member, .authority .all-members .row .col-xl-3:last-child .single-authority-member {
+    flex-direction: column-reverse;
+  }
+  .authority .all-members .row .col-xl-3:nth-child(2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info {
+    background: url("../img/authority/shape-1.png") center center no-repeat;
+    background-size: contain;
+    padding: 29px 0 20px;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+}
+
+
+.bettor-ranking {
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking {
+    padding: 80px 0;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking {
+    padding: 60px 0;
+  }
+}
+.bettor-ranking:after {
+  display: none;
+}
+.bettor-ranking .ranking-control {
+  margin-bottom: 60px;
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .ranking-control {
+    margin-bottom: 50px;
+  }
+}
+@media (max-width: 575.98px) {
+  .bettor-ranking .ranking-control {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .ranking-control {
+    margin-bottom: 30px;
+  }
+}
+.bettor-ranking .ranking-control .nav-pills {
+  justify-content: center;
+  gap: 5px;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 50px;
+  letter-spacing: 0.01em;
+  color: rgba(22, 29, 53, 0.7);
+  text-transform: capitalize;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease-in;
+  height: 50px;
+  padding: 0 30px;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+  opacity: 0.1;
+  transition: all 0.3s ease-in;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link:before {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135.89deg, #D03355 -5.11%, #FB7A6B 97.89%);
+  opacity: 0;
+  transition: all 0.3s ease-in;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .ranking-control .nav-pills .nav-item .nav-link {
+    line-height: 45px;
+    height: 45px;
+    padding: 0 25px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .ranking-control .nav-pills .nav-item .nav-link {
+    line-height: 40px;
+    height: 40px;
+    padding: 0 25px;
+    font-size: 15px;
+  }
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link.active {
+  color: #fff;
+  box-shadow: 0px 9px 37px rgba(0, 0, 0, 0.2);
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link.active:after {
+  opacity: 0;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item .nav-link.active:before {
+  opacity: 1;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item:first-child .nav-link, .bettor-ranking .ranking-control .nav-pills .nav-item:first-child .nav-link:after, .bettor-ranking .ranking-control .nav-pills .nav-item:first-child .nav-link:before {
+  border-radius: 50px 0 0 50px;
+}
+.bettor-ranking .ranking-control .nav-pills .nav-item:last-child .nav-link, .bettor-ranking .ranking-control .nav-pills .nav-item:last-child .nav-link:after, .bettor-ranking .ranking-control .nav-pills .nav-item:last-child .nav-link:before {
+  border-radius: 0 50px 50px 0;
+}
+.bettor-ranking .ran-cont {
+  position: relative;
+}
+.bettor-ranking .ran-cont:after {
+  position: absolute;
+  content: "";
+  top: 0;
+  border-bottom: 1px solid rgba(22, 29, 53, 0.2);
+  width: 99999px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .ran-cont:after {
+    display: none;
+  }
+}
+.bettor-ranking .ran-cont:before {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  border-bottom: 1px solid rgba(22, 29, 53, 0.2);
+  width: 99999px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .ran-cont:before {
+    display: none;
+  }
+}
+.bettor-ranking .all-members {
+  position: relative;
+}
+.bettor-ranking .all-members:after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  border-bottom: 1px solid rgba(22, 29, 53, 0.2);
+  width: 99999px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .all-members:after {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .all-members .single-authority-member .part-info {
+    padding: 33px 0 19px;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3:nth-child(4n+2) {
+  border-right: 1px solid rgba(22, 29, 53, 0.2);
+  border-left: 1px solid rgba(22, 29, 53, 0.2);
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(4n+2) {
+    border: none;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3:nth-child(4n+3) {
+  border-right: 1px solid rgba(22, 29, 53, 0.2);
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(4n+3) {
+    border: none;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+  background: url("../img/authority/shape-2.png") center center no-repeat;
+  background-size: contain;
+  padding: 25px 0 41px;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 19px 0 34px;
+    margin-bottom: 30px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 24px 0 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 19px 0 33px;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 575.98px) {
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member {
+    flex-direction: column-reverse;
+  }
+  .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    background: url("../img/authority/shape-1.png") center center no-repeat;
+    background-size: contain;
+    padding: 33px 0 19px;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member {
+  margin: 50px 0;
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .single-authority-member {
+    margin: 40px 0;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .single-authority-member {
+    margin: 0;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .single-authority-member {
+    margin-bottom: -18px;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member .part-info span.member-designation {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .single-authority-member .part-info span.member-designation {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member .part-info span.member-designation span.winning-number {
+  display: inline-block;
+  color: #4D8E53;
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member .part-info span.member-designation span.losing-number {
+  display: inline-block;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(135.89deg, #D03355 -5.11%, #FB7A6B 97.89%);
+  font-weight: 600;
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member .part-info span.member-designation span.prc {
+  display: inline-block;
+  opacity: 0.7;
+}
+.bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3 {
+  display: flex;
+  justify-content: center;
+}
+.bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+  background: url("../img/authority/shape-2.png") center center no-repeat;
+  background-size: contain;
+  padding: 25px 0 41px;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 19px 0 34px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 24px 0 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    padding: 19px 0 33px;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 575.98px) {
+  .bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member {
+    flex-direction: column-reverse;
+  }
+  .bettor-ranking .all-members .row .col-xl-3 .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info {
+    background: url("../img/authority/shape-1.png") center center no-repeat;
+    background-size: contain;
+    padding: 29px 0 20px;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+}
+.bettor-ranking .sports-body {
+  margin-top: 80px;
+  padding: 40px;
+  padding-top: 0;
+  box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body {
+    padding: 30px;
+    padding-top: 0;
+  }
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .sports-body {
+    border-radius: 0;
+    overflow: scroll;
+  }
+  .bettor-ranking .sports-body::-webkit-scrollbar {
+    width: 0px !important;
+    height: 6px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body {
+    margin-top: 60px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .sports-body {
+    margin-top: 50px;
+  }
+}
+@media (max-width: 575.98px) {
+  .bettor-ranking .sports-body {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body {
+    padding: 20px;
+    padding-top: 0;
+    margin-top: 49px;
+  }
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .sports-body .playing-sports-all {
+    width: 1056px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all {
+    width: 984px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title {
+  padding: 40px 0;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title {
+    padding: 30px 0;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title {
+    font-size: 16px;
+    line-height: 26px;
+    margin-bottom: 0;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 2px;
+  background: url("../img/playing-bet/shape/line-shape-1.png") left top repeat-x;
+  background-position: 1px;
+  z-index: -1;
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title:after {
+    display: none;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title span.title-text {
+  background: #fff;
+  padding-right: 30px;
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title span.title-text {
+    padding-right: 0;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title span.match-quantity {
+  float: right;
+  background: #fff;
+  padding-left: 30px;
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .tournament-title span.match-quantity {
+    padding-left: 0;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid rgba(22, 29, 53, 0.2);
+  border-radius: 10px;
+  padding: 10px 45px 10px 30px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match {
+    padding: 10px 30px 10px 30px;
+  }
+}
+@media (max-width: 1199.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match {
+    padding: 10px 25px 10px 25px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match {
+    flex-wrap: wrap;
+    padding: 15px;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+    -moz-column-gap: 35px;
+         column-gap: 35px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match {
+    padding: 15px;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:last-child {
+  margin-bottom: 0;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .flag-img, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd,
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status {
+  position: relative;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .flag-img:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after,
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+  content: "Country";
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 19px;
+  color: #5C6172;
+  letter-spacing: 0.02em;
+  position: absolute;
+  top: -60px;
+  background: #fff;
+  z-index: 2;
+  padding: 0 10px;
+  left: -10px;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .flag-img:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after,
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    top: -56px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .flag-img:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after,
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    font-size: 16px;
+    line-height: 18px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .flag-img:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after,
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    top: -50px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after {
+  content: "Event";
+  top: -66px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after {
+    top: -61px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after {
+    top: -57px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .event:after {
+    top: -50px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after {
+  content: "Bet Slip";
+  top: -77px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after {
+    top: -72px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after {
+    top: -66px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-slip:after {
+    top: -60px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after {
+  content: "Type";
+  top: -77px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after {
+    top: -72px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after {
+    top: -66px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-type:after {
+    top: -60px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after {
+  content: "Bet";
+  top: -77px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after {
+    top: -72px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after {
+    top: -66px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .bet-amount:after {
+    top: -60px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after {
+  content: "Odd";
+  top: -77px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after {
+    top: -72px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after {
+    top: -66px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .b-odd:after {
+    top: -60px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after {
+  content: "Date";
+  top: -69px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after {
+    top: -64px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after {
+    top: -57px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .date-n-time:after {
+    top: -51px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+  content: "Status";
+  top: -77px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    top: -72px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    top: -66px;
+  }
+}
+@media (max-width: 479.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match:first-child .status:after {
+    top: -60px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .flag-img {
+  height: 60px;
+}
+@media (max-width: 1399.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .flag-img {
+    height: 50px;
+  }
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .flag-img {
+    height: 45px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .flag-img img {
+  height: 100%;
+  width: auto;
+  border-radius: 50%;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team {
+  display: flex;
+  gap: 30px;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team .s-team {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team .s-team:first-child {
+  position: relative;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team .s-team:first-child:after {
+  position: absolute;
+  content: "";
+  right: -20px;
+  height: 1px;
+  width: 10px;
+  background: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+  opacity: 0.5;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team .s-team img.team-icon {
+  height: 22px;
+  width: auto;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .part-team .s-team span.team-name {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+  opacity: 0.8;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .event-name {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+  color: rgba(92, 97, 114, 0.5);
+  display: block;
+  margin-bottom: -6px;
+  margin-top: 7px;
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .event .event-name {
+    margin-top: 2px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .b-slip span.slip-number, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .bet-type span.text,
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .bet-amount span.text, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .b-odd span.text {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.05em;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .b-slip span.slip-number, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .bet-type span.text,
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .bet-amount span.text, .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .b-odd span.text {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .date-n-time {
+  margin: -6px 0 -7px;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .date-n-time span {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .date-n-time span.date {
+  color: rgba(92, 97, 114, 0.5);
+  margin-bottom: -4px;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .date-n-time span.time {
+  color: #4D8E53;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .status span {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.05em;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .status span.lost {
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(135.89deg, #D03355 -5.11%, #FB7A6B 97.89%);
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .status span.win {
+  color: #4D8E53;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .profit span.text {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0.05em;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+}
+@media (max-width: 991.98px) {
+  .bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .profit span.text {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .profit span.text.lost {
+  position: relative;
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .profit span.text.lost:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(144.14deg, #4D233F -11.44%, #305B9F 123.42%);
+}
+.bettor-ranking .sports-body .playing-sports-all .single-tournament .all-tournament-match .single-t-match .profit span.text.win {
+  background: unset;
+  -webkit-text-fill-color: unset;
+  -webkit-background-clip: unset;
+  color: #4D8E53;
+}
+.bettor-ranking .sports-body .playing-sports-all.no-tabs-here .single-tournament {
+  margin-bottom: 30px;
+}
+.bettor-ranking .sports-body .playing-sports-all.no-tabs-here .single-tournament:last-child {
+  margin-bottom: 0;
+}/*# sourceMappingURL=style.css.map */
+
+
+.bettor-ranking .all-members .row .col-xl-3:nth-child(4n+2) {
+     border-right: 0px solid rgba(22, 29, 53, 0.2) !important; 
+     border-left: 0px solid rgba(22, 29, 53, 0.2) !important; 
+}
+
+.bettor-ranking .all-members .row .col-xl-3:nth-child(4n+3) {
+     border-right: 0px solid rgba(22, 29, 53, 0.2) !important; 
+}
+
+
+.bettor-ranking .all-members:after {
+    border-bottom: 0px solid rgba(22, 29, 53, 0.2) !important; 
+}
+.bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member .part-info, .authority .all-members .row .col-xl-3:last-child .single-authority-member .part-info ,.authority .all-members .single-authority-member .part-info{
+    background: url(https://www.playbooksports.com/sdexperts/assets/img/authority/shape-1.png) center center no-repeat !important;
+    
+    background-size: contain !important;
+    padding: 42px 0 25px !important;
+    display: inline-block !important;
+    width: 270px !important;
+    text-align: center !important;
+    margin-top: 0px !important;
+}
+.bettor-ranking .all-members .row .col-xl-3 .single-authority-member {
+    margin: 0px 0 !important;
+}
+.part-pic {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 20px;
+}
 </style>
+
+{{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
+
+<link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/animate.css">
+<link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/animate.min.css">
 <div id="winloss" style="margin-top:50px;">
 	<div class="row justify-content-center">
 	            <div class="container" style="padding-left: 0px;    padding-right: 0px;">
@@ -1144,6 +2201,77 @@
 	    </div>
 	</div>
 	<!-- upcoming match end -->
+	
+
+	  <!-- bettor ranking begin -->
+	  <div class="authority bettor-ranking" style="display:none;">
+		<div class="global-shape style-3">
+			<img src="assets/img/shapes/shape-1.png" alt="" data-aos="fade-left" data-aos-duration="500" data-aos-offset="200" data-aos-easing="ease-in" data-aos-delay="400">
+		</div>
+		<div class="container">
+			<div class="section-title" style="    padding: unset;">
+				<!-- <h3 class="sub-title">Experts</h3> -->
+				<h2 class="title">SDXperts</h2>
+			</div>
+		</div>
+		<div class="ranking-control">
+			<ul class="nav nav-pills" id="rank-tab" role="tablist">
+				<li class="nav-item" role="presentation">
+					<button class="nav-link active" id="rank-all-tab" data-bs-toggle="pill" data-bs-target="#rank-all" type="button" role="tab" aria-controls="rank-all" aria-selected="true">Yesterday Tickets</button>
+				</li>
+				<li class="nav-item" role="presentation">
+					<button class="nav-link" id="rank-win-tab" data-bs-toggle="pill" data-bs-target="#rank-win" type="button" role="tab" aria-controls="rank-win" aria-selected="false">Quick Look</button>
+				</li>
+				<li class="nav-item" role="presentation">
+					<button class="nav-link" id="rank-lose-tab" data-bs-toggle="pill" data-bs-target="#rank-lose" type="button" role="tab" aria-controls="rank-lose" aria-selected="false">Last 30 Days</button>
+				</li>
+				<li class="nav-item" role="presentation">
+					<button class="nav-link" id="rank-90-tab" data-bs-toggle="pill" data-bs-target="#rank-90" type="button" role="tab" aria-controls="rank-90" aria-selected="false">Overall</button>
+				</li>
+				<!-- <li class="nav-item" role="presentation">
+					<button class="nav-link" id="rank-lose-tab" data-bs-toggle="pill" data-bs-target="#rank-lose" type="button" role="tab" aria-controls="rank-lose" aria-selected="false">NFL Leaders</button>
+				</li> -->
+			</ul>
+		</div>
+		<div class="container ran-cont">
+			<div class="tab-content" id="rank-tabContent">
+				<div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
+					<div class="all-members">
+						<div class="row g-lg-0 g-5">
+							<div id="capper-container" class="row">
+								<!-- Dynamically populated capper data will go here -->
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="rank-win" role="tabpanel" aria-labelledby="rank-win-tab">
+					<div class="all-members">
+						<div class="row g-lg-0 g-5">
+						asdasd
+
+
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="rank-lose" role="tabpanel" aria-labelledby="rank-lose-tab">
+					<div class="all-members">
+						<div class="row g-lg-0 g-5">
+					adasdasd
+
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="rank-90" role="tabpanel" aria-labelledby="rank-90-tab">
+					<div class="all-members">
+						<div class="row g-lg-0 g-5">
+						asdsad
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- bettor ranking end -->
 
 </div>
 
@@ -1273,6 +2401,61 @@
 	<!-- news letter end -->
 
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
+		   <!-- jQuery js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
+		   <!-- bootstrap js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/bootstrap.bundle.min.js"></script>
+		   <!-- owl carousel js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/owl.carousel.min.js"></script>
+		   <!-- live clock js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/clock.min.js"></script>
+		   <!-- appear js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery.appear.min.js"></script>
+		   <!-- odometer js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/odometer.min.js"></script>
+		   <!-- overlayScrollbars js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery.overlayScrollbars.min.js"></script>
+		   <!-- main script js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/main.js"></script>
+		   <!-- aos js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/aos.js"></script>
+		   <!-- placing bet js -->
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/placing-bet.js"></script>
+
+<script>
+	$(document).ready(function() {
+		// Make the AJAX request to the API
+		$.ajax({
+			url: 'fetchData_yesterday',
+			type: 'GET',
+			dataType: 'json',
+			success: function(response) {
+				// Process the response as usual
+				$.each(response, function(index, item) {
+					var htmlContent = `
+						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+							<div class="single-authority-member">
+								<div class="part-pic">
+									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+								</div>
+								<div class="part-info">
+									<span class="member-name">${item.ecapper_name}</span>
+									<span class="member-designation">
+										<span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
+									</span>
+								</div>
+							</div>
+						</div>
+					`;
+					$('#capper-container').append(htmlContent);
+				});
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX request failed:', error);
+			}
+		});
+	});
+	</script>
 <script>
 
 document.addEventListener("DOMContentLoaded", function() {

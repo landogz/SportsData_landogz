@@ -345,9 +345,9 @@
                         <td style="color: black !important;" class="categories-border-right">12/22</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
-                        <td style="text-align: center;">&nbsp;</td>
+                        <td style="text-align: center;">-3'</td>
                         <td class="categories-border-right"></td>
-                        <td></td>
+                        <td>46'</td>
                         <td class="categories-border-right"></td>
                     </tr>
 
