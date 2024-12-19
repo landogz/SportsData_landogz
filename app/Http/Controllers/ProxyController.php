@@ -39,4 +39,20 @@ class ProxyController extends Controller
 
         return response()->json($response->json());
     }
+    public function fetchData_7(Request $request)
+    {
+        $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
+            'timeframe' => 'yesterday'
+        ]);
+
+        return response()->json($response->json());
+    }
+    public function fetchData_30(Request $request)
+    {
+        $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
+            'timeframe' => 'yesterday'
+        ]);
+
+        return response()->json($response->json());
+    }
 }
