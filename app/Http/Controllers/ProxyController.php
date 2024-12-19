@@ -31,4 +31,12 @@ class ProxyController extends Controller
             return response()->json(['error' => 'Failed to fetch data'], $response->status());
         }
     }
+    public function fetchData_yesterday(Request $request)
+    {
+        $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
+            'timeframe' => 'yesterday'
+        ]);
+
+        return response()->json($response->json());
+    }
 }
