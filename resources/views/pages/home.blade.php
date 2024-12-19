@@ -2204,7 +2204,7 @@
 	
 
 	  <!-- bettor ranking begin -->
-	  <div class="authority bettor-ranking" style="display:none;">
+	  <div class="authority bettor-ranking" style="display: none;">
 		<div class="global-shape style-3">
 			<img src="assets/img/shapes/shape-1.png" alt="" data-aos="fade-left" data-aos-duration="500" data-aos-offset="200" data-aos-easing="ease-in" data-aos-delay="400">
 		</div>
