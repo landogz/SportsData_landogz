@@ -42,7 +42,7 @@ class ProxyController extends Controller
     public function fetchData_7(Request $request)
     {
         $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
-            'timeframe' => 'yesterday'
+            'timeframe' => 'last_7_days'
         ]);
 
         return response()->json($response->json());
@@ -50,7 +50,15 @@ class ProxyController extends Controller
     public function fetchData_30(Request $request)
     {
         $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
-            'timeframe' => 'yesterday'
+            'timeframe' => 'last_30_days'
+        ]);
+
+        return response()->json($response->json());
+    }
+    public function fetchData_all(Request $request)
+    {
+        $response = Http::get('https://www.playbooksports.com/sdexperts/api.php', [
+            'timeframe' => 'overall'
         ]);
 
         return response()->json($response->json());

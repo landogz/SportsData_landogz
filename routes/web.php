@@ -307,5 +307,8 @@ Route::get('/getlogo/{id}', [ProxyController::class, 'get_logo']);
 Route::get('/fetch-data-api', [ProxyController::class, 'fetchData_api']);
 
 Route::get('/fetchData_yesterday', [ProxyController::class, 'fetchData_yesterday']);
+Route::get('/fetchData_7', [ProxyController::class, 'fetchData_7']);
+Route::get('/fetchData_30', [ProxyController::class, 'fetchData_30']);
+Route::get('/fetchData_all', [ProxyController::class, 'fetchData_all']);
 
 // Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');

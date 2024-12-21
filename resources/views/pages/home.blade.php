@@ -2204,7 +2204,7 @@
 	
 
 	  <!-- bettor ranking begin -->
-	  <div class="authority bettor-ranking" style="display: none;">
+	  <div class="authority bettor-ranking" style="display: block;">
 		<div class="global-shape style-3">
 			<img src="assets/img/shapes/shape-1.png" alt="" data-aos="fade-left" data-aos-duration="500" data-aos-offset="200" data-aos-easing="ease-in" data-aos-delay="400">
 		</div>
@@ -2247,7 +2247,9 @@
 				<div class="tab-pane fade" id="rank-win" role="tabpanel" aria-labelledby="rank-win-tab">
 					<div class="all-members">
 						<div class="row g-lg-0 g-5">
-						asdasd
+							<div id="capper-container_1" class="row">
+								<!-- Dynamically populated capper data will go here -->
+							</div>
 
 
 						</div>
@@ -2256,15 +2258,18 @@
 				<div class="tab-pane fade" id="rank-lose" role="tabpanel" aria-labelledby="rank-lose-tab">
 					<div class="all-members">
 						<div class="row g-lg-0 g-5">
-					adasdasd
-
+							<div id="capper-container_2" class="row">
+								<!-- Dynamically populated capper data will go here -->
+							</div>
 						</div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="rank-90" role="tabpanel" aria-labelledby="rank-90-tab">
 					<div class="all-members">
 						<div class="row g-lg-0 g-5">
-						asdsad
+							<div id="capper-container_3" class="row">
+								<!-- Dynamically populated capper data will go here -->
+							</div>
 						</div>
 					</div>
 				</div>
@@ -2448,6 +2453,102 @@
 						</div>
 					`;
 					$('#capper-container').append(htmlContent);
+				});
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX request failed:', error);
+			}
+		});
+
+
+		$.ajax({
+			url: 'fetchData_7',
+			type: 'GET',
+			dataType: 'json',
+			success: function(response) {
+				// Process the response as usual
+				$.each(response, function(index, item) {
+					var htmlContent = `
+						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+							<div class="single-authority-member">
+								<div class="part-pic">
+									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+								</div>
+								<div class="part-info">
+									<span class="member-name">${item.ecapper_name}</span>
+									<span class="member-designation">
+										<span class="sub-title">7 Day Graded Results</span>
+										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+									</span>
+								</div>
+							</div>
+						</div>
+					`;
+					$('#capper-container_1').append(htmlContent);
+				});
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX request failed:', error);
+			}
+		});
+
+		
+		$.ajax({
+			url: 'fetchData_30',
+			type: 'GET',
+			dataType: 'json',
+			success: function(response) {
+				// Process the response as usual
+				$.each(response, function(index, item) {
+					var htmlContent = `
+						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+							<div class="single-authority-member">
+								<div class="part-pic">
+									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+								</div>
+								<div class="part-info">
+									<span class="member-name">${item.ecapper_name}</span>
+									<span class="member-designation">
+										<span class="sub-title" style="font-size: 14px;">30 Day Pick Packages Graded Results</span>
+										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+									</span>
+								</div>
+							</div>
+						</div>
+					`;
+					$('#capper-container_2').append(htmlContent);
+				});
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX request failed:', error);
+			}
+		});
+
+		
+		$.ajax({
+			url: 'fetchData_all',
+			type: 'GET',
+			dataType: 'json',
+			success: function(response) {
+				// Process the response as usual
+				$.each(response, function(index, item) {
+					var htmlContent = `
+						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+							<div class="single-authority-member">
+								<div class="part-pic">
+									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+								</div>
+								<div class="part-info">
+									<span class="member-name">${item.ecapper_name}</span>
+									<span class="member-designation">
+										<span class="sub-title" style="font-size: 14px;">90 Day Pick Packages Graded Results</span>
+										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+									</span>
+								</div>
+							</div>
+						</div>
+					`;
+					$('#capper-container_3').append(htmlContent);
 				});
 			},
 			error: function(xhr, status, error) {
