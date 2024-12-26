@@ -1316,6 +1316,12 @@
     overflow: hidden;
     margin-right: 20px;
 }
+@media (max-width: 575.98px) {
+    .bettor-ranking .all-members .row .col-xl-3:nth-child(2n+2) .single-authority-member {
+         flex-direction: column;
+    }
+
+}
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -2438,7 +2444,7 @@
 				// Process the response as usual
 				$.each(response, function(index, item) {
 					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
 							<div class="single-authority-member">
 								<div class="part-pic">
 									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
@@ -2469,7 +2475,7 @@
 				// Process the response as usual
 				$.each(response, function(index, item) {
 					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
 							<div class="single-authority-member">
 								<div class="part-pic">
 									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
@@ -2501,7 +2507,7 @@
 				// Process the response as usual
 				$.each(response, function(index, item) {
 					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
 							<div class="single-authority-member">
 								<div class="part-pic">
 									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
@@ -2533,7 +2539,7 @@
 				// Process the response as usual
 				$.each(response, function(index, item) {
 					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-6 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
 							<div class="single-authority-member">
 								<div class="part-pic">
 									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
