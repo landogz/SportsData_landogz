@@ -328,12 +328,12 @@
         <tr>
             <td class="first-column">@ TEXAS</td>
             <td class="categories-border-right">12/21</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;11</td>
-            <td class="categories-border-right"></td>
-            <td>52</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>24-38</td>
+            <td style="text-align: center;">&nbsp;13'</td>
+            <td class="categories-border-right">RDL</td>
+            <td>50</td>
+            <td class="categories-border-right">OVR</td>
         </tr> 
             <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
@@ -341,13 +341,7 @@
                     <td colspan="3" style="color: white !important;">ATS SERIES</td>
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
-             
-   <tr>
-    <td class="first-column">@ TEXAS</td>
-    <td class="categories-border-right">12/21</td>
-    <td colspan="3" style="color: black !important;"></td>
-    <td colspan="3" style="color: black !important;">&nbsp</td>
-</tr>
+
       
    <tr>
                 <td class="first-column"></td>
@@ -427,7 +421,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
         <h6 class="fourteen-px">TIGERS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 11-5 • FAVS: 7-3 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 11-6 • FAVS: 7-3 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
@@ -440,18 +434,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 Dogs </h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-3 Dogs </h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs Foe off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-2 vs Foe off Su Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU off ACC Foes</h6>
-                <h6>(  0-0 )</h6>
+                <h6>2-7 oU off ACC Foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

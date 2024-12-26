@@ -322,12 +322,12 @@
                                                 <tr>
                                                     <td class="first-column">@ NOTRE DAME</td>
                                                     <td class="categories-border-right">12/20</td>
-                                                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                                                    <td></td>
-                                                    <td style="text-align: center;">&nbsp;7'</td>
+                                                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                                                    <td>17-27</td>
+                                                    <td style="text-align: center;">&nbsp;7</td>
                                                     <td class="categories-border-right"></td>
                                                     <td>51</td>
-                                                    <td class="categories-border-right"></td>
+                                                    <td class="categories-border-right">Und</td>
                                                 </tr>
                                                 <tr style="background-color: #A71C20;color: white;">
                                                     <td class="first-column"></td> 
@@ -336,19 +336,7 @@
                                                     <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                                                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                                                 </tr>
-                                             
-                                          
-                  
-                                               
-                  
-                                                       
-                  <tr>
-                                                             
-                <td class="first-column">@ NOTRE DAME</td>
-                <td class="categories-border-right">12/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
+                                              <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -428,7 +416,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-indiana">
         <h6 class="fourteen-px">HOOSIERS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 2-0 • FAVS: 0-0 • DOGS: 2-0</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 2-1 • FAVS: 0-0 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
@@ -441,18 +429,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Dogs > 3 Pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 Dogs > 3 Pts</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-1 off DD Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-2 off DD Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>1-4 vs Foe off Away Gm</h6>
-                <h6>( 0-0 )</h6>
+                   <h6>1-5 vs Foe off Away Gm</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

@@ -325,12 +325,12 @@
             <tr>
                 <td class="first-column">@ Penn St</td>
                 <td class="categories-border-right">12/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;8'</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>10-38</td>
+                <td style="text-align: center;">&nbsp;9</td>
                 <td class="categories-border-right"></td>
-                <td>53'</td>
-                <td class="categories-border-right"></td>
+                <td>52</td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #005FAF;color:white;">
                 <td class="first-column"> </td>
@@ -423,7 +423,7 @@
 <div class="dark-red-light-brown-solid-table-smu">
     <div class="border-dark-red-light-brown-solid-header-smu">
         <h6 class="fourteen-px">MUSTANGS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-1 • AWAY: 1-4 • FAVS: 0-5 • DOGS: 1-0</h6> 
+        <h6 class="fourteen-px">HOME: 0-1 • AWAY: 1-5 • FAVS: 0-5 • DOGS: 1-1</h6> 
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu">
@@ -436,18 +436,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Dogs</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 Dogs</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 L6 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-6 L7 Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU All Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-11 oU All Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

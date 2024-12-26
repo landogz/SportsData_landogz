@@ -320,12 +320,12 @@
             <tr>
                 <td class="first-column">vs Indiana </td>
                 <td class="categories-border-right">12/20</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-17</td>
                 <td style="text-align: center;">-7'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
                 <td>51</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">Und</td>
             </tr>
         <tr style="background-color: #001641;color: white;">
                 <td class="first-column"></td>
@@ -335,14 +335,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-         
-         
-       <tr>
-                <td class="first-column">vs Indiana </td>
-                <td class="categories-border-right">12/20</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
+          <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -421,7 +414,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">IRISH Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 5-2 • FAVS: 3-0 • DOGS: 2-2</h6>
+        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 5-2 • FAVS: 4-0 • DOGS: 2-2</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">
@@ -434,18 +427,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 L5 Games ( All Favs )</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 L5 Games ( All Favs )</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 vs Foes off DD Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-5 vs Foes off DD Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 oU Line 51 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 oU Line 51 > pts</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">
