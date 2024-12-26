@@ -325,12 +325,12 @@
             <tr>
                 <td class="first-column">vs Tennesse</td>
                 <td class="categories-border-right">12/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>42-17</td>
                 <td style="text-align: center;">-7'</td>
-                <td class="categories-border-right"></td>
-                <td>47'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFW</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: #CD1446;color: white;">
             <td class="first-column"></td>
@@ -424,7 +424,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 5-5 • FAVS: 4-4 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 5-5 • FAVS: 5-4 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">

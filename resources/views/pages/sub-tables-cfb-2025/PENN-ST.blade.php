@@ -326,12 +326,12 @@
         <tr>
             <td class="first-column"> vs Smu </td>
             <td class="categories-border-right">12/21</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-8'</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>38-10</td>
+            <td style="text-align: center;">-9</td>
             <td class="categories-border-right"></td>
-            <td>53'</td>
-            <td class="categories-border-right">OVR</td>
+            <td>52</td>
+            <td class="categories-border-right">Und</td>
         </tr> 
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
@@ -340,16 +340,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-       
-  
-
-
- <tr>
-                <td class="first-column">vs Smu</td>
-                <td class="categories-border-right">12/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
+        <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -430,7 +421,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">LIONS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 5-3 • FAVS: 3-2 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 5-3 • FAVS: 4-2 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -443,18 +434,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Favs or Dogs +3 <</h6>
-                <h6>( 0-0 )</h6>
+                <h6>11-4 any Favs or Dogs 3 <</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-0 Favs off Su$ Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-0 Favs off Su$ Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 Ou Favs vs Foe off Fav</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-1 Ou Favs vs Foe off Fav</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

@@ -317,12 +317,12 @@
             <tr>
                 <td class="first-column">@ OHIO ST</td>
                 <td class="categories-border-right">12/21</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;7'</td>
-                <td class="categories-border-right"></td>
-                <td>47'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>17-42</td>
+                <td style="text-align: center;">&nbsp;7</td>
+                <td class="categories-border-right">RDL</td>
+                <td>47</td>
+                <td class="categories-border-right">OVR</td>
             </tr> 
         <tr style="background-color: #EA892C;color:white !important;">
                     <td class="first-column"></td>
@@ -332,14 +332,7 @@
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
        
-             
-        
-   <tr>
-                <td class="first-column">@ OHIO ST</td>
-                <td class="categories-border-right">12/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> <tr>
+      <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -418,7 +411,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
         <h6 class="fourteen-px">VOLUNTEERS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 3-2 • FAVS: 2-2 • DOGS: 1-0</h6>
+        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 3-3 • FAVS: 2-2 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
