@@ -354,13 +354,25 @@
             <tr>
                 <td class="first-column">BALTIMORE W</td>
                 <td style="color: black !important;" class="categories-border-right">12/25</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;</td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>2-31</td>
+                <td style="text-align: center;">&nbsp;6'</td>
+                <td class="categories-border-right">HDL</td>
+                <td>47'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
+            
+   
+        <tr>
+            <td class="first-column">@ Tennessee •</td>
+            <td style="color: black !important;" class="categories-border-right">1/5</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">&nbsp;</td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -370,13 +382,6 @@
             </tr>
        
    
-  
-        <tr>
-                <td class="first-column">BALTIMORE W</td>
-                <td style="color: black !important;" class="categories-border-right">12/25</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">@ Tennessee •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -398,7 +403,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 7-4 • FAVS: 3-3 • DOGS: 10-5</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 7-4 • FAVS: 3-3 • DOGS: 10-5</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -442,7 +447,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-22</h6>
+                <h6>18-23</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -450,11 +455,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-15</h6>
+                <h6>15-16</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
@@ -480,7 +485,7 @@
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-18</h6>
+                <h6>10-19</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -535,7 +540,7 @@
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>8-18</h6>
+                    <h6>8-19</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
