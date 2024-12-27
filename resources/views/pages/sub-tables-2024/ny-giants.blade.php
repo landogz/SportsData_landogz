@@ -341,11 +341,21 @@
             <tr>
                     <td class="first-column">@ Atlanta</td>
                     <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>7-34</td>
+                    <td style="text-align: center;">&nbsp;9</td>
+                    <td class="categories-border-right">RDL</td>
+                    <td>42'</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">INDIANAPOLIS</td>
+                    <td style="color: black !important;" class="categories-border-right">12/29</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">&nbsp;9</td>
+                    <td style="text-align: center;">&nbsp;</td>
                     <td class="categories-border-right"></td>
-                    <td>42</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
         <tr class="site-foe">
@@ -355,12 +365,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">@ Atlanta</td>
-                <td style="color: black !important;" class="categories-border-right">12/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 Ou Game Fifteen</td>
-            </tr>
+    
         <tr>
                 <td class="first-column">INDIANAPOLIS</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -396,7 +401,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q4 • ATS RESULTS GAMES 13-17  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-6 • AWAY: 4-5 • FAVS: 1-0 • DOGS: 9-11 </h6>
+        <h6 class="fourteen-px">HOME: 6-6 • AWAY: 4-6 • FAVS: 1-0 • DOGS: 9-12 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">
@@ -409,13 +414,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-12 vs Foe Score 20</h6>
-                <h6>( 0-1 )</h6>
+                <h6>23-14 vs Foe Score 20</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 Dogs 6 > off Su Loss</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-9 Dogs 6 > off Su Loss</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -424,8 +429,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-12 oU Dogs off BB Losses</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-13 oU Dogs off BB Losses</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -459,7 +464,7 @@
         <div class="tendecies-red-wrapper-table-between-border">
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-20</h6>
+                <h6>21-21</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -467,11 +472,11 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>21-17</h6>
+                <h6>21-18</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>15-13</h6>
+                <h6>15-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -486,7 +491,7 @@
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-13</h6>
+                <h6>12-14</h6>
             </div>
             <div class="tendecies-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

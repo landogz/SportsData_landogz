@@ -339,11 +339,21 @@
             <tr>
                     <td class="first-column">@ Dallas</td>
                     <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>24-26</td>
+                    <td style="text-align: center;">-4</td>
+                    <td class="categories-border-right">RFL</td>
+                    <td>47</td>
+                    <td class="categories-border-right">OVR</td>
+                </tr>
+                <tr>
+                    <td class="first-column">CAROLINA •</td>
+                    <td style="color: black !important;" class="categories-border-right">12/29</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-4</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>48</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #B21E3D;color:white;">
@@ -354,12 +364,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-        <tr>
-                <td class="first-column">@ Dallas</td>
-                <td style="color: black !important;" class="categories-border-right">12/22</td>
-                <td colspan="3" style="color: black !important;">^6-2 L8</td>
-                <td colspan="3" style="color: black !important;">0-7 oU Game Fifteen</td>
-            </tr>
+        
         <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -387,7 +392,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-5 • FAVS: 9-5 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-6 • FAVS: 9-6 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">
@@ -405,8 +410,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-11 off SuATS Win</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-12 off SuATS Win</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -450,11 +455,11 @@
         <div class="tendecies-red-brown-wrapper-table-between-border">
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-21</h6>
+                <h6>24-22</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>12-15</h6>
+                <h6>12-16</h6>
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -462,7 +467,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-16</h6>
+                <h6>17-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -481,7 +486,7 @@
             </div>
             <div class="tendecies-red-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>8-7</h6>
+                <h6>8-8</h6>
             </div>
         </div>
     </div>
@@ -524,7 +529,7 @@
             <div class="">
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>10-18</h6>
+                    <h6>10-19</h6>
                 </div>
                 <div class="border-red-brown-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

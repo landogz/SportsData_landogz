@@ -343,11 +343,21 @@
             <tr>
                     <td class="first-column">JACKSONVILLE</td>
                     <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>19-14</td>
+                    <td style="text-align: center;">-1</td>
+                    <td class="categories-border-right">HFW</td>
+                    <td>40</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ New Orleans</td>
+                    <td style="color: black !important;" class="categories-border-right">12/29</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-1</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>40</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr style="background-color: #6D8295;color: white;">
@@ -358,12 +368,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-        <tr>
-                <td class="first-column">JACKSONVILLE</td>
-                <td style="color: black !important;" class="categories-border-right">12/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+     
         <tr>
                 <td class="first-column">@ New Orleans</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -391,7 +396,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 3-6 • FAVS: 3-5 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 3-6 • FAVS: 4-5 • DOGS: 7-5</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
@@ -404,8 +409,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-25 -500 off Home</h6>
-                <h6>( 0-0 )</h6>
+                <h6>12-25 -500 off Home</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -435,11 +440,11 @@
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-17</h6>
+                <h6>22-17</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>11-8</h6>
+                <h6>12-8</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -447,7 +452,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>16-12</h6>
+                <h6>17-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -477,7 +482,7 @@
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>6-3</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
                 <h6>A off Home</h6>

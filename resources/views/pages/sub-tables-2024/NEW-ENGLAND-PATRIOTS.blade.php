@@ -341,11 +341,21 @@
         <tr>
                 <td class="first-column">@ Buffalo •</td>
                 <td style="color: black !important;" class="categories-border-right">12/22</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-24</td>
+                <td style="text-align: center;">&nbsp;14</td>
+                <td class="categories-border-right">RDW</td>
+                <td>48</td>
+                <td class="categories-border-right">Und</td>
+            </tr>
+            <tr>
+                <td class="first-column">LA CHARGERS</td>
+                <td style="color: black !important;" class="categories-border-right">12/29</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;14</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>46'</td>
+                <td></td>
                 <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B0B7BB;color: #fff;">
@@ -356,12 +366,7 @@
                 <td colspan="4">GAME NO. MRT</td>
             </tr>   
       
-        <tr>
-                <td class="first-column">@ Buffalo •</td>
-                <td style="color: black !important;" class="categories-border-right">12/22</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="4" style="color: black !important;"></td>
-            </tr>
+  
         <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -389,7 +394,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 5-7 • FAVS: 3-5 • DOGS: 5-7</h6>
+        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-7 • FAVS: 3-5 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -402,8 +407,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs 500+ off Su Dog Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>10-2 vs 500+ off Su Dog Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -417,8 +422,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Ou w Revenge</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-3 Ou w Revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -452,7 +457,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>4-6</h6>
+                <h6>18-27</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -460,11 +465,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-16</h6>
+                <h6>12-21</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>4-6</h6>
+                <h6>13-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -483,7 +488,7 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>3-8</h6>
+                <h6>4-9</h6>
             </div>
         </div>
     </div>
@@ -515,11 +520,11 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>3-6</h6>
+                    <h6>4-6</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>1-7</h6>
+                    <h6>2-7</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
