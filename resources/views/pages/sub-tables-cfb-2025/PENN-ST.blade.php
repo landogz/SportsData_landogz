@@ -329,7 +329,7 @@
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>38-10</td>
             <td style="text-align: center;">-9</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HFW</td>
             <td>52</td>
             <td class="categories-border-right">Und</td>
         </tr> 

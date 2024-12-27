@@ -328,7 +328,7 @@
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>10-38</td>
                 <td style="text-align: center;">&nbsp;9</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">RDL</td>
                 <td>52</td>
                 <td class="categories-border-right">Und</td>
             </tr>
@@ -338,12 +338,7 @@
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
- <tr>
-                <td class="first-column">@ Penn St</td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">12/21</td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+
             <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
