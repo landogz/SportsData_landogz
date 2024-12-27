@@ -325,7 +325,7 @@
                                                     <td class="categories-border-right" style="text-align: center !important;">L</td>
                                                     <td>17-27</td>
                                                     <td style="text-align: center;">&nbsp;7</td>
-                                                    <td class="categories-border-right"></td>
+                                                    <td class="categories-border-right">RDL</td>
                                                     <td>51</td>
                                                     <td class="categories-border-right">Und</td>
                                                 </tr>
