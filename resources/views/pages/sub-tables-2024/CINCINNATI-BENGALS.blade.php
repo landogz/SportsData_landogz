@@ -345,11 +345,21 @@
             <tr>
                     <td class="first-column">CLEVELAND • T</td>
                     <td style="color: black !important;" class="categories-border-right">12/22</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>24-6</td>
+                    <td style="text-align: center;">-10</td>
+                    <td class="categories-border-right">HFW</td>
+                    <td>46</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">DENVER</td>
+                    <td style="color: black !important;" class="categories-border-right">12/29</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
-                    <td style="text-align: center;">-7'</td>
+                    <td style="text-align: center;"></td>
                     <td class="categories-border-right"></td>
-                    <td>47</td>
+                    <td></td>
                     <td class="categories-border-right"></td>
                 </tr>
             <tr class="site-foe-cincinnati">
@@ -360,12 +370,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">CLEVELAND • T</td>
-                <td style="color: black !important;" class="categories-border-right">12/19</td>
-                <td colspan="3" style="color: black !important;">^14-5 L19</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">DENVER</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -393,7 +398,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 6-2 • FAVS: 8-1 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-2 • FAVS: 9-1 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
@@ -437,11 +442,11 @@
         <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-border">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>20-17</h6>
+                <h6>21-17</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-9</h6>
+                <h6>14-9</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -449,7 +454,7 @@
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-10</h6>
+                <h6>16-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -475,7 +480,7 @@
         <div class="">
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-8</h6>
+                <h6>15-8</h6>
             </div>
             <div class="tendecies-light-orange-with-dark-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -500,7 +505,7 @@
             <div class="border-light-orange-with-dark-color-solid-header-between-white">
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>4-5</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -508,7 +513,7 @@
                 </div>
                 <div class="border-light-orange-with-dark-color-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>2-4</h6>
+                    <h6>3-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>

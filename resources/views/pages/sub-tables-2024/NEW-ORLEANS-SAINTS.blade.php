@@ -340,11 +340,21 @@
                 <tr>
                         <td class="first-column">@ Green Bay M</td>
                         <td style="color: black !important;" class="categories-border-right">12/23</td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>0-34</td>
+                        <td style="text-align: center;">&nbsp;14</td>
+                        <td class="categories-border-right">RDL</td>
+                        <td>42'</td>
+                        <td class="categories-border-right">Und</td>
+                    </tr>
+                    <tr>
+                        <td class="first-column"> LAS VEGAS</td>
+                        <td style="color: black !important;" class="categories-border-right">12/29</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
-                        <td style="text-align: center;">&nbsp;14'</td>
+                        <td style="text-align: center;">&nbsp;</td>
                         <td class="categories-border-right"></td>
-                        <td>42'</td>
+                        <td></td>
                         <td class="categories-border-right"></td>
                     </tr>
         <tr style="background-color: #827136;color:white;">
@@ -355,12 +365,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>  
      
-        <tr>
-                <td class="first-column">@ Green Bay M</td>
-                <td style="color: black !important;" class="categories-border-right">12/23</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">7-2 SU Game Fifteen</td>
-            </tr>
+     
         <tr>
                 <td class="first-column"> LAS VEGAS</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
@@ -389,7 +394,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 8-3 • FAVS: 8-4 • DOGS: 6-2</h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 8-4 • FAVS: 8-4 • DOGS: 6-3</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
@@ -407,8 +412,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Away Games</h6>
-                <h6>( 0-1 )</h6>
+                <h6>11-4 way Games</h6>
+                <h6>( 0-2 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -452,7 +457,7 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>19-21</h6>
+                <h6>19-22</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -460,11 +465,11 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-7</h6>
+                <h6>11-8</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>4-8</h6>
+                <h6>4-9</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -479,7 +484,7 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>12-12</h6>
+                <h6>12-13</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

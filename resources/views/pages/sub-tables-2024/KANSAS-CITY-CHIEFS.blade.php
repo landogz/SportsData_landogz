@@ -340,11 +340,21 @@
         <tr>
             <td class="first-column">HOUSTON S</td>
             <td style="color: black !important;" class="categories-border-right">12/21</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>27-19</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">HFW</td>
+            <td>42'</td>
+            <td class="categories-border-right">OVR</td>
+        </tr>
+        <tr>
+            <td class="first-column">@ Pittsburgh W</td>
+            <td style="color: black !important;" class="categories-border-right">12/25</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-3'</td>
+            <td style="text-align: center;"></td>
             <td class="categories-border-right"></td>
-            <td>41'</td>
+            <td></td>
             <td class="categories-border-right"></td>
         </tr>
             <tr style="background-color: #FFC20E;color: white;">
@@ -355,12 +365,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-        <tr>
-                <td class="first-column">HOUSTON S</td>
-                <td style="color: black !important;" class="categories-border-right">12/21</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+ 
         <tr>
                 <td class="first-column">@ Pittsburgh W</td>
                 <td style="color: black !important;" class="categories-border-right">12/25</td>
@@ -388,7 +393,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 4-5 • FAVS: 7-10 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-5 • FAVS: 8-10 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -411,8 +416,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-16 vs Foe off Ndiv w Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-16 vs Foe off Ndiv w Rvng</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -432,11 +437,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-26</h6>
+                <h6>23-26</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>22-24</h6>
+                <h6>23-24</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -444,7 +449,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>17-19</h6>
+                <h6>18-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -470,7 +475,7 @@
         <div class="">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>12-12</h6>
+                <h6>13-12</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
