@@ -357,6 +357,17 @@
         <tr>
             <td class="first-column">KANSAS CITY W</td>
             <td style="color: black !important;" class="categories-border-right">12/25</td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-29</td>
+            <td style="text-align: center;">&nbsp;1'</td>
+            <td class="categories-border-right">HDL</td>
+            <td>46</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        
+        <tr>
+            <td class="first-column">CINCINNATI •</td>
+            <td style="color: black !important;" class="categories-border-right">9/8</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
             <td style="text-align: center;">&nbsp;</td>
@@ -373,12 +384,6 @@
             </tr>
     
       
-        <tr>
-                <td class="first-column">KANSAS CITY W</td>
-                <td style="color: black !important;" class="categories-border-right">12/25</td>
-                <td colspan="3" style="color: black !important;">0-3 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">CINCINNATI •</td>
                 <td style="color: black !important;" class="categories-border-right">9/8</td>
@@ -400,7 +405,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-2 • AWAY: 6-7 • FAVS: 6-3 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-7 • FAVS: 6-3 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -482,7 +487,7 @@
         <div class="">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>15-10</h6>
+                <h6>15-11</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -537,7 +542,7 @@
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-12</h6>
+                    <h6>16-13</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -545,7 +550,7 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-12</h6>
+                    <h6>13-13</h6>
                 </div>
             </div>
         </div>

@@ -350,6 +350,17 @@
         <tr>
             <td class="first-column">@ Pittsburgh W</td>
             <td style="color: black !important;" class="categories-border-right">12/25</td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>29-10</td>
+            <td style="text-align: center;">-1'</td>
+            <td class="categories-border-right">RFW</td>
+            <td>46</td>
+            <td class="categories-border-right">Und</td>
+        </tr>
+        
+        <tr>
+            <td class="first-column">@ Denver •</td>
+            <td style="color: black !important;" class="categories-border-right">1/5</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
             <td style="text-align: center;"></td>
@@ -366,12 +377,6 @@
             </tr>
     
  
-        <tr>
-                <td class="first-column">@ Pittsburgh W</td>
-                <td style="color: black !important;" class="categories-border-right">12/25</td>
-                <td colspan="3" style="color: black !important;">3-0 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
         <tr>
                 <td class="first-column">@ Denver •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -393,7 +398,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-5 • FAVS: 8-10 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 5-5 • FAVS: 8-10 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -421,8 +426,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-5 Ou 500+ Road Favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>14-6 Ou 500+ Road Favs</h6>
+                <h6>( 0-2 )</h6>
             </div>
         </div>
     </div>
@@ -456,11 +461,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-20</h6>
+                <h6>21-20</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>15-19</h6>
+                <h6>16-19</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -468,7 +473,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>12-16</h6>
+                <h6>13-16</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -483,7 +488,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-12</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -530,7 +535,7 @@
             <div class="">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>16-12</h6>
+                    <h6>17-12</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
