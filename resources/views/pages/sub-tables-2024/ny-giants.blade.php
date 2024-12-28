@@ -414,7 +414,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>23-14 vs Foe Score 20</h6>
+                <h6>23-14 vs Foe Score 20 <</h6>
                 <h6>( 0-2 )</h6>
             </div>
 

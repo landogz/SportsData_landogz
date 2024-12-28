@@ -442,7 +442,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 vs Foe off $ATS Win</h6>
+                <h6>1-4 vs Foe off $ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

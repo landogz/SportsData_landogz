@@ -427,7 +427,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 L5 Games ( All Favs )</h6>
+                <h6>5-1 L6 Games ( 1-0 )</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
