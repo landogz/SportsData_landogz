@@ -407,7 +407,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-7  L20 ( 6-3 Div ) ( 0-2 )</h6>
+                <h6>13-7  L20 ( 6-3 Div )</h6>
                 <h6>( 0-2 )</h6>
             </div>
 
