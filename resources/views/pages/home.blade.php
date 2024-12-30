@@ -949,7 +949,7 @@
 			<div class="tab-content" id="rank-tabContent">
 				<div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
 					<div class="all-members">
-						<div class="row g-lg-0 g-5">
+						<div class="row g-lg-0 g-5" style="margin-top: 50px;">
 							<div id="capper-container" class="row">
 								<!-- Dynamically populated capper data will go here -->
 							</div>
