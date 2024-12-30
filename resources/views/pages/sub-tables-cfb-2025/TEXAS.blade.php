@@ -443,17 +443,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-10 Favorites</h6>
+                <h6>4-1 aft Score 35 > pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-6 vs Foes off Su$ Win</h6>
+                <h6>5-0 Ou off W vs New Foe</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 oU vs Foe +3 < LGm</h6>
+                <h6>1-6 oU aft allow 24 > pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 

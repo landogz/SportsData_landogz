@@ -441,7 +441,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>TBD</h6>
+                <h6>8-2 off Su$ W vs Foe off W</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

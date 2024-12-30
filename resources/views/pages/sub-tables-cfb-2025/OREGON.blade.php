@@ -454,7 +454,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 oU Favs vs Non Conf</h6>
+                <h6>4-10 oU Favs vs Nconf</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
