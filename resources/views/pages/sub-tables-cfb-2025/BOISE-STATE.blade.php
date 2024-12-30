@@ -437,17 +437,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 Home Games ( 0-8 oU )</h6>
+                <h6>4-0 Dogs 7 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-7 vs Foes off Away</h6>
+                <h6>6-2 off Win vs Foe off Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                   <h6>1-9 oU vs Foe off Home Win</h6>
+                   <h6>1-4 L5 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

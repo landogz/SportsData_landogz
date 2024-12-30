@@ -438,17 +438,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 L6 Games ( 1-0 )</h6>
+                <h6>3-0 vs Foe off Dog Role</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-5 vs Foes off DD Su Win</h6>
+                <h6>4-10 Dogs</h6>
                 <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 oU Line 51 > pts</h6>
+                <h6>3-1 Ou aft Score 35 > pts</h6>
                 <h6>( 0-1 )</h6>
             </div>
 

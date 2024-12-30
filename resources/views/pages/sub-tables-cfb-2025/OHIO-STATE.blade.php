@@ -448,17 +448,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 vs Foe off BB Su$ Wins</h6>
+                <h6>6-1 aft Score 35 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 vs Foe off $ATS Loss</h6>
+                <h6>6-2 vs Foes Allowed 35 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-7 oU vs Foe off Away</h6>
+                <h6>1-5 btwn the 3's ( +/- )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
