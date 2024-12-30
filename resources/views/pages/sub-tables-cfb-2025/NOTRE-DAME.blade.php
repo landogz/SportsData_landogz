@@ -439,7 +439,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>3-0 vs Foe off Dog Role</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
