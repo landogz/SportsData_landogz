@@ -327,6 +327,17 @@
                 <td>51</td>
                 <td class="categories-border-right">Und</td>
             </tr>
+            
+            <tr>
+                <td class="first-column">Georgia</td>
+                <td class="categories-border-right">1/1</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;1'</td>
+                <td class="categories-border-right"></td>
+                <td>44</td>
+                <td class="categories-border-right"></td>
+            </tr> 
         <tr style="background-color: #001641;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -336,8 +347,8 @@
             </tr>
         
           <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
+                <td class="first-column">Georgia</td>
+                <td class="categories-border-right">1/1</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> 
