@@ -444,12 +444,12 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-10 Dogs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
                 <h6>3-1 Ou aft Score 35 > pts</h6>
-                <h6>( 0-1 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

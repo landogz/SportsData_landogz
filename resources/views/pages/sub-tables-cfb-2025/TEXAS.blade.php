@@ -444,7 +444,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>4-1 aft Score 35 > pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -454,7 +454,7 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>1-6 oU aft allow 24 > pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">
