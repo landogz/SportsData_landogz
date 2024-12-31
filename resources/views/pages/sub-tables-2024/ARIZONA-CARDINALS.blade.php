@@ -351,6 +351,16 @@
                 <tr>
                     <td class="first-column">@ LA Rams •</td>
                     <td style="color: black !important;" class="categories-border-right">12/29</td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>9-13</td>
+                    <td style="text-align: center;">&nbsp;6'</td>
+                    <td class="categories-border-right">RDW</td>
+                    <td>48'</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">SAN FRANCISCO •</td>
+                    <td style="color: black !important;" class="categories-border-right">1/5</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
                     <td style="text-align: center;"></td>
@@ -367,12 +377,7 @@
             </tr>
          
        
-            <tr>
-                <td class="first-column">@ LA Rams •</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;">^1-5 L6</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+        
             <tr>
                 <td class="first-column">SAN FRANCISCO •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -394,7 +399,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 5-6 • FAVS: 3-7 • DOGS: 6-6</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 6-6 • FAVS: 3-7 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">
@@ -457,7 +462,7 @@
         <div class="tendecies-light-gold-red-wrapper-table-between-border">
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-18</h6>
+                <h6>25-18</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -465,11 +470,11 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>20-12</h6>
+                <h6>21-12</h6>
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -488,7 +493,7 @@
             </div>
             <div class="tendecies-light-gold-red-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>6-4</h6>
+                <h6>7-4</h6>
             </div>
         </div>
     </div>
@@ -520,7 +525,7 @@
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>6-8</h6>
+                    <h6>7-8</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
@@ -531,7 +536,7 @@
             <div class="">
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>17-12</h6>
+                    <h6>18-12</h6>
                 </div>
                 <div class="border-light-gold-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

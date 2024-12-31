@@ -353,11 +353,21 @@
                     <tr>
                         <td class="first-column">ARIZONA •</td>
                         <td style="color: black !important;" class="categories-border-right">12/29</td>
+                        <td class="categories-border-right" style="text-align: center !important;">W</td>
+                        <td>13-9</td>
+                        <td style="text-align: center;"></td>
+                        <td class="categories-border-right">HFL</td>
+                        <td></td>
+                        <td class="categories-border-right">Und</td>
+                    </tr>
+                    <tr>
+                        <td class="first-column"> SEATTLE •</td>
+                        <td style="color: black !important;" class="categories-border-right">1/5</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
-                        <td style="text-align: center;"></td>
+                        <td style="text-align: center;">-6'</td>
                         <td class="categories-border-right"></td>
-                        <td></td>
+                        <td>48'</td>
                         <td class="categories-border-right"></td>
                     </tr>
             <tr style="background-color: #2E3988;color:white;">
@@ -369,12 +379,7 @@
             </tr>
      
        
-        <tr>
-                <td class="first-column">ARIZONA •</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;">^5-1 L6</td>
-                <td colspan="3" style="color: black !important;">0-3 ATS Game Sixteen</td>
-            </tr>
+        
         <tr>
                 <td class="first-column"> SEATTLE •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -397,7 +402,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 7-5 • FAVS: 7-4 • DOGS: 8-3</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 7-5 • FAVS: 7-5 • DOGS: 8-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -410,13 +415,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 vs Division Foes</h6>
-                <h6>( 1-0 )</h6>
+                <h6>10-3 vs Division Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-2 Home Games</h6>
-                <h6>( 1-0 )</h6>
+                <h6>11-3 Home Games</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -441,11 +446,11 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>22-21</h6>
+                <h6>22-22</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-17</h6>
+                <h6>13-18</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -479,7 +484,7 @@
         <div class="">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>14-13</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -504,7 +509,7 @@
             <div class="border-light-blue-yellow-solid-header-between-white">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>5-7</h6>
+                    <h6>5-8</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>H Dogs</h6>
@@ -534,7 +539,7 @@
             <div class="">
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>13-17</h6>
+                    <h6>13-18</h6>
                 </div>
                 <div class="border-light-blue-yellow-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>

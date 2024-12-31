@@ -355,13 +355,24 @@
             <tr>
                 <td class="first-column">@ Minnesota •</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>25-27</td>
+                <td style="text-align: center;">&nbsp;1</td>
+                <td class="categories-border-right">RDL</td>
+                <td>48</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+              
+        <tr>
+            <td class="first-column">CHICAGO •</td>
+            <td style="color: black !important;" class="categories-border-right">1/5</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">&nbsp;</td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -370,13 +381,6 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
       
-     
-        <tr>
-                <td class="first-column">@ Minnesota •</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">4-0 ATS Game Sixteen</td>
-            </tr>
         <tr>
                 <td class="first-column">CHICAGO •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -421,13 +425,13 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 off DD ATS Win</h6>
-                <h6>( 1-1 )</h6>
+                <h6>3-8 off DD ATS Win</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>14-2 Ou Away w/ Rvg</h6>
-                <h6>( 1-0 )</h6>
+                <h6>15-2 Ou Away w/ Rvg</h6>
+                <h6>( 2-0 )</h6>
             </div>
         </div>
     </div>

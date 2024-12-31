@@ -350,6 +350,16 @@
                 <tr>
                     <td class="first-column">@ Cleveland</td>
                     <td style="color: black !important;" class="categories-border-right">12/29</td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>20-3</td>
+                    <td style="text-align: center;">-3</td>
+                    <td class="categories-border-right">RFW</td>
+                    <td>33</td>
+                    <td class="categories-border-right">Und</td>
+                </tr>
+                <tr>
+                    <td class="first-column">@ NY Jets •</td>
+                    <td style="color: black !important;" class="categories-border-right">1/5</td>
                     <td class="categories-border-right" style="text-align: center !important;"></td>
                     <td></td>
                     <td style="text-align: center;"></td>
@@ -366,12 +376,7 @@
             </tr>
       
       
-        <tr>
-                <td class="first-column">@ Cleveland</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">5-1 Ou Game Sixteen</td>
-            </tr>
+       
         <tr>
                 <td class="first-column">@ NY Jets •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -393,7 +398,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-4• AWAY: 3-6 • FAVS: 6-6 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 8-4• AWAY: 4-6 • FAVS: 7-6 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">
@@ -406,18 +411,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-9 vs Non Div w/ Rvg</h6>
-                <h6>( 0-1)</h6>
+                <h6>1-9 vs Non Div w/ Rvg</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-8 Away vs Non Div Foes</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-8 Away vs Non Div Foes</h6>
+                <h6>( 1-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-11 vs NDiv  off Loss ( 2-9 Fav )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>4-11 vs NDiv  off Loss ( 3-9 Fav )</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -456,11 +461,11 @@
         <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-border">
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>20-19</h6>
+                <h6>21-19</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-6</h6>
+                <h6>9-6</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -468,7 +473,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-13</h6>
+                <h6>15-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -483,7 +488,7 @@
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>13-11</h6>
+                <h6>14-11</h6>
             </div>
             <div class="tendecies-light-blue-orange-blue-green-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -530,7 +535,7 @@
             <div class="">
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>12-16</h6>
+                    <h6>13-16</h6>
                 </div>
                 <div class="border-light-blue-orange-blue-green-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
