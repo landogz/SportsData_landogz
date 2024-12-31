@@ -354,6 +354,16 @@
                     <tr>
                         <td class="first-column">@ NY Giants</td>
                         <td style="color: black !important;" class="categories-border-right">12/29</td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>33-45</td>
+                        <td style="text-align: center;">-7</td>
+                        <td class="categories-border-right">RFL</td>
+                        <td>40'</td>
+                        <td class="categories-border-right">OVR</td>
+                    </tr>
+                    <tr>
+                        <td class="first-column">JACKSONVILLE •</td>
+                        <td style="color: black !important;" class="categories-border-right">1/5</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
                         <td style="text-align: center;"></td>
@@ -371,12 +381,7 @@
        
       
      
-        <tr>
-                <td class="first-column">@ NY Giants</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
         <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -398,7 +403,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-8 • FAVS: 5-7 • DOGS: 2-8</h6>
+        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-9 • FAVS: 5-8 • DOGS: 2-8</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">
@@ -426,8 +431,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-20 off Win vs Foe off A</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-21 off Win vs Foe off A</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -461,11 +466,11 @@
         <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-border">
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-15</h6>
+                <h6>11-16</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-6</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -473,7 +478,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>6-7</h6>
+                <h6>7-7</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -488,7 +493,7 @@
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-11</h6>
+                <h6>17-11</h6>
             </div>
             <div class="tendecies-pure-slight-blue-with-slight-grey-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -535,7 +540,7 @@
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>14-11</h6>
+                    <h6>14-12</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -543,7 +548,7 @@
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>17-7</h6>
+                    <h6>17-8</h6>
                 </div>
             </div>
         </div>

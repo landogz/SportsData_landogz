@@ -107,15 +107,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>41-20</h6>
+                    <h6>45-20</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>35-21</h6>
+                    <h6>38-22</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>28-32</h6>
+                    <h6>29-33</h6>
                 </div>
                 
             </div>

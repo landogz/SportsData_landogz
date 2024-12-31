@@ -351,13 +351,24 @@
             <tr>
                 <td class="first-column">LA CHARGERS</td>
                 <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;"></td>
-                <td class="categories-border-right"></td>
-                <td></td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>7-40</td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right">HDL</td>
+                <td>41'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
+            
+        <tr>
+            <td class="first-column">BUFFALO •</td>
+            <td style="color: black !important;" class="categories-border-right">1/5</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;"></td>
+            <td class="categories-border-right"></td>
+            <td></td>
+            <td class="categories-border-right"></td>
+        </tr> 
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -367,12 +378,7 @@
             </tr>   
       
   
-        <tr>
-                <td class="first-column">LA CHARGERS</td>
-                <td style="color: black !important;" class="categories-border-right">12/29</td>
-                <td colspan="2" style="color: black !important;">5-1 L6</td>
-                <td colspan="4" style="color: black !important;">5-0 Ou Game Sixteen</td>
-            </tr>
+      
         <tr>
                 <td class="first-column">BUFFALO •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
@@ -394,7 +400,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-5 • AWAY: 6-7 • FAVS: 3-5 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-7 • FAVS: 3-5 • DOGS: 6-8</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
@@ -422,8 +428,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>11-3 Ou w Revenge</h6>
-                <h6>( 0-1 )</h6>
+                <h6>12-3 Ou w Revenge</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -438,7 +444,7 @@
         <div class="tendecies-dark-blue-light-red-wrapper-table-between-border">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>16-21</h6>
+                <h6>16-22</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -446,11 +452,11 @@
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>6-11</h6>
+                <h6>6-12</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>13-13</h6>
+                <h6>13-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -476,7 +482,7 @@
         <div class="">
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-15</h6>
+                <h6>10-16</h6>
             </div>
             <div class="tendecies-dark-blue-light-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -531,7 +537,7 @@
             <div class="">
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>Before Div</h6>
-                    <h6>7-19</h6>
+                    <h6>7-20</h6>
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
@@ -539,7 +545,7 @@
                 </div>
                 <div class="border-dark-blue-light-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>9-14</h6>
+                    <h6>9-15</h6>
                 </div>
             </div>
         </div>
