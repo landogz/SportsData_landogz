@@ -1942,7 +1942,7 @@
 }
 .prd-breadcrumb .brd-content .page-direction:after {
   position: absolute;
-  content: "";
+  /* content: ""; */
   left: -4px;
   top: -4px;
   right: -4px;
