@@ -938,7 +938,10 @@
 							</li>
 							<li>
 								<span class="icon" style="color:white;">></span> 
-								<span class="text">Experts</span>
+								<a href="https://www.playbooksports.com/sdexperts/">
+									<span class="text">Experts</span>
+								</a>
+								
 							</li>
 						</ul>
 					</div>
