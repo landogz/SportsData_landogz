@@ -87,7 +87,7 @@ class OddsController extends Controller
                 $odds[1]['GP'] = true;
             endif;
 
-            if(in_array((int)$odd->period_id, array(3, 4, 5, 25))):
+            if(in_array((int)$odd->score_period_id, array(3, 4, 5, 25))):
                 $odd['ot'] = true;
             endif;
 
@@ -200,8 +200,8 @@ class OddsController extends Controller
                                 endif;
                             endif;
 
-                            if($odd->ot):
-                                $odd['final_score'] = $odd->final_score.'ot';
+                            if($odd->ot == true):
+                                $odd['final_score'] = $odd->final_score.' - ot';
                             endif;
                         else:
                             if((int)$odd->league_id == 5 || (int)$odd->league_id == 7):
@@ -250,8 +250,8 @@ class OddsController extends Controller
                                     endif; 
                                 endif;
 
-                                if($odd->ot):
-                                    $odd['final_score'] = $odd->final_score.'ot';
+                                if($odd->ot == true):
+                                    $odd['final_score'] = $odd->final_score.' - ot';
                                 endif;
 
                             endif;
@@ -348,7 +348,6 @@ class OddsController extends Controller
         $odds->orderBy('odds.league_id', 'asc');
         $odds->orderBy('odds.event_datetime_input', 'asc');
         $odds->orderBy('odds.rot', 'asc');
-
         return $odds->get();
     }
 
