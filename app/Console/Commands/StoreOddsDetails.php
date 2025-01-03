@@ -76,7 +76,7 @@ class StoreOddsDetails extends Command
         $currentTime = now();
         $currentHour = $currentTime->hour;
         $currentMinute = $currentTime->minute;
-        $this->storeScoresDetails($this->getSportsScores()->data);
+        // $this->storeScoresDetails($this->getSportsScores()->data);
         // Execute tasks based on time
         if ($this->shouldRunTask($currentHour, $currentMinute)) {
             $this->storeOddsDetails($current_odds_data);

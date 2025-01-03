@@ -96,11 +96,15 @@ class OddsController extends Controller
                 if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->score_period_id == 0 && $odd->score_period == 'FINAL'):
+                        $ats_away = $odds[0]['game'];
+                        $ats_home = $odds[1]['game'];
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
+                        $ats_away_score = $away_score - $ats_away;
+                        $ats_home_score = $home_score - $ats_home;
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
-                        $greater_score = ((($away_score > $home_score) ? 'AWAY' : ($home_score > $away_score)) ? 'HOME' : 'DRAW');
-
+                        $greater_score = ($ats_away_score > $ats_home_score)? 'AWAY': (($ats_home_score > $ats_away_score) ? 'HOME' : 'DRAW');
+                        
                         if((int)$odd->league_id == 9):
                             if($odd->money_line == '+0'):
                                 if($odd->side == 'AWAY'):
