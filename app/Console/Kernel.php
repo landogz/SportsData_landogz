@@ -27,12 +27,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
         $schedule->command('oddsscores:store')->everyMinute()->runInBackground();
         $schedule->command('clear:old_records')->daily()->runInBackground();
-        $schedule->command('scores:storescore')->everyMinute()->runInBackground();
         $schedule->command('cache:clear')->hourly()->runInBackground();
-        $schedule->command('fetch:scores')
-        ->everyEightMinutes() // Run every 8 minutes
-        ->timezone('America/New_York') // Set the time zone to New York
-        ->between('9:00', '3:00'); // Specify the active hours (9 AM to 3 AM)
 
         //test
     }
