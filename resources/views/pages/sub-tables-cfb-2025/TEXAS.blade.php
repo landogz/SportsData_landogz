@@ -343,6 +343,16 @@
                 <td>52'</td>
                 <td class="categories-border-right">OVR</td>
             </tr> 
+            <tr>
+                <td class="first-column">Ohio St</td>
+                <td class="categories-border-right">1/10</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;6</td>
+                <td class="categories-border-right"></td>
+                <td>53</td>
+                <td class="categories-border-right"></td>
+            </tr> 
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -350,12 +360,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
- {{-- <tr>
-                <td class="first-column">Arizona St</td>
-                <td class="categories-border-right">1/1</td>
+ <tr>
+                <td class="first-column">Ohio St</td>
+                <td class="categories-border-right">1/10</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>  --}}
+            </tr> 
         
 
         </tbody>
