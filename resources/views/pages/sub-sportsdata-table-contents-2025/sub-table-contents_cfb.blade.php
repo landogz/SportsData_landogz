@@ -444,7 +444,7 @@ h4.interactive {
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Oregon • Georgia  • Boise St  • Arizona St</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">KNOCKIN ON THE DOOR</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Texas • Penn St  • Notre Dame  • Ohio St</h6>
+                <a href="#division_2"><h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Texas • Penn St  • Notre Dame  • Ohio St</h6></a>
                 <br>
                  <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">LAST FOUR</h6>
                  <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Tennessee • Indiana • Smu • Clemson </h6>
