@@ -336,12 +336,12 @@
             <tr>
                 <td class="first-column">Arizona St</td>
                 <td class="categories-border-right">1/1</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-13</td>
-                <td class="categories-border-right"></td>
-                <td>52</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                <td>39-31</td>
+                <td style="text-align: center;">-13'</td>
+                <td class="categories-border-right">NFL</td>
+                <td>52'</td>
+                <td class="categories-border-right">OVR</td>
             </tr> 
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
@@ -350,12 +350,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
- <tr>
+ {{-- <tr>
                 <td class="first-column">Arizona St</td>
                 <td class="categories-border-right">1/1</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr> 
+            </tr>  --}}
         
 
         </tbody>
@@ -389,11 +389,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6 style="margin-top:0px;">10-15</h6>
+                <h6 style="margin-top:0px;">10-16</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6 style="margin-top:0px;">9-11</h6>
+                <h6 style="margin-top:0px;">9-12</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -408,7 +408,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6 style="margin-top:0px;">18-16</h6>
+                <h6 style="margin-top:0px;">18-17</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
@@ -416,7 +416,7 @@
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6 style="margin-top:0px;">14-15</h6>
+                <h6 style="margin-top:0px;">14-16</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
@@ -430,7 +430,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">LONGHORNS Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 4-3 • FAVS: 2-2 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 4-4 • FAVS: 2-3 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">
@@ -443,18 +443,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 aft Score 35 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 aft Score 35 > pts</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 Ou off W vs New Foe</h6>
+                <h6>6-0 Ou off W vs New Foe</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 oU aft allow 24 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 oU aft allow 24 > pts</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">
@@ -466,7 +466,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LONGHORNS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>LONGHORNS ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
         </div>
     </div>
 
@@ -520,7 +520,7 @@
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>5-8</h6>
+                <h6>5-9</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

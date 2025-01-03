@@ -611,11 +611,11 @@
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
 							<div class="container" style="background-color: white;">
-								<div class="row" style="align-items: center;justify-content: center;">
+								<div class="row" style="align-items: center;justify-content: center;height: 195.820px;">
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
-												SDXPERTS
+												YESTERDAY
 											</h2>
 										</div>
 									</div>
