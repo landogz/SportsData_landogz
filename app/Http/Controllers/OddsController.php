@@ -102,6 +102,7 @@ class OddsController extends Controller
                         $home_score = (int)$odd->home_score;
                         $ats_away_score = $away_score - $ats_away;
                         $ats_home_score = $home_score - $ats_home;
+                        $new = 'new';
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
                         $greater_score = ($ats_away_score > $ats_home_score)? 'AWAY': (($ats_home_score > $ats_away_score) ? 'HOME' : 'DRAW');
                         
