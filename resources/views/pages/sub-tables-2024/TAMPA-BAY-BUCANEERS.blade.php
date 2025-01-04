@@ -359,8 +359,12 @@
                   <tr>
                 <td class="first-column">NEW ORLEANS •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-14</td>
+                <td class="categories-border-right"></td>
+                <td>43'</td>
+                <td class="categories-border-right"></td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>

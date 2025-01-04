@@ -364,9 +364,9 @@
             <td style="color: black !important;" class="categories-border-right">1/5</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;</td>
+            <td style="text-align: center;">&nbsp;10</td>
             <td class="categories-border-right"></td>
-            <td></td>
+            <td>41</td>
             <td class="categories-border-right"></td>
         </tr>
         <tr style="background-color: #26445f;color:white;">
