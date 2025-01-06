@@ -77,6 +77,8 @@ class OddsController extends Controller
             $bot4 = 0;
             $bot5 = 0;
             $cnt_gp = 0;
+            $trimmedovun = substr($odd['open_ov_un'], 1);
+            $ovun = (float) $trimmedovun;
             $gp1 = (int)$odds[0]->game_price ?? 0;
             $gp2 = (int)$odds[1]->game_price ?? 0;
             if(abs($gp1) > abs($gp2)):
@@ -96,8 +98,8 @@ class OddsController extends Controller
                 if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->score_period_id == 0 && $odd->score_period == 'FINAL'):
-                        $ats_away = $odds[0]['game'];
-                        $ats_home = $odds[1]['game'];
+                        $ats_away = $odds[0]['game'] > 0 ? 0 : $odds[0]['game'];
+                        $ats_home = $odds[1]['game'] > 0 ? 0 : $odds[1]['game'];
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
                         $ats_away_score = $away_score - $ats_away;
@@ -120,12 +122,12 @@ class OddsController extends Controller
                                     if($total_score == 0):
                                         $odd['ats'] = '';
                                     else:
-                                        if($total_score == (float)$odd->total):
-                                            $odd['ats'] = 'Push '.$odd->total;
-                                        elseif($total_score > (float)$odd->total):
-                                            $odd['ats'] = 'Ovr '.$odd->total;
+                                        if($total_score == (float)$ovun):
+                                            $odd['ats'] = 'Push '. $ovun;
+                                        elseif($total_score > (float)$ovun):
+                                            $odd['ats'] = 'Ovr ' . $ovun;
                                         else:
-                                            $odd['ats'] = 'Und '.$odd->total;
+                                            $odd['ats'] = 'Und '. $ovun;
                                         endif;
                                     endif;
                                 endif;
@@ -196,11 +198,11 @@ class OddsController extends Controller
                                     $odd['ats'] = '';
                                 else:
                                     if($total_score == (float)$odd->total):
-                                        $odd['ats'] = 'Push '.$odd->total;
+                                        $odd['ats'] = 'Push '.$ovun;
                                     elseif($total_score > (float)$odd->total):
-                                        $odd['ats'] = 'Ovr '.$odd->total;
+                                        $odd['ats'] = 'Ovr '.$ovun;
                                     else:
-                                        $odd['ats'] = 'Und '.$odd->total;
+                                        $odd['ats'] = 'Und '.$ovun;
                                     endif; 
                                 endif;
                             endif;
@@ -248,10 +250,10 @@ class OddsController extends Controller
                                 if($total_score == 0):
                                     $odd['ats'] = '';
                                 else:
-                                    if($total_score > (float)$odd->total):
-                                        $odd['ats'] = 'Ovr '.$odd->total;
+                                    if($total_score > (float)$ovun):
+                                        $odd['ats'] = 'Ovr '. (float)$ovun;
                                     else:
-                                        $odd['ats'] = 'Und '.$odd->total;
+                                        $odd['ats'] = 'Und '.$ovun;
                                     endif; 
                                 endif;
 
@@ -293,7 +295,7 @@ class OddsController extends Controller
     {
         $odds = Odds::selectRaw("odds.*,
                             open_odds.game as open_game,
-                            open_odds.ov_un as open_ov_un,
+                            odds.ov_un as open_ov_un,
                             scores.away_rot,
                             scores.home_rot,
                             scores.away_score,
