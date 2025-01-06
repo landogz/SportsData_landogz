@@ -648,7 +648,7 @@
 									<div class="col-md-5">
 										<div style="">
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
-												WINS
+												WINNERS
 											</h2>
 										</div>
 									</div>
