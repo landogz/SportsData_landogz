@@ -615,7 +615,7 @@
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
-												YESTERDAY
+												Y'DAY
 											</h2>
 										</div>
 									</div>
@@ -626,7 +626,7 @@
 												<div class="container">
 													<div class="brd-content">
 														<div class="page-direction">
-															<ul>
+															<ul  style="position: relative;z-index: 99;">
 																<li>
 																	<span class="icon"><i class="fa-solid fa-house"></i></span>
 																	<span class="text">Home</span>
@@ -648,7 +648,7 @@
 									<div class="col-md-5">
 										<div style="">
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
-												WINNERS
+												WINS
 											</h2>
 										</div>
 									</div>
@@ -1215,7 +1215,7 @@
 						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
 							<div class="single-authority-member">
 								<div class="part-pic">
-									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
 								</div>
 								<div class="part-info">
 									<span class="member-name">${item.ecapper_name}</span>
