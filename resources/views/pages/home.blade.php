@@ -687,7 +687,7 @@
 			<div class="tab-content" id="rank-tabContent">
 				<div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
 					<div class="all-members">
-						<div class="row g-lg-0 g-5" style="margin-top: 50px;">
+						<div class="row g-lg-0 g-5" style="margin-top: 50px;justify-content:center;">
 							<div id="capper-container" class="row">
 								<!-- Dynamically populated capper data will go here -->
 							</div>
@@ -1217,7 +1217,7 @@
 								<div class="part-pic">
 									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
 								</div>
-								<div class="part-info">
+								<div class="part-info" style="margin-left: auto;margin-right: auto;">
 									<span class="member-name">${item.ecapper_name}</span>
 									<span class="member-designation">
 										<span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
