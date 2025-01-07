@@ -237,7 +237,7 @@ public function nba4update(Request $request)
     $validated = $request->validate([
         'id' => 'exists:nba4s,team_id', // Ensure team exists by ID
         'column' => 'required|string', // Ensure column name is provided
-        'value' => 'required|string',  // Ensure new value is provided
+        'value' => 'string',  // Ensure new value is provided
     ]);
 
     // Find the team by ID from the nba4s table
