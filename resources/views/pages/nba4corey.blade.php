@@ -742,13 +742,13 @@ a:hover{
                      <h1 class="nba-text044">{!! $data->home !!}</h1>
                  </div>
                  <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{!! $data->away !!}</h1>
+                     <h1 class="nba-text048">{!! $data->favs !!}</h1>
                  </div>
                  <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{!! $data->day !!}</h1>
                  </div>
                  <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text045">{!! $data->favs !!}</h1>
+                     <h1 class="nba-text045">{!! $data->away !!}</h1>
                  </div>
                  <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
@@ -774,13 +774,13 @@ a:hover{
             <h1 class="nba-text044">{{ $total->first()->home ?? '' }}</h1>
         </div>
         <div class="nba-container23" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
-            <h1 class="nba-text048">{{ $total->first()->away ?? '' }}</h1>
+            <h1 class="nba-text048">{{ $total->first()->favs ?? '' }}</h1>
         </div>
         <div class="nba-container22" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text048">{{ $total->first()->day ?? '' }}</h1>
         </div>
         <div class="nba-container21" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
-            <h1 class="nba-text045">{{ $total->first()->favs ?? '' }}</h1>
+            <h1 class="nba-text045">{{ $total->first()->away ?? '' }}</h1>
         </div>
         <div class="nba-container24" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text052">{{ $total->first()->dogs ?? '' }}</h1>
