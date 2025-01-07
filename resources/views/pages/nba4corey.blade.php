@@ -761,6 +761,33 @@ a:hover{
 
      </div>
      
+     <div class="nba-container18" style="display: flex;" id="total1">
+        <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;">
+                           
+            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left"></h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044"></h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044"></h1>
+        </div>
+        <div class="nba-container23" style="background-color: #ffffff;">
+            <h1 class="nba-text048"></h1>
+        </div>
+        <div class="nba-container22" style="background-color: #ffffff;">
+            <h1 class="nba-text048"></h1>
+        </div>
+        <div class="nba-container21" style="background-color: #ffffff;">
+            <h1 class="nba-text045"></h1>
+        </div>
+        <div class="nba-container24" style="background-color: #ffffff;">
+            <h1 class="nba-text052"></h1>
+        </div>
+        <div class="nba-container25" style="background-color: #ffffff;">
+            <h1 class="nba-text053"></h1>
+        </div>
+    </div>
 
      <div class="nba-container18" style="display: flex;" id="total">
         <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;border-left: 3px solid #000000 !important;">
@@ -850,8 +877,10 @@ function updateTotalVisibility() {
     // Show or hide the #total element based on the condition
     if (anyActiveTeamVisible) {
         $('#total').css('display', 'flex'); // Show #total
+        $('#total1').css('display', 'flex'); // Show #total
     } else {
         $('#total').css('display', 'none'); // Hide #total
+        $('#total1').css('display', 'none'); // Hide #total
     }
 }
 
