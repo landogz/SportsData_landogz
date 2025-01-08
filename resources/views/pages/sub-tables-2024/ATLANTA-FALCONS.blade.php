@@ -360,12 +360,12 @@
             <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">L OT</td>
+                <td>38-44</td>
                 <td style="text-align: center;">-8</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
                 <td>48</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
         <tr style="background-color: black;color:white;">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
         
         
          
-            <tr>
-                <td class="first-column">CAROLINA •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-3 L3</td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Seventeen</td>
-            </tr>
+           
             <!-- <tr>
                 <td class="first-column">CAROLINA •</td>
                 <td class="categories-border-right">1/5</td>
@@ -409,7 +404,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-9 • FAVS: 3-4 • DOGS: 4-10 </h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-9 • FAVS: 3-5• DOGS: 4-10 </h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">

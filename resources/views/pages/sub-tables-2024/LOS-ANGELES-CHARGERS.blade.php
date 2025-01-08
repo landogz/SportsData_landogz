@@ -362,12 +362,12 @@
         <tr>
                 <td class="first-column">@ Las Vegas •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-4'</td>
-                <td class="categories-border-right"></td> 
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>34-20</td>
+                <td style="text-align: center;">-7</td>
+                <td class="categories-border-right">RFW</td> 
                 <td>41'</td> 
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-        <tr>
-                <td class="first-column">@ Las Vegas •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">0-3 L3A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+  
             <!-- <tr>
                 <td class="first-column">KANSAS CITY •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-4 • AWAY: 6-4 • FAVS: 9-5 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 8-4 • AWAY: 7-4 • FAVS: 10-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">

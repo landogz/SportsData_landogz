@@ -366,12 +366,12 @@
         <tr>
             <td class="first-column">@ Tennessee •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;1'</td>
-            <td class="categories-border-right"></td>
-            <td>36'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>23-14</td>
+            <td style="text-align: center;">&nbsp;2'</td>
+            <td class="categories-border-right">ADW</td>
+            <td>37</td>
+            <td class="categories-border-right">TIE</td>
         </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -382,12 +382,7 @@
             </tr>
        
    
-        <tr>
-                <td class="first-column">@ Tennessee •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^3-0 L3 / 3-0 L3A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+     
             <!-- <tr>
                 <td class="first-column">@Indianapolis •</td>
                 <td>1/6</td>
@@ -403,7 +398,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 7-4 • FAVS: 3-3 • DOGS: 10-5</h6>
+        <h6 class="fourteen-px">HOME: 6-5 • AWAY: 8-4 • FAVS: 3-3 • DOGS: 11-5</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">

@@ -360,12 +360,12 @@
                     <tr>
                         <td class="first-column">@ Tampa Bay •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>19-27</td>
                         <td style="text-align: center;">&nbsp;14</td>
-                        <td class="categories-border-right"></td>
-                        <td>43'</td>
-                        <td class="categories-border-right"></td> 
+                        <td class="categories-border-right">RDW</td>
+                        <td>44'</td>
+                        <td class="categories-border-right">OVR</td> 
                     </tr>
         <tr style="background-color: #827136;color:white;">
                 <td class="first-column"></td>
@@ -376,13 +376,7 @@
             </tr>  
      
      
-       
-        <tr>
-                <td class="first-column">@ Tampa Bay •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^9-3 L12/6-0 L6A</td>
-                <td colspan="3" style="color: black !important;"></td> 
-            </tr>
+
             
             <!-- <tr>
                 <td class="first-column">ATLANTA •</td>
@@ -399,7 +393,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 8-4 • FAVS: 8-4 • DOGS: 6-4</h6>
+        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 9-4 • FAVS: 8-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">

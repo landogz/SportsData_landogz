@@ -364,12 +364,12 @@
                     <tr>
                         <td class="first-column">JACKSONVILLE •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
+                        <td class="categories-border-right" style="text-align: center !important;">W  OT</td>
+                        <td>26-23</td>
                         <td style="text-align: center;">-4</td>
-                        <td class="categories-border-right"></td>
-                        <td>43'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right">HFL</td>
+                        <td>46</td>
+                        <td class="categories-border-right">OVR</td>
                     </tr>
             <tr class="site-foe-colts">
                 <td class="first-column" style="background: white;"></td>
@@ -382,12 +382,7 @@
       
      
       
-        <tr>
-                <td class="first-column">JACKSONVILLE •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-8 L9</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
             <!-- <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td>1/6</td>
@@ -403,7 +398,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-7 • AWAY: 4-9 • FAVS: 5-8 • DOGS: 2-8</h6>
+        <h6 class="fourteen-px">HOME: 3-8 • AWAY: 4-9 • FAVS: 5-9 • DOGS: 2-8</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">

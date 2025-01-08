@@ -360,12 +360,12 @@
                 <tr>
                     <td class="first-column">@ Baltimore •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;20</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>10-35</td>
+                    <td style="text-align: center;">&nbsp;19</td>
+                    <td class="categories-border-right">RDL</td>
                     <td>41'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
             <tr class="site-foe-cleveland">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
 
        
       
-        <tr>
-                <td class="first-column">@ Baltimore •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^3-1 L4</td>
-                <td colspan="3" style="color: black !important;">0-3 ATS Game Seventeen</td>
-            </tr>
+      
             <!-- <tr>
                 <td class="first-column">@Cincinnati •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 4-7 • FAVS: 5-7 • DOGS: 3-7</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 4-8 • FAVS: 5-7 • DOGS: 3-8</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">

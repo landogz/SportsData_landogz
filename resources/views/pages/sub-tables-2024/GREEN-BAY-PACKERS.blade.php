@@ -366,12 +366,12 @@
         <tr>
             <td class="first-column">CHICAGO •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>22-24</td>
             <td style="text-align: center;">-10</td>
-            <td class="categories-border-right"></td>
-            <td>41</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HFL</td>
+            <td>41'</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
@@ -381,12 +381,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">CHICAGO •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^10-0 L10 SUATS</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+
             <!-- <tr>
                 <td class="first-column">CHICAGO •</td>
                 <td>1/7</td>
@@ -402,7 +397,7 @@
 <div class="green-yellow-solid-table">
     <div class="border-green-yellow-solid-header">
         <h6 class="fourteen-px">PACKERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 6-5 • FAVS: 10-9 • DOGS: 3-0</h6>
+        <h6 class="fourteen-px">HOME: 7-5 • AWAY: 6-5 • FAVS: 10-10 • DOGS: 3-0</h6>
     </div>
 
     <div class="tendencies-green-yellow-wrapper">

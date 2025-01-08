@@ -361,12 +361,12 @@
                 <tr>
                     <td class="first-column">SAN FRANCISCO •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">-4'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>47-24</td>
+                    <td style="text-align: center;">-5</td>
+                    <td class="categories-border-right">HFW</td>
                     <td>43</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -378,12 +378,7 @@
          
        
         
-            <tr>
-                <td class="first-column">SAN FRANCISCO •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-4 L4 / 3-1 L4H</td>
-                <td colspan="3" style="color: black !important;">0-3 SU Game Seventeen</td>
-            </tr>
+          
             <!-- <tr>
                 <td class="first-column">SEATTLE •</td>
                 <td>1/7</td>
@@ -399,7 +394,7 @@
 <div class="light-gold-red-solid-table">
     <div class="border-light-gold-red-solid-header">
         <h6 class="fourteen-px">CARDINALS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 6-6 • FAVS: 3-7 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 5-7 • AWAY: 6-6 • FAVS: 4-7 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-light-gold-red-wrapper">

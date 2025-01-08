@@ -368,12 +368,12 @@
         <tr>
             <td class="first-column">CINCINNATI •</td>
             <td style="color: black !important;" class="categories-border-right">1/4</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>17-19</td>
             <td style="text-align: center;">&nbsp;2'</td>
-            <td class="categories-border-right"></td>
-            <td>48</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HDW</td>
+            <td>48'</td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -384,12 +384,7 @@
             </tr>
     
       
-        <tr>
-                <td class="first-column">CINCINNATI •</td>
-                <td style="color: black !important;" class="categories-border-right">9/8</td>
-                <td colspan="3" style="color: black !important;">3-1 L4 SUATS</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
             <!-- <tr>
                 <td class="first-column">@Baltimore •</td>
                 <td>1/6</td>
@@ -405,7 +400,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 6-7 • FAVS: 6-3 • DOGS: 7-6</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 6-7 • FAVS: 6-3 • DOGS: 8-6</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">

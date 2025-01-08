@@ -359,12 +359,12 @@
                     <tr>
                         <td class="first-column">MIAMI •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">&nbsp;1</td>
-                        <td class="categories-border-right"></td>
-                        <td>38'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">W</td>
+                        <td>32-20</td>
+                        <td style="text-align: center;">&nbsp;2'</td>
+                        <td class="categories-border-right">HDW</td>
+                        <td>39</td>
+                        <td class="categories-border-right">OVR</td>
                     </tr>
             <tr style="background-color: #0D6953;color: white;">
                 <td class="first-column"></td>
@@ -375,13 +375,7 @@
             </tr>
    
        
-      
-        <tr>
-                <td class="first-column">MIAMI •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="2" style="color: black !important;">^0-3 L3 / 1-5 L6H</td>
-                <td colspan="4" style="color: black !important;">0-3 oU Game Seventeen</td>
-            </tr>
+    
         
             <!-- <tr>
                 <td class="first-column">@New England •</td>
@@ -398,7 +392,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 5-8 • FAVS: 2-4 • DOGS: 7-9</h6>
+        <h6 class="fourteen-px">HOME: 5-5 • AWAY: 5-8 • FAVS: 2-4 • DOGS: 8-9</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">

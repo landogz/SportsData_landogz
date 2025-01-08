@@ -364,12 +364,12 @@
                 <tr>
                         <td class="first-column">HOUSTON •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">-1'</td>
-                        <td class="categories-border-right"></td>
-                        <td>36'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>14-23</td>
+                        <td style="text-align: center;">-2'</td>
+                        <td class="categories-border-right">HFL</td>
+                        <td>37</td>
+                        <td class="categories-border-right">TIE</td>
                     </tr>
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
@@ -380,12 +380,7 @@
             </tr>
 
        
-        <tr>
-                <td class="first-column">HOUSTON •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-3 L3 / 0-3 L3H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+
             <!-- <tr>
                 <td class="first-column">JACKSONVILLE •</td>
                 <td>1/7</td>
@@ -401,7 +396,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 3-7 • FAVS: 4-7 • DOGS: 4-6</h6>
+        <h6 class="fourteen-px">HOME: 5-7 • AWAY: 3-7 • FAVS: 4-7 • DOGS: 4-7</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">

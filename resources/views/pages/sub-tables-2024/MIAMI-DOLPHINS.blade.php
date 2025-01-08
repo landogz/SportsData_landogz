@@ -360,12 +360,12 @@
                 <tr>
                     <td class="first-column">@ NY Jets •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">-1</td>
-                    <td class="categories-border-right"></td>
-                    <td>38'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>20-32</td>
+                    <td style="text-align: center;">-2'</td>
+                    <td class="categories-border-right">RFL</td>
+                    <td>39</td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
       
       
        
-        <tr>
-                <td class="first-column">@ NY Jets •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^3-0 L3</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+ 
             <!-- <tr>
                 <td class="first-column">BUFFALO •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="light-blue-orange-blue-green-solid-table">
     <div class="border-light-blue-orange-blue-green-solid-header">
         <h6 class="fourteen-px">DOLPHINS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-4• AWAY: 4-6 • FAVS: 7-6 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 8-4• AWAY: 4-7 • FAVS: 7-7 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-blue-orange-blue-green-wrapper">

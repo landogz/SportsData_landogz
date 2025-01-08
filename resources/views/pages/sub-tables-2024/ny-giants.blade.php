@@ -362,12 +362,12 @@
                 <tr>
                         <td class="first-column">@ Philadelphia •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">&nbsp;2'</td>
-                        <td class="categories-border-right"></td>
-                        <td>37</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>13-20</td>
+                        <td style="text-align: center;">&nbsp;3</td>
+                        <td class="categories-border-right">RDL</td>
+                        <td>36</td>
+                        <td class="categories-border-right">Und</td>
                     </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
@@ -376,12 +376,7 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column">@ Philadelphia •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^3-1 L4 / 6-2 L8A</td>
-                <td colspan="3" style="color: black !important;">0-3 oU Game Seventeen</td>
-            </tr>
+  
             <!-- <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -405,7 +400,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q4 • ATS RESULTS GAMES 13-17  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-6 • AWAY: 4-6 • FAVS: 1-0 • DOGS: 10-12 </h6>
+        <h6 class="fourteen-px">HOME: 7-6 • AWAY: 4-7 • FAVS: 1-0 • DOGS: 10-13 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">

@@ -362,12 +362,12 @@
         <tr>
             <td class="first-column">BUFFALO •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>23-16</td>
             <td style="text-align: center;">&nbsp;3</td>
-            <td class="categories-border-right"></td>
-            <td>36</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HDW</td>
+            <td>37</td>
+            <td class="categories-border-right">OVR</td>
         </tr> 
             <tr style="background-color: #B0B7BB;color: #fff;">
                 <td class="first-column"></td>
@@ -379,12 +379,7 @@
       
   
       
-        <tr>
-                <td class="first-column">BUFFALO •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="2" style="color: black !important;">1-3 L4H</td>
-                <td colspan="4" style="color: black !important;">0-3 ATS Game Seventeen</td>
-            </tr> 
+   
             <!-- <tr>
                 <td class="first-column">NY JETS •</td>
                 <td>1/7</td>
@@ -400,7 +395,7 @@
 <div class="dark-blue-light-red-solid-table">
     <div class="border-dark-blue-light-red-solid-header">
         <h6 class="fourteen-px">PATRIOTS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 6-7 • FAVS: 3-5 • DOGS: 6-8</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 6-7 • FAVS: 3-5 • DOGS: 7-8</h6>
     </div>
 
     <div class="tendencies-dark-blue-light-red-wrapper">
