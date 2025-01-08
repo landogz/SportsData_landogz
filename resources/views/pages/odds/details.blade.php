@@ -70,7 +70,13 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
                         <div class="desktop-container14">
-                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
+                            <span class="desktop-text09">                                
+                                {{ 
+                                    (!is_null($odd[0]->score_event_id)) 
+                                        ? ($odd[0]->league_id == 7 ? '1P' : 'HT') 
+                                        : 'HT' 
+                                    }}
+                            </span>
                         </div>
                         <div class="desktop-container15">
                             <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
