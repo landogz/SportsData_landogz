@@ -87,7 +87,7 @@ if($startOfWeek == null){
                         </div>
                         <div class="desktop-container14">
                             <span class="desktop-text09">
-                                {{  $odd[0]->league_id == 7 
+                                {{  
                                 (!is_null($odd[0]->score_event_id)) 
                                     ? ($odd[0]->league_id == 7 ? '1P' : 'HT') 
                                     : 'HT' 
