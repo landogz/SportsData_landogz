@@ -365,12 +365,12 @@
         <tr>
             <td class="first-column">CLEVELAND •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-20</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>35-10</td>
+            <td style="text-align: center;">-19</td>
+            <td class="categories-border-right">HFW</td>
             <td>41'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -379,12 +379,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">CLEVELAND •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-3 L4 </td>
-                <td colspan="3" style="color: black !important;">0-3 SU Game Seventeen</td>
-            </tr>
+    
             <!-- <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -406,7 +401,7 @@
 <div class="light-brown-light-purple-solid-table">
     <div class="border-light-brown-light-purple-solid-header">
         <h6 class="fourteen-px">RAVENS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-5 • AWAY: 8-2 • FAVS: 9-4 • DOGS: 5-3</h6>
+        <h6 class="fourteen-px">HOME: 8-5 • AWAY: 8-2 • FAVS: 10-4 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-light-brown-light-purple-wrapper">

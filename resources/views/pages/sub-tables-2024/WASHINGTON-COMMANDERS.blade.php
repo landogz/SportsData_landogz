@@ -362,12 +362,12 @@
                 <tr>
                         <td class="first-column">@ Dallas •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">-6'</td>
-                        <td class="categories-border-right"></td>
-                        <td>43'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">W</td>
+                        <td>23-19</td>
+                        <td style="text-align: center;">-7</td>
+                        <td class="categories-border-right">RFL</td>
+                        <td>43</td>
+                        <td class="categories-border-right">Und</td>
                     </tr>
         <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
@@ -378,12 +378,7 @@
             </tr>
    
      
-        <tr>
-                <td class="first-column">@ Dallas •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-5 L6 / 0-3 L3A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+     
             <!-- <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -406,7 +401,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q4 • ATS RESULTS GAMES 13-17  • 2020</h6>
-        <h6 class="fourteen-px">HOME:  6-7 • AWAY:  2-5  • FAVS:  3-4  • DOGS:  6-8</h6>
+        <h6 class="fourteen-px">HOME:  6-7 • AWAY:  2-6  • FAVS:  3-5  • DOGS:  6-8</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">

@@ -361,12 +361,12 @@
             <tr>
                     <td class="first-column">@ Indianapolis •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L  OT</td>
+                    <td>23-26</td>
                     <td style="text-align: center;">&nbsp;4</td>
-                    <td class="categories-border-right"></td>
-                    <td>43'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">RDW</td>
+                    <td>46</td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
             <tr class="site-foe-jaguars">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
             </tr>
       
     
-        <tr>
-                <td class="first-column">@ Indianapolis •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^8-1 L9</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+       
             <!-- <tr>
                 <td class="first-column">@Tennessee •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="golden-with-blue-green-black-solid-table">
     <div class="border-golden-with-blue-green-black-solid-header">
         <h6 class="fourteen-px">JAGUARS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 5-8 • FAVS: 2-4 • DOGS: 7-10</h6>
+        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 6-8 • FAVS: 2-4 • DOGS: 8-10</h6>
     </div>
 
     <div class="tendencies-golden-with-blue-green-black-wrapper">

@@ -356,12 +356,12 @@
             <tr>
                 <td class="first-column">@ Arizona • </td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>24-47</td>
+                <td style="text-align: center;">&nbsp;5</td>
+                <td class="categories-border-right">RDL</td>
                 <td>43</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #891829;color:white;">
                 <td class="first-column"></td>
@@ -371,13 +371,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-       
-        <tr>
-                <td class="first-column">@ Arizona • </td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^4-0 L4 /3-1 L4A</td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Seventeen</td>
-            </tr>
+  
             <!-- <tr>
                 <td class="first-column">LA RAMS •</td>
                 <td>1/7</td>
@@ -393,7 +387,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 7-5 • AWAY: 6-5 • FAVS: 10-9 • DOGS: 3-1</h6>
+        <h6 class="fourteen-px">HOME: 7-5 • AWAY: 6-6 • FAVS: 10-9 • DOGS: 3-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">

@@ -363,12 +363,12 @@
                     <tr>
                         <td class="first-column"> SEATTLE •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>25-30</td>
                         <td style="text-align: center;">&nbsp;7</td>
-                        <td class="categories-border-right"></td>
-                        <td>38</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right">HDW</td>
+                        <td>38'</td>
+                        <td class="categories-border-right">OVR</td>
                     </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -380,12 +380,7 @@
      
        
         
-        <tr>
-                <td class="first-column"> SEATTLE •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^6-1 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
             
             <!-- <tr>
                 <td class="first-column">@San Francisco •</td>
@@ -402,7 +397,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 7-5 • FAVS: 7-5 • DOGS: 8-3</h6>
+        <h6 class="fourteen-px">HOME: 9-3 • AWAY: 7-5 • FAVS: 7-5 • DOGS: 9-3</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">

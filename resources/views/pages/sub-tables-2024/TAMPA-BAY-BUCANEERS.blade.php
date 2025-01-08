@@ -359,12 +359,12 @@
                   <tr>
                 <td class="first-column">NEW ORLEANS •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>27-19</td>
                 <td style="text-align: center;">-14</td>
-                <td class="categories-border-right"></td>
-                <td>43'</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right">HFL</td>
+                <td>44'</td>
+                <td class="categories-border-right">OVR</td>
             </tr>
             <tr style="background-color: #B21E3D;color:white;">
                 <td class="first-column"></td>
@@ -376,12 +376,7 @@
 
         
      
-        <tr>
-                <td class="first-column">NEW ORLEANS •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+      
             <!-- <tr>
                 <td class="first-column">@Carolina •</td>
                 <td>1/7</td>
@@ -397,7 +392,7 @@
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
         <h6 class="fourteen-px">TB BUCS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-2 • AWAY: 6-6 • FAVS: 10-6 • DOGS: 4-3</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 6-6 • FAVS: 10-7 • DOGS: 4-3</h6>
     </div>
 
     <div class="tendencies-red-brown-wrapper">

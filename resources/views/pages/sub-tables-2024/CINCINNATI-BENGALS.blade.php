@@ -365,12 +365,12 @@
                 <tr>
                     <td class="first-column">@ Pittsburgh •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>19-17</td>
                     <td style="text-align: center;">-2'</td>
-                    <td class="categories-border-right"></td>
-                    <td>48</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">RFL</td>
+                    <td>48'</td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
             <tr class="site-foe-cincinnati">
                 <td class="first-column"></td>
@@ -381,13 +381,7 @@
             </tr>
       
       
-     
-        <tr>
-                <td class="first-column">@ Pittsburgh •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-3 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+   
             <!-- <tr>
                 <td class="first-column">CLEVELAND •</td>
                 <td>1/7</td>
@@ -403,7 +397,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 6-2 • FAVS: 10-1 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 6-3 • FAVS: 10-2 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">

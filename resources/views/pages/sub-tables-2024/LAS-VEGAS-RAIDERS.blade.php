@@ -363,12 +363,12 @@
                 <tr>
                         <td class="first-column"> LA CHARGERS •</td>
                         <td style="color: black !important;" class="categories-border-right">1/5</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">&nbsp;4'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>20-34</td>
+                        <td style="text-align: center;">&nbsp;7</td>
+                        <td class="categories-border-right">HDL</td>
                         <td>41'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right">OVR</td>
                     </tr>
             <tr style="background-color: #6D8295;color: white;">
                 <td class="first-column"></td>
@@ -378,12 +378,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
         
-        <tr>
-                <td class="first-column"> LA CHARGERS •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">3-0 L3H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
             <!-- <tr>
                 <td class="first-column">DENVER •</td>
                 <td>1/7</td>
@@ -399,7 +394,7 @@
 <div class="blue-light-gray-with-darker-solid-table">
     <div class="border-blue-light-gray-with-darker-solid-header">
         <h6 class="fourteen-px">RAIDERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 4-6 • FAVS: 5-5 • DOGS: 7-5</h6>
+        <h6 class="fourteen-px">HOME: 8-4 • AWAY: 4-6 • FAVS: 5-5 • DOGS: 7-6</h6>
     </div>
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">

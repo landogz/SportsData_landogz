@@ -361,12 +361,12 @@
         <tr>
             <td class="first-column">@ Denver •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;10'</td>
-            <td class="categories-border-right"></td>
-            <td>40</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>0-38</td>
+            <td style="text-align: center;">&nbsp;11</td>
+            <td class="categories-border-right">RDL</td>
+            <td>40'</td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
             </tr>
     
  
-        <tr>
-                <td class="first-column">@ Denver •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-4 L5 / 0-3 L3A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
             <!-- <tr>
                 <td class="first-column">@LA Chargers •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 5-5 • FAVS: 8-10 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 5-6 • FAVS: 8-10 • DOGS: 1-2</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
