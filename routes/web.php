@@ -39,7 +39,8 @@ Route::get('/standings', 'standingsController@index');
 Route::get('/matchup', 'MatchupController@index');
 
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
-Route::get('/nfltouchdown', 'nfltouchdownController@index2024');
+Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
+Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
 
 Route::get('/nba2mins', 'NBAmins@index');

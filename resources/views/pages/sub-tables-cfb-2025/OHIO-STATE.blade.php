@@ -468,7 +468,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-5 btwn the 3's ( +/- )</h6>
+                <h6>6-2 vs Foes allowed 30 > pts </h6>
                 <h6>( 1-0 )</h6>
             </div>
 

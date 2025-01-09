@@ -434,13 +434,10 @@ h4.interactive {
                 </p>
             </div>
 
-            <div class="table-contents-issue-bg">
+            {{-- <div class="table-contents-issue-bg">
                 <h6 style="margin-bottom:20px;text-align:center;margin-top: 50px;">Table of Contents</h6>
 
                 <div class="in-this-issue-below">
-                    {{-- <div class="in-this-issue-below-row">
-                        <h6>Table of Contents / Abbreviations Legend</h6>
-                    </div> --}}
                     <div class="in-this-issue-below-row">
                         <a href="#division_1"><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></a>
                     </div>
@@ -472,7 +469,19 @@ h4.interactive {
                         <a href="#overtime">   <h6>NFL Overtime Chart</h6></a>
                     </div>
                 </div>
-            </div>
+            </div> --}}
+            <div class="table-contents-issue-bg">
+                <br>
+               <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
+               <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC WILD CARD</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Green Bay • Philadelphia  • Washington</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Tampa Bay  • Minnesota  • La Rams</h6>
+               <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC WILD CARD</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Denver • Buffalo  • Pittsburgh</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Baltimore  • La Chargers  • Houston</h6>
+           </div>
         </div>
 
         <div class="abbreviations-legend-wrapper" style="margin-top: 20px;">
