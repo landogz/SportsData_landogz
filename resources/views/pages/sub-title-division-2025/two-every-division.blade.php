@@ -134,10 +134,11 @@
         </div>
     </div>
 
-    <div class="every-division-column-right">
+    <div class="every-division-column-right">        
+        <h6 class="text-center mb-2">Performance</h6>
         <div class="d-flex justify-content-evenly align-items-center">
             <div class="d-flex-col-one">
-                <h6>Vs NFC WEST</h6>
+                <h6></h6>
                 <div class="d-flex-col-one-inside">
                     <h6>Off W 37-23</h6>
                     <h6>Off L 20-12</h6>
@@ -151,7 +152,7 @@
             <div class="vertical-line-custom"></div>
 
             <div class="d-flex-col-one">
-                <h6>Vs AFC SOUTH</h6>
+                <h6></h6>
                 <div class="d-flex-col-one-inside">
                     <h6>Foe Win 27-19</h6>
                     <h6>Foe L 30-15</h6>

@@ -369,6 +369,16 @@
                 <td>41'</td> 
                 <td class="categories-border-right">OVR</td>
             </tr>
+            <tr>
+                    <td class="first-column">@ Houston</td>
+                    <td style="color: black !important;" class="categories-border-right">1/11</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">-3</td>
+                    <td class="categories-border-right"></td> 
+                    <td>42'</td> 
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -377,6 +387,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
+            <tr>
+                <td class="first-column">@ Houston</td>
+                <td class="categories-border-right">1/11</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
   
             <!-- <tr>
                 <td class="first-column">KANSAS CITY •</td>
