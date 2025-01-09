@@ -453,7 +453,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-2 aft Score 35 > pts</h6>
+                <h6>3-11 off BB Su Wins</h6>
                 <h6>( 0-1 )</h6>
             </div>
 

@@ -448,17 +448,17 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 vs Foe off Dog Role</h6>
+                <h6>3-9 vs Foe off BB Su Wins</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-10 Dogs</h6>
+                <h6>4-11 Favs < 2 aft score < 27</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-1 Ou aft Score 35 > pts</h6>
+                <h6>9-0 Ou RF's vs Big10</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
