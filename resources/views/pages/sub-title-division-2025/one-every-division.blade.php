@@ -78,7 +78,7 @@
     <div class="every-division-column-left">
         <div class="d-flex justify-content-evenly align-items-center">
             <div class="d-flex-col-one">
-                <h6>Vs NFC EAST</h6>
+                <h6>vs All Division</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 10-8</h6>
                     <h6>RF 5-5</h6>
@@ -92,7 +92,7 @@
             <div class="vertical-line-custom"></div>
 
             <div class="d-flex-col-one">
-                <h6>vs All Non Div</h6>
+                <h6>vs All Non Division</h6>
                 <div class="d-flex-col-one-inside">
                     <h6>HF 10-8</h6>
                     <h6>RF 12-6</h6>
