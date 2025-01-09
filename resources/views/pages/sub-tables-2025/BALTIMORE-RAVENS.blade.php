@@ -371,6 +371,16 @@
             <td class="categories-border-right">HFW</td>
             <td>41'</td>
             <td class="categories-border-right">OVR</td>
+        </tr>      
+        <tr>
+            <td class="first-column">vs Pittsburgh</td>
+            <td style="color: black !important;" class="categories-border-right">1/11</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">-10</td>
+            <td class="categories-border-right"></td>
+            <td>43'</td>
+            <td class="categories-border-right"></td>
         </tr>
             <tr class="site-foe-baltimore">
                 <td class="first-column"></td>
@@ -379,6 +389,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
+            <tr>
+                <td class="first-column">vs Pittsburgh</td>
+                <td class="categories-border-right">1/11</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
     
             <!-- <tr class="site-foe-baltimore">
                 <td class="first-column"></td>

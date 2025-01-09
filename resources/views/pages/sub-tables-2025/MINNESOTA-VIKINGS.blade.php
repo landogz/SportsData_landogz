@@ -369,6 +369,16 @@
                     <td>57</td>
                     <td class="categories-border-right">Und</td>
                 </tr>
+                <tr>
+                    <td class="first-column">@ La Rams</td>
+                    <td style="color: black !important;" class="categories-border-right">1/13</td>
+                    <td class="categories-border-right" style="text-align: center !important;"></td>
+                    <td></td>
+                    <td style="text-align: center;">-1</td>
+                    <td class="categories-border-right"></td>
+                    <td>47'</td>
+                    <td class="categories-border-right"></td>
+                </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -377,6 +387,13 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
+            <tr>
+                <td class="first-column">@ La Rams</td>
+                <td class="categories-border-right">1/13</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
+     
       
    
 

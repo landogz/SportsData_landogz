@@ -252,6 +252,9 @@
     .categories-border-right{
         border-right: 1px solid black !important;
     }
+    .bulk-various-color-table-wrapper {
+    row-gap: 30px;
+}
 </style>
 
 <!-- breadcrumb begin -->

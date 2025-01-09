@@ -370,6 +370,16 @@
             <td>36</td>
             <td class="categories-border-right">Und</td>
         </tr>
+        <tr>
+            <td class="first-column">vs Green Bay </td>
+            <td style="color: black !important;" class="categories-border-right">1/12</td>
+            <td class="categories-border-right" style="text-align: center !important;"></td>
+            <td></td>
+            <td style="text-align: center;">-4'</td>
+            <td class="categories-border-right"></td>
+            <td>45'</td>
+            <td class="categories-border-right"></td>
+        </tr>
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -378,7 +388,13 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-    
+            <tr>
+                <td class="first-column">vs Green Bay </td>
+                <td class="categories-border-right">1/12</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">&nbsp</td>
+            </tr>
+
 
             <!-- <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
