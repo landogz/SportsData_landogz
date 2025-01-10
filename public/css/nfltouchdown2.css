@@ -509,7 +509,7 @@ padding: 0px 5px !important;
 
     .bulk-various-color-table-wrapper { 
         display: grid;
-        grid-template-columns: repeat(1, 362px);
+        grid-template-columns: repeat(1, 388px);
         gap: 10px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
