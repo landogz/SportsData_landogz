@@ -202,6 +202,9 @@ color: black;
     font-weight: 700;
     padding-left: 0px;
   }
+  .betting-table .bet-tab-content .tab-pane .sport-content-title h3{    
+    font-size: 10px;
+  }
   .page-container05 {
     width: 25%;
     height: 20%;
