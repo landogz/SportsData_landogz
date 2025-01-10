@@ -56,8 +56,17 @@ $today = \Carbon\Carbon::now();
                     <span class="desktop-text02">Open</span>
                     <span class="desktop-text03">Last Hour</span>
                     <span class="desktop-text04">Current</span>
-                    <span class="desktop-text05">1st Half</span>
-                    <span class="desktop-text06">M Line</span>
+                    <span class="desktop-text05">
+                        {{  
+                        ($odd[0]->league_id == 7) 
+                            ? '1P' 
+                            : (!is_null($odd[0]->score_event_id) ? '1H' : '1H') 
+                    }}</span>
+                    <span class="desktop-text06"> {{  
+                        ($odd[0]->league_id == 7) 
+                            ? 'P Line' 
+                            : (!is_null($odd[0]->score_event_id) ? 'M Line' : 'M Line') 
+                    }}</span>
                 </div>
             </div>
             <div class="desktop-container09">

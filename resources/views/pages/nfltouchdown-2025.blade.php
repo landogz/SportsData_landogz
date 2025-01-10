@@ -255,6 +255,10 @@
     .bulk-various-color-table-wrapper {
     row-gap: 30px;
 }
+.every-division-wrapper {
+    grid-template-columns: 1fr 43rem 1fr !important;
+    gap: 5px !important;
+}
 </style>
 
 <!-- breadcrumb begin -->

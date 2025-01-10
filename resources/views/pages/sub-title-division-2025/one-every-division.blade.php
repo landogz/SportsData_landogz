@@ -140,11 +140,11 @@
             <div class="d-flex-col-one">
                 <h6></h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>Off W 39-27</h6>
+                    <h6>Off Win  &nbsp; &nbsp; &nbsp; &nbsp;39-27</h6>
                     <h6>Off L 18-10</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Off Su$ W 29-24</h6>
+                    <h6>Off Su$ Win 29-24</h6>
                     <h6>Off Su$ L 14-10</h6>
                 </div>
             </div>
@@ -154,11 +154,11 @@
             <div class="d-flex-col-one">
                 <h6></h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>Foe Win 30-16</h6>
+                    <h6>Foe Win &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30-16</h6>
                     <h6>Foe L 27-21</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Foe Su$ W  25-11</h6>
+                    <h6>Foe Su$ Win  25-11</h6>
                     <h6>Foe Su$ L 21-14</h6>
                 </div>
             </div>
