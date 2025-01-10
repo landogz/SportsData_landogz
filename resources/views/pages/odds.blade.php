@@ -72,7 +72,7 @@
                <div class="tab-content bet-tab-content" id="myTabContent">
                   <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
                      <div class="row sport-content-title">
-                        <div class="col-xl-6 col-lg-6 ">
+                        <div class="col-xl-6 col-lg-6  col-sm-6 ">
                            <!-- <h3><span class="sport-content-conter"></span></h3> -->
                            <h3 id="leagues"></h3>
                         </div>
@@ -80,7 +80,7 @@
                            use Carbon\Carbon;
                            $currentDate = Carbon::now()->format('l M d'); // Format: Thursday Nov 21
                         @endphp
-                        <div class="col-xl-6 col-lg-6" id="spor">
+                        <div class="col-xl-6 col-lg-6  col-sm-6" id="spor">
                            <h3 id="option_week" style="text-align: right;">
                               {{-- <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="yesterday">Yesterday</a>
                               <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
