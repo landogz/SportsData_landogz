@@ -200,7 +200,7 @@ color: black;
   .page-text02 {
     font-style: normal;
     font-weight: 700;
-    padding-left: 20px;
+    padding-left: 0px;
   }
   .page-container05 {
     width: 25%;
@@ -347,7 +347,7 @@ color: black;
   }
   .page-text02 {
     font-size: 12px;
-    padding-left: 0px;
+    padding-left: 20px;
   }
   .page-container05 {
     width: 25%;
