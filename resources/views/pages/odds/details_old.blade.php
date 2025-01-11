@@ -158,9 +158,10 @@ if($startOfWeek == null){
                     <div class="desktop-container32">
                         <div class="desktop-container33">
                             @if($odd_team_data->league_id == 7)
-                            <span class="desktop-text31"> {{$odd_team_data->game}}</span>
-                            <span class="desktop-text32">{{$odd_team_data->game}}</span>
-                            <span class="desktop-text33">{{$odd_team_data->game}}</span>
+                            <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
+                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
+                            <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
+                            
                                 <span class="desktop-text34">                                       
                                     @if($loop->first) <!-- This checks if it's the first iteration in the loop -->
                                         <span class="desktop-text31">
