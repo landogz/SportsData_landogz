@@ -35,6 +35,9 @@
 .vew-more-news {
     margin-top: 20px !important;
 }
+#marquee_title{
+  flex-direction: row;
+ }
 .mobileview{
     padding:20px !important;
     background-color: white !important;
@@ -121,6 +124,9 @@
    }
     #league_img{
         width:50px !important;
+   }
+   #marquee_title{
+    flex-direction: column-reverse;
    }
     .mobileview{
         display:flex;
