@@ -128,6 +128,9 @@
    #marquee_title{
     flex-direction: column-reverse;
    }
+   #rank-tabContent{
+    margin-top: -67px;
+   }
     .mobileview{
         display:flex;
    }
