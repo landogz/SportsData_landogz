@@ -7,6 +7,25 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <title>SPORTSDATA ODDS</title>
+         <!-- Meta Description -->
+         <meta name="description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">
+
+         <!-- Open Graph Meta Tags for Facebook/LinkedIn -->
+         <meta property="og:title" content="SPORTSDATA ODDS">
+         <meta property="og:description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">
+         <meta property="og:image" content="{{ asset('img/SportsData_NFL.png') }}">
+         <meta property="og:url" content="{{ url()->current() }}">
+         <meta property="og:type" content="website">
+         
+         <!-- Twitter Card Meta Tags for Twitter -->
+         <meta name="twitter:card" content="summary_large_image">
+         <meta name="twitter:title" content="SPORTSDATA ODDS">
+         <meta name="twitter:description" content="A Winning Experience Is The Result Of Effective Execution. The Endeavor Starts With Exclusive SportsData.com Insights … Every Edge Imaginable!">
+         <meta name="twitter:image" content="{{ asset('img/SportsData_NFL.png') }}">
+         <meta name="twitter:url" content="{{ url()->current() }}">
+
+
+
         <!-- favicon -->
         <link rel="shortcut icon" href="{{ asset('img/SportsData.png') }}" type="image/x-icon">
         <!-- bootstrap -->
