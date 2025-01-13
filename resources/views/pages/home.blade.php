@@ -1091,8 +1091,8 @@
 	        <div class="row justify-content-xl-between justify-content-lg-between justify-content-md-center">
 	            <div class="col-xl-5 col-lg-5">
 	                <div class="part-img">
-	                   <a href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=1190&SITE_ID=0" target="_blank" > 
-						<img class="app" src="{{ asset('img/app1.png') }}" alt=""></a>
+	                   <a href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0" target="_blank" > 
+						<img class="app" src="{{ asset('img/app3.png') }}" alt=""></a>
 	                    <img class="app" src="{{ asset('img/app.png') }}" alt="" onclick="window.open('https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0', '_blank');" style="cursor: pointer;">
 
 	                </div>
