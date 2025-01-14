@@ -348,9 +348,9 @@
             <td class="categories-border-right">1/9</td>
             <td class="categories-border-right" style="text-align: center !important;">L</td>
             <td>24-27</td>
-            <td style="text-align: center;">-1'</td>
+            <td style="text-align: center;">-1</td>
             <td class="categories-border-right">NFL</td>
-            <td>45'/td>
+            <td>45'</td>
             <td class="categories-border-right">OVR</td>
         </tr> 
         <tr style="background-color: #00325B;color:white;">

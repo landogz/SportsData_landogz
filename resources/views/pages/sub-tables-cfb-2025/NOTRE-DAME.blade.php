@@ -348,6 +348,16 @@
                 <td>45'</td>
                 <td class="categories-border-right">OVR</td>
             </tr> 
+            <tr>
+                <td class="first-column">vs Ohio St</td>
+                <td class="categories-border-right">1/20</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;</td>
+                <td class="categories-border-right"></td>
+                <td></td>
+                <td class="categories-border-right"></td>
+            </tr> 
         <tr style="background-color: #001641;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -355,13 +365,13 @@
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-{{--         
+        
           <tr>
-                <td class="first-column">Penn St</td>
-                <td class="categories-border-right">1/9</td>
+                <td class="first-column">vs Ohio St</td>
+                <td class="categories-border-right">1/20</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>  --}}
+            </tr> 
         </tbody>
     </table>
 
@@ -448,18 +458,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-9 vs Foe off BB Su Wins</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-11 Favs < 2 aft score < 27</h6>
+                <h6>4-11 Dogs 3 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-0 Ou RF's vs Big10</h6>
+                <h6>7-16 Dogs vs Foe off BB $Ws</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>14-5 Ou off Over</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">
