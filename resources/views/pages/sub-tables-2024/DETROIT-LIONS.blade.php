@@ -359,12 +359,12 @@
             <tr>
                     <td class="first-column"> MINNESOTA •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">-3</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">W</td>
+                    <td>31-9</td>
+                    <td style="text-align: center;">-2'</td>
+                    <td class="categories-border-right">HFW</td>
                     <td>57</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
@@ -373,13 +373,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-     
-        <tr>
-                <td class="first-column"> MINNESOTA •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="2" style="color: black !important;">^7-0 L7 / 4-0 L4H</td>
-                <td colspan="4" style="color: black !important;">3-0 ATS Game Seventeen</td>
-            </tr>
+   
             
             <!-- <tr>
                 <td class="first-column">MINNESOTA •</td>
@@ -396,7 +390,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-3 • AWAY: 7-5 • FAVS: 7-4 • DOGS: 8-4</h6>
+        <h6 class="fourteen-px">HOME: 9-3 • AWAY: 7-5 • FAVS: 8-4 • DOGS: 8-4</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">

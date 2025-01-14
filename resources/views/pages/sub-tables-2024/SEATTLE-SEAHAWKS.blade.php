@@ -367,12 +367,12 @@
         <tr>
             <td class="first-column">@ LA Rams •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>30-25</td>
             <td style="text-align: center;">-7</td>
-            <td class="categories-border-right"></td>
-            <td>38</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">RFL</td>
+            <td>38'</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr style="background-color: #083050;color:white;">
                 <td class="first-column"></td>
@@ -382,12 +382,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
       
-        <tr>
-                <td class="first-column">@ LA Rams •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-6 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+  
             <!-- <tr>
                 <td class="first-column">@Arizona •</td>
                 <td>1/7</td>
@@ -403,7 +398,7 @@
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
         <h6 class="fourteen-px">SEAHWAKS Q4 • ATS RESULTS GAMES 13-17  • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-6 • FAVS: 4-8 • DOGS: 5-4</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 4-7 • FAVS: 4-9 • DOGS: 5-4</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">

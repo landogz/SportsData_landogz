@@ -362,12 +362,12 @@
                 <tr>
                     <td class="first-column">@ Detroit •</td>
                     <td style="color: black !important;" class="categories-border-right">1/5</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;3</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>9-31</td>
+                    <td style="text-align: center;">&nbsp;2'</td>
+                    <td class="categories-border-right">RDL</td>
                     <td>57</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">Und</td>
                 </tr>
             <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
@@ -378,13 +378,7 @@
             </tr>
     
       
-      
-        <tr>
-                <td class="first-column">@ Detroit •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-7 L7 / 0-4 L4A</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+   
 
             {{-- <tr style="background-color: #F6AF25;color: #fff;">
                 <td class="first-column"></td>
@@ -408,7 +402,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">VIKINGS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 2-7 • FAVS: 6-5 • DOGS: 1-8</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 2-8 • FAVS: 6-5 • DOGS: 1-9</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">

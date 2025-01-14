@@ -9,7 +9,11 @@
   src: url(Cursed.ttf);
 } */
 @import url("https://fonts.googleapis.com/css2?family=Silkscreen&display=swap");
-
+.cdsports{
+    
+    width: 100%;
+    height: 100%;
+}
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -52,7 +56,8 @@
 	<div class="upcoming-match" id="spotlight"  style="margin-top:50px;">
 	    <div class="container">
 	        <div class="row justify-content-center">
-	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6">
+				<div class="d-flex" id="marquee_title">
+	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6 " >
 	                <!-- <div class="section-title">
 	                    <h2>SPORTSDATA</h2>
 	                    <p>SDXperts Feature Team</p>
@@ -96,6 +101,10 @@
 					    </div>
 					  </div>
 	            </div>
+			</div>
+
+
+				
 	        </div>
 			<div style="text-align:center;" id="featured_loading"></div>
 			<div class="row"  id="featured">
@@ -660,9 +669,9 @@
 
 	  <!-- bettor ranking begin -->
 	  <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
-		<div class="global-shape style-3">
+		{{-- <div class="global-shape style-3">
 			<img src="assets/img/shapes/shape-1.png" alt="" data-aos="fade-left" data-aos-duration="500" data-aos-offset="200" data-aos-easing="ease-in" data-aos-delay="400">
-		</div>
+		</div> --}}
 	
 		<div class="ranking-control" style="display:none;">
 			<ul class="nav nav-pills" id="rank-tab" role="tablist">
@@ -687,11 +696,9 @@
 			<div class="tab-content" id="rank-tabContent">
 				<div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
 					<div class="all-members">
-						<div class="row g-lg-0 g-5" style="margin-top: 50px;">
-							<div id="capper-container" class="row">
+							<div id="capper-container"  class="row g-lg-0 g-5" style="margin-top: 50px;justify-content:center;">
 								<!-- Dynamically populated capper data will go here -->
 							</div>
-						</div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="rank-win" role="tabpanel" aria-labelledby="rank-win-tab">
@@ -1088,8 +1095,10 @@
 	        <div class="row justify-content-xl-between justify-content-lg-between justify-content-md-center">
 	            <div class="col-xl-5 col-lg-5">
 	                <div class="part-img">
-	                   <a href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=1190&SITE_ID=0" target="_blank" > <img class="app" src="{{ asset('img/app1.png') }}" alt=""></a>
-	                    <img class="app" src="{{ asset('img/app.png') }}" alt="">
+	                   <a href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0" target="_blank" > 
+						<img class="app" src="{{ asset('img/app3.png') }}" alt=""></a>
+	                    <img class="app" src="{{ asset('img/app.png') }}" alt="" onclick="window.open('https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0', '_blank');" style="cursor: pointer;">
+
 	                </div>
 	            </div>
 	            <div class="col-xl-6 col-lg-7 col-md-10 d-xl-flex d-lg-flex d-block align-items-xl-baseline align-items-lg-center">
@@ -1212,12 +1221,12 @@
 				// Process the response as usual
 				$.each(response, function(index, item) {
 					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in" style="margin-top: 30px;">
 							<div class="single-authority-member">
 								<div class="part-pic">
-									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
+									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
 								</div>
-								<div class="part-info">
+								<div class="part-info" style="margin-left: auto;margin-right: auto;">
 									<span class="member-name">${item.ecapper_name}</span>
 									<span class="member-designation">
 										<span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>

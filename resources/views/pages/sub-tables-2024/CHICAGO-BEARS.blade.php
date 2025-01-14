@@ -362,12 +362,12 @@
         <tr>
             <td class="first-column">@ Green Bay •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>24-22</td>
             <td style="text-align: center;">&nbsp;10</td>
-            <td class="categories-border-right"></td>
-            <td>41</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">ADW</td>
+            <td>41'</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
         <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
@@ -376,12 +376,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">@ Green Bay •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^0-10 L10/0-5 L5A</td>
-                <td colspan="3" style="color: black !important;">0-3 ATS Game Seventeen</td>
-            </tr>
+    
             <!-- <tr style="background-color: #26445f;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -403,7 +398,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-7 • AWAY: 4-6 • FAVS: 4-1 • DOGS: 6-12</h6>
+        <h6 class="fourteen-px">HOME: 6-7 • AWAY: 5-6 • FAVS: 4-1 • DOGS: 7-12</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

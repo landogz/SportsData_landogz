@@ -742,13 +742,13 @@ a:hover{
                      <h1 class="nba-text044">{!! $data->home !!}</h1>
                  </div>
                  <div class="nba-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text048">{!! $data->away !!}</h1>
+                     <h1 class="nba-text048">{!! $data->favs !!}</h1>
                  </div>
                  <div class="nba-container22"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text048">{!! $data->day !!}</h1>
                  </div>
                  <div class="nba-container21"  style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                     <h1 class="nba-text045">{!! $data->favs !!}</h1>
+                     <h1 class="nba-text045">{!! $data->away !!}</h1>
                  </div>
                  <div class="nba-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
                      <h1 class="nba-text052">{!! $data->dogs !!}</h1>
@@ -761,11 +761,38 @@ a:hover{
 
      </div>
      
+     <div class="nba-container18" style="display: flex;" id="total1">
+        <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;">
+                           
+            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left"></h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044"></h1>
+        </div>
+        <div class="nba-container20" style="background-color: #ffffff;">
+            <h1 class="nba-text044"></h1>
+        </div>
+        <div class="nba-container23" style="background-color: #ffffff;">
+            <h1 class="nba-text048"></h1>
+        </div>
+        <div class="nba-container22" style="background-color: #ffffff;">
+            <h1 class="nba-text048"></h1>
+        </div>
+        <div class="nba-container21" style="background-color: #ffffff;">
+            <h1 class="nba-text045"></h1>
+        </div>
+        <div class="nba-container24" style="background-color: #ffffff;">
+            <h1 class="nba-text052"></h1>
+        </div>
+        <div class="nba-container25" style="background-color: #ffffff;">
+            <h1 class="nba-text053"></h1>
+        </div>
+    </div>
 
      <div class="nba-container18" style="display: flex;" id="total">
         <div class="nba-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;border-left: 3px solid #000000 !important;">
                            
-            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">TOTALS {{ $total->first()->dup_line ?? '' }}</h1>
+            <h1 class="nba-text044 team-name " style="padding-left: 12px !important;text-align:left">W-L TALLY {{ $total->first()->dup_line ?? '' }}</h1>
         </div>
         <div class="nba-container20" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text044">{{ $total->first()->line ?? '' }}</h1>
@@ -774,13 +801,13 @@ a:hover{
             <h1 class="nba-text044">{{ $total->first()->home ?? '' }}</h1>
         </div>
         <div class="nba-container23" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
-            <h1 class="nba-text048">{{ $total->first()->away ?? '' }}</h1>
+            <h1 class="nba-text048">{{ $total->first()->favs ?? '' }}</h1>
         </div>
         <div class="nba-container22" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text048">{{ $total->first()->day ?? '' }}</h1>
         </div>
         <div class="nba-container21" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
-            <h1 class="nba-text045">{{ $total->first()->favs ?? '' }}</h1>
+            <h1 class="nba-text045">{{ $total->first()->away ?? '' }}</h1>
         </div>
         <div class="nba-container24" style="background-color: #ffffff;border-top: 3px solid #000000 !important;border-bottom: 3px solid #000000 !important;">
             <h1 class="nba-text052">{{ $total->first()->dogs ?? '' }}</h1>
@@ -850,8 +877,10 @@ function updateTotalVisibility() {
     // Show or hide the #total element based on the condition
     if (anyActiveTeamVisible) {
         $('#total').css('display', 'flex'); // Show #total
+        $('#total1').css('display', 'flex'); // Show #total
     } else {
         $('#total').css('display', 'none'); // Hide #total
+        $('#total1').css('display', 'none'); // Hide #total
     }
 }
 

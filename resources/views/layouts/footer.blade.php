@@ -125,11 +125,14 @@
                                 <li>
                                     <a href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
                                 </li>
+                                <li>
+                                    <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
+                                </li>
                     </ul>
                 </div>
-                <a class="logo_lan" href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg" target="_blank">
-                    <img src="{{ asset('img/ourlands.png') }}" alt="" style="margin-top: 0px;margin-bottom:20px;border: 13px solid white;">
-                </a>
+                {{-- <a class="logo_lan" href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0" target="_blank">
+                    <img src="{{ asset('img/playbook.png') }}" alt="" style="margin-top: 0px;margin-bottom:20px;border: 13px solid white;">
+                </a> --}}
                 <!-- <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
                     <p>HTML Designs by <br> 'ROLAN'</p>

@@ -361,12 +361,12 @@
                         <tr>
                             <td class="first-column">@ Atlanta •</td>
                             <td style="color: black !important;" class="categories-border-right">1/5</td>
-                            <td class="categories-border-right" style="text-align: center !important;"></td>
-                            <td></td>
+                            <td class="categories-border-right" style="text-align: center !important;">W OT</td>
+                            <td>44-38</td>
                             <td style="text-align: center;">&nbsp;8</td>
-                            <td class="categories-border-right"></td>
+                            <td class="categories-border-right">ADW</td>
                             <td>48</td>
-                            <td class="categories-border-right"></td>
+                            <td class="categories-border-right">OVR</td>
                         </tr>
             <tr style="background-color: #D3DAE4;">
                 <td class="first-column"></td>
@@ -377,12 +377,7 @@
             </tr> 
    
        
-        <tr>
-                <td class="first-column">@ Atlanta •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>   
+   
             <!-- <tr>
                 <td class="first-column">TAMPA BAY •</td>
                 <td>1/7</td>
@@ -398,7 +393,7 @@
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
         <h6 class="fourteen-px">PANTHERS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 5-7 • FAVS: 1-4 • DOGS: 8-10</h6>
+        <h6 class="fourteen-px">HOME: 4-7 • AWAY: 6-7 • FAVS: 1-4 • DOGS: 9-10</h6>
     </div>
 
     <div class="tendencies-sky-blue-black-wrapper">

@@ -56,8 +56,17 @@ $today = \Carbon\Carbon::now();
                     <span class="desktop-text02">Open</span>
                     <span class="desktop-text03">Last Hour</span>
                     <span class="desktop-text04">Current</span>
-                    <span class="desktop-text05">1st Half</span>
-                    <span class="desktop-text06">M Line</span>
+                    <span class="desktop-text05">
+                        {{  
+                        ($odd[0]->league_id == 7) 
+                            ? '1P' 
+                            : (!is_null($odd[0]->score_event_id) ? '1H' : '1H') 
+                    }}</span>
+                    <span class="desktop-text06"> {{  
+                        ($odd[0]->league_id == 7) 
+                            ? 'P Line' 
+                            : (!is_null($odd[0]->score_event_id) ? 'M Line' : 'M Line') 
+                    }}</span>
                 </div>
             </div>
             <div class="desktop-container09">
@@ -70,7 +79,13 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
                         <div class="desktop-container14">
-                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
+                            <span class="desktop-text09">                                
+                                {{  
+                                    ($odd[0]->league_id == 7) 
+                                        ? '1P' 
+                                        : (!is_null($odd[0]->score_event_id) ? 'HT' : 'HT') 
+                                }}
+                            </span>
                         </div>
                         <div class="desktop-container15">
                             <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
@@ -126,21 +141,44 @@ $today = \Carbon\Carbon::now();
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container32">
                         <div class="desktop-container33">
+                            @if($odd_team_data->league_id == 7)
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
                             <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
                             <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
-                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
-                            <span class="desktop-text35">
-                                @if((int)$odd_team_data->league_id == 9)
-                                @if($odd_team_data->money_line == '+0')
-                                pk
-                                @else
-                                {{ $odd_team_data->money_line }}
-                                @endif
-                                @else
-                                {{ $odd_team_data->money_line }}
-                                @endif
-                            </span>
+                            
+                                <span class="desktop-text34">                                       
+                                    @if($loop->first) <!-- This checks if it's the first iteration in the loop -->
+                                        <span class="desktop-text31">
+                                            {{substr($odd_team_data->first_half_ov_un, 1)}}   {{$odd_team_data->first_half_game_price}}
+                                        </span>
+                                    @endif
+                                    
+                                    @if($loop->index == 1) <!-- This checks if it's the second iteration in the loop -->
+                                        <span class="desktop-text31">
+                                            {{$odd_team_data->first_half_money_line}}
+                                        </span>
+                                    @endif
+                                </span>
+                                <span class="desktop-text35">
+                                    {{$odd_team_data->first_half_game}}   {{$odd_team_data->game_price}}
+                                </span>
+                            @else
+                            <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
+                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
+                            <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
+                                <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
+                                <span class="desktop-text35">
+                                    @if((int)$odd_team_data->league_id == 9)
+                                    @if($odd_team_data->money_line == '+0')
+                                    pk
+                                    @else
+                                    {{ $odd_team_data->money_line }}
+                                    @endif
+                                    @else
+                                    {{ $odd_team_data->money_line }}
+                                    @endif
+                                </span>
+                            @endif
                         </div>
                     </div>
                     @empty

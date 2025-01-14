@@ -345,11 +345,22 @@
             <tr>
                 <td class="first-column">Texas</td>
                 <td class="categories-border-right">1/10</td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>28-14</td>
+                <td style="text-align: center;">-6</td>
+                <td class="categories-border-right">NFW</td>
+                <td>53</td>
+                <td class="categories-border-right">Und</td>
+            </tr> 
+            
+            <tr>
+                <td class="first-column">vs Notre Dame</td>
+                <td class="categories-border-right">1/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-6</td>
+                <td style="text-align: center;">-9'</td>
                 <td class="categories-border-right"></td>
-                <td>53</td>
+                <td>45'</td>
                 <td class="categories-border-right"></td>
             </tr> 
         <tr style="background-color: #CD1446;color: white;">
@@ -362,8 +373,8 @@
             </tr>
           
   <tr>
-                <td class="first-column">Texas</td>
-                <td class="categories-border-right">1/10</td>
+                <td class="first-column">vs Notre Dame</td>
+                <td class="categories-border-right">1/20</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr> 
@@ -445,7 +456,7 @@
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
         <h6 class="fourteen-px">BUCKEYES Q5 • ATS Results Games 13-15 • 2002</h6>
-        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 6-5 • FAVS: 6-4 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 1-0 • AWAY: 7-5 • FAVS: 7-4 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-purple-yellow-wrapper">
@@ -458,18 +469,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 aft Score 35 > pts</h6>
-                <h6>( 1-0 )</h6>
+                <h6>8-1 aft Score 35 > pts</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 vs Foes Allowed 35 ></h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-2 off DD Su Win</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-5 btwn the 3's ( +/- )</h6>
-                <h6>( 1-0 )</h6>
+                <h6>9-3 vs Foe allow 24 > pts</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             {{-- <div class="tendecies-score-data-flex">

@@ -222,12 +222,12 @@
         <tr>
             <td class="first-column"> WASHINGTON •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;6'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>19-23</td>
+            <td style="text-align: center;">&nbsp;7</td>
+            <td class="categories-border-right">HDW</td>
             <td>43'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">Und</td>
         </tr>
         <tr class="site-foe">
                 <td class="first-column"></td>
@@ -237,12 +237,7 @@
             </tr>
        
      
-        <tr>
-                <td class="first-column"> WASHINGTON •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^5-1 L6 / 3-0 L3H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+     
             <!-- <tr class="site-foe">
                 <td class="first-column"></td>
                 <td>DATE</td>
@@ -264,7 +259,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 6-4 • AWAY: 7-6 • FAVS: 9-6 • DOGS: 4-4 </h6>
+        <h6 class="fourteen-px">HOME: 7-4 • AWAY: 7-6 • FAVS: 9-6 • DOGS: 5-4 </h6>
         
     </div>
 

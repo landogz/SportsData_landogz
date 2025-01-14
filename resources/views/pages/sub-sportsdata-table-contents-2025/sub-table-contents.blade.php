@@ -417,13 +417,13 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the 2nd Quarter of the 2024 football season
+                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the Frozen Tundra Playoffs edition of the 2024 football season
                     </p>
                 </div>
                 <p>
                     Our unique approach emulates the Quarterly format of football game play by quarters. We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory. This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective moves to the Final Quarter Team Tendencies with a spotlight on Games 13-17 dating back to 2020 season revealing individual performances while isolating home and away characteristics previously unseen.
+                    This perspective moves to the Playoff Quarter Team Tendencies with a spotlight on Games 18-22 dating back to 2020 season revealing individual performances while isolating home and away characteristics previously unseen.
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
@@ -434,13 +434,10 @@ h4.interactive {
                 </p>
             </div>
 
-            <div class="table-contents-issue-bg">
+            {{-- <div class="table-contents-issue-bg">
                 <h6 style="margin-bottom:20px;text-align:center;margin-top: 50px;">Table of Contents</h6>
 
                 <div class="in-this-issue-below">
-                    {{-- <div class="in-this-issue-below-row">
-                        <h6>Table of Contents / Abbreviations Legend</h6>
-                    </div> --}}
                     <div class="in-this-issue-below-row">
                         <a href="#division_1"><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></a>
                     </div>
@@ -472,7 +469,19 @@ h4.interactive {
                         <a href="#overtime">   <h6>NFL Overtime Chart</h6></a>
                     </div>
                 </div>
-            </div>
+            </div> --}}
+            <div class="table-contents-issue-bg">
+                <br>
+               <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
+               <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC WILD CARD</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Green Bay • Philadelphia  • Washington</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Tampa Bay  • Minnesota  • La Rams</h6>
+               <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC WILD CARD</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Denver • Buffalo  • Pittsburgh</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Baltimore  • La Chargers  • Houston</h6>
+           </div>
         </div>
 
         <div class="abbreviations-legend-wrapper" style="margin-top: 20px;">

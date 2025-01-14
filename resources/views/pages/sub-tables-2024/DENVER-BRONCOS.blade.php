@@ -360,12 +360,12 @@
         <tr>
                 <td class="first-column"> KANSAS CITY •</td>
                 <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-10'</td>
-                <td class="categories-border-right"></td>
-                <td>40</td>
-                <td class="categories-border-right"></td>
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>38-0</td>
+                <td style="text-align: center;">-11</td>
+                <td class="categories-border-right">HFW</td>
+                <td>40'</td>
+                <td class="categories-border-right">Und</td>
             </tr>
             <tr style="background-color: #002A5C;color: white;">
                 <td class="first-column"></td>
@@ -375,12 +375,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
-        <tr>
-                <td class="first-column"> KANSAS CITY •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^4-1 L5 / 3-0 L3</td>
-                <td colspan="3" style="color: black !important;">3-0 Ou Game Seventeen</td>
-            </tr>
+
             <!-- <tr>
                 <td class="first-column">@Las Vegas •</td>
                 <td>1/7</td>
@@ -396,7 +391,7 @@
 <div class="crimson-orange-with-darky-blue-solid-table">
     <div class="border-crimson-orange-with-darky-blue-solid-header">
         <h6 class="fourteen-px">BRONCOS Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 8-4 • AWAY: 3-8 • FAVS: 5-5 • DOGS: 6-7</h6>
+        <h6 class="fourteen-px">HOME: 9-4 • AWAY: 3-8 • FAVS: 6-5 • DOGS: 6-7</h6>
     </div>
 
     <div class="tendencies-crimson-orange-with-darky-blue-wrapper">

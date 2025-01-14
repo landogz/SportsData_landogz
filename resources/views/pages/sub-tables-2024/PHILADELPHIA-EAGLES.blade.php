@@ -363,12 +363,12 @@
         <tr>
             <td class="first-column">NY Giants •</td>
             <td style="color: black !important;" class="categories-border-right">1/5</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-2</td>
-            <td class="categories-border-right"></td>
-            <td>37</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>20-13</td>
+            <td style="text-align: center;">-3</td>
+            <td class="categories-border-right">HFW</td>
+            <td>36</td>
+            <td class="categories-border-right">Und</td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -378,12 +378,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        <tr>
-                <td class="first-column">NY Giants •</td>
-                <td style="color: black !important;" class="categories-border-right">1/5</td>
-                <td colspan="3" style="color: black !important;">^1-3 L4 / 2-6 L8H</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
+    
 
             <!-- <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -406,7 +401,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q4 • ATS RESULTS GAMES 13-17 • 2020</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 2-9 • FAVS: 5-11 • DOGS: 1-4</h6>
+        <h6 class="fourteen-px">HOME: 5-6 • AWAY: 2-9 • FAVS: 6-11 • DOGS: 1-4</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
