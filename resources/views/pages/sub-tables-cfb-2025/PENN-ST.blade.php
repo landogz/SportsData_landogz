@@ -454,7 +454,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-5 any Favs or Dogs 3 <</h6>
+                <h6>12-5 any Favs or Dogs 3 < pts</h6>
                 <h6>( 2-1 )</h6>
             </div>
 

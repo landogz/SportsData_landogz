@@ -358,9 +358,9 @@
                 <td class="categories-border-right">1/20</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">&nbsp;</td>
+                <td style="text-align: center;">-9'</td>
                 <td class="categories-border-right"></td>
-                <td></td>
+                <td>45'</td>
                 <td class="categories-border-right"></td>
             </tr> 
         <tr style="background-color: #CD1446;color: white;">
@@ -479,7 +479,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs Foe allow 24 ></h6>
+                <h6>9-3 vs Foe allow 24 > pts</h6>
                 <h6>( 2-0 )</h6>
             </div>
 

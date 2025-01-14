@@ -9,7 +9,11 @@
   src: url(Cursed.ttf);
 } */
 @import url("https://fonts.googleapis.com/css2?family=Silkscreen&display=swap");
-
+.cdsports{
+    
+    width: 100%;
+    height: 100%;
+}
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -1220,7 +1224,7 @@
 						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in" style="margin-top: 30px;">
 							<div class="single-authority-member">
 								<div class="part-pic">
-									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
+									<a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
 								</div>
 								<div class="part-info" style="margin-left: auto;margin-right: auto;">
 									<span class="member-name">${item.ecapper_name}</span>
