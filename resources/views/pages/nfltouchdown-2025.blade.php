@@ -202,49 +202,84 @@
             color: white !important;
         }
 
+.red-yellow-table-nfc{
+    grid-area: 3 !important;
+}
+
+.sky-blue-table-nfc{
+    grid-area: 5 !important;
+}
+.light-blue-yellow-table-nfc{
+    grid-area: 7 !important;
+}
+
+.dark-light-green-table-nfc{
+    grid-area: 9 !important;
+}
+
+.pure-dark-purple-with-crimson-red-table-afc{
+    grid-area: 12 !important;
+}
+
+
+.crimson-yellow-crimson-red-table-afc{
+    grid-area: 14 !important;
+}
+
+
+.light-brown-light-purple-table-afc{
+    grid-area: 16 !important;
+}
+
+
+.light-red-light-blue-table-afc{
+    grid-area: 18 !important;
+}
+
+
 
         .green-yellow-table {
-        grid-area: 3;
+        grid-area: 21;
     }
 
     .dark-light-green-table {
-        grid-area: 5;
+        grid-area: 23;
     }
 
-.red-yellow-table {
-    grid-area: 7;
-}
+    .red-yellow-table {
+        grid-area: 25;
+    }
 
-.red-brown-table {
-    grid-area:9;
-}
+    .red-brown-table {
+        grid-area:27;
+    }
 
         .purple-yellow-table {
-            grid-area: 11;
+            grid-area: 29;
         }
         .light-blue-yellow-table {
-            grid-area: 13;
+            grid-area: 31;
         }
 
 
         .crimson-orange-with-darky-blue-table{
-            grid-area: 16;
+            grid-area: 34;
         }
         .light-red-light-blue-table{
-            grid-area: 18;
+            grid-area: 36;
         }
 
         .pure-yellow-with-black-color-table{
-            grid-area: 20;
+            grid-area: 38;
         }
         .light-brown-light-purple-table{
-            grid-area: 22;
+            grid-area: 40;
         }
         .yellow-orange-with-blueish-table{
-            grid-area: 24;
+            grid-area: 42;
         }
         .pure-dark-purple-with-crimson-red-table{
-            grid-area: 26;
+            grid-area: 44;
         }
 
         
@@ -292,11 +327,31 @@
     <div class="bulk-various-color-table-wrapper">
 
         <!--#####################################################################-->
+        
+
+        
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-2025.one-every-division-NFC')
+        </div>
+        @include('pages.sub-tables-2025.WASHINGTON-COMMANDERS-NFC')
+        @include('pages.sub-tables-2025.DETROIT-LIONS')
+        @include('pages.sub-tables-2025.LA-RAMS-NFC')
+        @include('pages.sub-tables-2025.PHILADELPHIA-EAGLES-NFC')
+
+        
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-2025.one-every-division-AFC')
+        </div>
+        @include('pages.sub-tables-2025.HOUSTON-TEXANS-AFC')
+        @include('pages.sub-tables-2025.KANSAS-CITY-CHIEFS')
+        @include('pages.sub-tables-2025.BALTIMORE-RAVENS-AFC')
+        @include('pages.sub-tables-2025.BUFFALO-BILLS-AFC')
+
+        
         <div class="column-span-every-division">
             @include('pages.sub-title-division-2025.one-every-division')
         </div>
-
-       
         @include('pages.sub-tables-2025.GREEN-BAY-PACKERS')
         @include('pages.sub-tables-2025.PHILADELPHIA-EAGLES')
         @include('pages.sub-tables-2025.WASHINGTON-COMMANDERS')

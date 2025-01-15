@@ -372,12 +372,12 @@
             <tr>
                     <td class="first-column">@ Houston</td>
                     <td style="color: black !important;" class="categories-border-right">1/11</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">-3</td>
-                    <td class="categories-border-right"></td> 
-                    <td>42'</td> 
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>12-32</td>
+                    <td style="text-align: center;">-2'</td>
+                    <td class="categories-border-right">RFL</td> 
+                    <td>42</td> 
+                    <td class="categories-border-right">OVR</td>
                 </tr>
             <tr style="background-color: #0080C6;color: white;">
                 <td class="first-column"></td>
@@ -387,12 +387,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
+            {{-- <tr>
                 <td class="first-column">@ Houston</td>
                 <td class="categories-border-right">1/11</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
   
             <!-- <tr>
                 <td class="first-column">KANSAS CITY •</td>
@@ -409,7 +409,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 0-2 • AWAY: 1-2 • FAVS: 0-1 • DOGS: 1-1</h6>
+        <h6 class="fourteen-px">HOME: 0-2 • AWAY: 1-3 • FAVS: 0-2 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">
@@ -422,23 +422,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 off DD Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 off DD Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-0 off Div vs Foe off $ATS W</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-1 off Div vs Foe off $ATS W</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 oU off Div vs Ndiv</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 oU off Div vs Ndiv</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 & oU Favorites</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-4 & oU Favorites</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -472,11 +472,11 @@
         <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-border">
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-9</h6>
+                <h6>11-10</h6>
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -484,7 +484,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-14</h6>
+                <h6>13-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -503,7 +503,7 @@
             </div>
             <div class="tendecies-yellow-orange-with-blueish-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>4-4</h6>
+                <h6>4-5</h6>
             </div>
         </div>
     </div>
@@ -554,7 +554,7 @@
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>11-14</h6>
+                    <h6>11-15</h6>
                 </div>
             </div>
         </div>

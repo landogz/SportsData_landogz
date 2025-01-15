@@ -376,12 +376,12 @@
         <tr>
             <td class="first-column">vs LA CHARGERS</td>
             <td style="color: black !important;" class="categories-border-right">1/11</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;3</td>
-            <td class="categories-border-right"></td>
-            <td>42'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>32-12</td>
+            <td style="text-align: center;">&nbsp;2'</td>
+            <td class="categories-border-right">HDW</td>
+            <td>42</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr class="site-foe-texas">
                 <td class="first-column"></td>
@@ -413,7 +413,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-3 • FAVS: 2-1 • DOGS: 1-4</h6>
+        <h6 class="fourteen-px">HOME: 4-2 • AWAY: 0-3 • FAVS: 2-1 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
@@ -426,23 +426,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-5 vs Foe off Fav Role</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-5 vs Foe off Fav Role</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-4 vs Foe off DD Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-4 vs Foe off DD Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-8 off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-8 off Su$ Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-5 w Rvng vs Foe off Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-5 w Rvng vs Foe off Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -457,7 +457,7 @@
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>18-23</h6>
+                <h6>19-23</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -465,11 +465,11 @@
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>13-14</h6>
+                <h6>14-14</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-16</h6>
+                <h6>16-16</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
@@ -495,7 +495,7 @@
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>H off Away</h6>
-                <h6>10-19</h6>
+                <h6>11-19</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
@@ -558,7 +558,7 @@
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-11</h6>
+                    <h6>14-11</h6>
                 </div>
             </div>
         </div>
