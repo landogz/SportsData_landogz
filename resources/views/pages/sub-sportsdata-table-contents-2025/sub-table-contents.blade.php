@@ -474,6 +474,12 @@ h4.interactive {
                 <br>
                <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
                <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC Divisional Round</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Washington • Detroit • La Rams • Philadelphia </h6>
+               <br>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC Divisional Round</h6>
+               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Houston • Kansas City • Baltimore • Buffalo</h6>
+               <br>
                <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC WILD CARD</h6>
                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Green Bay • Philadelphia  • Washington</h6>
                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Tampa Bay  • Minnesota  • La Rams</h6>

@@ -378,12 +378,12 @@
         <tr>
             <td class="first-column">@ Baltimore</td>
             <td style="color: black !important;" class="categories-border-right">1/11</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;10</td>
-            <td class="categories-border-right"></td>
-            <td>43'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>14-28</td>
+            <td style="text-align: center;">&nbsp;8</td>
+            <td class="categories-border-right">RDL</td>
+            <td>44'</td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
@@ -393,12 +393,12 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-            <tr>
+            {{-- <tr>
                 <td class="first-column">@ Baltimore</td>
                 <td class="categories-border-right">1/11</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
        
             <!-- <tr>
                 <td class="first-column">@Baltimore •</td>
@@ -415,7 +415,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 1-4 • FAVS: 1-4 • DOGS: 1-3</h6>
+        <h6 class="fourteen-px">HOME: 1-3 • AWAY: 1-5 • FAVS: 1-4 • DOGS: 1-4</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">
@@ -428,23 +428,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Dogs vs Foe off DD W</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-2 Dogs vs Foe off DD W</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 L11 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 L12 Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 Ou off Su Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>5-1 Ou off Su Loss</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou vs Divsion</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 Ou vs Divsion</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -478,7 +478,7 @@
         <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-border">
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>25-20</h6>
+                <h6>25-21</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -486,11 +486,11 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>18-14</h6>
+                <h6>18-15</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>18-14</h6>
+                <h6>18-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -505,7 +505,7 @@
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>15-11</h6>
+                <h6>15-12</h6>
             </div>
             <div class="tendecies-pure-yellow-with-black-color-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
@@ -541,11 +541,11 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>7-4</h6>
+                    <h6>7-5</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
-                    <h6>5-2</h6>
+                    <h6>5-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -556,11 +556,11 @@
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>2nd BB Div</h6>
-                    <h6>5-1</h6>
+                    <h6>5-2</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>13-13</h6>
+                    <h6>13-14</h6>
                 </div>
             </div>
         </div>

@@ -376,12 +376,12 @@
         <tr>
             <td class="first-column">@ Phladelphia</td>
             <td style="color: black !important;" class="categories-border-right">1/12</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;4'</td>
-            <td class="categories-border-right"></td>
-            <td>45'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>10-22</td>
+            <td style="text-align: center;">&nbsp;5'</td>
+            <td class="categories-border-right">RDL</td>
+            <td>46</td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr style="background-color: #FFECBC;color: #005F40;">
                 <td class="first-column"></td>
@@ -390,13 +390,13 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-
+{{-- 
             <tr>
                 <td class="first-column">@ Phladelphia</td>
                 <td class="categories-border-right">1/12</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
 
             <!-- <tr>
                 <td class="first-column">CHICAGO •</td>

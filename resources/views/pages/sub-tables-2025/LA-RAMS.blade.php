@@ -373,12 +373,12 @@
                     <tr>
                         <td class="first-column">vs Minnesota</td>
                         <td style="color: black !important;" class="categories-border-right">1/13</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
-                        <td style="text-align: center;">&nbsp;1</td>
-                        <td class="categories-border-right"></td>
-                        <td>47'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right" style="text-align: center !important;">W</td>
+                        <td>27-9</td>
+                        <td style="text-align: center;">&nbsp;2</td>
+                        <td class="categories-border-right">NDW</td>
+                        <td>47</td>
+                        <td class="categories-border-right">Und</td>
                     </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -387,12 +387,12 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
+            {{-- <tr>
                 <td class="first-column">vs Minnesota</td>
                 <td class="categories-border-right">1/13</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
      
        
         
@@ -413,7 +413,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 4-2 • FAVS: 2-3 • DOGS: 4-2</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 5-2 • FAVS: 2-3 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">
@@ -426,23 +426,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-0 vs Foes off $ATS Loss</h6>
-                <h6>( 0-0 )</h6>
+                <h6>6-0 vs Foes off $ATS Loss</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-1 Dogs vs Foe w Rvng</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-1 Dogs vs Foe w Rvng</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 vs Foes off Away Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-7 vs Foes off Away Game</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou off Div $ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-2 Ou off Div $ATS Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -476,7 +476,7 @@
         <div class="tendecies-light-blue-yellow-wrapper-table-between-border">
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>24-20</h6>
+                <h6>25-20</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -484,11 +484,11 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>11-12</h6>
+                <h6>12-12</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>17-15</h6>
+                <h6>18-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -503,7 +503,7 @@
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>16-11</h6>
+                <h6>17-11</h6>
             </div>
             <div class="tendecies-light-blue-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
