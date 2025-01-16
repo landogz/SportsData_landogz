@@ -322,7 +322,7 @@ class OddsController extends Controller
                                     $odd['ats'] = '';
                                 else:
                                     if($total_score > (float)$ovun && $odd->game != '+0'):
-                                        $odd['ats'] = 'Ovr '. (float)$ovun .' - ';
+                                        $odd['ats'] = 'Ovr '. (float)$ovun ;
                                         elseif($total_score < (float)$ovun && $odd->game != '+0'):
                                         $odd['ats'] = 'Und '. (float)$ovun;
                                         elseif($total_score == (float)$ovun && $odd->game != '+0'):
