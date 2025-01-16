@@ -373,7 +373,7 @@
             <td class="categories-border-right">OVR</td>
         </tr>      
         <tr>
-            <td class="first-column">vs Pittsburgh</td>
+            <td class="first-column">PITTSBURGH</td>
             <td style="color: black !important;" class="categories-border-right">1/11</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>28-14</td>
@@ -388,7 +388,7 @@
             <td style="color: black !important;" class="categories-border-right">1/19</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;1</td>
+            <td style="text-align: center;">-1</td>
             <td class="categories-border-right"></td>
             <td>51'</td>
             <td class="categories-border-right"></td>

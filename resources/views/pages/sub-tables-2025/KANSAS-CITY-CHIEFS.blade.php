@@ -370,7 +370,7 @@
         </tr>
         
         <tr>
-            <td class="first-column">Houston</td>
+            <td class="first-column">HOUSTON</td>
             <td style="color: black !important;" class="categories-border-right">1/18</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
@@ -388,7 +388,7 @@
             </tr>
     
              <tr>
-                <td class="first-column">Houston</td>
+                <td class="first-column">HOUSTON</td>
                 <td>1/18</td>
                 <td colspan="3"></td>
                 <td colspan="3"></td>
