@@ -77,7 +77,7 @@ class OddsController extends Controller
             $bot4 = 0;
             $bot5 = 0;
             $cnt_gp = 0;
-            $trimmedovun = substr($odd['open_ov_un'], 1);
+            $trimmedovun = substr($odd['ov_un'], 1);
             $ovun = (float) $trimmedovun;
             $game = $odds[0]['game'];
             $gp1 = (int)$odds[0]->game_price ?? 0;
@@ -103,8 +103,8 @@ class OddsController extends Controller
                         $ats_home = $odds[1]['game'] > 0 ? 0 : $odds[1]['game'];
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
-                        $ats_away_score = $away_score - $ats_away;
-                        $ats_home_score = $home_score - $ats_home;
+                        $ats_away_score = $away_score;
+                        $ats_home_score = $home_score;
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
                         $greater_score = ($ats_away_score > $ats_home_score)? 'AWAY': (($ats_home_score > $ats_away_score) ? 'HOME' : 'DRAW');
 
@@ -245,9 +245,11 @@ class OddsController extends Controller
                                         if($total_score == (float)$odd->total):
                                             $odd['ats'] = 'Push ' . $ovun;
                                         elseif($total_score > (float)$odd->total):
-                                            $odd['ats'] = 'Ovr ' . $ovun . (int)$odd->open_ov_un . '_______++' ;
-                                        else:
+                                            $odd['ats'] = 'Ovr ' . $ovun  ;
+                                        elseif($total_score < (float)$odd->total):
                                             $odd['ats'] = 'Und ' . $ovun;
+                                        else:
+                                                $odd['ats'] = $total_score;
                                         endif; 
                                     endif;
                                 endif;
@@ -258,7 +260,7 @@ class OddsController extends Controller
                                 endif;
                                 //end nhl
                         else:
-                            if((int)$odd->league_id == 5 || (int)$odd->league_id == 7):
+                            if((int)$odd->league_id == 5 ):
                                 $current = ((int)$odd->game > 0) ? substr($odd->ov_un, 1) : $odd->money_line;
                             elseif((int)$odd->league_id == 9):
                                 $current = $odd->game;
@@ -269,11 +271,11 @@ class OddsController extends Controller
                             elseif((int)$odd->league_id == 14):
                                 $current = $odd->to_win;
                             else:
-                                $current = ((int)$odd->game > 0) ? substr($odd->ov_un, 1) : $odd->game;
+                                $current = ((int)$odd->game > 0) ? 0 : $odd->game;
                             endif;
 
-                            if((float)$current < 0):
-                                if($odd->side == $greater_score):
+                            if($odd->side == $greater_score):
+                           
                                     $diff_score = 0;
                                     if($greater_score == 'AWAY'):
                                         $diff_score = ($away_score - $home_score);
@@ -281,26 +283,29 @@ class OddsController extends Controller
                                         $diff_score = ($home_score - $away_score);
                                     endif;
 
-                                    if($diff_score == abs((float)$current)):
-                                        $odd['ats'] = substr($odd->team_name, 0, 3).' P';
-                                    elseif($diff_score < abs((float)$current)):
-                                        $odd['ats'] = substr($odd->team_name, 0, 3).' L';
-                                    else:
+                                    if($diff_score > abs((float)$current)):
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W';
+                                    elseif($diff_score < abs((float)$current)):
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' L'  ;
+                                    else:
+                                        $odd['ats'] = substr($odd->team_name, 0, 3).' P';
                                     endif;
-                                else:
-                                    $odd['ats'] = substr($odd->team_name, 0, 3).' P' ;
-                                endif;
+                              
                             else:
                                 $total_score = ((int)$away_score + (int)$home_score);
 
                                 if($total_score == 0):
                                     $odd['ats'] = '';
                                 else:
-                                    if($total_score > (float)$ovun):
-                                        $odd['ats'] = 'Ovr '. (float)$ovun;
-                                    else:
-                                        $odd['ats'] = 'Und '.$ovun;
+                                    if($total_score > (float)$ovun && $odd->game != '+0'):
+                                        $odd['ats'] = 'Ovr '. (float)$ovun ;
+                                        elseif($total_score < (float)$ovun && $odd->game != '+0'):
+                                        $odd['ats'] = 'Und '. (float)$ovun;
+                                        elseif($total_score == (float)$ovun && $odd->game != '+0'):
+                                        $odd['ats'] = 'Push '. $ovun;
+                                        else:
+                                        $odd['ats'] =  $total_score;  
+                                        
                                     endif; 
                                 endif;
 
