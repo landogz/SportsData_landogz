@@ -213,7 +213,7 @@ class OddsController extends Controller
                                     $odd['ats'] = substr($odd->team_name, 0, 3).' P ' . (int)$odd->game ;
                                 endif;
                                 if($odd->ot == true):
-                                    $odd['final_score'] = $odd->final_score.' - ot';
+                                    $odd['final_score'] = $odd->final_score.'  OT';
                                 endif;
                             else:
                                 $total_score = ((int)$away_score + (int)$home_score);
@@ -256,7 +256,7 @@ class OddsController extends Controller
                                         $odd['ats'] = substr($odd->team_name, 0, 3) . ' P '  . (int)$odd->game ;
                                     endif;
                                     if($odd->ot == 1):
-                                        $odd['final_score'] = $odd->final_score . ' - ot';
+                                        $odd['final_score'] = $odd->final_score.'  OT';
                                     endif;
                                 else:
                                     // Calculate total score
@@ -312,7 +312,7 @@ class OddsController extends Controller
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' P';
                                     endif;
                                     if($odd->ot == 1):
-                                        $odd['final_score'] = $odd->final_score.' - ot';
+                                        $odd['final_score'] = $odd->final_score.'  OT';
                                     endif;
                               
                             else:
