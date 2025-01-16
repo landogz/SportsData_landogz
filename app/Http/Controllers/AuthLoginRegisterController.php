@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'nba4','dashboard_v2','logintest','login', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
+            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -43,24 +43,35 @@ class AuthLoginRegisterController extends Controller
      */
     public function store_user(Request $request)
     {
+        // Custom validation error messages
+        $messages = [
+            'email.unique' => 'The email address is already registered. Please use a different email.',
+        ];
+    
+        // Validate request data with custom error messages
         $request->validate([
             'name' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:users',
             'password' => 'required|min:8|confirmed'
-        ]);
-
+        ], $messages);
+    
+        // Create the user
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password)
         ]);
-
-        $credentials = $request->only('email', 'password');
-        Auth::attempt($credentials);
-        $request->session()->regenerate();
-        return redirect()->route('dashboard')
-        ->withSuccess('You have successfully registered & logged in!');
+    
+        // Log the user in
+        // $credentials = $request->only('email', 'password');
+        // Auth::attempt($credentials);
+        // $request->session()->regenerate();
+    
+        // Redirect with success message
+        return redirect()->route('login')
+            ->withSuccess('You have successfully registered & logged in!');
     }
+    
 
     /**
      * Display a login form.

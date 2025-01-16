@@ -81,7 +81,7 @@
                       <button class="btn btn-primary w-100" type="submit">Login</button>
                     </div>
                     <div class="col-12">
-                    {{--  <p class="small mb-0">Don't have account? <a href="{{ route('register') }}">Create an account</a></p>--}}
+                     <p class="small mb-0">Don't have account? <a href="{{ route('register') }}">Create an account</a></p>
                     </div>
                   </form>
 
@@ -104,7 +104,18 @@
 
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        @if(session('success'))
+        Swal.fire({
+            title: 'Success!',
+            text: "{{ session('success') }}",
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
+        @endif
+    });
+</script>
   <!-- Vendor JS Files -->
   <script src="{{ asset('rolan/assets/vendor/apexcharts/apexcharts.min.js') }}"></script>
   <script src="{{ asset('rolan/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
