@@ -178,7 +178,8 @@
                                                                     <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                     <td contenteditable="false" class="editable" data-column="logo">
                                                                         @if($team->logo)
-                                                                            <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
+                                                                        <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: {{ $team->team_name === 'Oklahoma City' ? '70px' : '50px' }}; height: {{ $team->team_name === 'Oklahoma City' ? '70px' : '50px' }};">
+                                                                           
                                                                         @else
                                                                             No logo available
                                                                         @endif
@@ -315,8 +316,8 @@
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="logo">
-                                                                            @if($team->logo)
-                                                                                <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: 50px; height: 50px;">
+                                                                            @if($team->logo)                                                                               
+                                                                            <img src="{{ asset($team->logo) }}" alt="{{ $team->team_name }} Logo" style="width: {{ $team->team_name === 'Oklahoma City Logo' ? '70px' : '50px' }}; height: {{ $team->team_name === 'Oklahoma City Logo' ? '70px' : '50px' }};">
                                                                             @else
                                                                                 No logo available
                                                                             @endif

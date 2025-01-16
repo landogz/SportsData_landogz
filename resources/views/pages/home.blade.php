@@ -56,7 +56,7 @@
 	<div class="upcoming-match" id="spotlight"  style="margin-top:50px;">
 	    <div class="container">
 	        <div class="row justify-content-center">
-				<div class="d-flex" id="marquee_title">
+				<div class="d-flex" id="marquee_title" style="width: 100%;">
 	            <div class="col-sm-6col-xl-6 col-lg-6 col-md-6 " >
 	                <!-- <div class="section-title">
 	                    <h2>SPORTSDATA</h2>

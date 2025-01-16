@@ -84,7 +84,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="link" href="#">
+                                <a class="link" href="{{url('register')}}">
                                     Register
                                 </a>
                             </li>
