@@ -385,7 +385,7 @@
                         <td style="color: black !important;" class="categories-border-right">1/19</td>
                         <td class="categories-border-right" style="text-align: center !important;"></td>
                         <td></td>
-                        <td style="text-align: center;">-6</td>
+                        <td style="text-align: center;">&nbsp;6</td>
                         <td class="categories-border-right"></td>
                         <td>43'</td>
                         <td class="categories-border-right"></td>

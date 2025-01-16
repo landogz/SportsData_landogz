@@ -374,7 +374,7 @@
         </tr>
 
         <tr>
-            <td class="first-column">vs LA CHARGERS</td>
+            <td class="first-column">LA CHARGERS</td>
             <td style="color: black !important;" class="categories-border-right">1/11</td>
             <td class="categories-border-right" style="text-align: center !important;">W</td>
             <td>32-12</td>
