@@ -89,10 +89,29 @@ class OddsController extends Controller
                 $odds[0]['GP'] = false;
                 $odds[1]['GP'] = true;
             endif;
-
-            if(in_array((int)$odd->score_period_id, array(3, 4, 5, 25))):
-                $odd['ot'] = true;
-            endif;
+            if (isset($odd->period_summary) && !empty($odd->period_summary)) {
+                $periodData = json_decode($odd->period_summary);
+                
+                // Check if the JSON is valid
+                if (json_last_error() === JSON_ERROR_NONE && is_array($periodData)) {
+                    $hasOT = false;
+            
+                    foreach ($periodData as $period) {
+                        if (isset($period->name) && strpos($period->name, 'OT') !== false) { // Check 'name' exists
+                            $hasOT = true;
+                            break;
+                        }
+                    }
+            
+                    $odd['ot'] = $hasOT ? 1 : 0;
+                } else {
+                    // Invalid JSON
+                    $odd['ot'] = 0;
+                }
+            } else {
+                // period_summary is not set or empty
+                $odd['ot'] = 0;
+            }
 
             // Score logic to get Half Time score, Final Score and ATS
             if(!is_null($odd->score_event_id)):
@@ -193,6 +212,9 @@ class OddsController extends Controller
                                 else:
                                     $odd['ats'] = substr($odd->team_name, 0, 3).' P ' . (int)$odd->game ;
                                 endif;
+                                if($odd->ot == true):
+                                    $odd['final_score'] = $odd->final_score.' - ot';
+                                endif;
                             else:
                                 $total_score = ((int)$away_score + (int)$home_score);
 
@@ -209,9 +231,7 @@ class OddsController extends Controller
                                 endif;
                             endif;
 
-                            if($odd->ot == true):
-                                $odd['final_score'] = $odd->final_score.' - ot';
-                            endif;
+                         
                             elseif((int)$odd->league_id === 5):
                                 if((int)$odd->game < 0):
                                     $row_score = 0;
@@ -235,6 +255,9 @@ class OddsController extends Controller
                                     else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3) . ' P '  . (int)$odd->game ;
                                     endif;
+                                    if($odd->ot == 1):
+                                        $odd['final_score'] = $odd->final_score . ' - ot';
+                                    endif;
                                 else:
                                     // Calculate total score
                                     $total_score = ((int)$away_score + (int)$home_score);
@@ -255,9 +278,7 @@ class OddsController extends Controller
                                 endif;
                             
                                 // Adjust for overtime
-                                if($odd->ot == true):
-                                    $odd['final_score'] = $odd->final_score . ' - ot';
-                                endif;
+                            
                                 //end nhl
                         else:
                             if((int)$odd->league_id == 5 ):
@@ -290,6 +311,9 @@ class OddsController extends Controller
                                     else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' P';
                                     endif;
+                                    if($odd->ot == 1):
+                                        $odd['final_score'] = $odd->final_score.' - ot';
+                                    endif;
                               
                             else:
                                 $total_score = ((int)$away_score + (int)$home_score);
@@ -298,7 +322,7 @@ class OddsController extends Controller
                                     $odd['ats'] = '';
                                 else:
                                     if($total_score > (float)$ovun && $odd->game != '+0'):
-                                        $odd['ats'] = 'Ovr '. (float)$ovun ;
+                                        $odd['ats'] = 'Ovr '. (float)$ovun .' - ';
                                         elseif($total_score < (float)$ovun && $odd->game != '+0'):
                                         $odd['ats'] = 'Und '. (float)$ovun;
                                         elseif($total_score == (float)$ovun && $odd->game != '+0'):
@@ -309,9 +333,7 @@ class OddsController extends Controller
                                     endif; 
                                 endif;
 
-                                if($odd->ot == true):
-                                    $odd['final_score'] = $odd->final_score.' - ot';
-                                endif;
+                            
 
                             endif;
                         endif;
