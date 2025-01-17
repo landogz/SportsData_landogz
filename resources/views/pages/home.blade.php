@@ -1250,7 +1250,6 @@
 		   <!-- placing bet js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/placing-bet.js"></script>
 
-@if (!Auth::check())
     <script>
 	document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('scroll', function () {
@@ -1268,7 +1267,6 @@
         });
 	});
     </script>
-@endif
 <script>
 	document.addEventListener('DOMContentLoaded', function () {
     // Get the modal element and the custom close button
