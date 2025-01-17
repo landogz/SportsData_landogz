@@ -1204,7 +1204,7 @@
 
 
 <!-- Modal -->
-<div class="modal fade" id="scrollModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+<div class="modal fade" id="scrollModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <!-- Close Button (Top Right) -->
@@ -1212,7 +1212,7 @@
             
             <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
                 <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
-                <h5 class="ms-3">Discover more from SportsData.com</h5>
+                <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
             </div>
              <!-- Form to handle input and buttons -->
 			 <form id="modalForm" action="" method="GET">
@@ -1220,6 +1220,7 @@
                     <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
                 </div>
                 <div class="modal-footer">
+					<button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button>
                     <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
                     <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
                 </div>
@@ -1251,20 +1252,53 @@
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/placing-bet.js"></script>
 
     <script>
+		
+
 	document.addEventListener('DOMContentLoaded', function () {
-        document.addEventListener('scroll', function () {
-            const scrollPosition = window.scrollY + window.innerHeight;
-            const pageHeight = document.body.scrollHeight;
+	
+		 // Initialize the modal with Bootstrap
+		 var modalElement = document.getElementById('scrollModal');
+    var modal = new bootstrap.Modal(modalElement, {
+        backdrop: 'static',  // Ensures modal does not close when clicking outside
+        keyboard: false      // Prevents closing with the escape key
+    });
 
-            // Trigger modal when scrolling past the middle of the page
-            if (scrollPosition >= pageHeight / 2) {
-                const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
-                scrollModal.show();
+ // Close the modal when clicking the "Continue reading" button
+ document.querySelector('.btn-close-custom-close').addEventListener('click', function() {
+	const modals = document.getElementById('scrollModal');
+        if (modals.classList.contains('show')) {
+            modals.classList.remove('show'); // Remove the "show" class
+            modals.style.display = 'none'; // Hide the modal
+            document.body.classList.remove('modal-open'); // Remove modal-open class from body
+            document.body.style.paddingRight = ''; // Reset padding-right style
+            const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
+            if (backdrop) backdrop.remove();
+        }
+    });
 
-                // Prevent it from showing again
-                document.removeEventListener('scroll', arguments.callee);
-            }
-        });
+    // Custom JavaScript to prevent closing the modal when clicking outside
+    document.querySelector('.modal').addEventListener('click', function(event) {
+        // Prevent the modal from closing when clicking the backdrop
+        if (event.target === document.querySelector('.modal')) {
+            event.stopPropagation(); // Prevent click from reaching the modal backdrop
+        }
+    });
+
+	document.addEventListener('scroll', function () {
+        const secondSection = document.getElementById('winloss'); // ID of the second section
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const sectionTop = secondSection.offsetTop;
+        const sectionHeight = secondSection.offsetHeight;
+
+        // Trigger modal when scrolling into the second section
+        if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
+            const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
+            scrollModal.show();
+
+            // Prevent it from showing again
+            document.removeEventListener('scroll', arguments.callee);
+        }
+    });
 	});
     </script>
 <script>
