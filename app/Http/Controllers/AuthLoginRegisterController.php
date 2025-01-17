@@ -126,11 +126,21 @@ class AuthLoginRegisterController extends Controller
             'password' => 'required'
         ]);
 
-        if(Auth::attempt($credentials))
-        {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('dashboard')
-                ->withSuccess('You have successfully logged in!');
+    
+            // Check user privilege
+            $user = Auth::user(); // Get the authenticated user
+    
+            if ($user->privilege === 'User') {
+                // Redirect to the home page if the privilege is 'Users'
+                return redirect()->route('home')
+                    ->withInfo('You have been redirected to the home page due to your privilege.');
+            } else {
+                // Redirect to the dashboard for all other privileges
+                return redirect()->route('dashboard')
+                    ->withSuccess('You have successfully logged in!');
+            }
         }
 
         return back()->withErrors([
@@ -147,6 +157,15 @@ class AuthLoginRegisterController extends Controller
     {
         if(Auth::check())
         {
+
+            // Get the authenticated user
+        $user = Auth::user();
+
+        // Redirect to the home page if the privilege is 'User'
+        if ($user->privilege === 'User') {
+            return redirect()->route('home')
+                ->withInfo('You have been redirected to the home page due to your privilege.');
+        }
 
 $teamsData = DB::table('teams')
     ->where(function($query) {
