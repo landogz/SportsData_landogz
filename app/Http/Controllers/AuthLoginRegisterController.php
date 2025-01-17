@@ -80,6 +80,11 @@ class AuthLoginRegisterController extends Controller
      */
     public function login()
     {
+               // Log out any currently authenticated user
+    if (Auth::check()) {
+        Auth::logout();
+    }
+    
         return view('auth.login');
     }
     public function logintest()
@@ -121,6 +126,11 @@ class AuthLoginRegisterController extends Controller
      */
     public function authenticate(Request $request)
     {
+         // Log out any currently authenticated user
+    if (Auth::check()) {
+        Auth::logout();
+    }
+
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required'
