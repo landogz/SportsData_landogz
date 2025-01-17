@@ -80,24 +80,13 @@ class AuthLoginRegisterController extends Controller
      */
     public function login()
     {
-        // Check if the user is already logged in
-        if (Auth::check()) {
-            $user = Auth::user();
-    
-            // Redirect based on the user's privilege
-            if ($user->privilege === 'User') {
-                return redirect()->route('home')
-                    ->withInfo('Welcome back! You have been redirected to the home page.');
-            }
-    
-            return redirect()->route('dashboard')
-                ->withSuccess('Welcome back! You have been redirected to the dashboard.');
-        }
-    
-        // Show the login view if the user is not authenticated
-        return view('auth.login');
+               // Log out any currently authenticated user
+    if (Auth::check()) {
+        Auth::logout();
     }
     
+        return view('auth.login');
+    }
     public function logintest()
     {
         return view('contents.auth.login');
@@ -137,6 +126,11 @@ class AuthLoginRegisterController extends Controller
      */
     public function authenticate(Request $request)
     {
+         // Log out any currently authenticated user
+    if (Auth::check()) {
+        Auth::logout();
+    }
+
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required'
