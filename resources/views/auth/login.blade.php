@@ -55,7 +55,7 @@
                     <div class="col-12">
                       <label for="yourUsername" class="form-label">Email</label>
                       <div class="input-group has-validation">
-                        <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" required>
+                        <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ request()->query('email') ?: old('email') }}" required>
                         <div class="invalid-feedback">Please enter your email.</div>
                         @if ($errors->has('email'))
                             <div class="invalid-feedback">{{ $errors->first('email') }}</div>
@@ -105,6 +105,7 @@
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
   <script>
+
     document.addEventListener('DOMContentLoaded', function() {
         @if(session('success'))
         Swal.fire({
@@ -115,6 +116,21 @@
         });
         @endif
     });
+    // Function to get URL parameters
+function getURLParam(paramName) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(paramName);
+}
+
+// Set the email input value if the "email" parameter is present in the URL
+document.addEventListener('DOMContentLoaded', function () {
+    const emailField = document.getElementById('email');
+    const emailParam = getURLParam('email'); // Get 'email' parameter from the URL
+
+    if (emailParam) {
+        emailField.value = emailParam; // Set the email field value
+    }
+});
 </script>
   <!-- Vendor JS Files -->
   <script src="{{ asset('rolan/assets/vendor/apexcharts/apexcharts.min.js') }}"></script>

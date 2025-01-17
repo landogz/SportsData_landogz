@@ -14,6 +14,20 @@
     width: 100%;
     height: 100%;
 }
+.modal-header img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            line-height: 1;cursor: pointer;
+        }
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -1188,6 +1202,32 @@
         </div>
 	<!-- news letter end -->
 
+
+<!-- Modal -->
+<div class="modal fade" id="scrollModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Close Button (Top Right) -->
+            <button type="button" class="modal-close-btn btn-close-custom" data-bs-dismiss="modal" aria-label="Close">&times;</button>
+            
+            <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
+                <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
+                <h5 class="ms-3">Discover more from SportsData.com</h5>
+            </div>
+             <!-- Form to handle input and buttons -->
+			 <form id="modalForm" action="" method="GET">
+                <div class="modal-body">
+                    <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
+                </div>
+                <div class="modal-footer">
+                    <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
+                    <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 		   <!-- jQuery js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
@@ -1209,6 +1249,91 @@
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/aos.js"></script>
 		   <!-- placing bet js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/placing-bet.js"></script>
+
+@if (!Auth::check())
+    <script>
+	document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('scroll', function () {
+            const scrollPosition = window.scrollY + window.innerHeight;
+            const pageHeight = document.body.scrollHeight;
+
+            // Trigger modal when scrolling past the middle of the page
+            if (scrollPosition >= pageHeight / 2) {
+                const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
+                scrollModal.show();
+
+                // Prevent it from showing again
+                document.removeEventListener('scroll', arguments.callee);
+            }
+        });
+	});
+    </script>
+@endif
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+    // Get the modal element and the custom close button
+    const modal = document.getElementById('scrollModal');
+    const closeButton = document.querySelector('.btn-close-custom');
+
+    // Add a click event listener to the custom close button
+    closeButton.addEventListener('click', function () {
+        if (modal.classList.contains('show')) {
+            modal.classList.remove('show'); // Remove the "show" class
+            modal.style.display = 'none'; // Hide the modal
+            document.body.classList.remove('modal-open'); // Remove modal-open class from body
+            document.body.style.paddingRight = ''; // Reset padding-right style
+            const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
+            if (backdrop) backdrop.remove();
+        }
+    });
+
+
+	document.getElementById('registerBtn').addEventListener('click', function (event) {
+    const emailInput = document.getElementById('emailInput');
+
+    // Check if the email input is empty
+    if (!emailInput.value.trim()) {
+        // Highlight the input box (or provide visual feedback)
+        emailInput.classList.add('is-invalid');
+
+        // Prevent the default form submission
+        event.preventDefault();
+        return;
+    } else {
+        // Remove any error feedback if input is valid
+        emailInput.classList.remove('is-invalid');
+    }
+
+    // Redirect to the register URL
+    this.form.action = this.getAttribute('formaction');
+    this.form.submit();
+});
+
+document.getElementById('signInBtn').addEventListener('click', function (event) {
+    const emailInput = document.getElementById('emailInput');
+
+    // Check if the email input is empty
+    if (!emailInput.value.trim()) {
+        // Highlight the input box (or provide visual feedback)
+        emailInput.classList.add('is-invalid');
+
+        // Prevent the default form submission
+        event.preventDefault();
+        return;
+    } else {
+        // Remove any error feedback if input is valid
+        emailInput.classList.remove('is-invalid');
+    }
+
+    // Redirect to the login URL
+    this.form.action = this.getAttribute('formaction');
+    this.form.submit();
+});
+
+	
+});
+			
+		</script>
 
 <script>
 	$(document).ready(function() {

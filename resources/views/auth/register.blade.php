@@ -54,7 +54,7 @@
                         @csrf
                     <div class="col-12">
                       <label for="yourName" class="form-label">Your Name</label>
-                      <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required>
+                      <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"  value="{{ request()->query('email') ?: old('email') }}" required>
                       
                         @if ($errors->has('name'))
                             <div class="invalid-feedback">{{ $errors->first('name') }}</div>
