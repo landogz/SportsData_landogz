@@ -104,7 +104,7 @@ $today = \Carbon\Carbon::now();
                         <div class="desktop-container19">
                             <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
                             <span class="desktop-text15">
-                                <span>{{ $odd_team_data->team_name }}</span>
+                                <span>{{ $odd_team_data->team_name }} </span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
                                 @else
                                 <span class="pitcher_details" style="font-size: 11px;"><br>{{$odd_team_data->pitcher_name && !strpos($odd_team_data->pitcher_name, ' - R') ? $odd_team_data->pitcher_name : ''}}
