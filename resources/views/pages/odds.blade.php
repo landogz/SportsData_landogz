@@ -39,6 +39,15 @@
 #odds-details {
     width: 55vw;
 } */
+.desktop-text19,.desktop-text18 {
+    font-weight: 600 !important;
+    color: #2a2a2a !important;
+    font-size: 15px !important;
+}
+
+.highlight-high-score {
+                            color: #FF4C00 !important;  /* Apply the highlight color to the highest score */
+                        }
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
