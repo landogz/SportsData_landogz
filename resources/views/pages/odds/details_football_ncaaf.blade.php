@@ -108,6 +108,17 @@ if($endOfWeek == null){
                             </span>
                         </div>
                     </div>
+                    @php
+                        // Initialize the highest score variable
+                        $highestScore = 0;
+
+                        // Find the highest score in the loop
+                        foreach ($odd as $odd_team_data) {
+                            if (!empty($odd_team_data->final_score) && $odd_team_data->final_score !== 'N/A') {
+                                $highestScore = max($highestScore, $odd_team_data->final_score);
+                            }
+                        }
+                    @endphp
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container17">
                         <div class="desktop-container18">
@@ -131,11 +142,35 @@ if($endOfWeek == null){
                             <span class="desktop-text18">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container21">
-                            <span class="desktop-text19">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
+                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container22">
-                            <span class="desktop-text20">
-                                <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span>
+                            
+                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-between;width: 70%;    font-weight: 600 !important;">
+                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A')
+                                    <img 
+                                        src="{{$odd_team_data->ovun_result === 'over' ? asset('img/adds/up.png') : ($odd_team_data->ovun_result === 'under' ? asset('img/adds/down.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '')) }}" 
+                                        alt="{{ $odd_team_data->ovun_result }}" 
+                                        loading="lazy" style="width: 23px !important;"
+                                        class="desktop-image1">
+                                @endif
+                                    
+                                {{ 
+                                    (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                    : ' ' 
+                                }}
+
+
+                                @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
+                                    <img 
+                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
+                                        alt="{{ $odd_team_data->game_result }}" 
+                                        loading="lazy"   style="width: 23px !important;"
+                                        class="desktop-image1">
+                                @endif
+                                
+                                {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
                             </span>
                         </div>
                     </div>
