@@ -140,17 +140,21 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-between;width: 70%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A')
                                     <img 
-                                        src="{{$odd_team_data->ovun_result === 'over' ? asset('img/adds/up.png') : ($odd_team_data->ovun_result === 'under' ? asset('img/adds/down.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '')) }}" 
+                                        src="{{$odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '')) }}" 
                                         alt="{{ $odd_team_data->ovun_result }}" 
-                                        loading="lazy" style="width: 23px !important;"
+                                        loading="lazy" style="width: 31px !important;"
                                         class="desktop-image1">
                                 @endif
                                     
-                                {{ 
-                                    (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                    : ' ' 
-                                }}
+                                <span style="margin-top: 8px;">
+
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : ' ' 
+                                    }}
+
+                                </span>
 
 
                                 @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')

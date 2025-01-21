@@ -384,13 +384,14 @@
                         <tr>
                                 <td class="first-column">@ Detroit</td>
                                 <td style="color: black !important;" class="categories-border-right">1/18</td>
-                                <td class="categories-border-right" style="text-align: center !important;"></td>
-                                <td></td>
-                                <td style="text-align: center;">-9'</td>
-                                <td class="categories-border-right"></td>
+                                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                                <td>45-31</td>
+                                <td style="text-align: center;">&nbsp;8</td>
+                                <td class="categories-border-right">ADW</td>
                                 <td>55</td>
-                                <td class="categories-border-right"></td>
+                                <td class="categories-border-right">OVR</td>
                             </tr>
+
         <tr style="background-color: #913A3E;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -399,12 +400,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
+            {{-- <tr>
                 <td class="first-column">@ Detroit</td>
                 <td class="categories-border-right">1/18</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
      
      
             <!-- <tr style="background-color: #913A3E;color: white;">
@@ -429,7 +430,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME:  1-1 • AWAY:  1-0  • FAVS:  0-1  • DOGS:  2-0</h6>
+        <h6 class="fourteen-px">HOME:  1-1 • AWAY:  2-0  • FAVS:  0-1  • DOGS:  3-0</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -442,23 +443,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-0 vs Foe off Su$ Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-4 +500 W-L%</h6>
+                <h6>3-0 vs Foe off Su$ Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-4 off BB Su Wins</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-4 +500 W-L%</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-3 oU 2nd BB Away</h6>
-                <h6>( 0-1 )</h6>
+                <h6>3-4 off BB Su Wins</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-3 oU 2nd BB Away</h6>
+                <h6>( 1-1 )</h6>
             </div>
         </div>
     </div>
@@ -492,7 +493,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>21-17</h6>
+                <h6>22-17</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -504,7 +505,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>13-19</h6>
+                <h6>14-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -523,7 +524,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>7-4</h6>
+                <h6>8-4</h6>
             </div>
         </div>
     </div>

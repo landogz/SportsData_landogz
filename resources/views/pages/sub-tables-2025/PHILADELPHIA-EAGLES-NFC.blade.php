@@ -383,12 +383,12 @@
         <tr>
             <td class="first-column">LA RAMS</td>
             <td style="color: black !important;" class="categories-border-right">1/19</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>28-22</td>
             <td style="text-align: center;">-6</td>
-            <td class="categories-border-right"></td>
-            <td>43'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HFT</td>
+            <td>44</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -398,12 +398,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-            <tr>
-                <td class="first-column">LA RAMS</td>
-                <td class="categories-border-right">1/19</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+        
 
 
             <!-- <tr style="background-color: #2B6B6B;color: white;">
