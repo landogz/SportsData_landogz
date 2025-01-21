@@ -80,12 +80,12 @@
             <div class="d-flex-col-one">
                 <h6>vs All Division</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 4-9</h6>
-                    <h6>RF 3-7</h6>
+                    <h6>HF 1-5</h6>
+                    <h6>RF 1-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
                     <h6>HD 0-0</h6>
-                    <h6>RD 2-1</h6>
+                    <h6>RD 1-1</h6>
                 </div>
             </div>
 
@@ -94,12 +94,12 @@
             <div class="d-flex-col-one">
                 <h6>vs All Non Division</h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>HF 13-6</h6>
-                    <h6>RF 11-3</h6>
+                    <h6>HF 9-4</h6>
+                    <h6>RF 5-2</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>HD 1-1</h6>
-                    <h6>RD 4-6</h6>
+                    <h6>HD 1-0</h6>
+                    <h6>RD 2-3</h6>
                 </div>
             </div>
         </div>
@@ -110,15 +110,15 @@
             <div class="su-ats-ou">
                 <div class="py-1">
                     <h6 class="h6-border-right-white">SU</h6>
-                    <h6>53-18</h6>
+                    <h6>31-6</h6>
                 </div>
                 <div class="py-1">
                     <h6 class="h6-border-right-white">ATS</h6>
-                    <h6>35-31</h6>
+                    <h6>19-17</h6>
                 </div>
                 <div class="py-1">
                     <h6>OU</h6>
-                    <h6>38-31</h6>
+                    <h6>19-17</h6>
                 </div>
                 
             </div>
@@ -140,12 +140,12 @@
             <div class="d-flex-col-one">
                 <h6></h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>Off Win  &nbsp; &nbsp; &nbsp; &nbsp;25-21</h6>
-                    <h6>Off L 9-7</h6>
+                    <h6>Off Win  &nbsp; &nbsp; &nbsp; &nbsp;15-13</h6>
+                    <h6>Off L 12-10</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Off Su$ Win 16-13</h6>
-                    <h6>Off Su$ L 8-6</h6>
+                    <h6>Off Su$ Win 9-8</h6>
+                    <h6>Off Su$ L 3-5</h6>
                 </div>
             </div>
 
@@ -154,12 +154,12 @@
             <div class="d-flex-col-one">
                 <h6></h6>
                 <div class="d-flex-col-one-inside">
-                    <h6>Foe Win &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15-13</h6>
-                    <h6>Foe L 19-15</h6>
+                    <h6>Foe Win &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9-7</h6>
+                    <h6>Foe L 4-3</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>Foe Su$ Win  11-12</h6>
-                    <h6>Foe Su$ L 16-14</h6>
+                    <h6>Foe Su$ Win  6-6</h6>
+                    <h6>Foe Su$ L 1-2</h6>
                 </div>
             </div>
         </div>

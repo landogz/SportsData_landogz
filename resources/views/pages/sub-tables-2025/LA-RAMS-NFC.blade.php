@@ -383,12 +383,12 @@
                     <tr>
                         <td class="first-column">@ Philadelphia</td>
                         <td style="color: black !important;" class="categories-border-right">1/19</td>
-                        <td class="categories-border-right" style="text-align: center !important;"></td>
-                        <td></td>
+                        <td class="categories-border-right" style="text-align: center !important;">L</td>
+                        <td>22-28</td>
                         <td style="text-align: center;">&nbsp;6</td>
-                        <td class="categories-border-right"></td>
-                        <td>43'</td>
-                        <td class="categories-border-right"></td>
+                        <td class="categories-border-right">RDT</td>
+                        <td>44</td>
+                        <td class="categories-border-right">OVR</td>
                     </tr>
             <tr style="background-color: #2E3988;color:white;">
                 <td class="first-column"></td>
@@ -397,13 +397,7 @@
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
-            <tr>
-                <td class="first-column">@ Philadelphia</td>
-                <td class="categories-border-right">1/19</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
-     
+         
        
         
     

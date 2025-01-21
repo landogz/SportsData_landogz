@@ -376,7 +376,7 @@
             <td class="categories-border-right">Und</td>
         </tr>
         <tr>
-            <td class="first-column">@ Baltimore</td>
+            <td class="first-column">@ Baltimore •</td>
             <td style="color: black !important;" class="categories-border-right">1/11</td>
             <td class="categories-border-right" style="text-align: center !important;">L</td>
             <td>14-28</td>

@@ -369,12 +369,12 @@
                 <tr>
                     <td class="first-column">WASHINGTON</td>
                     <td style="color: black !important;" class="categories-border-right">1/18</td>
-                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                    <td></td>
-                    <td style="text-align: center;">&nbsp;9'</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                    <td>31-45</td>
+                    <td style="text-align: center;">-8</td>
+                    <td class="categories-border-right">HFL</td>
                     <td>55</td>
-                    <td class="categories-border-right"></td>
+                    <td class="categories-border-right">OVR</td>
                 </tr>
         <tr style="background-color: #D3DAE4;color: #075C90;">
                 <td class="first-column"></td>
@@ -383,13 +383,7 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-   
-            <tr>
-                <td class="first-column">WASHINGTON</td>
-                <td class="categories-border-right">1/18</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+  
             <!-- <tr>
                 <td class="first-column">MINNESOTA •</td>
                 <td>1/7</td>
@@ -405,7 +399,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 1-1 • AWAY: 2-1 • FAVS: 1-1 • DOGS: 2-1</h6>
+        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 2-1 • FAVS: 1-2 • DOGS: 2-1</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -419,23 +413,23 @@
 
            
             <div class="tendecies-score-data-flex">
-                <h6>2-0 L2 Games</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-1 L2 Games</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-0 vs Foe w Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-1 vs Foe w Revenge</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-1 off DD Su Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-2 off DD Su Win</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-2 off Division Game</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-3 off Division Game</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -450,11 +444,11 @@
         <div class="tendecies-sky-blue-wrapper-table-between-border">
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>26-17</h6>
+                <h6>26-18</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>13-10</h6>
+                <h6>13-11</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -462,7 +456,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>19-12</h6>
+                <h6>19-13</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -492,7 +486,7 @@
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-sky-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -551,7 +545,7 @@
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
                     <h6>After Div</h6>
-                    <h6>16-9</h6>
+                    <h6>16-10</h6>
                 </div>
             </div>
         </div>
