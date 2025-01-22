@@ -372,12 +372,12 @@
         <tr>
             <td class="first-column">HOUSTON</td>
             <td style="color: black !important;" class="categories-border-right">1/18</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;9</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>23-14</td>
+            <td style="text-align: center;">-9</td>
+            <td class="categories-border-right">HFT</td>
             <td>41'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">Und</td>
         </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -386,13 +386,13 @@
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
-    
+{{--     
              <tr>
                 <td class="first-column">HOUSTON</td>
                 <td>1/18</td>
                 <td colspan="3"></td>
                 <td colspan="3"></td>
-            </tr>
+            </tr> --}}
 
         </tbody>
     </table>

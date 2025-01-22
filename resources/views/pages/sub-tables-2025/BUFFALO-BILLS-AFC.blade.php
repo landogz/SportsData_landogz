@@ -383,12 +383,12 @@
         <tr>
             <td class="first-column">BALTIMORE</td>
             <td style="color: black !important;" class="categories-border-right">1/19</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;1</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>27-25</td>
+            <td style="text-align: center;">&nbsp;1'</td>
+            <td class="categories-border-right">HDW</td>
             <td>51'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">OVR</td>
         </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -398,12 +398,7 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
   
-            <tr>
-                <td class="first-column">BALTIMORE</td>
-                <td class="categories-border-right">1/19</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+     
      
             <!-- <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -427,7 +422,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 1-3 • FAVS: 4-4 • DOGS: 1-3</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-3 • FAVS: 4-4 • DOGS: 2-3</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -440,8 +435,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-9 vs Foe off Home Game</h6>
-                <h6>( 1-0 )</h6>
+                <h6>3-9 vs Foe off Home Gm</h6>
+                <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -455,7 +450,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-7 w Revenge</h6>
+                <h6>4-7 w Revenge</h6>
                 <h6>( 1-0 )</h6>
             </div>
         </div>
@@ -471,7 +466,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>27-20</h6>
+                <h6>28-20</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
@@ -479,11 +474,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-1</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>21-15</h6>
+                <h6>22-15</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -513,7 +508,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>9-5</h6>
+                <h6>10-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>

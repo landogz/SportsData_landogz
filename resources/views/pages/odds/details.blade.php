@@ -134,20 +134,36 @@ $today = \Carbon\Carbon::now();
                         </div>
                         <div class="desktop-container22">
                             
-                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-between;width: 70%;    font-weight: 600 !important;">
-                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A')
+                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-evenly;width: 95%;    font-weight: 600 !important;">
+                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                     <img 
-                                        src="{{$odd_team_data->ovun_result === 'over' ? asset('img/adds/up.png') : ($odd_team_data->ovun_result === 'under' ? asset('img/adds/down.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '')) }}" 
+                                        src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                         alt="{{ $odd_team_data->ovun_result }}" 
-                                        loading="lazy" style="width: 23px !important;"
+                                        loading="lazy" 
+                                        style="width: 31px !important;"
                                         class="desktop-image1">
                                 @endif
+                            
                                     
-                                {{ 
-                                    (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                    : ' ' 
-                                }}
+                                <span style="margin-top: 8px;">
+
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : ' ' 
+                                    }}
+
+                                </span>
+
+                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
+                                    <img 
+                                        src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
+                                        alt="{{ $odd_team_data->ovun_result }}" 
+                                        loading="lazy" 
+                                        style="width: 31px !important;"
+                                        class="desktop-image1">
+                                @endif
+                            
 
 
                                 @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
@@ -323,7 +339,13 @@ $today = \Carbon\Carbon::now();
     @empty
     @endforelse
     @if ($loopCounter != 0)
-    <button data-sportid="{{$sport_here}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league" data-league="{{ ($number == 4) ? 'NCAAB' :   (($number == 3) ? 'NBA' :   (($number == 2) ? 'NCAAF' :   (($number == 1) ? 'NFL' : ''))) }}" data-week="{{ ($number == 4) ? 'today' :   (($number == 3) ? 'today' :   (($number == 2) ? 'current' :   (($number == 1) ? 'current' : ''))) }}">More Odds</button>
+    
+    <div class="desktop-container09" style="height: unset;background-color: unset;">
+        <div class="desktop-container10"></div>
+          <div class="desktop-container29" style="background-color: unset;">
+            <button data-sportid="{{$sport_here}}" style="display:flex;border: 0;font-weight: 700;font-family: OpenSans,Open Sans,sans-serif;color: #fff;background-color: #FF5300;border-radius: 0.4rem;font-size: 1rem;line-height: 2.2rem;padding: 10px 2rem;margin: 10px auto;cursor: pointer;transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;" class="btn btn-solid mtop-1 selected-sport-league" data-league="{{ ($number == 4) ? 'NCAAB' :   (($number == 3) ? 'NBA' :   (($number == 2) ? 'NCAAF' :   (($number == 1) ? 'NFL' : ''))) }}" data-week="{{ ($number == 4) ? 'today' :   (($number == 3) ? 'today' :   (($number == 2) ? 'current' :   (($number == 1) ? 'current' : ''))) }}">More Odds</button>
+        </div>
+      </div>
     @endif
     @php
     $loopCounter = 0;
