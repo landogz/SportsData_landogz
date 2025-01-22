@@ -153,7 +153,7 @@ if($startOfWeek == null){
                         <div class="desktop-container22">
                            
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-evenly;width: 95%;    font-weight: 600 !important;">
-                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'  && $odd_team_data->ovun_result === 'over'  && $odd_team_data->ovun_result === 'push')
+                                @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                     <img 
                                         src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                         alt="{{ $odd_team_data->ovun_result }}" 
