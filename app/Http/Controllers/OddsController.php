@@ -63,9 +63,11 @@ class OddsController extends Controller
             $odd['final_score']             = 'N/A';
             $odd['half_time_score']         = 'N/A';
             $odd['ats']                     = 'N/A';
-            $odd['game_result']             = '';
-            $odd['ovun_result']             = '';
+            $odd['game_result']             = 'N/A';
+            $odd['ovun_result']             = 'N/A';
             $odd['ot']                      = false;
+            $odd['nhlpuckline']             = 'N/A';
+            $odd['nhlpuckline2']             = 'N/A';
             $qt1 = 0;
             $qt2 = 0;
             $top1 = 0;
@@ -79,6 +81,15 @@ class OddsController extends Controller
             $bot4 = 0;
             $bot5 = 0;
             $cnt_gp = 0;
+            if($odd->game > 0):
+            $odd['nhlpuckline'] =  (float)substr($odd->first_half_ov_un, 1);
+            $odd['nhlpuckline2'] =  0;
+            else:
+                $odd['nhlpuckline'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;  
+                $odd['nhlpuckline2'] =  (float)(substr($odd->first_half_ov_un, 1)) * -1;  
+            endif;
+            
+           $nhlats = (float)$odd->nhlats < 0 ? (float)$odd->nhlats : 0; 
             $trimmedovun = substr($odd['ov_un'], 1);
             $ovun = (float) $trimmedovun;
             $game = $odds[0]['game'];
@@ -241,7 +252,7 @@ class OddsController extends Controller
                                 if($diff_score > $other_score):
                                     $odd['game_result']= 'win';
                                     if($odd->ot == true):
-                                        $odd['ats'] =  'OT ' . substr($odd->team_name, 0, 3).' W';
+                                        $odd['ats'] =  'OT ' . substr($odd->team_name, 0, 3).' W' ;
                                     else:
                                     $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                     endif;
@@ -442,6 +453,7 @@ class OddsController extends Controller
         $odds = Odds::selectRaw("odds.*,
                             open_odds.game as open_game,
                             odds.ov_un as open_ov_un,
+                            odds.first_half_game as nhlats,
                             scores.away_rot,
                             scores.home_rot,
                             scores.away_score,

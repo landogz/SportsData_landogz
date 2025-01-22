@@ -39,10 +39,10 @@ class ClearOldRecords extends Command
     $sevenDaysAgo = Carbon::now()->subDays(7);
 
     $eventIdsToDelete = Odds::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-        $query->whereIn('league_id', [1])
+        $query->whereIn('league_id', [1,2])
               ->where('created_at', '<', $sevenDaysAgo)
               ->orWhere(function ($query) use ($threeDaysAgo) {
-                  $query->whereNotIn('league_id', [1])
+                  $query->whereNotIn('league_id', [1,2])
                         ->where('created_at', '<', $threeDaysAgo);
               });
     })->pluck('event_id');
@@ -53,10 +53,10 @@ class ClearOldRecords extends Command
 
     foreach ($tables as $table) {
         $table::where(function ($query) use ($threeDaysAgo, $sevenDaysAgo) {
-            $query->whereIn('league_id', [1])
+            $query->whereIn('league_id', [1,2])
                   ->where('created_at', '<', $sevenDaysAgo);
         })->orWhere(function ($query) use ($threeDaysAgo) {
-            $query->whereNotIn('league_id', [1])
+            $query->whereNotIn('league_id', [1,2])
                   ->where('created_at', '<', $threeDaysAgo);
         })->delete();
     }
