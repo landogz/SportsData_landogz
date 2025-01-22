@@ -447,7 +447,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BILLS Q5 TENDENCIES</h6>
+                <h6>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BILLS Q5 TENDENCIES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -456,7 +456,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 off BB Su$ Wins/h6>
+                <h6>0-6 off BB Su$ Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 

@@ -426,7 +426,7 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Favs 3 < pts/h6>
+                <h6>7-1 Favs 3 < pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
