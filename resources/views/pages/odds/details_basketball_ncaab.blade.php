@@ -19,29 +19,27 @@ use Carbon\Carbon;
     // Sort the odds array using the sortByRot function
     usort($odds, 'sortByRot');
 
-    
-   // Define Florida timezone
+ // Define Florida timezone
  $floridaTime = Carbon::now('America/New_York');
    $todayFormatted = $floridaTime->format('l m/d'); // Today's date in "Tuesday 11/19" format
 
-
+        
 // Current date
 $currentDate = Carbon::now();
 
 if($startOfWeek == null){
     $startOfWeek = $currentDate;
-}
+} 
 @endphp
 @forelse ($odds as $odd)
+    @php  
+      // Parse the event date in the given timezone and format
+      $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
+      $eventDateFormatted = $eventDate->format('l m/d');
+    @endphp
 
-  @php  
-    // Parse the event date in the given timezone and format
-    $eventDate = Carbon::parse($odd[0]->event_date_formatted, 'America/New_York');
-    $eventDateFormatted = $eventDate->format('l m/d');
-  @endphp
-
-   {{-- @if ($odd[0]->sportsbook_id == 158   && $eventDateFormatted === $todayFormatted)   --}}
-   @if ($odd[0]->sportsbook_id == 158  )  
+   {{-- @if ($odd[0]->sportsbook_id == 158  && $eventDateFormatted === $todayFormatted)   --}}
+   @if ($odd[0]->sportsbook_id == 158 )   
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
             $loopCounter = 0;
@@ -59,18 +57,19 @@ if($startOfWeek == null){
             </div>
          </h4> 
       @endif -->
-@if (!isset($leagueCounters[$odd[0]->league_id]))
-@php
-$leagueCounters[$odd[0]->league_id] = 0;
-@endphp
-@endif
-@php
-$eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
-$today = \Carbon\Carbon::now();
-@endphp
-@if ($eventDate->isSameDay($startOfWeek) && $odd[0]->league_id == 4 )
-<div class="events desktop_view">
-    <section class="desktop-container">
+      @if (!isset($leagueCounters[$odd[0]->league_id]))
+         @php
+            $leagueCounters[$odd[0]->league_id] = 0;
+
+         @endphp
+      @endif
+      @php
+         $eventDate = \Carbon\Carbon::parse($odd[0]->event_date_formatted);
+         $today = \Carbon\Carbon::now();
+      @endphp
+      @if ($eventDate->isSameDay($startOfWeek) && $odd[0]->league_id == 4)
+      <div class="events desktop_view">           
+        <section class="desktop-container">
         <div class="desktop-container01">
             <div class="desktop-container02">
                 <div class="desktop-container03">
@@ -104,7 +103,7 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
                         <div class="desktop-container14">
-                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
+                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : $odd[0]->score_event_id }}</span>
                         </div>
                         <div class="desktop-container15">
                             <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
@@ -152,7 +151,7 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container22">
-                            
+                           
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-between;width: 70%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A')
                                     <img 
@@ -269,11 +268,11 @@ $imageSrc = asset('/img/image.png');
                     <img alt="image" src="{{ $imageSrc }}" class="page-image" style="margin-left: 12px;" />
                     <h1 class="page-text01">{{ $odd[0]->event_date_formatted_mobile }}</h1>
                     <div class="page-container04">
-                        {{-- <img alt="image" src="{{ $imageSrc }}" class="page-image" /> --}}
+                        {{-- <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image" /> --}}
                         <span class="page-text02 title_row_1">Open</span>
                     </div>
                     <div class="page-container05">
-                        {{-- <img alt="image" src="{{ $imageSrc }}" class="page-image1" /> --}}
+                        {{-- <img alt="image" src="https://sportsdata.com/img/nbalogo/noimage.png" class="page-image1" /> --}}
                         <span class="page-text03 title_row_2">Current</span>
                     </div>
                 </div>

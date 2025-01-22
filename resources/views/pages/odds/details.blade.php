@@ -103,7 +103,7 @@ $today = \Carbon\Carbon::now();
                         // Find the highest score in the loop
                         foreach ($odd as $odd_team_data) {
                             if (!empty($odd_team_data->final_score) && $odd_team_data->final_score !== 'N/A') {
-                                $highestScore = max($highestScore, $odd_team_data->final_score);
+                                $highestScore = max($highestScore, ($odd_team_data->final_score + $odd_team_data->nhlpuckline2) );
                             }
                         }
                     @endphp
@@ -130,7 +130,7 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text18">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container21">
-                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
+                            <span class="desktop-text19 {{ ($odd_team_data->final_score ) == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }} </span>
                         </div>
                         <div class="desktop-container22">
                             
@@ -184,7 +184,7 @@ $today = \Carbon\Carbon::now();
                                 <span class="desktop-text34">                                       
                                     @if($loop->first) <!-- This checks if it's the first iteration in the loop -->
                                         <span class="desktop-text31">
-                                            {{substr($odd_team_data->first_half_ov_un, 1)}}   {{$odd_team_data->first_half_game_price}}
+                                            {{substr($odd_team_data->first_half_ov_un, 1)}} {{$odd_team_data->first_half_game_price}}
                                         </span>
                                     @endif
                                     
@@ -195,7 +195,7 @@ $today = \Carbon\Carbon::now();
                                     @endif
                                 </span>
                                 <span class="desktop-text35">
-                                    {{$odd_team_data->first_half_game}}   {{$odd_team_data->game_price}}
+                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}  {{$odd_team_data->game_price}}
                                 </span>
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
