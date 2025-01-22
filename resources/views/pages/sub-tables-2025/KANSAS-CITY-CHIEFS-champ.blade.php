@@ -426,22 +426,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 vs Foes off Home Gm</h6>
+                <h6>7-1 Favs 3 < pts/h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>12-4 L 16 Games</h6>
+                <h6>6-1 w Revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-3 off Su Loss</h6>
+                <h6>1-6 vs Foe allow 24 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-4 oU #1 Seed w Rest</h6>
+                <h6>7-1 Ou off Ndiv vs AE foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>

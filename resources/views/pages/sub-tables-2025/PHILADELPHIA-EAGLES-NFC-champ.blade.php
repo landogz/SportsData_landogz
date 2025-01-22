@@ -452,23 +452,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-2 Dogs</h6>
+                <h6>8-1 off Home Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 vs Foes off Su Loss</h6>
-                <h6>( 1-0 )</h6>
+                <h6>1-9 Su w Revenge</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 oU Home</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-10 oU vs Foe off Away</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-12 oU Favs</h6>
-                <h6>( 0-1 )</h6>
+                <h6>2-9 oU off $ATS Loss</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>
