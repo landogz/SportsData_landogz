@@ -454,23 +454,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-0 vs Foe off Su$ Win</h6>
-                <h6>( 1-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-4 +500 W-L%</h6>
+                <h6>10-2 vs Foe off Fav Win</h6>
                 <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-4 off BB Su Wins</h6>
+                <h6>7-1 aft score 21 > pts</h6>
                 <h6>( 2-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-3 oU 2nd BB Away</h6>
-                <h6>( 1-1 )</h6>
+                <h6>9-2 vs Foe off Home Gm</h6>
+                <h6>( 2-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>0-4 off BB $ATS Wins</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

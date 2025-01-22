@@ -451,23 +451,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 vs Foe off Home Gm</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-7 off Div vs Foe off Win</h6>
+                <h6>9-1 Su vs Foe allow 14 < pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-4 Favs -6 < pts</h6>
+                <h6>0-6 off BB Su$ Wins/h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>15-5 Ou vs Foe off Ndiv Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-7 w Revenge</h6>
-                <h6>( 1-0 )</h6>
+                <h6>7-2 Ou vs Foe off Avenge W</h6>
+                <h6>( 0-0 )</h6>
             </div>
         </div>
     </div>

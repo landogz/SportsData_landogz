@@ -144,7 +144,7 @@
                     <h6>off Su$ W 12-10</h6>
                 </div>
                 <div class="d-flex-col-one-inside">
-                    <h6>off BB W 9-8</h6>
+                    <h6>off BB W &nbsp;9-8</h6>
                     <h6>off BB $W 3-5</h6>
                 </div>
             </div>
