@@ -201,11 +201,11 @@ $today = \Carbon\Carbon::now();
 
 
                                 @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
-                                    <img style="margin-top: -9px;"
-                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
-                                        alt="{{ $odd_team_data->game_result }}" 
-                                        loading="lazy"   style="width: 23px !important;"
-                                        class="desktop-image1">
+                                <img
+                                src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
+                                alt="{{ $odd_team_data->game_result }}" 
+                                loading="lazy"   style="width: 23px !important;margin-top: -9px;"
+                                class="desktop-image1">
                                 @endif
                                 
                                 {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
