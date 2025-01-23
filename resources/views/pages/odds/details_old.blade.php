@@ -115,14 +115,23 @@ if($startOfWeek == null){
                     @php
                         // Initialize the highest score variable
                         $highestScore = 0;
+                        $highestScore_half = 0;
 
                         // Find the highest score in the loop
                         foreach ($odd as $odd_team_data) {
                             if (!empty($odd_team_data->final_score) && $odd_team_data->final_score !== 'N/A') {
-                                $highestScore = max($highestScore, ($odd_team_data->final_score + $odd_team_data->nhlpuckline2) );
+                                $highestScore = max($highestScore, ($odd_team_data->final_score) );
                             }
                         }
+                        
+                    foreach ($odd as $odd_team_data) {
+                        if (!empty($odd_team_data->half_time_score) && $odd_team_data->half_time_score !== 'N/A') {
+                            $highestScore_half = max($highestScore_half, $odd_team_data->half_time_score);
+                        }
+                    }
+                    
                     @endphp
+                   
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container17">
                         <div class="desktop-container18">
@@ -143,10 +152,10 @@ if($startOfWeek == null){
                             </span>
                         </div>
                         <div class="desktop-container20">
-                            <span class="desktop-text18">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
+                            <span class="desktop-text18 {{ $odd_team_data->half_time_score  == $highestScore_half ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container21">
-                            <span class="desktop-text19 {{ ($odd_team_data->final_score + $odd_team_data->nhlpuckline2 ) == $highestScore ? 'highlight-high-score' : '22' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
+                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
                         </div>
                         <div class="desktop-container22">
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-evenly;width: 95%;    font-weight: 600 !important;">
