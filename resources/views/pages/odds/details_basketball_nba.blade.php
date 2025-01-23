@@ -168,13 +168,21 @@ if($startOfWeek == null){
                                         style="width: 31px !important;"
                                         class="desktop-image1">
                                 @endif
+
+                                @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A'  && $odd_team_data->game_result === 'push')
+                                <img 
+                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
+                                        alt="{{ $odd_team_data->game_result }}" 
+                                        loading="lazy"   style="width: 23px !important;"
+                                        class="desktop-image1">
+                                @endif
                             
                                     
                                 <span style="margin-top: 8px;">
 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W', ' P'], '', $odd_team_data->ats) 
                                         : ' ' 
                                     }}
 
@@ -182,7 +190,7 @@ if($startOfWeek == null){
 
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
                                     <img 
-                                        src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
+                                       src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : '' }}" 
                                         alt="{{ $odd_team_data->ovun_result }}" 
                                         loading="lazy" 
                                         style="width: 31px !important;"
@@ -198,13 +206,7 @@ if($startOfWeek == null){
                                         loading="lazy"   style="width: 23px !important;"
                                         class="desktop-image1">
                                         @endif
-                                @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
-                                <img 
-                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
-                                        alt="{{ $odd_team_data->game_result }}" 
-                                        loading="lazy"   style="width: 23px !important;"
-                                        class="desktop-image1">
-                                @endif
+                             
                                 
                                 {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
                             </span>
