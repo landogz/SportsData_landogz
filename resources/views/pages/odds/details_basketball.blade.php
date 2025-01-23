@@ -149,13 +149,21 @@ if($startOfWeek == null){
                                         style="width: 31px !important;"
                                         class="desktop-image1">
                                 @endif
+
+                                @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A'  && $odd_team_data->game_result === 'push')
+                                <img 
+                                        src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
+                                        alt="{{ $odd_team_data->game_result }}" 
+                                        loading="lazy"   style="width: 23px !important;"
+                                        class="desktop-image1">
+                                @endif
                             
                                     
                                 <span style="margin-top: 8px;">
 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W', ' P'], '', $odd_team_data->ats) 
                                         : ' ' 
                                     }}
 
