@@ -172,7 +172,7 @@ if($endOfWeek == null){
                             @endif
                         
                                 
-                            <span style="margin-top: {{ $odd_team_data->game_result === 'push' ? '0px' : '8px' }};">
+                            <span style="margin-top: 0px;">
 
                                 {{ 
                                     (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
@@ -183,7 +183,7 @@ if($endOfWeek == null){
                             </span>
 
                             @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
-                                <img 
+                                    <img style="margin-top: -9px;"
                                     src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                     alt="{{ $odd_team_data->ovun_result }}" 
                                     loading="lazy" 

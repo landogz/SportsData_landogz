@@ -156,7 +156,7 @@ $today = \Carbon\Carbon::now('America/New_York');
                                         class="desktop-image1">
                                 @endif
                                     
-                                <span style="margin-top: {{ $odd_team_data->game_result === 'push' ? '0px' : '8px' }};">
+                                <span style="margin-top: 0px;">
 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
@@ -178,7 +178,7 @@ $today = \Carbon\Carbon::now('America/New_York');
 
 
                                 @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
-                                    <img 
+                                    <img style="margin-top: -9px;"
                                         src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                         alt="{{ $odd_team_data->game_result }}" 
                                         loading="lazy"   style="width: 23px !important;"
