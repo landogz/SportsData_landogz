@@ -396,7 +396,7 @@
             <td style="color: black !important;" class="categories-border-right">1/26</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">-2</td>
+            <td style="text-align: center;">&nbsp;2</td>
             <td class="categories-border-right"></td>
             <td>47'</td>
             <td class="categories-border-right"></td>
@@ -412,7 +412,7 @@
             <tr>
                 <td class="first-column">vs Kansas City</td>
                 <td>1/26</td>
-                <td colspan="3"></td>
+                <td colspan="3">3-1 L4 | 3-1 L4A</td>
                 <td colspan="3"></td>
             </tr>
      
