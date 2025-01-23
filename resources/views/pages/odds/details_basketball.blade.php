@@ -159,7 +159,7 @@ if($startOfWeek == null){
                                 @endif
                             
                                     
-                                <span style="margin-top: 8px;">
+                                <span style="margin-top: {{ $odd_team_data->game_result === 'push' ? '0px' : '8px' }};">
 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
