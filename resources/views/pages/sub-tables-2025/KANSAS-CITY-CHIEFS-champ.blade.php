@@ -385,7 +385,7 @@
             <td style="color: black !important;" class="categories-border-right">1/26</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;2</td>
+            <td style="text-align: center;">-2</td>
             <td class="categories-border-right"></td>
             <td>47'</td>
             <td class="categories-border-right"></td>
@@ -401,8 +401,8 @@
              <tr>
                 <td class="first-column">BUFFALO</td>
                 <td>1/26</td>
-                <td colspan="3"></td>
-                <td colspan="3"></td>
+                <td colspan="3">1-3 L4 | 1-3 L4H</td>
+                <td colspan="3">3-0 ATS Gm 19</td>
             </tr>
 
         </tbody>

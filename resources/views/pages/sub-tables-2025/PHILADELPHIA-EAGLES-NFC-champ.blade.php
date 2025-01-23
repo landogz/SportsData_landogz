@@ -396,7 +396,7 @@
             <td style="color: black !important;" class="categories-border-right">1/26</td>
             <td class="categories-border-right" style="text-align: center !important;"></td>
             <td></td>
-            <td style="text-align: center;">&nbsp;6</td>
+            <td style="text-align: center;">-6</td>
             <td class="categories-border-right"></td>
             <td>47'</td>
             <td class="categories-border-right"></td>
@@ -413,7 +413,7 @@
             <tr>
                 <td class="first-column">WASHINGTON •</td>
                 <td class="categories-border-right">1/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-3 L4 | 1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
             </tr>
 
