@@ -27,6 +27,17 @@
 #spor{
    margin: 0px !important;
 }
+
+#left-more-odds{
+   width: 0% !important;
+}
+#left-more-odds{
+   width: 0% !important;
+}
+#right-more-odds{
+   width: 100% !important;
+}
+
 }
 @media only screen and (max-width: 345px) {
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
