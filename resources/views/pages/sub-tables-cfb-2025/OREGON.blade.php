@@ -364,7 +364,7 @@
 
     <div class="tendencies-gold-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">DUCKS ATS RESULTS VS All TEAMS SINCE 2021</h6>
+            <h6 style="text-align:center;">DUCKS ATS RESULTS VS All FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
@@ -467,7 +467,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS CONF FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -531,7 +531,7 @@
     </div>
 
     <div class="border-gold-black-solid-header">
-        <h6>DUCKS vs CFB Playoff Foes 2014</h6>
+        <h6>DUCKS vs CFB PLAYOFF FOES SINCE 2014</h6>
         
 
         <div class="border-gold-black-solid-header-between mt-2">

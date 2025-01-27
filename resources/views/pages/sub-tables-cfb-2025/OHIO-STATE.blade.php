@@ -389,7 +389,7 @@
     </table>
     <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BUCKEYES ATS RESULTS VS All TEAMS  SINCE 2021</h6>
+            <h6 style="text-align:center;">BUCKEYES ATS RESULTS VS All FOES  SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
@@ -492,7 +492,7 @@
 
     <div class="tendencies-purple-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BUCKEYES ATS RESULTS VS CONF FOES SINCE 2021</h6>
+            <h6>BUCKEYES ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -556,7 +556,7 @@
     </div>
 
     <div class="border-purple-yellow-solid-header" style="background-color:#8AA1B8;">
-        <h6>BUCKEYES vs CFB Playoff Foes 2014</h6>
+        <h6>BUCKEYES vs CFB PLAYOFF FOES 2014</h6>
         
 
         <div class="border-purple-yellow-solid-header-between mt-2">

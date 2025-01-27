@@ -115,6 +115,19 @@
               <span>NBA2MinsSou</span>
             </a>
           </li>
+          
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbbsettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CBB2Mins</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cbbsousettings') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CBB2MinsSou</span>
+            </a>
+          </li>
           <li>
             <a class="nav-link collapsed" href="{{ route('nba4') }}">
               <i class="bi bi-card-list"></i>
