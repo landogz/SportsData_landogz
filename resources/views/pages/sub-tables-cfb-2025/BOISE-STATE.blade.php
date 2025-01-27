@@ -460,7 +460,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-boise">
         <div class="outline-tendencies w-100">
-            <h6>BRONCOS ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
+            <h6>BRONCOS ATS RESULTS VS MWST FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -524,7 +524,7 @@
     </div>
 
     <div class="border-light-red-light-blue-solid-header-boise">
-        <h6>BRONCOS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>BRONCOS vs CFB PLAYOFF FOES 2014</h6>
         
         <div class="border-light-red-light-blue-solid-header-boise-between mt-2">
             <div class="border-light-red-light-blue-solid-header-boise-between-white">

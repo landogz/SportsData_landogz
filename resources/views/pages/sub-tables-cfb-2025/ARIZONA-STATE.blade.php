@@ -455,7 +455,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
         <div class="outline-tendencies w-100">
-            <h6>SUN DEVILS ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
+            <h6>SUN DEVILS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
         </div>
     </div>
 
