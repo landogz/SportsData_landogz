@@ -39,12 +39,36 @@
 }
 
 }
+
+@media (max-width: 767px) {
+   #left-more-odds{
+   width: 0% !important;
+}
+#left-more-odds{
+   width: 0% !important;
+}
+#right-more-odds{
+   width: 100% !important;
+}
+
+}
+
+
+
 @media only screen and (max-width: 345px) {
   .betting-table .bet-tab-content .tab-pane .sport-content-title h3 .sport-content-conter {
         margin-left: 10px !important;
     font-size: 13px;
     font-weight: 600;
 }
+
+}
+
+@media only screen and (min-width: 320px) and (max-width: 479px) {
+    .betting-table .bet-tab-content .tab-pane .sport-content-title {
+        height: 60px !important;
+        padding-top: 8px !important;
+    }
 }
 /* 
 #odds-details {
@@ -57,8 +81,11 @@
 }
 
 .highlight-high-score {
-                            color: #FF4C00 !important;  /* Apply the highlight color to the highest score */
+   color: #FF4C00 !important;  /* Apply the highlight color to the highest score */
                         }
+ .hidden {
+    display: none !important;
+}
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
