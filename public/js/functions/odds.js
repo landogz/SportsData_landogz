@@ -233,6 +233,8 @@ else{
 
     });
 
+
+
 });
 
 
@@ -264,7 +266,11 @@ var title_row_1 = $('.title_row_1');
 var title_row_2 = $('.title_row_2');
 var page_container_05 = $('.page-container05');
 var page_container_04 = $('.page-container04');
+var ats = $('.ats');
+var atsdata = $('.atsdata');
 var page_text06 = $('.page-text06');
+var page_text08 = $('.atsdata');
+
 
 
 dataRows.forEach(function (dataRow) {
@@ -289,18 +295,57 @@ if (key === 'game') {
     $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
     page_text06.css('width', '25%'); // Set the width to 25%
     page_container_04.css('width', '25%'); // Set the width to 25%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+      // Check for mobile view
+      if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+        page_container_04.css('padding-left', '0'); // Portrait: No padding        
+    $('.page-container05,.ats').css('padding-left', '0');
+    } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+        page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+        $('.page-container05,.ats').css('padding-left', '0');
+    }
+
+
 } else if (key === '1stH') {
     title_row_1.text('1stHalf');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+    $('.page-text02').css('padding-left', '0');
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
+
+
 } else if (key === 'mline') {
     title_row_1.text('Mline');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+    $('.page-text02').css('padding-left', '0');
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
 
 }
 
@@ -311,12 +356,38 @@ else if (key === '1stP') {
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
+
+
 }else if (key === 'PLine') {
     title_row_1.text('PLine');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
+
+
 }
 
 
@@ -326,12 +397,37 @@ else if (key === '1st5') {
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
+
+
 }else if (key === 'RLine') {
     title_row_1.text('RLine');
     title_row_2.text('');
     $('.page-text07.data_row, .page-container05').hide(); // Hide the specified elements
     page_text06.css('width', '20%'); // Set the width to 50%
     page_container_04.css('width', '18%'); // Set the width to 50%
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+         // Check for mobile view
+         if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+        $('.page-container05,.ats').css('padding-left', '0');
+        } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+            page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
+            $('.page-container05,.ats').css('padding-left', '0');
+        }
+
 }
 
  else if (key === 'scores') {
@@ -339,12 +435,44 @@ else if (key === '1st5') {
     title_row_2.text('FNL');
     $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
     page_container_05.show(); // Show the specified element        
+    $('.page-text03').css('padding-left', '0');
+    
+
+     // Check for mobile view
+     if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
+        page_container_04.css('padding-left', '0'); // Portrait: No padding        
+    $('.page-container05,.ats').css('padding-left', '0');
+    
     page_text06.css('width', '25%'); // Set the width to 25%
     page_container_04.css('width', '25%'); // Set the width to 25%
+    $('.page-container05, .page-text07, .atsdata').css('width', '25%');
+
+    $('.ats').addClass('hidden'); // Hide
+    $('.atsdata').addClass('hidden'); // Hide
+
+    } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
+        page_container_04.css('padding-left', '60px'); // Landscape: 67px padding  
+        $('.page-container05,.ats').css('padding-left', '60px');
+        $('.page-container05,.ats').css('height', 'unset');
+        
+        page_text06.css('width', '16.6%'); // Set the width to 25%
+        page_container_04.css('width', '16.6%'); // Set the width to 25%
+        $('.page-container05, .page-text07, .atsdata').css('width', '16.6%');
+        
+ 
+    $('.ats').removeClass('hidden'); // Hide
+    $('.atsdata').removeClass('hidden'); // Hide
+    }
+
+    
 } else {
     // Reset the styles when neither "game" nor "scores" is clicked
     page_text06.css('width', '25%');
     page_container_04.css('width', '25%');
+    $('.page-text02').css('padding-left', '0');
+    
+    $('.ats').removeClass('hidden'); // Hide
+    $('.atsdata').removeClass('hidden'); // Hide
 }
 }
 
