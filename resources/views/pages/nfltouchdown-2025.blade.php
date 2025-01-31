@@ -202,105 +202,115 @@
             color: white !important;
         }
 
-        
-.red-yellow-table-nfc-champ{
+        .dark-light-green-table-nfc-super {
     grid-area: 3 !important;
 }
 
-.dark-light-green-table-nfc-champ{
+.crimson-yellow-crimson-red-table-afc-super {
     grid-area: 5 !important;
 }
+        
 
 
-.light-red-light-blue-table-afc-champ{
+.red-yellow-table-nfc-champ{
     grid-area: 8 !important;
 }
 
-.crimson-yellow-crimson-red-table-afc-champ{
+.dark-light-green-table-nfc-champ{
     grid-area: 10 !important;
+}
+
+
+
+.light-red-light-blue-table-afc-champ{
+    grid-area: 13 !important;
+}
+
+.crimson-yellow-crimson-red-table-afc-champ{
+    grid-area: 15 !important;
 }
 
 
 
 
 .red-yellow-table-nfc{
-    grid-area: 13 !important;
+    grid-area: 18 !important;
 }
 
 .sky-blue-table-nfc{
-    grid-area: 15 !important;
+    grid-area: 20 !important;
 }
 .light-blue-yellow-table-nfc{
-    grid-area: 17 !important;
+    grid-area: 22 !important;
 }
 
 .dark-light-green-table-nfc{
-    grid-area: 19 !important;
+    grid-area: 24 !important;
 }
 
 .pure-dark-purple-with-crimson-red-table-afc{
-    grid-area: 22 !important;
+    grid-area: 27 !important;
 }
 
 
 .crimson-yellow-crimson-red-table-afc{
-    grid-area: 24 !important;
+    grid-area: 29 !important;
 }
 
 
 .light-brown-light-purple-table-afc{
-    grid-area: 26 !important;
+    grid-area: 31 !important;
 }
 
 
 .light-red-light-blue-table-afc{
-    grid-area: 28 !important;
+    grid-area: 33 !important;
 }
 
 
 
         .green-yellow-table {
-        grid-area: 31;
+        grid-area: 36;
     }
 
     .dark-light-green-table {
-        grid-area: 33;
+        grid-area: 38;
     }
 
     .red-yellow-table {
-        grid-area: 35;
+        grid-area: 40;
     }
 
     .red-brown-table {
-        grid-area:37;
+        grid-area:42;
     }
 
         .purple-yellow-table {
-            grid-area: 39;
+            grid-area: 44;
         }
         .light-blue-yellow-table {
-            grid-area: 41;
+            grid-area: 46;
         }
 
 
         .crimson-orange-with-darky-blue-table{
-            grid-area: 44;
+            grid-area: 49;
         }
         .light-red-light-blue-table{
-            grid-area: 46;
+            grid-area: 51;
         }
 
         .pure-yellow-with-black-color-table{
-            grid-area: 48;
+            grid-area: 53;
         }
         .light-brown-light-purple-table{
-            grid-area: 50;
+            grid-area: 55;
         }
         .yellow-orange-with-blueish-table{
-            grid-area: 52;
+            grid-area: 57;
         }
         .pure-dark-purple-with-crimson-red-table{
-            grid-area: 54;
+            grid-area: 59;
         }
 
         
@@ -349,6 +359,12 @@
 
         <!--#####################################################################-->
         
+  
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-2025.one-every-division-NFC-super')
+        </div>
+        @include('pages.sub-tables-2025.PHILADELPHIA-EAGLES-NFC-super')
+        @include('pages.sub-tables-2025.KANSAS-CITY-CHIEFS-super')
   
         <div class="column-span-every-division">
             @include('pages.sub-title-division-2025.one-every-division-NFC-champ')

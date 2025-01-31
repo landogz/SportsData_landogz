@@ -395,12 +395,12 @@
                             <tr>
                                     <td class="first-column">vs Philadelphia •</td>
                                     <td style="color: black !important;" class="categories-border-right">1/26</td>
-                                    <td class="categories-border-right" style="text-align: center !important;"></td>
-                                    <td></td>
+                                    <td class="categories-border-right" style="text-align: center !important;">L</td>
+                                    <td>23-55</td>
                                     <td style="text-align: center;">&nbsp;6</td>
-                                    <td class="categories-border-right"></td>
-                                    <td>47'</td>
-                                    <td class="categories-border-right"></td>
+                                    <td class="categories-border-right">RDL</td>
+                                    <td>47</td>
+                                    <td class="categories-border-right">OVR</td>
                                 </tr>
 
         <tr style="background-color: #913A3E;color: white;">
@@ -411,12 +411,12 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
-            <tr>
+            {{-- <tr>
                 <td class="first-column">vs Philadelphia •</td>
                 <td class="categories-border-right">1/26</td>
                 <td colspan="3" style="color: black !important;">3-1 L4 | 3-1 L4A</td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
      
      
             <!-- <tr style="background-color: #913A3E;color: white;">
@@ -441,7 +441,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME:  1-1 • AWAY:  2-0  • FAVS:  0-1  • DOGS:  3-0</h6>
+        <h6 class="fourteen-px">HOME:  1-1 • AWAY:  2-1  • FAVS:  0-1  • DOGS:  3-1</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
@@ -454,23 +454,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-2 vs Foe off Fav Win</h6>
-                <h6>( 2-0 )</h6>
+                <h6>10-3 vs Foe off Fav Win</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 aft score 21 > pts</h6>
-                <h6>( 2-0 )</h6>
+                <h6>7-2 aft score 21 > pts</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-2 vs Foe off Home Gm</h6>
-                <h6>( 2-0 )</h6>
+                <h6>9-3 vs Foe off Home Gm</h6>
+                <h6>( 2-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-4 off BB $ATS Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-5 off BB $ATS Wins</h6>
+                <h6>( 0-1 )</h6>
             </div>
         </div>
     </div>
@@ -504,7 +504,7 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -512,11 +512,11 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>16-13</h6>
+                <h6>17-13</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-19</h6>
+                <h6>15-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -535,7 +535,7 @@
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>8-4</h6>
+                <h6>8-5</h6>
             </div>
         </div>
     </div>
@@ -567,7 +567,7 @@
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>4-4</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A wRvg</h6>
