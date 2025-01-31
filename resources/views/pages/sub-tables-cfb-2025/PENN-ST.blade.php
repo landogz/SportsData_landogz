@@ -477,7 +477,7 @@
 
     <div class="tendencies-red-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LIONS ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
+            <h6>LIONS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -541,7 +541,7 @@
     </div>
 
     <div class="border-red-brown-solid-header">
-        <h6>LIONS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>LIONS vs CFB PLAYOFF FOES 2014</h6>
         
 
         <div class="border-red-brown-solid-header-between mt-2">

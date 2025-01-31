@@ -43,7 +43,7 @@
                                     <!-- Buttons aligned to the right -->
                                     <div>
                                         <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
-                                            <i class="bi-plus-circle me-2"></i>Add New NFL2Mins
+                                            <i class="bi-plus-circle me-2"></i>Add New CFB2Mins
                                         </button>
                                     </div>
                                 </div>
@@ -307,7 +307,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" id="add_employee_btn" class="btn btn-primary">Add NFL2Mins</button>
+          <button type="submit" id="add_employee_btn" class="btn btn-primary">Add CFB2Mins</button>
         </div>
       </form>
     </div>
@@ -536,7 +536,7 @@
       fetchSettings();
       fetchAllEmployees();
             }
-            $("#add_employee_btn").text('Add NFL2Mins');
+            $("#add_employee_btn").text('Add CFB2Mins');
             $("#add_employee_form")[0].reset();
             $("#addEmployeeModal").modal('hide');
             $('body').removeClass('modal-open'); // Remove modal-open class from body
@@ -600,7 +600,7 @@
       fetchSettings();
       fetchAllEmployees();
             }
-            $("#edit_employee_btn").text('Update NFL2Mins');
+            $("#edit_employee_btn").text('Update CFB2Mins');
             $("#edit_employee_form")[0].reset();
             $("#editEmployeeModal").modal('hide');
             $('body').removeClass('modal-open'); // Remove modal-open class from body

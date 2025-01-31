@@ -454,7 +454,7 @@
 
     <div class="tendencies-dark-light-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BULLDOGS ATS RESULTS VS CFB PLAYOFF FOES SINCE 2021</h6>
+            <h6>BULLDOGS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -518,7 +518,7 @@
     </div>
 
     <div class="border-dark-light-green-solid-header">
-        <h6>BULLDOGS VS ALL TEAMS 2014</h6>
+        <h6>BULLDOGS VS CFB PLAYOFF FOES SINCE 2014</h6>
         
 
         <div class="border-dark-light-green-solid-header-between mt-2">

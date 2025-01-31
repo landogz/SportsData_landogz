@@ -377,7 +377,7 @@
 
     <div class="tendencies-red-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">IRISH ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
+            <h6 style="text-align:center;">IRISH ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
     <div class="tendecies-red-black-wrapper-table-between">
@@ -481,7 +481,7 @@
 
     <div class="tendencies-red-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>IRISH ATS RESULTS VS ALL TEAMS SINCE 2021</h6>
+            <h6>IRISH ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 

@@ -20,7 +20,7 @@ class AuthLoginRegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except([
-            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
+            'nba4','dashboard_v2','logintest','login','register', 'logout', 'dashboard', 'sousettings','mlbsettings','nflsettings','nflsousettings','cfbsettings','cfbsousettings','cbbsettings','cbbsousettings','alltime_nba','alltime_mlb','spotlight_alltime','twominutes_overall','fourcore_football','sdxperts','marquee'
         ]);
     }
 
@@ -278,6 +278,26 @@ $teamsData = DB::table('teams')
         ])->onlyInput('email');
     } 
 
+    public function cbbsettings()
+    {
+        if(Auth::check())
+        {
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 2)
+            ->where('league_id', 4)
+            ->orderBy('team_fullname', 'asc')
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cbbadmin', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
     
     public function spotlight_alltime()
     {
@@ -462,6 +482,27 @@ $teamsData = DB::table('teams')
         // Process $teamsData as needed
 
         return view('pages.cfbsousettings', compact('teamsData'));
+        }
+        
+        return redirect()->route('login')
+            ->withErrors([
+            'email' => 'Please login to access the dashboard.',
+        ])->onlyInput('email');
+    } 
+
+    public function cbbsousettings()
+    {
+        if(Auth::check())
+        { 
+              $teamsData = DB::table('teams')
+            ->where('sport_id', 2)
+            ->where('league_id', 4)
+             ->orderBy('team_fullname', 'asc')
+            ->get();
+
+        // Process $teamsData as needed
+
+        return view('pages.cbbsousettings', compact('teamsData'));
         }
         
         return redirect()->route('login')
