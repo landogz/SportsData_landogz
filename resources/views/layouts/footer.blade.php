@@ -46,7 +46,7 @@
             <div class="col-xl-4 col-lg-5 col-md-10">
                 <div class="about-widget">
                     <a class="logo" href="#">
-                        <img src="{{ asset('img/SportsData_NFL.png') }}" alt="">
+                        <img src="{{ asset('img/banner-img-2.png') }}" alt="">
                     </a>
                     <p style="display:none;">Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
                     <div class="social">
