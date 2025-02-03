@@ -138,8 +138,8 @@ a:hover{
 
 <!-- the good loop -->
 
-@if ($goodCount > 0) 
 <div class="nba-container06">
+@if ($goodCount > 0) 
    <div class="nba-container07">
       <div class="nba-container08">
          <h1 class="nba-text025"></h1>
@@ -292,8 +292,8 @@ a:hover{
 </div>
 
 <!-- the bad -->
-@if ($badCount > 0) 
 <div class="nba-container06">
+@if ($badCount > 0) 
    <div class="nba-container07">
       <div class="nba-container08">
          <h1 class="nba-text025"></h1>
@@ -447,8 +447,8 @@ a:hover{
 
 
 <!-- the ugly -->
-@if ($uglyCount > 0) 
 <div class="nba-container06">
+@if ($uglyCount > 0) 
    <div class="nba-container07">
       <div class="nba-container08">
          <h1 class="nba-text025"></h1>
@@ -600,8 +600,8 @@ a:hover{
 
 
 <!-- misc -->
-@if ($miscCount > 0) 
 <div class="nba-container06">
+@if ($miscCount > 0) 
    <div class="nba-container07">
       <div class="nba-container08">
          <h1 class="nba-text025"></h1>
