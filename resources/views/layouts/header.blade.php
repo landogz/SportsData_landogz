@@ -77,18 +77,29 @@
                 </div>
                 <div class="col-xl-6 col-lg-6 col-sm-6">
                     <div class="right-area">
-                        <ul>
+                      <ul>
+                        @if(Auth::check())
+                            @php
+                                $dashboardUrl = Auth::user()->role == 'User' ? url('member') : url('dashboard');
+                            @endphp
                             <li>
-                                <a class="link" href="{{url('login')}}">
+                                <a class="link" href="{{ $dashboardUrl }}">
+                                    Go to Dashboard
+                                </a>
+                            </li>
+                        @else
+                            <li>
+                                <a class="link" href="{{ url('login') }}">
                                     Login
                                 </a>
                             </li>
                             <li>
-                                <a class="link" href="{{url('register')}}">
+                                <a class="link" href="{{ url('register') }}">
                                     Register
                                 </a>
                             </li>
-                        </ul>
+                        @endif
+                    </ul>
                     </div>
                 </div>
             </div>

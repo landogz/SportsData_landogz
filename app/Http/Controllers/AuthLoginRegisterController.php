@@ -144,7 +144,7 @@ class AuthLoginRegisterController extends Controller
     
             if ($user->privilege === 'User') {
                 // Redirect to the home page if the privilege is 'Users'
-                return redirect()->route('home')
+                return redirect()->route('member')
                     ->withInfo('You have been redirected to the home page due to your privilege.');
             } else {
                 // Redirect to the dashboard for all other privileges
@@ -172,10 +172,10 @@ class AuthLoginRegisterController extends Controller
         $user = Auth::user();
 
         // Redirect to the home page if the privilege is 'User'
-        if ($user->privilege === 'User') {
-            return redirect()->route('home')
-                ->withInfo('You have been redirected to the home page due to your privilege.');
-        }
+        // if ($user->privilege === 'User') {
+        //     return redirect()->route('member')
+        //         ->withInfo('You have been redirected to the home page due to your privilege.');
+        // }
 
 $teamsData = DB::table('teams')
     ->where(function($query) {

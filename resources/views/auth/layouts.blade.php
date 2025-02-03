@@ -43,41 +43,37 @@
 
     <nav class="header-nav ms-auto">
       <ul class="d-flex align-items-center">
-
-
-        <li class="nav-item dropdown pe-3">
-
-          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-            <!-- <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle"> -->
-            <span class="d-none d-md-block dropdown-toggle ps-2">{{ auth()->user()->name }}</span>
-          </a><!-- End Profile Iamge Icon -->
-
-          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile" style="">
-            <li class="dropdown-header">
-              <h6>{{ auth()->user()->name }}</h6>
-              <span>Administrator</span>
-            </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-
-            <li>
-              <a  class="dropdown-item d-flex align-items-center" href="{{ route('logout') }}"
-                            onclick="event.preventDefault();
-                            document.getElementById('logout-form').submit();" class="nav-link">
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST">
-                                @csrf
-                            </form>
-                   <i class="bi bi-box-arrow-right"></i>
-              <span>Sign Out</span>
-            </a>
-            </li>
-
-          </ul><!-- End Profile Dropdown Items -->
-        </li><!-- End Profile Nav -->
-
+          <li class="nav-item dropdown pe-3">
+              <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="{{ auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle" width="35" height="35">
+                  <span class="d-none d-md-block dropdown-toggle ps-2">Hello, {{ auth()->user()->name }}</span>
+              </a>
+  
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                  <li class="dropdown-header text-center">
+                      <img src="{{ auth()->user()->image ? 'data:image/jpeg;base64,' . auth()->user()->image : asset('img/newsletter-img.png') }}"  alt="Profile" class="rounded-circle mb-2" width="60" height="60">
+                      <h6 class="mb-0">{{ auth()->user()->name }}</h6>
+                      <span class="badge bg-primary">{{ auth()->user()->privilege == 'User' ? 'User' : 'Administrator' }}</span>
+                      <p class="text-muted small mt-1">Member since {{ auth()->user()->created_at->format('F Y') }}</p>
+                  </li>
+                  <li>
+                      <hr class="dropdown-divider">
+                  </li>
+                  <li>
+                      <a class="dropdown-item d-flex align-items-center" href="{{ route('logout') }}"
+                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                          <i class="bi bi-box-arrow-right me-2"></i>
+                          <span>Sign Out</span>
+                      </a>
+                      <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                          @csrf
+                      </form>
+                  </li>
+              </ul>
+          </li>
       </ul>
-    </nav><!-- End Icons Navigation -->
+  </nav>
+  
 
   </header><!-- End Header -->
 
@@ -98,6 +94,7 @@
           <span>NBA2MinsSou</span>
         </a>
       </li> -->
+      @if(auth()->user()->privilege != 'User')
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#tables-nba" data-bs-toggle="collapse" href="#" aria-expanded="false">
           <i class="bi bi-layout-text-window-reverse"></i><span>NBA</span><i class="bi bi-chevron-down ms-auto"></i>
@@ -256,7 +253,52 @@
         </ul>
       </li>
 
-      
+      @else
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('member') }}">
+              <i class="bi bi-speedometer2"></i> {{-- Dashboard Icon --}}
+              <span>Dashboard</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('memberprofile') }}">
+              <i class="bi bi-person"></i> {{-- Profile Icon --}}
+              <span>Profile Details</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('subscriptions') }}">
+              <i class="bi bi-journal-check"></i> {{-- Subscriptions Icon --}}
+              <span>Subscriptions</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('orders') }}">
+              <i class="bi bi-cart"></i> {{-- Orders Icon --}}
+              <span>Orders</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('memberships') }}">
+              <i class="bi bi-credit-card"></i> {{-- Membership Cards Icon --}}
+              <span>Membership Cards</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('promo') }}">
+              <i class="bi bi-megaphone"></i> {{-- Promo Icon --}}
+              <span>Promo</span>
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('token') }}">
+              <i class="bi bi-gift"></i> {{-- Token Offer Icon --}}
+              <span>Token Offer</span>
+          </a>
+      </li>
+    
+          
+      @endif
 
 
     </ul>
