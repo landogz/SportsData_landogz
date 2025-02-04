@@ -1284,7 +1284,10 @@
         }
     });
 
+	var isLoggedIn = {{ Auth::check() ? 'true' : 'false' }};
+
 	document.addEventListener('scroll', function () {
+		if (isLoggedIn) return; // Prevent modal if user is logged in
         const secondSection = document.getElementById('winloss'); // ID of the second section
         const scrollPosition = window.scrollY + window.innerHeight;
         const sectionTop = secondSection.offsetTop;
