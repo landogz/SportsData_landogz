@@ -92,7 +92,8 @@
                         {{-- <ul>
                           @if(Auth::check())
                               @php
-                                  $dashboardUrl = Auth::user()->role == 'User' ? url('member') : url('dashboard');
+                                $user = auth()->user();
+                                $dashboardUrl = $user && $user->privilege == 'User' ? url('member') : url('dashboard');
                               @endphp
                               <li>
                                   <a class="link" href="{{ $dashboardUrl }}">
