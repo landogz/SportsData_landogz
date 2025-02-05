@@ -383,12 +383,12 @@
         <tr>
             <td class="first-column">BUFFALO</td>
             <td style="color: black !important;" class="categories-border-right">1/26</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">-2</td>
-            <td class="categories-border-right"></td>
-            <td>47'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>32-39</td>
+            <td style="text-align: center;">-1'</td>
+            <td class="categories-border-right">HFW</td>
+            <td>50</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
             <tr style="background-color: #FFC20E;color: white;">
                 <td class="first-column"></td>
@@ -398,12 +398,12 @@
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
     
-             <tr>
+             {{-- <tr>
                 <td class="first-column">BUFFALO</td>
                 <td>1/26</td>
                 <td colspan="3">1-3 L4 | 1-3 L4H</td>
                 <td colspan="3">3-0 ATS Gm 19</td>
-            </tr>
+            </tr> --}}
 
         </tbody>
     </table>
@@ -413,7 +413,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 8-6 • AWAY: 6-2 • FAVS: 10-7 • DOGS: 4-1</h6>
+        <h6 class="fourteen-px">HOME: 9-6 • AWAY: 6-2 • FAVS: 11-7 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">
@@ -426,23 +426,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Favs 3 < pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-1 Favs 3 < pts</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-1 w Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>7-1 w Revenge</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-6 vs Foe allow 24 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 vs Foe allow 24 > pts</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Ou off Ndiv vs AE foes</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-1 Ou off Ndiv vs AE foes</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -457,11 +457,11 @@
         <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-border">
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>23-26</h6>
+                <h6>24-26</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>23-24</h6>
+                <h6>24-24</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -469,7 +469,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>18-19</h6>
+                <h6>19-19</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -499,7 +499,7 @@
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>8-11</h6>
+                <h6>9-11</h6>
             </div>
             <div class="tendecies-crimson-yellow-crimson-red-wrapper-table-between-inside">
                 <h6>A off Home</h6>

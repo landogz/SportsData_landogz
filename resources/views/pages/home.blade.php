@@ -50,7 +50,7 @@
 								</div>
 								<div class="col-md-2">
 									<div>
-										<img src="{{ asset('img/SportsData_NFL.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+										<img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 									</div>
 								</div>
 								<div class="col-md-5">
@@ -764,7 +764,7 @@
 									</div>
 									<div class="col-md-2">
 										<div>
-											<img src="{{ asset('img/SportsData_NFL.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+											<img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 										</div>
 									</div>
 									<div class="col-md-5">
@@ -1284,7 +1284,10 @@
         }
     });
 
+	var isLoggedIn = {{ Auth::check() ? 'true' : 'false' }};
+
 	document.addEventListener('scroll', function () {
+		if (isLoggedIn) return; // Prevent modal if user is logged in
         const secondSection = document.getElementById('winloss'); // ID of the second section
         const scrollPosition = window.scrollY + window.innerHeight;
         const sectionTop = secondSection.offsetTop;

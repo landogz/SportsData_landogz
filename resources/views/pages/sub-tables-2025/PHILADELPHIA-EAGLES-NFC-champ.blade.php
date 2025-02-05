@@ -394,12 +394,12 @@
         <tr>
             <td class="first-column">WASHINGTON •</td>
             <td style="color: black !important;" class="categories-border-right">1/26</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
+            <td class="categories-border-right" style="text-align: center !important;">W</td>
+            <td>55-23</td>
             <td style="text-align: center;">-6</td>
-            <td class="categories-border-right"></td>
-            <td>47'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right">HFW</td>
+            <td>47</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
         <tr style="background-color: #2B6B6B;color: white;">
                 <td class="first-column"></td>
@@ -409,13 +409,13 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
    
-        
+{{--         
             <tr>
                 <td class="first-column">WASHINGTON •</td>
                 <td class="categories-border-right">1/26</td>
                 <td colspan="3" style="color: black !important;">1-3 L4 | 1-3 L4H</td>
                 <td colspan="3" style="color: black !important;">&nbsp</td>
-            </tr>
+            </tr> --}}
 
 
             <!-- <tr style="background-color: #2B6B6B;color: white;">
@@ -439,7 +439,7 @@
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
         <h6 class="fourteen-px">EAGLES Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 2-3 • FAVS: 3-3 • DOGS: 6-1</h6>
+        <h6 class="fourteen-px">HOME: 6-1 • AWAY: 2-3 • FAVS: 4-3 • DOGS: 6-1</h6>
     </div>
 
     <div class="tendencies-dark-light-green-wrapper">
@@ -452,18 +452,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>8-1 off Home Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>9-1 off Home Win</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-9 Su w Revenge</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-9 Su w Revenge</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-10 oU vs Foe off Away</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-10 oU vs Foe off Away</h6>
+                <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -483,11 +483,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>21-19</h6>
+                <h6>22-19</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>17-14</h6>
+                <h6>18-14</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -495,7 +495,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Conf</h6>
-                <h6>15-14</h6>
+                <h6>16-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -525,7 +525,7 @@
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>7-5</h6>
+                <h6>8-5</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A off Home</h6>
@@ -546,7 +546,7 @@
             <div class="border-dark-light-green-solid-header-between-white">
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>7-5</h6>
+                    <h6>8-5</h6>
                 </div>
                 <div class="border-dark-light-green-solid-header-between-white-inside">
                     <h6>H Dogs</h6>

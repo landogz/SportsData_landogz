@@ -394,12 +394,12 @@
         <tr>
             <td class="first-column">vs Kansas City</td>
             <td style="color: black !important;" class="categories-border-right">1/26</td>
-            <td class="categories-border-right" style="text-align: center !important;"></td>
-            <td></td>
-            <td style="text-align: center;">&nbsp;2</td>
-            <td class="categories-border-right"></td>
-            <td>47'</td>
-            <td class="categories-border-right"></td>
+            <td class="categories-border-right" style="text-align: center !important;">L</td>
+            <td>29-32</td>
+            <td style="text-align: center;">&nbsp;1'</td>
+            <td class="categories-border-right">RDL</td>
+            <td>50</td>
+            <td class="categories-border-right">OVR</td>
         </tr>
         <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
@@ -409,13 +409,13 @@
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
   
-            <tr>
+            {{-- <tr>
                 <td class="first-column">vs Kansas City</td>
                 <td>1/26</td>
                 <td colspan="3">3-1 L4 | 3-1 L4A</td>
                 <td colspan="3"></td>
             </tr>
-     
+      --}}
             <!-- <tr style="background-color: #B21E3D;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -438,7 +438,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q5 • ATS PLAYOFFS RESULTS 2014</h6>
-        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-3 • FAVS: 4-4 • DOGS: 2-3</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 1-4 • FAVS: 4-4 • DOGS: 2-4</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">
@@ -451,23 +451,23 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-1 Su vs Foe allow 14 < pts</h6>
+                <h6>9-2 Su vs Foe allow 14 < pts</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-6 off BB Su$ Wins</h6>
-                <h6>( 0-0 )</h6>
+                <h6>0-7 off BB Su$ Wins</h6>
+                <h6>( 0-1 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-5 Ou vs Foe off Ndiv Win</h6>
+                <h6>16-5 Ou vs Foe off Ndiv Win</h6>
                 <h6>( 1-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 Ou vs Foe off Avenge W</h6>
-                <h6>( 0-0 )</h6>
+                <h6>8-2 Ou vs Foe off Avenge W</h6>
+                <h6>( 1-0 )</h6>
             </div>
         </div>
     </div>
@@ -501,7 +501,7 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>22-17</h6>
+                <h6>22-18</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
@@ -509,11 +509,11 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-6</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Conf</h6>
-                <h6>14-16</h6>
+                <h6>14-17</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -528,7 +528,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A off Home</h6>
-                <h6>14-14</h6>
+                <h6>14-15</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>

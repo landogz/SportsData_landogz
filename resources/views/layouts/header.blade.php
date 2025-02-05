@@ -89,6 +89,30 @@
                                 </a>
                             </li>
                         </ul>
+                        {{-- <ul>
+                          @if(Auth::check())
+                              @php
+                                $user = auth()->user();
+                                $dashboardUrl = $user && $user->privilege == 'User' ? url('member') : url('dashboard');
+                              @endphp
+                              <li>
+                                  <a class="link" href="{{ $dashboardUrl }}">
+                                      Go to Dashboard
+                                  </a>
+                              </li>
+                          @else
+                              <li>
+                                  <a class="link" href="{{ url('login') }}">
+                                      Login
+                                  </a>
+                              </li>
+                              <li>
+                                  <a class="link" href="{{ url('register') }}">
+                                      Register
+                                  </a>
+                              </li>
+                          @endif
+                      </ul> --}}
                     </div>
                 </div>
             </div>

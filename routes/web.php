@@ -6,6 +6,7 @@ use App\Http\Controllers\ProxyController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
 use App\Http\Controllers\AllTimeController;
+use App\Http\Controllers\MembersController;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,7 +85,20 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
 
  Route::get('/alltime', 'AllTimeController@display');
 
+// Member Pages
+Route::get('/member', [MembersController::class, 'member'])->name('member');
+Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
+Route::get('/subscriptions', [MembersController::class, 'subscriptions'])->name('subscriptions');
+Route::get('/orders', [MembersController::class, 'orders'])->name('orders');
+Route::get('/memberships', [MembersController::class, 'memberships'])->name('memberships');
+Route::get('/promo', [MembersController::class, 'promo'])->name('promo');
+Route::get('/token', [MembersController::class, 'token'])->name('token');
+Route::post('/profile/update', [MembersController::class, 'update'])->name('profile.update');
 
+
+
+
+	
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
     Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
@@ -346,7 +360,7 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
 	Route::delete('/deletesdxperts', [AllTimeController::class, 'deletesdxperts'])->name('deletesdxperts');
 	Route::post('/updateSettings_sdxperts', [AllTimeController::class, 'updateSettings_sdxperts'])->name('updateSettings_sdxperts');
 
-	
+
 });
 
 
