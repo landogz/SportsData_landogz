@@ -759,11 +759,16 @@ a:hover{
 <div class="nba-container18">
       <p><a href="{{url('nba2minsy')}}">Yesterday</p></a> <p style="padding: 0px 20px;"> | </p><p><a href="{{url('nba2minsouy')}}">Today</p></a>
 </div>
+</div>
 
       
-   </div>
+
+</div>
 </div>
     </div>
+
+
+
 
 
 
