@@ -556,6 +556,7 @@ public function get_sport_data(Request $request)
 
           // Fetch and sum all records with a non-null sport_name and the last added date
             $data = alltime::whereNotNull('sport_name')
+            ->where('category', '2minutes')
             ->whereDate('date', $today)
             ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit')
             ->first();
