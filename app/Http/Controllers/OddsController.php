@@ -145,17 +145,32 @@ class OddsController extends Controller
                 if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->score_period_id == 0 && $odd->score_period == 'FINAL'):
+                        if($odd->game > 0)
+                        {
+                            $atsaway = 0;
+                            $atshome = $odd->game;
+                        }
+                        else if($odd->game < 0)
+                        {
+                            $atsaway = $odd->game;
+                            $atshome = 0;
+                        }
+                        else{
+                            $atsaway = 0;
+                            $atshome = 0;
+                        }
                         $ats = $odd->game > 0 ? 0 : $odd->game;
                         $nhlats = $odd->game > 0 ? 0 : -1.5;
                         $away_score = (int)$odd->away_score;
                         $home_score = (int)$odd->home_score;
                         $ats_away_score = $away_score;
                         $ats_home_score = $home_score;
+                        $ats_test =
                         $odd['final_score'] = ($odd->side == 'AWAY') ? $away_score : $home_score;
                         $greater_score = ($ats_away_score > $ats_home_score)? 'AWAY': (($ats_home_score > $ats_away_score) ? 'HOME' : 'DRAW');
-                        if (($ats_away_score + $ats) > ($ats_home_score + $ats)) {
+                        if (($ats_away_score - $atsaway) > ($ats_home_score - $atshome)) {
                             $greater_score2 = 'AWAY';
-                        } elseif (($ats_home_score + $ats) > ($ats_away_score + $ats)) {
+                        } elseif (($ats_home_score - $atshome) > ($ats_away_score - $atsaway)) {
                             $greater_score2 = 'HOME';
                         } else {
                             $greater_score2 = 'DRAW';
