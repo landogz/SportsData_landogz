@@ -43,6 +43,7 @@ class HomeController extends Controller
         $twominCounts = DB::table('alltimes')
         ->where('alltimes.sport', '2minutes')
         ->where('alltimes.category', '2minutes')
+        ->where('alltimes.default', 1) // Adding the condition for default = 1
         ->orderBy('date', 'desc')
         ->limit(1)
         ->first(); 
@@ -70,6 +71,7 @@ $fourcore = DB::table('alltimes')
         $twominwinCount = 0;
         $twominlossCount = 0;
         $twominprofit = 0;
+        $twominsport = 0;
         $twominrecordDate = '';
         $fourcorewinCount = 0;
         $fourcorelossCount = 0;
@@ -102,6 +104,7 @@ $fourcore = DB::table('alltimes')
     $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
     $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
     $twominprofit = $twominCounts->profit ?? 0; // Assuming loss is a column
+    $twominsport = $twominCounts->sport_name ?? 0; // Assuming loss is a column
     $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
 
     
@@ -139,6 +142,6 @@ if ($fourcore->isNotEmpty()) {
     }
 
 //  dd($dateString);
-        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
+        return view('pages.home', compact( 'profit_per','winCount_per', 'lossCount_per','formattedRecordDate_per','winCount', 'lossCount','formattedRecordDate','dateString','sdxwinCounts','sdxlossCounts','sdxprofit','sdxrecordDate','twominwinCount','twominlossCount','twominprofit','twominsport','twominrecordDate','fourcorewinCount','fourcorelossCount','fourcorerecordDate','fourcoreprofit'));
     }
 }

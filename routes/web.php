@@ -345,6 +345,14 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/edittwominutes', [AllTimeController::class, 'edittwominutes'])->name('edittwominutes');
 	Route::post('/updateSettings_twominutes', [AllTimeController::class, 'updateSettings_twominutes'])->name('updateSettings_twominutes');
 
+	
+	Route::post('/store_defaultminutes', [AllTimeController::class, 'store_defaultminutes'])->name('store_defaultminutes');
+	Route::post('/store_defaultminutes_core', [AllTimeController::class, 'store_defaultminutes_core'])->name('store_defaultminutes_core');
+	Route::get('/get_default_sport', [AllTimeController::class, 'get_default_sport'])->name('get_default_sport');
+	Route::get('/get_default_sport_core', [AllTimeController::class, 'get_default_sport_core'])->name('get_default_sport_core');
+	Route::get('/get_sport_data', [AllTimeController::class, 'get_sport_data'])->name('get_sport_data');
+
+
 	// 4core
 	
 	Route::get('/fourcore', [AllTimeController::class, 'fourcore'])->name('fourcore');
