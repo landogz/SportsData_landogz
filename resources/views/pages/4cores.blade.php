@@ -42,6 +42,10 @@
                                         <button type="button" class="btn btn-success rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
                                             <i class="bi-plus-circle me-2"></i>Add New Record
                                         </button>
+                                        
+                                        <button type="button" class="btn btn-primary rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#defaultsport">
+                                          <i class="bi-house me-2"></i>Default Sport
+                                      </button>
                                     </div>
                                 </div>
 
@@ -122,6 +126,43 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
           <button type="submit" id="add_employee_btn" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="defaultsport" tabindex="-1" aria-labelledby="exampleModalLabel"
+  data-bs-backdrop="static" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Default Sport </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="#" method="POST" id="save_default_sport" enctype="multipart/form-data">
+        @csrf
+        <div class="modal-body p-4 bg-light">
+          
+          <div class="row mb-4">
+            <div class="d-flex flex-wrap">
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="sport" value="4core NFL" id="nfl">
+                  <label class="form-check-label" for="nfl">NFL</label>
+              </div>
+              <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="sport" value="4core CFB" id="cfb">
+                  <label class="form-check-label" for="cfb">CFB</label>
+              </div>
+          </div>     
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" id="add_default_btn" class="btn btn-primary">Save</button>
         </div>
       </form>
     </div>
@@ -226,7 +267,58 @@
           }
         });
       });
+
+
+      $("#defaultsport").on('show.bs.modal', function() {
+          $.ajax({
+              url: '{{ route('get_default_sport_core') }}', // Make sure to add this route in your routes file
+              method: 'get',
+              dataType: 'json',
+              success: function(response) {
+                  if (response.status == 200 && response.sport) {
+                      // Deselect all radio buttons first
+                      $("input[name='sport']").prop('checked', false);
+
+                      // Select the radio button for the default sport
+                      $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
+                  }
+              }
+          });
+      });
  
+
+       
+      $("#save_default_sport").submit(function(e) {
+        e.preventDefault();
+        const fd = new FormData(this);
+        $("#add_default_btn").text('Adding...');
+        $.ajax({
+          url: '{{ route('store_defaultminutes_core') }}',
+          method: 'post',
+          data: fd,
+          cache: false,
+          contentType: false,
+          processData: false,
+          dataType: 'json',
+          success: function(response) {
+            if (response.status == 200) {
+              Swal.fire(
+                    'Updated!',
+                    'Selected sport updated successfully!',
+                    'success'
+                );
+              fetchSettings();
+            }
+            $("#add_default_btn").text('Save');
+            $("#save_default_sport")[0].reset();
+            $("#defaultsport").modal('hide');
+            $('body').removeClass('modal-open'); // Remove modal-open class from body
+            $('.modal-backdrop').remove(); // Remove modal backdrop
+          }
+        });
+      });
+ 
+   
    
 
       // update header ajax request

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\alltime;
 use Illuminate\Support\Facades\DB; // Import the DB facade
+use Carbon\Carbon;
 
 class AllTimeController extends Controller
 {
@@ -308,6 +309,7 @@ public function twominutes() {
             <th>Win</th>
             <th>Loss</th>
             <th>Profit</th>
+            <th>Sport</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -318,6 +320,8 @@ public function twominutes() {
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
             <td>' . $rs->profit .'</td>
+            <td>' . $rs->sport_name . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
+            
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
                        <a href="#" id="' . $rs->id . '" class="text-danger mx-1 deleteIcon"><i class="bi-trash h4"></i></a>
@@ -440,7 +444,7 @@ public function fourcore() {
             <td>' . $rs->win .'</td>
             <td>' . $rs->loss .'</td>
             <td>' . $rs->profit .'</td>
-            <td>' . $rs->sport .'</td>
+            <td>' . $rs->sport . ($rs->default == 1 ? ' (Default Sport)' : '') . '</td>
             <td>
             <a href="#" id="' . $rs->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
             </td>
@@ -524,11 +528,126 @@ public function store_twominutes(Request $request) {
         'profit' => $request->profit,
         'category' => '2minutes',
         'sport' => '2minutes',
+        'sport_name' => $request->sport,
     ]);
 
     return response()->json([
         'status' => 200,
         'message' => 'Employee created successfully',
+    ]);
+}
+
+
+public function get_sport_data(Request $request)
+{
+    $sport = $request->input('sport');
+    if($sport == '2mins'){
+             // Get the last added date from the table
+            $lastAddedDate = alltime::whereNotNull('sport_name')
+            ->orderBy('date', 'desc')
+            ->value('date'); // Get the most recent date
+
+        if (!$lastAddedDate) {
+            return response()->json(['status' => 404, 'message' => 'No data found']);
+        }
+
+        // Use the last added date as the reference date
+        $today = Carbon::parse($lastAddedDate)->format('Y-m-d');
+
+          // Fetch and sum all records with a non-null sport_name and the last added date
+            $data = alltime::whereNotNull('sport_name')
+            ->whereDate('date', $today)
+            ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit')
+            ->first();
+
+            // Format the last added date for response (m/d)
+    $formattedRecordDate_per = Carbon::parse($lastAddedDate)->format('m/d');
+    }
+    else{
+    // Fetch the data from the alltime table where default = 1
+    $data = alltime::where('sport_name', $sport)
+    ->orderBy('id', 'desc')
+    ->first(); // Assuming there's only one default sport
+
+        
+    $recordDate_per = Carbon::parse($data->date);
+    $formattedRecordDate_per = $recordDate_per->format('m/d');
+
+    }
+
+    if ($data) {
+
+        return response()->json([
+            'status' => 200,
+            'data' => [
+                'win' => $data->win,
+                'loss' => $data->loss,
+                'profit' => $data->profit,
+                'date' => $formattedRecordDate_per, // Use the formatted date here
+            ]
+        ]);
+    } else {
+        return response()->json(['status' => 400, 'message' => 'No data found']);
+    }
+}
+
+
+
+public function get_default_sport() {
+    $defaultSport = alltime::where('default', 1)
+    ->where('category', '2minutes')  // Add the category filter
+    ->first(); // Get the first sport with default = 1 and category = 2minutes
+
+    return response()->json([
+        'status' => 200,
+        'sport' => $defaultSport ? $defaultSport->sport_name : null
+    ]);
+}
+
+
+public function get_default_sport_core() {
+    $defaultSport = alltime::where('default', 1)
+    ->where('category', '4core')  // Add the category filter
+    ->first(); // Get the first sport with default = 1 and category = 2minutes
+    
+    return response()->json([
+        'status' => 200,
+        'sport' => $defaultSport ? $defaultSport->sport : null
+    ]);
+}
+
+public function store_defaultminutes(Request $request) {   
+
+    alltime::where('category', '2minutes')  // Add the category filter
+        ->update(['default' => null]);
+
+
+    alltime::where('sport_name', $request->sport)
+           ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
+           ->first()
+           ->update(['default' => 1]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Default selected',
+    ]);
+}
+
+public function store_defaultminutes_core(Request $request) {   
+
+    alltime::where('category', '4core')  // Add the category filter
+    ->update(['default' => null]);
+
+
+    alltime::where('sport', $request->sport)
+            ->where('category', '4core')  // Add the category filter
+           ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
+           ->first()
+           ->update(['default' => 1]);
+
+    return response()->json([
+        'status' => 200,
+        'message' => 'Default selected',
     ]);
 }
 
@@ -609,6 +728,7 @@ public function updateSettings_twominutes(Request $request) {
     'win' => $request->win_update,
     'loss' => $request->loss_update,
     'profit' => $request->profit_update,
+    'sport_name' => $request->sport_update,
     ];
 
     $emp->update($empDatas);

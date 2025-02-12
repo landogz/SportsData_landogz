@@ -16,6 +16,8 @@ class alltime extends Model
         'loss',
         'profit',
         'category',
-        'sport'
+        'sport',
+        'sport_name',
+        'default'
     ];
 }

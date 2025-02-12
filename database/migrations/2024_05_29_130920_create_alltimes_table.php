@@ -20,6 +20,8 @@ class CreateAlltimesTable extends Migration
             $table->string('loss');
             $table->string('category');
             $table->string('sport');
+            $table->string('sport_name');
+            $table->string('default');
             $table->timestamps();
         });
     }
