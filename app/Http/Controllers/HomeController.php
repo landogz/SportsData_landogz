@@ -20,7 +20,32 @@ class HomeController extends Controller
 
         $yesterday = Carbon::yesterday()->format('m/d');
 
-   
+     
+        $winCount = 0;
+        $lossCount = 0;
+        $recordDate = null;
+        $winCount_per = 0;
+        $lossCount_per = 0;
+        $profit_per = 0;
+        $recordDate_per = null;
+        $formattedRecordDate_per = '';
+        $sdxwinCounts = 0;
+        $sdxlossCounts = 0;
+        $sdxprofit = 0;
+        $sdxrecordDate = '';
+        $twominwinCount = 0;
+        $twominlossCount = 0;
+        $twominprofit = 0;
+        $twominsport = 0;
+        $twominrecordDate = '';
+        $fourcorewinCount = 0;
+        $fourcorelossCount = 0;
+        $fourcoreprofit = 0;
+        $fourcorerecordDate = '';
+        $formattedRecordDate = '';
+        $dateString = '';
+
+
         $winLossCounts = DB::table('alltimes')
         ->where('alltimes.sport', 'spotlight')
         ->orderBy('date', 'desc')
@@ -61,21 +86,32 @@ class HomeController extends Controller
             if ($defaultSport) {
             // If default = 1 exists, use this data
             $twominCounts = $defaultSport;
+            
+            $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
             } else {
-            // Get the last added date
+
+                  // Get the last added date from the table
             $lastAddedDate = alltime::whereNotNull('sport_name')
-                ->where('category', '2minutes')
-                ->orderBy('date', 'desc')
-                ->value('date'); // Get only the latest date
+            ->orderBy('date', 'desc')
+            ->value('date'); // Get the most recent date
 
-            $today = $lastAddedDate ?? now()->toDateString(); // Fallback to today if no date found
+        if (!$lastAddedDate) {
+            return response()->json(['status' => 404, 'message' => 'No data found']);
+        }
 
-            // Fetch and sum all records with a non-null sport_name and the last added date
+        // Use the last added date as the reference date
+        $today = Carbon::parse($lastAddedDate)->format('Y-m-d');
+
+          // Fetch and sum all records with a non-null sport_name and the last added date
             $twominCounts = alltime::whereNotNull('sport_name')
-                ->where('category', '2minutes')
-                ->whereDate('date', $today)
-                ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit')
-                ->first();
+            ->where('category', '2minutes')
+            ->whereDate('date', $today)
+            ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit')
+            ->first();
+
+
+            $twominrecordDate = Carbon::parse($today)->format('m/d');
+
             }
 
             // Prepare data for the view
@@ -83,8 +119,7 @@ class HomeController extends Controller
             $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
             $twominprofit = $twominCounts->profit ?? 0; // Assuming profit is a column
             $twominsport = $twominCounts->sport_name ?? ''; // Assuming sport_name is a column
-            $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
-
+            // $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
 // Retrieve the data
 $fourcore = DB::table('alltimes')
     ->whereIn('sport', ['4core CFB', '4core NFL'])
@@ -92,30 +127,7 @@ $fourcore = DB::table('alltimes')
     ->orderBy('id', 'desc')
     ->limit(2)
     ->get();
-    
-        $winCount = 0;
-        $lossCount = 0;
-        $recordDate = null;
-        $winCount_per = 0;
-        $lossCount_per = 0;
-        $profit_per = 0;
-        $recordDate_per = null;
-        $formattedRecordDate_per = '';
-        $sdxwinCounts = 0;
-        $sdxlossCounts = 0;
-        $sdxprofit = 0;
-        $sdxrecordDate = '';
-        $twominwinCount = 0;
-        $twominlossCount = 0;
-        $twominprofit = 0;
-        $twominsport = 0;
-        $twominrecordDate = '';
-        $fourcorewinCount = 0;
-        $fourcorelossCount = 0;
-        $fourcoreprofit = 0;
-        $fourcorerecordDate = '';
-        $formattedRecordDate = '';
-        $dateString = '';
+  
        
     // Prepare data for the view
     $winCount = $winLossCounts->win ?? 0; // Assuming win is a column
