@@ -138,11 +138,11 @@ $fourcore = DB::table('alltimes')
 
 
     // Prepare data for the view
-    $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
-    $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
-    $twominprofit = $twominCounts->profit ?? 0; // Assuming loss is a column
-    $twominsport = $twominCounts->sport_name ?? 0; // Assuming loss is a column
-    $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
+    // $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
+    // $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
+    // $twominprofit = $twominCounts->profit ?? 0; // Assuming loss is a column
+    // $twominsport = $twominCounts->sport_name ?? 0; // Assuming loss is a column
+    // $twominrecordDate = Carbon::parse($twominCounts->date)->format('m/d');
 
     
 // Initialize variables to hold aggregated data
