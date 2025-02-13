@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB; // Import the DB facade
 use Carbon\Carbon;
+use App\Models\alltime;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -40,13 +41,49 @@ class HomeController extends Controller
         ->limit(1)
         ->first(); 
 
-        $twominCounts = DB::table('alltimes')
-        ->where('alltimes.sport', '2minutes')
-        ->where('alltimes.category', '2minutes')
-        ->where('alltimes.default', 1) // Adding the condition for default = 1
-        ->orderBy('date', 'desc')
-        ->limit(1)
-        ->first(); 
+        // $twominCounts = DB::table('alltimes')
+        // ->where('alltimes.sport', '2minutes')
+        // ->where('alltimes.category', '2minutes')
+        // ->where('alltimes.default', 1) // Adding the condition for default = 1
+        // ->orderBy('date', 'desc')
+        // ->limit(1)
+        // ->first(); 
+
+        // Check if there is a default = 1 record
+            $defaultSport = DB::table('alltimes')
+            ->where('sport', '2minutes')
+            ->where('category', '2minutes')
+            ->where('default', 1)
+            ->orderBy('date', 'desc')
+            ->limit(1)
+            ->first();
+
+            if ($defaultSport) {
+            // If default = 1 exists, use this data
+            $twominCounts = $defaultSport;
+            } else {
+            // Get the last added date
+            $lastAddedDate = alltime::whereNotNull('sport_name')
+                ->where('category', '2minutes')
+                ->orderBy('date', 'desc')
+                ->value('date'); // Get only the latest date
+
+            $today = $lastAddedDate ?? now()->toDateString(); // Fallback to today if no date found
+
+            // Fetch and sum all records with a non-null sport_name and the last added date
+            $twominCounts = alltime::whereNotNull('sport_name')
+                ->where('category', '2minutes')
+                ->whereDate('date', $today)
+                ->selectRaw('SUM(win) as win, SUM(loss) as loss, SUM(profit) as profit')
+                ->first();
+            }
+
+            // Prepare data for the view
+            $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
+            $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
+            $twominprofit = $twominCounts->profit ?? 0; // Assuming profit is a column
+            $twominsport = $twominCounts->sport_name ?? ''; // Assuming sport_name is a column
+            $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
 
 // Retrieve the data
 $fourcore = DB::table('alltimes')

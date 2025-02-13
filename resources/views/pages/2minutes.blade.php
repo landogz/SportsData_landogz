@@ -149,6 +149,10 @@
           <div class="row mb-4">
             <div class="d-flex flex-wrap">
               <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="sport" value="all" id="all">
+                <label class="form-check-label" for="all">OVERALL</label>
+            </div>
+              <div class="form-check form-check-inline">
                   <input class="form-check-input" type="radio" name="sport" value="NBA" id="nba">
                   <label class="form-check-label" for="nba">NBA</label>
               </div>
@@ -291,10 +295,17 @@
               success: function(response) {
                   if (response.status == 200 && response.sport) {
                       // Deselect all radio buttons first
+                      if( response.sport !== 0)
+                      {
+                          
                       $("input[name='sport']").prop('checked', false);
 
                       // Select the radio button for the default sport
                       $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
+                      }
+                      else{
+                        $("input[name='sport'][value='all']").prop('checked', true);
+                      }
                   }
               }
           });
