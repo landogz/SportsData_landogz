@@ -829,12 +829,13 @@
 							</div>
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
-									<option value="2mins" {{ $twominsport == '2mins' ? 'selected' : '' }}>2 Mins Report</option>
+									<option value="2mins" {{ $twominsport == '2mins' ? 'selected' : '' }}>2 Minutes Overall</option>
 									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
 									<option value="NBA" {{ $twominsport == 'NBA' ? 'selected' : '' }}>NBA</option>
 									<option value="MLB" {{ $twominsport == 'MLB' ? 'selected' : '' }}>MLB</option>
 									<option value="NCAAF" {{ $twominsport == 'NCAAF' ? 'selected' : '' }}>NCAAF</option>
 									<option value="NCAAB" {{ $twominsport == 'NCAAB' ? 'selected' : '' }}>NCAAB</option>
+									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
 							
@@ -1034,12 +1035,13 @@
 							</div>
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
-									<option value="2mins" {{ $twominsport == '2mins' ? 'selected' : '' }}>2 Mins Report</option>
+									<option value="2mins" {{ $twominsport == '2mins' ? 'selected' : '' }}>2 Mins Overall</option>
 									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
 									<option value="NBA" {{ $twominsport == 'NBA' ? 'selected' : '' }}>NBA</option>
 									<option value="MLB" {{ $twominsport == 'MLB' ? 'selected' : '' }}>MLB</option>
 									<option value="NCAAF" {{ $twominsport == 'NCAAF' ? 'selected' : '' }}>NCAAF</option>
 									<option value="NCAAB" {{ $twominsport == 'NCAAB' ? 'selected' : '' }}>NCAAB</option>
+									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
 						</div>
@@ -1402,7 +1404,12 @@ document.getElementById('signInBtn').addEventListener('click', function (event) 
 
 function handleSelection_sport(select) {
     const selectedSport = select.value;
-    $.ajax({
+	if(selectedSport == 'alltime')
+{
+	window.location.href = '/alltime'; 
+}
+else{
+	$.ajax({
         url: '{{ route("get_sport_data") }}', // Define your route in web.php
         method: 'GET',
         data: { sport: selectedSport },
@@ -1427,6 +1434,8 @@ function handleSelection_sport(select) {
             console.log('Error: An error occurred while fetching data.');
         }
     });
+}
+   
 }
 
 
