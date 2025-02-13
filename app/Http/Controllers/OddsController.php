@@ -145,15 +145,25 @@ class OddsController extends Controller
                 if(count(json_decode($odd->period_summary)) > 0):
                     // Final Score
                     if((int)$odd->score_period_id == 0 && $odd->score_period == 'FINAL'):
-                        if($odd->game > 0)
+                        if($odd->game > 0 && $odd->side =='AWAY')
                         {
                             $atsaway = 0;
                             $atshome = $odd->game;
                         }
-                        else if($odd->game < 0)
+                        else if($odd->game < 0 && $odd->side =='AWAY' )
                         {
                             $atsaway = $odd->game;
                             $atshome = 0;
+                        }
+                        else if($odd->game > 0 && $odd->side =='HOME' )
+                        {
+                            $atshome = $odd->game;
+                            $atsaway = 0;
+                        }
+                        else if($odd->game < 0 && $odd->side =='HOME' )
+                        {
+                            $atshome = 0;
+                            $atsaway = $odd->game;
                         }
                         else{
                             $atsaway = 0;
@@ -426,7 +436,7 @@ class OddsController extends Controller
                                 $diff_score = ($home_score - $away_score);
                             endif;
 
-                            if($odd->side == $greater_score2 || $greater_score2 == 'DRAW'):
+                            if($odd->side == $greater_score2 || ($greater_score2 == 'DRAW'&&$odd->side == 'AWAY')):
                            
                                 if($odd->side == $greater_score2)
                                 {
