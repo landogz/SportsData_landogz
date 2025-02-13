@@ -595,13 +595,14 @@ public function get_sport_data(Request $request)
 
 
 public function get_default_sport() {
+
     $defaultSport = alltime::where('default', 1)
     ->where('category', '2minutes')  // Add the category filter
     ->first(); // Get the first sport with default = 1 and category = 2minutes
 
     return response()->json([
         'status' => 200,
-        'sport' => $defaultSport ? $defaultSport->sport_name : 0
+        'sport' => $defaultSport ? $defaultSport->sport_name : "all"
     ]);
 }
 

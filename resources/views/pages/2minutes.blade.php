@@ -294,18 +294,18 @@
               dataType: 'json',
               success: function(response) {
                   if (response.status == 200 && response.sport) {
+                    
+                    $("input[name='sport']").prop('checked', false);
                       // Deselect all radio buttons first
-                      if( response.sport !== 0)
-                      {
-                          
-                      $("input[name='sport']").prop('checked', false);
+                      console.log("Sport received:", response.sport); // Debugging
 
-                      // Select the radio button for the default sport
-                      $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
-                      }
-                      else{
-                        $("input[name='sport'][value='all']").prop('checked', true);
-                      }
+                    if (response.sport && response.sport !== "all") {
+                        $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
+                    } else {
+                        console.log("Setting 'all' as checked"); // Debugging
+                        $("input[name='sport'][value='all']").prop("checked", true).trigger("change");
+                    }
+
                   }
               }
           });
