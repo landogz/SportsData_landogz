@@ -601,7 +601,7 @@ public function get_default_sport() {
 
     return response()->json([
         'status' => 200,
-        'sport' => $defaultSport ? $defaultSport->sport_name : null
+        'sport' => $defaultSport ? $defaultSport->sport_name : 0
     ]);
 }
 
@@ -622,11 +622,17 @@ public function store_defaultminutes(Request $request) {
     alltime::where('category', '2minutes')  // Add the category filter
         ->update(['default' => null]);
 
+            if($request->sport == 'all'){
+                
+            }
+            else{
+                alltime::where('sport_name', $request->sport)
+                ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
+                ->first()
+                ->update(['default' => 1]);
+            }
 
-    alltime::where('sport_name', $request->sport)
-           ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
-           ->first()
-           ->update(['default' => 1]);
+    
 
     return response()->json([
         'status' => 200,
