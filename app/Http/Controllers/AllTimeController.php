@@ -563,33 +563,81 @@ public function get_sport_data(Request $request)
 
             // Format the last added date for response (m/d)
     $formattedRecordDate_per = Carbon::parse($lastAddedDate)->format('m/d');
+
+    return response()->json([
+        'status' => 200,
+        'data' => [
+            'win' => $data->win,
+            'loss' => $data->loss,
+            'profit' => $data->profit,
+            'date' => $formattedRecordDate_per, // Use the formatted date here
+        ]
+    ]);
+
+
     }
     else{
     // Fetch the data from the alltime table where default = 1
-    $data = alltime::where('sport_name', $sport)
-    ->orderBy('id', 'desc')
-    ->first(); // Assuming there's only one default sport
+    // $data = alltime::where('sport_name', $sport)
+    // ->orderBy('id', 'desc')
+    // ->first(); // Assuming there's only one default sport
 
         
-    $recordDate_per = Carbon::parse($data->date);
-    $formattedRecordDate_per = $recordDate_per->format('m/d');
+    // $recordDate_per = Carbon::parse($data->date);
+    // $formattedRecordDate_per = $recordDate_per->format('m/d');
+
+    $dataCount = alltime::where('sport_name', $sport)->count();
+
+        if ($dataCount > 0) {
+            $data = alltime::where('sport_name', $sport)
+                ->orderBy('id', 'desc')
+                ->first(); // Get the latest record
+
+            $recordDate_per = Carbon::parse($data->date);
+            $formattedRecordDate_per = $recordDate_per->format('m/d');
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'win' => $data->win,
+                    'loss' => $data->loss,
+                    'profit' => $data->profit,
+                    'date' => $formattedRecordDate_per, // Use the formatted date here
+                ]
+            ]);
+
+
+        } else {
+            $data = null;
+            $formattedRecordDate_per = null; // No records, so set date to null
+
+            return response()->json([
+                'status' => 200,
+                'data' => [
+                    'win' => 0,
+                    'loss' => 0,
+                    'profit' => 0,
+                    'date' => '', // Use the formatted date here
+                ]
+            ]);
+        }
 
     }
 
-    if ($data) {
+    // if ($data) {
 
-        return response()->json([
-            'status' => 200,
-            'data' => [
-                'win' => $data->win,
-                'loss' => $data->loss,
-                'profit' => $data->profit,
-                'date' => $formattedRecordDate_per, // Use the formatted date here
-            ]
-        ]);
-    } else {
-        return response()->json(['status' => 400, 'message' => 'No data found']);
-    }
+    //     return response()->json([
+    //         'status' => 200,
+    //         'data' => [
+    //             'win' => $data->win,
+    //             'loss' => $data->loss,
+    //             'profit' => $data->profit,
+    //             'date' => $formattedRecordDate_per, // Use the formatted date here
+    //         ]
+    //     ]);
+    // } else {
+    //     return response()->json(['status' => 400, 'message' => 'No data found']);
+    // }
 }
 
 
