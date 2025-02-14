@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/animate.min.css">
 
 <div id="winloss" style="margin-top:50px;">
-	<div class="row justify-content-center">
+	<div class="row justify-content-center" id="marquee">
 				<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
 						<div class="container" style="background-color: white;">
@@ -630,7 +630,7 @@
 
 	   
 	<div id="winloss" style="margin-top:50px;">
-		<div class="row justify-content-center">
+		<div class="row justify-content-center" id="winners">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
 							<div class="container" style="background-color: white;">
@@ -750,7 +750,7 @@
 	<!-- bettor ranking end -->
 
 	<div id="winloss" style="margin-top:50px;">
-		<div class="row justify-content-center">
+		<div class="row justify-content-center" id="results">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
 							<div class="container" style="background-color: white;">
