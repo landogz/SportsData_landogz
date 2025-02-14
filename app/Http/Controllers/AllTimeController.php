@@ -576,6 +576,83 @@ public function get_sport_data(Request $request)
 
 
     }
+    else if($sport == '4core' || $sport == 'NFL' || $sport == 'CFB'){
+       
+$fourcore = collect(); // Initialize as an empty collection
+
+        // Initialize variables to hold aggregated data
+        $fourcorewinCount = 0;
+        $fourcorelossCount = 0;
+        $fourcoreprofit = 0;
+        $fourcorerecordDate = 'Week 00'; // Default value
+
+        if($sport == '4core'){
+
+            // Retrieve the data
+            $fourcore = DB::table('alltimes')
+            ->whereIn('sport', ['4core CFB', '4core NFL'])
+            ->where('category', '4core')
+            ->orderBy('id', 'desc')
+            ->limit(2)
+            ->get();
+
+                
+        foreach ($fourcore as $record) {
+            // Sum up wins, losses, and profit
+            $fourcorewinCount += $record->win ?? 0;
+            $fourcorelossCount += $record->loss ?? 0;
+            $fourcoreprofit += $record->profit ?? 0;
+
+            $fourcorerecordDate = isset($record->date_week) 
+            ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
+            : 'Week 00';
+        }
+        
+        if ($fourcoreprofit > 0) {
+            $fourcoreprofit = '+' . $fourcoreprofit;
+        }
+
+
+        }
+        else{
+            $fourcore = DB::table('alltimes')
+            ->where('sport',  "4core {$sport}")
+            ->orderBy('id', 'desc')
+            ->limit(1)
+            ->first();
+
+                
+            // Sum up wins, losses, and profit
+            $fourcorewinCount += $fourcore->win ?? 0;
+            $fourcorelossCount += $fourcore->loss ?? 0;
+            $fourcoreprofit += $fourcore->profit ?? 0;
+
+            $fourcorerecordDate = isset($fourcore->date_week) 
+            ? 'Week ' . Carbon::parse($fourcore->date_week)->isoWeek 
+            : 'Week 00';
+        
+        
+        if ($fourcoreprofit > 0) {
+            $fourcoreprofit = '+' . $fourcoreprofit;
+        }
+
+        }
+
+   
+
+return response()->json([
+   'status' => 200,
+   'data' => [
+       'win' => $fourcorewinCount,
+       'loss' => $fourcorelossCount,
+       'profit' => $fourcoreprofit,
+       'date' => $fourcorerecordDate, // Use the formatted date here
+       'sport' => '4core', // Use the formatted date here
+   ]
+]);
+
+
+}
     else{
     // Fetch the data from the alltime table where default = 1
     // $data = alltime::where('sport_name', $sport)
@@ -662,7 +739,7 @@ public function get_default_sport_core() {
     
     return response()->json([
         'status' => 200,
-        'sport' => $defaultSport ? $defaultSport->sport : null
+        'sport' => $defaultSport ? $defaultSport->sport : "all"
     ]);
 }
 
@@ -694,12 +771,17 @@ public function store_defaultminutes_core(Request $request) {
     alltime::where('category', '4core')  // Add the category filter
     ->update(['default' => null]);
 
-
-    alltime::where('sport', $request->sport)
-            ->where('category', '4core')  // Add the category filter
-           ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
-           ->first()
-           ->update(['default' => 1]);
+    if($request->sport == 'all'){
+                
+    }
+    else{
+        alltime::where('sport', $request->sport)
+        ->where('category', '4core')  // Add the category filter
+       ->latest() // Or use orderBy('id', 'desc') if you want to sort by ID
+       ->first()
+       ->update(['default' => 1]);
+    }
+   
 
     return response()->json([
         'status' => 200,

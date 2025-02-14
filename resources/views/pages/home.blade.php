@@ -905,19 +905,21 @@
 					<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
 						<div class="row_score performance_height" style="height: 50px;">
 							<div class="col col-heading">
-								<h2 id="" style="text-align: center;font-weight: bold;">4 Square FB {{ $fourcorerecordDate }}</h2>
+								<h2 id="" style="text-align: center;font-weight: bold;" class="core_date">4 Square FB {{ $fourcorerecordDate }}</h2>
 							</div>
 						</div>
 						<div class="row_score performance_height" style="height: 50px;">
 							<div class="col col-heading">
-								<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
+								{{-- <h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2> --}}
 							</div>
-							{{-- <div class="select">
+							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
+									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
 									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
-									<option value="NBA" {{ $twominsport == 'NBA' ? 'selected' : '' }}>CFB</option>
+									<option value="CFB" {{ $twominsport == 'CFB' ? 'selected' : '' }}>CFB</option>
+									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
-							</div> --}}
+							</div>
 							
 						</div>
 					</div>
@@ -926,16 +928,16 @@
 							<div class="col col-heading">
 								<h1> Wins </h1>
 							</div>
-							<div class="col col-display" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
+							<div class="col col-display core_win" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
 						</div>
 						<div class="row_score" style="height: 139px;width: 30%;">
 							<div class="col col-heading">
 								<h1> Loss </h1>
 							</div>
-							<div class="col col-display" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
+							<div class="col col-display core_loss" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
 						</div>
 						<div class="row_score" style="height: 139px;width: 40%;">
-							<div class="col col-display profit_text" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
+							<div class="col col-display profit_text core_profit" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
 						</div>
 					</div>
 				</div>
@@ -1070,12 +1072,21 @@
 					<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 25px;    ">
 						<div class="row_score performance_height" style="height: 50px;">
 							<div class="col col-heading">
-								<h2 id="" style="text-align: center;font-weight: bold;">4 Square FB {{ $fourcorerecordDate }}</h2>
+								<h2 id="" style="text-align: center;font-weight: bold;" class="core_date_mobile">4 Square FB {{ $fourcorerecordDate }}</h2>
 							</div>
 						</div>
 						<div class="row_score performance_height" style="height: 50px;">
 							<div class="col col-heading">
-								<h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
+								{{-- <h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2> --}}
+							</div>
+							
+							<div class="select">
+								<select name="format" id="format" onchange="handleSelection_sport(this)">
+									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
+									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
+									<option value="CFB" {{ $twominsport == 'CFB' ? 'selected' : '' }}>CFB</option>
+									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
+								</select>
 							</div>
 						</div>
 					</div>
@@ -1084,16 +1095,16 @@
 							<div class="col col-heading">
 								<h1> Wins </h1>
 							</div>
-							<div class="col col-display" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
+							<div class="col col-display core_win_mobile" id="scoreHome_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
 						</div>
 						<div class="row_score" style="height: 139px;width: 30%;">
 							<div class="col col-heading">
 								<h1> Loss </h1>
 							</div>
-							<div class="col col-display" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
+							<div class="col col-display core_loss_mobile" id="scoreGuest_x" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
 						</div>
 						<div class="row_score" style="height: 139px;width: 40%;">
-							<div class="col col-display profit_text" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
+							<div class="col col-display profit_text core_profit_mobile" id="scoreGuest_x" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
 						</div>
 					</div>
 				</div>
@@ -1415,6 +1426,20 @@ else{
         data: { sport: selectedSport },
         success: function(response) {
             if (response.status == 200) {
+				console.log(response.data.sport);
+				if(response.data.sport == '4core')
+			{
+                $('.core_win').text(response.data.win);
+                $('.core_loss').text(response.data.loss);
+                $('.core_profit').html("Y'Day Profit<br>" + response.data.profit);
+                $('.core_date').html("4 Square FB " + response.data.date);
+
+                $('.core_win_mobile').text(response.data.win);
+                $('.core_loss_mobile').text(response.data.loss);
+                $('.core_profit_mobile').html("Y'Day Profit<br>" + response.data.profit);
+                $('.core_date_mobile').html("4 Square FB " + response.data.date);
+			}
+			else{
                 // Assuming response contains the necessary data
                 $('.minutes_win').text(response.data.win);
                 $('.minutes_loss').text(response.data.loss);
@@ -1425,7 +1450,7 @@ else{
                 $('.minutes_loss_mobile').text(response.data.loss);
                 $('.minutes_profit_mobile').html("Y'Day Profit<br>" + response.data.profit);
                 $('.minutes_date_mobile').html("2 Mins Reports " + response.data.date);
-                console.log(response);  // Log the response to the console
+			}
             } else {
                 console.log('Error: Could not fetch data for the selected sport.');
             }
