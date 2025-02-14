@@ -147,7 +147,11 @@
         <div class="modal-body p-4 bg-light">
           
           <div class="row mb-4">
-            <div class="d-flex flex-wrap">
+            <div class="d-flex flex-wrap">              
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="sport" value="all" id="all">
+                <label class="form-check-label" for="all">OVERALL</label>
+            </div>
               <div class="form-check form-check-inline">
                   <input class="form-check-input" type="radio" name="sport" value="4core NFL" id="nfl">
                   <label class="form-check-label" for="nfl">NFL</label>
@@ -275,12 +279,19 @@
               method: 'get',
               dataType: 'json',
               success: function(response) {
-                  if (response.status == 200 && response.sport) {
+                if (response.status == 200 && response.sport) {
+                    
+                    $("input[name='sport']").prop('checked', false);
                       // Deselect all radio buttons first
-                      $("input[name='sport']").prop('checked', false);
+                      console.log("Sport received:", response.sport); // Debugging
 
-                      // Select the radio button for the default sport
-                      $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
+                    if (response.sport && response.sport !== "all") {
+                        $("input[name='sport'][value='" + response.sport + "']").prop('checked', true);
+                    } else {
+                        console.log("Setting 'all' as checked"); // Debugging
+                        $("input[name='sport'][value='all']").prop("checked", true).trigger("change");
+                    }
+
                   }
               }
           });
