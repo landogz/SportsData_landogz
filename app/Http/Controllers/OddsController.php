@@ -152,18 +152,18 @@ class OddsController extends Controller
                         }
                         else if($odd->game < 0 && $odd->side =='AWAY' )
                         {
-                            $atsaway = $odd->game;
+                            $atsaway =abs($odd->game);
                             $atshome = 0;
                         }
                         else if($odd->game > 0 && $odd->side =='HOME' )
                         {
-                            $atshome = $odd->game;
-                            $atsaway = 0;
+                            $atsaway = $odd->game;
+                            $atshome = 0;
                         }
                         else if($odd->game < 0 && $odd->side =='HOME' )
                         {
-                            $atshome = 0;
-                            $atsaway = $odd->game;
+                            $atshome =  abs($odd->game);
+                            $atsaway = 0;
                         }
                         else{
                             $atsaway = 0;
