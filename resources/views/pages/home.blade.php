@@ -28,6 +28,49 @@
             font-size: 1.5rem;
             line-height: 1;cursor: pointer;
         }
+
+		@media (min-width: 992px) {
+						.modal-lg {
+							max-width: 950px;
+						}
+					}
+					@media (max-width: 576px) {
+						ul {
+							padding: 10px 0px !important; /* Add padding for mobile */
+							font-size: 14px; /* Increase font size for readability */
+						}
+						li {
+							width: 100% !important;
+							display: flex;
+							justify-content: space-between; /* Ensure icons stay aligned left and right */
+							align-items: center; /* Vertically center the content */
+							padding: 10px 0 !important;
+						}
+						.modal-body h3 {
+							font-size: 18px; /* Adjust font size for mobile */
+						}
+						.modal-header h2 {
+							font-size: 20px !important;
+						}
+						/* Optionally, you can adjust the icons' sizes for mobile if needed */
+						li span {
+							font-size: 18px !important; /* Increase icon size on mobile */
+						}
+						strong {
+							font-size: 13px !important; /* Increase text size for better readability */
+						}
+					}
+
+					@media (min-width: 576px) {
+						ul {
+							padding: 10px 10px;
+							font-size: 12px; /* Keep small text for larger screens */
+						}
+						li {
+							width: 100%;
+						}
+					}
+
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -38,7 +81,7 @@
 <div id="winloss" style="margin-top:50px;">
 	<div class="row justify-content-center" id="marquee">
 				<div class="container" style="padding-left: 0px;    padding-right: 0px;">
-					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
+					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;    padding-bottom: 10px;">
 						<div class="container" style="background-color: white;">
 							<div class="row" style="align-items: center;justify-content: center;">
 								<div class="col-md-5">
@@ -58,6 +101,15 @@
 										<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
 											MARQUEE
 										</h2>
+									</div>
+								</div>
+							</div>
+					</div>
+					<div class="container" style="">
+							<div class="row" style="align-items: center;justify-content: center;">
+								<div class="col-md-12">
+									<div>
+										<h5 id="magic_modal" style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;cursor: pointer;">Magic Marquee Metrics</h5>
 									</div>
 								</div>
 							</div>
@@ -1270,6 +1322,88 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="MARQUEE_modal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
+    <div class="modal-dialog  modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border: 3px solid #FF4500;">
+            <!-- Close Button (Top Right) -->
+            <button type="button" class="modal-close-btn" id="btnMARQUEE_modal">&times;</button>
+            <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
+						<div class="row justify-content-center" id="marquee" style="    width: 100% !important;">
+							<div class="container" style="padding-left: 0px;    padding-right: 0px;">
+								<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; padding: 20px 50px;    padding-bottom: 10px; ">
+									<div class="container" style="background-color: white;">
+										<div class="row" style="align-items: center;justify-content: center;">
+											<div class="col-md-4">
+												<div>
+													<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;font-size:30px;">
+														SDXPERTS
+													</h2>
+												</div>
+											</div>
+											<div class="col-md-4">
+												<div>
+													<img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+												</div>
+											</div>
+											<div class="col-md-4">
+												<div style="">
+													<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;font-size:30px;">
+														MARQUEE
+													</h2>
+												</div>
+											</div>
+										</div>
+								</div>
+								<div class="container" style="">
+									<div class="row" style="align-items: center;justify-content: center;">
+										<div class="col-md-12">
+											<div>
+												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;">Magic Marquee Metrics</h5>
+											</div>
+										</div>
+									</div>
+							</div>
+							</div>
+				</div>
+			</div>
+            </div>
+			<div class="modal-body">
+				
+                <h3 class="ms-3" style="text-align: center;t"><u>SDXperts Marquee Qualifications</u></h3><br><br>
+				<ul style="list-style: none; padding: 0; text-align: center; padding: 10px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;font-size:20px;">
+					
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<span style="zoom: 130%;padding-left: 4px;">✅</span> <strong style="text-align: center;">Selections Unopposed • Conflict Free</strong> <span style="zoom: 130%;">✅</span>
+					</li><br>
+					<li style="width: 80%; display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<strong style="text-align: center;">Spotlight Feature Not Off Losing Day</strong> 
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;">
+					</li><br>
+					
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<span style="zoom: 130%;padding-left: 4px;">🚫</span> <strong style="text-align: center;">No Queer Plays • No Bigly ML Favs</strong> <span style="zoom: 130%;">🚫</span>
+					</li><br>
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<span style="zoom: 130%;padding-left: 4px;">🧐</span> <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong> <span style="zoom: 130%;">🧐</span>
+					</li><br>
+				</ul>
+				<div style="text-align:center;    margin-bottom: 20px;">
+					<a href="https://sportsdata.com/alltime" target="_blank" style="text-decoration: none; color: #007bff;text-align:center;">https://sportsdata.com/alltime</a>
+				</div>
+			</div>
+			<!-- Modal Footer with Centered Content -->
+			<div class="modal-footer" style="text-align: center; padding: 10px; justify-content: center; display: flex; flex-direction: column;">
+				<h5 style="margin: 0;font-weight:bold;">May The Ball Bounce Our Way</h5>
+			</div>
+
+
+
+        </div>
+    </div>
+</div>
+
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"> -->
 		   <!-- jQuery js -->
 		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
@@ -1316,7 +1450,9 @@
             if (backdrop) backdrop.remove();
         }
     });
+	
 
+	
     // Custom JavaScript to prevent closing the modal when clicking outside
     document.querySelector('.modal').addEventListener('click', function(event) {
         // Prevent the modal from closing when clicking the backdrop
@@ -1343,6 +1479,27 @@
             document.removeEventListener('scroll', arguments.callee);
         }
     });
+
+
+	document.getElementById('magic_modal').addEventListener('click', function () {
+        var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
+        modal.show();
+    });
+
+	document.getElementById('btnMARQUEE_modal').addEventListener('click', function () {
+        const modals = document.getElementById('MARQUEE_modal');
+        if (modals.classList.contains('show')) {
+            modals.classList.remove('show'); // Remove the "show" class
+            modals.style.display = 'none'; // Hide the modal
+            document.body.classList.remove('modal-open'); // Remove modal-open class from body
+            document.body.style.paddingRight = ''; // Reset padding-right style
+            const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
+            if (backdrop) backdrop.remove();
+        }
+    });
+
+
+
 	});
     </script>
 <script>
