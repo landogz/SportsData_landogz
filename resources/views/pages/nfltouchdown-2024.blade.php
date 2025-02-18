@@ -19,7 +19,7 @@
     }
 
     .every-division-column-middle {
-        background-position: center;
+        background-position: center;    
     }
 
     .vr-custom-for-table {

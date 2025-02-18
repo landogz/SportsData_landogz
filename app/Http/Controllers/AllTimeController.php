@@ -578,7 +578,7 @@ public function get_sport_data(Request $request)
     }
     else if($sport == '4core' || $sport == 'NFL' || $sport == 'CFB'){
        
-$fourcore = collect(); // Initialize as an empty collection
+        $fourcore = collect(); // Initialize as an empty collection
 
         // Initialize variables to hold aggregated data
         $fourcorewinCount = 0;

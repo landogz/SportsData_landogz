@@ -34,7 +34,7 @@ class cfbtouchdownController extends Controller
 
     public function index2024(){
         $fourcore = DB::table('alltimes')
-        ->where('alltimes.sport', '4core CFB')
+        ->where('alltimes.sport', 'LYear CFB')
         ->where('alltimes.category', '4core')
          ->orderBy('id', 'desc')
         ->limit(1)
