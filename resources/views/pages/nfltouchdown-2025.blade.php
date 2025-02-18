@@ -339,7 +339,8 @@
                             <a href="{{url('home')}}">Home</a>
                         </li>
                         <li>
-                            NFLTouchDown &nbsp&nbsp&nbsp&nbsp&nbsp <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  • <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2024')}}">2024</a>
+                            {{-- <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  •  --}}
+                            PLAYOFFS &nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2024')}}">2024</a>
                         </li>
                     </ul>
                 </div>
