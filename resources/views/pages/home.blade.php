@@ -1391,7 +1391,7 @@
 					</li><br><br>
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
 						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
-						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Conquers </strong>
+						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Concurs </strong>
 						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
 					</li><br><br>
 				</ul>
