@@ -1374,20 +1374,26 @@
 				<ul style="list-style: none; padding: 0; text-align: center; padding: 10px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;font-size:20px;">
 					
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<span style="zoom: 130%;padding-left: 4px;">🧐</span> <strong style="text-align: center;">Selections Unopposed • Conflict Free</strong> <span style="zoom: 130%;">🧐</span>
-					</li><br>
+						<img src="{{ asset('img/adds/magnifier.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<strong style="text-align: center;">Selections Unopposed • Conflict Free</strong>					
+						<img src="{{ asset('img/adds/magnifier.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
 					<li style="width: 80%; display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
 						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;"> 
 						<strong style="text-align: center;">Spotlight Feature Not Off Losing Day</strong> 
 						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;">
-					</li><br>
+					</li><br><br>
 					
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<span style="zoom: 130%;padding-left: 4px;">🚫</span> <strong style="text-align: center;">No Queer Plays • No Bigly ML Favs</strong> <span style="zoom: 130%;">🚫</span>
-					</li><br>
+						<img src="{{ asset('img/adds/noentry.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						 <strong style="text-align: center;">No Queer Plays • No Bigly ML Favs</strong>
+						<img src="{{ asset('img/adds/noentry.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<span style="zoom: 130%;padding-left: 4px;">✅</span> <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong> <span style="zoom: 130%;">✅</span>
-					</li><br>
+						<img src="{{ asset('img/adds/check.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong>
+						<img src="{{ asset('img/adds/check.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
 				</ul>
 				<div style="text-align:center;    margin-bottom: 20px;">
 					<a href="https://sportsdata.com/alltime" target="_blank" style="text-decoration: none; color: #007bff;text-align:center;">https://sportsdata.com/alltime</a>
