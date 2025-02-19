@@ -35,11 +35,11 @@
 						}
 					}
 					@media (max-width: 576px) {
-						ul {
+						.marquee ul {
 							padding: 10px 0px !important; /* Add padding for mobile */
 							font-size: 14px; /* Increase font size for readability */
 						}
-						li {
+						.marquee  li {
 							width: 100% !important;
 							display: flex;
 							justify-content: space-between; /* Ensure icons stay aligned left and right */
@@ -53,20 +53,20 @@
 							font-size: 20px !important;
 						}
 						/* Optionally, you can adjust the icons' sizes for mobile if needed */
-						li span {
+						.marquee  li span {
 							font-size: 18px !important; /* Increase icon size on mobile */
 						}
-						strong {
+						.marquee  strong {
 							font-size: 13px !important; /* Increase text size for better readability */
 						}
 					}
 
 					@media (min-width: 576px) {
-						ul {
+						.marquee  ul {
 							padding: 10px 10px;
 							font-size: 12px; /* Keep small text for larger screens */
 						}
-						li {
+						.marquee  li {
 							width: 100%;
 						}
 					}
@@ -1323,7 +1323,7 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="MARQUEE_modal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
+<div class="modal fade marquee" id="MARQUEE_modal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
     <div class="modal-dialog  modal-lg modal-dialog-centered">
         <div class="modal-content" style="border: 3px solid #FF4500;">
             <!-- Close Button (Top Right) -->
@@ -1359,7 +1359,7 @@
 									<div class="row" style="align-items: center;justify-content: center;">
 										<div class="col-md-12">
 											<div>
-												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;">Magic Marquee Metrics</h5>
+												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee Metrics</h5>
 											</div>
 										</div>
 									</div>
@@ -1370,11 +1370,11 @@
             </div>
 			<div class="modal-body">
 				
-                <h3 class="ms-3" style="text-align: center;t"><u>SDXperts Marquee Qualifications</u></h3><br><br>
+                <h3 class="ms-3" style="text-align: center;t"><u>Marquee Qualifications</u></h3><br><br>
 				<ul style="list-style: none; padding: 0; text-align: center; padding: 10px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;font-size:20px;">
 					
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<span style="zoom: 130%;padding-left: 4px;">✅</span> <strong style="text-align: center;">Selections Unopposed • Conflict Free</strong> <span style="zoom: 130%;">✅</span>
+						<span style="zoom: 130%;padding-left: 4px;">🧐</span> <strong style="text-align: center;">Selections Unopposed • Conflict Free</strong> <span style="zoom: 130%;">🧐</span>
 					</li><br>
 					<li style="width: 80%; display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
 						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;"> 
@@ -1386,7 +1386,7 @@
 						<span style="zoom: 130%;padding-left: 4px;">🚫</span> <strong style="text-align: center;">No Queer Plays • No Bigly ML Favs</strong> <span style="zoom: 130%;">🚫</span>
 					</li><br>
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<span style="zoom: 130%;padding-left: 4px;">🧐</span> <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong> <span style="zoom: 130%;">🧐</span>
+						<span style="zoom: 130%;padding-left: 4px;">✅</span> <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong> <span style="zoom: 130%;">✅</span>
 					</li><br>
 				</ul>
 				<div style="text-align:center;    margin-bottom: 20px;">
