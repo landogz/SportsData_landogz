@@ -1331,7 +1331,7 @@
             <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
 						<div class="row justify-content-center" id="marquee" style="    width: 100% !important;">
 							<div class="container" style="padding-left: 0px;    padding-right: 0px;">
-								<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; padding: 20px 50px;    padding-bottom: 10px; ">
+								<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; padding: 50px 50px;    padding-bottom: 10px; ">
 									<div class="container" style="background-color: white;">
 										<div class="row" style="align-items: center;justify-content: center;">
 											<div class="col-md-4">
