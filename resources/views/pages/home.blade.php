@@ -1390,9 +1390,9 @@
 						<img src="{{ asset('img/adds/noentry.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
 					</li><br><br>
 					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
-						<img src="{{ asset('img/adds/check.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
-						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Approved</strong>
-						<img src="{{ asset('img/adds/check.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Conquers </strong>
+						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
 					</li><br><br>
 				</ul>
 				<div style="text-align:center;    margin-bottom: 20px;">
