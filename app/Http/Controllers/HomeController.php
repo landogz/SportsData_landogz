@@ -155,7 +155,7 @@ class HomeController extends Controller
 
    
 $fourcore = collect(); // Initialize as an empty collection
-
+$fourcoreall  = 0;
     $defaultSport_core = DB::table('alltimes')
     ->where('category', '4core')
     ->where('default', 1)
@@ -167,6 +167,7 @@ $fourcore = collect(); // Initialize as an empty collection
     // If default = 1 exists, use this data
     $fourcore = collect([$defaultSport_core]);
     
+    $fourcoreall = 0;
     } else {
 
     // Retrieve the data
@@ -176,6 +177,8 @@ $fourcore = collect(); // Initialize as an empty collection
         ->orderBy('id', 'desc')
         ->limit(2)
         ->get();
+
+        $fourcoreall = 1;
     }
 
 
@@ -192,9 +195,15 @@ foreach ($fourcore as $record) {
     $fourcorelossCount += $record->loss ?? 0;
     $fourcoreprofit += $record->profit ?? 0;
 
-    $fourcorerecordDate = isset($record->date_week) 
-    ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
-    : 'Week 00';
+    if($fourcoreall =1){
+
+        $fourcorerecordDate = '2024';
+    }
+    else{
+        $fourcorerecordDate = isset($record->date_week) 
+        ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
+        : 'Week 00';
+    }
 }
 
 if ($fourcoreprofit > 0) {
