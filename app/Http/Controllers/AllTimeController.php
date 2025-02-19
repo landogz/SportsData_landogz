@@ -603,9 +603,7 @@ public function get_sport_data(Request $request)
             $fourcorelossCount += $record->loss ?? 0;
             $fourcoreprofit += $record->profit ?? 0;
 
-            $fourcorerecordDate = isset($record->date_week) 
-            ? 'Week ' . Carbon::parse($record->date_week)->isoWeek 
-            : 'Week 00';
+            $fourcorerecordDate = '2024';
         }
         
         if ($fourcoreprofit > 0) {
