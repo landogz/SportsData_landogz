@@ -115,6 +115,36 @@
 
                             <div class="card">
                               <div class="card-body">
+                                <h5 class="card-title">The TV Good</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_tvgood">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+                            
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The TV Bad</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_tvbad">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
                                 <h5 class="card-title">Misc</h5>
                                 <!-- Table with stripped rows -->
                                 <div class="card-body" id="show_all_employees_misc">
@@ -201,6 +231,36 @@
 
                             <div class="card">
                               <div class="card-body">
+                                <h5 class="card-title">The TV Good</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_tvgood_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+                            
+                            <div class="card">
+                              <div class="card-body">
+                                <h5 class="card-title">The TV Bad</h5>
+                                <!-- Table with stripped rows -->
+                                <div class="card-body" id="show_all_tvbad_yday">
+                                  <div style="text-align:center;">
+                                    <div class="spinner-grow" role="status">
+                                      <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!-- End Table with stripped rows -->
+                              </div>
+                            </div>
+
+                            <div class="card">
+                              <div class="card-body">
                               <div class="card-body d-flex justify-content-between align-items-center">
                               <h5 class="card-title">Misc</h5>
                                 <div>
@@ -272,6 +332,8 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="The TV Good">The TV Good</option>
+                    <option value="The TV Bad">The TV Bad</option>
                     <option value="Misc">Misc</option>
             </select>
             </div>
@@ -450,6 +512,8 @@
                     <option value="The Good">The Good</option>
                     <option value="The Bad">The Bad</option>
                     <option value="The Ugly">The Ugly</option>
+                    <option value="The TV Good">The TV Good</option>
+                    <option value="The TV Bad">The TV Bad</option>
                     <option value="Misc">Misc</option>
             </select>
             </div>
@@ -862,6 +926,34 @@ $(document).on('click', '.set_yesterday', function(e) {
           }
         });
 
+          //tv good
+          $.ajax({
+          url: '{{ route('fetchAll_tvgood_cfb') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_tvgood").html(response);
+            $("#list_fetchAll").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+
+        
+         //tv bad
+         $.ajax({
+          url: '{{ route('fetchAll_tvbad_cfb') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_tvbad").html(response);
+            $("#list_fetchAll").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
 
         $.ajax({
           url: '{{ route('fetchAll_misc_cfb') }}',
@@ -912,6 +1004,33 @@ $(document).on('click', '.set_yesterday', function(e) {
             });
           }
         });
+
+
+        $.ajax({
+          url: '{{ route('fetchAll_tvgood_yday_cfb') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_tvgood_yday").html(response);
+            $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+        $.ajax({
+          url: '{{ route('fetchAll_tvbad_yday_cfb') }}',
+          method: 'get',
+          success: function(response) {
+            $("#show_all_tvbad_yday").html(response);
+            $("#list_fetchAll_yday").DataTable({
+              order: [[0, 'asc']], // Order by the first column in descending order
+    pageLength: 100, // Display 100 records per page
+            });
+          }
+        });
+
+
 
         $.ajax({
           url: '{{ route('fetchAll_misc_yday_cfb') }}',
