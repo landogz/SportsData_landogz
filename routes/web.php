@@ -193,17 +193,23 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/fetchall_cfb', [AdminController::class, 'fetchAll_cfb'])->name('fetchAll_cfb');
 	Route::get('/fetchAll_bad_cfb', [AdminController::class, 'fetchAll_bad_cfb'])->name('fetchAll_bad_cfb');
 	Route::get('/fetchAll_ugly_cfb', [AdminController::class, 'fetchAll_ugly_cfb'])->name('fetchAll_ugly_cfb');
+	Route::get('/fetchAll_tvgood_cfb', [AdminController::class, 'fetchAll_tvgood_cfb'])->name('fetchAll_tvgood_cfb');
+	Route::get('/fetchAll_tvbad_cfb', [AdminController::class, 'fetchAll_tvbad_cfb'])->name('fetchAll_tvbad_cfb');
 	Route::get('/fetchAll_misc_cfb', [AdminController::class, 'fetchAll_misc_cfb'])->name('fetchAll_misc_cfb');
 
 	
 	Route::get('/fetchAll_cbb', [AdminController::class, 'fetchAll_cbb'])->name('fetchAll_cbb');
 	Route::get('/fetchAll_bad_cbb', [AdminController::class, 'fetchAll_bad_cbb'])->name('fetchAll_bad_cbb');
 	Route::get('/fetchAll_ugly_cbb', [AdminController::class, 'fetchAll_ugly_cbb'])->name('fetchAll_ugly_cbb');
+	Route::get('/fetchAll_tvgood_cbb', [AdminController::class, 'fetchAll_tvgood_cbb'])->name('fetchAll_tvgood_cbb');
+	Route::get('/fetchAll_tvbad_cbb', [AdminController::class, 'fetchAll_tvbad_cbb'])->name('fetchAll_tvbad_cbb');
 	Route::get('/fetchAll_misc_cbb', [AdminController::class, 'fetchAll_misc_cbb'])->name('fetchAll_misc_cbb');
 
 	Route::get('/fetchAll_yday_cfb', [AdminController::class, 'fetchAll_yday_cfb'])->name('fetchAll_yday_cfb');
 	Route::get('/fetchAll_bad_yday_cfb', [AdminController::class, 'fetchAll_bad_yday_cfb'])->name('fetchAll_bad_yday_cfb');
 	Route::get('/fetchAll_ugly_yday_cfb', [AdminController::class, 'fetchAll_ugly_yday_cfb'])->name('fetchAll_ugly_yday_cfb');
+	Route::get('/fetchAll_tvgood_yday_cfb', [AdminController::class, 'fetchAll_tvgood_yday_cfb'])->name('fetchAll_tvgood_yday_cfb');
+	Route::get('/fetchAll_tvbad_yday_cfb', [AdminController::class, 'fetchAll_tvbad_yday_cfb'])->name('fetchAll_tvbad_yday_cfb');
 	Route::get('/fetchAll_misc_yday_cfb', [AdminController::class, 'fetchAll_misc_yday_cfb'])->name('fetchAll_misc_yday_cfb');
 	Route::get('/fetchAll_misc_cfb_ou', [AdminController::class, 'fetchAll_misc_cfb_ou'])->name('fetchAll_misc_cfb_ou');
 	Route::get('/fetchAll_misc_cfb_ou_yday', [AdminController::class, 'fetchAll_misc_cfb_ou_yday'])->name('fetchAll_misc_cfb_ou_yday');
@@ -211,7 +217,9 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	
 	Route::get('/fetchAll_yday_cbb', [AdminController::class, 'fetchAll_yday_cbb'])->name('fetchAll_yday_cbb');
 	Route::get('/fetchAll_bad_yday_cbb', [AdminController::class, 'fetchAll_bad_yday_cbb'])->name('fetchAll_bad_yday_cbb');
-	Route::get('/fetchAll_ugly_yday_cbb', [AdminController::class, 'fetchAll_ugly_yday_cbb'])->name('fetchAll_ugly_yday_cbb');
+	Route::get('/fetchAll_ugly_yday_cbb', [AdminController::class, 'fetchAll_ugly_yday_cbb'])->name('fetchAll_ugly_yday_cbb');	
+	Route::get('/fetchAll_tvgood_yday_cbb', [AdminController::class, 'fetchAll_tvgood_yday_cbb'])->name('fetchAll_tvgood_yday_cbb');
+	Route::get('/fetchAll_tvbad_yday_cbb', [AdminController::class, 'fetchAll_tvbad_yday_cbb'])->name('fetchAll_tvbad_yday_cbb');
 	Route::get('/fetchAll_misc_yday_cbb', [AdminController::class, 'fetchAll_misc_yday_cbb'])->name('fetchAll_misc_yday_cbb');
 	Route::get('/fetchAll_misc_cbb_ou', [AdminController::class, 'fetchAll_misc_cbb_ou'])->name('fetchAll_misc_cbb_ou');
 	Route::get('/fetchAll_misc_cbb_ou_yday', [AdminController::class, 'fetchAll_misc_cbb_ou_yday'])->name('fetchAll_misc_cbb_ou_yday');
