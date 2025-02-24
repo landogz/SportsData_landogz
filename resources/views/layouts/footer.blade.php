@@ -126,6 +126,12 @@
                                     <a href="{{url('nfltouchdown')}}">NFL TOUCHDOWN</a>
                                 </li>
                                 <li>
+                                    <a id="magic_modal_1" href="javascript:void();">MAGIC MARQUEE</a>
+                                </li>
+                                <li>
+                                    <a href="{{url('alltime')}}" >ALL TIME</a>
+                                </li>
+                                <li>
                                     <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
                                 </li>
                     </ul>
