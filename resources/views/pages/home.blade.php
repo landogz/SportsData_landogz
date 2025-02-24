@@ -81,7 +81,7 @@
 <div id="winloss" style="margin-top:50px;">
 	<div class="row justify-content-center" id="marquee">
 				<div class="container" style="padding-left: 0px;    padding-right: 0px;">
-					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;    padding-bottom: 10px;">
+					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; ">
 						<div class="container" style="background-color: white;">
 							<div class="row" style="align-items: center;justify-content: center;">
 								<div class="col-md-5">
@@ -105,11 +105,11 @@
 								</div>
 							</div>
 					</div>
-					<div class="container" style="">
+					<div class="container" style="    display: none;">
 							<div class="row" style="align-items: center;justify-content: center;">
 								<div class="col-md-12">
 									<div>
-										<h5 id="magic_modal" style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;cursor: pointer;">Magic Marquee</h5>
+										<h5 id="magic_modal" style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;cursor: pointer;">Magic Marquee Metrics</h5>
 									</div>
 								</div>
 							</div>
@@ -1359,7 +1359,7 @@
 									<div class="row" style="align-items: center;justify-content: center;">
 										<div class="col-md-12">
 											<div>
-												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee</h5>
+												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee Metrics</h5>
 											</div>
 										</div>
 									</div>
