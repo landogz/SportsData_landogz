@@ -109,7 +109,7 @@
 							<div class="row" style="align-items: center;justify-content: center;">
 								<div class="col-md-12">
 									<div>
-										<h5 id="magic_modal" style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;cursor: pointer;">Magic Marquee Metrics</h5>
+										<h5 id="magic_modal" style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;cursor: pointer;">Magic Marquee</h5>
 									</div>
 								</div>
 							</div>
@@ -1359,7 +1359,7 @@
 									<div class="row" style="align-items: center;justify-content: center;">
 										<div class="col-md-12">
 											<div>
-												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee Metrics</h5>
+												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee</h5>
 											</div>
 										</div>
 									</div>
@@ -1488,6 +1488,10 @@
 
 
 	document.getElementById('magic_modal').addEventListener('click', function () {
+        var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
+        modal.show();
+    });
+	document.getElementById('magic_modal_1').addEventListener('click', function () {
         var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
         modal.show();
     });
