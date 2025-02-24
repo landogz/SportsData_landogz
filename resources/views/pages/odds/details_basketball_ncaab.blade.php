@@ -227,9 +227,9 @@ $today = \Carbon\Carbon::now();
                     <div class="desktop-container32">
                         <div class="desktop-container33">
                         @php
-    // desktop-text31 logic
+    // desktop-text31 logics
     if ($odd_team_data->game > 0 ) {
-        $desktop_text31 = $odd_team_data->open_ov_un;
+        $desktop_text31 = $odd_team_data->open_ov_un; 
     } 
   
      else if ($odd_team_data->game === '+0' || $odd_team_data->game === '-0') {
