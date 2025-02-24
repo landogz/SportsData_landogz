@@ -226,10 +226,61 @@ $today = \Carbon\Carbon::now();
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container32">
                         <div class="desktop-container33">
-                            <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
-                            <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
-                            <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
-                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
+                        @php
+    // desktop-text31 logics
+    if ($odd_team_data->game > 0 ) {
+        $desktop_text31 = $odd_team_data->open_ov_un; 
+    } 
+  
+     else if ($odd_team_data->game === '+0' || $odd_team_data->game === '-0') {
+    $odd_team_data->open_ov_un;
+    }
+    else  {
+        $desktop_text31 = $odd_team_data->game;
+    }
+
+    // desktop-text32 logic
+    if ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') {
+        $desktop_text32 = $odd_team_data->ov_un;
+    } 
+    else if ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') {
+        $desktop_text32 = 'pk';
+    }
+    else {
+        $desktop_text32 = $odd_team_data->last_hour_value;
+    }
+
+    // desktop-text33 logic
+    if ($odd_team_data->game > 0  && ($odd_team_data->open_game != '+0' || $odd_team_data->open_game != '-0')) {
+        $desktop_text33 = $odd_team_data->ov_un;
+    } else if ($odd_team_data->side === 'AWAY' && ($odd_team_data->game === '+0' || $odd_team_data->game === '-0')) {
+        $desktop_text33 = $odd_team_data->ov_un;
+    }
+    else if ($odd_team_data->side === 'HOME' && ($odd_team_data->game === '+0' || $odd_team_data->game === '-0')) {
+        $desktop_text33 = 'pk';
+    } 
+    else {
+        $desktop_text33 = $odd_team_data->game;
+    }
+
+    // desktop-text34 logic
+    if ($odd_team_data->game > 0  && ($odd_team_data->open_game != '+0' || $odd_team_data->open_game != '-0')) {
+        $desktop_text34 = substr($odd_team_data->first_half_ov_un, 1);
+    } else if ($odd_team_data->side === 'AWAY' && ($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0')) {
+        $desktop_text34 = $odd_team_data->ov_un;
+    }
+    else if ($odd_team_data->side === 'HOME' && ($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0')) {
+        $desktop_text34 ='pk';
+    }
+    else {
+        $desktop_text34 = $odd_team_data->first_half_game;
+    }
+@endphp
+
+<span class="desktop-text31">{{ $desktop_text31 }}</span>
+<span class="desktop-text32">{{ $desktop_text32 }}</span>
+<span class="desktop-text33">{{ $desktop_text33 }}</span>
+<span class="desktop-text34">{{ $desktop_text34 }}</span>
                             <span class="desktop-text35">
                                 @if((int)$odd_team_data->league_id == 9)
                                 @if($odd_team_data->money_line == '+0')
