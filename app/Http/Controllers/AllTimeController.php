@@ -564,12 +564,21 @@ public function get_sport_data(Request $request)
             // Format the last added date for response (m/d)
     $formattedRecordDate_per = Carbon::parse($lastAddedDate)->format('m/d');
 
+    $minprofit = 0;
+    if ($data->profit > 0) {
+        $minprofit = '+' .$data->profit;
+    }
+    else{
+        $minprofit = $data->profit;
+    }
+
+
     return response()->json([
         'status' => 200,
         'data' => [
             'win' => $data->win,
             'loss' => $data->loss,
-            'profit' => $data->profit,
+            'profit' => $minprofit,
             'date' => $formattedRecordDate_per, // Use the formatted date here
         ]
     ]);
