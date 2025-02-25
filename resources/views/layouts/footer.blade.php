@@ -280,6 +280,9 @@
                             <a href="#">BASKETBALL</a>
                         </li>
                         <li>
+                            <a href="#">BASEBALL</a>
+                        </li>
+                        <li>
                             <a href="#">ICE HOCKEY</a>
                         </li>
                         <li>
@@ -289,7 +292,8 @@
                 </div>
             </div>
             <div class="col-xl-3 col-lg-5 col-md-12 text-center">
-                
+                <div class="useful-links">
+                <h3>PAYMENT OPTIONS</h3>
                 <a class="logo" href="https://www.micamp.com/sports">
                     <img src="{{ asset('img/micamp.png') }}" alt="">
                 </a>
@@ -321,6 +325,10 @@
                     </div>
                 </div>
 
+                <br>
+                <h3>Powered by MiCamp.com</h3>
+
+            </div>
             </div>
         </div>
         <div class="row" style="display: none;">
