@@ -967,8 +967,8 @@
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
-									<option value="NFL" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
-									<option value="CFB" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
+									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
+									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
@@ -1135,8 +1135,8 @@
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
-									<option value="NFL" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
-									<option value="CFB" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
+									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
+									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
