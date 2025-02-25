@@ -585,7 +585,7 @@ public function get_sport_data(Request $request)
 
 
     }
-    else if($sport == '4core' || $sport == 'NFL' || $sport == 'CFB'){
+    else if($sport == '4core' || $sport == 'NFL_core' || $sport == 'CFB_core'){
        
         $fourcore = collect(); // Initialize as an empty collection
 
@@ -622,6 +622,7 @@ public function get_sport_data(Request $request)
 
         }
         else{
+            $sport = str_replace(['_NFL', '_CFB'], '', $sport);
             $fourcore = DB::table('alltimes')
             ->where('sport',  "4core {$sport}")
             ->orderBy('id', 'desc')
