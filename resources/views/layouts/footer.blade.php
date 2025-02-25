@@ -38,17 +38,59 @@
     .footer .useful-links {
         margin-bottom: 20px !important;
     }
+
+    .all-sports{
+        padding-left: 0px;
+    }
 }
+
+.footer .payment-method .all-method .single-method img{
+        height: 45px;
+    }
+    .footer .payment-method .all-method .single-method {
+    margin: 0 10px;
+}
+
+.all-method-foot {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px; /* Adjust spacing between items */
+        margin-top: 10px;
+    }
+    .single-method-foot img {
+        width: 100%; /* Ensures images are responsive */
+        height: auto;
+        display: block;
+    }
+    .all-sports{
+        padding-left: 80px;
+    }
+
 </style>
 <div class="footer" id="contact">
     <div class="container" style="max-width: 1600px !important;">
         <div class="row justify-content-between">
             <div class="col-xl-3 col-lg-5 col-md-12">
                 <div class="about-widget">
-                    <a class="logo" href="#">
-                        <img src="{{ asset('img/banner-img-2.png') }}" alt="">
-                    </a>
-                    <p style="display:none;">Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
+                    <div class="modal-content">
+                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;">
+                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
+                            <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
+                        </div>
+                         <!-- Form to handle input and buttons -->
+                         <form id="modalForm" action="" method="GET">
+                            <div class="modal-body">
+                                <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
+                            </div>
+                            <div class="modal-footer" style="    justify-content:center !important;">
+                                {{-- <button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button> --}}
+                                <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
+                                <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="about-widget">
                     <div class="social">
                         <ul>
                             <li>
@@ -174,9 +216,9 @@
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>GRAPHICS</h3>
-                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
+                    <div class="useful-links" style="font-weight: 900;background:#ffffff;color: black;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
                     <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
-                        <p>HTML Designs by <br> 'ROLAN'</p>
+                        <p style="margin-top: 5px">HTML Designs by <br> 'ROLAN'</p>
                     </div>
                     <div class="support" style="margin-top:20px;margin-bottom:20px">
                         <ul>
@@ -227,7 +269,7 @@
                     </ul>
                 </div>
             </div> --}}
-            <div class="col-xl-2 col-lg-2 col-md-3">
+            <div class="col-xl-2 col-lg-2 col-md-3 all-sports">
                 <div class="useful-links">
                     <h3>All Sports</h3>
                     <ul>
@@ -246,29 +288,42 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-xl-3 col-lg-5 col-md-12">
-                <div class="about-widget">
-                    <div class="modal-content">
-                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;">
-                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
-                            <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
-                        </div>
-                         <!-- Form to handle input and buttons -->
-                         <form id="modalForm" action="" method="GET">
-                            <div class="modal-body">
-                                <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
-                            </div>
-                            <div class="modal-footer">
-                                {{-- <button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button> --}}
-                                <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
-                                <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
-                            </div>
-                        </form>
+            <div class="col-xl-3 col-lg-5 col-md-12 text-center">
+                
+                <a class="logo" href="https://www.micamp.com/sports">
+                    <img src="{{ asset('img/camp.png') }}" alt="">
+                </a>
+                <br>
+                <div class="all-method-foot">
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-8.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-7.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-5.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-6.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/american.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/cashapp.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-2.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/zelle.png') }}" alt="">
                     </div>
                 </div>
+
             </div>
         </div>
-        <div class="row">
+        <div class="row" style="display: none;">
             <div class="container">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12">
@@ -302,6 +357,9 @@
                                  <div class="single-method">
                                     <img src="{{ asset('img/brand-8.png') }}" alt="">
                                 </div>
+                                <div class="single-method">
+                                   <img src="{{ asset('img/brand-9.png') }}" alt="">
+                               </div>
 
                             </div>
                         </div>
