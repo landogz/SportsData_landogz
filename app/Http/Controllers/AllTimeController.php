@@ -622,7 +622,7 @@ public function get_sport_data(Request $request)
 
         }
         else{
-            $sport = str_replace(['_NFL', '_CFB'], '', $sport);
+            $sport = str_replace(['_core'], '', $sport);
             $fourcore = DB::table('alltimes')
             ->where('sport',  "4core {$sport}")
             ->orderBy('id', 'desc')
