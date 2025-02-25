@@ -1469,22 +1469,22 @@
 
 	var isLoggedIn = {{ Auth::check() ? 'true' : 'false' }};
 
-	document.addEventListener('scroll', function () {
-		if (isLoggedIn) return; // Prevent modal if user is logged in
-        const secondSection = document.getElementById('winloss'); // ID of the second section
-        const scrollPosition = window.scrollY + window.innerHeight;
-        const sectionTop = secondSection.offsetTop;
-        const sectionHeight = secondSection.offsetHeight;
+	// document.addEventListener('scroll', function () {
+	// 	if (isLoggedIn) return; // Prevent modal if user is logged in
+    //     const secondSection = document.getElementById('winloss'); // ID of the second section
+    //     const scrollPosition = window.scrollY + window.innerHeight;
+    //     const sectionTop = secondSection.offsetTop;
+    //     const sectionHeight = secondSection.offsetHeight;
 
-        // Trigger modal when scrolling into the second section
-        if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
-            const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
-            scrollModal.show();
+    //     // Trigger modal when scrolling into the second section
+    //     if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
+    //         const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
+    //         scrollModal.show();
 
-            // Prevent it from showing again
-            document.removeEventListener('scroll', arguments.callee);
-        }
-    });
+    //         // Prevent it from showing again
+    //         document.removeEventListener('scroll', arguments.callee);
+    //     }
+    // });
 
 
 	document.getElementById('magic_modal').addEventListener('click', function () {

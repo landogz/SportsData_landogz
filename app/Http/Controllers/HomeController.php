@@ -115,10 +115,17 @@ class HomeController extends Controller
 
             }
 
+            if ($twominCounts->profit > 0) {
+                $twominprofit = '+' . $twominCounts->profit;
+            }
+            else{
+                $twominprofit = $twominCounts->profit;
+            }
+
             // Prepare data for the view
             $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
             $twominlossCount = $twominCounts->loss ?? 0; // Assuming loss is a column
-            $twominprofit = $twominCounts->profit ?? 0; // Assuming profit is a column
+            $twominprofit = $twominprofit ?? 0; // Assuming profit is a column
             $twominsport = $twominCounts->sport_name ?? ''; // Assuming sport_name is a column
             // $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
 

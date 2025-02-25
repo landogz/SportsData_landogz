@@ -41,9 +41,9 @@
 }
 </style>
 <div class="footer" id="contact">
-    <div class="container">
+    <div class="container" style="max-width: 1600px !important;">
         <div class="row justify-content-between">
-            <div class="col-xl-4 col-lg-5 col-md-10">
+            <div class="col-xl-3 col-lg-5 col-md-12">
                 <div class="about-widget">
                     <a class="logo" href="#">
                         <img src="{{ asset('img/banner-img-2.png') }}" alt="">
@@ -134,6 +134,15 @@
                                 <li>
                                     <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
                                 </li>
+                                <li>
+                                    <a href="#">Blog</a>
+                                </li>
+                                <li>
+                                    <a href="#">About Us</a>
+                                </li>
+                                <li>
+                                    <a href="#">Contact us</a>
+                                </li>
                     </ul>
                 </div>
                 {{-- <a class="logo_lan" href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0" target="_blank">
@@ -162,7 +171,35 @@
                         </ul>
                     </div> -->
             </div>
-            <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="col-xl-2 col-lg-2 col-md-3">
+                <div class="useful-links">
+                    <h3>GRAPHICS</h3>
+                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
+                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
+                        <p>HTML Designs by <br> 'ROLAN'</p>
+                    </div>
+                    <div class="support" style="margin-top:20px;margin-bottom:20px">
+                        <ul>
+                            <li>
+                                <span class="icon">
+                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
+                                </span>
+                                <span class="text">
+                                    <span class="title" style="font-size: 16px;
+                                    font-weight: 500;
+                                    color: #bbb;
+                                    opacity: .9;">Get In Touch</span>
+                                  
+                                </span>
+                            </li>
+                            <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
+                                  font-size: 14px;
+                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {{-- <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">
                     <h3>Connect With Us</h3>
                     <ul>
@@ -189,7 +226,7 @@
                         </li>
                     </ul>
                 </div>
-            </div>
+            </div> --}}
             <div class="col-xl-2 col-lg-2 col-md-3">
                 <div class="useful-links">
                     <h3>All Sports</h3>
@@ -206,40 +243,27 @@
                         <li>
                             <a href="#">FIFA</a>
                         </li>
-                        <li>
-                            <a href="#">GOLF</a>
-                        </li>
-                        <li>
-                            <a href="#">TENNIS</a>
-                        </li>
                     </ul>
                 </div>
             </div>
-            <div class="col-xl-2 col-lg-2 col-md-3">
-                <div class="useful-links">
-                    <h3>GRAPHICS</h3>
-                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
-                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
-                        <p>HTML Designs by <br> 'ROLAN'</p>
-                    </div>
-                    <div class="support" style="margin-top:20px;margin-bottom:20px">
-                        <ul>
-                            <li>
-                                <span class="icon">
-                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
-                                </span>
-                                <span class="text">
-                                    <span class="title" style="font-size: 16px;
-                                    font-weight: 500;
-                                    color: #bbb;
-                                    opacity: .9;">Get In Touch</span>
-                                  
-                                </span>
-                            </li>
-                            <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
-                                  font-size: 14px;
-                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
-                        </ul>
+            <div class="col-xl-3 col-lg-5 col-md-12">
+                <div class="about-widget">
+                    <div class="modal-content">
+                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;">
+                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
+                            <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
+                        </div>
+                         <!-- Form to handle input and buttons -->
+                         <form id="modalForm" action="" method="GET">
+                            <div class="modal-body">
+                                <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
+                            </div>
+                            <div class="modal-footer">
+                                {{-- <button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button> --}}
+                                <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
+                                <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
