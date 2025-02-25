@@ -1312,7 +1312,7 @@
                 <div class="modal-body">
                     <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer" >
 					<button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button>
                     <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
                     <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
