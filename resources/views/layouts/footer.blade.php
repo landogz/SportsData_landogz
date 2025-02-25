@@ -291,7 +291,7 @@
             <div class="col-xl-3 col-lg-5 col-md-12 text-center">
                 
                 <a class="logo" href="https://www.micamp.com/sports">
-                    <img src="{{ asset('img/camp.png') }}" alt="">
+                    <img src="{{ asset('img/micamp.png') }}" alt="">
                 </a>
                 <br>
                 <div class="all-method-foot">
