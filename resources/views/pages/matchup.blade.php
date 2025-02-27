@@ -439,8 +439,8 @@
 $controller = app()->make('App\Http\Controllers\MatchupController');
 
 // echo $item['iTeamID'];
-$result1 = $controller->yourMethod($pair[0]['iTeamID']);
-$result2 = $controller->yourMethod($pair[1]['iTeamID']);
+$result1 = $controller->getImage($pair[0]['iTeamID']);
+$result2 = $controller->getImage($pair[1]['iTeamID']);
 $line1 =  $controller->getLines($pair[0]['iTeamID'],$pair[0]['rot']);
 $line2 =  $controller->getLines($pair[1]['iTeamID'],$pair[1]['rot']);
 $filter1 = $pair[0]['colGameRoles'][0] . '|' .  $pair[0]['colGameRoles'][1] .'|'.  $pair[0]['colGameRoles'][2] . '|' . $pair[0]['colGameRoles'][3] ;

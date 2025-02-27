@@ -114,6 +114,9 @@ $today = \Carbon\Carbon::now();
                                 <span>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</span>
                             </span>
                         </div>
+                        <div class="desktop-container17">
+                            <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
+                        </div>
                     </div>
                     @php
                     // Initialize the highest score variable
@@ -227,7 +230,7 @@ $today = \Carbon\Carbon::now();
                     <div class="desktop-container32">
                         <div class="desktop-container33">
                         @php
-    // desktop-text31 logics
+    // desktop-text31 logic
     if ($odd_team_data->game > 0 ) {
         $desktop_text31 = $odd_team_data->open_ov_un; 
     } 
