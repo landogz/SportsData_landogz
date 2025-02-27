@@ -38,17 +38,59 @@
     .footer .useful-links {
         margin-bottom: 20px !important;
     }
+
+    .all-sports{
+        padding-left: 0px;
+    }
 }
+
+.footer .payment-method .all-method .single-method img{
+        height: 45px;
+    }
+    .footer .payment-method .all-method .single-method {
+    margin: 0 10px;
+}
+
+.all-method-foot {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px; /* Adjust spacing between items */
+        margin-top: 10px;
+    }
+    .single-method-foot img {
+        width: 100%; /* Ensures images are responsive */
+        height: auto;
+        display: block;
+    }
+    .all-sports{
+        padding-left: 80px;
+    }
+
 </style>
 <div class="footer" id="contact">
-    <div class="container">
+    <div class="container" style="max-width: 1600px !important;">
         <div class="row justify-content-between">
-            <div class="col-xl-4 col-lg-5 col-md-10">
+            <div class="col-xl-3 col-lg-5 col-md-12">
                 <div class="about-widget">
-                    <a class="logo" href="#">
-                        <img src="{{ asset('img/banner-img-2.png') }}" alt="">
-                    </a>
-                    <p style="display:none;">Sportsdata offers you all the best online prediction from every corner of the planet with thousands of online prediction markets.</p>
+                    <div class="modal-content">
+                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;">
+                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
+                            <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
+                        </div>
+                         <!-- Form to handle input and buttons -->
+                         <form id="modalForm" action="" method="GET">
+                            <div class="modal-body">
+                                <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
+                            </div>
+                            <div class="modal-footer" style="    justify-content:center !important;">
+                                {{-- <button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button> --}}
+                                <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
+                                <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="about-widget">
                     <div class="social">
                         <ul>
                             <li>
@@ -134,6 +176,15 @@
                                 <li>
                                     <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
                                 </li>
+                                <li>
+                                    <a href="#">Blog</a>
+                                </li>
+                                <li>
+                                    <a href="#">About Us</a>
+                                </li>
+                                <li>
+                                    <a href="#">Contact us</a>
+                                </li>
                     </ul>
                 </div>
                 {{-- <a class="logo_lan" href="https://www.ipsports.net/ecps/ecapper_store/product_info.php?PRODUCT_ID=4100417&SITE_ID=0" target="_blank">
@@ -162,7 +213,35 @@
                         </ul>
                     </div> -->
             </div>
-            <div class="col-xl-2 col-lg-3 col-md-3">
+            <div class="col-xl-2 col-lg-2 col-md-3">
+                <div class="useful-links">
+                    <h3>GRAPHICS</h3>
+                    <div class="useful-links" style="font-weight: 900;background:#ffffff;color: black;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
+                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
+                        <p style="margin-top: 5px">HTML Designs by <br> 'ROLAN'</p>
+                    </div>
+                    <div class="support" style="margin-top:20px;margin-bottom:20px">
+                        <ul>
+                            <li>
+                                <span class="icon">
+                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
+                                </span>
+                                <span class="text">
+                                    <span class="title" style="font-size: 16px;
+                                    font-weight: 500;
+                                    color: #bbb;
+                                    opacity: .9;">Get In Touch</span>
+                                  
+                                </span>
+                            </li>
+                            <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
+                                  font-size: 14px;
+                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {{-- <div class="col-xl-2 col-lg-3 col-md-3">
                 <div class="useful-links">
                     <h3>Connect With Us</h3>
                     <ul>
@@ -189,8 +268,8 @@
                         </li>
                     </ul>
                 </div>
-            </div>
-            <div class="col-xl-2 col-lg-2 col-md-3">
+            </div> --}}
+            <div class="col-xl-2 col-lg-2 col-md-3 all-sports">
                 <div class="useful-links">
                     <h3>All Sports</h3>
                     <ul>
@@ -201,50 +280,58 @@
                             <a href="#">BASKETBALL</a>
                         </li>
                         <li>
+                            <a href="#">BASEBALL</a>
+                        </li>
+                        <li>
                             <a href="#">ICE HOCKEY</a>
                         </li>
                         <li>
                             <a href="#">FIFA</a>
                         </li>
-                        <li>
-                            <a href="#">GOLF</a>
-                        </li>
-                        <li>
-                            <a href="#">TENNIS</a>
-                        </li>
                     </ul>
                 </div>
             </div>
-            <div class="col-xl-2 col-lg-2 col-md-3">
+            <div class="col-xl-3 col-lg-5 col-md-12 text-center">
                 <div class="useful-links">
-                    <h3>GRAPHICS</h3>
-                    <div class="useful-links" style="background:#383838;color: white;text-align: center;padding: 20px 20px;margin-top:10px;    display: flex;    flex-direction: column;    justify-content: center;    align-items: center;">
-                    <img id="image_landogz" src="{{ asset('img/landogz.png') }}" alt="Landogz Web Solutions" style="width: 70%;">
-                        <p>HTML Designs by <br> 'ROLAN'</p>
+                <h3>PAYMENT OPTIONS</h3>
+                <a class="logo" href="https://www.micamp.com/sports">
+                    <img src="{{ asset('img/micamp.png') }}" alt="">
+                </a>
+                <br>
+                <div class="all-method-foot">
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-8.png') }}" alt="">
                     </div>
-                    <div class="support" style="margin-top:20px;margin-bottom:20px">
-                        <ul>
-                            <li>
-                                <span class="icon">
-                                    <img src="{{ asset('img/svg/email.svg') }}" alt="" style="width: 30px;margin-right: 15px;">
-                                </span>
-                                <span class="text">
-                                    <span class="title" style="font-size: 16px;
-                                    font-weight: 500;
-                                    color: #bbb;
-                                    opacity: .9;">Get In Touch</span>
-                                  
-                                </span>
-                            </li>
-                            <a href="mailto:rolan.benavidez@gmail.com" style="color: #ddd;
-                                  font-size: 14px;
-                                  opacity: .3;">  <span class="descr">rolan.benavidez@gmail.com</span></a>
-                        </ul>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-7.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-5.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-6.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/american.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/cashapp.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/brand-2.png') }}" alt="">
+                    </div>
+                    <div class="single-method-foot">
+                        <img src="{{ asset('img/zelle.png') }}" alt="">
                     </div>
                 </div>
+
+                <br>
+                <h3>Powered by MiCamp.com</h3>
+
+            </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row" style="display: none;">
             <div class="container">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12">
@@ -278,6 +365,9 @@
                                  <div class="single-method">
                                     <img src="{{ asset('img/brand-8.png') }}" alt="">
                                 </div>
+                                <div class="single-method">
+                                   <img src="{{ asset('img/brand-9.png') }}" alt="">
+                               </div>
 
                             </div>
                         </div>

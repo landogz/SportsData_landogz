@@ -564,19 +564,28 @@ public function get_sport_data(Request $request)
             // Format the last added date for response (m/d)
     $formattedRecordDate_per = Carbon::parse($lastAddedDate)->format('m/d');
 
+    $minprofit = 0;
+    if ($data->profit > 0) {
+        $minprofit = '+' .$data->profit;
+    }
+    else{
+        $minprofit = $data->profit;
+    }
+
+
     return response()->json([
         'status' => 200,
         'data' => [
             'win' => $data->win,
             'loss' => $data->loss,
-            'profit' => $data->profit,
+            'profit' => $minprofit,
             'date' => $formattedRecordDate_per, // Use the formatted date here
         ]
     ]);
 
 
     }
-    else if($sport == '4core' || $sport == 'NFL' || $sport == 'CFB'){
+    else if($sport == '4core' || $sport == 'NFL_core' || $sport == 'CFB_core'){
        
         $fourcore = collect(); // Initialize as an empty collection
 
@@ -613,6 +622,7 @@ public function get_sport_data(Request $request)
 
         }
         else{
+            $sport = str_replace(['_core'], '', $sport);
             $fourcore = DB::table('alltimes')
             ->where('sport',  "4core {$sport}")
             ->orderBy('id', 'desc')

@@ -967,8 +967,8 @@
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
-									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
-									<option value="CFB" {{ $twominsport == 'CFB' ? 'selected' : '' }}>CFB</option>
+									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
+									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
@@ -1135,8 +1135,8 @@
 							<div class="select">
 								<select name="format" id="format" onchange="handleSelection_sport(this)">
 									<option value="4core" {{ $twominsport == '4core' ? 'selected' : '' }}>4 Core Overall</option>
-									<option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
-									<option value="CFB" {{ $twominsport == 'CFB' ? 'selected' : '' }}>CFB</option>
+									<option value="NFL_core" {{ $twominsport == 'NFL_core' ? 'selected' : '' }}>NFL</option>
+									<option value="CFB_core" {{ $twominsport == 'CFB_core' ? 'selected' : '' }}>CFB</option>
 									<option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
 								</select>
 							</div>
@@ -1312,7 +1312,7 @@
                 <div class="modal-body">
                     <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer" >
 					<button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button>
                     <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
                     <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
@@ -1469,22 +1469,22 @@
 
 	var isLoggedIn = {{ Auth::check() ? 'true' : 'false' }};
 
-	document.addEventListener('scroll', function () {
-		if (isLoggedIn) return; // Prevent modal if user is logged in
-        const secondSection = document.getElementById('winloss'); // ID of the second section
-        const scrollPosition = window.scrollY + window.innerHeight;
-        const sectionTop = secondSection.offsetTop;
-        const sectionHeight = secondSection.offsetHeight;
+	// document.addEventListener('scroll', function () {
+	// 	if (isLoggedIn) return; // Prevent modal if user is logged in
+    //     const secondSection = document.getElementById('winloss'); // ID of the second section
+    //     const scrollPosition = window.scrollY + window.innerHeight;
+    //     const sectionTop = secondSection.offsetTop;
+    //     const sectionHeight = secondSection.offsetHeight;
 
-        // Trigger modal when scrolling into the second section
-        if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
-            const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
-            scrollModal.show();
+    //     // Trigger modal when scrolling into the second section
+    //     if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
+    //         const scrollModal = new bootstrap.Modal(document.getElementById('scrollModal'));
+    //         scrollModal.show();
 
-            // Prevent it from showing again
-            document.removeEventListener('scroll', arguments.callee);
-        }
-    });
+    //         // Prevent it from showing again
+    //         document.removeEventListener('scroll', arguments.callee);
+    //     }
+    // });
 
 
 	document.getElementById('magic_modal').addEventListener('click', function () {
