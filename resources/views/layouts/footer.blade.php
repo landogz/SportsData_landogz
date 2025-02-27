@@ -54,8 +54,10 @@
 .all-method-foot {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px; /* Adjust spacing between items */
-        margin-top: 10px;
+        
+    gap: 7px;
+    margin-top: 10px !important;
+    margin: 62px;
     }
     .single-method-foot img {
         width: 100%; /* Ensures images are responsive */
