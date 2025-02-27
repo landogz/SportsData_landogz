@@ -89,6 +89,7 @@ class HomeController extends Controller
             $twominCounts = $defaultSport;
             
             $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
+            $twominprofit = $twominCounts->profit;
             } else {
 
                   // Get the last added date from the table
@@ -113,14 +114,16 @@ class HomeController extends Controller
 
             $twominrecordDate = Carbon::parse($today)->format('m/d');
 
-            }
-
             if ($twominCounts->profit > 0) {
                 $twominprofit = '+' . $twominCounts->profit;
             }
             else{
                 $twominprofit = $twominCounts->profit;
             }
+
+            }
+
+       
 
             // Prepare data for the view
             $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column
