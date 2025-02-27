@@ -203,17 +203,11 @@ class OddsController extends Controller
                                     if($odd->side == $greater_score):
                                         $odd['game_result']= 'win';
                                         if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' W';
+                                        $odd['ats'] = 'OT ' .' W';
                                         else:
                                         $odd['ats'] =  substr($odd->team_name, 0, 3).' W';
                                         endif;
-                                    else:
-                                        $odd['game_result']= 'loss';
-                                        if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' L';
-                                        else:
-                                            $odd['ats'] = substr($odd->team_name, 0, 3).' L';  
-                                        endif;
+                            
                                     endif;
                                 else:
                                     $total_score = ((int)$away_score + (int)$home_score);
@@ -252,21 +246,21 @@ class OddsController extends Controller
                                     if($diff_score > $other_score):
                                         $odd['game_result']= 'win';
                                         if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' W';
+                                        $odd['ats'] = 'OT ' .' W';
                                         else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                         endif;
                                     elseif($diff_score > $other_score):
                                         $odd['game_result']= 'loss';
                                         if($odd->ot == true):
-                                        $odd['ats'] = 'OT' . substr($odd->team_name, 0, 3).' L';
+                                        $odd['ats'] = 'OT' .'L';
                                         else:
                                         $odd['ats'] =  substr($odd->team_name, 0, 3).' L';
                                         endif;
                                     else:
                                         $odd['game_result']= 'push';
                                         if($odd->ot == true):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' P';
+                                        $odd['ats'] = 'OT ' . ' P';
                                         else:
                                         $odd['ats'] =  substr($odd->team_name, 0, 3).' P';
                                         endif;
@@ -305,28 +299,17 @@ class OddsController extends Controller
                                     $row_score = $home_score;
                                     $other_score = $away_score;
                                 endif;
-                                $other_diff_score = $other_score + 0.5;
+                                $other_diff_score = $other_score;
                                 $diff_score = ((int)$row_score - 1.5);
                                 if($diff_score > $other_score):
                                     $odd['game_result']= 'win';
                                     if($odd->ot == true):
-                                        $odd['ats'] =  'OT ' . substr($odd->team_name, 0, 3).' W' ;
+                                        $odd['ats'] =  'OT '.'W' ;
                                     else:
                                     $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                     endif;
-                                elseif($diff_score < $other_score):
-                                    $odd['game_result']= 'loss';
-                                    if($odd->ot == true):
-                                    $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' L';
-                                    else:
-                                    $odd['ats'] = substr($odd->team_name, 0, 3).' L';  
-                                    endif;
-                                else:
-                                    $odd['ats'] = substr($odd->team_name, 0, 3).' P ' . (int)$odd->game ;
-                                    $odd['game_result']= 'push';
-                                endif;
-                                if($odd->ot == true):
-                                    $odd['final_score'] = $odd->final_score;
+                               
+                     
                                 endif;
                             else:
                                 $total_score = ((int)$away_score + (int)$home_score);
@@ -367,14 +350,14 @@ class OddsController extends Controller
                                     if($diff_score > $other_score): 
                                         $odd['game_result']= 'win';
                                         if($odd->ot == 1):
-                                            $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3) . ' W';
+                                            $odd['ats'] = 'OT ' . ' W';
                                         else:
                                             $odd['ats'] = substr($odd->team_name, 0, 3) . ' W';
                                         endif;
                                     elseif($diff_score < $other_score): // Corrected condition
                                         $odd['game_result']= 'loss';
                                         if($odd->ot == 1):
-                                            $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3) . ' L';
+                                            $odd['ats'] = 'OT '  . ' L';
                                         else:
                                             $odd['ats'] = substr($odd->team_name, 0, 3) . ' L';
                                         endif;
@@ -441,7 +424,7 @@ class OddsController extends Controller
                                 if($odd->side == $greater_score2)
                                 {
                                     if($odd->ot == 1):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' W';
+                                        $odd['ats'] = 'OT ' .' W';
                                         else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' W';
                                         endif; 
@@ -449,7 +432,7 @@ class OddsController extends Controller
                                 }
                                 else{
                                     if($odd->ot == 1):
-                                        $odd['ats'] = 'OT ' . substr($odd->team_name, 0, 3).' P';
+                                        $odd['ats'] = 'OT ' .' P';
                                         else:
                                         $odd['ats'] = substr($odd->team_name, 0, 3).' P' ;
                                         endif; 

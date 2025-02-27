@@ -103,7 +103,7 @@ if($startOfWeek == null){
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
                         <div class="desktop-container14">
-                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : $odd[0]->score_event_id }}</span>
+                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
                         </div>
                         <div class="desktop-container15">
                             <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
