@@ -62,7 +62,6 @@ a:hover{
         }
     }
 @endphp
-    <div>
 <div class="nba-container">
    <div class="nba-container01">
       @foreach ($combinedData as $data)
