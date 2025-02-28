@@ -580,6 +580,7 @@ a:hover{
 
 @endforeach
 
+</div>
 
 <!-- the TV GOOD -->
 @if ($tvgoodCount > 0) 
@@ -733,6 +734,7 @@ a:hover{
 
 @endforeach
 
+</div>
 
 <!-- the TV BAD -->
 @if ($tvbadCount > 0) 
@@ -886,6 +888,7 @@ a:hover{
 
 @endforeach
 
+</div>
 
 <!-- misc-->
 @if ($miscCount > 0) 
@@ -1039,6 +1042,7 @@ a:hover{
 
 @endforeach
 
+</div>
 
 
 <div class="" style="text-align: center;    width: 100%;">
