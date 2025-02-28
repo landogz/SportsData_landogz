@@ -70,7 +70,7 @@ $today = \Carbon\Carbon::now();
 @endphp
 @if ($eventDate->isSameDay($startOfWeek) && $odd[0]->league_id == 4 )
 <div class="events desktop_view">
-    <section class="desktop-container">
+    <section class="desktop-container" style="overflow: unset !important;">
         <div class="desktop-container01">
             <div class="desktop-container02">
                 <div class="desktop-container03">
