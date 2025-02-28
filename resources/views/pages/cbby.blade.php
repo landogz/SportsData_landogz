@@ -62,6 +62,7 @@ a:hover{
         }
     }
 @endphp
+    <div>
 <div class="nba-container">
    <div class="nba-container01">
       @foreach ($combinedData as $data)
@@ -270,7 +271,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 <!-- the bad -->
 @if ($badCount > 0) 
@@ -424,7 +424,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 
 <!-- the bad -->
@@ -579,7 +578,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 <!-- the TV GOOD -->
 @if ($tvgoodCount > 0) 
@@ -733,7 +731,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 <!-- the TV BAD -->
 @if ($tvbadCount > 0) 
@@ -1041,7 +1038,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 
 <div class="" style="text-align: center;    width: 100%;">
