@@ -21,6 +21,9 @@ use App\Http\Controllers\MembersController;
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
+Route::get('/blog','HomeController@blog')->name('blog');
+Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
+
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
 Route::get('/odds', 'OddsController@index');
@@ -84,6 +87,7 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
 
 
  Route::get('/alltime', 'AllTimeController@display');
+
 
 // Member Pages
 Route::get('/member', [MembersController::class, 'member'])->name('member');

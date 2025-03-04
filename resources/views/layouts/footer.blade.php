@@ -179,7 +179,7 @@
                                     <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
                                 </li>
                                 <li>
-                                    <a href="#">Blog</a>
+                                    <a href="{{url('blog')}}">Blog</a>
                                 </li>
                                 <li>
                                     <a href="#">About Us</a>
