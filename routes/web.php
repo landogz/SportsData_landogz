@@ -23,6 +23,9 @@ Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
 Route::get('/blog','HomeController@blog')->name('blog');
 Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
+Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');
+Route::get('/blogdetails2','HomeController@blogdetails2')->name('blogdetails2');
+Route::get('/blogdetails3','HomeController@blogdetails3')->name('blogdetails3');
 
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
