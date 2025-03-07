@@ -10,8 +10,14 @@
     border-radius: 10px;
     height: unset;
 }
-</style>
 
+.container {
+    max-width: 1400px;
+}
+.blog.blog-details .blog-sidebar .single-sidebar .tags a {
+    color: #ff6000;
+}
+</style>
 
         <!-- breadcrumb begin -->
         <div class="breadcrumb-bettix blog-page">
@@ -39,40 +45,47 @@
         <div class="blog blog-details">
             <div class="container">
                 <div class="row">
-                    <div class="col-xl-8 col-lg-8">
+                    <div class="col-xl-9 col-lg-9">
                         <div class="single-blog">
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/blog-1.jpg') }}" alt="">
                                 <div class="post-date">
-                                    <span class="date">16</span>
-                                    <span class="month">Dec</span>
+                                    <span class="date">7</span>
+                                    <span class="month">Mar</span>
                                 </div>
                             </div>
                             <div class="part-text">
                                 <a href="#" class="title">How could the Premier League resume?</a>
                                 <ul class="meta-info">
                                     <li>
-                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Kane Williumson</a>
+                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence</a>
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 16 Dec 2020 
+                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 7 Mar 2025
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-clock"></i></span> Time : 12:00 Am
+                                        <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
-                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.
-                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. In cum vitae ex nostrum rem recusandae nobis, similique nulla nemo dolorum debitis vel cupiditate totam deserunt omnis? In natus ratione deleniti!
-                                </p>
+                                <p>Marching into springtime ignites the frenetic March Madness pace.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
                                 
-                                <p class="marked">
-                                    <i class="fas fa-quote-left qout"></i>
-                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt nihil veritatis nemo voluptatem, reprehenderit culpa quasi. Natus, expedita libero quidem accusamus repellendus sapiente similique sunt quos ad, at unde nobis.
+                                <p>Glad you joined the conversation because that is most likely one of the first questions teams entering the second season [i.e. Conference Tournaments] coming off 3-three ATS losses in a row are pondering.
+
                                 </p>
 
-                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.
-                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. In cum vitae ex nostrum rem recusandae nobis, similique nulla nemo dolorum debitis vel cupiditate totam deserunt omnis? In natus ratione deleniti!
+                                <p>How do these teams find the winning mojo to start anew; the quick answer is their immediate opponent.   You know very well teams in fog are looking outward vs. honing their rhythm.  Sizing up their foe, mitigating their own shortcomings.</p>
+
+                                <p>The response is quite illuminating as perception plays an X-Factor in the results.  Since 2002, teams playing in the Conference Tournaments have gone</p>
+
+                                <p class="marked" style="text-align:center;">
+                                    <i class="fas fa-quote-left qout"></i>
+                                    27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
                                 </p>
+
+                                <p>Amazingly, we improve our standing vs. foes off a Doggie win when we are entering the game off previous back-to-back Su losses as those opportunities have cashed 22 of 27 occurrences [22-5 ATS].</p>
+                                <p>On the flip side of that assessment, these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12. 
+                                </p>
+                                <p>This coming Friday 3|8|25 the University of Elon Phoenix check all the boxes qualifying in the 25-12 portion of the formula.    Let's apply this equation and look for the Phoenix to find the Fury rising above the posted number and ignite this Winning Madness.</p>
                                 <div class="row">
                                     <div class="col-xl-6 col-lg-6">
                                         <div class="part-img">
@@ -149,56 +162,44 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4">
+                    <div class="col-xl-3 col-lg-3">
                         <div class="blog-sidebar">
                             <div class="single-sidebar">
-                                <h4 class="title">Category</h4>
+                                <h4 class="title">Conference Tipoff</h4>
                                 <ul class="category-sidebar">
                                     <li>
                                         <a href="#">
-                                            <span class="text">Football</span>
-                                            <span class="number">(12)</span>
+                                            <span class="text">Horizon</span>
+                                            <span class="number">3/4</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="#">
-                                            <span class="text">Badminton</span>
-                                            <span class="number">(42)</span>
+                                            <span class="text">Missouri Valley</span>
+                                            <span class="number">3/4</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="#">
-                                            <span class="text">Cricket</span>
-                                            <span class="number">(20)</span>
+                                            <span class="text">Sub Belt</span>
+                                            <span class="number">3/4</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="#">
-                                            <span class="text">Football</span>
-                                            <span class="number">(12)</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#">
-                                            <span class="text">Golf</span>
-                                            <span class="number">(42)</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#">
-                                            <span class="text">Basketball</span>
-                                            <span class="number">(20)</span>
+                                            <span class="text">West Coast</span>
+                                            <span class="number">3/4</span>
                                         </a>
                                     </li>
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular Post</h4>
+                                <h4 class="title">Popular Topics</h4>
                                 <div class="popular-news">
                                     <div class="single-post">
                                         <div>
                                             <div class="part-img">
-                                                <img src="assets/img/popular-news-1.jpg" alt="">
+                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
                                             </div>
                                         </div>
                                         <div class="part-text">
@@ -208,7 +209,7 @@
                                     <div class="single-post">
                                         <div>
                                             <div class="part-img">
-                                                <img src="assets/img/popular-news-2.jpg" alt="">
+                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
                                             </div>
                                         </div>
                                         <div class="part-text">
@@ -218,7 +219,7 @@
                                     <div class="single-post">
                                         <div>
                                             <div class="part-img">
-                                                <img src="assets/img/popular-news-3.jpg" alt="">
+                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
                                             </div>
                                         </div>
                                         <div class="part-text">
@@ -228,14 +229,12 @@
                                 </div>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Tags</h4>
+                                <h4 class="title">Important Links</h4>
                                 <div class="tags">
-                                    <a href="#">Football</a>
-                                    <a href="#">Badminton</a>
-                                    <a href="#">Cricket</a>
-                                    <a href="#">Betting</a>
-                                    <a href="#">Cycling</a>
-                                    <a href="#">Golf</a>
+                                    <a href="#">CFB Playoffs</a>
+                                    <a href="#">NFL Touchdown</a>
+                                    <a href="#">Results Center</a>
+                                    <a href="#">All Time</a>
                                 </div>
                             </div>
                         </div>
