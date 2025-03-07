@@ -17,6 +17,31 @@
 .blog.blog-details .blog-sidebar .single-sidebar .tags a {
     color: #ff6000;
 }
+.blog.blog-details .single-blog .part-text p {
+    text-align: justify;
+}
+.blog.blog-details .single-blog .part-text p.marked {
+    margin: 0px 200px;
+}
+@media only screen and (max-width: 600px) {
+    .blog.blog-details .single-blog .part-text p.marked {
+    margin: 0px 0px;
+    font-size: 13px !important;
+}
+.blog.blog-details .single-blog .part-text p.marked span{    
+    padding: 15px 10px !important;
+}
+}
+.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+    padding: 0px !important;
+}
+.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+    padding: 0px !important;
+}
+.category-sidebar .row{
+    
+    align-items: center;
+}
 </style>
 
         <!-- breadcrumb begin -->
@@ -55,10 +80,10 @@
                                 </div>
                             </div>
                             <div class="part-text">
-                                <a href="#" class="title">Harnessing That Winning Madness</a>
+                                <a href="#" class="title">Harnessing The Winning Madness</a>
                                 <ul class="meta-info">
                                     <li>
-                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence</a>
+                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
                                     </li>
                                     <li>
                                         <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 7 Mar 2025
@@ -77,9 +102,17 @@
 
                                 <p>The response is quite illuminating as perception plays an X-Factor in the results.  Since 2002, teams playing in the Conference Tournaments have gone</p>
 
-                                <p class="marked" style="text-align:center;">
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    27-43 vs. Foes off a Su Dog Win<br> Amazingly, we improve our standing vs. foes off a Su Doggie win when we are entering the game off previous back-to-back Su losses noting those opportunities have cashed 22 of 27 occurrences when playing against [5-22 ATS]. <br> 70-51 vs. Foes off BB Su Wins
+                                    <span style="background-color: white;color: black;padding: 15px 40px;">27-43 vs. Foes off a Su Dog Win</span>
+                                </p>
+                                <p style="margin-top: 30px;">Amazingly, we improve our standing vs. foes off a Su Doggie win when we are entering the game off previous back-to-back Su losses noting those opportunities have cashed 22 of 27 occurrences when playing against [5-22 ATS].
+                                    
+                                </p>
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;">
+                                    <i class="fas fa-quote-left qout"></i>
+                                   
+                                   <span style="background-color: white;color: black;padding: 15px 40px;">70-51 vs. Foes off BB Su Wins</span>
                                 </p>
 
                                 <p>Peeling back the curtain a little further reveals that these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12 from the 70-51 pool.</p>
@@ -165,33 +198,61 @@
                                 <h4 class="title">Conference Tipoff</h4>
                                 <ul class="category-sidebar">
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Horizon</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/wcc.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">West Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Missouri Valley</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/valley.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                    <span class="text">Missouri Valley</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Sub Belt</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/caa.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Coastal Athletic</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 7</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">West Coast</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/aac.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Atlantic Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 11</span>
+                                            </div>
+                                        </div>
                                     </li>
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular Topics</h4>
+                                <h4 class="title">Popular SDXperts</h4>
                                 <div class="popular-news">
                                     <div class="single-post">
                                         <div>

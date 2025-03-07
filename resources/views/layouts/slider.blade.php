@@ -22,6 +22,9 @@
                                         <li>
                                             <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>
                                         </li>
+                                        <li>
+                                             <a href="{{url('blog')}}" class="bet-btn bet-btn-base" id="oddsButton" >Blog</a>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
