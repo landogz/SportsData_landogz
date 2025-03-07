@@ -73,7 +73,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails')}}" class="title">Harnessing That Winning Madness</a>
-                                        <p>Marching into the springtime ignites the freneticpace f March Madness.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
+                                        <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin?</p>
                                         <a href="{{url('blogdetails')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                     </div>
                                 </div>

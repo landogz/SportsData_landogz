@@ -67,7 +67,7 @@
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
-                                <p>Marching into springtime ignites the frenetic March Madness pace.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
+                                <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin?</p>
                                 
                                 <p>Glad you joined the conversation because that is most likely one of the first questions teams entering the second season [i.e. Conference Tournaments] coming off 3-three ATS losses in a row are pondering.
 
@@ -79,13 +79,13 @@
 
                                 <p class="marked" style="text-align:center;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
+                                    27-43 vs. Foes off a Su Dog Win<br> Amazingly, we improve our standing vs. foes off a Su Doggie win when we are entering the game off previous back-to-back Su losses noting those opportunities have cashed 22 of 27 occurrences when playing against [5-22 ATS]. <br> 70-51 vs. Foes off BB Su Wins
                                 </p>
 
-                                <p>Amazingly, we improve our standing vs. foes off a Doggie win when we are entering the game off previous back-to-back Su losses as those opportunities have cashed 22 of 27 occurrences [22-5 ATS].</p>
-                                <p>On the flip side of that assessment, these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12. 
+                                <p>Peeling back the curtain a little further reveals that these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12 from the 70-51 pool.</p>
+                                <p>This coming weekend 3|8|25 the University of Elon Phoenix check the boxes qualifying in the 25-12 portion of the formula.    Drexel is taking the floor off back-to-back Su Wins and seething with revenge from a double-digit home loss setback 54-65 earlier in January vs. the visiting Phoenix. 
                                 </p>
-                                <p>This coming Friday 3|8|25 the University of Elon Phoenix check all the boxes qualifying in the 25-12 portion of the formula.    Let's apply this equation and look for the Phoenix to find the Fury rising above the posted number and ignite this Winning Madness.</p>
+                                <p>Let's apply this equation and bank on the Phoenix bringing the Fury rising above the posted number and igniting the Winning Madness.</p>
                                 <div class="row">
                                     <div class="col-xl-6 col-lg-6">
                                         <div class="part-img">
