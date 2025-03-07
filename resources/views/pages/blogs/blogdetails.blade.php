@@ -50,13 +50,13 @@
                 <div class="row">
                     <div class="col-xl-7 col-lg-7">
                         <div class="breadcrumb-content">
-                            <h2>Blog Details</h2>
+                            <h2>THE DETAILS</h2>
                             <ul>
                                 <li>
                                     <a href="{{url('blog')}}">Blog</a>
                                 </li>
                                 <li>
-                                    Blog Details
+                                    THE DETAILS
                                 </li>
                             </ul>
                         </div>
@@ -109,7 +109,7 @@
                                 <p style="margin-top: 30px;">Amazingly, we improve our standing vs. foes off a Su Doggie win when we are entering the game off previous back-to-back Su losses noting those opportunities have cashed 22 of 27 occurrences when playing against [5-22 ATS].
                                     
                                 </p>
-                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;">
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;    margin-bottom: 30px;">
                                     <i class="fas fa-quote-left qout"></i>
                                    
                                    <span style="background-color: white;color: black;padding: 15px 40px;">70-51 vs. Foes off BB Su Wins</span>

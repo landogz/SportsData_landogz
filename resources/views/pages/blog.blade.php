@@ -11,7 +11,7 @@
     height: unset;
 }
 .container {
-    max-width: 1400px;
+    max-width: 1450px;
 }
 .blog.blog-details .blog-sidebar .single-sidebar .tags a {
     color: #ff6000;
@@ -30,6 +30,9 @@
 .category-sidebar .row{
     
     align-items: center;
+}
+.blog.blog-details .single-blog .part-text p {
+    text-align: justify;
 }
 </style>
 <div class="breadcrumb-bettix blog-page">
@@ -58,7 +61,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-xl-9 col-lg-9">
-                        <div class="row">
+                        <div class="row"  style="row-gap: 33px !important;">
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
@@ -89,7 +92,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails1')}}" class="title">Join Us On The Magic Money Bus</a>
-                                        <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to appear on the main stage.  Make the Marquee your Daily spotlight.  Click to view the Magic Marquee metrics</p>
+                                        <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to...</p>
                                         <a href="{{url('blogdetails1')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 minutes</span>
                                     </div>
