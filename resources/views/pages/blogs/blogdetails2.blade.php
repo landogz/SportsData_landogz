@@ -17,6 +17,16 @@
 .blog.blog-details .blog-sidebar .single-sidebar .tags a {
     color: #ff6000;
 }
+.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+    padding: 0px !important;
+}
+.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+    padding: 0px !important;
+}
+.category-sidebar .row{
+    
+    align-items: center;
+}
 </style>
 
         <!-- breadcrumb begin -->
@@ -168,33 +178,61 @@
                                 <h4 class="title">Conference Tipoff</h4>
                                 <ul class="category-sidebar">
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Horizon</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/wcc.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">West Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Missouri Valley</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/valley.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                    <span class="text">Missouri Valley</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Sub Belt</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/caa.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Coastal Athletic</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 7</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">West Coast</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/aac.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Atlantic Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 11</span>
+                                            </div>
+                                        </div>
                                     </li>
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular Topics</h4>
+                                <h4 class="title">Popular SDXperts</h4>
                                 <div class="popular-news">
                                     <div class="single-post">
                                         <div>

@@ -17,6 +17,16 @@
 .blog.blog-details .blog-sidebar .single-sidebar .tags a {
     color: #ff6000;
 }
+.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+    padding: 0px !important;
+}
+.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+    padding: 0px !important;
+}
+.category-sidebar .row{
+    
+    align-items: center;
+}
 </style>
 
         <!-- breadcrumb begin -->
@@ -55,7 +65,7 @@
                                 </div>
                             </div>
                             <div class="part-text">
-                                <a href="#" class="title">How could the Premier League resume?</a>
+                                <a href="#" class="title">Join Us On The Magic Money Bus</a>
                                 <ul class="meta-info">
                                     <li>
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence</a>
@@ -64,10 +74,10 @@
                                         <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 7 Mar 2025
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
+                                        <span class="icon"><i class="far fa-clock"></i></span> Time : 10:00 AM
                                     </li>
                                 </ul>
-                                <p>Marching into springtime ignites the frenetic March Madness pace.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
+                                <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to appear on the main stage.  Make the Marquee your Daily spotlight.  Click to view the Magic Marquee metrics</p>
                                 
                                 <p>Glad you joined the conversation because that is most likely one of the first questions teams entering the second season [i.e. Conference Tournaments] coming off 3-three ATS losses in a row are pondering.
 
@@ -168,33 +178,61 @@
                                 <h4 class="title">Conference Tipoff</h4>
                                 <ul class="category-sidebar">
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Horizon</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/wcc.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">West Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Missouri Valley</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/valley.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                    <span class="text">Missouri Valley</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 6</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">Sub Belt</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/caa.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Coastal Athletic</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 7</span>
+                                            </div>
+                                        </div>
                                     </li>
                                     <li>
-                                        <a href="#">
-                                            <span class="text">West Coast</span>
-                                            <span class="number">3/4</span>
-                                        </a>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/aac.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Atlantic Coast</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3 | 11</span>
+                                            </div>
+                                        </div>
                                     </li>
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular Topics</h4>
+                                <h4 class="title">Popular SDXperts</h4>
                                 <div class="popular-news">
                                     <div class="single-post">
                                         <div>
