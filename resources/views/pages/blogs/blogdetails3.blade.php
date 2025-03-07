@@ -35,13 +35,13 @@
                 <div class="row">
                     <div class="col-xl-7 col-lg-7">
                         <div class="breadcrumb-content">
-                            <h2>Blog Details</h2>
+                            <h2>THE DETAILS</h2>
                             <ul>
                                 <li>
                                     <a href="{{url('blog')}}">Blog</a>
                                 </li>
                                 <li>
-                                    Blog Details
+                                    THE DETAILS
                                 </li>
                             </ul>
                         </div>
