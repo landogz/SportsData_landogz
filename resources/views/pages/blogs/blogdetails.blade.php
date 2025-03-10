@@ -4,6 +4,7 @@
   <!-- responsive -->
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/blog-responsive.css">
+  <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
     .blog .single-blog .part-img img {
     width: 100%;
@@ -113,13 +114,29 @@
                                 <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;    margin-bottom: 30px;">
                                     <i class="fas fa-quote-left qout"></i>
                                    
-                                   <span style="background-color: white;color: black;padding: 15px 40px;"> 70-51 vs. Foes off BB Su Wins</span>
+                                   <span style="background-color: white;color: black;padding: 15px 40px;">70-51 vs. Foes off BB Su Wins</span>
                                 </p>
 
-                                <p>Peeling back the curtain a little further reveals that these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-three ATS loss squads defeated their upcoming Foe the winnings zoomed to 25-12 from the 70-51 pool.</p>
+                                <p>Peeling the curtain back a little further reveals that these flailing money burners of late bring the hate to the court when taking down teams off BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-three ATS loss squads are avenging a previous win in the series the winnings zoomed to 25-12 from the 70-51 pool. </p>
                                 <p>This coming weekend 3|8|25 the University of Elon Phoenix check the boxes qualifying in the 25-12 portion of the formula.    Drexel is taking the floor off back-to-back Su Wins and seething with revenge from a double-digit home loss setback 54-65 earlier in January vs. the visiting Phoenix. 
                                 </p>
                                 <p>Let's apply this equation and bank on the Phoenix bringing the Fury rising above the posted number and igniting the Winning Madness.</p>
+                                <p>Saturday Update:  If you were keen enough to scour the Friday Conference Tournament lineup you would have discovered two qualifying plays</p>
+
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;">
+                                    <i class="fas fa-quote-left qout"></i>
+                                    <span style="background-color: white;color: black;padding: 15px 10px;">💰	76	+7’	Stony Brook vs Delaware		80</span>
+                                </p>
+                                </p>
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;    margin-bottom: 30px;">
+                                    <i class="fas fa-quote-left qout"></i>
+                                   
+                                   <span style="background-color: white;color: black;padding: 15px 10px;">💰	61	+8	Old Dominion vs App State	56</span>
+                                </p>
+
+                                <p>Saturday	+1	Elon		 vs 	Drexel</p>
+                                <p>C’Mon Let’s Do It Again … May The Ball Bounce Our Way</p>
+
                                 <div class="row">
                                     <div class="col-xl-6 col-lg-6">
                                         <div class="part-img">
@@ -254,35 +271,17 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="popular-news">
-                                    <div class="single-post">
-                                        <div>
-                                            <div class="part-img">
-                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                       
+                                    <div class="container ran-cont">
+                                        <div class="tab-content" id="rank-tabContent">
+                                            <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
+                                                <div class="all-members">
+                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                            <!-- Dynamically populated capper data will go here -->
+                                                        </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="part-text">
-                                            <a href="#">How could the Premier League resume?</a>
-                                        </div>
-                                    </div>
-                                    <div class="single-post">
-                                        <div>
-                                            <div class="part-img">
-                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="part-text">
-                                            <a href="#">How could the Premier League resume?</a>
-                                        </div>
-                                    </div>
-                                    <div class="single-post">
-                                        <div>
-                                            <div class="part-img">
-                                                <img src="{{ asset('img/blog/popular-news-1.jpg') }}" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="part-text">
-                                            <a href="#">How could the Premier League resume?</a>
                                         </div>
                                     </div>
                                 </div>
@@ -303,5 +302,50 @@
         </div>
         <!-- blog end -->
 
-
+ 
+        <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
+        <script>
+            
+            $(document).ready(function() {
+        
+        // Make the AJAX request to the API
+        $.ajax({
+            url: 'fetchData_yesterday',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.length > 0) {
+                    // Shuffle the array to randomize selection
+                    let shuffled = response.sort(() => 0.5 - Math.random());
+                    
+                    // Pick the first 3 items
+                    let selectedItems = shuffled.slice(0, 3);
+        
+                    // Process and display only the selected items
+                    $.each(selectedItems, function(index, item) {
+                        var htmlContent = `
+                           <div class="single-authority-member" style="margin-top:40px;">
+                                    <div class="part-pic">
+                                        <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
+                                    </div>
+                                    <div class="part-info" style="margin-left: auto;margin-right: auto;">
+                                        <span class="member-name">${item.ecapper_name}</span>
+                                        <span class="member-designation">
+                                            <span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                        `;
+                        $('#capper-container').append(htmlContent);
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX request failed:', error);
+            }
+        });
+        
+        
+        });
+        </script>
 @endsection

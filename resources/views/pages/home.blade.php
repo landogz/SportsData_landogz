@@ -71,6 +71,20 @@
 						}
 					}
 
+@media only screen and (max-width: 600px) {
+.banner-button li{
+	padding: 10px 0px !important;
+}	
+.banner .banner-content .banner-button ul li {
+    display: unset;
+    margin-right: unset;
+}
+.banner .banner-content .banner-button ul li a {
+    
+    margin: 10px 20px;
+}
+}
+
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
