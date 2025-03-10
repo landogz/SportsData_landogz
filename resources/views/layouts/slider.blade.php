@@ -16,14 +16,14 @@
                                 <div class="banner-button">
                                     <ul>
                                         <li>
-                                             <a href="{{url('odds')}}" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a>
+                                             <a href="{{url('blog')}}" class="bet-btn bet-btn-base" id="oddsButton" >Blog</a>
+                                        </li>
+                                        <li>
+                                             <a href="{{url('odds')}}" class="bet-btn bet-btn-border" id="oddsButton" >View ODDS</a>
                                             {{-- <a href="javascript:void()" class="bet-btn bet-btn-base" id="oddsButton" >View ODDS</a> --}}
                                         </li>
                                         <li>
-                                            <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-border">explore picks</a>
-                                        </li>
-                                        <li>
-                                             <a href="{{url('blog')}}" class="bet-btn bet-btn-base" id="oddsButton" >Blog</a>
+                                            <a href="https://www.picksite.com/picks" class="bet-btn bet-btn-base">explore picks</a>
                                         </li>
                                     </ul>
                                 </div>
