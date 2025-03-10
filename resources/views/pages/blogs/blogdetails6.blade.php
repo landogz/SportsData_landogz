@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="part-text">
-                                <a href="#" class="title">Teams Wearing Those Magic Dancin’ Shoes</a>
+                                <a href="#" class="title">The Joy Of Unexpected Suprises</a>
                                 <ul class="meta-info">
                                     <li>
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
