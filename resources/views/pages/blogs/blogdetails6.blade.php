@@ -7,26 +7,46 @@
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
     .blog .single-blog .part-img img {
-    width: 100%;
-    border-radius: 10px;
-    height: unset;
-}
-
-.container {
-    max-width: 1400px;
-}
-.blog.blog-details .blog-sidebar .single-sidebar .tags a {
+      width: 100%;
+      border-radius: 10px;
+      height: unset;
+  }
+  
+  .container {
+      max-width: 1400px;
+  }
+  .blog.blog-details .blog-sidebar .single-sidebar .tags a {
+      color: #ff6000;
+  }
+  .blog.blog-details .single-blog .part-text p {
+      text-align: justify;
+  }
+  .blog.blog-details .single-blog .part-text p.marked {
+      margin: 0px 150px;
+  }
+  @media only screen and (max-width: 600px) {
+      .blog.blog-details .single-blog .part-text p.marked {
+      margin: 0px 0px;
+      font-size: 13px !important;
+  }
+  .blog.blog-details .single-blog .part-text p.marked span{    
+      padding: 5px 10px !important;
+      
+      font-size: 13px;
+  }
+  }
+  .category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+      padding: 0px !important;
+  }
+  .category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+      padding: 0px !important;
+  }
+  .category-sidebar .row{
+      
+      align-items: center;
+  }
+p a{
     color: #ff6000;
-}
-.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
-    padding: 0px !important;
-}
-.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
-    padding: 0px !important;
-}
-.category-sidebar .row{
-    
-    align-items: center;
 }
 </style>
 
@@ -78,25 +98,25 @@
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 9:00 AM
                                     </li>
                                 </ul>
-                                <p>Unexpected surprises are simply some of the best experiences.  The 2-minute reports were conceived to identify when teams exceed expectations.  The process exhausts a series of over 900 unique permutations revealing streaking tendencies above 80% ( and below 20% ] for each league.</p>
+                                <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations revealing streaking tendencies above 80% ( and below 20% ] for each league.</p>
                                 
-                                <p>By chance choosing to arrange the data in a matchup orientation proved fortuitous.  The discovery has been monumental from a wins and losses productivity vantage.  The college basketball opportunities have been phenomenally successful since the debut on January 27th.  Three categories comprised the collection into the Top 25 ... teams vs the Top 25 and all TV games.   
+                                <p>By chance choosing to arrange the data in a matchup orientation proved fortuitous. The discovery has been monumental from a wins and losses productivity vantage. The college basketball opportunities have been phenomenally successful since the debut on January 27th. Three categories comprised the collection into the Top 25 ... teams vs the Top 25 and all TV games.   
 
                                 </p>
 
                                 <p>The listed sections [ the Good | Bad | Ugly ] represent the teams in streaking positive roles [ The Good ] and when teams are under achieving in a certain category we populate those clubs into The Bad category indicating we want to ' play-against ' those teams or investing on the foe in the matchup.</p>
 
-                                <p>The Y"Day tab keeps you updated on the pulse of the results with a quick view of the previous days win-loss results.  You also view the 2-minutes win-loss for an extended duration via the All-Time link [ insert all-time page link here ] located on the Results Center 2-Minutes report or in the footer section of the home page.</p>
+                                <p>The Y"Day tab keeps you updated on the pulse of the results with a quick view of the previous days win-loss results. You can also view the 2-minutes win-loss for an extended duration via the <a href="https://sportsdata.com/alltime">All-Time </a> located on the Results Center 2-Minutes report or in the footer section of the home page.</p>
 
                                 {{-- <p class="marked" style="text-align:center;">
                                     <i class="fas fa-quote-left qout"></i>
                                     27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
                                 </p> --}}
 
-                                <p>The qualifying procedure is quite simple taking teams above 80% MRT unopposed or in a complimentary matchup position with their current foe { complimentary = when the foe has a qualifying tendency less than 20% in the same matchup ] they become an investment.  Each investment is recorded at 100/110 odds.</p>
-                                <p>For those new to this experience we suggest easing into the investments.  The reports can string a couple of bad days together before the worm turns.  Monitor the performance for one to three days and start slowly finding your rhythm and before too long you will be playing with house money.
+                                <p>The qualifying procedure is quite simple taking teams above 80% MRT unopposed or in a complimentary matchup position with their current foe [ complimentary = when the foe in the same matchup has a qualifying tendency less than 20% ] they become an investment. Each investment is recorded at 100/110 odds.  The Over-Unders work in unison when both team and foe are in congruence applying the 80-20 rule.</p>
+                                <p>For those new to this experience we suggest easing into the investments. The reports can string together a couple of bad days before the worm turns. Monitor the performance for one to three days and start slowly finding your rhythm and before too long you will be playing with house money. 
                                 </p>
-                                <p>The MLB season is around the corner and you can become familiar with the baseball ongoing via the MLB Rules page.  The past seasons has been lustrous for navigating America's Pastime.   Come the end of April beginning of May we will be ready to play-ball ... Come Winning Us - you'll be glad you did... SportsData = Making Winning a Daily Habit
+                                <p>The MLB season is around the corner and you can familiarize youurself with the baseball ongoing via the <a href="/qualifications">MLB Rules page</a>. The past seasons have been lustrous to us while taking the field with America's Pastime. Come the end of April beginning of May we will be ready to Play-Ball ... Come Winning Us - you'll be glad you did... SportsData = Making Winning a Daily Habit
                                 </p>
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
@@ -221,13 +241,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -274,7 +294,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
+                           <div class="single-authority-member" style="margin-top:84px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>

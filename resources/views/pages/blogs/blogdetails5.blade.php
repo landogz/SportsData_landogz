@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="assets/css/blog-responsive.css">
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
-    .blog .single-blog .part-img img {
+  .blog .single-blog .part-img img {
     width: 100%;
     border-radius: 10px;
     height: unset;
@@ -17,6 +17,23 @@
 }
 .blog.blog-details .blog-sidebar .single-sidebar .tags a {
     color: #ff6000;
+}
+.blog.blog-details .single-blog .part-text p {
+    text-align: justify;
+}
+.blog.blog-details .single-blog .part-text p.marked {
+    margin: 0px 100px;
+}
+@media only screen and (max-width: 600px) {
+    .blog.blog-details .single-blog .part-text p.marked {
+    margin: 0px 0px;
+    font-size: 13px !important;
+}
+.blog.blog-details .single-blog .part-text p.marked span{    
+    padding: 5px 10px !important;
+    
+    font-size: 13px;
+}
 }
 .category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
     padding: 0px !important;
@@ -78,24 +95,30 @@
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
-                                <p>The mystic of March Madness looms in the air nearing tipoff and we reminisce the glory of Cinderella’s past.  George Mason of 2006 comes to mind and the emergence of Stephen Curry’s Davidson dazzling Kansas in the Elite 8. </p>
+                                <p>The mystic of March Madness looms in the air nearing tipoff and we reminisce the glory of Cinderella’s past. George Mason of 2006 comes to mind and the emergence of Stephen Curry’s Davidson dazzling Kansas in the Elite 8.</p>
                                 
-                                <p>Forever connected to Shaka Smart’s VCU electric run powering thru Purdue and Kansas.  Lest not forget St. Peter’s blessed blitzkrieg of Murray St, Purdue and then knocking off Kentucky as the #15 Seed finally kneeling to N Carolina in the Elite 8.
+                                <p>Forever connected to Shaka Smart’s VCU electric run powering thru Purdue and Kansas. Lest not forget St. Peter’s blessed blitzkrieg of Murray St, Purdue and then knocking off Kentucky as the #15 Seed finally kneeling to N Carolina in the Elite 8.
 
                                 </p>
 
-                                <p>A we commence the second season of play these types of young darlings do emerge early on when the Conference Tournaments commence.  Clubs are injected with spunk from winning a game outright as an underdog.  The Mighty Dog propels the good vibrations such when teams are</p>
-
-                                <p>Playing off a Su Doggie Win & BB $ATS Wins</p>
+                                <p>As we commence the second season of play, yes these types of young darlings do emerge early on during Conference Tournament play. Clubs are injected with spunk from winning a game outright as an underdog. The Mighty Dog propels the good vibrations such when teams since 2015 are</p>
+                              
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
+                                    <i class="fas fa-quote-left qout"></i>
+                                    <span style="background-color: white;color: black;padding: 15px 10px;">59-25 ATS Playing off a Su Doggie Win & BB $ATS Wins</span>
+                                </p>
 
                                 {{-- <p class="marked" style="text-align:center;">
                                     <i class="fas fa-quote-left qout"></i>
                                     27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
                                 </p> --}}
 
-                                <p>The magic of the unexpected win becomes infectious and egos soar when roles are reversed.  These outright Underdog winners take on even more confidence from the Odd-Makers installing them as Favorites.  The mystery is confirmed from the 56-28 ATS Win-loss when teams are installed as-2 or more point favs.   With this ammo at our fingertips we can all toss our Magic 8 balls  In the round file.</p>
-                                <p>Last year there were six opportunities that resulted in a 5-1 winning endeavor so we’ll keep our eyes on the prize looking for those high energy teams in groove flashing their rhythm with those pretty money shoes … Lets Dance
+                                <p>The magic of the unexpected win becomes infectious and egos soar when roles are reversed. These outright Underdog winners take on even more confidence from the Odd-Makers installing them as Favorites. The mystery is confirmed from the <strong>59-25</strong> ATS Win-loss when teams are giving up 2 or more point in their next conquest. </p>
+                                <p>With this ammo like this at our fingertips we can all toss those Magic 8 balls in the round file. Because when the Foe is off a Su Loss we extract more energy going <strong>21-6 ATS</strong>.  In the later rounds when Foes are off BB Su$ Wins the Magic Wand has brought forth a <strong>21-7 ATS</strong> fortune of wins.
                                 </p>
+                                <p>Last year there were six opportunities from the Big pool that resulted in a 5-1 winning endeavor so we’ll keep our eyes on the prize isolating the high energy partners that wanna keep the groove flowing flashing their rhythm with those pretty money shoes.   Time to shake this mystery … Let’s Dance.
+                                </p>
+                                
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
@@ -219,13 +242,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -272,7 +295,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
+                           <div class="single-authority-member" style="margin-top:84px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>

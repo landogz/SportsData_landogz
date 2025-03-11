@@ -61,7 +61,7 @@
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/12 Days of X-mas Extended.jpg') }}" alt="">
                                 <div class="post-date">
-                                    <span class="date">7</span>
+                                    <span class="date">3</span>
                                     <span class="month">Mar</span>
                                 </div>
                             </div>
@@ -69,46 +69,17 @@
                                 <a href="#" class="title">12 Days of X-mas Extended</a>
                                 <ul class="meta-info">
                                     <li>
-                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence</a>
+                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 7 Mar 2025
+                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 3 Mar 2025
                                     </li>
                                     <li>
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
-                                <p>Marching into springtime ignites the frenetic March Madness pace.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
+                                <p>The CBB hoops season has been nothing short of a yellow brick road day-by-day 2 x 2 on the way to the Magic $ATM.  Simply a dynamite run the 2-minute daily reports yielded over past 12 days plus feels like unwrapping X-mas presents for Easter; producing a <strong>75-56 $ATS</strong> yummy basket full of winning goodies since Feb 21.  We continue the daily treasure hunt thru the Conference Tourneys and beyond including the NBA too with an invitation for you to Join Us … We Make Winning a Daily Habit. </p>
                                 
-                                <p>Glad you joined the conversation because that is most likely one of the first questions teams entering the second season [i.e. Conference Tournaments] coming off 3-three ATS losses in a row are pondering.
-
-                                </p>
-
-                                <p>How do these teams find the winning mojo to start anew; the quick answer is their immediate opponent.   You know very well teams in fog are looking outward vs. honing their rhythm.  Sizing up their foe, mitigating their own shortcomings.</p>
-
-                                <p>The response is quite illuminating as perception plays an X-Factor in the results.  Since 2002, teams playing in the Conference Tournaments have gone</p>
-
-                                <p class="marked" style="text-align:center;">
-                                    <i class="fas fa-quote-left qout"></i>
-                                    27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
-                                </p>
-
-                                <p>Amazingly, we improve our standing vs. foes off a Doggie win when we are entering the game off previous back-to-back Su losses as those opportunities have cashed 22 of 27 occurrences [22-5 ATS].</p>
-                                <p>On the flip side of that assessment, these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12. 
-                                </p>
-                                <p>This coming Friday 3|8|25 the University of Elon Phoenix check all the boxes qualifying in the 25-12 portion of the formula.    Let's apply this equation and look for the Phoenix to find the Fury rising above the posted number and ignite this Winning Madness.</p>
-                                <div class="row">
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="part-img">
-                                            <img src="assets/img/blog-2.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="part-img">
-                                            <img src="assets/img/blog-3.jpg" alt="">
-                                        </div>
-                                    </div>
-                                </div>
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
@@ -231,13 +202,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -284,7 +255,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
+                           <div class="single-authority-member" style="margin-top:84px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>

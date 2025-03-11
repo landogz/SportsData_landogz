@@ -61,7 +61,7 @@
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/blog-3.jpg') }}" alt="">
                                 <div class="post-date">
-                                    <span class="date">7</span>
+                                    <span class="date">3</span>
                                     <span class="month">Mar</span>
                                 </div>
                             </div>
@@ -69,49 +69,50 @@
                                 <a href="#" class="title">NBA 4-Point Play Offers Unique Approach</a>
                                 <ul class="meta-info">
                                     <li>
-                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence</a>
+                                        <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 7 Mar 2025
+                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 3 Mar 2025
                                     </li>
                                     <li>
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
-                                <p>Marching into springtime ignites the frenetic March Madness pace.  The Buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
+                                <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares.  Try not being the one to let the ball bounce twice in your square or hit the ball onto the line and you'll be fine.
+                                </p>
                                 
-                                <p>Glad you joined the conversation because that is most likely one of the first questions teams entering the second season [i.e. Conference Tournaments] coming off 3-three ATS losses in a row are pondering.
+                                <p>This basic game structure was genesis of the NBA 4-point play modeling the foundational squares of daily play of NBA games.  The epiphany came from connecting the method of the game play by the quarter with the coaches’ constant philosophy of preaching to their players ' win the quarter - just win the quarter '
 
                                 </p>
 
-                                <p>How do these teams find the winning mojo to start anew; the quick answer is their immediate opponent.   You know very well teams in fog are looking outward vs. honing their rhythm.  Sizing up their foe, mitigating their own shortcomings.</p>
+                                <p>This notion sparked the 4-point grid illuminating all 30 teams tendencies in the 4-game roles of Home | Favorite | Away | Dog sprinkled with the Day of the week by the seasons quarters [ Games 1-20 | 21-42 etc. ].  My guess is that nobody thought of this or.possibly never taught this method or just followed what others do on a day-to-day routine over the course of a seasons analysis.</p>
 
-                                <p>The response is quite illuminating as perception plays an X-Factor in the results.  Since 2002, teams playing in the Conference Tournaments have gone</p>
+                                <p><img src="{{ asset('img/blog/4point.jpg') }}" alt="" style="width:80%;height:auto;border-radius: unset !important;"></p>
 
-                                <p class="marked" style="text-align:center;">
+                                <p>This bold brand new computation offers a unique approach because the same daily methods are applied analyzing data poached on a segmented quarterly basis from a 3 season year-over-year span.  Rather than follow the seasonal calendar flow we are collecting the relevant data familiar to this seasonal routine similar to how we approach life and the players approach the games as the season unfolds.</p>
+
+                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    27-43 vs. Foes off a Su Dog Win<br> 70-51 vs. Foes off BB Su Wins
+                                    <span style="background-color: white;color: black;padding: 15px 10px;">ATS     Quarter        Win-Loss
+                                        </span><br><br><br>
+                                        <span style="background-color: white;color: black;padding: 15px 10px;">
+                                            💰       1st Q        =  417-190
+                                            </span><br><br><br>
+                                            <span style="background-color: white;color: black;padding: 15px 10px;">
+                                                💰       2nd Q      =  379-289
+                                                </span><br><br><br>
+                                                <span style="background-color: white;color: black;padding: 15px 10px;">
+                                                    💰       3rd Q       =  328-290
+                                                    </span>
                                 </p>
 
-                                <p>Amazingly, we improve our standing vs. foes off a Doggie win when we are entering the game off previous back-to-back Su losses as those opportunities have cashed 22 of 27 occurrences [22-5 ATS].</p>
-                                <p>On the flip side of that assessment, these flailing money burners of late bring the hate to the floor when taking down teams off a BB Su Wins especially if the Foe is attempting revenge from a previous encounter.  When our 3-ATS loss squads defeated their upcoming Foe the numbers zoomed to 25-12. 
-                                </p>
-                                <p>This coming Friday 3|8|25 the University of Elon Phoenix check all the boxes qualifying in the 25-12 portion of the formula.    Let's apply this equation and look for the Phoenix to find the Fury rising above the posted number and ignite this Winning Madness.</p>
-                                <div class="row">
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="part-img">
-                                            <img src="assets/img/blog-2.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="part-img">
-                                            <img src="assets/img/blog-3.jpg" alt="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.
-                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. In cum vitae ex nostrum rem recusandae nobis, similique nulla nemo dolorum debitis vel cupiditate totam deserunt omnis? In natus ratione deleniti!
-                                </p>
+                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played.  Maximum number of active roles on any given day is three [ site | role | day ].  A minimum of five games is required to qualify and/ or a greater than 2.5 to 1 ratio of recent ATS results.</p>
+
+                                <p>The 4-point play is producing a high frequency of qualifying opportunities and the results have been simply unconscionably reliable noting the first quarter produced the most prolific $ATS Win-loss percentages and profits.  The 2nd & 3rd quarters continued to produce generous profits however significantly reduced in comparison to the start of the season.</p>
+
+                                <p>An archive the 4-point play daily results are accessible via the <a href="/alltime">All-Time</a> by clicking here.  We invite you to start your game day fun on a daily basis with the 4-Point play highlighting all the right angles... we'll be bouncing our way thru the to end of the NBA regular season squaring up on April 13th 2025.</p>
+                               
+                               
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
@@ -234,13 +235,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -287,7 +288,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
+                           <div class="single-authority-member" style="margin-top:84px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>
