@@ -28,6 +28,66 @@
     
     align-items: center;
 }
+
+
+.modal-header img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            line-height: 1;cursor: pointer;
+        }
+
+		@media (min-width: 992px) {
+						.modal-lg {
+							max-width: 950px;
+						}
+					}
+					@media (max-width: 576px) {
+						.marquee ul {
+							padding: 10px 0px !important; /* Add padding for mobile */
+							font-size: 14px; /* Increase font size for readability */
+						}
+						.marquee  li {
+							width: 100% !important;
+							display: flex;
+							justify-content: space-between; /* Ensure icons stay aligned left and right */
+							align-items: center; /* Vertically center the content */
+							padding: 10px 0 !important;
+						}
+						.modal-body h3 {
+							font-size: 18px; /* Adjust font size for mobile */
+						}
+						.modal-header h2 {
+							font-size: 20px !important;
+						}
+						/* Optionally, you can adjust the icons' sizes for mobile if needed */
+						.marquee  li span {
+							font-size: 18px !important; /* Increase icon size on mobile */
+						}
+						.marquee  strong {
+							font-size: 13px !important; /* Increase text size for better readability */
+						}
+					}
+
+					@media (min-width: 576px) {
+						.marquee  ul {
+							padding: 10px 10px;
+							font-size: 12px; /* Keep small text for larger screens */
+						}
+						.marquee  li {
+							width: 100%;
+						}
+					}
+
+
 </style>
 
         <!-- breadcrumb begin -->
@@ -66,7 +126,7 @@
                                 </div>
                             </div>
                             <div class="part-text">
-                                <a href="#" class="title">Join Us On The Magic Money Bus</a>
+                                <a href="#" class="title">The Roundball Money Bus Rolls On</a>
                                 <ul class="meta-info">
                                     <li>
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
@@ -78,9 +138,10 @@
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 10:00 AM
                                     </li>
                                 </ul>
-                                <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to appear on the main stage.  Make the Marquee your Daily spotlight.  Click to view the Magic Marquee metrics</p>
+                                <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to appear on the main stage.  Make the Marquee your Daily spotlight.  <a id="magic_modal_1" href="javascript:void">Click to view the Magic Marquee metrics</a></p>
                                 
                               
+                                <p><img src="{{ asset('img/blog/marquee.jpg') }}" alt="" style="width:80%;height:auto;border-radius: unset !important;"></p>
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
@@ -203,13 +264,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                        <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -233,10 +294,116 @@
             </div>
         </div>
         <!-- blog end -->
+
+        <!-- Modal -->
+<div class="modal fade marquee" id="MARQUEE_modal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
+    <div class="modal-dialog  modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border: 3px solid #FF4500;">
+            <!-- Close Button (Top Right) -->
+            <button type="button" class="modal-close-btn" id="btnMARQUEE_modal">&times;</button>
+            <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin-top: 30px;">
+						<div class="row justify-content-center" id="marquee" style="    width: 100% !important;">
+							<div class="container" style="padding-left: 0px;    padding-right: 0px;">
+								<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; padding: 50px 50px;    padding-bottom: 10px; ">
+									<div class="container" style="background-color: white;">
+										<div class="row" style="align-items: center;justify-content: center;">
+											<div class="col-md-4">
+												<div>
+													<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;font-size:30px;">
+														SDXPERTS
+													</h2>
+												</div>
+											</div>
+											<div class="col-md-4">
+												<div>
+													<img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+												</div>
+											</div>
+											<div class="col-md-4">
+												<div style="">
+													<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;font-size:30px;">
+														MARQUEE
+													</h2>
+												</div>
+											</div>
+										</div>
+								</div>
+								<div class="container" style="">
+									<div class="row" style="align-items: center;justify-content: center;">
+										<div class="col-md-12">
+											<div>
+												<h5 style="color: white;margin-top: 20px;/* padding: 20px; */text-align: center;    margin-bottom: 8px;">Magic Marquee Metrics</h5>
+											</div>
+										</div>
+									</div>
+							</div>
+							</div>
+				</div>
+			</div>
+            </div>
+			<div class="modal-body">
+				
+                <h3 class="ms-3" style="text-align: center;t"><u>Marquee Qualifications</u></h3><br><br>
+				<ul style="list-style: none; padding: 0; text-align: center; padding: 10px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;font-size:20px;">
+					
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<img src="{{ asset('img/adds/magnifier.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<strong style="text-align: center;">Selections Unopposed • Conflict Free</strong>					
+						<img src="{{ asset('img/adds/magnifier.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
+					<li style="width: 80%; display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						<strong style="text-align: center;">Spotlight Feature Not Off Losing Day</strong> 
+						<img src="https://sportsdata.com/img/adds/money.png" alt="Money Icon" style="width: 45px; height: 45px;">
+					</li><br><br>
+					
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<img src="{{ asset('img/adds/noentry.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						 <strong style="text-align: center;">No Queer Plays • No Bigly ML Favs</strong>
+						<img src="{{ asset('img/adds/noentry.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
+					<li style="width: 80%;display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+						 <strong style="text-align: center;">Cincinnati Kid ( MJR ) Concurs </strong>
+						<img src="{{ asset('img/adds/ok.png') }}" alt="Money Icon" style="width: 45px; height: 45px;"> 
+					</li><br><br>
+				</ul>
+				<div style="text-align:center;    margin-bottom: 20px;">
+					<a href="https://sportsdata.com/alltime" target="_blank" style="text-decoration: none; color: #007bff;text-align:center;">https://sportsdata.com/alltime</a>
+				</div>
+			</div>
+			<!-- Modal Footer with Centered Content -->
+			<div class="modal-footer" style="text-align: center; padding: 10px; justify-content: center; display: flex; flex-direction: column;">
+				<h5 style="margin: 0;font-weight:bold;">May The Ball Bounce Our Way</h5>
+			</div>
+
+
+
+        </div>
+    </div>
+</div>
+
  
         <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
         <script>
-            
+            	document.getElementById('magic_modal_1').addEventListener('click', function () {
+        var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
+        modal.show();
+    });
+
+    document.getElementById('btnMARQUEE_modal').addEventListener('click', function () {
+        const modals = document.getElementById('MARQUEE_modal');
+        if (modals.classList.contains('show')) {
+            modals.classList.remove('show'); // Remove the "show" class
+            modals.style.display = 'none'; // Hide the modal
+            document.body.classList.remove('modal-open'); // Remove modal-open class from body
+            document.body.style.paddingRight = ''; // Reset padding-right style
+            const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
+            if (backdrop) backdrop.remove();
+        }
+    });
+
+
             $(document).ready(function() {
         
         // Make the AJAX request to the API
@@ -255,7 +422,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
+                           <div class="single-authority-member" style="margin-top:84px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>

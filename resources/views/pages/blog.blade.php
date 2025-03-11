@@ -35,6 +35,12 @@
 .blog.blog-details .single-blog .part-text p {
     text-align: justify;
 }
+.breadcrumb-bettix.blog-page {
+     background: unset;
+}
+.breadcrumb-bettix {
+     background: unset;
+}
 </style>
 <div class="breadcrumb-bettix blog-page">
     <div class="container">
@@ -75,9 +81,9 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails6')}}" class="title">The Joy Of Unexpected Suprises</a>
-                                        <p>Unexpected surprises are simply some of the best experiences.  The 2-minute reports were conceived to identify when teams exceed expectations.  The process exhausts a series of over 900 unique permutations...</p>
+                                        <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations...</p>
                                         <a href="{{url('blogdetails6')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
+                                        <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
                             </div>
@@ -95,7 +101,7 @@
                                         <a href="{{url('blogdetails5')}}" class="title">Wearing The Magic Dancin Shoes</a>
                                         <p>The mystic of March Madness looms in the air nearing tipoff and we reminisce the glory of Cinderella’s past.  George Mason of 2006 comes to mind and the emergence of Stephen Curry’s Davidson dazzling Kansas in the Elite 8. </p>
                                         <a href="{{url('blogdetails5')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
+                                        <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
                             </div>
@@ -113,7 +119,7 @@
                                         <a href="{{url('blogdetails')}}" class="title">Harnessing The Winning Madness</a>
                                         <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
                                         <a href="{{url('blogdetails')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
+                                        <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
                             </div>
@@ -128,28 +134,10 @@
                                         </div>
                                     </div>
                                     <div class="part-text">
-                                        <a href="{{url('blogdetails1')}}" class="title">Join Us On The Magic Money Bus</a>
+                                        <a href="{{url('blogdetails1')}}" class="title">The Roundball Money Bus Rolls On</a>
                                         <p>The SDXperts Marquee features a collection of the most sizzling SDXperts coupled with the most intriguing matchups.  Take comfort in knowing all selections highlighted are unopposed offerings.  Additionally, there are three other qualifications all SDXperts must satisfy to...</p>
                                         <a href="{{url('blogdetails1')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-lg-6 col-md-6">
-                                <div class="single-blog">
-                                    <div class="part-img">
-                                        <img src="{{ asset('img/blog/blog-3.jpg') }}" alt="">
-                                        <a href="{{url('blogdetails2')}}"><i class="far fa-eye"></i></a>
-                                        <div class="post-date">
-                                            <span class="date">26</span>
-                                            <span class="month">JAn</span>
-                                        </div>
-                                    </div>
-                                    <div class="part-text">
-                                        <a href="{{url('blogdetails3')}}" class="title">4-Point Offers Unique Approach</a>
-                                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi.</p>
-                                        <a href="{{url('blogdetails2')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
+                                        <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
                             </div>
@@ -159,15 +147,34 @@
                                         <img src="{{ asset('img/blog/12 Days of X-mas Extended.jpg') }}" alt="">
                                         <a href="{{url('blogdetails2')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">
-                                            <span class="date">26</span>
-                                            <span class="month">JAn</span>
+                                            <span class="date">3</span>
+                                            <span class="month">Mar</span>
                                         </div>
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails3')}}" class="title">12 Days of X-mas Extended</a>
-                                        <p>The College basketball season is delivering extra special gifts this late into the season. The Daily 2-Minutes reports are sizzling 51-36 [ 59% | +11.5 Benjy's] past 12 days.</p>
+                                        <p>The CBB hoops season has been nothing short of a yellow brick road day-by-day 2 x 2 on the way to the Magic $ATM.  Simply a dynamite run the 2-minute daily reports...</p>
                                         <a href="{{url('blogdetails3')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 minutes</span>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-3.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails3')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">3</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails3')}}" class="title">4-Point Offers Unique Approach</a>
+                                        <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces...
+                                        </p>
+                                        <a href="{{url('blogdetails3')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
                             </div>
@@ -268,13 +275,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Popular SDXperts</h4>
-                                    <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;">
+                                    <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                         <div class="container ran-cont">
                                             <div class="tab-content" id="rank-tabContent">
                                                 <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                     <div class="all-members">
-                                                            <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center;">
+                                                            <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
                                                                 <!-- Dynamically populated capper data will go here -->
                                                             </div>
                                                     </div>

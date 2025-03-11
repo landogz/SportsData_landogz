@@ -42,7 +42,52 @@
   visibility: visible;
 }
 
+.blog .single-blog .part-img img {
+      width: 100%;
+      border-radius: 10px;
+      height: unset;
+  }
+  
+  .container {
+      max-width: 1400px;
+  }
+  .blog.blog-details .blog-sidebar .single-sidebar .tags a {
+      color: #ff6000;
+  }
+  .blog.blog-details .single-blog .part-text p {
+      text-align: justify;
+  }
+  .blog.blog-details .single-blog .part-text p.marked {
+      margin: 0px 150px;
+  }
+  .blog.blog-details .single-blog .part-text p.marked span{
+    border: 1px solid black;
+  }
 
+  @media only screen and (max-width: 600px) {
+      .blog.blog-details .single-blog .part-text p.marked {
+      margin: 0px 0px;
+      font-size: 13px !important;
+  }
+  .blog.blog-details .single-blog .part-text p.marked span{    
+      padding: 5px 10px !important;
+      
+      font-size: 13px;
+  }
+  }
+  .category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+      padding: 0px !important;
+  }
+  .category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+      padding: 0px !important;
+  }
+  .category-sidebar .row{
+      
+      align-items: center;
+  }
+p a{
+    color: #ff6000;
+}
 </style>
 <!-- preloader end -->
   <!-- @include('layouts.score') -->
