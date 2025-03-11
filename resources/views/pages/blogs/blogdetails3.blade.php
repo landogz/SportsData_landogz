@@ -91,20 +91,35 @@
 
                                 <p>This bold brand new computation offers a unique approach because the same daily methods are applied analyzing data poached on a segmented quarterly basis from a 3 season year-over-year span.  Rather than follow the seasonal calendar flow we are collecting the relevant data familiar to this seasonal routine similar to how we approach life and the players approach the games as the season unfolds.</p>
 
-                                <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
+                                {{-- <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    <span style="background-color: white;color: black;padding: 15px 10px;">ATS     Quarter        Win-Loss
-                                        </span><br><br><br>
-                                        <span style="background-color: white;color: black;padding: 15px 10px;">
-                                            💰       1st Q        =  417-190
-                                            </span><br><br><br>
-                                            <span style="background-color: white;color: black;padding: 15px 10px;">
-                                                💰       2nd Q      =  379-289
-                                                </span><br><br><br>
-                                                <span style="background-color: white;color: black;padding: 15px 10px;">
-                                                    💰       3rd Q       =  328-290
-                                                    </span>
-                                </p>
+                                    <span></span>
+                                </p> --}}
+                                <div style="text-align:center;display:flex;justify-content: center;margin-bottom:30px;">
+                                    <table class="table-striped" style="width:70%;border:1px solid black;    font-size: 22px;">
+                                        <tr style="width:70%;justify-content: center;
+                                          background-color: #ff6000;color:white;">
+                                          <th>ATS</th>
+                                          <th>Quarter</th>
+                                          <th>Win-Loss</th>
+                                        </tr>
+                                        <tr>
+                                          <td>💰</td>
+                                          <td>1st Q</td>
+                                          <td>417-190</td>
+                                        </tr>
+                                        <tr>
+                                          <td>💰</td>
+                                          <td>2nd Q</td>
+                                          <td>379-289</td>
+                                        </tr>
+                                        <tr>
+                                          <td>💰</td>
+                                          <td>3rd Q</td>
+                                          <td>328-290</td>
+                                        </tr>
+                                      </table>
+                                </div>
 
                                 <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played.  Maximum number of active roles on any given day is three [ site | role | day ].  A minimum of five games is required to qualify and/ or a greater than 2.5 to 1 ratio of recent ATS results.</p>
 
