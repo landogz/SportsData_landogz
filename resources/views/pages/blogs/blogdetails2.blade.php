@@ -198,6 +198,59 @@
                                             </div>
                                         </div>
                                     </li>
+                                </ul> <ul class="category-sidebar">
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">American</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                    <span class="text">Big East</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Big Ten</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">SEC</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li>
                                 </ul>
                             </div>
                             <div class="single-sidebar">

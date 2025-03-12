@@ -85,7 +85,7 @@
 
                                 </p>
 
-                                <p>This notion sparked the 4-point grid illuminating all 30 teams tendencies in the 4-game roles of Home | Favorite | Away | Dog sprinkled with the Day of the week by the seasons quarters [ Games 1-20 | 21-42 etc. ].  My guess is that nobody thought of this or.possibly never taught this method or just followed what others do on a day-to-day routine over the course of a seasons analysis.</p>
+                                <p>This notion sparked the 4-point grid illuminating all 30 teams tendencies in the 4-game roles of <strong>Home | Favorite | Away | Dog</strong> sprinkled with the Day of the week by the seasons quarters <strong>[ Games 1-20 | 21-42 etc. ]</strong>.  My guess is that nobody thought of this or.possibly never taught this method or just followed what others do on a day-to-day routine over the course of a seasons analysis.</p>
 
                                 <p><img src="{{ asset('img/blog/4point.jpg') }}" alt="" style="width:80%;height:auto;border-radius: unset !important;"></p>
 
@@ -121,7 +121,7 @@
                                       </table>
                                 </div>
 
-                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played.  Maximum number of active roles on any given day is three [ site | role | day ].  A minimum of five games is required to qualify and/ or a greater than 2.5 to 1 ratio of recent ATS results.</p>
+                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played.  Maximum number of active roles on any given day is three <strong>[ site | role | day ]</strong>.  A minimum of <strong>five games</strong> is required to qualify and/ or a greater than <strong>2.5 to 1 ratio</strong> of recent ATS results.</p>
 
                                 <p>The 4-point play is producing a high frequency of qualifying opportunities and the results have been simply unconscionably reliable noting the first quarter produced the most prolific $ATS Win-loss percentages and profits.  The 2nd & 3rd quarters continued to produce generous profits however significantly reduced in comparison to the start of the season.</p>
 
@@ -197,52 +197,52 @@
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/wcc.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">West Coast</span>
+                                                <span class="text">American</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 6</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/valley.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                    <span class="text">Missouri Valley</span>
+                                                    <span class="text">Big East</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 6</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/caa.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Coastal Athletic</span>
+                                                <span class="text">Big Ten</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 7</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/aac.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Atlantic Coast</span>
+                                                <span class="text">SEC</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 11</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
                                     </li>

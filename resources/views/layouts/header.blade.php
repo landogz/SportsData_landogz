@@ -51,6 +51,9 @@
   .container {
       max-width: 1400px;
   }
+  .breadcrumb-bettix.blog-page {
+    background: unset;
+}
   .blog.blog-details .blog-sidebar .single-sidebar .tags a {
       color: #ff6000;
   }
@@ -63,6 +66,12 @@
   .blog.blog-details .single-blog .part-text p.marked span{
     border: 1px solid black;
   }
+
+  .blog.blog-details .single-blog .part-text strong{
+    color: #ff6000;    
+    font-weight: 800;
+  }
+    
 
   @media only screen and (max-width: 600px) {
       .blog.blog-details .single-blog .part-text p.marked {
@@ -86,7 +95,8 @@
       align-items: center;
   }
 p a{
-    color: #ff6000;
+    color: #ff6000;    
+    font-weight: 800;
 }
 </style>
 <!-- preloader end -->
