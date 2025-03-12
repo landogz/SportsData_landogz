@@ -78,6 +78,9 @@
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 8:00 AM
                                     </li>
                                 </ul>
+                                
+                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/10 the West owns the East tallying a<br>190-148 Su win-loss since the start of the 2024 campaign.
+                                </p>
                                 <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares.  Try not being the one to let the ball bounce twice in your square or hit the ball onto the line and you'll be fine.
                                 </p>
                                 
@@ -250,13 +253,13 @@
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:0px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 0px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -303,7 +306,7 @@
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:84px;">
+                           <div class="single-authority-member" style="margin-top:40px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>

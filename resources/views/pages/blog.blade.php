@@ -90,24 +90,6 @@
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
-                                        <img src="{{ asset('img/blog/blog-6.jpg') }}" alt="">
-                                        <a href="{{url('blogdetails6')}}"><i class="far fa-eye"></i></a>
-                                        <div class="post-date">
-                                            <span class="date">10</span>
-                                            <span class="month">Mar</span>
-                                        </div>
-                                    </div>
-                                    <div class="part-text">
-                                        <a href="{{url('blogdetails6')}}" class="title">The Joy Of Unexpected Suprises</a>
-                                        <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations...</p>
-                                        <a href="{{url('blogdetails6')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 mins</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-lg-6 col-md-6">
-                                <div class="single-blog">
-                                    <div class="part-img">
                                         <img src="{{ asset('img/blog/blog-5.jpg') }}" alt="">
                                         <a href="{{url('blogdetails5')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">
@@ -137,6 +119,24 @@
                                         <a href="{{url('blogdetails')}}" class="title">Harnessing The Winning Madness</a>
                                         <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
                                         <a href="{{url('blogdetails')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-6.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails6')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">10</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails6')}}" class="title">The Joy Of Unexpected Suprises</a>
+                                        <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations...</p>
+                                        <a href="{{url('blogdetails6')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
