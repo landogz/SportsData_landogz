@@ -241,13 +241,13 @@ p a{
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
+                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:0px;">
                                        
                                     <div class="container ran-cont">
                                         <div class="tab-content" id="rank-tabContent">
                                             <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
                                                 <div class="all-members">
-                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 28px;">
+                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 0px;">
                                                             <!-- Dynamically populated capper data will go here -->
                                                         </div>
                                                 </div>
@@ -294,7 +294,7 @@ p a{
                     // Process and display only the selected items
                     $.each(selectedItems, function(index, item) {
                         var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:84px;">
+                           <div class="single-authority-member" style="margin-top:40px;">
                                     <div class="part-pic">
                                         <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
                                     </div>
