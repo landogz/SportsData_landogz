@@ -81,7 +81,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails7')}}" class="title">Are We There Yet</a>
-                                        <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations...</p>
+                                        <p>How much longer… But I’m Tired … Can’t wait to get back home are just some of the thoughts of weary NBA travelers navigating the commotion of road games.  Fans of the Eastern Conference must also be growing tired ...</p>
                                         <a href="{{url('blogdetails7')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
@@ -292,7 +292,7 @@
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular SDXperts</h4>
+                                <h4 class="title">Yesterday Winners</h4>
                                     <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                         <div class="container ran-cont">

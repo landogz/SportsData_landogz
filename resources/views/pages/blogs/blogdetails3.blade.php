@@ -249,7 +249,7 @@
                                 </ul>
                             </div>
                             <div class="single-sidebar">
-                                <h4 class="title">Popular SDXperts</h4>
+                                <h4 class="title">Yesterday Winners</h4>
                                 <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:20px;">
                                        
                                     <div class="container ran-cont">
