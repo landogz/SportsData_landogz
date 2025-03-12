@@ -211,52 +211,52 @@
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/wcc.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">West Coast</span>
+                                                <span class="text">American</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 6</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/valley.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                    <span class="text">Missouri Valley</span>
+                                                    <span class="text">Big East</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 6</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/caa.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Coastal Athletic</span>
+                                                <span class="text">Big Ten</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 7</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li><br>
                                     <li>
                                         <div class="row" style="margin: 10px 0px;">
                                             <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/aac.jpeg') }}" alt="" style="width: 50px;height: 50px;">
+                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
                                             </div>
                                             <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Atlantic Coast</span>
+                                                <span class="text">SEC</span>
                                             </div>
                                             <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3 | 11</span>
+                                                <span class="number">3/12</span>
                                             </div>
                                         </div>
                                     </li>
