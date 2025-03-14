@@ -81,7 +81,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails7')}}" class="title">Are We There Yet</a>
-                                        <p>How much longer… But I’m Tired … Can’t wait to get back home are just some of the thoughts of weary NBA travelers navigating the commotion of road games.  Fans of the Eastern Conference must also be growing tired ...</p>
+                                        <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games. Fans of the Eastern Conference must also be growing tired ...</p>
                                         <a href="{{url('blogdetails7')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
