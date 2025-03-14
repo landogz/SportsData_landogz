@@ -79,8 +79,6 @@
                                     </li>
                                 </ul>
                                 
-                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/10 the West owns the East tallying a<br>190-148 Su win-loss since the start of the 2024 campaign.
-                                </p>
                                 <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares.  Try not being the one to let the ball bounce twice in your square or hit the ball onto the line and you'll be fine.
                                 </p>
                                 
