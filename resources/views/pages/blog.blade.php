@@ -189,7 +189,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails3')}}" class="title">4-Point Offers Unique Approach</a>
-                                        <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces...
+                                        <p>One of my first and favorite childhood games I had the most fun playing was 4-Square. Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares...
                                         </p>
                                         <a href="{{url('blogdetails3')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 4 mins</span>
