@@ -98,6 +98,9 @@ p a{
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 9:00 AM
                                     </li>
                                 </ul>
+                                .
+                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/10 the West owns the East tallying a<br>190-148 Su win-loss since the start of the 2024 campaign.
+                                </p>
                                 <p>How much longer… But I’m Tired … Can’t wait to get back home are just some of the thoughts of weary NBA travelers navigating the commotion of road games.  Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  </p>
                                 
                                 <p>Thru Monday 3/10 the West owns the East tallying a 190-148 Su win-loss since the start of the 2024 campaign.
