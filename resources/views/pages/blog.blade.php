@@ -81,7 +81,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails7')}}" class="title">Are We There Yet</a>
-                                        <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games. Fans of the Eastern Conference must also be growing tired ...</p>
+                                        <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games...</p>
                                         <a href="{{url('blogdetails7')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
@@ -108,24 +108,6 @@
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
-                                        <img src="{{ asset('img/blog/blog-2.jpg') }}" alt="">
-                                        <a href="{{url('blogdetails')}}"><i class="far fa-eye"></i></a>
-                                        <div class="post-date">
-                                            <span class="date">7</span>
-                                            <span class="month">Mar</span>
-                                        </div>
-                                    </div>
-                                    <div class="part-text">
-                                        <a href="{{url('blogdetails')}}" class="title">Harnessing The Winning Madness</a>
-                                        <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games scheduled over the next five weeks.  So where do we begin? </p>
-                                        <a href="{{url('blogdetails')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 mins</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-lg-6 col-md-6">
-                                <div class="single-blog">
-                                    <div class="part-img">
                                         <img src="{{ asset('img/blog/blog-6.jpg') }}" alt="">
                                         <a href="{{url('blogdetails6')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">
@@ -137,6 +119,24 @@
                                         <a href="{{url('blogdetails6')}}" class="title">The Joy Of Unexpected Suprises</a>
                                         <p>Unexpected surprises are simply some of the best experiences. The 2-minute reports were conceived to identify when teams exceed expectations. The process exhausts a series of over 900 unique permutations...</p>
                                         <a href="{{url('blogdetails6')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-2.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">7</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails')}}" class="title">Harnessing The Winning Madness</a>
+                                        <p>Marching into springtime ignites that frenetic March Madness pace.  The basketball buzz emanates from all corners capturing our attention with an onslaught of media blitz.  More than 350 plus games... </p>
+                                        <a href="{{url('blogdetails')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
@@ -171,7 +171,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails3')}}" class="title">12 Days of X-mas Extended</a>
-                                        <p>The CBB hoops season has been nothing short of a yellow brick road day-by-day 2 x 2 on the way to the Magic $ATM.  Simply a dynamite run the 2-minute daily reports...</p>
+                                        <p>The CBB hoops season has been nothing short of a yellow brick road day-by-day 2 x 2 on the way to the Magic $ATM. Simply a dynamite run the 2-minute daily reports yielded over past 12 days plus feels like unwrapping X-mas presents for Easter;...</p>
                                         <a href="{{url('blogdetails3')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
@@ -192,7 +192,7 @@
                                         <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces...
                                         </p>
                                         <a href="{{url('blogdetails3')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 mins</span>
+                                        <span class="text">Reading Time less than 4 mins</span>
                                     </div>
                                 </div>
                             </div>
