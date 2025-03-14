@@ -28,6 +28,16 @@
     
     align-items: center;
 }
+
+
+@media only screen and (max-width: 600px) {
+    .table-striped{
+    width: 100% !important;
+}
+th,td{
+    font-size: 13px ;
+}
+  }
 </style>
 
         <!-- breadcrumb begin -->
@@ -79,18 +89,20 @@
                                     </li>
                                 </ul>
                                 
-                                <p>One of my first and favorite childhood games I had the most fun playing was 4-Square.  Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares.  Try not being the one to let the ball bounce twice in your square or hit the ball onto the line and you'll be fine.
+                                <p>One of my first and favorite childhood games I had the most fun playing was 4-Square. Such a simple game requiring only one ball that starts with two bounces at your choice of three other people inside of four squares. Try not being the one to let the ball bounce twice in your square or hit the ball onto the line and you'll do just fine.
                                 </p>
                                 
-                                <p>This basic game structure was genesis of the NBA 4-point play modeling the foundational squares of daily play of NBA games.  The epiphany came from connecting the method of the game play by the quarter with the coaches’ constant philosophy of preaching to their players ' win the quarter - just win the quarter '
+                                <p>The simple NBA game formats combined with the 4-square layout were the genesis of the NBA 4-point play grid.  The epiphany came from connecting the method of the NBA game play by the quarter with the coaches’ constant philosophy of preaching to their players ' win the quarter - just win the quarter '
 
                                 </p>
 
-                                <p>This notion sparked the 4-point grid illuminating all 30 teams tendencies in the 4-game roles of <strong>Home | Favorite | Away | Dog</strong> sprinkled with the Day of the week by the seasons quarters <strong>[ Games 1-20 | 21-42 etc. ]</strong>.  My guess is that nobody thought of this or.possibly never taught this method or just followed what others do on a day-to-day routine over the course of a seasons analysis.</p>
+                                <p>This notion spawned the 4-point grid which illuminates all 30 teams available tendencies into the various 4-game roles <strong>Home | Favorite | Away | Dog</strong> sprinkled with the Day of the Week. 
+                                </p>
+                                
+                                <p>The data analyzed is extracted on a quarterly format poaching games year-over-year spanning the L3 seasons.  [ i.e.  <strong>Games 1-20 | Games 21-42</strong> etc. ]  My guess is that nobody was ever taught this method or just followed what others do on a day-to-day routine over the course of a seasons’ analysis</p>
 
                                 <p><img src="{{ asset('img/blog/4point.jpg') }}" alt="" style="width:80%;height:auto;border-radius: unset !important;"></p>
-
-                                <p>This bold brand new computation offers a unique approach because the same daily methods are applied analyzing data poached on a segmented quarterly basis from a 3 season year-over-year span.  Rather than follow the seasonal calendar flow we are collecting the relevant data familiar to this seasonal routine similar to how we approach life and the players approach the games as the season unfolds.</p>
+                                
 
                                 {{-- <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
@@ -98,7 +110,7 @@
                                 </p> --}}
                                 <div style="text-align:center;display:flex;justify-content: center;margin-bottom:30px;">
                                     <table class="table-striped" style="width:70%;border:1px solid black;    font-size: 22px;">
-                                        <tr style="width:70%;justify-content: center;
+                                        <tr style="width:100%;justify-content: center;
                                           background-color: #ff6000;color:white;">
                                           <th>ATS</th>
                                           <th>Quarter</th>
@@ -122,11 +134,12 @@
                                       </table>
                                 </div>
 
-                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played.  Maximum number of active roles on any given day is three <strong>[ site | role | day ]</strong>.  A minimum of <strong>five games</strong> is required to qualify and/ or a greater than <strong>2.5 to 1 ratio</strong> of recent ATS results.</p>
+                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played. The maximum number of active roles on any given day is 3-three [ Site | Role | Day ]. A minimum of 5-five games is required to qualify and-or a <strong>greater than 2.5 to 1 ratio</strong> of recent ATS results.</p>
 
-                                <p>The 4-point play is producing a high frequency of qualifying opportunities and the results have been simply unconscionably reliable noting the first quarter produced the most prolific $ATS Win-loss percentages and profits.  The 2nd & 3rd quarters continued to produce generous profits however significantly reduced in comparison to the start of the season.</p>
+                                <p>The 4-point play is producing a high frequency of qualifying opportunities and the results have been simply unconscionably reliable noting the first quarter produced the most prolific $ATS Win-loss percentages and profits. 
+                                </p>
 
-                                <p>An archive the 4-point play daily results are accessible via the <a href="/alltime">All-Time</a> by clicking here.  We invite you to start your game day fun on a daily basis with the 4-Point play highlighting all the right angles... we'll be bouncing our way thru the to end of the NBA regular season squaring up on April 13th 2025.</p>
+                                <p>We invite you to start your game day fun on a daily basis with the 4-Point play highlighting all the right angles. We'll be bouncing our way thru the to end of the NBA regular season squaring up on April 13th 2025... May the Ball Bounce Our Way.</p>
                                
                                
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
