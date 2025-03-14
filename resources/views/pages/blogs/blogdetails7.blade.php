@@ -98,26 +98,24 @@ p a{
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 9:00 AM
                                     </li>
                                 </ul>
-                                .
+                                
+                                <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games.   Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  [ EC | WC ] </p>
+                                
                                 <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/10 the West owns the East tallying a<br>190-148 Su win-loss since the start of the 2024 campaign.
                                 </p>
-                                <p>How much longer… But I’m Tired … Can’t wait to get back home are just some of the thoughts of weary NBA travelers navigating the commotion of road games.  Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  </p>
-                                
-                                <p>Thru Monday 3/10 the West owns the East tallying a 190-148 Su win-loss since the start of the 2024 campaign.
-                                </p>
 
-                                <p>The inferior ability of the Eastern Conference [ EC | WC ] teams magnifies when squads are tested in back-to-back scheduled games logging a <strong>67-93 $ATS</strong> YTD ledger thus far.</p>
+                                <p>The inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>67-93 $ATS</strong> YTD ledger thus far.</p>
 
-                                <p>The sheer horror of unrested EC teams is illustrated when we isolate them in the 2nd half of the season.  Since 2/19 sleepwalking unrested EC clubs are regularly hemorrhaging money at a rate of </p>
+                                <p>The sheer horror of unrested EC teams becomes illustrated when we isolate them in the 2nd half of the season. Since 2/19 sleepwalking unrested EC clubs are regularly hemorrhaging money at a rate of</p>
 
                                  <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
                                     <span style="background-color: white;color: black;padding: 15px 10px;">22-42 $ATS as Unrested Foes 2nd Half NBA Season</span>
                                 </p>
 
-                                <p>The fog thickens and confusion compounds when these weary EC teams face Foes off a Su$ Win gasping at a rate of <strong>6-25 $ATS</strong>.  Finally, the suffocation worsens if that Foes Su$ Win was off an immediate non-division game nearly turning out the lights sporting a dizzying <strong>2-20 $ATS</strong> tally.</p>
-                                <p>On 3/11 3-three unrested EC teams took to the floor… Brooklyn « Washington « Indiana all qualified in various roles highlighted above and 3-three more unrested EC clubs play on 3/15.  </p>
-                                <p>Time for us to Rest UP and plot our path to collect some $Wins so we can enjoy those peaceful easy feelin kinda of nights – C’mon – Let’s Do It Again!</p>
+                                <p>The fog thickens and confusion compounds when these energy starved teams face Foes off a Su$ Win gasping at a paltry ratio of <strong>6-25 $ATS</strong>. Finally, the suffocation intensifies if that Foes Su$ Win was off an immediate non-division game because this added item nearly turns out the lights sporting a dizzying <strong>2-20 $ATS</strong> tally.</p>
+                                <p>On Tuesday 3/11, 3-three unrested EC teams took to the floor… Brooklyn « Washington « Indiana all qualified in various roles highlighted above and 3-three more unrested EC clubs play on Saturday 3/15.</p>
+                                <p>Time for us now to Rest UP and plot our path to collect some $Wins so we can enjoy those peaceful easy feelin evenings – C’mon Chuck – Lets Do It Again</p>
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
