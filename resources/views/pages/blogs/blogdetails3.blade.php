@@ -99,15 +99,18 @@ th,td{
                                 <p>This notion spawned the 4-point grid which illuminates all 30 teams available tendencies into the various 4-game roles <strong>Home | Favorite | Away | Dog</strong> sprinkled with the Day of the Week. 
                                 </p>
                                 
-                                <p>The data analyzed is extracted on a quarterly format poaching games year-over-year spanning the L3 seasons.  [ i.e.  <strong>Games 1-20 | Games 21-42</strong> etc. ]  My guess is that nobody was ever taught this method or just followed what others do on a day-to-day routine over the course of a seasons’ analysis</p>
-
+                                <br>
                                 <p><img src="{{ asset('img/blog/4point.jpg') }}" alt="" style="width:80%;height:auto;border-radius: unset !important;"></p>
-                                
+                                <br>
 
                                 {{-- <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
                                     <span></span>
                                 </p> --}}
+                                <p>The data analyzed is extracted on a quarterly format poaching games year-over-year spanning the L3 seasons.  [ i.e.  <strong>Games 1-20 | Games 21-42</strong> etc. ]  My guess is that nobody was ever taught this method or just followed what others do on a day-to-day routine over the course of a seasons’ analysis</p>
+                                
+                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played. The maximum number of active roles on any given day is 3-three [ Site | Role | Day ]. A minimum of 5-five games is required to qualify and-or a <strong>greater than 2.5 to 1 ratio</strong> of recent ATS results.</p>
+                                <br>
                                 <div style="text-align:center;display:flex;justify-content: center;margin-bottom:30px;">
                                     <table class="table-striped" style="width:70%;border:1px solid black;    font-size: 22px;">
                                         <tr style="width:100%;justify-content: center;
@@ -133,8 +136,8 @@ th,td{
                                         </tr>
                                       </table>
                                 </div>
-
-                                <p>The extracted data illustrates teams MRT [ Most Recent Tendency ] in any given role for that game being played. The maximum number of active roles on any given day is 3-three [ Site | Role | Day ]. A minimum of 5-five games is required to qualify and-or a <strong>greater than 2.5 to 1 ratio</strong> of recent ATS results.</p>
+                                <br>
+                               
 
                                 <p>The 4-point play is producing a high frequency of qualifying opportunities and the results have been simply unconscionably reliable noting the first quarter produced the most prolific $ATS Win-loss percentages and profits. 
                                 </p>

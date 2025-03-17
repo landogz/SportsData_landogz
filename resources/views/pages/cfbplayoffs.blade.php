@@ -276,7 +276,7 @@
 
     @media only screen and (max-width: 425px){
         .su-ats-ou {
-    gap: unset !important;
+    gap: unset !important;/
 }
 
 .every-division-column-middle {
@@ -318,10 +318,10 @@
                     <h2 class="sdexperts-text-air">CFB PLAYOFF</h2>
                     <ul>
                         <li>
-                            <a href="{{url('home')}}">Home</a>
+                            <a  style="    font-size: 21px !important;" href="{{url('home')}}">Home</a>
                         </li>
-                        <li>
-                            CFB PLAYOFF<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('cfbplayoffs2024')}}">2024</a>
+                        <li style=" text-transform: unset;font-size: 21px !important;">
+                            CFB Playoff<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:22px;" href="{{url('cfbplayoffs2024')}}">2024</a>
                         </li>
                     </ul>
                 </div>
