@@ -250,6 +250,8 @@
     <!--TABLE OF CONTENTS-->
     @include('pages.sub-sportsdata-table-contents.sub-table-contents')
 
+    
+
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
 
