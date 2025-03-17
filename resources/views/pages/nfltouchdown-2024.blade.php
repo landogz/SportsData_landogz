@@ -328,10 +328,10 @@
                     <h2 class="sdexperts-text-air">NFLTouchDown</h2>
                     <ul>
                         <li>
-                            <a href="{{url('home')}}">Home</a>
+                            <a style="font-size: 21px !important;"  href="{{url('home')}}">Home</a>
                         </li>
-                        <li>
-                            NFLTouchDown &nbsp&nbsp&nbsp&nbsp&nbsp <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown')}}">2025</a>
+                        <li style=" text-transform: unset;font-size: 21px !important;">
+                            Playoffs &nbsp&nbsp&nbsp&nbsp&nbsp <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:22px;" href="{{url('nfltouchdown')}}">2025</a>
                         </li>
                     </ul>
                 </div>
