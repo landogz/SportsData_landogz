@@ -209,61 +209,38 @@ th,td{
                     <div class="col-xl-3 col-lg-3">
                         <div class="blog-sidebar">
                             <div class="single-sidebar">
-                                <h4 class="title">Conference Tipoff</h4>
-                                <ul class="category-sidebar">
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">American</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                    <span class="text">Big East</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Big Ten</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">SEC</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
+                                {{-- <h4 class="title">Conference Tipoff</h4> --}}
+                                <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
+                                <style>
+                                    .custom-table td{
+                                        height: 40px;
+                                        font-size: 18px;
+                                    }
+                                </style>
+                                <table class="table custom-table" style="font-size: 18px;     margin-top: 32px; margin-bottom: 0px;">
+                                    <tbody>
+                                        <tr>
+                                            <td>Rnd 1</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/18 • 3/21</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Rnd 2</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/22 • 3/23</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sweet 16</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/27 • 3/28</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Elite 8</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/29 • 3/30</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>

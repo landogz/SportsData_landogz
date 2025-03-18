@@ -75,7 +75,7 @@
                                         <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
                                         <a href="{{url('blogdetails7')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">
-                                            <span class="date">12</span>
+                                            <span class="date">18</span>
                                             <span class="month">Mar</span>
                                         </div>
                                     </div>
@@ -234,7 +234,7 @@
                     </div>
                     <div class="col-xl-3 col-lg-3">
                         <div class="blog-sidebar">
-                            <div class="single-sidebar">
+                            {{-- <div class="single-sidebar">
                                 <h4 class="title">Conference Tipoff</h4>
                                 <ul class="category-sidebar">
                                     <li>
@@ -290,6 +290,40 @@
                                         </div>
                                     </li>
                                 </ul>
+                            </div> --}}
+                            <div class="single-sidebar">
+                                {{-- <h4 class="title">Conference Tipoff</h4> --}}
+                                <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
+                                <style>
+                                    .custom-table td{
+                                        height: 40px;
+                                        font-size: 18px;
+                                    }
+                                </style>
+                                <table class="table custom-table" style="font-size: 18px;     margin-top: 32px; margin-bottom: 0px;">
+                                    <tbody>
+                                        <tr>
+                                            <td>Rnd 1</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/18 • 3/21</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Rnd 2</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/22 • 3/23</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sweet 16</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/27 • 3/28</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Elite 8</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/29 • 3/30</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>
