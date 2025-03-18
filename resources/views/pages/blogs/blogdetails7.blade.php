@@ -48,6 +48,7 @@
 p a{
     color: #ff6000;
 }
+
 </style>
 
         <!-- breadcrumb begin -->
@@ -77,7 +78,7 @@ p a{
             <div class="container">
                 <div class="row">
                     <div class="col-xl-9 col-lg-9">
-                        <div class="single-blog">
+                        <div class="single-blog" style="padding: 35px;">
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
                                 <div class="post-date">
@@ -92,7 +93,7 @@ p a{
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 12 Mar 2025
+                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 18 Mar 2025
                                     </li>
                                     <li>
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 9:00 AM
@@ -101,7 +102,7 @@ p a{
                                 
                                 <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games.   Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  [ EC | WC ] </p>
                                 
-                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/10 the West owns the East tallying a<br>190-148 Su win-loss since the start of the 2024 campaign.
+                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/17 the West owns the East tallying a<br>197-151 Su win-loss since the start of the 2024 campaign.
                                 </p>
 
                                 <p>The inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>67-93 $ATS</strong> YTD ledger thus far.</p>
@@ -110,12 +111,12 @@ p a{
 
                                  <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    <span style="background-color: white;color: black;padding: 15px 10px;">22-42 $ATS as Unrested Foes 2nd Half NBA Season</span>
+                                    <span style="background-color: white;color: black;padding: 15px 10px;">26-48 $ATS as Unrested Foes 2nd Half NBA Season</span>
                                 </p>
 
-                                <p>The fog thickens and confusion compounds when these energy starved teams face Foes off a Su$ Win gasping at a paltry ratio of <strong>6-25 $ATS</strong>. Finally, the suffocation intensifies if that Foes Su$ Win was off an immediate non-division game because this added item nearly turns out the lights sporting a dizzying <strong>2-20 $ATS</strong> tally.</p>
-                                <p>On Tuesday 3/11, 3-three unrested EC teams took to the floor… Brooklyn « Washington « Indiana all qualified in various roles highlighted above and 3-three more unrested EC clubs play on Saturday 3/15.</p>
-                                <p>Time for us now to Rest UP and plot our path to collect some $Wins so we can enjoy those peaceful easy feelin evenings – C’mon Chuck – Lets Do It Again</p>
+                                <p>The fog thickens and confusion compounds when these energy starved teams face Foes off a Su$ Win gasping at a paltry ratio of <strong>7-28 $ATS</strong>. Finally, the suffocation intensifies if that Foes Su$ Win was off an immediate non-division game because this added item nearly turns out the lights sporting a dizzying <strong>2-23 $ATS</strong> tally.</p>
+                                <p>This upcoming week 11-eleven teams will try to overcome the energy issues.  On Wednesday 3/19, 1-one unrested EC team will take to the floor… Cleveland and 3-three more unrested EC clubs play on Thursday 3/20.</p>
+                                <p>Time for us now to Rest UP and continue plotting our path collecting some $Wins and Zs so we can enjoy some more of those peaceful easy feelin days – C’mon Chuck – No Stoppin Now ... Lets Do It Again Baby!!</p>
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
@@ -181,61 +182,38 @@ p a{
                     <div class="col-xl-3 col-lg-3">
                         <div class="blog-sidebar">
                             <div class="single-sidebar">
-                                <h4 class="title">Conference Tipoff</h4>
-                                <ul class="category-sidebar">
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">American</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                    <span class="text">Big East</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">Big Ten</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li><br>
-                                    <li>
-                                        <div class="row" style="margin: 10px 0px;">
-                                            <div class="col-xl-3 col-lg-3">
-                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
-                                            </div>
-                                            <div class="col-xl-6 col-lg-6">
-                                                <span class="text">SEC</span>
-                                            </div>
-                                            <div class="col-xl-3 col-lg-3">
-                                                <span class="number">3/12</span>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
+                                {{-- <h4 class="title">Conference Tipoff</h4> --}}
+                                <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
+                                <style>
+                                    .custom-table td{
+                                        height: 40px;
+                                        font-size: 18px;
+                                    }
+                                </style>
+                                <table class="table custom-table" style="font-size: 18px;     margin-top: 32px; margin-bottom: 0px;">
+                                    <tbody>
+                                        <tr>
+                                            <td>Rnd 1</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/18 • 3/21</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Rnd 2</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/22 • 3/23</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sweet 16</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/27 • 3/28</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Elite 8</td>
+                                            <td style="    text-align: center;">>></td>
+                                            <td>3/29 • 3/30</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>
