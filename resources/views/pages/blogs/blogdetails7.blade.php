@@ -82,7 +82,7 @@ p a{
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
                                 <div class="post-date">
-                                    <span class="date">12</span>
+                                    <span class="date">18</span>
                                     <span class="month">Mar</span>
                                 </div>
                             </div>
@@ -105,7 +105,7 @@ p a{
                                 <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/17 the West owns the East tallying a<br>197-151 Su win-loss since the start of the 2024 campaign.
                                 </p>
 
-                                <p>The inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>67-93 $ATS</strong> YTD ledger thus far.</p>
+                                <p>The inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>72-99 $ATS</strong> YTD ledger thus far.</p>
 
                                 <p>The sheer horror of unrested EC teams becomes illustrated when we isolate them in the 2nd half of the season. Since 2/19 sleepwalking unrested EC clubs are regularly hemorrhaging money at a rate of</p>
 
@@ -185,32 +185,54 @@ p a{
                                 {{-- <h4 class="title">Conference Tipoff</h4> --}}
                                 <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
                                 <style>
-                                    .custom-table td{
-                                        height: 40px;
+                                    .custom-table {
                                         font-size: 18px;
+                                        margin-top: 32px;
+                                        margin-bottom: 0px;
+                                        width: 100%;
+                                        table-layout: fixed; /* Ensures column widths are respected */
+                                    }
+                                
+                                    .custom-table col:first-child {
+                                        width: 50px;
+                                    }
+                                
+                                    .custom-table td {
+                                        height: 40px;
+                                        padding: 30px; /* Adds spacing */
+                                    }
+                                
+                                    .custom-table td:nth-child(2) {
+                                        text-align: center;
                                     }
                                 </style>
-                                <table class="table custom-table" style="font-size: 18px;     margin-top: 32px; margin-bottom: 0px;">
+                                
+                                <table class="table custom-table">
+                                    <colgroup>
+                                        <col style="width: 40%;">
+                                        <col style="width: 10%;">
+                                        <col style="width: 50%;">
+                                    </colgroup>
                                     <tbody>
                                         <tr>
                                             <td>Rnd 1</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/18 • 3/21</td>
+                                            <td>•</td>
+                                            <td>3/18 >> 3/21</td>
                                         </tr>
                                         <tr>
                                             <td>Rnd 2</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/22 • 3/23</td>
+                                            <td>•</td>
+                                            <td>3/22 >> 3/23</td>
                                         </tr>
                                         <tr>
                                             <td>Sweet 16</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/27 • 3/28</td>
+                                            <td>•</td>
+                                            <td>3/27 >> 3/28</td>
                                         </tr>
                                         <tr>
                                             <td>Elite 8</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/29 • 3/30</td>
+                                            <td>•</td>
+                                            <td>3/29 >> 3/30</td>
                                         </tr>
                                     </tbody>
                                 </table>

@@ -147,32 +147,54 @@
                                 {{-- <h4 class="title">Conference Tipoff</h4> --}}
                                 <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
                                 <style>
-                                    .custom-table td{
-                                        height: 40px;
+                                    .custom-table {
                                         font-size: 18px;
+                                        margin-top: 32px;
+                                        margin-bottom: 0px;
+                                        width: 100%;
+                                        table-layout: fixed; /* Ensures column widths are respected */
+                                    }
+                                
+                                    .custom-table col:first-child {
+                                        width: 50px;
+                                    }
+                                
+                                    .custom-table td {
+                                        height: 40px;
+                                        padding: 30px; /* Adds spacing */
+                                    }
+                                
+                                    .custom-table td:nth-child(2) {
+                                        text-align: center;
                                     }
                                 </style>
-                                <table class="table custom-table" style="font-size: 18px;     margin-top: 32px; margin-bottom: 0px;">
+                                
+                                <table class="table custom-table">
+                                    <colgroup>
+                                        <col style="width: 40%;">
+                                        <col style="width: 10%;">
+                                        <col style="width: 50%;">
+                                    </colgroup>
                                     <tbody>
                                         <tr>
                                             <td>Rnd 1</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/18 • 3/21</td>
+                                            <td>•</td>
+                                            <td>3/18 >> 3/21</td>
                                         </tr>
                                         <tr>
                                             <td>Rnd 2</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/22 • 3/23</td>
+                                            <td>•</td>
+                                            <td>3/22 >> 3/23</td>
                                         </tr>
                                         <tr>
                                             <td>Sweet 16</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/27 • 3/28</td>
+                                            <td>•</td>
+                                            <td>3/27 >> 3/28</td>
                                         </tr>
                                         <tr>
                                             <td>Elite 8</td>
-                                            <td style="    text-align: center;">>></td>
-                                            <td>3/29 • 3/30</td>
+                                            <td>•</td>
+                                            <td>3/29 >> 3/30</td>
                                         </tr>
                                     </tbody>
                                 </table>
