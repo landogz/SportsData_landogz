@@ -72,6 +72,42 @@
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-9.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails9')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">19</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails9')}}" class="title">Bettor Than Flipping A Coin</a>
+                                        <p>C’mon there must be something better than flipping a coin when it comes to the March Madness brackets. Whether you are a college basketball fanatic or casual fan flowing with the frenzy of the fast pace bracket...</p>
+                                        <a href="{{url('blogdetails9')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-8.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails8')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">19</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails8')}}" class="title">Rallying For The Win 2 x 2</a>
+                                        <p>Of the few mind-boggling feelings that stimulates memorable experiences ‘winning’ is certainly in the top 3 for many. For we strive to win in most aspects of our lives including the daily commute...</p>
+                                        <a href="{{url('blogdetails8')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
                                         <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
                                         <a href="{{url('blogdetails7')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">
