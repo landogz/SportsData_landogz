@@ -40,6 +40,14 @@ class HomeController extends Controller
     public function blogdetails7(){
         return view('pages.blogs.blogdetails7');
     }
+    public function blogdetails8(){
+        return view('pages.blogs.blogdetails8');
+    }
+    
+    public function blogdetails9(){
+        return view('pages.blogs.blogdetails9');
+    }
+    
     
     public function index(){
 

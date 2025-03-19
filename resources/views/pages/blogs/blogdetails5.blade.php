@@ -185,32 +185,7 @@
                         <div class="blog-sidebar">
                             
                             @include('pages.blogs.first_sidebar')
-                            <div class="single-sidebar">
-                                <h4 class="title">Yesterday Winners</h4>
-                                <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:0px;">
-                                       
-                                    <div class="container ran-cont">
-                                        <div class="tab-content" id="rank-tabContent">
-                                            <div class="tab-pane fade show active" id="rank-all" role="tabpanel" aria-labelledby="rank-all-tab">
-                                                <div class="all-members">
-                                                    <div id="capper-container"  class="row g-lg-0 g-5" style="justify-content:center; margin-top: 0px;">
-                                                            <!-- Dynamically populated capper data will go here -->
-                                                        </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-sidebar">
-                                <h4 class="title">Important Links</h4>
-                                <div class="tags">
-                                    <a href="#">CFB Playoffs</a>
-                                    <a href="#">NFL Touchdown</a>
-                                    <a href="#">Results Center</a>
-                                    <a href="#">All Time</a>
-                                </div>
-                            </div>
+                         
                         </div>
                     </div>
                 </div>

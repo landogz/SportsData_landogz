@@ -29,6 +29,8 @@ Route::get('/blogdetails3','HomeController@blogdetails3')->name('blogdetails3');
 Route::get('/blogdetails5','HomeController@blogdetails5')->name('blogdetails5');
 Route::get('/blogdetails6','HomeController@blogdetails6')->name('blogdetails6');
 Route::get('/blogdetails7','HomeController@blogdetails7')->name('blogdetails7');
+Route::get('/blogdetails8','HomeController@blogdetails8')->name('blogdetails8');
+Route::get('/blogdetails9','HomeController@blogdetails9')->name('blogdetails9');
 
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
@@ -110,7 +112,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 	
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
-    Route::get('/register', 'register')->name('register');
+	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::get('/logintest', 'logintest')->name('logintest');
