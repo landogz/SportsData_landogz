@@ -182,62 +182,8 @@ p a{
                     </div>
                     <div class="col-xl-3 col-lg-3">
                         <div class="blog-sidebar">
-                            <div class="single-sidebar">
-                                {{-- <h4 class="title">Conference Tipoff</h4> --}}
-                                <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">
-                                <style>
-                                    .custom-table {
-                                        font-size: 18px;
-                                        margin-top: 32px;
-                                        margin-bottom: 0px;
-                                        width: 100%;
-                                        table-layout: fixed; /* Ensures column widths are respected */
-                                    }
-                                
-                                    .custom-table col:first-child {
-                                        width: 50px;
-                                    }
-                                
-                                    .custom-table td {
-                                        height: 40px;
-                                        padding: 30px; /* Adds spacing */
-                                    }
-                                
-                                    .custom-table td:nth-child(2) {
-                                        text-align: center;
-                                    }
-                                </style>
-                                
-                                <table class="table custom-table">
-                                    <colgroup>
-                                        <col style="width: 40%;">
-                                        <col style="width: 10%;">
-                                        <col style="width: 50%;">
-                                    </colgroup>
-                                    <tbody>
-                                        <tr>
-                                            <td>Rnd 1</td>
-                                            <td>•</td>
-                                            <td>3/18 >> 3/21</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Rnd 2</td>
-                                            <td>•</td>
-                                            <td>3/22 >> 3/23</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Sweet 16</td>
-                                            <td>•</td>
-                                            <td>3/27 >> 3/28</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Elite 8</td>
-                                            <td>•</td>
-                                            <td>3/29 >> 3/30</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                            
+                            @include('pages.blogs.first_sidebar')
                             <div class="single-sidebar">
                                 <h4 class="title">Yesterday Winners</h4>
                                 <div class="authority bettor-ranking" style="display: block;padding: 0px 0 !important;margin-top:0px;">
