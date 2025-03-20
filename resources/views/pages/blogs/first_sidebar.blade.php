@@ -1,3 +1,11 @@
+<style>
+@media (max-width: 767.98px) {
+   #capper-container{
+    margin-top: 45px !important;
+    }
+}
+</style>
+
 <div class="single-sidebar">
     {{-- <h4 class="title">Conference Tipoff</h4> --}}
     <img src="{{ asset('img/blog/march.png') }}" alt="" style="width: 100%;height: auto;">

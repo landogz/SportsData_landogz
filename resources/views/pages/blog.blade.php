@@ -98,7 +98,7 @@
                                         </div>
                                     </div>
                                     <div class="part-text">
-                                        <a href="{{url('blogdetails8')}}" class="title">Rallying For The Win 2 x 2</a>
+                                        <a href="{{url('blogdetails8')}}" class="title">Rallying 2x2 For The Win</a>
                                         <p>Of the few mind-boggling feelings that stimulates memorable experiences ‘winning’ is certainly in the top 3 for many. For we strive to win in most aspects of our lives including the daily commute...</p>
                                         <a href="{{url('blogdetails8')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
