@@ -87,7 +87,7 @@ p a{
                                 </div>
                             </div>
                             <div class="part-text">
-                                <a href="#" class="title">Rallying For The Win 2 x 2</a>
+                                <a href="#" class="title">Rallying 2 x 2 For The Win</a>
                                 <ul class="meta-info">
                                     <li>
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
@@ -100,13 +100,14 @@ p a{
                                     </li>
                                 </ul>
                                 
-                                <p>Of the few mind-boggling feelings that stimulates memorable experiences ‘winning’ is certainly in the top 3 for many.  For we strive to win in most aspects of our lives including the daily commute, our jobs while rooting our children’s achievements.                                </p>
+                                <p>Of the few experiences that stimulates lasting memories ‘winning’ is likely in the top 3 for many.  For we strive to win in most aspects of our lives including the daily commute, our jobs while rooting our children’s achievements.</p>
                                 
                                 <p>Achieving an Auto-Bid to the Big Dance is no small feat in itself and cherished above all for the fact that the entry was earned via a W rather awarded by a subjective committee at the defeat of others downfall.  </p>
 
-                                <p>This year’s version of the Dance includes 36 teams [ playing off Su Loss ] wishing they punched a winning ticket.</p>
-                                <p>Rallying off the Win is where we find teams exciting to carry that momentum into the opening round.  Especially when their ticket was forged from adversity of winning a close game [ by a Bucket or less ]. </p>
-                                <p>The intense win electrifies the teams with enthusiasm evidenced by this emotion carried into the tourney by the fact that since 2000</p>
+                                <p>Achieving an Auto-Bid to the Big Dance is no small feat in itself and cherished above all for the fact that the entry was earned via a crowning Conference title game rather awarded by a subjective committee at the defeat of other teams pitfalls.                                  </p>
+                                <p>This year’s collection of Dancers includes 36 teams [ playing off Su Loss ] wishing they punched a winning ticket.</p>
+                                <p>Rallying off the Win is where we find teams exciting and they carry that momentum into the opening round.  Especially when their ticket was forged from adversity of winning a close game [ by a Bucket or less ].  </p>
+                                <p>The intense win electrifies these teams as they coalesce that can-do mentality into the tourney first-round evidenced by the fact that since 2000 </p>
 
                                  <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
@@ -114,12 +115,13 @@ p a{
                                         </span>
                                 </p>
 
-                                <p>Fortunately we do not need to scour the matchups searching for this Mighty Dog because we already know that the 2025 edition of Underdog play is powered by the <strong>Zips of Akron</strong>.  Yes they overcame a hard fought battle vs. Miami Oh in the Mac Conference Title game last Saturday.</p>
-                                <p>We take comfort in knowing the Zips are battle tested inside this Mighty Magic Doggie move as they stand 1-1 $ATS having lost their last opportunity to the fierce foe from the Big East in Creighton.  </p>
-                                <p>The Blue Jays struggle as a doggies having been grounded in 2 of their last 10 flights [ <strong>2-8 $ATS</strong> ] while they are formidable NCAA Tourney favorites owning a 7-2 $ATS ledger L9 and they flattened Akron in the role as a favorite last year.</p>
-                                <p>This year Akron rumbles with Arizona who is coming off a Su Loss yet will feel far superior to this Mid Major Mac Conference tourney wanna-be Zips club.  Arizona slept walk thru the regular season and they are a paltry <strong>2-11 $ATS</strong> including <strong>1-8 L9 $ATS</strong> when giving away points to Big Dance partners.</p>
-                                <p>Our fortunes get fancier noting teams bringing the energy from a ‘found a way to get it done’ gritty kinda win and now taking doubles [ +10 > points ] elevates to <strong>15-3 $ATS</strong>.  When our teams enter the fray feeling the confidence from executing an expected Su favorite victory sees us soar to <strong>12-1 $ATS</strong> winning heights.</p>
-                                <p>We take the floor this Friday knowing full well There’s No Need to Fear … Mighty Underdog is Here … May The Ball Bounce Our Way!</p>
+                                <p>Fortunately, the 2025 March Madness tournament presents a qualifying matchup in the Mighty Underdog role powered by the <strong>Zips of Akron</strong>.  Yes they overcame a hard fought battle vs. Miami Oh in the Mac Conference Title game last Saturday.</p>
+                                <p>We take comfort in knowing the Akron is battle tested inside this Mighty Magic doggie system as they own a <strong>1-1 $ATS</strong> record having lost their last opportunity to the fierce foe Creighton Blue Jays from the Big East Conference.  </p>
+                                <p>Bonus notes:  The Blue Jays struggle as tourney doggies going <strong>2-8 $ATS</strong> L10 games while dominating as a favorite. They are formidable NCAA Tourney favs owning a <strong>7-2 $ATS</strong> L9 ledger and they flattened Akron as favorites last year.</p>
+                                <p>This year Akron rumbles with Arizona who is coming off a Su Loss yet will feel far superior to this Mac Conference Mid Major Double Champion Zips club [ won the Mac regular and post season ].  </p>
+                                <p>Arizona slept walk thru the regular season and they are a paltry <strong>2-11 $ATS</strong> including <strong>1-8 L9 $ATS</strong> when giving away points to Big Dance partners.</p>
+                                <p>Our fortunes get fancier noting teams bringing elevated energy from a gritty ‘found a way to get it done’ kinda win and now taking doubles [ +10 > points ] elevates us to <strong>15-3 $ATS</strong>.  Finally, if our Mighty Doggie was installed as the favorite last game like Akron, we soar to <strong>12-1 $ATS</strong> winning heights.</p>
+                                <p>We take the floor this Friday knowing full well There’s No Need to Fear … Mighty Underdog is Here … Let’s Go Akron  - May The Ball Bounce Our Way!</p>
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
