@@ -72,6 +72,24 @@
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-10.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails10')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">22</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails10')}}" class="title">Blinded By Fury … Fork It</a>
+                                        <p>Come this Sunday, the NBA will enter the final three-week stretch run towards the end of the regular season culminating on Sunday April 13th.  Half the league is playing for the next season while the others are chillin like a villains...</p>
+                                        <a href="{{url('blogdetails10')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
                                         <img src="{{ asset('img/blog/blog-9.jpg') }}" alt="">
                                         <a href="{{url('blogdetails9')}}"><i class="far fa-eye"></i></a>
                                         <div class="post-date">

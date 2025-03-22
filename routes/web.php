@@ -31,6 +31,7 @@ Route::get('/blogdetails6','HomeController@blogdetails6')->name('blogdetails6');
 Route::get('/blogdetails7','HomeController@blogdetails7')->name('blogdetails7');
 Route::get('/blogdetails8','HomeController@blogdetails8')->name('blogdetails8');
 Route::get('/blogdetails9','HomeController@blogdetails9')->name('blogdetails9');
+Route::get('/blogdetails10','HomeController@blogdetails10')->name('blogdetails10');
 
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
