@@ -81,7 +81,7 @@
                                     </div>
                                     <div class="part-text">
                                         <a href="{{url('blogdetails10')}}" class="title">Blinded By Fury … Fork It</a>
-                                        <p>Come this Sunday, the NBA will enter the final three-week stretch run towards the end of the regular season culminating on Sunday April 13th.  Half the league is playing for the next season while the others are chillin like a villains...</p>
+                                        <p>Come this Sunday, the NBA will enter the final three-week stretch run towards the end of the regular season culminating on Sunday April 13th.  Half the league is playing for the next season while the others ...</p>
                                         <a href="{{url('blogdetails10')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
