@@ -21,7 +21,7 @@ use App\Http\Controllers\CommentController;
 |
 */
 
-Route::get('/blogstest', [BlogPostController::class, 'index'])->name('pages.blogs.index');
+Route::get('/blog', [BlogPostController::class, 'index'])->name('pages.blogs.index');
 Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
 
 Route::middleware('auth')->group(function () {
@@ -38,7 +38,7 @@ Route::middleware('auth')->group(function () {
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
-Route::get('/blog','HomeController@blog')->name('blog');
+// Route::get('/blog','HomeController@blog')->name('blog');
 Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
 Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');
 Route::get('/blogdetails2','HomeController@blogdetails2')->name('blogdetails2');
