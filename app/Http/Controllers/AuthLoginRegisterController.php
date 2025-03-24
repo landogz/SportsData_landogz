@@ -35,6 +35,11 @@ class AuthLoginRegisterController extends Controller
         return view('auth.register');
     }
 
+    public function redirectTo()
+    {
+        return request('redirect') ?? route('home');
+    }
+
     /**
      * Store a new user.
      *
@@ -139,18 +144,17 @@ class AuthLoginRegisterController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
     
-            // Check user privilege
-            $user = Auth::user(); // Get the authenticated user
-    
-            if ($user->privilege === 'User') {
-                // Redirect to the home page if the privilege is 'Users'
-                return redirect()->route('member')
-                    ->withInfo('You have been redirected to the home page due to your privilege.');
-            } else {
-                // Redirect to the dashboard for all other privileges
-                return redirect()->route('dashboard')
-                    ->withSuccess('You have successfully logged in!');
+            $user = Auth::user();
+
+            if (!$user) {
+                return redirect()->route('login')->with('error', 'Please log in first.');
             }
+            
+            // Determine redirect URL (use provided redirect or fallback)
+            $redirectUrl = $request->input('redirect') ?? ($user->privilege === 'User' ? route('member') : route('dashboard'));
+            
+            // Redirect with success message
+            return redirect()->to($redirectUrl)->with('success', 'You have successfully logged in!');
         }
 
         return back()->withErrors([
