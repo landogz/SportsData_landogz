@@ -1,7 +1,10 @@
 
 @extends('layouts.default')
 @section('content')
-
+@php
+    use Carbon\Carbon;
+    $currentDate = Carbon::now('America/New_York');
+@endphp
   <!-- responsive -->
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/blog-responsive.css">
