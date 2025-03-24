@@ -48,6 +48,8 @@
         </form>
     </div>
     <script>
-        CKEDITOR.replace('body');
+        CKEDITOR.replace('body', {
+            startupMode: 'source' // Automatically show Source mode on load
+        });
     </script>
 @endsection
