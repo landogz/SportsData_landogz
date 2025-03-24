@@ -7,6 +7,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
 use App\Http\Controllers\AllTimeController;
 use App\Http\Controllers\MembersController;
+use App\Http\Controllers\BlogPostController;
+use App\Http\Controllers\CommentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,6 +20,21 @@ use App\Http\Controllers\MembersController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/blogstest', [BlogPostController::class, 'index'])->name('pages.blogs.index');
+Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/blogs/list', [BlogPostController::class, 'adminIndex'])->name('blogs.admin.index');
+    Route::get('/blogs/create', [BlogPostController::class, 'create'])->name('blogs.create');
+    Route::post('/blogs/store', [BlogPostController::class, 'store'])->name('blogs.store');
+
+    Route::get('/blogs/edit/{id}', [BlogPostController::class, 'edit'])->name('blogs.edit');
+    Route::post('/blogs/update/{id}', [BlogPostController::class, 'update'])->name('blogs.update');
+    Route::delete('/blogs/delete/{id}', [BlogPostController::class, 'destroy'])->name('blogs.delete');
+	Route::post('/blogs/{id}/comment', [CommentController::class, 'store'])->name('comment.store');
+});
+
 
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');

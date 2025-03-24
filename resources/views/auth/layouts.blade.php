@@ -133,6 +133,13 @@
           </li>
         </ul>
       </li>
+      
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="{{ url('/blogs/list') }}">
+          <i class="bi bi-grid"></i>
+          <span>Blogs</span>
+        </a>
+      </li>
 
       <li class="nav-item">
         <a class="nav-link collapsed" href="{{ route('mlbsettings') }}">

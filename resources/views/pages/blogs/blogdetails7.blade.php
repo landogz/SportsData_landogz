@@ -82,7 +82,7 @@ p a{
                             <div class="part-img">
                                 <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
                                 <div class="post-date">
-                                    <span class="date">18</span>
+                                    <span class="date">24</span>
                                     <span class="month">Mar</span>
                                 </div>
                             </div>
@@ -93,30 +93,34 @@ p a{
                                         <span class="icon"><i class="far fa-user"></i></span> Posted by <a href="#">Marc Lawrence Jr</a>
                                     </li>
                                     <li>
-                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 18 Mar 2025
+                                        <span class="icon"><i class="far fa-calendar-alt"></i></span> Date : 24 Mar 2025
                                     </li>
                                     <li>
                                         <span class="icon"><i class="far fa-clock"></i></span> Time : 9:00 AM
                                     </li>
                                 </ul>
                                 
-                                <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games.   Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  [ EC | WC ] </p>
+                                <p>How Much Longer Chuck ... Man, But I’m Tired ... Cannot Wait to get Back Home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games.   Fans of the Eastern Conference must also be growing tired of watching their favorite teams continuing to falter vs. the superior Western Conference this season.  [ EC | WC ]
+                                </p>
                                 
-                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Monday 3/17 the West owns the East tallying a<br>197-151 Su win-loss since the start of the 2024 campaign.
+                                <p style="text-align:center;font-weight:800;    color: #ff6000;">Thru Sunday 3/23 the West owns the East tallying a<br>219-169 Su Win-loss since the start of the 2024 campaign
+                                    
                                 </p>
 
-                                <p>The inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>72-99 $ATS</strong> YTD ledger thus far.</p>
+                                <p>he inferior ability of EC teams is magnified when squads are tested in back-to-back scheduled games logging a <strong>74-104 $ATS</strong> YTD ledger thus far.
+                                </p>
 
                                 <p>The sheer horror of unrested EC teams becomes illustrated when we isolate them in the 2nd half of the season. Since 2/19 sleepwalking unrested EC clubs are regularly hemorrhaging money at a rate of</p>
 
                                  <p class="marked" style="text-align:center;font-size: 25px;font-weight: 700;margin-bottom:30px;">
                                     <i class="fas fa-quote-left qout"></i>
-                                    <span style="background-color: white;color: black;padding: 15px 10px;">26-48 $ATS as Unrested Foes 2nd Half NBA Season</span>
+                                    <span style="background-color: white;color: black;padding: 15px 10px;">28-53 $ATS as Unrested Foes 2nd Half NBA Season</span>
                                 </p>
 
-                                <p>The fog thickens and confusion compounds when these energy starved teams face Foes off a Su$ Win gasping at a paltry ratio of <strong>7-28 $ATS</strong>. Finally, the suffocation intensifies if that Foes Su$ Win was off an immediate non-division game because this added item nearly turns out the lights sporting a dizzying <strong>2-23 $ATS</strong> tally.</p>
-                                <p>This upcoming week 11-eleven teams will try to overcome the energy issues.  On Wednesday 3/19, 1-one unrested EC team will take to the floor… Cleveland and 3-three more unrested EC clubs play on Thursday 3/20.</p>
-                                <p>Time for us now to Rest UP and continue plotting our path collecting some $Wins and Zs so we can enjoy some more of those peaceful easy feelin days – C’mon Chuck – No Stoppin Now ... Lets Do It Again Baby!!</p>
+                                <p>The fog thickens and confusion compounds when these energy starved teams face Foes off a Su$ Win gasping at a paltry ratio of <strong>9-35 $ATS</strong>. Finally, the suffocation intensifies if that Foes Su$ Win was off an immediate non-division game because this added item nearly turns out the lights sporting a dizzying <strong>3-25 $ATS</strong> tally.</p>
+                                <p>On Monday 3/24, 3-three unrested EC teams take the floor… Boston « Philadelphia « Toronto « all qualify in various roles highlighted above and 1-one more unrested EC club plays Tuesday 3/25.  Overall there are 11-Eleven opportunities this week.</p>
+                                <p>Time for us now to Rest UP and plot our path to collect some $Wins so we can enjoy those peaceful easy feelin evenings – C’mon Chuck – Lets Keep Magic Bus Rollin … !!
+                                </p>
                                 
                                 <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>

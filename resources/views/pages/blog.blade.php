@@ -69,6 +69,25 @@
                 <div class="row">
                     <div class="col-xl-9 col-lg-9">
                         <div class="row"  style="row-gap: 33px !important;">
+                            
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails7')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">24</span>
+                                            <span class="month">Mar</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="{{url('blogdetails7')}}" class="title">Are We There Yet</a>
+                                        <p>How Much Longer Chuck ... Man, But I’m Tired ... Cannot Wait to get Back Home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games...</p>
+                                        <a href="{{url('blogdetails7')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                        <span class="text">Reading Time less than 2 mins</span>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="col-xl-6 col-lg-6 col-md-6">
                                 <div class="single-blog">
                                     <div class="part-img">
@@ -119,24 +138,6 @@
                                         <a href="{{url('blogdetails8')}}" class="title">Rallying 2x2 For The Win</a>
                                         <p>Of the few mind-boggling feelings that stimulates memorable experiences ‘winning’ is certainly in the top 3 for many. For we strive to win in most aspects of our lives including the daily commute...</p>
                                         <a href="{{url('blogdetails8')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                        <span class="text">Reading Time less than 2 mins</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-lg-6 col-md-6">
-                                <div class="single-blog">
-                                    <div class="part-img">
-                                        <img src="{{ asset('img/blog/blog-7.jpg') }}" alt="">
-                                        <a href="{{url('blogdetails7')}}"><i class="far fa-eye"></i></a>
-                                        <div class="post-date">
-                                            <span class="date">18</span>
-                                            <span class="month">Mar</span>
-                                        </div>
-                                    </div>
-                                    <div class="part-text">
-                                        <a href="{{url('blogdetails7')}}" class="title">Are We There Yet</a>
-                                        <p>How Much Longer Chuck ... Man, But Im Tired ... Cannot Wait to get Back home and Relax ... are just a few of the anxious thoughts of weary NBA travelers navigating the commotion of road games...</p>
-                                        <a href="{{url('blogdetails7')}}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                         <span class="text">Reading Time less than 2 mins</span>
                                     </div>
                                 </div>
