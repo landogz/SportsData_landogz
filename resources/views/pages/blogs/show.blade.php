@@ -159,7 +159,7 @@
                                         </div>
                                         <div class="part-text">
                                             <span class="commentor-name">{{ $comment->user->name }}</span>
-                                            <span class="comment-date">{{ \Carbon\Carbon::parse($comment->created_at)->format('m/d/Y @ h:i A') }}</span>
+                                            <span class="comment-date">{{ Carbon::parse($comment->created_at)->timezone('America/New_York')->format('m/d/Y @ h:i A') }}</span>
                                             <p>{{ $comment->comment }}</p>
                                         </div>
                                     </div>
