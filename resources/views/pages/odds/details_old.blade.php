@@ -264,7 +264,6 @@ if($startOfWeek == null){
                                         alt="{{ $odd_team_data->game_result }}" 
                                         loading="lazy"   style="width: 23px !important;"
                                         class="desktop-image1">
-                                    <span style="margin-top: 8px;">
                                 @endif
                             
                                 @endif
