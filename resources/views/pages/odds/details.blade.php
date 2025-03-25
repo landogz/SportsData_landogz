@@ -156,7 +156,7 @@ $today = \Carbon\Carbon::now();
                                             {{ 
                                                 (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                                 ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : ' ' 
+                                                : '' 
                                             }}
         
                                         </span>
