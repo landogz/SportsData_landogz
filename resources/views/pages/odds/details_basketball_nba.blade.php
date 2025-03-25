@@ -304,7 +304,7 @@ if($startOfWeek == null){
                             @endif
 
                        
-                        @endif
+                        @endif 
                                 
                                 
                                 {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
