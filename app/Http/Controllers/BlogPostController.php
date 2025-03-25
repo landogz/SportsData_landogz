@@ -31,6 +31,7 @@ class BlogPostController extends Controller
             'title' => 'required|string|max:255',
             'body' => 'required',
             'author' => 'required|string|max:255',
+            'reading' => 'required|string|max:255',
             'published_at' => 'required|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -44,6 +45,7 @@ class BlogPostController extends Controller
             'title' => $request->title,
             'body' => $request->body,
             'author' => $request->author,
+            'reading' => $request->reading,
             'image' => $imagePath,
             'published_at' =>  Carbon::parse($request->published_at),
         ]);
@@ -64,6 +66,7 @@ class BlogPostController extends Controller
             'title' => 'required|string|max:255',
             'body' => 'required',
             'author' => 'required|string|max:255',
+            'reading' => 'required|string|max:255',
             'published_at' => 'required|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -79,6 +82,7 @@ class BlogPostController extends Controller
             'title' => $request->title,
             'body' => $request->body,
             'author' => $request->author,
+            'reading' => $request->reading,
             'published_at' =>  Carbon::parse($request->published_at),
         ]);
     

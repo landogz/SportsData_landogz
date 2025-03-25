@@ -27,6 +27,12 @@
             <input type="text" name="author" id="author" class="form-control" placeholder="Author name" required>
         </div>
 
+        <!-- reading -->
+        <div class="form-group mb-3">
+            <label for="author">Reading Time:</label>
+            <input type="text" name="reading" id="reading" class="form-control" value="{{ $post->reading }}" required>
+        </div>
+
           <!-- Date -->
           <div class="form-group mb-3">
             <label for="published_at">Published Date:</label>

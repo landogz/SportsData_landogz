@@ -18,6 +18,7 @@ class CreateBlogPostsTable extends Migration
             $table->string('title');
             $table->text('body'); // HTML body
             $table->string('author');
+            $table->string('reading');
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });

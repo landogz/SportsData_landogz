@@ -19,6 +19,13 @@
                 <label for="author">Author:</label>
                 <input type="text" name="author" class="form-control" value="{{ $post->author }}" required>
             </div>
+
+            <!-- reading -->
+            <div class="form-group mb-3">
+                <label for="author">Reading Time:</label>
+                <input type="text" name="reading" class="form-control" value="{{ $post->reading }}" required>
+            </div>
+    
     
             <!-- Date -->
             <div class="form-group mb-3">

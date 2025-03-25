@@ -30,6 +30,7 @@
                     <th>Image</th>
                     <th>Title</th>
                     <th>Author</th>
+                    <th>Reading Time</th>
                     <th>Published At</th>
                     <th>Actions</th>
                 </tr>
@@ -46,6 +47,7 @@
                         </td>
                         <td>{{ $post->title }}</td>
                         <td>{{ $post->author }}</td>
+                        <td>{{ $post->reading }}</td>
                         <td>{{ \Carbon\Carbon::parse($post->published_at)->format('F d, Y') }}</td>
                         <td>
                             <a href="{{ route('blogs.edit', $post->id) }}" class="btn btn-primary btn-sm">Edit</a>
