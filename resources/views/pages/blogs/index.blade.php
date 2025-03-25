@@ -84,7 +84,7 @@
                                             <a href="{{ route('blogs.show', $post->id) }}" class="title">{{ $post->title }}</a>
                                             <p>{!! nl2br(e(Str::limit(strip_tags($post->body ?? ''), 150, '...'))) !!}</p>
                                             <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                            <span class="text">Reading Time less than 2 mins</span>
+                                            <span class="text">{{ $post->reading }}</span>
                                         </div>
                                     </div>
                                 </div>

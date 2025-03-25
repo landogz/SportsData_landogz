@@ -199,6 +199,8 @@
         </div>
         <!-- blog end -->
 
+ 
+
         <!-- Modal -->
 <div class="modal fade marquee" id="MARQUEE_modal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true" data-bs-keyboard="false">
     <div class="modal-dialog  modal-lg modal-dialog-centered">
@@ -287,68 +289,70 @@
     </div>
 </div>
 
- 
-        <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
-        <script>
-            	document.getElementById('magic_modal_1').addEventListener('click', function () {
-        var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
-        modal.show();
-    });
 
-    document.getElementById('btnMARQUEE_modal').addEventListener('click', function () {
-        const modals = document.getElementById('MARQUEE_modal');
-        if (modals.classList.contains('show')) {
-            modals.classList.remove('show'); // Remove the "show" class
-            modals.style.display = 'none'; // Hide the modal
-            document.body.classList.remove('modal-open'); // Remove modal-open class from body
-            document.body.style.paddingRight = ''; // Reset padding-right style
-            const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
-            if (backdrop) backdrop.remove();
+<script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
+<script>
+
+
+    $(document).ready(function() {
+
+// Make the AJAX request to the API
+$.ajax({
+    url: '../fetchData_yesterday',
+    type: 'GET',
+    dataType: 'json',
+    success: function(response) {
+        if (response.length > 0) {
+            // Shuffle the array to randomize selection
+            let shuffled = response.sort(() => 0.5 - Math.random());
+            
+            // Pick the first 3 items
+            let selectedItems = shuffled.slice(0, 3);
+
+            // Process and display only the selected items
+            $.each(selectedItems, function(index, item) {
+                var htmlContent = `
+                   <div class="single-authority-member" style="margin-top:40px;">
+                            <div class="part-pic">
+                                <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
+                            </div>
+                            <div class="part-info" style="margin-left: auto;margin-right: auto;">
+                                <span class="member-name">${item.ecapper_name}</span>
+                                <span class="member-designation">
+                                    <span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
+                                </span>
+                            </div>
+                        </div>
+                `;
+                $('#capper-container').append(htmlContent);
+            });
         }
-    });
+    },
+    error: function(xhr, status, error) {
+        console.error('AJAX request failed:', error);
+    }
+});
 
 
-            $(document).ready(function() {
-        
-        // Make the AJAX request to the API
-        $.ajax({
-            url: 'fetchData_yesterday',
-            type: 'GET',
-            dataType: 'json',
-            success: function(response) {
-                if (response.length > 0) {
-                    // Shuffle the array to randomize selection
-                    let shuffled = response.sort(() => 0.5 - Math.random());
-                    
-                    // Pick the first 3 items
-                    let selectedItems = shuffled.slice(0, 3);
-        
-                    // Process and display only the selected items
-                    $.each(selectedItems, function(index, item) {
-                        var htmlContent = `
-                           <div class="single-authority-member" style="margin-top:40px;">
-                                    <div class="part-pic">
-                                        <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
-                                    </div>
-                                    <div class="part-info" style="margin-left: auto;margin-right: auto;">
-                                        <span class="member-name">${item.ecapper_name}</span>
-                                        <span class="member-designation">
-                                            <span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
-                                        </span>
-                                    </div>
-                                </div>
-                        `;
-                        $('#capper-container').append(htmlContent);
-                    });
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error('AJAX request failed:', error);
-            }
-        });
-        
-        
-        });
-        </script>
+});
+
+document.getElementById('magic_modal_1').addEventListener('click', function () {
+var modal = new bootstrap.Modal(document.getElementById('MARQUEE_modal'));
+modal.show();
+});
+
+document.getElementById('btnMARQUEE_modal').addEventListener('click', function () {
+const modals = document.getElementById('MARQUEE_modal');
+if (modals.classList.contains('show')) {
+    modals.classList.remove('show'); // Remove the "show" class
+    modals.style.display = 'none'; // Hide the modal
+    document.body.classList.remove('modal-open'); // Remove modal-open class from body
+    document.body.style.paddingRight = ''; // Reset padding-right style
+    const backdrop = document.querySelector('.modal-backdrop'); // Remove the backdrop
+    if (backdrop) backdrop.remove();
+}
+});
+
+</script>
 
 @endsection
