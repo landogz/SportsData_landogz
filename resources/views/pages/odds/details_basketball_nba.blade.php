@@ -166,7 +166,7 @@ if($startOfWeek == null){
                         </div>
                         <div class="desktop-container22">
                            
-                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-evenly;width: 95%;    font-weight: 600 !important;">
+                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                 @if($odd_team_data->ovun_result !== 'under')
                                     <span style="margin-top: 8px;">

@@ -144,9 +144,20 @@
                                 </ul>
                                 {!! $post->body !!}
 
-                                <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
-                                <a href="#" class="share-btn"><i class="fab fa-instagram"></i></a>
+                                @php
+                                $postUrl = urlencode(url()->current()); // Get the current page URL and encode it
+                                $postTitle = urlencode($post->title);  // Optional: Use the post title in the share message
+                            @endphp
+                            
+                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ $postUrl }}" class="share-btn" target="_blank">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://twitter.com/intent/tweet?url={{ $postUrl }}&text={{ $postTitle }}" class="share-btn" target="_blank">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="https://www.instagram.com/" class="share-btn" target="_blank">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
                             </div>
                         </div>
                         <div class="comment-area">
