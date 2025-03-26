@@ -30,7 +30,7 @@
         <!-- reading -->
         <div class="form-group mb-3">
             <label for="author">Reading Time:</label>
-            <input type="text" name="reading" id="reading" class="form-control" value="{{ $post->reading }}" required>
+            <input type="text" name="reading" id="reading" class="form-control" value="" required>
         </div>
 
           <!-- Date -->
