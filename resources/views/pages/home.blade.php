@@ -96,8 +96,8 @@
 	<div class="row justify-content-center" id="marquee">
 				<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; ">
-						<div class="container" style="background-color: white;">
-							<div class="row" style="align-items: center;justify-content: center;">
+						<div class="container" style="background-color: white;    padding: 3px;">
+							<div class="row" style="align-items: center;justify-content: center;    border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 								<div class="col-md-5">
 									<div>
 										<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
@@ -699,8 +699,8 @@
 		<div class="row justify-content-center" id="winners">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
-							<div class="container" style="background-color: white;">
-								<div class="row" style="align-items: center;justify-content: center;height: 195.820px;">
+							<div class="container" style="background-color: white;  padding: 3px;">
+								<div class="row" style="align-items: center;justify-content: center;height: 195.820px; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
@@ -819,8 +819,8 @@
 		<div class="row justify-content-center" id="results">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
-							<div class="container" style="background-color: white;">
-								<div class="row" style="align-items: center;justify-content: center;">
+							<div class="container" style="background-color: white;  padding: 3px;">
+								<div class="row" style="align-items: center;justify-content: center;height: 195.820px; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
