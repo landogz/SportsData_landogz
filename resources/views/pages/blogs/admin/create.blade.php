@@ -102,26 +102,34 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     function uploadFiles(files) {
-        let formData = new FormData();
-        for (let i = 0; i < files.length; i++) {
-            formData.append("images[]", files[i]);
-        }
-
-        fetch("{{ url('/blogs/media/upload') }}", {
-            method: "POST",
-            body: formData,
-            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                Swal.fire("Success!", "Images uploaded successfully!", "success");
-                updateImagePreview();
-            } else {
-                Swal.fire("Error!", "Failed to upload images.", "error");
-            }
-        });
+    let formData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+        formData.append("images[]", files[i]);
     }
+
+    fetch("{{ url('/blogs/media/upload') }}", {
+        method: "POST",
+        body: formData,
+        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
+    })
+    .then(response => response.json().catch(() => { 
+        throw new Error("Invalid JSON response from server.");
+    }))
+    .then(data => {
+        if (data.success) {
+            Swal.fire("Success!", "Images uploaded successfully!", "success");
+            updateImagePreview();
+        } else {
+            let errorMessage = data.message || "Failed to upload images.";
+            Swal.fire("Error!", errorMessage, "error");
+        }
+    })
+    .catch(error => {
+        console.error("Upload Error:", error);
+        Swal.fire("Upload Failed!", error.message, "error");
+    });
+}
+
 
     function updateImagePreview() {
         fetch("{{ url('/blogs/media/list') }}")
