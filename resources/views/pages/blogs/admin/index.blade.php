@@ -4,6 +4,11 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .hidden {
+    display: none;
+}
+</style>
 <div class="container">
     <h1 class="mb-4">Admin Panel - Manage Blogs</h1>
 
