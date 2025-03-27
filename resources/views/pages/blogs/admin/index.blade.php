@@ -60,9 +60,9 @@
     </div>
 
     <!-- Pagination -->
-    <div class="d-flex justify-content-center mt-3">
+    {{-- <div class="d-flex justify-content-center mt-3">
         {{ $posts->links() }}
-    </div>
+    </div> --}}
 </div>
 
 <script>
