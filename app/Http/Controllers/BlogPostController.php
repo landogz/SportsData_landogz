@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\BlogPost;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\File;
 
 class BlogPostController extends Controller
 {
@@ -13,6 +14,65 @@ class BlogPostController extends Controller
         $posts = BlogPost::orderBy('published_at', 'desc')->paginate(6);
         return view('pages.blogs.index', compact('posts'));
     }
+
+    public function mediaindex()
+    {
+        $files = File::files(public_path('img/blog'));
+
+        // Sort files by modification time (newest first)
+        usort($files, function ($a, $b) {
+            return filemtime($b) - filemtime($a);
+        });
+
+        $images = array_map(fn($file) => asset('img/blog/' . $file->getFilename()), $files);
+
+        return view('pages.blogs.media', compact('images'));
+    }
+
+    public function list()
+        {
+            $imageDirectory = public_path('img/blog');
+            $files = glob($imageDirectory . '/*.{jpg,jpeg,png,gif}', GLOB_BRACE);
+
+              // Sort files by modification time (newest first)
+                usort($files, function ($a, $b) {
+                    return filemtime($b) - filemtime($a);
+                });
+
+            $images = array_map(fn($file) => asset('img/blog/' . basename($file)), $files);
+
+            return response()->json(['success' => true, 'images' => $images]);
+        }
+
+    public function upload(Request $request)
+    {
+        $request->validate([
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+        ]);
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $image->move(public_path('img/blog'), $image->getClientOriginalName());
+            }
+        }
+
+        return response()->json(['success' => true]);
+    }
+
+public function delete(Request $request)
+{
+    $request->validate(['imageUrl' => 'required']);
+
+    $imagePath = public_path(str_replace(url('/'), '', $request->imageUrl));
+
+    if (file_exists($imagePath)) {
+        unlink($imagePath); // Delete file from storage
+    } else {
+        return response()->json(['success' => false, 'message' => 'File not found.']);
+    }
+
+    return response()->json(['success' => true, 'message' => 'Image deleted successfully.']);
+}
 
     public function show($id)
     {

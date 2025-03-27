@@ -9,7 +9,6 @@ use App\Http\Controllers\AllTimeController;
 use App\Http\Controllers\MembersController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommentController;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -33,7 +32,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/blogs/update/{id}', [BlogPostController::class, 'update'])->name('blogs.update');
     Route::delete('/blogs/delete/{id}', [BlogPostController::class, 'destroy'])->name('blogs.delete');
 	Route::post('/blogs/{id}/comment', [CommentController::class, 'store'])->name('comment.store');
+
+	
+	// Route::get('/blogs/media', [BlogPostController::class, 'mediaindex'])->name('blogs.admin.media');
+	Route::post('/blogs/media/upload', [BlogPostController::class, 'upload'])->name('blogs.admin.upload');
+	Route::post('/blogs/media/delete', [BlogPostController::class, 'delete'])->name('blogs.admin.delete');
+	Route::get('/blogs/media/list', [BlogPostController::class, 'list'])->name('blogs.admin..list');
+
 });
+
 
 
 Route::redirect('/','/home');
