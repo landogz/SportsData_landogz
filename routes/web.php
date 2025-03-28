@@ -7,8 +7,13 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
 use App\Http\Controllers\AllTimeController;
 use App\Http\Controllers\MembersController;
+<<<<<<< HEAD
 use App\Http\Controllers\MatchupController;
 
+=======
+use App\Http\Controllers\BlogPostController;
+use App\Http\Controllers\CommentController;
+>>>>>>> 94a55a9a7be234af4a6a3c585606f86f66e959b9
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -20,8 +25,43 @@ use App\Http\Controllers\MatchupController;
 |
 */
 
+Route::get('/blog', [BlogPostController::class, 'index'])->name('pages.blogs.index');
+Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/blogs/list', [BlogPostController::class, 'adminIndex'])->name('blogs.admin.index');
+    Route::get('/blogs/create', [BlogPostController::class, 'create'])->name('blogs.create');
+    Route::post('/blogs/store', [BlogPostController::class, 'store'])->name('blogs.store');
+
+    Route::get('/blogs/edit/{id}', [BlogPostController::class, 'edit'])->name('blogs.edit');
+    Route::post('/blogs/update/{id}', [BlogPostController::class, 'update'])->name('blogs.update');
+    Route::delete('/blogs/delete/{id}', [BlogPostController::class, 'destroy'])->name('blogs.delete');
+	Route::post('/blogs/{id}/comment', [CommentController::class, 'store'])->name('comment.store');
+
+	
+	// Route::get('/blogs/media', [BlogPostController::class, 'mediaindex'])->name('blogs.admin.media');
+	Route::post('/blogs/media/upload', [BlogPostController::class, 'upload'])->name('blogs.admin.upload');
+	Route::post('/blogs/media/delete', [BlogPostController::class, 'delete'])->name('blogs.admin.delete');
+	Route::get('/blogs/media/list', [BlogPostController::class, 'list'])->name('blogs.admin..list');
+
+});
+
+
+
 Route::redirect('/','/home');
 Route::get('/home','HomeController@index')->name('home');
+// Route::get('/blog','HomeController@blog')->name('blog');
+Route::get('/blogdetails','HomeController@blogdetails')->name('blogdetails');
+Route::get('/blogdetails1','HomeController@blogdetails1')->name('blogdetails1');
+Route::get('/blogdetails2','HomeController@blogdetails2')->name('blogdetails2');
+Route::get('/blogdetails3','HomeController@blogdetails3')->name('blogdetails3');
+Route::get('/blogdetails5','HomeController@blogdetails5')->name('blogdetails5');
+Route::get('/blogdetails6','HomeController@blogdetails6')->name('blogdetails6');
+Route::get('/blogdetails7','HomeController@blogdetails7')->name('blogdetails7');
+Route::get('/blogdetails8','HomeController@blogdetails8')->name('blogdetails8');
+Route::get('/blogdetails9','HomeController@blogdetails9')->name('blogdetails9');
+Route::get('/blogdetails10','HomeController@blogdetails10')->name('blogdetails10');
+
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
 Route::get('/odds', 'OddsController@index');
@@ -88,6 +128,7 @@ Route::get('/cbb2minsouy', 'CFBmins@cbb2minsou1');
 
  Route::get('/alltime', 'AllTimeController@display');
 
+
 // Member Pages
 Route::get('/member', [MembersController::class, 'member'])->name('member');
 Route::get('/memberprofile', [MembersController::class, 'memberProfile'])->name('memberprofile');
@@ -103,7 +144,7 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 
 	
 	Route::controller(AuthLoginRegisterController::class)->group(function() {
-    Route::get('/register', 'register')->name('register');
+	Route::get('/register', 'register')->name('register');
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/login', 'login')->name('login');
     Route::get('/logintest', 'logintest')->name('logintest');

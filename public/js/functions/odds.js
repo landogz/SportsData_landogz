@@ -22,11 +22,11 @@ $(document).ready(function(){
         success:function(response){
             $('#odds-details').html(response);
             $('#option_week').html(`
-                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="yesterday">Yesterday</a>
+                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="yesterday"  data-default="1" >Yesterday</a>
                 <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="today">Today</a>
+                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="today"  data-default="1">Today</a>
                 <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="tomorrow">Tomorrow</a>
+                <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="tomorrow"  data-default="1">Tomorrow</a>
             `);
         },
         error: function(errResponse) {
@@ -34,12 +34,35 @@ $(document).ready(function(){
         }
     });
 
+    
+    var lastclick = 'today';
     $(document).on('click', '.selected-sport', function(e){
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var league = $(this).data('league');
-        var week = $(this).data('week');
         var ariaControls = $(this).attr('aria-controls');
+
+
+        var week = '';
+        week = $(this).data('week');
+
+        if($(this).data('default')==1){
+            lastclick = $(this).data('week');
+        }
+
+        
+        if($(this).data('default')==2){
+            week = lastclick; 
+        }
+
+        if($(this).data('default')==0){
+            if (sport_id === 2 || sport_id === 3 || sport_id === 4 || sport_id === 5) {
+                week = lastclick; 
+            }; 
+        }
+        
+
+       
   
 
         // Check if league is undefined or null
@@ -57,13 +80,13 @@ if (typeof league === 'undefined' || league === null) {
             }
             else if (sport_id === 2) {
                 $('#option_week').html(`
-                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday">Yesterday</a>
+                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday"  data-default="1">Yesterday</a>
                     <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today">Today</a>
+                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today"  data-default="1">Today</a>
                     <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
+                    <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow"  data-default="1">Tomorrow</a>
                 `);
-             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-week="today" data-sportid="2" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-week="today" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-week="today" data-default="0" data-sportid="2" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-week="today" data-default="0" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-default="0" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
             $('#1stH').text('1stHalf').attr('data-key', '1stH');
         $('#mline').text('MLine').attr('data-key', 'mline');
             }
@@ -102,11 +125,11 @@ else if (sport_id === 5) {
 }
 else if (sport_id === 0) {
    $('#option_week').html(`
-        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday">Yesterday</a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="yesterday"  data-default="1">Yesterday</a>
         <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today">Today</a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="today"  data-default="1">Today</a>
         <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
+        <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow"  data-default="1" >Tomorrow</a>
     `);
 }
 else{   
@@ -146,7 +169,25 @@ else{
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var league = $(this).data('league');
-        var week = $(this).data('week');
+        
+        var week = '';
+        week = $(this).data('week');
+
+        if($(this).data('default')==1){
+            lastclick = $(this).data('week');
+        }
+        
+        
+        if($(this).data('default')==2){
+            week = lastclick; 
+        }
+
+        
+        if($(this).data('default')==0){
+            if (sport_id === 2 || sport_id === 3 || sport_id === 4 || sport_id === 5) {
+                week = lastclick; 
+            }; 
+        }
 
         $('#leagues').html('');
         $('#option_week').html('');
@@ -164,7 +205,7 @@ else{
                     <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
                     <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="`+ sport_id +`" data-league="`+ league +`" data-week="tomorrow">Tomorrow</a>
                 `);
-             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-week="today" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-week="today" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
+             $('#leagues').html('<a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-default="0" data-week="today" data-league="NBA"><img style="display:none;" src="/img/logos/nba.png" alt="NBA Logo" height="30"> NBA</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-default="0" data-week="today" data-league="NCAAB"><img style="display:none;" src="/img/logos/ncaab.png" alt="NCAAB Logo" height="30"> NCAAB</a><a href="javascript:void(0)" class="sport-content-conter"> ● </a><a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="2" data-default="0" data-league="WNBA"><img style="display:none;" src="/img/logos/wnba.png" alt="WNBA Logo" height="30"> WNBA</a>');
             $('#1stH').text('1stHalf').attr('data-key', '1stH');
         $('#mline').text('MLine').attr('data-key', 'mline');
             }

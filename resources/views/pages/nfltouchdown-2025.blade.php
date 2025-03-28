@@ -314,6 +314,9 @@
         }
 
         
+        .breadcrumb-content li,.breadcrumb-content a {            
+           font-size: 12px !important;
+        }
     }
     .categories-border-right{
         border-right: 1px solid black !important;
@@ -336,11 +339,20 @@
                     <h2 class="sdexperts-text-air">NFLTouchDown</h2>
                     <ul>
                         <li>
-                            <a href="{{url('home')}}">Home</a>
+                            <a style="font-size: 20px;" href="{{url('home')}}">Home</a>
                         </li>
-                        <li>
+                        <li style="font-size: 20px;">
                             {{-- <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  •  --}}
-                            PLAYOFFS &nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2024')}}">2024</a>
+                            NFLTOUCHDOWN &nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:20px;" href="{{url('nfltouchdown2024')}}">2024</a> • <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:20px;" href="{{url('nfltouchdown2023')}}">2023</a>
+                        </li>
+                    </ul>
+                    <ul>
+                        <li>
+                            <a style="font-size: 20px;" href="#">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</a>
+                        </li>
+                        <li style="font-size: 20px;">
+                            {{-- <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  •  --}}
+                            PLAYOFFS &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:24px;" href="{{url('nfltouchdown')}}">2024</a>
                         </li>
                     </ul>
                 </div>

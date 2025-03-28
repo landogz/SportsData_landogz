@@ -54,8 +54,10 @@
 .all-method-foot {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px; /* Adjust spacing between items */
-        margin-top: 10px;
+        
+    gap: 7px;
+    margin-top: 10px !important;
+    margin: 62px;
     }
     .single-method-foot img {
         width: 100%; /* Ensures images are responsive */
@@ -72,17 +74,17 @@
         <div class="row justify-content-between">
             <div class="col-xl-3 col-lg-5 col-md-12">
                 <div class="about-widget">
-                    <div class="modal-content">
-                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;">
-                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image">
-                            <h5 class="ms-3" style="text-align: center;">Discover more from SportsData.com</h5>
+                    <div class="modal-content" style="    background-color: #2A2A2A;border: unset;">
+                        <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;   border-bottom: unset;">
+                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image" style="width: 200px;height:200px">
+                            <h5 class="ms-3" style="text-align: center;color:white">Discover more from SportsData.com</h5>
                         </div>
                          <!-- Form to handle input and buttons -->
                          <form id="modalForm" action="" method="GET">
-                            <div class="modal-body">
+                            <div class="modal-body" style="padding: 0px;">
                                 <input id="emailInput" type="email" name="email" class="form-control mb-3" placeholder="Type your email..." required>
                             </div>
-                            <div class="modal-footer" style="    justify-content:center !important;">
+                            <div class="modal-footer" style="    justify-content:center !important; border-top: unset;">
                                 {{-- <button type="button" class="btn btn-secondary btn-close-custom-close" >Continue reading</button> --}}
                                 <button id="registerBtn" class="btn btn-warning" type="submit" formaction="{{ url('register') }}" style="background: #ff6000 !important; color: #fff;">Register</button>
                                 <button id="signInBtn" class="btn btn-primary" type="submit" formaction="{{ url('login') }}">Sign in</button>
@@ -177,7 +179,7 @@
                                     <a href="https://www.youtube.com/channel/UC6wiQu6MQA76-fO8I_90ufg">OURLADS</a>
                                 </li>
                                 <li>
-                                    <a href="#">Blog</a>
+                                    <a href="{{url('blog')}}">Blog</a>
                                 </li>
                                 <li>
                                     <a href="#">About Us</a>

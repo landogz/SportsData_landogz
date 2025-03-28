@@ -125,6 +125,12 @@ if($endOfWeek == null){
                           $highestScore_half = max($highestScore_half, $odd_team_data->half_time_score);
                       }
                   }
+                $overorunder = 0;
+                  foreach ($odd as $odd_team_data) {
+                      if ($odd_team_data->ovun_result === 'under' || $odd_team_data->ovun_result === 'over') {
+                        $overorunder = $odd_team_data->ovun_result;
+                      }
+                  }
               @endphp
                     @forelse ($odd as $odd_team_data)
                     <div class="desktop-container17">
@@ -153,53 +159,144 @@ if($endOfWeek == null){
                         </div>
                         <div class="desktop-container22">
                             
-                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-evenly;width: 95%;    font-weight: 600 !important;">
+                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
-                                <img 
+                                @if($odd_team_data->ovun_result !== 'under')
+                                    <span style="margin-top: 8px;">
+
+                                        {{ 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                            : '' 
+                                        }}
+    
+                                    </span>
+                                    <img 
                                     src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                     alt="{{ $odd_team_data->ovun_result }}" 
                                     loading="lazy" 
                                     style="width: 31px !important;"
                                     class="desktop-image1">
+                                @endif
+                            
                             @endif
+                                    
+                            @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
+                                <span style="margin-top: 8px;">
 
-                            @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A'  && $odd_team_data->game_result === 'push')
-                            <img 
-                                    src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
-                                    alt="{{ $odd_team_data->game_result }}" 
-                                    loading="lazy"   style="width: 23px !important;"
-                                    class="desktop-image1">
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : '' 
+                                    }}
+
+                                </span>
                             @endif
-                        
-                                
-                            <span style="margin-top: 0px;">
+                        {{-- <span style="margin-top: 8px;">
 
-                                {{ 
-                                    (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                    ? str_replace(['Ovr', 'Und', 'Push', ' W', ' P', ' L'], '', $odd_team_data->ats) 
-                                    : ' ' 
-                                }}
+                            {{ 
+                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                : ' ' 
+                            }}
 
-                            </span>
+                        </span> --}}
 
-                            @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
-                                    <img style="margin-top: -9px;"
+                        @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
+                            @if($odd_team_data->ovun_result === 'under')
+                                    <img 
                                     src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                     alt="{{ $odd_team_data->ovun_result }}" 
                                     loading="lazy" 
                                     style="width: 31px !important;"
                                     class="desktop-image1">
-                            @endif
-                            
 
+                                    
+                                    <span style="margin-top: 8px;">
 
-                                @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
-                                <img
-                                src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
-                                alt="{{ $odd_team_data->game_result }}" 
-                                loading="lazy"   style="width: 23px !important;margin-top: -9px;"
-                                class="desktop-image1">
+                                        {{ 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                            : '' 
+                                        }}
+    
+                                    </span>
                                 @endif
+                                
+                            @endif
+                    
+
+
+                        @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
+                            @if( $overorunder !== 'under')
+                                    <img 
+                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
+                                        alt="{{ $odd_team_data->game_result }}" 
+                                        loading="lazy"   style="width: 23px !important;"
+                                        class="desktop-image1">
+                                    <span style="margin-top: 8px;">
+
+                                        {{ 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                            : '' 
+                                        }}
+    
+                                    </span>
+                                @elseif( $overorunder === 'under')
+                                    
+                                    <span style="margin-top: 8px;">
+
+                                        {{ 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                            : '' 
+                                        }}
+    
+                                    </span>
+                                    <img 
+                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
+                                        alt="{{ $odd_team_data->game_result }}" 
+                                        loading="lazy"   style="width: 23px !important;"
+                                        class="desktop-image1">
+                                @endif
+                            
+                                @endif
+                        @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
+                                @if( $overorunder !== 'under')
+                                <img 
+                                src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
+                                alt="{{ $odd_team_data->game_result }}" 
+                                loading="lazy"   style="width: 23px !important;"
+                                class="desktop-image1">
+
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : '' 
+                                    }}
+
+                                </span>
+                            @elseif( $overorunder === 'under')
+                                
+                                <span style="margin-top: 8px;">
+
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : '' 
+                                    }}
+
+                                </span>
+                                <img 
+                                src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
+                                alt="{{ $odd_team_data->game_result }}" 
+                                loading="lazy"   style="width: 23px !important;"
+                                class="desktop-image1">
+                            @endif
+
+                       
+                        @endif
                                 
                                 {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
                             </span>

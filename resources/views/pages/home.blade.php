@@ -71,6 +71,20 @@
 						}
 					}
 
+@media only screen and (max-width: 600px) {
+.banner-button li{
+	padding: 10px 0px !important;
+}	
+.banner .banner-content .banner-button ul li {
+    display: unset;
+    margin-right: unset;
+}
+.banner .banner-content .banner-button ul li a {
+    
+    margin: 10px 20px;
+}
+}
+
 </style>
 
 {{-- <link rel="stylesheet" href="https://www.playbooksports.com/sdexperts/assets/css/style.css"> --}}
@@ -82,8 +96,8 @@
 	<div class="row justify-content-center" id="marquee">
 				<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 					<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px; ">
-						<div class="container" style="background-color: white;">
-							<div class="row" style="align-items: center;justify-content: center;">
+						<div class="container" style="background-color: white;    padding: 3px;">
+							<div class="row" style="align-items: center;justify-content: center;    border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 								<div class="col-md-5">
 									<div>
 										<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
@@ -685,8 +699,8 @@
 		<div class="row justify-content-center" id="winners">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
-							<div class="container" style="background-color: white;">
-								<div class="row" style="align-items: center;justify-content: center;height: 195.820px;">
+							<div class="container" style="background-color: white;  padding: 3px;">
+								<div class="row" style="align-items: center;justify-content: center;height: 195.820px; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
@@ -805,8 +819,8 @@
 		<div class="row justify-content-center" id="results">
 					<div class="container" style="padding-left: 0px;    padding-right: 0px;">
 						<div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;    margin-bottom: 30px;">
-							<div class="container" style="background-color: white;">
-								<div class="row" style="align-items: center;justify-content: center;">
+							<div class="container" style="background-color: white;  padding: 3px;">
+								<div class="row" style="align-items: center;justify-content: center;height: 195.820px; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
 									<div class="col-md-5">
 										<div>
 											<h2 style="background-color: white; margin-top: 20px; padding: 20px; text-align: center;">
@@ -1666,100 +1680,100 @@ else{
 		});
 
 
-		$.ajax({
-			url: 'fetchData_7',
-			type: 'GET',
-			dataType: 'json',
-			success: function(response) {
-				// Process the response as usual
-				$.each(response, function(index, item) {
-					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
-							<div class="single-authority-member">
-								<div class="part-pic">
-									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
-								</div>
-								<div class="part-info">
-									<span class="member-name">${item.ecapper_name}</span>
-									<span class="member-designation">
-										<span class="sub-title">7 Day Graded Results</span>
-										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
-									</span>
-								</div>
-							</div>
-						</div>
-					`;
-					$('#capper-container_1').append(htmlContent);
-				});
-			},
-			error: function(xhr, status, error) {
-				console.error('AJAX request failed:', error);
-			}
-		});
+		// $.ajax({
+		// 	url: 'fetchData_7',
+		// 	type: 'GET',
+		// 	dataType: 'json',
+		// 	success: function(response) {
+		// 		// Process the response as usual
+		// 		$.each(response, function(index, item) {
+		// 			var htmlContent = `
+		// 				<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+		// 					<div class="single-authority-member">
+		// 						<div class="part-pic">
+		// 							<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+		// 						</div>
+		// 						<div class="part-info">
+		// 							<span class="member-name">${item.ecapper_name}</span>
+		// 							<span class="member-designation">
+		// 								<span class="sub-title">7 Day Graded Results</span>
+		// 								<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+		// 							</span>
+		// 						</div>
+		// 					</div>
+		// 				</div>
+		// 			`;
+		// 			$('#capper-container_1').append(htmlContent);
+		// 		});
+		// 	},
+		// 	error: function(xhr, status, error) {
+		// 		console.error('AJAX request failed:', error);
+		// 	}
+		// });
 
 		
-		$.ajax({
-			url: 'fetchData_30',
-			type: 'GET',
-			dataType: 'json',
-			success: function(response) {
-				// Process the response as usual
-				$.each(response, function(index, item) {
-					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
-							<div class="single-authority-member">
-								<div class="part-pic">
-									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
-								</div>
-								<div class="part-info">
-									<span class="member-name">${item.ecapper_name}</span>
-									<span class="member-designation">
-										<span class="sub-title" style="font-size: 14px;">30 Day Pick Packages Graded Results</span>
-										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
-									</span>
-								</div>
-							</div>
-						</div>
-					`;
-					$('#capper-container_2').append(htmlContent);
-				});
-			},
-			error: function(xhr, status, error) {
-				console.error('AJAX request failed:', error);
-			}
-		});
+		// $.ajax({
+		// 	url: 'fetchData_30',
+		// 	type: 'GET',
+		// 	dataType: 'json',
+		// 	success: function(response) {
+		// 		// Process the response as usual
+		// 		$.each(response, function(index, item) {
+		// 			var htmlContent = `
+		// 				<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+		// 					<div class="single-authority-member">
+		// 						<div class="part-pic">
+		// 							<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+		// 						</div>
+		// 						<div class="part-info">
+		// 							<span class="member-name">${item.ecapper_name}</span>
+		// 							<span class="member-designation">
+		// 								<span class="sub-title" style="font-size: 14px;">30 Day Pick Packages Graded Results</span>
+		// 								<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+		// 							</span>
+		// 						</div>
+		// 					</div>
+		// 				</div>
+		// 			`;
+		// 			$('#capper-container_2').append(htmlContent);
+		// 		});
+		// 	},
+		// 	error: function(xhr, status, error) {
+		// 		console.error('AJAX request failed:', error);
+		// 	}
+		// });
 
 		
-		$.ajax({
-			url: 'fetchData_all',
-			type: 'GET',
-			dataType: 'json',
-			success: function(response) {
-				// Process the response as usual
-				$.each(response, function(index, item) {
-					var htmlContent = `
-						<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
-							<div class="single-authority-member">
-								<div class="part-pic">
-									<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
-								</div>
-								<div class="part-info">
-									<span class="member-name">${item.ecapper_name}</span>
-									<span class="member-designation">
-										<span class="sub-title" style="font-size: 14px;">90 Day Pick Packages Graded Results</span>
-										<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
-									</span>
-								</div>
-							</div>
-						</div>
-					`;
-					$('#capper-container_3').append(htmlContent);
-				});
-			},
-			error: function(xhr, status, error) {
-				console.error('AJAX request failed:', error);
-			}
-		});
+		// $.ajax({
+		// 	url: 'fetchData_all',
+		// 	type: 'GET',
+		// 	dataType: 'json',
+		// 	success: function(response) {
+		// 		// Process the response as usual
+		// 		$.each(response, function(index, item) {
+		// 			var htmlContent = `
+		// 				<div class="col-xl-3 col-lg-3 col-md-6 col-12 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" data-aos-duration="500" data-aos-easing="ease-in">
+		// 					<div class="single-authority-member">
+		// 						<div class="part-pic">
+		// 							<img src="https://www.playbooksports.com${item.photo_lrg}" alt="">
+		// 						</div>
+		// 						<div class="part-info">
+		// 							<span class="member-name">${item.ecapper_name}</span>
+		// 							<span class="member-designation">
+		// 								<span class="sub-title" style="font-size: 14px;">90 Day Pick Packages Graded Results</span>
+		// 								<span class="member-designation"><span class="winning-number" style="font-size: 14px;">${item.W}&nbsp;W's&nbsp;&nbsp;${item.L}&nbsp;L's&nbsp;&nbsp;${item.T}&nbsp;T's&nbsp;-&nbsp;${item.P}%</span></span>
+		// 							</span>
+		// 						</div>
+		// 					</div>
+		// 				</div>
+		// 			`;
+		// 			$('#capper-container_3').append(htmlContent);
+		// 		});
+		// 	},
+		// 	error: function(xhr, status, error) {
+		// 		console.error('AJAX request failed:', error);
+		// 	}
+		// });
 	});
 	</script>
 <script>

@@ -16,6 +16,43 @@ class HomeController extends Controller
         return view('pages.qualifications');
     }
     
+    public function blog(){
+        return view('pages.blog');
+    }    
+    public function blogdetails(){
+        return view('pages.blogs.blogdetails');
+    }
+    public function blogdetails1(){
+        return view('pages.blogs.blogdetails1');
+    }
+    public function blogdetails2(){
+        return view('pages.blogs.blogdetails2');
+    }
+    public function blogdetails3(){
+        return view('pages.blogs.blogdetails3');
+    }
+    public function blogdetails5(){
+        return view('pages.blogs.blogdetails5');
+    }
+    public function blogdetails6(){
+        return view('pages.blogs.blogdetails6');
+    }
+    public function blogdetails7(){
+        return view('pages.blogs.blogdetails7');
+    }
+    public function blogdetails8(){
+        return view('pages.blogs.blogdetails8');
+    }
+    
+    public function blogdetails9(){
+        return view('pages.blogs.blogdetails9');
+    }
+    
+    public function blogdetails10(){
+        return view('pages.blogs.blogdetails10');
+    }
+    
+    
     public function index(){
 
         $yesterday = Carbon::yesterday()->format('m/d');
@@ -89,6 +126,7 @@ class HomeController extends Controller
             $twominCounts = $defaultSport;
             
             $twominrecordDate = isset($twominCounts->date) ? Carbon::parse($twominCounts->date)->format('m/d') : null;
+            $twominprofit = $twominCounts->profit;
             } else {
 
                   // Get the last added date from the table
@@ -113,14 +151,16 @@ class HomeController extends Controller
 
             $twominrecordDate = Carbon::parse($today)->format('m/d');
 
-            }
-
             if ($twominCounts->profit > 0) {
                 $twominprofit = '+' . $twominCounts->profit;
             }
             else{
                 $twominprofit = $twominCounts->profit;
             }
+
+            }
+
+       
 
             // Prepare data for the view
             $twominwinCount = $twominCounts->win ?? 0; // Assuming win is a column

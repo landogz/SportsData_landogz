@@ -1,0 +1,245 @@
+@extends('layouts.default')
+@section('content')
+
+  <!-- responsive -->
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/blog-responsive.css">
+  <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<style>
+    .blog .single-blog .part-img img {
+    width: 100%;
+    border-radius: 10px;
+    height: unset;
+}
+.container {
+    max-width: 1450px;
+}
+.blog.blog-details .blog-sidebar .single-sidebar .tags a {
+    color: #ff6000;
+}
+.blog .single-blog .part-text a.title {
+    font-weight: 600;
+    color: #1c1c1c;
+    font-size: 25px !important;
+}
+.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+    padding: 0px !important;
+}
+.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+    padding: 0px !important;
+}
+.category-sidebar .row{
+    
+    align-items: center;
+}
+.blog.blog-details .single-blog .part-text p {
+    text-align: justify;
+}
+.breadcrumb-bettix.blog-page {
+     background: unset;
+}
+.breadcrumb-bettix {
+     background: unset;
+}
+</style>
+<div class="breadcrumb-bettix blog-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-7 col-lg-7">
+                <div class="breadcrumb-content">
+                    <h2>Blog</h2>
+                    <ul>
+                        <li>
+                            <a href="{{url('home')}}">Home</a>
+                        </li>
+                        <li>
+                            Blog
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- blog begin -->
+        <div class="blog blog-details">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-9 col-lg-9">
+                        <div class="row"  style="row-gap: 33px !important;">
+                            @foreach($posts as $post)
+                                <div class="col-xl-6 col-lg-6 col-md-6">
+                                    <div class="single-blog">
+                                        <div class="part-img">
+                                            <img src="{{ $post->image ? asset('storage/'.$post->image) : asset('img/blog/blog-10.jpg') }}" alt="Blog Banner">
+                                            <a href="{{ route('blogs.show', $post->id) }}"><i class="far fa-eye"></i></a>
+                                            <div class="post-date">
+                                                <span class="date">{{ \Carbon\Carbon::parse($post->published_at)->format('d') }}</span>
+                                                <span class="month">{{ \Carbon\Carbon::parse($post->published_at)->format('M') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="part-text">
+                                            <a href="{{ route('blogs.show', $post->id) }}" class="title">{{ $post->title }}</a>
+                                            <p>{!! nl2br(e(Str::limit(strip_tags($post->body ?? ''), 150, '...'))) !!}</p>
+                                            <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                            <span class="text">{{ $post->reading }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                            <!-- Pagination Section -->
+                        <div class="col-12 d-flex justify-content-center mt-4">
+                            {{ $posts->links('pagination::bootstrap-4') }}
+                        </div>
+                            {{-- <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-6.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">26</span>
+                                            <span class="month">JAn</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="#" class="title">When coronavirus stops your league</a>
+                                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.</p>
+                                        <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="single-blog">
+                                    <div class="part-img">
+                                        <img src="{{ asset('img/blog/blog-4.jpg') }}" alt="">
+                                        <a href="{{url('blogdetails')}}"><i class="far fa-eye"></i></a>
+                                        <div class="post-date">
+                                            <span class="date">26</span>
+                                            <span class="month">JAn</span>
+                                        </div>
+                                    </div>
+                                    <div class="part-text">
+                                        <a href="#" class="title">When coronavirus stops your league</a>
+                                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis sint esse vel atque asperiores eligendi vero blanditiis, totam eos beatae hic harum commodi quisquam debitis ipsam obcaecati deserunt nihil? Sed.</p>
+                                        <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                    </div>
+                                </div>
+                            </div> --}}
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3">
+                        <div class="blog-sidebar">
+                            {{-- <div class="single-sidebar">
+                                <h4 class="title">Conference Tipoff</h4>
+                                <ul class="category-sidebar">
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/american.jpg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">American</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/bigeast.jpg') }}" alt="" style="width: 50px;height: 30px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                    <span class="text">Big East</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/big.jpg') }}" alt="" style="width: 50px;height: 30px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">Big Ten</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li><br>
+                                    <li>
+                                        <div class="row" style="margin: 10px 0px;">
+                                            <div class="col-xl-3 col-lg-3">
+                                                <img src="{{ asset('img/blog/Tipoff/sec.jpg') }}" alt="" style="width: 50px;height: 50px;">
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6">
+                                                <span class="text">SEC</span>
+                                            </div>
+                                            <div class="col-xl-3 col-lg-3">
+                                                <span class="number">3/12</span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div> --}}
+                            
+                            @include('pages.blogs.first_sidebar')
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- blog end -->
+        
+		   <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
+<script>
+    
+	$(document).ready(function() {
+
+// Make the AJAX request to the API
+$.ajax({
+    url: 'fetchData_yesterday',
+    type: 'GET',
+    dataType: 'json',
+    success: function(response) {
+        if (response.length > 0) {
+            // Shuffle the array to randomize selection
+            let shuffled = response.sort(() => 0.5 - Math.random());
+            
+            // Pick the first 3 items
+            let selectedItems = shuffled.slice(0, 3);
+
+            // Process and display only the selected items
+            $.each(selectedItems, function(index, item) {
+                var htmlContent = `
+                   <div class="single-authority-member" style="margin-top:40px;">
+                            <div class="part-pic">
+                                <a href="https://www.picksite.com/picks?ECAPPER_ID=${item.ecapper_id}"><img class="${item.ecapper_id}" src="https://www.playbooksports.com${item.photo_lrg}" alt=""></a>
+                            </div>
+                            <div class="part-info" style="margin-left: auto;margin-right: auto;">
+                                <span class="member-name">${item.ecapper_name}</span>
+                                <span class="member-designation">
+                                    <span class="winning-number">${item.total_record}<br>${item.total_record_10}</span>
+                                </span>
+                            </div>
+                        </div>
+                `;
+                $('#capper-container').append(htmlContent);
+            });
+        }
+    },
+    error: function(xhr, status, error) {
+        console.error('AJAX request failed:', error);
+    }
+});
+
+
+});
+</script>
+@endsection

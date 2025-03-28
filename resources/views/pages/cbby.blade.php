@@ -271,7 +271,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 <!-- the bad -->
 @if ($badCount > 0) 
@@ -425,7 +424,6 @@ a:hover{
 
 @endforeach
 
-</div>
 
 
 <!-- the bad -->
@@ -886,6 +884,7 @@ a:hover{
 
 @endforeach
 
+</div>
 
 <!-- misc-->
 @if ($miscCount > 0) 
