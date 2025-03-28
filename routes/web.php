@@ -7,13 +7,9 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
 use App\Http\Controllers\AllTimeController;
 use App\Http\Controllers\MembersController;
-<<<<<<< HEAD
 use App\Http\Controllers\MatchupController;
-
-=======
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommentController;
->>>>>>> 94a55a9a7be234af4a6a3c585606f86f66e959b9
 /*
 |--------------------------------------------------------------------------
 | Web Routes
