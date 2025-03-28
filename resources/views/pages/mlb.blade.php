@@ -176,35 +176,36 @@ a:hover{
         @php
             $image_display = '';
 
+           // Check if this is the 2nd record per category and should show the login button
+           $showLoginButton = !Auth::check() && !empty($data->replace_image_with_login) && $data->replace_image_with_login;
+
+         if ($showLoginButton) {
+            $image_display = null; // Ensure image is not displayed
+         } else {
             switch ($data->status) {
-              case 'Win':
-                  $image_display = 'img/adds/money.png';
-                  break;
-              case 'Loss':
-                  $image_display = 'img/adds/trash.png';
-                  break;
-              case 'Rain':
-                  $image_display = 'img/adds/rain.png';
-                  break;
-              case 'Rain1':
-                  $image_display = 'img/adds/rain1.png';
-                  break;
-              case 'Push':
-                  $image_display = 'img/adds/push.png';
-                  break;
-              case 'Ghost':
-                  $image_display = 'img/adds/ghost.png';
-                  break;
-              default:
-                  $image_display = $data->logo; // You can set a default image here if needed
-                  break;
-          }
+               case 'Win':  $image_display = 'img/adds/money.png'; break;
+               case 'Loss': $image_display = 'img/adds/trash.png'; break;
+               case 'Rain': $image_display = 'img/adds/rain.png'; break;
+               case 'Rain1': $image_display = 'img/adds/rain1.png'; break;
+               case 'Push': $image_display = 'img/adds/push.png'; break;
+               case 'Ghost': $image_display = 'img/adds/ghost.png'; break;
+               default: $image_display = $data->logo; break;
+            }
+         }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
-      {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-      <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('register', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-warning fw-bold text-uppercase shadow"
+                  style="background: #ff6000 !important; color: #fff;width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Register
+               </a>
+         @else
+            <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @endif
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->MLine }}
@@ -235,10 +236,19 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('login', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-primary fw-bold text-uppercase shadow"
+                  style="width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Sign In
+               </a>
+         @else
+               <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+               @if (!in_array($data->status, ['Win', 'Loss', 'Rain', 'Rain1', 'Push', 'Ghost']))
+                  <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+               @endif
+         @endif
       </div>
    </div>
         @endif
@@ -294,35 +304,36 @@ a:hover{
         @php
             $image_display = '';
 
-            switch ($data->status) {
-              case 'Win':
-                  $image_display = 'img/adds/money.png';
-                  break;
-              case 'Loss':
-                  $image_display = 'img/adds/trash.png';
-                  break;
-              case 'Rain':
-                  $image_display = 'img/adds/rain.png';
-                  break;
-              case 'Rain1':
-                  $image_display = 'img/adds/rain1.png';
-                  break;
-              case 'Push':
-                  $image_display = 'img/adds/push.png';
-                  break;
-              case 'Ghost':
-                  $image_display = 'img/adds/ghost.png';
-                  break;
-              default:
-                  $image_display = $data->logo; // You can set a default image here if needed
-                  break;
-          }
+            // Check if this is the 2nd record per category and should show the login button
+            $showLoginButton = !Auth::check() && !empty($data->replace_image_with_login) && $data->replace_image_with_login;
+
+               if ($showLoginButton) {
+                  $image_display = null; // Ensure image is not displayed
+               } else {
+                  switch ($data->status) {
+                     case 'Win':  $image_display = 'img/adds/money.png'; break;
+                     case 'Loss': $image_display = 'img/adds/trash.png'; break;
+                     case 'Rain': $image_display = 'img/adds/rain.png'; break;
+                     case 'Rain1': $image_display = 'img/adds/rain1.png'; break;
+                     case 'Push': $image_display = 'img/adds/push.png'; break;
+                     case 'Ghost': $image_display = 'img/adds/ghost.png'; break;
+                     default: $image_display = $data->logo; break;
+                  }
+               }
         @endphp 
    <div class="nba-container18">
       <div class="nba-container19">
-      {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-      <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('register', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-warning fw-bold text-uppercase shadow"
+                  style="background: #ff6000 !important; color: #fff;width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Register
+               </a>
+         @else
+            <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @endif
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->MLine }}
@@ -353,10 +364,20 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
+      
+         @if ($showLoginButton)
+         <!-- Show login button instead of image -->
+         <a href="{{ route('login', ['redirect' => urlencode(request()->path())]) }}"
+            class="btn btn-primary fw-bold text-uppercase shadow"
+            style="width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+            Sign In
+         </a>
+         @else
+         <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+         @if (!in_array($data->status, ['Win', 'Loss', 'Rain', 'Rain1', 'Push', 'Ghost']))
             <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+         @endif
+         @endif
       </div>
    </div>
         @endif
@@ -412,35 +433,36 @@ a:hover{
         @php
             $image_display = '';
 
-            switch ($data->status) {
-              case 'Win':
-                  $image_display = 'img/adds/money.png';
-                  break;
-              case 'Loss':
-                  $image_display = 'img/adds/trash.png';
-                  break;
-              case 'Rain':
-                  $image_display = 'img/adds/rain.png';
-                  break;
-              case 'Rain1':
-                  $image_display = 'img/adds/rain1.png';
-                  break;
-              case 'Push':
-                  $image_display = 'img/adds/push.png';
-                  break;
-              case 'Ghost':
-                  $image_display = 'img/adds/ghost.png';
-                  break;
-              default:
-                  $image_display = $data->logo; // You can set a default image here if needed
-                  break;
-          }
+           // Check if this is the 2nd record per category and should show the login button
+           $showLoginButton = !Auth::check() && !empty($data->replace_image_with_login) && $data->replace_image_with_login;
+
+            if ($showLoginButton) {
+               $image_display = null; // Ensure image is not displayed
+            } else {
+               switch ($data->status) {
+                  case 'Win':  $image_display = 'img/adds/money.png'; break;
+                  case 'Loss': $image_display = 'img/adds/trash.png'; break;
+                  case 'Rain': $image_display = 'img/adds/rain.png'; break;
+                  case 'Rain1': $image_display = 'img/adds/rain1.png'; break;
+                  case 'Push': $image_display = 'img/adds/push.png'; break;
+                  case 'Ghost': $image_display = 'img/adds/ghost.png'; break;
+                  default: $image_display = $data->logo; break;
+               }
+            }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
-      {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-      <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('register', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-warning fw-bold text-uppercase shadow"
+                  style="background: #ff6000 !important; color: #fff;width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Register
+               </a>
+         @else
+            <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @endif
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->MLine }}
@@ -471,10 +493,19 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('login', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-primary fw-bold text-uppercase shadow"
+                  style="width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Sign In
+               </a>
+         @else
+               <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+               @if (!in_array($data->status, ['Win', 'Loss', 'Rain', 'Rain1', 'Push', 'Ghost']))
+                  <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+               @endif
+         @endif
       </div>
    </div>
         @endif
@@ -529,35 +560,36 @@ a:hover{
         @php
             $image_display = '';
 
-            switch ($data->status) {
-              case 'Win':
-                  $image_display = 'img/adds/money.png';
-                  break;
-              case 'Loss':
-                  $image_display = 'img/adds/trash.png';
-                  break;
-              case 'Rain':
-                  $image_display = 'img/adds/rain.png';
-                  break;
-              case 'Rain1':
-                  $image_display = 'img/adds/rain1.png';
-                  break;
-              case 'Push':
-                  $image_display = 'img/adds/push.png';
-                  break;
-              case 'Ghost':
-                  $image_display = 'img/adds/ghost.png';
-                  break;
-              default:
-                  $image_display = $data->logo; // You can set a default image here if needed
-                  break;
-          }
+            // Check if this is the 2nd record per category and should show the login button
+            $showLoginButton = !Auth::check() && !empty($data->replace_image_with_login) && $data->replace_image_with_login;
+
+               if ($showLoginButton) {
+                  $image_display = null; // Ensure image is not displayed
+               } else {
+                  switch ($data->status) {
+                     case 'Win':  $image_display = 'img/adds/money.png'; break;
+                     case 'Loss': $image_display = 'img/adds/trash.png'; break;
+                     case 'Rain': $image_display = 'img/adds/rain.png'; break;
+                     case 'Rain1': $image_display = 'img/adds/rain1.png'; break;
+                     case 'Push': $image_display = 'img/adds/push.png'; break;
+                     case 'Ghost': $image_display = 'img/adds/ghost.png'; break;
+                     default: $image_display = $data->logo; break;
+                  }
+               }
         @endphp
    <div class="nba-container18">
       <div class="nba-container19">
-      {{-- <span class="team-name team-name-custom-font-size">{{ $data->team_location }}</span> --}}
-         <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
-      <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('register', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-warning fw-bold text-uppercase shadow"
+                  style="background: #ff6000 !important; color: #fff;width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Register
+               </a>
+         @else
+            <img alt="image" src="{{ $data->logo }}" class="nba-image1 image-left">
+            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+         @endif
       </div>
       <div class="nba-container20">
          <h1 class="nba-text044"> {{ $data->MLine }}
@@ -588,10 +620,19 @@ a:hover{
          </h1>
       </div>
       <div class="nba-container19 dupimage">
-      <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
-      @if ($data->status != 'Win' && $data->status != 'Loss' && $data->status != 'Rain' && $data->status != 'Rain1' && $data->status != 'Push' && $data->status != 'Ghost')
-            <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
-      @endif
+         @if ($showLoginButton)
+               <!-- Show login button instead of image -->
+               <a href="{{ route('login', ['redirect' => urlencode(request()->path())]) }}"
+                  class="btn btn-primary fw-bold text-uppercase shadow"
+                  style="width: 85%; max-width: 300px; padding: 10px; text-align: center;">
+                  Sign In
+               </a>
+         @else
+               <img alt="image" src="{{ $image_display }}" class="nba-image1 image-right">
+               @if (!in_array($data->status, ['Win', 'Loss', 'Rain', 'Rain1', 'Push', 'Ghost']))
+                  <span class="team-name team-name-custom-font-size desktop">{{ $data->team_nickname }}</span>
+               @endif
+         @endif
       </div>
    </div>
         @endif
