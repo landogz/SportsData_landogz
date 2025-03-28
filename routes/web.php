@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MLBAdminController;
 use App\Http\Controllers\AllTimeController;
 use App\Http\Controllers\MembersController;
+use App\Http\Controllers\MatchupController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,8 +38,10 @@ Route::get('/experts', 'ExpertsController@index');
 
 Route::get('/standings', 'standingsController@index');
 
-Route::get('/matchup', 'MatchupController@index');
-
+Route::get('/matchup', function () {
+    return view('pages.matchup');
+});
+Route::post('/getLogo', [MatchupController::class, 'getLogo']);
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');

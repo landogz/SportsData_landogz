@@ -69,6 +69,9 @@ class OddsController extends Controller
             $odd['nhlpuckline']             = 'N/A';
             $odd['nhlpuckline2']             = 'N/A';
             $odd['open_view'] = '';
+            $odd['period'] = '';
+            $odd['previous_score'] = '';
+            $odd['previous_period'] = '';
             if ($odd->game > 0) {
                 $odd['open_view'] = $odd->open_ov_un;
             } else {
@@ -116,28 +119,88 @@ class OddsController extends Controller
                 $odds[0]['GP'] = false;
                 $odds[1]['GP'] = true;
             endif;
-            if (isset($odd->period_summary) && !empty($odd->period_summary)) {
-                $periodData = json_decode($odd->period_summary);
-                
-                // Check if the JSON is valid
-                if (json_last_error() === JSON_ERROR_NONE && is_array($periodData)) {
-                    $hasOT = false;
+            if (!empty($odd->period_summary)) {
+                // Decode JSON data into an associative array
+                $periodData = json_decode($odd->period_summary, true);
             
-                    foreach ($periodData as $period) {
-                        if (isset($period->name) && strpos($period->name, 'OT') !== false) { // Check 'name' exists
-                            $hasOT = true;
-                            break;
+                // Check if the JSON is valid and is an array
+                if (json_last_error() === JSON_ERROR_NONE && is_array($periodData)) {
+                    // Initialize variables
+                    $lastPeriodName = null;
+                    $secondToLastPeriodName = null;
+                    $hasOT = false;
+                    $totalHomeScore = 0;
+                    $totalAwayScore = 0;
+                    $period_away_score =0;
+                    $period_home_score =0;
+                    $totalPeriods = count($periodData);
+                    // Iterate over periods to find 'OT' and get the last period's name
+                    foreach ($periodData as $index => $period) {
+                        if ($index == $totalPeriods - 2) {
+                            $secondToLastPeriodName = $period['name'];
+                        }
+                        if (isset($period['name'])) {
+                            $lastPeriodName = $period['name'];
+                            $totalAwayScore += $period['away_score'];
+                            $totalHomeScore += $period['home_score'];
+                            $period_away_score = $period['away_score'];
+                            $period_home_score = $period['home_score'];
+                            if (strpos($period['name'], 'OT') !== false) {
+                                $hasOT = true;
+                            }
                         }
                     }
             
-                    $odd['ot'] = $hasOT ? 1 : 0;
+                    // Assign the last period's name to 'period' key
+                    switch ($odd->league_id) {
+                        case 4:
+                            if($lastPeriodName == '1st H')
+                            {
+                                $odd->period = 'HT';
+                            }
+                            else if($lastPeriodName == '2nd H')
+                            {
+                                $odd->period = 'FNL';
+                            }
+                      
+                           
+                            break;
+                        // case 3:
+                        //         if($lastPeriodName == '1st H')
+                        //         {
+                        //             $odd->period = 'HT';
+                        //         }
+                        //         else if($lastPeriodName == '2nd H')
+                        //         {
+                        //             $odd->period = 'FNL';
+                        //         }
+                               
+                        //         break;
+                        default:
+                            $odd->period = $lastPeriodName;
+                            break;
+                    }
+                    
+                    $odd->previous_period = $secondToLastPeriodName;
+                    if($odd->side == 'AWAY')
+                    {
+                        $odd->previous_score = ($totalAwayScore - $period_away_score);
+                    }
+                    else
+                    {
+                        $odd->previous_score = ($totalHomeScore - $period_home_score);
+                    }
+                    
+            
+                    // Assign 1 or 0 to 'ot' key based on the presence of 'OT'
+                    $odd->ot = $hasOT ? 1 : 0;
                 } else {
-                    // Invalid JSON
-                    $odd['ot'] = 0;
+                    // Handle invalid JSON or non-array data
+                    $odd->ot = 0;
                 }
             } else {
-                // period_summary is not set or empty
-                $odd['ot'] = 0;
+                // Handle empty or unset period_summary
+                $odd->ot = 0;
             }
 
             // Score logic to get Half Time score, Final Score and ATS
@@ -287,8 +350,9 @@ class OddsController extends Controller
                             endif;
                             //NHL
                         elseif((int)$odd->league_id === 7):
+                            $total_score = ((int)$away_score + (int)$home_score);
                             if((int)$odd->game < 0):
-                                
+                              
                                 $row_score = 0;
                                 $other_score = 0;
                                 // dd("dddd");
@@ -312,7 +376,7 @@ class OddsController extends Controller
                      
                                 endif;
                             else:
-                                $total_score = ((int)$away_score + (int)$home_score);
+                              
 
                                 if($total_score == 0):
                                     $odd['ats'] = '';
