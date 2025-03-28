@@ -103,20 +103,31 @@ $today = \Carbon\Carbon::now();
                         <div class="desktop-container13">
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
+                        @php
+    // Decode the JSON data
+    $periods = json_decode($odd[0]->period_summary, true);
+    $periodIdCounts = [];
+
+// Check if $periods is an array before processing
+if (is_array($periods)) {
+    // Extract 'period_id' values and count their occurrences
+    $periodIds = array_column($periods, 'period_id');
+    $periodIdCounts = array_count_values($periodIds);
+}
+    @endphp
+
                         <div class="desktop-container14">
-                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
+                            <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? $odd[0]->previous_period : 'HT' }}</span>
                         </div>
                         <div class="desktop-container15">
-                            <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
+                            <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? $odd[0]->period : 'Period' }}</span>
                         </div>
                         <div class="desktop-container16">
                             <span class="desktop-text11">
-                                <span>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</span>
+                                <span>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS'  : 'ATS' }}</span>
                             </span>
                         </div>
-                        <div class="desktop-container17">
-                            <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
-                        </div>
+                        
                     </div>
                     @php
                     // Initialize the highest score variable
@@ -162,7 +173,7 @@ $today = \Carbon\Carbon::now();
                             </span>
                         </div>
                         <div class="desktop-container20">
-                            <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
+                            <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score :  $odd_team_data->previous_score }}</span>
                         </div>
                         <div class="desktop-container21">
                             <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>

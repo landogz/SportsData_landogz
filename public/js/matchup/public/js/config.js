@@ -1,0 +1,23 @@
+export const GAMES_PER_PAGE = 10;
+export const searchParams = {
+  jsonFolder: "/jsonFiles/",  // Ensure Laravel serves from public/jsonFiles
+  jsonFileName: "",
+  games: "all",
+  date: "",
+};
+
+// Use Laravel's environment URL dynamically (Change this manually if needed)
+export const pageUrl = 'http://test.sportsdataodds.com' + "/";
+
+export const buildJsonFileNameToProcessDinamicallyPrefix = "NBA_GAMES_MRTs_";
+
+export const equivalentVsRoleTable = [
+  { Role: "HOME", vsRole: "vs HOME" },
+  { Role: "AWAY", vsRole: "vs AWAY" },
+  { Role: "FAVORITE", vsRole: "vs FAVORITE" },
+  { Role: "DOG", vsRole: "vs DOG" },
+  { Role: "OFF_ROAD", vsRole: "vs OFF_ROAD" },
+  { Role: "OFF_HOME", vsRole: "vs OFF_HOME" },
+  { Role: "OFF_FAVORITE", vsRole: "vs OFF_FAVORITE" },
+  { Role: "OFF_DOG", vsRole: "vs OFF_DOG" },
+];

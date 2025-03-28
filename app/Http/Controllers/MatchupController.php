@@ -12,8 +12,8 @@ use App\Models\Odds;
 class MatchupController extends Controller
 {
     public function index(){
-        // $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
-        $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
+        $targetUrl = 'http://test.sdxperts.com/api/get_matchuphelper';
+        // $targetUrl = 'http://18.235.249.51/sportsdata-experts/api/get_matchuphelper' ;
         
         // Use Laravel's HTTP client to fetch data
         $response = Http::get($targetUrl);
@@ -54,8 +54,9 @@ class MatchupController extends Controller
             return view('pages.matchup')->with('data', $decodedData);
         } 
     }
-    public function yourMethod($id)
+    public function getLogo(Request $request)
 {
+    $id = $request->input('teamID');
     $team = Teams::where('team_id', $id)->first();
             // Access the database using the DB facade
          
