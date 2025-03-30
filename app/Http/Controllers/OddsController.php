@@ -143,7 +143,7 @@ class OddsController extends Controller
                             $lastPeriodName = $period['name'];
                             $totalAwayScore += $period['away_score'];
                             $totalHomeScore += $period['home_score'];
-                            $period_away_score = $period['away_score'];
+                            $period_away_score = (int) $period['away_score'];
                             $period_home_score = $period['home_score'];
                             if (strpos($period['name'], 'OT') !== false) {
                                 $hasOT = true;
