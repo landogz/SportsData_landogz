@@ -57,9 +57,21 @@ class MatchupController extends Controller
     public function getLogo(Request $request)
 {
     $id = $request->input('teamID');
-    $team = Teams::where('team_id', $id)->first();
+    $id2 = $request->input('teamID2');
+
+    // $team = Teams::where('team_id', $id)->first();
             // Access the database using the DB facade
-         
+            $team = Teams::from('teams as t1')
+            ->join('teams as t2', 't1.team_id', '<>', 't2.team_id')
+            ->where('t1.team_id', $id)
+            ->where('t2.team_id', $id2)
+            ->select([
+                't1.logo as team1_logo',
+                't1.team_fullname as team1_name',
+                't2.logo as team2_logo',
+                't2.team_fullname as team2_name',
+            ])
+            ->first();
     
             // Process the result or perform any database-related logic
             return $team;

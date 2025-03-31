@@ -23,7 +23,7 @@ class GameView {
             markup = markup.replaceAll("%rotatedGameId%", rotatedgames[index][0]);
 
             let teamID = element[1].iTeamID; // Extract team ID dynamically
-
+            let teamID2 = element[1].iFoeID;
             try {
                 const response = await fetch('/getLogo', {
                     method: "POST",
@@ -31,12 +31,17 @@ class GameView {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": csrfToken,
                     },
-                    body: JSON.stringify({ teamID: teamID }) // Send team ID to the controller
+                    body: JSON.stringify({ teamID: teamID,teamID2 : teamID2  }) // Send team ID to the controller
+        
                 });
 
                 const data = await response.json();
-                if (data.logo) {
-                    markup = markup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${data.logo}`);
+                console.log(data);
+                if (data.team1_logo) {
+                    markup = markup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${data.team1_logo}`);
+                    markup = markup.replace(/src=img\/nfllogo\/SF.png/g, `src=${data.team2_logo}`);
+                    markup = markup.replaceAll("%nameTeamA%", data.team1_name);
+                    markup = markup.replaceAll("%nameTeamB%", data.team2_name);
                 }
             } catch (error) {
                 console.error("Error fetching logo:", error);
@@ -52,12 +57,11 @@ class GameView {
             markup = markup.replaceAll("%teamB%", rotatedgames[index][1].iRotationID);
 
             let sortedRoles = this.AssignGameRoles(element[1].colGameRoles);
-            markup = markup.replaceAll("%nameTeamA%", element[1].tTeamName);
-            markup = markup.replaceAll("%nameTeamB%", element[1].tFoeName);
+           
 
           sortedRoles = this.AssignGameRoles(element[1].colGameRoles);
 
-          markup = markup.replaceAll("%nameTeamA%", element[1].tTeamName);
+      
           markup = markup.replaceAll("%nameTeamB%", element[1].tFoeName);
           markup = markup.replaceAll(
             "%somethingUpLeftTeamALabel%",
