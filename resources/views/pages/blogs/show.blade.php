@@ -127,7 +127,60 @@
                     <div class="col-xl-9 col-lg-9">
                         <div class="single-blog">
                             <div class="part-img">
-                                <img src="{{ $post->image ? asset('storage/'.$post->image) : asset('img/blog/blog-10.jpg') }}" alt="">
+                                @if ($post->id !== 3)
+                                <img src="{{ $post->image ? asset('storage/' . $post->image) : asset('img/blog/blog-10.jpg') }}" alt="Blog Banner">
+                            @else
+                                <div class="container_score1" style="padding: 31px 10px;">
+                                    <div class="title_top" style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 0px;">
+                                        <div class="row_score performance_height" style="height: 50px;">
+                                            <div class="col col-heading">
+                                                <h2 style="text-align: center; font-weight: bold;font-size: 23px;" class="minutes_date">2 Mins Reports {{ $twominrecordDate }}</h2>
+                                            </div>
+                                        </div>
+                                        <div class="row_score performance_height" style="height: 40px;">
+                                            <div class="col col-heading" style="display: none;">
+                                                <h2 style="text-align: center; font-weight: bold;">
+                                                    <a href="/alltime" style="color:white !important;">View All</a>
+                                                </h2>
+                                            </div>
+                                            <div class="select">
+                                                <select name="format" id="format" onchange="handleSelection_sport(this)">
+                                                    <option value="2mins" {{ $twominsport == '2mins' ? 'selected' : '' }}>2 Minutes Overall</option>
+                                                    <option value="NFL" {{ $twominsport == 'NFL' ? 'selected' : '' }}>NFL</option>
+                                                    <option value="NBA" {{ $twominsport == 'NBA' ? 'selected' : '' }}>NBA</option>
+                                                    <option value="MLB" {{ $twominsport == 'MLB' ? 'selected' : '' }}>MLB</option>
+                                                    <option value="NCAAF" {{ $twominsport == 'NCAAF' ? 'selected' : '' }}>NCAAF</option>
+                                                    <option value="NCAAB" {{ $twominsport == 'NCAAB' ? 'selected' : '' }}>NCAAB</option>
+                                                    <option onclick="window.location.href='/alltime'" value="alltime">All Time</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
+                                        <div class="row_score" style="height: 139px; width: 30%;">
+                                            <div class="col col-heading">
+                                                <h1>Wins</h1>
+                                            </div>
+                                            <div class="col col-display minutes_win" style="width: 58%; padding: 25px 0; margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">
+                                                {{ $twominwinCount }}
+                                            </div>
+                                        </div>
+                                        <div class="row_score" style="height: 139px; width: 30%;">
+                                            <div class="col col-heading">
+                                                <h1>Loss</h1>
+                                            </div>
+                                            <div class="col col-display minutes_loss" style="width: 58%; padding: 25px 0; margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">
+                                                {{ $twominlossCount }}
+                                            </div>
+                                        </div>
+                                        <div class="row_score" style="height: 139px; width: 40%;">
+                                            <div class="col col-display profit_text minutes_profit" style="width: 100%; padding: 22px 0; margin-top: 9px; font-size: 24px; border-color: gray; font-family: Times New Roman;">
+                                                Y'Day Profit<br>{{ $twominprofit }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                                 <div class="post-date">
                                     <span class="date">{{ $post->published_at->format('d') }}</span>
                                     <span class="month">{{ $post->published_at->format('F') }}</span>
@@ -307,6 +360,56 @@
 
 <script src="https://www.playbooksports.com/sdexperts/assets/js/jquery-3.6.0.min.js"></script>
 <script>
+
+function handleSelection_sport(select) {
+    const selectedSport = select.value;
+	if(selectedSport == 'alltime')
+{
+	window.location.href = '/alltime'; 
+}
+else{
+	$.ajax({
+        url: '{{ route("get_sport_data") }}', // Define your route in web.php
+        method: 'GET',
+        data: { sport: selectedSport },
+        success: function(response) {
+            if (response.status == 200) {
+				console.log(response.data.sport);
+				if(response.data.sport == '4core')
+			{
+                $('.core_win').text(response.data.win);
+                $('.core_loss').text(response.data.loss);
+                $('.core_profit').html("Y'Day Profit<br>" + response.data.profit);
+                $('.core_date').html("4 Square FB " + response.data.date);
+
+                $('.core_win_mobile').text(response.data.win);
+                $('.core_loss_mobile').text(response.data.loss);
+                $('.core_profit_mobile').html("Y'Day Profit<br>" + response.data.profit);
+                $('.core_date_mobile').html("4 Square FB " + response.data.date);
+			}
+			else{
+                // Assuming response contains the necessary data
+                $('.minutes_win').text(response.data.win);
+                $('.minutes_loss').text(response.data.loss);
+                $('.minutes_profit').html("Y'Day Profit<br>" + response.data.profit);
+                $('.minutes_date').html("2 Mins Reports " + response.data.date);
+				
+                $('.minutes_win_mobile').text(response.data.win);
+                $('.minutes_loss_mobile').text(response.data.loss);
+                $('.minutes_profit_mobile').html("Y'Day Profit<br>" + response.data.profit);
+                $('.minutes_date_mobile').html("2 Mins Reports " + response.data.date);
+			}
+            } else {
+                console.log('Error: Could not fetch data for the selected sport.');
+            }
+        },
+        error: function() {
+            console.log('Error: An error occurred while fetching data.');
+        }
+    });
+}
+   
+}
 
 
     $(document).ready(function() {
