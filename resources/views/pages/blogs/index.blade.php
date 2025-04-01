@@ -73,7 +73,7 @@
                                 <div class="col-xl-6 col-lg-6 col-md-6">
                                     <div class="single-blog">
                                         <div class="part-img">
-                                            @if ($post->title !== '12 Days of X-mas Extended')
+                                            @if ($post->id !== 3)
                                                 <img src="{{ $post->image ? asset('storage/' . $post->image) : asset('img/blog/blog-10.jpg') }}" alt="Blog Banner">
                                             @else
                                                 <div class="container_score1" style="padding: 31px 10px;">
