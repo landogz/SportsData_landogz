@@ -131,17 +131,15 @@
                                 <img src="{{ $post->image ? asset('storage/' . $post->image) : asset('img/blog/blog-10.jpg') }}" alt="Blog Banner">
                             @else
                                 <div class="container_score1" style="padding: 31px 10px;">
-                                    <div class="title_top" style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 0px;">
+                                    <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;   padding-bottom: 25px;   ">
                                         <div class="row_score performance_height" style="height: 50px;">
                                             <div class="col col-heading">
-                                                <h2 style="text-align: center; font-weight: bold;font-size: 23px;" class="minutes_date">2 Mins Reports {{ $twominrecordDate }}</h2>
+                                                <h2 id="" class="minutes_date_mobile" style="text-align: center;font-weight: bold;">2 Mins Reports {{ $twominrecordDate }}</h2>
                                             </div>
                                         </div>
-                                        <div class="row_score performance_height" style="height: 40px;">
-                                            <div class="col col-heading" style="display: none;">
-                                                <h2 style="text-align: center; font-weight: bold;">
-                                                    <a href="/alltime" style="color:white !important;">View All</a>
-                                                </h2>
+                                        <div class="row_score performance_height" style="height: 50px;">
+                                            <div class="col col-heading" style="display:none;">
+                                                <h2 id="" style="text-align: center;font-weight: bold;"><a href="/alltime"  style="color:white !important;" >View All</a></h2>
                                             </div>
                                             <div class="select">
                                                 <select name="format" id="format" onchange="handleSelection_sport(this)">
@@ -174,7 +172,7 @@
                                             </div>
                                         </div>
                                         <div class="row_score" style="height: 139px; width: 40%;">
-                                            <div class="col col-display profit_text minutes_profit" style="width: 100%; padding: 22px 0; margin-top: 9px; font-size: 24px; border-color: gray; font-family: Times New Roman;">
+                                            <div class="col col-display profit_text minutes_profit" style="width: 100%; padding: 22px 0; margin-top: 9px; font-size: 28px; border-color: gray; font-family: Times New Roman;">
                                                 Y'Day Profit<br>{{ $twominprofit }}
                                             </div>
                                         </div>
