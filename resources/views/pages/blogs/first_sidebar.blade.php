@@ -24,7 +24,7 @@
             height: 40px;
             padding: 30px; /* Adds spacing */
         }
-    
+     
     </style>
     
     <table class="table custom-table" style="display: none;">
