@@ -25,7 +25,7 @@
             padding: 30px; /* Adds spacing */
         }
      
-    </style>
+    </style> 
     
     <table class="table custom-table" style="display: none;">
         <colgroup>
