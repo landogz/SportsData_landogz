@@ -41,6 +41,11 @@
 .breadcrumb-bettix {
      background: unset;
 }
+@media only screen and (max-width: 600px) {
+  .reading{
+    flex-direction: column;
+  }
+  }
 </style>
 <div class="breadcrumb-bettix blog-page">
     <div class="container">
@@ -153,7 +158,7 @@
                                             {{-- <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                             <span class="text">{{ $post->reading }}</span> --}}
 
-                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; width: 100%;">
+                                            <div class="reading" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; width: 100%;">
                                                         <!-- Left Side: Share Button + Reading Time -->
                                                         <div style="display: flex; align-items: center; gap: 10px;">
                                                             <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
