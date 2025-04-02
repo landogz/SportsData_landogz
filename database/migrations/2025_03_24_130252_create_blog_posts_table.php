@@ -19,6 +19,9 @@ class CreateBlogPostsTable extends Migration
             $table->text('body'); // HTML body
             $table->string('author');
             $table->string('reading');
+            $table->string('win');
+            $table->string('loss');
+            $table->string('status');
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });

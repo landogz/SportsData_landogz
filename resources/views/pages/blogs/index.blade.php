@@ -70,6 +70,18 @@
                     <div class="col-xl-9 col-lg-9">
                         <div class="row"  style="row-gap: 33px !important;">
                             @foreach($posts as $post)
+                            @php
+                            $image_display = '';
+                            switch ($post->status) {
+                                case 'Win':  $image_display = 'img/adds/money.png'; break;
+                                case 'Loss': $image_display = 'img/adds/trash.png'; break;
+                                case 'Rain': $image_display = 'img/adds/rain.png'; break;
+                                case 'Rain1': $image_display = 'img/adds/rain1.png'; break;
+                                case 'Push': $image_display = 'img/adds/push.png'; break;
+                                case 'Ghost': $image_display = 'img/adds/ghost.png'; break;
+                                default: $image_display = $post->logo; break;
+                            }
+                            @endphp
                                 <div class="col-xl-6 col-lg-6 col-md-6">
                                     <div class="single-blog">
                                         <div class="part-img">
@@ -138,8 +150,25 @@
                                         <div class="part-text">
                                             <a href="{{ route('blogs.show', $post->id) }}" class="title">{{ $post->title }}</a>
                                             <p>{!! nl2br(e(Str::limit(strip_tags($post->body ?? ''), 150, '...'))) !!}</p>
-                                            <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
-                                            <span class="text">{{ $post->reading }}</span>
+                                            {{-- <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                            <span class="text">{{ $post->reading }}</span> --}}
+
+                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; width: 100%;">
+                                                        <!-- Left Side: Share Button + Reading Time -->
+                                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                                            <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                                                            <span class="text">{{ $post->reading }}</span>
+                                                        </div>
+                                                        @if (!empty($post->win) || !empty($post->loss))
+                                                            <!-- Right Side: Image + Text Inline -->
+                                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                                <img src="{{ $image_display }}" alt="Small Icon" style="width: 53px; height: auto;">
+                                                                <span class="text" style="color:#0C819A;font-size: 25px; font-weight: bold;">{{ $post->win }} - {{ $post->loss }}</span>
+                                                            </div>
+                                                        @endif
+                                             </div>
+
+
                                         </div>
                                     </div>
                                 </div>
