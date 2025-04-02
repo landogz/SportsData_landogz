@@ -162,7 +162,7 @@
                                                         @if (!empty($post->win) || !empty($post->loss))
                                                             <!-- Right Side: Image + Text Inline -->
                                                             <div style="display: flex; align-items: center; gap: 10px;">
-                                                                <img src="{{ $image_display }}" alt="Small Icon" style="width: 53px; height: auto;">
+                                                                <img src="{{ $image_display }}" alt="Small Icon" style="width: 38px; height: auto;">
                                                                 <span class="text" style="color:#0C819A;font-size: 25px; font-weight: bold;">{{ $post->win }} - {{ $post->loss }}</span>
                                                             </div>
                                                         @endif
