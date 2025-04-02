@@ -1,5 +1,44 @@
 @extends('layouts.default')
 @section('content')
+<style>
+.radio-group {
+    display: flex;
+    align-items: right;
+    gap: 3px; /* Adjust spacing between radio button and text */
+}
+
+input[type="radio"] {
+    display: none; /* Hides the default radio button */
+}
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Adjust spacing between groups */
+}
+.custom-radio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #007bff;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    gap: 3px;
+}
+
+input[type="radio"]:checked + .custom-radio::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: rgb(226, 80, 8);
+    border-radius: 50%;
+    position: absolute;
+    gap: 3px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the circle */
+} 
+</style>
 <!DOCTYPE html>
 <html lang="en">
   <head>
