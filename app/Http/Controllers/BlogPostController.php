@@ -211,6 +211,9 @@ public function delete(Request $request)
             'body' => 'required',
             'author' => 'required|string|max:255',
             'reading' => 'required|string|max:255',
+            'win' => 'string|max:255',
+            'loss' => 'string|max:255',
+            'status' => 'string|max:255',
             'published_at' => 'required|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -225,6 +228,9 @@ public function delete(Request $request)
             'body' => $request->body,
             'author' => $request->author,
             'reading' => $request->reading,
+            'win' => $request->win,
+            'loss' => $request->loss,
+            'status' => $request->status,
             'image' => $imagePath,
             'published_at' =>  Carbon::parse($request->published_at),
         ]);
@@ -246,6 +252,9 @@ public function delete(Request $request)
             'body' => 'required',
             'author' => 'required|string|max:255',
             'reading' => 'required|string|max:255',
+            'win' => 'string|max:255',
+            'loss' => 'string|max:255',
+            'status' => 'string|max:255',
             'published_at' => 'required|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -262,6 +271,9 @@ public function delete(Request $request)
             'body' => $request->body,
             'author' => $request->author,
             'reading' => $request->reading,
+            'win' => $request->win,
+            'loss' => $request->loss,
+            'status' => $request->status,
             'published_at' =>  Carbon::parse($request->published_at),
         ]);
     
