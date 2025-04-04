@@ -31,6 +31,29 @@
                 <label for="author">Reading Time:</label>
                 <input type="text" name="reading" class="form-control" value="{{ $post->reading }}" required>
             </div>
+
+            <div class="row mb-3">
+                <div class="col-lg">
+                  <label for="fname">Win</label>
+                   <input type="text" name="win" id="win" class="form-control" placeholder="win"  value="{{ $post->win }}" >
+                </div>
+                <div class="col-lg">
+                  <label for="one_loss">Loss</label>
+                   <input type="text" name="loss" id="loss" class="form-control" placeholder="loss"  value="{{ $post->loss }}" >
+                </div>
+                <div class="col-lg" id="stat">
+                    <label for="status">Status</label>
+                    <select name="status" id="status" class="form-control">
+                        <option value="">Select Here</option>
+                        <option value="Win" {{ $post->status == 'Win' ? 'selected' : '' }}>Win</option>
+                        <option value="Loss" {{ $post->status == 'Loss' ? 'selected' : '' }}>Loss</option>
+                        <option value="Rain" {{ $post->status == 'Rain' ? 'selected' : '' }}>Rain</option>
+                        <option value="Rain1" {{ $post->status == 'Rain1' ? 'selected' : '' }}>Rain1</option>
+                        <option value="Push" {{ $post->status == 'Push' ? 'selected' : '' }}>Push</option>
+                        <option value="Ghost" {{ $post->status == 'Ghost' ? 'selected' : '' }}>Ghost</option>
+                    </select>
+                </div>
+              </div>
     
     
             <!-- Date -->

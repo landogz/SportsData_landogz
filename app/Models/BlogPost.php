@@ -10,7 +10,7 @@ class BlogPost extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'body', 'author', 'image', 'published_at', 'reading'];
+    protected $fillable = ['title', 'body', 'author', 'image', 'published_at', 'reading', 'win', 'loss', 'status'];
 
     protected $casts = [
         'published_at' => 'datetime',

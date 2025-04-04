@@ -26,6 +26,29 @@
             <textarea name="body" id="body" class="form-control" rows="5" placeholder="Enter blog content" required></textarea>
         </div>
 
+        <div class="row mb-3">
+            <div class="col-lg">
+              <label for="fname">Win</label>
+               <input type="text" name="win" id="win" class="form-control" placeholder="Win">
+            </div>
+            <div class="col-lg">
+              <label for="one_loss">Loss</label>
+               <input type="text" name="loss" id="loss" class="form-control" placeholder="Loss">
+            </div>
+            <div class="col-lg" id="stat">
+                <label for="status">Status</label>
+                <select name="status" id="status" class="form-control">
+                  <option value="">Select Here</option>
+                      <option value="Win">Win</option>
+                      <option value="Loss">Loss</option>
+                      <option value="Rain">Rain</option>
+                      <option value="Rain1">Rain1</option>
+                      <option value="Push">Push</option>
+                      <option value="Ghost">Ghost</option>
+              </select>
+              </div>      
+          </div>
+
         <!-- Author -->
         <div class="mb-3">
             <label for="author" class="form-label">Author</label>
