@@ -395,36 +395,38 @@ input[type="radio"]:checked + .custom-radio::after {
 
     <!-- Custom CSS -->
     <!-- <link rel="stylesheet" href="{{ asset('css/matchup.css') }}" /> -->
+   
     <div class="matchup-padding">
-<div class="container">
-<div class="row matchup-padding-row">
-    <div class="filter-menu">
-    <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;">
-            <div class="row sport-content-title">
-                        <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
-                           <div class="part-icon">
-                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
-                  </div>
-                        </div>
-                        <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
-                           
-                        </div><div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
-                        <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
-                           <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
-                           </span>
-                        </div>
-                     </div>
-         </h4>
-         <div class="sports-data-division-wrapper" id="overtime">
-            <div class="sports-data-header">
-                <h2>NBA MATCHUPS</h2>
+        <div class="container">
+            <div class="filter-menu">
+            <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;">
+                    <div class="row sport-content-title">
+                                <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
+                                   <div class="part-icon">
+                             <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
+                          </div>
+                                </div>
+                                <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
+                                   
+                                </div><div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
+                                <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
+                                   <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
+                                   </span>
+                                </div>
+                             </div>
+                 </h4>
+                 <div class="sports-data-division-wrapper" id="overtime">
+                    <div class="sports-data-header">
+                        <h2>NBA MATCHUPS</h2>
+                    </div>
+                </div>
+            <div id="gamesListView"></div>
+        
             </div>
         </div>
-    <div id="gamesListView"></div>
-
-    
-
-
+    </div>
+        
+    @endsection
 <script
       src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
       integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
@@ -441,4 +443,5 @@ input[type="radio"]:checked + .custom-radio::after {
       crossorigin="anonymous"
     ></script>
     <script type="module" src="{{ asset('js/matchup/controllers/matchupController.js') }}" defer></script>
-    @endsection
+
+ 
