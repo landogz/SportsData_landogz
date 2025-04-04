@@ -441,3 +441,4 @@ input[type="radio"]:checked + .custom-radio::after {
       crossorigin="anonymous"
     ></script>
     <script type="module" src="{{ asset('js/matchup/controllers/matchupController.js') }}" defer></script>
+    @endsection
