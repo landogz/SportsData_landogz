@@ -2,6 +2,13 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
+  #gamesListView{
+display: grid;
+grid-template-columns: repeat(2, 50%);
+column-gap: 20px;
+row-gap: 15px;
+margin-top: 30px;
+}
 .radio-group {
     display: flex;
     align-items: right;
