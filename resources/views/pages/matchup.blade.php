@@ -286,6 +286,12 @@ input[type="radio"]:checked + .custom-radio::after {
 }
     }
     @media only screen and (max-width: 767px) {
+
+        #gamesListView{
+grid-template-columns: repeat(2, 100%);
+}
+
+
         .row.matchup-padding-row {
             display: block !important;
         }
@@ -388,6 +394,9 @@ input[type="radio"]:checked + .custom-radio::after {
   
 .center-box {
     width: 63% !important;
+}
+h5 {
+    font-size: 1.00rem;
 }
 </style>
 
