@@ -68,8 +68,12 @@ class MatchupController extends Controller
             ->select([
                 't1.logo as team1_logo',
                 't1.team_fullname as team1_name',
+                't1.team_name as team1_city',
+                't1.team_abbreviation as team1_abbr',
                 't2.logo as team2_logo',
                 't2.team_fullname as team2_name',
+                't2.team_name as team2_city',
+                't2.team_abbreviation as team2_abbr',
             ])
             ->first();
     
