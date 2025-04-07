@@ -261,9 +261,9 @@ public function delete(Request $request)
             'body' => 'required',
             'author' => 'required|string|max:255',
             'reading' => 'required|string|max:255',
-            'win' => 'string|max:255',
-            'loss' => 'string|max:255',
-            'status' => 'string|max:255',
+            'win' => 'nullable|string|max:255',
+            'loss' => 'nullable|string|max:255',
+            'status' => 'nullable|string|max:255',
             'published_at' => 'required|date',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
