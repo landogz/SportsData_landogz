@@ -38,6 +38,11 @@ class GameView {
                 const data = await response.json();
                 // console.log(data);
                 if (data.team1_logo) {
+                  let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
+                  let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
+                  //data.team1_abbr for team1
+                  //data.team2_abbr for team2
+                  console.log(nbateamname1 + '->' + data.team1_abbr + ' , ' + nbateamname2 + '->' + data.team2_abbr);
                     markup = markup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${data.team1_logo}`);
                     markup = markup.replace(/src=img\/nfllogo\/SF.png/g, `src=${data.team2_logo}`);
                     markup = markup.replaceAll("%nameTeamA%", data.team1_name);
