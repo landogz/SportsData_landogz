@@ -203,39 +203,48 @@ public function delete(Request $request)
     {
         return view('pages.blogs.admin.create');
     }
-
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'body' => 'required',
-            'author' => 'required|string|max:255',
-            'reading' => 'required|string|max:255',
-            'win' => 'string|max:255',
-            'loss' => 'string|max:255',
-            'status' => 'string|max:255',
-            'published_at' => 'required|date',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+        try {
+            $request->validate([
+                'title' => 'required|string|max:255',
+                'body' => 'required',
+                'author' => 'required|string|max:255',
+                'reading' => 'required|string|max:255',
+                'win' => 'nullable|string|max:255',
+                'loss' => 'nullable|string|max:255',
+                'status' => 'nullable|string|max:255',
+                'published_at' => 'required|date',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            ]);
     
-        $imagePath = null;
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('blog_images', 'public');
+            $imagePath = null;
+            if ($request->hasFile('image')) {
+                $imagePath = $request->file('image')->store('blog_images', 'public');
+            }
+    
+            BlogPost::create([
+                'title' => $request->title,
+                'body' => $request->body,
+                'author' => $request->author,
+                'reading' => $request->reading,
+                'win' => $request->win,
+                'loss' => $request->loss,
+                'status' => $request->status,
+                'image' => $imagePath,
+                'published_at' => Carbon::parse($request->published_at),
+            ]);
+    
+            return redirect()->route('blogs.admin.index')->with('success', 'Post created successfully!');
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            Log::error('BlogPost creation failed: ' . $e->getMessage());
+    
+            // Redirect back with input and error message
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Something went wrong while creating the post. Please try again.');
         }
-    
-        BlogPost::create([
-            'title' => $request->title,
-            'body' => $request->body,
-            'author' => $request->author,
-            'reading' => $request->reading,
-            'win' => $request->win,
-            'loss' => $request->loss,
-            'status' => $request->status,
-            'image' => $imagePath,
-            'published_at' =>  Carbon::parse($request->published_at),
-        ]);
-    
-        return redirect()->route('blogs.admin.index')->with('success', 'Post created successfully!');
     }
 
     public function edit($id)
