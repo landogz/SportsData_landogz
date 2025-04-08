@@ -398,6 +398,10 @@ grid-template-columns: repeat(2, 100%);
 h5 {
     font-size: 1.00rem;
 }
+
+.container {
+    max-width: 1422px !important;
+}
 </style>
 
 
