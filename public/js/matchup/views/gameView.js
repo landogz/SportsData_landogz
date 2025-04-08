@@ -59,6 +59,7 @@ class GameView {
             markup = markup.replaceAll("%DATE%",formattedDate);
             markup = markup.replaceAll("%OUYearTallyTeamA%", element[1].tOUYearTally);
             markup = markup.replaceAll("%ATSYearTallyTeamA%", element[1].tATSYearTally);
+            console.log(element[1].tATSYearTally);
             markup = markup.replaceAll("%SUYearTallyTeamA%", element[1].tSUYearTally);
             markup = markup.replaceAll("%OUYearTallyTeamB%", rotatedgames[index][1].tOUYearTally);
             markup = markup.replaceAll("%ATSYearTallyTeamB%", rotatedgames[index][1].tATSYearTally);
