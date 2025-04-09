@@ -188,17 +188,7 @@ if($startOfWeek == null){
                             
                             @endif
                                     
-                            @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
-                                <span style="margin-top: 8px;">
-
-                                    {{ 
-                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                        : '' 
-                                    }}
-
-                                </span>
-                            @endif
+                            
                         {{-- <span style="margin-top: 8px;">
 
                             {{ 
