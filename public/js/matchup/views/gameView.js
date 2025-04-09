@@ -56,10 +56,54 @@ class GameView {
 
             let options = { year: "numeric", month: "long", day: "numeric" };
             let formattedDate = date.toLocaleDateString("en-US", options);
+            let ATS1input = element[1].tATSYearTally;
+            let OU1input = element[1].tOUYearTally;
+            let SU1input = element[1].tSUYearTally;
+            let ATSparts1 = ATS1input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+            let OUparts1 = OU1input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+            let SUparts1 = SU1input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+
+            // USE ATSparts1[0] for ex 61-13 in 61-13 (82%) in ATS
+            let ATSrecord1 = ATSparts1[0];  
+             // USE ATSparts1[1] for ex 82% in 61-13 (82%) in ATS  
+            let ATSpercentage1 = ATSparts1[1];
+
+            // USE OUparts1[0] for ex 61-13 in 61-13 (82%) in OU
+            let OUrecord1 = OUparts1[0];      
+            // USE OUparts1[1] for ex 82% in 61-13 (82%) in OU  
+            let OUpercentage1 = OUparts1[1];
+
+            // USE SUparts1[0] for ex 61-13 in 61-13 (82%) in SU
+            let SUrecord1 = SUparts1[0];     
+            // USE SUparts1[1] for ex 82% in 61-13 (82%) in SU  
+            let SUpercentage1 = SUparts1[1];
+            // console.log(SUrecord1 + ' --> ' + SUpercentage1);
             markup = markup.replaceAll("%DATE%",formattedDate);
             markup = markup.replaceAll("%OUYearTallyTeamA%", element[1].tOUYearTally);
             markup = markup.replaceAll("%ATSYearTallyTeamA%", element[1].tATSYearTally);
             markup = markup.replaceAll("%SUYearTallyTeamA%", element[1].tSUYearTally);
+            let ATS2input = rotatedgames[index][1].tATSYearTally;
+            let OU2input = rotatedgames[index][1].tOUYearTally;
+            let SU2input = rotatedgames[index][1].tSUYearTally;
+            let ATSparts2 = ATS2input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+            let OUparts2 = OU2input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+            let SUparts2 = SU2input.match(/([0-9]+-[0-9]+)|([0-9]+%)/g);
+
+            // USE ATSparts2[0] for ex 61-13 in 61-13 (82%) in ATS
+            let ATSrecord2 = ATSparts2[0];  
+             // USE ATSparts2[1] for ex 82% in 61-13 (82%) in ATS  
+            let ATSpercentage2 = ATSparts2[1];
+
+            // USE OUparts2[0] for ex 61-13 in 61-13 (82%) in OU
+            let OUrecord2 = OUparts2[0];      
+            // USE OUparts2[1] for ex 82% in 61-13 (82%) in OU  
+            let OUpercentage2 = OUparts2[1];
+
+            // USE SUparts2[0] for ex 61-13 in 61-13 (82%) in SU
+            let SUrecord2 = SUparts2[0];     
+            // USE SUparts2[1] for ex 82% in 61-13 (82%) in SU  
+            let SUpercentage2 = SUparts2[1];
+            console.log(SUrecord2 + ' --> ' + SUpercentage2);
             markup = markup.replaceAll("%OUYearTallyTeamB%", rotatedgames[index][1].tOUYearTally);
             markup = markup.replaceAll("%ATSYearTallyTeamB%", rotatedgames[index][1].tATSYearTally);
             markup = markup.replaceAll("%SUYearTallyTeamB%", rotatedgames[index][1].tSUYearTally);
