@@ -485,7 +485,7 @@ class OddsController extends Controller
                                 $diff_score = ($home_score - $away_score);
                             endif;
 
-                            if($odd->side == $greater_score2 || ($greater_score2 == 'DRAW'&&$odd->side == 'AWAY')):
+                            if($odd->side == $greater_score2 || ($greater_score2 == 'DRAW'&& $odd->side == 'AWAY')):
                            
                                 if($odd->side == $greater_score2)
                                 {
@@ -498,9 +498,9 @@ class OddsController extends Controller
                                 }
                                 else{
                                     if($odd->ot == 1):
-                                        $odd['ats'] = 'OT ' .' P';
+                                        $odd['ats'] = 'OT ';
                                         else:
-                                        $odd['ats'] = substr($odd->team_name, 0, 3).' P' ;
+                                        $odd['ats'] = substr($odd->team_name, 0, 3) ;
                                         endif; 
                                     $odd['game_result']= 'push';
                                 }
