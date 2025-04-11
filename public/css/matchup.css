@@ -6,7 +6,7 @@
 .custom-control.custom-checkbox.homeAwayTeamA,
 .custom-control.custom-checkbox.favoriteDogTeamA,
 .custom-control.custom-checkbox.somethingUpRightTeamB,
-.custom-control.custom-checkbox.somethingDownRightTeamB {
+.custom-control.custom-control.somethingDownRightTeamB {
   display: flex;
   justify-content: end;
 }
@@ -14,6 +14,7 @@
 .YDTSeriesRadioButtons {
   margin-right: 20px;
 }
+
 input[type="radio"] {
   display: inline-block !important;
   width: auto !important;
@@ -21,4 +22,326 @@ input[type="radio"] {
   visibility: visible !important;
   position: relative;
   z-index: 1000;
+}
+
+/* Teams container styling */
+.teams {
+  width: 40% !important;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Logo and stats container */
+.teams > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo container styling */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 10px auto;
+}
+
+.logo-container img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Stats text styling */
+.teams strong {
+  display: block;
+  text-align: center;
+  margin: 2px 0;
+}
+
+/* Fix for the 4 boxes spacing */
+.card.card-rounded {
+  margin-bottom: 15px;
+}
+
+.card.card-rounded .d-flex.justify-content-between {
+  align-items: center;
+}
+
+/* Center content in each section */
+.card.p-3 .d-flex.justify-content-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.lines {
+  width: 30%;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Stats alignment */
+.card.card-rounded .d-flex.justify-content-between.align-items-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center !important;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end > div:first-child {
+  text-align: left;
+  width: 33%;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center {
+  width: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end > div:last-child {
+  text-align: right;
+  width: 33%;
+}
+
+/* Stats text alignment */
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role],
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] {
+  text-align: inherit;
+  width: 33%;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role] span,
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] span {
+  text-align: inherit;
+  width: 100%;
+}
+
+/* Left align first stats */
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role] {
+  text-align: left;
+}
+
+/* Right align last stats */
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] {
+  text-align: right;
+}
+
+/* General text alignment */
+.card.card-rounded h5,
+.card.card-rounded h6 {
+  width: 100%;
+  text-align: center;
+  margin: 5px 0;
+}
+
+.card.card-rounded .d-block {
+  text-align: center;
+  width: 100%;
+}
+
+.card.card-rounded .d-block b.role {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+/* ATS/OU text styling */
+.teams h5:not(.mb-3) {
+  margin: 5px 0;
+}
+
+.card.card-rounded .custom-checkbox {
+  margin-top: 5px;
+}
+
+/* Center ATS/OU text below logo */
+.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center span {
+  margin: 2px 0;
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
+}
+
+/* Improve spacing between the boxes */
+.col-12.col-lg-6.col-sm-12.col-md-6.my-2.px-md-1 {
+  margin-bottom: 20px;
+}
+
+/* Center ATS/OU text below logo */
+.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center span {
+  margin: 2px 0;
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
+}
+
+/* Ensure logo container is centered */
+.card.card-rounded .d-flex.justify-content-between {
+  align-items: center;
+}
+
+.card.card-rounded .d-flex.justify-content-between .text-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Role labels and checkboxes alignment */
+.card.card-rounded .d-flex.justify-content-between.align-items-start {
+  display: flex;
+  justify-content: space-between;
+  align-items: center !important;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:first-child {
+  text-align: left;
+  width: 33%;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-start .text-center {
+  width: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:last-child {
+  text-align: right;
+  width: 33%;
+}
+
+/* Logo styling */
+.card.card-rounded .text-center img {
+  display: block;
+  margin: 0 auto;
+  max-width: 50px;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+}
+
+/* Role text styling */
+.card.card-rounded .d-block b.role {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+/* Checkbox alignment */
+.custom-checkbox.custom-control {
+  display: flex;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+/* Main card stats */
+.card.p-3 .d-flex.justify-content-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.lines {
+  width: 33.33%;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.teams {
+  width: 33.33%;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Logo container in main card */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 10px auto;
+}
+
+.logo-container img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* General text alignment */
+.card.card-rounded h5,
+.card.card-rounded h6 {
+  width: 100%;
+  text-align: center;
+  margin: 5px 0;
+}
+
+.date-container {
+  text-align: center !important;
+  width: 100%;
+  padding: 15px 0;
+  font-size: 14px;
+}
+
+.date-container .date {
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.date-container .time {
+  color: #666;
+}
+
+.date-container strong {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Add this new style for the date wrapper */
+.d-flex.justify-content-center.w-100 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
 }
