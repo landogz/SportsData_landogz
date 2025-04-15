@@ -421,7 +421,88 @@ class GameView {
       /*gameView.renderError(error);*/
     }
   }
+  renderGameForcastInformation(
+    notRotatedGameId,
+    notRotatedGameRoles,
+    notRotatedGameRolesForcast,
+    rotatedGameId,
+    rotatedGameRoles,
+    rotatedGameRolesForcast
+  ) {
+    try {
+      for (let index = 0; index < notRotatedGameRoles.length; index++) {
+        let role = notRotatedGameRoles[index];
+        const atsOu = document.querySelector(
+          `[data-not-rotated-game-id="${notRotatedGameId}"] div[data-not-rotated-game-role="${role}"]`
+        );
 
+        if (atsOu) {
+          if (
+            notRotatedGameRolesForcast[index] &&
+            !notRotatedGameRolesForcast[index] == ""
+          ) {
+            atsOu.children[0].style.color = percentageColor(
+              notRotatedGameRolesForcast[index].tATSTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[0].style.color != mediumRangePercentageColor) {
+              atsOu.children[0].style.fontWeight = "bold";
+            }
+            atsOu.children[0].textContent =
+              notRotatedGameRolesForcast[index].tATSTally;
+
+            atsOu.children[1].style.color = percentageColor(
+              notRotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[1].style.color != mediumRangePercentageColor) {
+              atsOu.children[1].style.fontWeight = "bold";
+            }
+            atsOu.children[1].textContent =
+              notRotatedGameRolesForcast[index].tOUTally;
+          } else {
+            atsOu.children[0].textContent = " ";
+            atsOu.children[1].textContent = " ";
+          }
+        }
+      }
+
+      for (let index = 0; index < rotatedGameRoles.length; index++) {
+        let role = rotatedGameRoles[index];
+        const atsOu = document.querySelector(
+          `[data-rotated-game-id="${rotatedGameId}"] div[data-rotated-game-role="${role}"]`
+        );
+
+        if (atsOu) {
+          if (
+            rotatedGameRolesForcast[index] &&
+            !rotatedGameRolesForcast[index] == ""
+          ) {
+            atsOu.children[0].style.color = percentageColor(
+              rotatedGameRolesForcast[index].tATSTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[0].style.color != mediumRangePercentageColor) {
+              atsOu.children[0].style.fontWeight = "bold";
+            }
+            atsOu.children[0].textContent =
+              rotatedGameRolesForcast[index].tATSTally;
+            atsOu.children[1].style.color = percentageColor(
+              rotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[1].style.color != mediumRangePercentageColor) {
+              atsOu.children[1].style.fontWeight = "bold";
+            }
+            atsOu.children[1].textContent =
+              rotatedGameRolesForcast[index].tOUTally;
+          } else {
+            atsOu.children[0].textContent = " ";
+            atsOu.children[1].textContent = " ";
+          }
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      /*gameView.renderError(error);*/
+    }
+  }
   getGameInformationFromDom(notRotatedGameId, rotatedGameId) {
     try {
       // --------------------- notRotatedGame dom information
@@ -603,6 +684,7 @@ class GameView {
       div.style.visibility = "hidden";
     }
   }*/
+ 
 }
 
 export default new GameView();
