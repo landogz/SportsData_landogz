@@ -9,7 +9,7 @@
 <div class="single-sidebar" style="display: flex;justify-content: center;flex-direction: column;    align-items: center;">
     {{-- <h4 class="title">Conference Tipoff</h4> --}}
     <img src="{{ asset('img/blog/finals.jpg') }}" alt="" style="width: 90%;height: auto;">
-    <h4 class="" style="margin-top: 20px;">Tipoff 4/15</h4>
+    <h4 class="" style="margin-top: 20px;">NBA Playoffs Tipoff 4/15</h4>
     {{-- <img src="{{ asset('img/blog/four1.jpg') }}" alt="" style="width: 80%;height: auto;"><br>
     <img src="{{ asset('img/blog/four3.jpg') }}" alt="" style="width: 80%;height: auto;"> --}}
     <style>

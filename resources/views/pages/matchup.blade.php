@@ -1,6 +1,6 @@
 @extends('layouts.default')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/home.css') }}">
+<link rel="stylesheet" href="{{ asset('css/matchup.css') }}">
 <style>
   #gamesListView{
 display: grid;
