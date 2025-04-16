@@ -52,6 +52,7 @@
 .btn {
   margin: 0 5px;
   min-width: 100px;
+  font-size: 21px;
 }
 
 /* Center the form elements */
@@ -68,6 +69,7 @@ form.YDTSeriesRadioButtons {
   align-items: center;
   justify-content: center;
   gap: 5px;
+  font-size: 21px;
 }
 
 /* Remove the <br> tag spacing */
@@ -235,7 +237,7 @@ input[type="radio"] {
 .card.card-rounded .d-block b.role {
   display: block;
   margin-bottom: 5px;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 /* ATS/OU text styling */
@@ -336,7 +338,7 @@ input[type="radio"] {
 .card.card-rounded .d-block b.role {
   display: block;
   margin-bottom: 5px;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 /* Checkbox alignment */
@@ -400,6 +402,7 @@ input[type="radio"] {
   align-items: center;
   width: 100%;
   padding: 10px 20px;
+  font-size: 18px;
 }
 
 .date-time-container {
@@ -407,7 +410,7 @@ input[type="radio"] {
 }
 
 .score-left, .score-right {
-  font-size: 14px;
+  font-size: 18px;
   min-width: 60px;
 }
 
@@ -519,7 +522,7 @@ input[type="radio"] {
 .card.card-rounded .d-block b.role {
   display: block;
   margin-bottom: 5px;
-  font-size: 14px;
+  font-size: 18px;
   text-align: center;
   width: 100%;
 }
@@ -531,6 +534,8 @@ input[type="radio"] {
   justify-content: center;
   width: 100%;
   gap: 15px;
+  padding: 20px 0;
+  margin: 0;
 }
 
 .d-flex.justify-content-center.mb-3.mt-3 .d-flex {
@@ -561,7 +566,7 @@ input[type="radio"] {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 16px;
+  font-size: 21px;
 }
 
 /* Button styling */
@@ -569,7 +574,7 @@ input[type="radio"] {
   min-width: 150px;
   margin: 0 5px;
   padding: 8px 15px;
-  font-size: 16px;
+  font-size: 21px;
 }
 
 .btn-orange,
@@ -581,6 +586,7 @@ input[type="radio"] {
 @media (max-width: 768px) {
   .d-flex.justify-content-center.mb-3.mt-3 {
     flex-direction: column;
+    padding: 20px 0;
   }
 
   .d-flex.justify-content-center.mb-3.mt-3 .d-flex {
@@ -598,6 +604,33 @@ input[type="radio"] {
     max-width: 250px;
     margin: 5px 0;
   }
+
+  /* New mobile styles for game boxes */
+  .justify-content-center.mx-0.row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Make all boxes full width on mobile */
+  .col-12.col-lg-6.col-sm-12.col-md-6.my-2.px-md-1 {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  /* Reorder the boxes */
+  [data-not-rotated-game-id] {
+    order: 1;
+  }
+
+  [data-rotated-game-id] {
+    order: 2;
+  }
+
+  /* Add more space between box groups */
+  .card.card-rounded {
+    margin-bottom: 20px;
+  }
 }
 
 /* Ensure radio buttons are properly aligned */
@@ -611,4 +644,33 @@ input[type="radio"] {
 
 .form-check-input {
   margin: 0;
+}
+
+/* Base text size adjustments */
+body {
+  font-size: 130%;
+}
+
+.card.card-rounded .d-block b.role {
+  font-size: 18px;  /* Increased from 14px */
+}
+
+.date-container {
+  font-size: 18px;  /* Increased from 14px */
+}
+
+.score-left, .score-right {
+  font-size: 18px;  /* Increased from 14px */
+}
+
+.card.card-rounded span.d-block {
+  font-size: 16px !important;  /* Increased from 12px */
+}
+
+.radio-group label {
+  font-size: 21px;  /* Increased from 16px */
+}
+
+.btn {
+  font-size: 21px;  /* Increased from 16px */
 }

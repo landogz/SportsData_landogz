@@ -6,46 +6,250 @@
   <link rel="stylesheet" href="assets/css/blog-responsive.css">
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 <style>
+    /* Modern styling */
+    .blog {
+        padding: 40px 0;
+        background: #f8f9fa;
+    }
+
+    .container {
+        max-width: 1450px;
+    }
+
+    /* Card styling */
+    .single-blog {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .single-blog:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Image styling */
+    .blog .single-blog .part-img {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px 15px 0 0;
+    }
+
     .blog .single-blog .part-img img {
-    width: 100%;
-    border-radius: 10px;
-    height: unset;
-}
-.container {
-    max-width: 1450px;
-}
-.blog.blog-details .blog-sidebar .single-sidebar .tags a {
-    color: #ff6000;
-}
-.blog .single-blog .part-text a.title {
-    font-weight: 600;
-    color: #1c1c1c;
-    font-size: 25px !important;
-}
-.category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
-    padding: 0px !important;
-}
-.category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
-    padding: 0px !important;
-}
-.category-sidebar .row{
-    
-    align-items: center;
-}
-.blog.blog-details .single-blog .part-text p {
-    text-align: justify;
-}
-.breadcrumb-bettix.blog-page {
-     background: unset;
-}
-.breadcrumb-bettix {
-     background: unset;
-}
-@media only screen and (max-width: 600px) {
-  .reading{
-    flex-direction: column;
-  }
-  }
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .blog .single-blog:hover .part-img img {
+        transform: scale(1.05);
+    }
+
+    /* Text content styling */
+    .blog .single-blog .part-text {
+        padding: 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog .single-blog .part-text a.title {
+        font-weight: 700;
+        color: #2d3436;
+        font-size: 22px !important;
+        margin-bottom: 15px;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+    }
+
+    .blog .single-blog .part-text a.title:hover {
+        color: #ff6000;
+    }
+
+    .blog .single-blog .part-text p {
+        color: #636e72;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* Date badge styling */
+    .post-date {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 96, 0, 0.9);
+        padding: 10px 15px;
+        border-radius: 8px;
+        color: #fff;
+        text-align: center;
+    }
+
+    .post-date .date {
+        font-size: 20px;
+        font-weight: 700;
+        display: block;
+        line-height: 1;
+    }
+
+    .post-date .month {
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    /* Reading section styling */
+    .reading {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .reading .share-btn {
+        color: #636e72;
+        transition: color 0.3s ease;
+    }
+
+    .reading .share-btn:hover {
+        color: #ff6000;
+    }
+
+    /* Score display styling */
+    .reading .text {
+        color: #2d3436;
+        font-size: 14px;
+    }
+
+    .reading img {
+        transition: transform 0.3s ease;
+    }
+
+    .reading img:hover {
+        transform: scale(1.1);
+    }
+
+    /* Pagination styling */
+    .pagination {
+        margin-top: 40px;
+        justify-content: center;
+    }
+
+    .page-link {
+        border: none;
+        color: #2d3436;
+        padding: 10px 15px;
+        margin: 0 5px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .page-link:hover {
+        background: #ff6000;
+        color: #fff;
+    }
+
+    .page-item.active .page-link {
+        background: #ff6000;
+        border-color: #ff6000;
+    }
+
+    /* Responsive adjustments */
+    @media only screen and (max-width: 768px) {
+        .blog .single-blog .part-text a.title {
+            font-size: 18px !important;
+        }
+
+        .reading {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .reading > div {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Container spacing */
+    .row {
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+
+    .col-xl-6 {
+        padding: 15px;
+    }
+
+    /* Breadcrumb styling */
+    .breadcrumb-bettix {
+        background: linear-gradient(45deg, #ff6000, #ff8c00);
+        padding: 30px 0;
+        margin-bottom: 40px;
+    }
+
+    .breadcrumb-content h2 {
+        color: #fff;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .breadcrumb-content ul {
+        display: flex;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .breadcrumb-content ul a {
+        color: #fff;
+        transition: opacity 0.3s ease;
+    }
+
+    .breadcrumb-content ul a:hover {
+        opacity: 0.8;
+    }
+
+    .blog .single-blog .part-img img {
+        width: 100%;
+        border-radius: 10px;
+        height: unset;
+    }
+    .blog.blog-details .blog-sidebar .single-sidebar .tags a {
+        color: #ff6000;
+    }
+    .blog .single-blog .part-text a.title {
+        font-weight: 600;
+        color: #1c1c1c;
+        font-size: 25px !important;
+    }
+    .category-sidebar .col-xl-5,.category-sidebar .col-xl-7{
+        padding: 0px !important;
+    }
+    .category-sidebar .col-xl-3,.category-sidebar .col-xl-6{
+        padding: 0px !important;
+    }
+    .category-sidebar .row{
+        
+        align-items: center;
+    }
+    .blog.blog-details .single-blog .part-text p {
+        text-align: justify;
+    }
+    .breadcrumb-bettix.blog-page {
+         background: unset;
+    }
+    .breadcrumb-bettix {
+         background: unset;
+    }
+    @media only screen and (max-width: 600px) {
+      .reading{
+        flex-direction: column;
+      }
+      }
 </style>
 <div class="breadcrumb-bettix blog-page">
     <div class="container">
