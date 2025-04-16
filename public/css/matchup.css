@@ -6,15 +6,76 @@
 .custom-control.custom-checkbox.homeAwayTeamA,
 .custom-control.custom-checkbox.favoriteDogTeamA,
 .custom-control.custom-checkbox.somethingUpRightTeamB,
-.custom-control.custom-control.somethingDownRightTeamB {
+.custom-control.custom-checkbox.somethingDownRightTeamB {
   display: flex;
-  justify-content: end;
+  justify-content: center;
 }
 
 .YDTSeriesRadioButtons {
-  margin-right: 20px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0 10px;
+}
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.d-flex.justify-content-center.mb-3 {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.d-flex.justify-content-center.mb-3 .d-flex {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  margin: 0 5px;
+  min-width: 100px;
+}
+
+/* Center the form elements */
+form.YDTSeriesRadioButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ensure radio buttons are centered */
+.radio-group label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Remove the <br> tag spacing */
+.filter-container br {
+  display: none;
+}
+
+/* Remove blue border from radio buttons */
 input[type="radio"] {
   display: inline-block !important;
   width: auto !important;
@@ -22,6 +83,30 @@ input[type="radio"] {
   visibility: visible !important;
   position: relative;
   z-index: 1000;
+}
+
+/* Add blue border to checkboxes */
+.custom-checkbox .custom-control-input {
+  width: 18px !important;
+  height: 18px !important;
+  border: 2px solid #0056b3 !important;
+  border-radius: 3px !important;
+  outline: none !important;
+}
+
+.custom-checkbox .custom-control-input:checked {
+  background-color: #0056b3 !important;
+  border-color: #0056b3 !important;
+}
+
+.custom-checkbox .custom-control-label::before {
+  border: 2px solid #0056b3 !important;
+  background-color: white !important;
+}
+
+.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: #0056b3 !important;
+  border-color: #0056b3 !important;
 }
 
 /* Teams container styling */
@@ -95,47 +180,43 @@ input[type="radio"] {
   align-items: center !important;
   width: 100%;
   margin-top: 10px;
+  text-align: center;
 }
 
-.card.card-rounded .d-flex.justify-content-between.align-items-end > div:first-child {
-  text-align: left;
+.card.card-rounded .d-flex.justify-content-between.align-items-end > div {
+  text-align: center !important;
   width: 33%;
-}
-
-.card.card-rounded .d-flex.justify-content-between.align-items-end .text-center {
-  width: 34%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
-.card.card-rounded .d-flex.justify-content-between.align-items-end > div:last-child {
-  text-align: right;
-  width: 33%;
-}
-
-/* Stats text alignment */
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role],
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] {
-  text-align: inherit;
+  text-align: center !important;
   width: 33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role] span,
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] span {
-  text-align: inherit;
+  text-align: center !important;
   width: 100%;
 }
 
-/* Left align first stats */
-.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role] {
-  text-align: left;
+/* Remove left/right alignment overrides */
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role],
+.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] {
+  text-align: center !important;
 }
 
-/* Right align last stats */
-.card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] {
-  text-align: right;
+/* Ensure all spans and text are centered */
+.card.card-rounded .d-flex span,
+.card.card-rounded .d-flex strong,
+.card.card-rounded .d-flex div {
+  text-align: center;
 }
 
 /* General text alignment */
@@ -226,22 +307,19 @@ input[type="radio"] {
   margin-bottom: 10px;
 }
 
-.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:first-child {
-  text-align: left;
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block {
+  text-align: center;
   width: 33%;
-}
-
-.card.card-rounded .d-flex.justify-content-between.align-items-start .text-center {
-  width: 34%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:last-child {
-  text-align: right;
-  width: 33%;
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block b.role {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 5px;
 }
 
 /* Logo styling */
@@ -265,7 +343,9 @@ input[type="radio"] {
 .custom-checkbox.custom-control {
   display: flex;
   justify-content: center;
-  margin-top: 5px;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
 }
 
 /* Main card stats */
@@ -361,4 +441,174 @@ input[type="radio"] {
   width: 100%;
   margin: 0 auto;
   text-align: center;
+}
+
+.high-percentage {
+  color: #007bff;  /* Blue for 70% and above */
+}
+
+.low-percentage {
+  color: #fd7e14;  /* Orange for 30% and below */
+}
+
+#gamesListView {
+    display: grid;
+    grid-template-columns: minmax(auto, 800px);  /* Single column with max width */
+    justify-content: center;  /* Center the column */
+    row-gap: 15px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-orange {
+    background-color: #e76b06 !important;
+    border-color: #e76b06 !important;
+    color: white !important;
+}
+
+.btn-orange:hover {
+    background-color: #fd7e14 !important;
+    border-color: #fd7e14 !important;
+    color: white !important;
+}
+
+.btn-blue {
+    background-color: #0056b3 !important;
+    border-color: #0056b3 !important;
+    color: white !important;
+}
+
+.btn-blue:hover {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: white !important;
+}
+
+/* Remove previous left/right alignment rules that might conflict */
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:first-child,
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block:last-child {
+  text-align: center;
+}
+
+/* Update the role and checkbox container alignment */
+.card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block {
+  text-align: center;
+  width: 33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure all checkboxes are centered */
+.custom-checkbox.custom-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Remove any right-alignment styles */
+.custom-control.custom-checkbox {
+  justify-content: center !important;
+}
+
+/* Ensure the role text is centered */
+.card.card-rounded .d-block b.role {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
+}
+
+/* Filter container responsive styles */
+.d-flex.justify-content-center.mb-3.mt-3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 15px;
+}
+
+.d-flex.justify-content-center.mb-3.mt-3 .d-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.YDTSeriesRadioButtons {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+}
+
+.radio-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+
+/* Button styling */
+.btn {
+  min-width: 150px;
+  margin: 0 5px;
+  padding: 8px 15px;
+  font-size: 16px;
+}
+
+.btn-orange,
+.btn-blue {
+  display: block;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .d-flex.justify-content-center.mb-3.mt-3 {
+    flex-direction: column;
+  }
+
+  .d-flex.justify-content-center.mb-3.mt-3 .d-flex {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .YDTSeriesRadioButtons {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 250px;
+    margin: 5px 0;
+  }
+}
+
+/* Ensure radio buttons are properly aligned */
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.form-check-input {
+  margin: 0;
 }
