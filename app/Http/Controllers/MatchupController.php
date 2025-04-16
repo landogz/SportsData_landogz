@@ -76,7 +76,7 @@ class MatchupController extends Controller
                 't2.team_abbreviation as team2_abbr',
             ])
             ->first();
-    
+        
             // Process the result or perform any database-related logic
             return $team;
 }
