@@ -152,9 +152,14 @@
                                                 <span class="month">{{ \Carbon\Carbon::parse($post->published_at)->format('M') }}</span>
                                             </div>
                                         </div>
+                                        @php
+                                            $cleanText = strip_tags($post->body ?? '');
+                                            $truncated = substr($cleanText, 0, 150);
+                                            $truncated = preg_replace('/\s+\S*$/', '', $truncated); // remove trailing partial word
+                                        @endphp
                                         <div class="part-text">
                                             <a href="{{ route('blogs.show', $post->id) }}" class="title">{{ $post->title }}</a>
-                                            <p>{!! nl2br(e(Str::limit(strip_tags($post->body ?? ''), 150, '...'))) !!}</p>
+                                            <p>{!! nl2br(e($truncated . '...')) !!}</p>
                                             {{-- <a href="{{ route('blogs.show', $post->id) }}" class="share-btn"><i class="fas fa-share-alt"></i></a>
                                             <span class="text">{{ $post->reading }}</span> --}}
 

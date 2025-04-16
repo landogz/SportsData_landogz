@@ -315,18 +315,35 @@ input[type="radio"] {
 }
 
 .date-container {
-  text-align: center !important;
+  display: flex;
+  justify-content: space-around !important;
+  align-items: center;
   width: 100%;
-  padding: 15px 0;
-  font-size: 14px;
+  padding: 10px 20px;
 }
 
-.date-container .date {
-  margin-bottom: 2px;
+.date-time-container {
   text-align: center;
 }
 
-.date-container .time {
+.score-left, .score-right {
+  font-size: 14px;
+  min-width: 60px;
+}
+
+.score-left {
+  text-align: left;
+}
+
+.score-right {
+  text-align: right;
+}
+
+.date {
+  margin-bottom: 2px;
+}
+
+.time {
   color: #666;
 }
 
