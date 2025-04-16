@@ -648,29 +648,29 @@ input[type="radio"] {
 
 /* Base text size adjustments */
 body {
-  font-size: 130%;
+  font-size: 110%;
 }
 
 .card.card-rounded .d-block b.role {
-  font-size: 18px;  /* Increased from 14px */
+  font-size: 15px;  /* Decreased from 18px */
 }
 
 .date-container {
-  font-size: 18px;  /* Increased from 14px */
+  font-size: 15px;  /* Decreased from 18px */
 }
 
 .score-left, .score-right {
-  font-size: 18px;  /* Increased from 14px */
+  font-size: 15px;  /* Decreased from 18px */
 }
 
 .card.card-rounded span.d-block {
-  font-size: 16px !important;  /* Increased from 12px */
+  font-size: 14px !important;  /* Decreased from 16px */
 }
 
 .radio-group label {
-  font-size: 21px;  /* Increased from 16px */
+  font-size: 18px;  /* Decreased from 21px */
 }
 
 .btn {
-  font-size: 21px;  /* Increased from 16px */
+  font-size: 18px;  /* Decreased from 21px */
 }
