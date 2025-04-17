@@ -2,13 +2,13 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/matchup.css') }}">
 <style>
-  #gamesListView{
+  /* #gamesListView{
 display: grid;
 grid-template-columns: repeat(2, 50%);
 column-gap: 20px;
 row-gap: 15px;
 margin-top: 30px;
-}
+} */
 .radio-group {
     display: flex;
     align-items: right;
@@ -287,9 +287,9 @@ input[type="radio"]:checked + .custom-radio::after {
     }
     @media only screen and (max-width: 767px) {
 
-        #gamesListView{
+        /* #gamesListView{
 grid-template-columns: repeat(2, 100%);
-}
+} */
 
 
         .row.matchup-padding-row {
