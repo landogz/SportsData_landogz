@@ -82,10 +82,20 @@ class GameView {
 
       
           markup = markup.replaceAll("%nameTeamB%", this.formatTeamName(element[1].tFoeName));
-          markup = markup.replaceAll(
-            "%somethingUpLeftTeamALabel%",
-            sortedRoles[2] ? sortedRoles[2].replace("_", " ") : "Not set"
-          );
+          if(sortedRoles[2] == 'OFF_ROAD')
+          {
+            markup = markup.replaceAll(
+              "%somethingUpLeftTeamALabel%",
+              "off Away"
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingUpLeftTeamALabel%",
+              "off Home"
+            );
+          }
+       
           markup = markup.replaceAll(
             "%somethingUpLeftTeamA%",
             sortedRoles[2] ? sortedRoles[2] : "Not set"
@@ -115,10 +125,20 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
-          markup = markup.replaceAll(
-            "%somethingUpRightTeamBLabel%",
-            sortedRoles[6] ? sortedRoles[6].replace("_", " ") : "Not set"
-          );
+          if( sortedRoles[6] == 'OFF_ROAD')
+          {
+            markup = markup.replaceAll(
+              "%somethingUpRightTeamBLabel%",
+              "off Away"
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingUpRightTeamBLabel%",
+              "off Home"
+            );
+          }
+         
           markup = markup.replaceAll(
             "%somethingUpRightTeamB%",
             sortedRoles[6] ? sortedRoles[6] : "Not set"
@@ -126,10 +146,20 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
-          markup = markup.replaceAll(
-            "%somethingDownLeftTeamALabel%",
-            sortedRoles[3] ? sortedRoles[3].replace("_", " ") : "Not set"
-          );
+          if(sortedRoles[3] == 'OFF_FAVORITE')
+          {
+            markup = markup.replaceAll(
+              "%somethingDownLeftTeamALabel%",
+              'off Fav'
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingDownLeftTeamALabel%",
+              'off Dog'
+            );
+          }
+        
           markup = markup.replaceAll(
             "%somethingDownLeftTeamA%",
             sortedRoles[3] ? sortedRoles[3] : "Not set"
@@ -159,10 +189,20 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
-          markup = markup.replaceAll(
-            "%somethingDownRightTeamBLabel%",
-            sortedRoles[7] ? sortedRoles[7].replace("_", " ") : "Not set"
-          );
+          if(sortedRoles[7] == 'OFF_DOG')
+          {
+            markup = markup.replaceAll(
+              "%somethingDownRightTeamBLabel%",
+              "off Dog" 
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingDownRightTeamBLabel%",
+              "off Fav" 
+            );
+          }
+         
           markup = markup.replaceAll(
             "%somethingDownRightTeamB%",
             sortedRoles[7] ? sortedRoles[7] : "Not set"
