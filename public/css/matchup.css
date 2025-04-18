@@ -150,6 +150,8 @@ input[type="radio"] {
   display: block;
   text-align: center;
   margin: 2px 0;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 /* Fix for the 4 boxes spacing */
@@ -243,6 +245,8 @@ input[type="radio"] {
 /* ATS/OU text styling */
 .teams h5:not(.mb-3) {
   margin: 5px 0;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .card.card-rounded .custom-checkbox {
@@ -805,4 +809,37 @@ body {
   height: 1px;
   background: #ff6000;
   background-image: linear-gradient(to right, #fff, #ff6000, #fff);
+}
+
+.lines h5 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.lines h6 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.teams h5 {
+  font-size: 18px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.teams h6 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.teams .d-none.d-md-block {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.teams .d-block.d-md-none {
+  font-size: 18px;
+  font-weight: bold;
 }
