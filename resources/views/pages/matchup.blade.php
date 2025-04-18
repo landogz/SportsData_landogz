@@ -463,5 +463,46 @@ h5 {
       crossorigin="anonymous"
     ></script>
     <script type="module" src="{{ asset('js/matchup/controllers/matchupController.js') }}" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the navbar collapse element
+    const navbarCollapse = document.getElementById('navbarSupportedContent');
+    
+    // Get the navbar toggler button
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    
+    if (navbarToggler && navbarCollapse) {
+        // Add click event listener to the toggler
+        navbarToggler.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Toggle the collapse
+            $(navbarCollapse).collapse('toggle');
+            
+            // Toggle aria-expanded
+            const isExpanded = navbarToggler.getAttribute('aria-expanded') === 'true';
+            navbarToggler.setAttribute('aria-expanded', !isExpanded);
+        });
+        
+        // Handle Bootstrap collapse events
+        $(navbarCollapse).on('hidden.bs.collapse', function () {
+            navbarToggler.setAttribute('aria-expanded', 'false');
+        });
+        
+        $(navbarCollapse).on('shown.bs.collapse', function () {
+            navbarToggler.setAttribute('aria-expanded', 'true');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInside = navbarToggler.contains(event.target) || navbarCollapse.contains(event.target);
+            
+            if (!isClickInside && navbarCollapse.classList.contains('show')) {
+                $(navbarCollapse).collapse('hide');
+            }
+        });
+    }
+});
+</script>
 
  
