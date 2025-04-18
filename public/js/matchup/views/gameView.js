@@ -31,26 +31,48 @@ class GameView {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": csrfToken,
                     },
-                    body: JSON.stringify({ teamID: teamID,teamID2 : teamID2  }) // Send team ID to the controller
-        
+                    body: JSON.stringify({ teamID: teamID, teamID2: teamID2 })
                 });
 
                 const data = await response.json();
-                // console.log(data);
+                console.log('Raw server response:', data);
+                
+                if (!data.team1_city || !data.team1_name) {
+                    console.error('Missing team data:', data);
+                    return;
+                }
+
                 if (data.team1_logo) {
-                  let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
-                  let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
-                  //data.team1_abbr for team1
-                  //data.team2_abbr for team2
-                  console.log(nbateamname1 + '->' + data.team1_abbr + ' , ' + nbateamname2 + '->' + data.team2_abbr);
-                    markup = markup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${data.team1_logo}`);
-                    markup = markup.replace(/src=img\/nfllogo\/SF.png/g, `src=${data.team2_logo}`);
-                    markup = markup.replaceAll("%teamCityA%", data.team1_city);
-                    markup = markup.replaceAll("%teamNameA%", nbateamname1);
-                    markup = markup.replaceAll("%teamCityB%", data.team2_city);
-                    markup = markup.replaceAll("%teamNameB%", nbateamname2);
-                    markup = markup.replaceAll("%teamAbbrA%", data.team1_abbr);
-                    markup = markup.replaceAll("%teamAbbrB%", data.team2_abbr);
+                    let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
+                    let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
+                    
+                    console.log('Team 1 Data:', {
+                        city: data.team1_city,
+                        name: nbateamname1,
+                        fullName: data.team1_name,
+                        abbr: data.team1_abbr
+                    });
+                    
+                    // Create a temporary div to verify replacements
+                    let tempMarkup = markup;
+                    tempMarkup = tempMarkup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${data.team1_logo}`);
+                    tempMarkup = tempMarkup.replace(/src=img\/nfllogo\/SF.png/g, `src=${data.team2_logo}`);
+                    tempMarkup = tempMarkup.replace(/%teamCityA%/g, data.team1_city);
+                    tempMarkup = tempMarkup.replace(/%teamNameA%/g, nbateamname1);
+                    tempMarkup = tempMarkup.replace(/%teamCityB%/g, data.team2_city);
+                    tempMarkup = tempMarkup.replace(/%teamNameB%/g, nbateamname2);
+                    tempMarkup = tempMarkup.replace(/%teamAbbrA%/g, data.team1_abbr);
+                    tempMarkup = tempMarkup.replace(/%teamAbbrB%/g, data.team2_abbr);
+                    
+                    // Verify the replacements worked
+                    console.log('Verifying replacements:', {
+                        hasTeamCityA: !tempMarkup.includes('%teamCityA%'),
+                        hasTeamNameA: !tempMarkup.includes('%teamNameA%'),
+                        teamCityAValue: data.team1_city,
+                        teamNameAValue: nbateamname1
+                    });
+                    
+                    markup = tempMarkup;
                 }
             } catch (error) {
                 console.error("Error fetching logo:", error);
