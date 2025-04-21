@@ -8,8 +8,9 @@ export const searchParams = {
 
 // Use Laravel's environment URL dynamically (Change this manually if needed)
 // export const pageUrl = 'http://test.sportsdataodds.com' + "/";
-export const pageUrl = 'http://127.0.0.1:8000/' + "/";
-// export const pageUrl = 'https://sportsdata.com' + "/";
+// export const pageUrl = 'http://127.0.0.1:8000/' + "/";
+export const pageUrl = 'https://sportsdata.com' + "/"; 
+//use sportdata url
 // https://sportsdata.com/
 
 export const buildJsonFileNameToProcessDinamicallyPrefix = "NBA_GAMES_MRTs_";
@@ -24,3 +25,6 @@ export const equivalentVsRoleTable = [
   { Role: "OFF_FAVORITE", vsRole: "vs OFF_FAVORITE" },
   { Role: "OFF_DOG", vsRole: "vs OFF_DOG" },
 ];
+export const highRangePercentageColor = "rgb(0, 29, 95)"; //Logo dark blue
+export const mediumRangePercentageColor = "rgb(0, 0, 0)"; //Black
+export const lowRangePercentageColor = "rgb(253, 103, 0)"; //Logo orange

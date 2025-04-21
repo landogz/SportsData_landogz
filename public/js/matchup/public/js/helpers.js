@@ -1,3 +1,6 @@
+import { highRangePercentageColor } from "../js/config.js";
+import { mediumRangePercentageColor } from "../js/config.js";
+import { lowRangePercentageColor } from "../js/config.js";
 export function buildJsonFileNameToProcessDinamically(date, Prefix) {
   try {
     // let fileName = Prefix + date.replaceAll("-", "") + ".json";
@@ -6,5 +9,28 @@ export function buildJsonFileNameToProcessDinamically(date, Prefix) {
   } catch (error) {
     console.error(error);
     /*gameView.renderError(error);*/
+  }
+}
+export function percentageColor(percentage) {
+  try {
+    let percentageColor = "black";
+    if (percentage >= 0 && percentage <= 30 && lowRangePercentageColor != "") {
+      percentageColor = lowRangePercentageColor;
+    } else if (
+      percentage >= 31 &&
+      percentage <= 69 &&
+      mediumRangePercentageColor != ""
+    ) {
+      percentageColor = mediumRangePercentageColor;
+    } else if (
+      percentage >= 70 &&
+      percentage <= 100 &&
+      highRangePercentageColor != ""
+    ) {
+      percentageColor = highRangePercentageColor;
+    }
+    return percentageColor;
+  } catch (error) {
+    console.error(error);
   }
 }
