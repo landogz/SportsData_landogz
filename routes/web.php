@@ -436,3 +436,10 @@ Route::get('/fetchData_30', [ProxyController::class, 'fetchData_30']);
 Route::get('/fetchData_all', [ProxyController::class, 'fetchData_all']);
 
 // Route::get('/nfltouchdown-2', 'nfltouchdownController@indexTwo');
+
+// Add auth check route
+Route::post('/check-auth', function () {
+    return response()->json([
+        'isLoggedIn' => auth()->check()
+    ]);
+});
