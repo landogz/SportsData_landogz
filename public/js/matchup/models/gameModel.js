@@ -18,7 +18,7 @@ class GameModel {
       if (Array.isArray(allGamesEntries)) {
         const allGamesEntriesFilteredByDate = this.getGamesFilteredByDate(
           allGamesEntries,
-          '2025-02-23'
+          '2025-04-16'
         );
 
         allGamesEntriesFilteredByDate.sort();
