@@ -183,39 +183,39 @@ select option:disabled {
         }
     }
 
-    // Mobile menu toggle functionality
-    document.addEventListener('DOMContentLoaded', function() {
-        const navbarToggler = document.querySelector('.navbar-toggler');
-        const navbarCollapse = document.querySelector('#navbarSupportedContent');
+    // // Mobile menu toggle functionality
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     const navbarToggler = document.querySelector('.navbar-toggler');
+    //     const navbarCollapse = document.querySelector('#navbarSupportedContent');
 
-        // Handle menu toggle click
-        navbarToggler.addEventListener('click', function() {
-            // Toggle the show class
-            navbarCollapse.classList.toggle('show');
+    //     // Handle menu toggle click
+    //     navbarToggler.addEventListener('click', function() {
+    //         // Toggle the show class
+    //         navbarCollapse.classList.toggle('show');
             
-            // Update aria-expanded
-            const isExpanded = navbarCollapse.classList.contains('show');
-            this.setAttribute('aria-expanded', isExpanded);
-        });
+    //         // Update aria-expanded
+    //         const isExpanded = navbarCollapse.classList.contains('show');
+    //         this.setAttribute('aria-expanded', isExpanded);
+    //     });
 
-        // Close menu when clicking a link
-        const navLinks = document.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navbarCollapse.classList.remove('show');
-                navbarToggler.setAttribute('aria-expanded', 'false');
-            });
-        });
+    //     // Close menu when clicking a link
+    //     const navLinks = document.querySelectorAll('.nav-link');
+    //     navLinks.forEach(link => {
+    //         link.addEventListener('click', () => {
+    //             navbarCollapse.classList.remove('show');
+    //             navbarToggler.setAttribute('aria-expanded', 'false');
+    //         });
+    //     });
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const isClickInside = navbarToggler.contains(event.target) || 
-                                navbarCollapse.contains(event.target);
+    //     // Close menu when clicking outside
+    //     document.addEventListener('click', function(event) {
+    //         const isClickInside = navbarToggler.contains(event.target) || 
+    //                             navbarCollapse.contains(event.target);
             
-            if (!isClickInside && navbarCollapse.classList.contains('show')) {
-                navbarCollapse.classList.remove('show');
-                navbarToggler.setAttribute('aria-expanded', 'false');
-            }
-        });
-    });
+    //         if (!isClickInside && navbarCollapse.classList.contains('show')) {
+    //             navbarCollapse.classList.remove('show');
+    //             navbarToggler.setAttribute('aria-expanded', 'false');
+    //         }
+    //     });
+    // });
 </script>
