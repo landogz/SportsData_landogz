@@ -24,3 +24,6 @@ export const equivalentVsRoleTable = [
   { Role: "OFF_FAVORITE", vsRole: "vs OFF_FAVORITE" },
   { Role: "OFF_DOG", vsRole: "vs OFF_DOG" },
 ];
+export const highRangePercentageColor = "rgb(0, 29, 95)"; //Logo dark blue
+export const mediumRangePercentageColor = "rgb(0, 0, 0)"; //Black
+export const lowRangePercentageColor = "rgb(253, 103, 0)"; //Logo orange

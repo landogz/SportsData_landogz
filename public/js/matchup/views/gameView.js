@@ -116,10 +116,27 @@ class GameView {
 
       
           markup = markup.replaceAll("%nameTeamB%", this.formatTeamName(element[1].tFoeName));
+<<<<<<< HEAD
+          if(sortedRoles[2] == 'OFF_ROAD')
+          {
+            markup = markup.replaceAll(
+              "%somethingUpLeftTeamALabel%",
+              "off Away"
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingUpLeftTeamALabel%",
+              "off Home"
+            );
+          }
+       
+=======
           markup = markup.replaceAll(
             "%somethingUpLeftTeamALabel%",
             sortedRoles[2] ? sortedRoles[2].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set"
           );
+>>>>>>> f958eaea67f1d3a75b1169b9c4e010dc036c95f3
           markup = markup.replaceAll(
             "%somethingUpLeftTeamA%",
             sortedRoles[2] ? sortedRoles[2] : "Not set"
@@ -149,10 +166,27 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
+<<<<<<< HEAD
+          if( sortedRoles[6] == 'OFF_ROAD')
+          {
+            markup = markup.replaceAll(
+              "%somethingUpRightTeamBLabel%",
+              "off Away"
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingUpRightTeamBLabel%",
+              "off Home"
+            );
+          }
+         
+=======
           markup = markup.replaceAll(
             "%somethingUpRightTeamBLabel%",
             sortedRoles[6] ? sortedRoles[6].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set"
           );
+>>>>>>> f958eaea67f1d3a75b1169b9c4e010dc036c95f3
           markup = markup.replaceAll(
             "%somethingUpRightTeamB%",
             sortedRoles[6] ? sortedRoles[6] : "Not set"
@@ -160,10 +194,27 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
+<<<<<<< HEAD
+          if(sortedRoles[3] == 'OFF_FAVORITE')
+          {
+            markup = markup.replaceAll(
+              "%somethingDownLeftTeamALabel%",
+              'off Fav'
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingDownLeftTeamALabel%",
+              'off Dog'
+            );
+          }
+        
+=======
           markup = markup.replaceAll(
             "%somethingDownLeftTeamALabel%",
             sortedRoles[3] ? sortedRoles[3].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set"
           );
+>>>>>>> f958eaea67f1d3a75b1169b9c4e010dc036c95f3
           markup = markup.replaceAll(
             "%somethingDownLeftTeamA%",
             sortedRoles[3] ? sortedRoles[3] : "Not set"
@@ -193,10 +244,27 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
+<<<<<<< HEAD
+          if(sortedRoles[7] == 'OFF_DOG')
+          {
+            markup = markup.replaceAll(
+              "%somethingDownRightTeamBLabel%",
+              "off Dog" 
+            );
+          }
+          else{
+            markup = markup.replaceAll(
+              "%somethingDownRightTeamBLabel%",
+              "off Fav" 
+            );
+          }
+         
+=======
           markup = markup.replaceAll(
             "%somethingDownRightTeamBLabel%",
             sortedRoles[7] ? sortedRoles[7].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set"
           );
+>>>>>>> f958eaea67f1d3a75b1169b9c4e010dc036c95f3
           markup = markup.replaceAll(
             "%somethingDownRightTeamB%",
             sortedRoles[7] ? sortedRoles[7] : "Not set"
@@ -485,7 +553,88 @@ class GameView {
       /*gameView.renderError(error);*/
     }
   }
+  renderGameForcastInformation(
+    notRotatedGameId,
+    notRotatedGameRoles,
+    notRotatedGameRolesForcast,
+    rotatedGameId,
+    rotatedGameRoles,
+    rotatedGameRolesForcast
+  ) {
+    try {
+      for (let index = 0; index < notRotatedGameRoles.length; index++) {
+        let role = notRotatedGameRoles[index];
+        const atsOu = document.querySelector(
+          `[data-not-rotated-game-id="${notRotatedGameId}"] div[data-not-rotated-game-role="${role}"]`
+        );
 
+        if (atsOu) {
+          if (
+            notRotatedGameRolesForcast[index] &&
+            !notRotatedGameRolesForcast[index] == ""
+          ) {
+            atsOu.children[0].style.color = percentageColor(
+              notRotatedGameRolesForcast[index].tATSTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[0].style.color != mediumRangePercentageColor) {
+              atsOu.children[0].style.fontWeight = "bold";
+            }
+            atsOu.children[0].textContent =
+              notRotatedGameRolesForcast[index].tATSTally;
+
+            atsOu.children[1].style.color = percentageColor(
+              notRotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[1].style.color != mediumRangePercentageColor) {
+              atsOu.children[1].style.fontWeight = "bold";
+            }
+            atsOu.children[1].textContent =
+              notRotatedGameRolesForcast[index].tOUTally;
+          } else {
+            atsOu.children[0].textContent = " ";
+            atsOu.children[1].textContent = " ";
+          }
+        }
+      }
+
+      for (let index = 0; index < rotatedGameRoles.length; index++) {
+        let role = rotatedGameRoles[index];
+        const atsOu = document.querySelector(
+          `[data-rotated-game-id="${rotatedGameId}"] div[data-rotated-game-role="${role}"]`
+        );
+
+        if (atsOu) {
+          if (
+            rotatedGameRolesForcast[index] &&
+            !rotatedGameRolesForcast[index] == ""
+          ) {
+            atsOu.children[0].style.color = percentageColor(
+              rotatedGameRolesForcast[index].tATSTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[0].style.color != mediumRangePercentageColor) {
+              atsOu.children[0].style.fontWeight = "bold";
+            }
+            atsOu.children[0].textContent =
+              rotatedGameRolesForcast[index].tATSTally;
+            atsOu.children[1].style.color = percentageColor(
+              rotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
+            );
+            if (atsOu.children[1].style.color != mediumRangePercentageColor) {
+              atsOu.children[1].style.fontWeight = "bold";
+            }
+            atsOu.children[1].textContent =
+              rotatedGameRolesForcast[index].tOUTally;
+          } else {
+            atsOu.children[0].textContent = " ";
+            atsOu.children[1].textContent = " ";
+          }
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      /*gameView.renderError(error);*/
+    }
+  }
   getGameInformationFromDom(notRotatedGameId, rotatedGameId) {
     try {
       // --------------------- notRotatedGame dom information
@@ -705,6 +854,7 @@ class GameView {
       div.style.visibility = "hidden";
     }
   }*/
+ 
 }
 
 export default new GameView();
