@@ -447,22 +447,9 @@ h5 {
     </div>
         
     @endsection
-<script
-      src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
-      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
-      integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
-      crossorigin="anonymous"
-    ></script>
-    <script type="module" src="{{ asset('js/matchup/controllers/matchupController.js') }}" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+<script type="module" src="{{ asset('js/matchup/controllers/matchupController.js') }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Get the navbar collapse element
@@ -476,8 +463,10 @@ document.addEventListener('DOMContentLoaded', function() {
         navbarToggler.addEventListener('click', function(e) {
             e.preventDefault();
             
-            // Toggle the collapse
-            $(navbarCollapse).collapse('toggle');
+            // Toggle the collapse using Bootstrap 5's Collapse class
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                toggle: true
+            });
             
             // Toggle aria-expanded
             const isExpanded = navbarToggler.getAttribute('aria-expanded') === 'true';
@@ -485,11 +474,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         // Handle Bootstrap collapse events
-        $(navbarCollapse).on('hidden.bs.collapse', function () {
+        navbarCollapse.addEventListener('hidden.bs.collapse', function () {
             navbarToggler.setAttribute('aria-expanded', 'false');
         });
         
-        $(navbarCollapse).on('shown.bs.collapse', function () {
+        navbarCollapse.addEventListener('shown.bs.collapse', function () {
             navbarToggler.setAttribute('aria-expanded', 'true');
         });
         
@@ -498,7 +487,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const isClickInside = navbarToggler.contains(event.target) || navbarCollapse.contains(event.target);
             
             if (!isClickInside && navbarCollapse.classList.contains('show')) {
-                $(navbarCollapse).collapse('hide');
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) {
+                    bsCollapse.hide();
+                }
             }
         });
     }

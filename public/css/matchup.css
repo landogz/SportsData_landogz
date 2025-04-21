@@ -197,13 +197,13 @@ input[type="radio"] {
 
 .card.card-rounded .d-flex.justify-content-between.align-items-end span {
   font-size: 15px !important;  /* Consistent size for all record numbers */
-  line-height: 1.2;
-  margin: 2px 0;
+  line-height: 1.1;  /* Reduced from 1.2 to tighten spacing */
+  margin: 1px 0;  /* Reduced from 2px to tighten spacing */
 }
 
 .card.card-rounded .d-flex.justify-content-between.align-items-start span.d-block b.role {
   font-size: 15px !important;  /* Consistent size for role labels */
-  margin-bottom: 5px;
+  margin-bottom: 3px;  /* Reduced from 5px to tighten spacing */
   text-align: center;
   width: 100%;
 }
@@ -211,18 +211,24 @@ input[type="radio"] {
 /* Center text in stats container */
 .card.card-rounded .d-flex.justify-content-between.align-items-end .text-center {
   text-align: center !important;
+  margin: 0;  /* Added to remove any extra margin */
+  padding: 0;  /* Added to remove any extra padding */
 }
 
 .card.card-rounded .d-flex.justify-content-between.align-items-end .text-center span {
   font-size: 15px !important;  /* Consistent size for ATS/OU labels */
   font-weight: bold;
+  margin: 1px 0;  /* Reduced from 2px to tighten spacing */
+  line-height: 1.1;  /* Reduced from 1.2 to tighten spacing */
 }
 
-/* Make sure all stats have consistent weight */
+/* Make sure all stats have consistent weight and spacing */
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-not-rotated-game-role] span,
 .card.card-rounded .d-flex.justify-content-between.align-items-end div[data-rotated-game-role] span {
   font-size: 15px !important;
   font-weight: bold;
+  margin: 1px 0;  /* Reduced from 2px to tighten spacing */
+  line-height: 1.1;  /* Reduced from 1.2 to tighten spacing */
 }
 
 /* Remove left/right alignment overrides */
@@ -383,7 +389,7 @@ input[type="radio"] {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;  /* Changed from space-between to flex-start */
   padding: 10px;
   min-height: 280px;
 }
@@ -990,26 +996,29 @@ body {
 
 .lines h5 {
   font-size: 15px !important;
-  margin-bottom: 5px;
+  margin-bottom: 2px !important;
   font-weight: bold;
+  line-height: 1 !important;
 }
 
 .lines h6 {
   font-size: 18px !important;
   font-weight: bold;
-  margin-bottom: 15px;
+  margin-bottom: 6px !important;
+  line-height: 1 !important;
+  margin-top: -30px !important;  /* Added negative margin to pull numbers up */
 }
 
 .teams h5 {
-  font-size: 18px;
   margin-bottom: 5px;
+  font-size: 18px;
   font-weight: bold;
 }
 
 .teams h6 {
+  margin-bottom: 15px;
   font-size: 18px;
   font-weight: bold;
-  margin-bottom: 15px;
 }
 
 .teams .d-none.d-md-block {
@@ -1298,5 +1307,46 @@ body {
     top: 50%;
     max-height: calc(90vh - 80px);
     overflow-y: auto;
+  }
+}
+
+/* Ensure consistent spacing for all stat groups */
+.card.p-3 .lines h5:first-of-type,
+.card.p-3 .lines h6:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Middle stat group (ATS) - tighter spacing */
+.card.p-3 .lines h5.mt-3 {
+  margin-top: 6px !important;  /* Reduced from 8px */
+}
+
+/* Info icon adjustments for compact layout */
+.info-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 10px;
+  margin-left: 2px;
+  vertical-align: middle;
+  line-height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure all stats have consistent vertical rhythm */
+.card.p-3 .lines > div {
+  margin-bottom: 6px !important;  /* Consistent spacing between stat groups */
+}
+
+.card.p-3 .lines > div:last-child {
+  margin-bottom: 0 !important;  /* Remove margin from last stat group */
+}
+
+/* Adjust spacing for mobile */
+@media (max-width: 768px) {
+  .lines h6 {
+    margin-top: -20px !important;  /* Slightly less negative margin on mobile */
   }
 }
