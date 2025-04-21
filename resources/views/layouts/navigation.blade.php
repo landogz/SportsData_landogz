@@ -163,23 +163,59 @@ select option:disabled {
 </div>
 <script type="text/javascript">
     function handleSelection(selectElement) {
-    var selectedValue = selectElement.value;
-    if (selectedValue === 'NBA') {
-        window.location.href = "{{url('nba2mins')}}";
-    }else if (selectedValue === 'MLB') {
-        window.location.href = "{{url('mlb2mins')}}";
-    }else if (selectedValue === 'NFL') {
-        window.location.href = "{{url('nfl2mins')}}";
-    }else if (selectedValue === 'NCAAF') {
-        window.location.href = "{{url('cfb2mins')}}";
-    }else if (selectedValue === 'NCAAB') {
-        window.location.href = "{{url('cbb2mins')}}";
-    }else if (selectedValue === 'CFB') {
-        window.location.href = "{{url('cfbplayoffs')}}";
-    }else if (selectedValue === 'NFLt') {
-        window.location.href = "{{url('nfltouchdown')}}";
-    }else if (selectedValue === 'NBA4core') {
-        window.location.href = "{{url('nba4core')}}";
+        var selectedValue = selectElement.value;
+        if (selectedValue === 'NBA') {
+            window.location.href = "{{url('nba2mins')}}";
+        }else if (selectedValue === 'MLB') {
+            window.location.href = "{{url('mlb2mins')}}";
+        }else if (selectedValue === 'NFL') {
+            window.location.href = "{{url('nfl2mins')}}";
+        }else if (selectedValue === 'NCAAF') {
+            window.location.href = "{{url('cfb2mins')}}";
+        }else if (selectedValue === 'NCAAB') {
+            window.location.href = "{{url('cbb2mins')}}";
+        }else if (selectedValue === 'CFB') {
+            window.location.href = "{{url('cfbplayoffs')}}";
+        }else if (selectedValue === 'NFLt') {
+            window.location.href = "{{url('nfltouchdown')}}";
+        }else if (selectedValue === 'NBA4core') {
+            window.location.href = "{{url('nba4core')}}";
+        }
     }
-}
+
+    // // Mobile menu toggle functionality
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     const navbarToggler = document.querySelector('.navbar-toggler');
+    //     const navbarCollapse = document.querySelector('#navbarSupportedContent');
+
+    //     // Handle menu toggle click
+    //     navbarToggler.addEventListener('click', function() {
+    //         // Toggle the show class
+    //         navbarCollapse.classList.toggle('show');
+            
+    //         // Update aria-expanded
+    //         const isExpanded = navbarCollapse.classList.contains('show');
+    //         this.setAttribute('aria-expanded', isExpanded);
+    //     });
+
+    //     // Close menu when clicking a link
+    //     const navLinks = document.querySelectorAll('.nav-link');
+    //     navLinks.forEach(link => {
+    //         link.addEventListener('click', () => {
+    //             navbarCollapse.classList.remove('show');
+    //             navbarToggler.setAttribute('aria-expanded', 'false');
+    //         });
+    //     });
+
+    //     // Close menu when clicking outside
+    //     document.addEventListener('click', function(event) {
+    //         const isClickInside = navbarToggler.contains(event.target) || 
+    //                             navbarCollapse.contains(event.target);
+            
+    //         if (!isClickInside && navbarCollapse.classList.contains('show')) {
+    //             navbarCollapse.classList.remove('show');
+    //             navbarToggler.setAttribute('aria-expanded', 'false');
+    //         }
+    //     });
+    // });
 </script>
