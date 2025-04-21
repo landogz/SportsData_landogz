@@ -80,11 +80,13 @@ if($startOfWeek == null){
                     }}</span>
                     <span class="desktop-text06">
                         {{
-                            ($odd[0]->league_id == 7) 
-                                ? 'P Line' 
-                                : (($odd[0]->league_id == 5) 
-                                    ? 'R Line' 
-                                    : 'M Line')
+                            ($odd[0]->league_id == 7)
+                                ? 'P Line'
+                                : (($odd[0]->league_id == 5)
+                                    ? 'R Line'
+                                    : (($odd[0]->league_id == 9)
+                                        ? 'Goals'
+                                        : 'M Line'))
                         }}
                     </span>
                 </div>
