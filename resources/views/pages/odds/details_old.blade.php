@@ -150,16 +150,12 @@ if($startOfWeek == null){
                             <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
                         </div>
                         <div class="desktop-container19">
-                            <img src="{{ asset($odd_team_data->logo) ?? asset('img/noimage.png') }}" 
-                                 alt="{{ $odd_team_data->team_abbreviation ?? '' }}" 
-                                 loading="lazy" 
-                                 class="desktop-image1"
-                                 onerror="this.src='{{ asset('img/noimage.png') }}'">
+                            <img src="{{ asset($odd_team_data->logo) ?? asset('img/noimage.png') }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
                             <span class="desktop-text15">
-                                <span>{{ $odd_team_data->team_name ?? 'Portsmouth' }}</span>
+                                <span>{{ $odd_team_data->team_name }}</span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
                                 @else
-                                <span class="pitcher_details" style="font-size: 11px;"><br>{{$odd_team_data->pitcher_name ?? ''}}
+                                <span class="pitcher_details" style="font-size: 11px;"><br>{{$odd_team_data->pitcher_name && !strpos($odd_team_data->pitcher_name, ' - R') ? $odd_team_data->pitcher_name : ''}}
                                     @if ($odd_team_data->pitcher_hand == 'LEFT')
                                     (L)
                                     @endif
@@ -448,7 +444,7 @@ $imageSrc = asset('/img/image.png');
                         <span class="page-text05">{{ $odd_team_data->rot }}
                             @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))
                             @else
-                            <span class="pitcher_details" style="font-size: 11px;">{{$odd_team_data->pitcher_name ?? ''}}
+                            <span class="pitcher_details" style="font-size: 11px;">{{$odd_team_data->pitcher_name && !strpos($odd_team_data->pitcher_name, ' - R') ? $odd_team_data->pitcher_name : ''}}
                                 @if ($odd_team_data->pitcher_hand == 'LEFT')
                                 (L)
                                 @endif
