@@ -57,16 +57,22 @@ $today = \Carbon\Carbon::now();
                     <span class="desktop-text03">Last Hour</span>
                     <span class="desktop-text04">Current</span>
                     <span class="desktop-text05">
-                        {{  
-                        ($odd[0]->league_id == 7) 
-                            ? '1P' 
-                            : (!is_null($odd[0]->score_event_id) ? '1H' : '1H') 
-                    }}</span>
-                    <span class="desktop-text06"> {{  
-                        ($odd[0]->league_id == 7) 
-                            ? 'P Line' 
-                            : (!is_null($odd[0]->score_event_id) ? 'M Line' : 'M Line') 
-                    }}</span>
+                        {{ 
+                            $odd[0]->league_id == 7 ? '1P' : 
+                            ($odd[0]->league_id == 9 ? 'Draw' : '1H') 
+                        }}
+                    </span>
+                    <span class="desktop-text06">
+                        {{
+                            ($odd[0]->league_id == 7)
+                                ? 'P Line'
+                                : (($odd[0]->league_id == 5)
+                                    ? 'R Line'
+                                    : (($odd[0]->league_id == 9)
+                                        ? 'Goals'
+                                        : 'M Line'))
+                        }}
+                    </span>
                 </div>
             </div>
             <div class="desktop-container09">
@@ -127,7 +133,7 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text14">{{ $odd_team_data->rot }}</span>
                         </div>
                         <div class="desktop-container19">
-                            <img src="{{ asset($odd_team_data->logo) }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
+                            <img src="{{ asset($odd_team_data->logo) ?? asset('img/noimage.png') }}" alt="{{ $odd_team_data->team_abbreviation }}" loading="lazy" class="desktop-image1" />
                             <span class="desktop-text15">
                                 <span>{{ $odd_team_data->team_name }} </span>
                                 @if ($odd[0]->league_id == 5 && (!isset($odd_team_data->pitcher_name) || empty(trim($odd_team_data->pitcher_name))))

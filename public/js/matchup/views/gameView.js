@@ -49,44 +49,11 @@ class GameView {
                 const data = await response.json();
                 console.log('Raw server response:', data);
                 
-                // Default fallback logo path
-                const defaultLogoPath = 'img/nbalogo/noimage.png';
-                
-                // Use provided logos or fallback to default
-                const team1Logo = data.team1_logo || defaultLogoPath;
-                const team2Logo = data.team2_logo || defaultLogoPath;
-                
-                // Ensure we have at least basic team data
                 if (!data.team1_city || !data.team1_name) {
                     console.error('Missing team data:', data);
-                    // Continue with default values rather than returning
-                    data.team1_city = 'Team';
-                    data.team1_name = 'Unknown';
-                    data.team1_abbr = 'TBD';
-                }
-                
-                if (!data.team2_city || !data.team2_name) {
-                    console.error('Missing team data:', data);
-                    data.team2_city = 'Team';
-                    data.team2_name = 'Unknown';
-                    data.team2_abbr = 'TBD';
+                    return;
                 }
 
-                let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
-                let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
-                
-                console.log('Team 1 Data:', {
-                    city: data.team1_city,
-                    name: nbateamname1,
-                    fullName: data.team1_name,
-                    abbr: data.team1_abbr,
-                    logo: team1Logo
-                });
-                
-                // Create a temporary div to verify replacements
-                let tempMarkup = markup;
-                tempMarkup = tempMarkup.replace(/src=img\/nfllogo\/nyj.png/g, `src=${team1Logo}`);
-                tempMarkup = tempMarkup.replace(/src=img\/nfllogo\/SF.png/g, `src=${team2Logo}`);
                 if (data.team1_logo) {
                   let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
                   let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
