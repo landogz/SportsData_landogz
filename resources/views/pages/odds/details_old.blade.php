@@ -73,11 +73,11 @@ if($startOfWeek == null){
                     <span class="desktop-text03">Last Hour</span>
                     <span class="desktop-text04">Current</span>
                     <span class="desktop-text05">
-                        {{  
-                        ($odd[0]->league_id == 7) 
-                            ? '1P' 
-                            : (!is_null($odd[0]->score_event_id) ? '1H' : '1H') 
-                    }}</span>
+                        {{ 
+                            $odd[0]->league_id == 7 ? '1P' : 
+                            ($odd[0]->league_id == 9 ? 'Draw' : '1H') 
+                        }}
+                    </span>
                     <span class="desktop-text06">
                         {{
                             ($odd[0]->league_id == 7)
