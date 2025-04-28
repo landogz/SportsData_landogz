@@ -78,6 +78,7 @@ Route::get('/matchup', function () {
     return view('pages.matchup');
 });
 Route::post('/getLogo', [MatchupController::class, 'getLogo']);
+Route::post('/getLines', [MatchupController::class, 'getLines']);
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');

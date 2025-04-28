@@ -58,12 +58,12 @@ class GameView {
                   let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
                   let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
                     
-                    console.log('Team 1 Data:', {
-                        city: data.team1_city,
-                        name: nbateamname1,
-                        fullName: data.team1_name,
-                        abbr: data.team1_abbr
-                    });
+                    // console.log('Team 1 Data:', {
+                    //     city: data.team1_city,
+                    //     name: nbateamname1,
+                    //     fullName: data.team1_name,
+                    //     abbr: data.team1_abbr
+                    // });
                     
                     // Create a temporary div to verify replacements
                     let tempMarkup = markup;
@@ -77,13 +77,13 @@ class GameView {
                     tempMarkup = tempMarkup.replace(/%teamAbbrB%/g, data.team2_abbr);
                     
                     // Verify the replacements worked
-                    console.log('Verifying replacements:', {
-                        hasTeamCityA: !tempMarkup.includes('%teamCityA%'),
-                        hasTeamNameA: !tempMarkup.includes('%teamNameA%'),
-                        teamCityAValue: data.team1_city,
-                        teamNameAValue: nbateamname1
-                    });
-                    
+                    // console.log('Verifying replacements:', {
+                    //     hasTeamCityA: !tempMarkup.includes('%teamCityA%'),
+                    //     hasTeamNameA: !tempMarkup.includes('%teamNameA%'),
+                    //     teamCityAValue: data.team1_city,
+                    //     teamNameAValue: nbateamname1
+                    // });
+                    console.log(element[1]);
                     markup = tempMarkup;
                 }
             } catch (error) {
@@ -280,7 +280,40 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
 
+         
+          let event_id = element[1].iTeamID; // Extract team ID dynamically
+          let rot1 = element[1].iRotationID;
+          let rot2 = rotatedgames[index][1].iRotationID;
+          console.log(rot1);
+          const responserot1 = await fetch('/getLines', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": csrfToken,
+            },
+            body: JSON.stringify({ rot: rot1 })
+        });
+        
+        const contentType = responserot1.headers.get("content-type");
+        
+        const rawText = await responserot1.text(); // Get raw response text
+        
+        if (contentType && contentType.includes("application/json")) {
+            const data1 = JSON.parse(rawText);
+            console.log("Raw server response:", data1);
+            if ( data1) {
+           
+               
+                console.log('Team 2 Data:', data1);
+            } else {
+                console.warn('Incomplete data returned:', data1);
+            }
+        } else {
+            console.warn("Server returned non-JSON response:", rawText); // Log HTML or errors
+        }
+          
           markup = markup.replaceAll("%SPREAD%", "-10.5");
+
           markup = markup.replaceAll("%TOTAL%", "-225.5");
 
           // Add blur effect and login button for non-logged in users (except first event)

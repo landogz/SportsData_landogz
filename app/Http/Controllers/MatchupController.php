@@ -80,16 +80,17 @@ class MatchupController extends Controller
             return $team;
 
 }
-public function getLines($id, $rot)
+public function getLines(Request $request)
 {
-    $team = Odds::where('event_id', $id)
-    ->where('rot', $rot) // Assuming there's a 'rotation' column
-    ->first();
-            // Access the database using the DB facade
-         
-    
-            // Process the result or perform any database-related logic
-            return $team;
+    $rot = $request->input('rot');
+
+    $lines = Odds::where('rot', $rot)->first();
+
+    if ($lines) {
+        return response()->json($lines);
+    } else {
+        return response()->json(['message' => 'No data found'], 404);
+    }
 }
       
     }
