@@ -58,7 +58,7 @@ if($startOfWeek == null){
                 <div class="desktop-container03">
                     <div class="desktop-container04">
                         <div class="desktop-container05">
-                            <span class="desktop-text">ROT | TIME</span>
+                            <span class="desktop-text">ROT | TIMEsszz</span>
                         </div>
                         <div class="desktop-container06">
                             <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" class="desktop-image" />
@@ -345,7 +345,7 @@ if($startOfWeek == null){
                                     @endif
                                 </span>
                                 <span class="desktop-text35">
-                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}  {{$odd_team_data->game_price}}
+                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }} {{'wwww'}}  {{$odd_team_data->game_price}}
                                 </span> 
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
@@ -357,9 +357,12 @@ if($startOfWeek == null){
                                     @if($odd_team_data->money_line == '+0')
                                     pk 
                                     @else
+                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }} 
                                     {{ $odd_team_data->money_line }} 
+                                    
                                     @endif
                                     @else
+                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}
                                     {{ $odd_team_data->money_line }} 
                                     @endif
                                 </span>
