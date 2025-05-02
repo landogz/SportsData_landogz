@@ -978,6 +978,7 @@ class OddsController extends Controller
         );
         }
         else{
+            // dd($odds);
             return view('pages.odds.details_old', 
             [
                 'odds' => $odds,

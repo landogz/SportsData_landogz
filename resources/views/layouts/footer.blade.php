@@ -76,7 +76,7 @@
                 <div class="about-widget">
                     <div class="modal-content" style="    background-color: #2A2A2A;border: unset;">
                         <div class="modal-header"  style="    flex-direction: column;    align-items: center;margin: 5px;   border-bottom: unset;">
-                            <img src="https://sportsdata.com/img/SportsData_NFL.png" alt="Profile Image" style="width: 200px;height:200px">
+                            <img src="https://sportsdata.com/img/MLBGroupOrange.png" alt="Profile Image" style="width: 200px;height:200px">
                             <h5 class="ms-3" style="text-align: center;color:white">Discover more from SportsData.com</h5>
                         </div>
                          <!-- Form to handle input and buttons -->
