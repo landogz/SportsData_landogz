@@ -2,237 +2,14 @@
 @section('content')
 
 <link rel="stylesheet" href="{{ asset('css/nba.css') }}">
+<link rel="stylesheet" href="{{ asset('css/alltime.css') }}">
 <link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
-
-<link href="{{ asset('rolan/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+<!-- <link href="{{ asset('rolan/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"> -->
+<!-- Flatpickr Calendar -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Silkscreen&display=swap");
-
-.col-heading h2{
-	font-family: "Times New Roman", Times, serif;
-}
-.container_score { 
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    max-width: 100%;
-    max-height: 100%;
-    background: #001E5F;
-    border-radius: 12px;
-    border: 3px solid #FF4500;
-    display: flex;
-    align-self: center;
-    justify-content: space-around;
-    align-items: center;
-    color: white;
-    padding: 18px 50px;
-    gap: 30px;
-    box-shadow: 0px 0px 3px black;
-    height: 100%;
-}
-
-.container_score1 { 
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    max-width: 100%;
-    max-height: 100%;
-    background: #001E5F;
-    border-radius: 12px;
-    border: 3px solid #FF4500;
-    display: flex;
-    align-self: center;
-    justify-content: space-around;
-    align-items: center;
-    color: white;
-    padding: 25px 50px;
-    /* gap: 30px; */
-    box-shadow: 0px 0px 3px black;
-    /* height: 100%; */
-    flex-direction: column;
-}
-.row_score {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    height: 100%;
-}
-.col-heading h1 {
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 35px;
-  line-height: 46px;
-  text-align: center;
-
-  color: white;
-}
-.col-display {
-    height: 100%;
-    background: white;
-    border-radius: 5px;
-    font-family: "Poppins", cursive;
-    font-style: normal;
-    font-weight: bold;
-    font-size: 46px;
-    line-height: 38px;
-    text-align: center;
-    color: black;
-    border: 3px solid #FF6600;
-}
-
-
-.upcoming-match .single-match .part-team .match-details .match-time {
-    margin-bottom: 2px;
-}
-
-.upcoming-match .single-match .part-team .match-details .match-time span.date {
-    font-size: 28px;
-}
-
-.upcoming-match .single-match .part-team .match-details .match-time span.time {
-    font-size: 30px;
-}
-
-
-.upcoming-match .single-match .part-head {
-    padding: 49px 25px;
-}
-
-.upcoming-match .single-match .part-head .match-title {
-    font-size: 25px;
-}
-
-.upcoming-match .single-match .part-timer .single-time {
-    padding: 33px 0;
-}
-
-.upcoming-match .single-match .part-team {
-    padding: 0px 60px 65px !important;
-}
-
-.upcoming-match .single-match .part-team .single-team .logo {
-    width: 85px;
-}
-#maincapper-image{
-	width: 120px !important;
-}
-
-.upcoming-match .single-match .part-team .match-details .buttons a {
-    display: inline-block;
-    width: 210px;
-    height: 60px;
-    line-height: 60px;
-    font-size: 17px;
-    padding: 0;
-}
-
-#mainCapperUrl{
-		margin-bottom: 80px ;
-		margin-top: 50px ;
-    font-size: 23px;
-}
-@media only screen and (max-width: 600px) {
-
-	.win_loss{
-    	height: 477px !important;
-	}
-	
-.upcoming-match .single-match .part-team .match-details .buttons a {
-    display: inline-block;
-    width: 110px;
-    height: 40px;
-    line-height: 40px;
-    font-size: 12px;
-    padding: 0;
-}
-
-	#mainCapperUrl{
-		margin-top: 34px !important;
-		margin-bottom: 34px !important;
-	}
-	#maincapper-image{
-	width: 90px !important;
-}
-
-.col-heading h1 {
-    font-size: 20px;
-    line-height: 31px;
-}
-.container_score{
-    padding: 20px 20px;
-    height: 116px;
-        gap: 13px;
-}
-.col-display{
-    font-size: 32px;
-    line-height: 22px;
-
-}
-#scoreHome,#scoreGuest{
-	/* width: 50px !important; */
-    padding: 7px 0px !important;
-    margin-top: 0px !important;
-    line-height: 40px !important;
-}
-.row_score{
-	    height: 100px !important;
-}
-
-.upcoming-match .single-match .part-team .match-details .match-time span.date {
-    font-size: 19px;
-}
-
-.upcoming-match .single-match .part-team .match-details .match-time span.time {
-    font-size: 26px;
-}
-
-.upcoming-match .single-match .part-team {
-    padding: 0px 8px 8px !important;
-}
-
-.upcoming-match .single-match .part-team .single-team .logo {
-    width: 80px;
-}
-
-
-.upcoming-match .single-match .part-head {
-    padding: 11px 10px;
-}
-
-.upcoming-match .single-match .part-team .match-details .buttons a, .upcoming-match .single-match .to-begin-time {
-        display: block !important;
-        margin-bottom: 20px;
-    }
-
-	.section-title{
-	padding:50px 50px;
-}
-.container_score1{	
-    padding: 10px 10px;
-}
-.container_score1 h2{
-	margin-top:0px  !important;
-    margin-bottom: 0px !important;
-	padding:5px !important;
-	font-size: 17px;
-}
-.performance_height{
-	height: 50px !important;
-}
-.profit_text{
-	font-size:20px !important;
-}
-.col-md-2 {
-        width: 50%;
-    }
-
-}
-.section-title{
-	padding:50px 50px !important;
-}
 
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/themes/default/style.min.css" />
@@ -249,41 +26,87 @@
               <h5 class="card-title"></h5>
 
               <!-- Pills Tabs -->
-              <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+              <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist" style="gap: 10px;">
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Marquee</button>
+                  <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true" style="min-width: 120px;">Marquee</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-sdxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-sdxperts" type="button" role="tab" aria-controls="pills-sdxperts" aria-selected="true">SDXperts</button>
+                  <button class="nav-link" id="pills-sdxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-sdxperts" type="button" role="tab" aria-controls="pills-sdxperts" aria-selected="false" style="min-width: 120px;">SDXperts</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-2minutes-tab" data-bs-toggle="pill" data-bs-target="#pills-2minutes" type="button" role="tab" aria-controls="pills-2minutes" aria-selected="true">2 Mins Reports</button>
+                  <button class="nav-link" id="pills-2minutes-tab" data-bs-toggle="pill" data-bs-target="#pills-2minutes" type="button" role="tab" aria-controls="pills-2minutes" aria-selected="false" style="min-width: 120px;">2 Mins Reports</button>
                 </li>
                 <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-4core-tab" data-bs-toggle="pill" data-bs-target="#pills-4core" type="button" role="tab" aria-controls="pills-4core" aria-selected="true">4 Core FB</button>
+                  <button class="nav-link" id="pills-4core-tab" data-bs-toggle="pill" data-bs-target="#pills-4core" type="button" role="tab" aria-controls="pills-4core" aria-selected="false" style="min-width: 120px;">4 Core FB</button>
                 </li>
-                <!-- <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false"  tabindex="-1">NBA</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <button class="nav-link " id="pills-pbxperts-tab" data-bs-toggle="pill" data-bs-target="#pills-pbxperts" type="button" role="tab" aria-controls="pills-pbxperts" aria-selected="false"  tabindex="-1">MLB</button>
-                </li> -->
               </ul>
               <div class="tab-content pt-2" id="myTabContent">
-                <div class="tab-pane fade  active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
+                <div class="tab-pane fade active show" id="pills-home" role="tabpanel" aria-labelledby="home-tab">
                     <section class="section">
                         <div class="row">
                             <div class="col-lg-12">
+                                <!-- Header Section -->
+                                <div class="row mb-4">
+                                    <!-- Left Calendar (20%) -->
+                                    <div class="col-2-4 d-block">
                                 <div class="card">
                                     <div class="card-body">
-                                        <div class="card-body text-center">
-                                            <h1 class="card-title" style="font-weight: bold;">MARQUEE ALL TIME</h1>
+                                                <div class="calendar-container">
+                                                    <div class="date-picker-wrapper">
+                                                        <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
                                         </div>
-                                        <div class="row">
-                                            <div class="col-sm-2"><div id="tree-container"></div></div>
-                                            <div class="col-sm-10"><div id="show_spotlight_1" class="row"></div></div>
+                                                </div>
+                                            </div>
+                                        </div>
                                         </div>
                                         
+                                    <!-- Middle Header (60%) -->
+                                    <div class="col-7-2">
+                                        <div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;">
+                                            <div class="container" style="background-color: white; padding: 3px;">
+                                                <div class="row" style="align-items: center;justify-content: center; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
+                                                    <div class="col-md-5">
+                                                        <div>
+                                                            <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                                SDXPERTS
+                                                            </h2>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div>
+                                                            <img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-5">
+                                                        <div>
+                                                            <h2 style="background-color: white; margin-top:0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                                <span class="tab-title">MARQUEE</span>
+                                                            </h2>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Treeview Selection (20%) -->
+                                    <div class="col-2-4 d-block">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="tree-title">All Time</div>
+                                                <div class="treeview-container">
+                                                    <div id="tree-container" class="custom-tree"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <!-- <div class="col-sm-2"><div id="tree-container"></div></div> -->
+                                            <div class="col-sm-12"><div id="show_spotlight_1" class="row"></div></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -295,20 +118,70 @@
                     <section class="section">
                         <div class="row">
                           <div class="col-lg-12">
+                            <!-- Header Section -->
+                            <div class="row mb-4">
+                                <!-- Left Calendar (20%) -->
+                                <div class="col-2-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="calendar-container">
+                                                <div class="date-picker-wrapper">
+                                                    <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
+                                <!-- Middle Header (60%) -->
+                                <div class="col-7-2">
+                                    <div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;">
+                                        <div class="container" style="background-color: white; padding: 3px;">
+                                            <div class="row" style="align-items: center;justify-content: center; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            SDXPERTS
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div>
+                                                        <img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            SDXPERTS
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Treeview Selection (20%) -->
+                                <div class="col-2-4">
                             <div class="card">
                               <div class="card-body">
-                                <div class="card-body text-center">
-                                    <h1 class="card-title" style="font-weight:bold;">SDXPERTS ALL TIME</h1>
+                                            <div class="tree-title">All Time</div>
+                                            <div class="treeview-container">
+                                                <div id="tree-container2" class="custom-tree"></div>
                                 </div>
-                                <div class="row">
-                                        <div class="col-sm-2"><div id="tree-container2"></div></div>
-                                        <div class="col-sm-10"><div id="show_spotlight_2" class="row"></div></div>
+                                        </div>
                                     </div>
-
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                <div class="row">
+                                        <!-- <div class="col-sm-2"><div id="tree-container2"></div></div> -->
+                                        <div class="col-sm-12"><div id="show_spotlight_2" class="row"></div></div>
+                                    </div>
                               </div>
                             </div>
-
                           </div>
                         </div>
                     </section>
@@ -318,21 +191,70 @@
                     <section class="section">
                         <div class="row">
                           <div class="col-lg-12">
-
+                            <!-- Header Section -->
+                            <div class="row mb-4">
+                                <!-- Left Calendar (20%) -->
+                                <div class="col-2-4">
                             <div class="card">
                               <div class="card-body">
-                                <div class="card-body text-center">
-                                    <h1 class="card-title" style="font-weight:bold;">2 Mins Reports ALL TIME</h1>
+                                            <div class="calendar-container">
+                                                <div class="date-picker-wrapper">
+                                                    <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
+                                <!-- Middle Header (60%) -->
+                                <div class="col-7-2">
+                                    <div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;">
+                                        <div class="container" style="background-color: white; padding: 3px;">
+                                            <div class="row" style="align-items: center;justify-content: center; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            SDXPERTS
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div>
+                                                        <img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            2 MINS REPORTS
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Treeview Selection (20%) -->
+                                <div class="col-2-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="tree-title">All Time</div>
+                                            <div class="treeview-container">
+                                                <div id="tree-container3" class="custom-tree"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
                                 <div class="row">
                                         <div class="col-sm-2"><div id="tree-container3"></div></div>
                                         <div class="col-sm-10"><div id="show_spotlight_3" class="row"></div></div>
                                     </div>
-
                               </div>
                             </div>
-
                           </div>
                         </div>
                     </section>
@@ -342,20 +264,70 @@
                     <section class="section">
                         <div class="row">
                         <div class="col-lg-12">
-
+                            <!-- Header Section -->
+                            <div class="row mb-4">
+                                <!-- Left Calendar (20%) -->
+                                <div class="col-2-4">
                             <div class="card">
                             <div class="card-body">
-                                <div class="card-body text-center">
-                                    <h1 class="card-title" style="font-weight:bold;">4 Core FB ALL TIME</h1>
+                                            <div class="calendar-container">
+                                                <div class="date-picker-wrapper">
+                                                    <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
+                                <!-- Middle Header (60%) -->
+                                <div class="col-7-2">
+                                    <div class="section-title" style="background: #001E5F; border: 3px solid #FF4500; border-radius: 30px;">
+                                        <div class="container" style="background-color: white; padding: 3px;">
+                                            <div class="row" style="align-items: center;justify-content: center; border: 4px solid #001E5F;margin-left: 0px;margin-right: 0px;">
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            SDXPERTS
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div>
+                                                        <img src="{{ asset('img/banner-img-2.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <div>
+                                                        <h2 style="background-color: white; margin-top: 0px; padding: 20px; text-align: center;font-size: 30px;">
+                                                            4 CORE FB
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Treeview Selection (20%) -->
+                                <div class="col-2-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="tree-title">All Time</div>
+                                            <div class="treeview-container">
+                                                <div id="tree-container4" class="custom-tree"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                            <div class="card-body">
                                 <div class="row">
                                         <div class="col-sm-2"><div id="tree-container4"></div></div>
                                         <div class="col-sm-10"><div id="show_spotlight_4" class="row"></div></div>
                                     </div>
                             </div>
                             </div>
-
                         </div>
                         </div>
                     </section>
@@ -529,161 +501,150 @@
 
   <script>
   $(document).ready(function() {
-    // Prepare the data for the tree view (assuming same as previous implementation)
-    var groupedData = {};
-    var combinedData = {!! json_encode($combinedData) !!};
-    combinedData.forEach(function(data) {
-        // Use moment.js to parse and format the date correctly
-        var date = moment(data.date).tz('America/New_York');
-        var year = date.year();
-        var month = date.format('MMMM');
+    // Store all data sets
+    const allData = {
+        'marquee': {!! json_encode($combinedData) !!},
+        'sdxperts': {!! json_encode($combinedData_sdx) !!},
+        'mins': {!! json_encode($combinedData_mins) !!},
+        'cores': {!! json_encode($combinedData_cores) !!}
+    };
 
-        if (!groupedData[year]) {
-            groupedData[year] = {};
-        }
+    // Track active tab and selected month
+    let activeTab = 'marquee';
+    let selectedMonth = null;
 
-        if (!groupedData[year][month]) {
-            groupedData[year][month] = [];
-        }
-
-        groupedData[year][month].push({
-            date: date.toISOString(),
-            win: data.win,
-            loss: data.loss,
-            profit: data.profit
-        });
+    // Handle tab changes
+    $('.nav-link').on('click', function() {
+        const tabId = $(this).attr('id');
+        if (tabId.includes('home')) activeTab = 'marquee';
+        else if (tabId.includes('sdxperts')) activeTab = 'sdxperts';
+        else if (tabId.includes('2minutes')) activeTab = 'mins';
+        else if (tabId.includes('4core')) activeTab = 'cores';
     });
 
-    var treeData = [];
-
-    for (var year in groupedData) {
-        var yearNode = { text: year, children: [] };
-        for (var month in groupedData[year]) {
-            var monthNode = {
-                text: month,
-                data: groupedData[year][month]
-            };
-            yearNode.children.push(monthNode);
-        }
-        treeData.push(yearNode);
+    // Function to generate content
+    function generateContent(item, formattedDate, tabName) {
+        const titles = {
+            'marquee': 'Marquee',
+            'sdxperts': 'SDXperts',
+            'mins': '2 Mins Reports',
+            'cores': '4 Core FB'
+        };
+        
+        return `
+                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
+                        <div class="container_score1">
+                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
+                                <div class="row_score performance_height" style="height: 50px;">
+                                    <div class="col col-heading">
+                                <h2 style="text-align: center;font-weight: bold;">${titles[tabName]} ${formattedDate}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
+                                <div class="row_score" style="height: 139px;width: 30%;">
+                                    <div class="col col-heading">
+                                        <h1> Wins </h1>
+                                    </div>
+                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
+                                </div>
+                                <div class="row_score" style="height: 139px;width: 30%;">
+                                    <div class="col col-heading">
+                                        <h1> Loss </h1>
+                                    </div>
+                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
+                                </div>
+                                <div class="row_score" style="height: 139px;width: 40%;">
+                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
     }
 
-    // Initialize the tree view
-    $('#tree-container').jstree({
-        'core': {
-            'data': treeData
-        }
-    });
+    // Initialize Flatpickr calendars
+    const calendars = {};
+    document.querySelectorAll('.date-picker').forEach((input, index) => {
+        // Add clear button to each date picker wrapper
+        const datePickerWrapper = $(input).closest('.date-picker-wrapper');
+        datePickerWrapper.append('<button class="calendar-clear-btn">Clear</button>');
 
-    // Handle node selection
-    $('#tree-container').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        var items = node.data;
-        
-        console.log(items);
+        // Initialize calendar
+        calendars[`calendar${index}`] = flatpickr(input, {
+            dateFormat: "Y-m-d",
+            defaultDate: "today",
+            inline: true,
+            static: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                const selectedDate = moment(dateStr);
+                selectedMonth = selectedDate.format('YYYY-MM');
+                const currentData = allData[activeTab];
+                const spotlightId = index === 0 ? '1' : 
+                                  index === 1 ? '2' :
+                                  index === 2 ? '3' : '4';
 
-        if (items && Array.isArray(items)) {
-            var content = '';
+                // Filter data for the selected date
+                const dateData = currentData.filter(data => {
+                    const dataDate = moment(data.date);
+                    return dataDate.format('YYYY-MM-DD') === selectedDate.format('YYYY-MM-DD');
+                });
 
-            items.forEach(function(item) {
-                // Use moment.js to format the date correctly
-                var formattedDate = moment(item.date).format('MMMM Do');
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
+                // Generate content for the selected date
+                if (dateData.length > 0) {
+                    const item = dateData[0];
+                    const formattedDate = selectedDate.format('MMMM Do');
+                    const content = generateContent(item, formattedDate, activeTab);
+                    $(`#show_spotlight_${spotlightId}`).html(content);
+                } else {
+                    const formattedDate = selectedDate.format('MMMM Do');
+                    $(`#show_spotlight_${spotlightId}`).html(`
+                        <div class="col-12 text-center">
+                            <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedDate}</h3>
                         </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_1').html(content);
-        }
-    });
-
-    // Handle year node selection
-    $('#tree-container').on('select_node.jstree', function(e, data) {
-        var node = data.node;
-        if (node.children.length > 0) {
-            // Node is a year node
-            var year = node.text;
-
-            var yearItems = [];
-            node.children.forEach(function(childNode) {
-                if (childNode.data) {
-                    yearItems = yearItems.concat(childNode.data);
+                    `);
                 }
+            }
+        });
+
+        // Handle clear button click
+        datePickerWrapper.find('.calendar-clear-btn').on('click', function() {
+            const calendar = calendars[`calendar${index}`];
+            const currentDate = calendar.selectedDates[0];
+            const monthStart = moment(currentDate).startOf('month').format('YYYY-MM-DD');
+            
+            // Clear the selection and set view to current month
+            calendar.setDate(monthStart, false);
+            calendar.clear();
+
+            // Show all data for the month
+            const currentData = allData[activeTab];
+            const monthData = currentData.filter(data => {
+                const dataDate = moment(data.date);
+                return dataDate.format('YYYY-MM') === moment(monthStart).format('YYYY-MM');
             });
 
-            var content = '';
-
-            yearItems.forEach(function(item) {
-                var formattedDate = new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-                content += `
-                    <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                        <div class="container_score1">
-                            <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                <div class="row_score performance_height" style="height: 50px;">
-                                    <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Wins </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 30%;">
-                                    <div class="col col-heading">
-                                        <h1> Loss </h1>
-                                    </div>
-                                    <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                </div>
-                                <div class="row_score" style="height: 139px;width: 40%;">
-                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-
-            $('#show_spotlight_1').html(content);
+            // Generate content for the month
+            if (monthData.length > 0) {
+                const content = monthData.map(item => {
+                    const formattedDate = moment(item.date).format('MMMM Do');
+                    return generateContent(item, formattedDate, activeTab);
+                }).join('');
+                $(`#show_spotlight_${index === 0 ? '1' : index === 1 ? '2' : index === 2 ? '3' : '4'}`).html(content);
+            } else {
+                const formattedMonth = moment(monthStart).format('MMMM YYYY');
+                $(`#show_spotlight_${index === 0 ? '1' : index === 1 ? '2' : index === 2 ? '3' : '4'}`).html(`
+                    <div class="col-12 text-center">
+                        <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedMonth}</h3>
+                    </div>
+                `);
         }
     });
 });
 
-$(document).ready(function() {
-    // Prepare the data for the first tree view
-    function initializeTree(containerId, combinedData, displayTitle) {
+    // Prepare the data for the tree view
         var groupedData = {};
-        
+    var combinedData = {!! json_encode($combinedData) !!};
         combinedData.forEach(function(data) {
-            // Use moment.js to parse and format the date correctly
             var date = moment(data.date).tz('America/New_York');
             var year = date.year();
             var month = date.format('MMMM');
@@ -705,36 +666,45 @@ $(document).ready(function() {
         });
 
         var treeData = [];
-
         for (var year in groupedData) {
             var yearNode = { text: year, children: [] };
             for (var month in groupedData[year]) {
                 var monthNode = {
                     text: month,
-                    data: groupedData[year][month]
+                data: groupedData[year][month],
+                year: year,
+                month: month
                 };
                 yearNode.children.push(monthNode);
             }
             treeData.push(yearNode);
         }
 
-        // Initialize the tree view
-        $(containerId).jstree({
+    // Initialize the tree view with modified select handler
+    $('#tree-container').jstree({
             'core': {
                 'data': treeData
             }
-        });
+    }).on('select_node.jstree', function(e, data) {
+        var node = data.node;
+        
+        // Update calendar if month node is selected
+        if (node.original && node.original.year && node.original.month) {
+            const year = parseInt(node.original.year);
+            const month = moment().month(node.original.month).format('M') - 1; // Convert month name to 0-based index
+            
+            // Update calendar to show selected month/year
+            const targetDate = new Date(year, month, 1);
+            Object.values(calendars).forEach(calendar => {
+                calendar.setDate(targetDate, false);
+            });
+        }
 
-        // Handle node selection
-        $(containerId).on('select_node.jstree', function(e, data) {
-            var node = data.node;
+        // Handle data display
             var items = node.data;
-
             if (items && Array.isArray(items)) {
                 var content = '';
-
                 items.forEach(function(item) {
-                    // Use moment.js to format the date correctly
                     var formattedDate = moment(item.date).format('MMMM Do');
                     content += `
                         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
@@ -742,7 +712,7 @@ $(document).ready(function() {
                                 <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
                                     <div class="row_score performance_height" style="height: 50px;">
                                         <div class="col col-heading">
-                                            <h2 style="text-align: center;font-weight: bold;">${displayTitle} ${formattedDate}</h2>
+                                        <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
                                         </div>
                                     </div>
                                 </div>
@@ -766,28 +736,36 @@ $(document).ready(function() {
                             </div>
                         </div>`;
                 });
+            $('#show_spotlight_1').html(content);
+        }
+    });
 
-                $(containerId.replace('tree-container', 'show_spotlight_')).html(content);
+    // Initialize other tree containers with the same functionality
+    ['tree-container2', 'tree-container3', 'tree-container4'].forEach((containerId, index) => {
+        $(`#${containerId}`).jstree({
+            'core': {
+                'data': treeData
             }
-        });
-
-        // Handle year node selection
-        $(containerId).on('select_node.jstree', function(e, data) {
+        }).on('select_node.jstree', function(e, data) {
             var node = data.node;
-            if (node.children.length > 0) {
-                // Node is a year node
-                var year = node.text;
+            
+            // Update calendar if month node is selected
+            if (node.original && node.original.year && node.original.month) {
+                const year = parseInt(node.original.year);
+                const month = moment().month(node.original.month).format('M') - 1;
+                
+                // Update corresponding calendar
+                const targetDate = new Date(year, month, 1);
+                if (calendars[`calendar${index + 1}`]) {
+                    calendars[`calendar${index + 1}`].setDate(targetDate, false);
+                }
+            }
 
-                var yearItems = [];
-                node.children.forEach(function(childNode) {
-                    if (childNode.data) {
-                        yearItems = yearItems.concat(childNode.data);
-                    }
-                });
-
+            // Handle data display
+            var items = node.data;
+            if (items && Array.isArray(items)) {
                 var content = '';
-
-                yearItems.forEach(function(item) {
+                items.forEach(function(item) {
                     var formattedDate = moment(item.date).format('MMMM Do');
                     content += `
                         <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
@@ -795,7 +773,7 @@ $(document).ready(function() {
                                 <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
                                     <div class="row_score performance_height" style="height: 50px;">
                                         <div class="col col-heading">
-                                            <h2 style="text-align: center;font-weight: bold;">${displayTitle} ${formattedDate}</h2>
+                                            <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
                                         </div>
                                     </div>
                                 </div>
@@ -819,16 +797,89 @@ $(document).ready(function() {
                             </div>
                         </div>`;
                 });
-
-                $(containerId.replace('tree-container', 'show_spotlight_')).html(content);
+                $(`#show_spotlight_${index + 2}`).html(content);
             }
         });
-    }
-
-    // Initialize each tree container with the appropriate data and title
-    initializeTree('#tree-container2', {!! json_encode($combinedData_sdx) !!}, 'SDXperts');
-    initializeTree('#tree-container3', {!! json_encode($combinedData_mins) !!}, '2 Mins Reports');
-    initializeTree('#tree-container4', {!! json_encode($combinedData_cores) !!}, '4 Core FB');
+    });
 });
     </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function generateCalendar() {
+        const now = new Date();
+        const currentMonth = now.getMonth();
+        const currentYear = now.getFullYear();
+        
+        const firstDay = new Date(currentYear, currentMonth, 1);
+        const lastDay = new Date(currentYear, currentMonth + 1, 0);
+        
+        const firstDayIndex = firstDay.getDay();
+        const totalDays = lastDay.getDate();
+        
+        const calendarBody = document.querySelector('.calendar-widget tbody');
+        let date = 1;
+        let html = '';
+        
+        for (let i = 0; i < 6; i++) {
+            html += '<tr>';
+            
+            for (let j = 0; j < 7; j++) {
+                if (i === 0 && j < firstDayIndex) {
+                    html += '<td></td>';
+                } else if (date > totalDays) {
+                    html += '<td></td>';
+                } else {
+                    html += `<td>${date}</td>`;
+                    date++;
+                }
+            }
+            
+            html += '</tr>';
+            if (date > totalDays) {
+                break;
+            }
+        }
+        
+        calendarBody.innerHTML = html;
+    }
+    
+    generateCalendar();
+});
+    </script>
+
+<script>
+// Set default date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    const dateInputs = document.querySelectorAll('.date-picker');
+    dateInputs.forEach(input => {
+        input.value = today;
+        input.addEventListener('change', function(e) {
+            // You can add any date change handling here if needed
+            console.log('Selected date:', e.target.value);
+        });
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Flatpickr
+    const dateInputs = document.querySelectorAll('.date-picker');
+    dateInputs.forEach(input => {
+        flatpickr(input, {
+            dateFormat: "Y-m-d",
+            defaultDate: "today",
+            inline: true, // Always show the calendar
+            static: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                // You can handle date selection here
+                console.log('Selected date:', dateStr);
+            }
+        });
+    });
+});
+</script>
+
 @endsection
