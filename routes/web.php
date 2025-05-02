@@ -444,3 +444,5 @@ Route::post('/check-auth', function () {
         'isLoggedIn' => auth()->check()
     ]);
 });
+
+Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);

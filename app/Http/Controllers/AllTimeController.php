@@ -923,4 +923,64 @@ public function editfourcore(Request $request) {
     return response()->json($emp);
 }
 
+public function getBoxStatistics(Request $request) {
+    $category = $request->input('category', 'spotlight');
+    
+    // Get yesterday's date
+    $yesterday = Carbon::yesterday()->format('Y-m-d');
+    
+    // Get last 7 days data
+    $last7Days = Carbon::now()->subDays(7)->format('Y-m-d');
+    $last7DaysData = DB::table('alltimes')
+        ->where('sport', $category)
+        ->whereDate('date', '>=', $last7Days)
+        ->select(
+            DB::raw('SUM(win) as total_wins'),
+            DB::raw('SUM(loss) as total_losses'),
+            DB::raw('SUM(profit) as total_profit')
+        )
+        ->first();
+
+    // Get yesterday's data
+    $yesterdayData = DB::table('alltimes')
+        ->where('sport', $category)
+        ->whereDate('date', $yesterday)
+        ->select(
+            DB::raw('SUM(win) as total_wins'),
+            DB::raw('SUM(loss) as total_losses'),
+            DB::raw('SUM(profit) as total_profit')
+        )
+        ->first();
+
+    // Get last 30 days data
+    $last30Days = Carbon::now()->subDays(30)->format('Y-m-d');
+    $last30DaysData = DB::table('alltimes')
+        ->where('sport', $category)
+        ->whereDate('date', '>=', $last30Days)
+        ->select(
+            DB::raw('SUM(win) as total_wins'),
+            DB::raw('SUM(loss) as total_losses'),
+            DB::raw('SUM(profit) as total_profit')
+        )
+        ->first();
+
+    return response()->json([
+        'last7Days' => [
+            'wins' => $last7DaysData->total_wins ?? 0,
+            'losses' => $last7DaysData->total_losses ?? 0,
+            'profit' => $last7DaysData->total_profit ?? 0
+        ],
+        'yesterday' => [
+            'wins' => $yesterdayData->total_wins ?? 0,
+            'losses' => $yesterdayData->total_losses ?? 0,
+            'profit' => $yesterdayData->total_profit ?? 0
+        ],
+        'last30Days' => [
+            'wins' => $last30DaysData->total_wins ?? 0,
+            'losses' => $last30DaysData->total_losses ?? 0,
+            'profit' => $last30DaysData->total_profit ?? 0
+        ]
+    ]);
+}
+
 }
