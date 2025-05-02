@@ -101,10 +101,92 @@
                                         </div>
                                     </div>
                                 </div>
+                                
+                                        <div class="row">
+                                    <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                        <div class="container_score1" style="padding: 10px 10px;">
+                                            <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                        <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 7 Days</h1>
+                                                    </div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                        <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Wins</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                        <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Loss</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 40%;">
+                                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        
+                                    <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                        <div class="container_score1" style="padding: 10px 10px;">
+                                            <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                        <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Y'Day ({{ \Carbon\Carbon::yesterday()->format('m/d') }})</h1>
+                                    </div>
+                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                        <h1 style="font-size: 20px;">Wins</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                        <h1 style="font-size: 20px;">Loss</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 40%;">
+                                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                        <div class="container_score1" style="padding: 10px 10px;">
+                                            <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                        <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 30 Days</h1>
+                                                    </div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                        <h1 style="font-size: 20px;">Wins</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 30%;">
+                                                    <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                        <h1 style="font-size: 20px;">Loss</h1>
+                                                    </div>
+                                                    <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                </div>
+                                                <div class="row_score" style="height: 139px;width: 40%;">
+                                                    <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <!-- <div class="col-sm-2"><div id="tree-container"></div></div> -->
                                             <div class="col-sm-12"><div id="show_spotlight_1" class="row"></div></div>
                                         </div>
                                     </div>
@@ -122,16 +204,16 @@
                             <div class="row mb-4">
                                 <!-- Left Calendar (20%) -->
                                 <div class="col-2-4">
-                                    <div class="card">
-                                        <div class="card-body">
+                            <div class="card">
+                              <div class="card-body">
                                             <div class="calendar-container">
                                                 <div class="date-picker-wrapper">
                                                     <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
-                                                </div>
+                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                    </div>
 
                                 <!-- Middle Header (60%) -->
                                 <div class="col-7-2">
@@ -159,8 +241,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
+                              </div>
+                            </div>
 
                                 <!-- Right Treeview Selection (20%) -->
                                 <div class="col-2-4">
@@ -178,6 +260,95 @@
                                 <div class="card-body">
                                 <div class="row">
                                         <!-- <div class="col-sm-2"><div id="tree-container2"></div></div> -->
+                                        <div class="col-sm-12"><div id="show_spotlight_2" class="row"></div></div>
+                                    </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 7 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Y'Day ({{ \Carbon\Carbon::yesterday()->format('m/d') }})</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                              </div>
+                            </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 30 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                <div class="row">
                                         <div class="col-sm-12"><div id="show_spotlight_2" class="row"></div></div>
                                     </div>
                               </div>
@@ -255,6 +426,95 @@
                                     </div>
                               </div>
                             </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 7 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Y'Day ({{ \Carbon\Carbon::yesterday()->format('m/d') }})</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                              </div>
+                            </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 30 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                <div class="row">
+                                        <div class="col-sm-12"><div id="show_spotlight_3" class="row"></div></div>
+                                    </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
                     </section>
@@ -328,6 +588,95 @@
                                     </div>
                             </div>
                             </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 7 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                    </div>
+                            </div>
+                            </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Y'Day ({{ \Carbon\Carbon::yesterday()->format('m/d') }})</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 30 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                <div class="row">
+                                        <div class="col-sm-12"><div id="show_spotlight_4" class="row"></div></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         </div>
                     </section>
@@ -356,13 +705,13 @@
                                             <h2 id="datedisplay">{{ \Carbon\Carbon::parse($data->date)->format('m/d') }}</h2>
                                             <div class="container_score">
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Wins </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->win }}</div>
                                                 </div>
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Loss </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->loss }}</div>
@@ -400,13 +749,13 @@
                                             <h2 id="datedisplay">{{ \Carbon\Carbon::parse($data->date)->format('m/d') }}</h2>
                                             <div class="container_score">
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Wins </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->win }}</div>
                                                 </div>
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Loss </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->loss }}</div>
@@ -446,13 +795,13 @@
                                             <h2 id="datedisplay">{{ \Carbon\Carbon::parse($data->date)->format('m/d') }}</h2>
                                             <div class="container_score">
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Wins </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreHome" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->win }}</div>
                                                 </div>
                                                 <div class="row_score" style="height: 139px;">
-                                                <div class="col col-heading">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1> Loss </h1>
                                                 </div>
                                                 <div class="col col-display" id="scoreGuest" style="width: 70px; padding: 22px 0px; margin-top: 9px;">{{ $data->loss }}</div>
@@ -600,7 +949,7 @@
                     $(`#show_spotlight_${spotlightId}`).html(`
                         <div class="col-12 text-center">
                             <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedDate}</h3>
-                        </div>
+                                    </div>
                     `);
                 }
             }
@@ -635,7 +984,7 @@
                 $(`#show_spotlight_${index === 0 ? '1' : index === 1 ? '2' : index === 2 ? '3' : '4'}`).html(`
                     <div class="col-12 text-center">
                         <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedMonth}</h3>
-                    </div>
+                                </div>
                 `);
         }
     });
@@ -687,7 +1036,7 @@
             }
     }).on('select_node.jstree', function(e, data) {
         var node = data.node;
-        
+
         // Update calendar if month node is selected
         if (node.original && node.original.year && node.original.month) {
             const year = parseInt(node.original.year);
@@ -737,8 +1086,8 @@
                         </div>`;
                 });
             $('#show_spotlight_1').html(content);
-        }
-    });
+            }
+        });
 
     // Initialize other tree containers with the same functionality
     ['tree-container2', 'tree-container3', 'tree-container4'].forEach((containerId, index) => {
