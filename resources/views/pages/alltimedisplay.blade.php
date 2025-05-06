@@ -10,7 +10,30 @@
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <style>
-
+    .no-data-message {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 40px 0;
+        text-align: center;
+        font-size: 2rem;
+        color: #002366;
+        margin: 10px 0;
+        background: #fff;
+    }
+    .flatpickr-clear {
+    position: absolute;
+    top: -41px;
+    right: 8px;
+    background: #001E5F;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 100;
+}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/themes/default/style.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/jstree.min.js"></script>
@@ -54,6 +77,7 @@
                                                 <div class="calendar-container">
                                                     <div class="date-picker-wrapper">
                                                         <input type="text" id="datePicker" class="form-control date-picker" placeholder="Select Date">
+                                                        
                                         </div>
                                                 </div>
                                             </div>
@@ -258,7 +282,7 @@
                             </div>
                             <div class="card">
                                 <div class="card-body">
-                                <div class="row">
+                            <div class="row">
                                 <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
                                     <div class="container_score1" style="padding: 10px 10px;">
                                         <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
@@ -411,7 +435,12 @@
                                 <div class="col-2-4">
                                     <div class="card">
                                         <div class="card-body">
-                                            <div class="tree-title">All Time</div>
+                                            <div class="tree-title d-flex align-items-center">
+                                                All Time
+                                                <select id="mins-sport-filter" class="form-control ms-2" style="width:auto;display:inline-block; margin-left: 10px;">
+                                                    <option value="">All Sports</option>
+                                                </select>
+                                            </div>
                                             <div class="treeview-container">
                                                 <div id="tree-container3" class="custom-tree"></div>
                                             </div>
@@ -421,12 +450,7 @@
                             </div>
                             <div class="card">
                                 <div class="card-body">
-                                <div class="row">
-                                        <div class="col-sm-2"><div id="tree-container3"></div></div>
-                                        <div class="col-sm-10"><div id="show_spotlight_3" class="row"></div></div>
-                                    </div>
-                              </div>
-                            </div>
+                                    
                             <div class="row">
                                 <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
                                     <div class="container_score1" style="padding: 10px 10px;">
@@ -479,6 +503,38 @@
                                                 <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
+                                    <div class="container_score1" style="padding: 10px 10px;">
+                                        <div style="display: flex;flex-direction: row;width: 100%;gap: 15px;">
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
+                                                    <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Last 30 Days</h1>
+                                                </div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Wins</h1>
+                                                </div>
+                                                <div class="col col-display last30days-wins" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">0</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 30%;">
+                                                <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
+                                                    <h1 style="font-size: 20px;">Loss</h1>
+                                                </div>
+                                                <div class="col col-display last30days-losses" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">0</div>
+                                            </div>
+                                            <div class="row_score" style="height: 139px;width: 40%;">
+                                                <div class="col col-display profit_text last30days-profit" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="row">
+                                        <div class="col-sm-12"><div id="show_spotlight_3" class="row"></div></div>
                                     </div>
                                 </div>
                             </div>
@@ -586,9 +642,9 @@
                                             <div class="row_score" style="height: 139px;width: 40%;">
                                                 <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
                                             </div>
-                                        </div>
                                     </div>
-                                    </div>
+                            </div>
+                            </div>
 
                                 <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
                                     <div class="container_score1" style="padding: 10px 10px;">
@@ -823,29 +879,53 @@
 
 
   <script>
+  // Make allData global and available to all scripts
+  const allData = {
+      'marquee': {!! json_encode($combinedData) !!},
+      'sdxperts': {!! json_encode($combinedData_sdx) !!},
+      'mins': {!! json_encode($combinedData_mins) !!},
+      'cores': {!! json_encode($combinedData_cores) !!}
+  };
+
   $(document).ready(function() {
-    // Store all data sets
-    const allData = {
-        'marquee': {!! json_encode($combinedData) !!},
-        'sdxperts': {!! json_encode($combinedData_sdx) !!},
-        'mins': {!! json_encode($combinedData_mins) !!},
-        'cores': {!! json_encode($combinedData_cores) !!}
-    };
+    function getTreeData(data) {
+        var groupedData = {};
+        data.forEach(function(item) {
+            var date = moment(item.date).tz('America/New_York');
+            var year = date.year();
+            var month = date.format('MMMM');
+            if (!groupedData[year]) groupedData[year] = {};
+            if (!groupedData[year][month]) groupedData[year][month] = [];
+            groupedData[year][month].push({
+                date: date.toISOString(),
+                win: item.win,
+                loss: item.loss,
+                profit: item.profit
+            });
+        });
+        var treeData = [];
+        for (var year in groupedData) {
+            var yearNode = { text: year, children: [] };
+            for (var month in groupedData[year]) {
+                var monthNode = {
+                    text: month,
+                    data: groupedData[year][month],
+                    year: year,
+                    month: month
+                };
+                yearNode.children.push(monthNode);
+            }
+            treeData.push(yearNode);
+        }
+        return treeData;
+    }
 
-    // Track active tab and selected month
-    let activeTab = 'marquee';
-    let selectedMonth = null;
+    // Prepare treeData for each tab
+    var treeDataMarquee = getTreeData(allData['marquee']);
+    var treeDataSDXperts = getTreeData(allData['sdxperts']);
+    var treeDataMins = getTreeData(allData['mins']);
+    var treeDataCores = getTreeData(allData['cores']);
 
-    // Handle tab changes
-    $('.nav-link').on('click', function() {
-        const tabId = $(this).attr('id');
-        if (tabId.includes('home')) activeTab = 'marquee';
-        else if (tabId.includes('sdxperts')) activeTab = 'sdxperts';
-        else if (tabId.includes('2minutes')) activeTab = 'mins';
-        else if (tabId.includes('4core')) activeTab = 'cores';
-    });
-
-    // Function to generate content
     function generateContent(item, formattedDate, tabName) {
         const titles = {
             'marquee': 'Marquee',
@@ -853,7 +933,6 @@
             'mins': '2 Mins Reports',
             'cores': '4 Core FB'
         };
-        
         return `
                     <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
                         <div class="container_score1">
@@ -885,246 +964,199 @@
                     </div>`;
     }
 
-    // Initialize Flatpickr calendars
-    const calendars = {};
-    document.querySelectorAll('.date-picker').forEach((input, index) => {
-        // Add clear button to each date picker wrapper
-        const datePickerWrapper = $(input).closest('.date-picker-wrapper');
-        datePickerWrapper.append('<button class="calendar-clear-btn">Clear</button>');
-
-        // Initialize calendar
-        calendars[`calendar${index}`] = flatpickr(input, {
-            dateFormat: "Y-m-d",
-            defaultDate: "today",
-            inline: true,
-            static: true,
-            onChange: function(selectedDates, dateStr, instance) {
-                const selectedDate = moment(dateStr);
-                selectedMonth = selectedDate.format('YYYY-MM');
-                const currentData = allData[activeTab];
-                const spotlightId = index === 0 ? '1' : 
-                                  index === 1 ? '2' :
-                                  index === 2 ? '3' : '4';
-
-                // Filter data for the selected date
-                const dateData = currentData.filter(data => {
-                    const dataDate = moment(data.date);
-                    return dataDate.format('YYYY-MM-DD') === selectedDate.format('YYYY-MM-DD');
-                });
-
-                // Generate content for the selected date
-                if (dateData.length > 0) {
-                    const item = dateData[0];
-                    const formattedDate = selectedDate.format('MMMM Do');
-                    const content = generateContent(item, formattedDate, activeTab);
-                    $(`#show_spotlight_${spotlightId}`).html(content);
-                } else {
-                    const formattedDate = selectedDate.format('MMMM Do');
-                    $(`#show_spotlight_${spotlightId}`).html(`
-                        <div class="col-12 text-center">
-                            <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedDate}</h3>
-                                    </div>
-                    `);
-                }
-            }
+    // Date picker filter logic for all tabs
+    function filterByDate(data, dateStr) {
+        return data.filter(function(item) {
+            return moment(item.date).format('YYYY-MM-DD') === dateStr;
         });
+    }
 
-        // Handle clear button click
-        datePickerWrapper.find('.calendar-clear-btn').on('click', function() {
-            const calendar = calendars[`calendar${index}`];
-            const currentDate = calendar.selectedDates[0];
-            const monthStart = moment(currentDate).startOf('month').format('YYYY-MM-DD');
-            
-            // Clear the selection and set view to current month
-            calendar.setDate(monthStart, false);
-            calendar.clear();
+    function filterByMonth(data, year, month) {
+        return data.filter(function(item) {
+            var d = moment(item.date);
+            return d.year() === year && d.month() === month;
+        });
+    }
 
-            // Show all data for the month
-            const currentData = allData[activeTab];
-            const monthData = currentData.filter(data => {
-                const dataDate = moment(data.date);
-                return dataDate.format('YYYY-MM') === moment(monthStart).format('YYYY-MM');
+    function updateTabByDate(tabName, dateStr, monthYear) {
+        let data = allData[tabName];
+        let filtered = [];
+        if (dateStr) {
+            filtered = filterByDate(data, dateStr);
+        } else if (monthYear) {
+            filtered = filterByMonth(data, monthYear.year, monthYear.month);
+        } else {
+            filtered = data;
+        }
+        let content = '';
+        if (filtered.length === 0) {
+            var formattedDate = dateStr ? moment(dateStr).format('MMMM Do') : (monthYear ? moment({year: monthYear.year, month: monthYear.month}).format('MMMM YYYY') : '');
+            content = `<div class=\"no-data-message\">No data available for ${formattedDate}</div>`;
+        } else {
+            filtered.forEach(function(item) {
+                var formattedDate = moment(item.date).format('MMMM Do');
+                content += generateContent(item, formattedDate, tabName);
             });
+        }
+        $('#show_spotlight_' + (
+            tabName === 'marquee' ? '1' :
+            tabName === 'sdxperts' ? '2' :
+            tabName === 'mins' ? '3' :
+            tabName === 'cores' ? '4' : ''
+        )).html(content);
+    }
 
-            // Generate content for the month
-            if (monthData.length > 0) {
-                const content = monthData.map(item => {
-                    const formattedDate = moment(item.date).format('MMMM Do');
-                    return generateContent(item, formattedDate, activeTab);
-                }).join('');
-                $(`#show_spotlight_${index === 0 ? '1' : index === 1 ? '2' : index === 2 ? '3' : '4'}`).html(content);
+    // Attach change event to all date pickers
+    $('.date-picker').on('change', function() {
+        const dateStr = $(this).val();
+        const tabPane = $(this).closest('.tab-pane');
+        const tabId = tabPane.attr('id');
+        let tabName = '';
+        if (tabId === 'marquee-pane') tabName = 'marquee';
+        if (tabId === 'sdxperts-pane') tabName = 'sdxperts';
+        if (tabId === 'mins-pane') tabName = 'mins';
+        if (tabId === 'cores-pane') tabName = 'cores';
+        if (tabName) {
+            if (dateStr) {
+                updateTabByDate(tabName, dateStr);
             } else {
-                const formattedMonth = moment(monthStart).format('MMMM YYYY');
-                $(`#show_spotlight_${index === 0 ? '1' : index === 1 ? '2' : index === 2 ? '3' : '4'}`).html(`
-                    <div class="col-12 text-center">
-                        <h3 style="color: #001E5F; margin: 20px 0;">No data available for ${formattedMonth}</h3>
-                                </div>
-                `);
+                // Get month and year from Flatpickr instance
+                const fp = this._flatpickr;
+                const month = fp.currentMonth;
+                const year = fp.currentYear;
+                updateTabByDate(tabName, '', {year, month});
+            }
         }
     });
-});
 
-    // Prepare the data for the tree view
-        var groupedData = {};
-    var combinedData = {!! json_encode($combinedData) !!};
-        combinedData.forEach(function(data) {
-            var date = moment(data.date).tz('America/New_York');
-            var year = date.year();
-            var month = date.format('MMMM');
+    // Optionally, trigger change on page load to show today's data
+    $('.date-picker').each(function() {
+        $(this).trigger('change');
+    });
 
-            if (!groupedData[year]) {
-                groupedData[year] = {};
-            }
-
-            if (!groupedData[year][month]) {
-                groupedData[year][month] = [];
-            }
-
-            groupedData[year][month].push({
-                date: date.toISOString(),
-                win: data.win,
-                loss: data.loss,
-                profit: data.profit
-            });
-        });
-
-        var treeData = [];
-        for (var year in groupedData) {
-            var yearNode = { text: year, children: [] };
-            for (var month in groupedData[year]) {
-                var monthNode = {
-                    text: month,
-                data: groupedData[year][month],
-                year: year,
-                month: month
-                };
-                yearNode.children.push(monthNode);
-            }
-            treeData.push(yearNode);
+    // --- 2 Mins Reports: Combined date and sport filter ---
+    function updateMinsTabByFilters() {
+        const selectedSport = $('#mins-sport-filter').val();
+        const selectedDate = $('#mins-pane .date-picker').val();
+        let filtered = allData['mins'];
+        if (selectedSport) {
+            filtered = filtered.filter(item => item.sport_name === selectedSport);
         }
+        if (selectedDate) {
+            filtered = filtered.filter(item => moment(item.date).format('YYYY-MM-DD') === selectedDate);
+        }
+        let content = '';
+        if (filtered.length === 0) {
+            var formattedDate = selectedDate ? moment(selectedDate).format('MMMM Do') : '';
+            var sportText = selectedSport ? selectedSport + ' ' : '';
+            content = `<div class=\"no-data-message\">No data available for ${sportText}${formattedDate}</div>`;
+        } else {
+            filtered.forEach(function(item) {
+                var formattedDate = moment(item.date).format('MMMM Do');
+                content += generateContent(item, formattedDate, 'mins');
+            });
+        }
+        $('#show_spotlight_3').html(content);
+    }
+    $('#mins-pane .date-picker').on('change', updateMinsTabByFilters);
+    $('#mins-sport-filter').on('change', updateMinsTabByFilters);
 
-    // Initialize the tree view with modified select handler
+    // Marquee
     $('#tree-container').jstree({
-            'core': {
-                'data': treeData
-            }
+        'core': {
+            'data': treeDataMarquee
+        }
     }).on('select_node.jstree', function(e, data) {
         var node = data.node;
-
-        // Update calendar if month node is selected
-        if (node.original && node.original.year && node.original.month) {
-            const year = parseInt(node.original.year);
-            const month = moment().month(node.original.month).format('M') - 1; // Convert month name to 0-based index
-            
-            // Update calendar to show selected month/year
-            const targetDate = new Date(year, month, 1);
-            Object.values(calendars).forEach(calendar => {
-                calendar.setDate(targetDate, false);
+        var items = node.data;
+        if (items && Array.isArray(items)) {
+            var content = '';
+            items.forEach(function(item) {
+                var formattedDate = moment(item.date).format('MMMM Do');
+                content += generateContent(item, formattedDate, 'marquee');
             });
-        }
-
-        // Handle data display
-            var items = node.data;
-            if (items && Array.isArray(items)) {
-                var content = '';
-                items.forEach(function(item) {
-                    var formattedDate = moment(item.date).format('MMMM Do');
-                    content += `
-                        <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                            <div class="container_score1">
-                                <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                    <div class="row_score performance_height" style="height: 50px;">
-                                        <div class="col col-heading">
-                                        <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                    <div class="row_score" style="height: 139px;width: 30%;">
-                                        <div class="col col-heading">
-                                            <h1> Wins </h1>
-                                        </div>
-                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                    </div>
-                                    <div class="row_score" style="height: 139px;width: 30%;">
-                                        <div class="col col-heading">
-                                            <h1> Loss </h1>
-                                        </div>
-                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                    </div>
-                                    <div class="row_score" style="height: 139px;width: 40%;">
-                                        <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                });
             $('#show_spotlight_1').html(content);
-            }
-        });
+        }
+    });
 
-    // Initialize other tree containers with the same functionality
-    ['tree-container2', 'tree-container3', 'tree-container4'].forEach((containerId, index) => {
-        $(`#${containerId}`).jstree({
+    // SDXperts
+    $('#tree-container2').jstree({
+        'core': {
+            'data': treeDataSDXperts
+        }
+    }).on('select_node.jstree', function(e, data) {
+        var node = data.node;
+        var items = node.data;
+        if (items && Array.isArray(items)) {
+            var content = '';
+            items.forEach(function(item) {
+                var formattedDate = moment(item.date).format('MMMM Do');
+                content += generateContent(item, formattedDate, 'sdxperts');
+            });
+            $('#show_spotlight_2').html(content);
+        }
+    });
+
+    // 2 Mins Reports
+    $('#tree-container3').jstree({
+        'core': {
+            'data': treeDataMins
+        }
+    }).on('select_node.jstree', function(e, data) {
+        var node = data.node;
+        var items = node.data;
+        if (items && Array.isArray(items)) {
+            var content = '';
+            items.forEach(function(item) {
+                var formattedDate = moment(item.date).format('MMMM Do');
+                content += generateContent(item, formattedDate, 'mins');
+            });
+            $('#show_spotlight_3').html(content);
+        }
+    });
+
+    // Sports filter for 2 Mins Reports
+    const minsSports = [...new Set(allData['mins'].map(item => item.sport_name).filter(Boolean))];
+    const $minsSportFilter = $('#mins-sport-filter');
+    
+    // Populate sports dropdown
+    minsSports.forEach(sport => {
+        $minsSportFilter.append(`<option value="${sport}">${sport}</option>`);
+    });
+
+    // Update tree when sport filter changes
+    $minsSportFilter.on('change', function() {
+        const selectedSport = this.value;
+        let filteredData = allData['mins'];
+        
+        if (selectedSport) {
+            filteredData = filteredData.filter(item => item.sport_name === selectedSport);
+        }
+        
+        const filteredTreeData = getTreeData(filteredData);
+        $('#tree-container3').jstree(true).settings.core.data = filteredTreeData;
+        $('#tree-container3').jstree(true).refresh();
+        $('#show_spotlight_3').empty();
+    });
+
+    // 4 Core FB
+    $('#tree-container4').jstree({
             'core': {
-                'data': treeData
+            'data': treeDataCores
             }
         }).on('select_node.jstree', function(e, data) {
             var node = data.node;
-            
-            // Update calendar if month node is selected
-            if (node.original && node.original.year && node.original.month) {
-                const year = parseInt(node.original.year);
-                const month = moment().month(node.original.month).format('M') - 1;
-                
-                // Update corresponding calendar
-                const targetDate = new Date(year, month, 1);
-                if (calendars[`calendar${index + 1}`]) {
-                    calendars[`calendar${index + 1}`].setDate(targetDate, false);
-                }
-            }
-
-            // Handle data display
             var items = node.data;
             if (items && Array.isArray(items)) {
                 var content = '';
                 items.forEach(function(item) {
                     var formattedDate = moment(item.date).format('MMMM Do');
-                    content += `
-                        <div class="col-sm-6 col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 44px;">
-                            <div class="container_score1">
-                                <div style="display: flex; flex-direction: row; width: 100%; justify-content: space-around; padding-bottom: 25px;">
-                                    <div class="row_score performance_height" style="height: 50px;">
-                                        <div class="col col-heading">
-                                            <h2 style="text-align: center;font-weight: bold;">Marquee ${formattedDate}</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div style="display: flex; flex-direction: row; width: 100%; gap: 15px;">
-                                    <div class="row_score" style="height: 139px;width: 30%;">
-                                        <div class="col col-heading">
-                                            <h1> Wins </h1>
-                                        </div>
-                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.win}</div>
-                                    </div>
-                                    <div class="row_score" style="height: 139px;width: 30%;">
-                                        <div class="col col-heading">
-                                            <h1> Loss </h1>
-                                        </div>
-                                        <div class="col col-display" style="width: 58%;padding: 25px 0px;margin-top: 9px; font-family: Poppins !important; font-size: 40px !important;">${item.loss}</div>
-                                    </div>
-                                    <div class="row_score" style="height: 139px;width: 40%;">
-                                        <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>${item.profit}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                });
-                $(`#show_spotlight_${index + 2}`).html(content);
-            }
-        });
+                content += generateContent(item, formattedDate, 'cores');
+            });
+            $('#show_spotlight_4').html(content);
+        }
     });
-});
+  });
     </script>
 
 <script>
@@ -1133,20 +1165,16 @@ document.addEventListener('DOMContentLoaded', function() {
         const now = new Date();
         const currentMonth = now.getMonth();
         const currentYear = now.getFullYear();
-        
         const firstDay = new Date(currentYear, currentMonth, 1);
         const lastDay = new Date(currentYear, currentMonth + 1, 0);
-        
         const firstDayIndex = firstDay.getDay();
         const totalDays = lastDay.getDate();
-        
         const calendarBody = document.querySelector('.calendar-widget tbody');
+        if (!calendarBody) return; // Prevent error if element is missing
         let date = 1;
         let html = '';
-        
         for (let i = 0; i < 6; i++) {
             html += '<tr>';
-            
             for (let j = 0; j < 7; j++) {
                 if (i === 0 && j < firstDayIndex) {
                     html += '<td></td>';
@@ -1157,16 +1185,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     date++;
                 }
             }
-            
             html += '</tr>';
             if (date > totalDays) {
                 break;
             }
         }
-        
         calendarBody.innerHTML = html;
     }
-    
     generateCalendar();
 });
     </script>
@@ -1188,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize Flatpickr
+    // Initialize Flatpickr with clear button
     const dateInputs = document.querySelectorAll('.date-picker');
     dateInputs.forEach(input => {
         flatpickr(input, {
@@ -1196,9 +1221,29 @@ document.addEventListener('DOMContentLoaded', function() {
             defaultDate: "today",
             inline: true, // Always show the calendar
             static: true,
+            allowInput: true,
             onChange: function(selectedDates, dateStr, instance) {
                 // You can handle date selection here
                 console.log('Selected date:', dateStr);
+            },
+            onReady: function(selectedDates, dateStr, instance) {
+                // Add clear button if not present
+                if (!instance.calendarContainer.querySelector('.flatpickr-clear')) {
+                    const clearBtn = document.createElement('button');
+                    clearBtn.type = 'button';
+                    clearBtn.className = 'flatpickr-clear';
+                    clearBtn.textContent = 'Clear';
+                    clearBtn.style.margin = '10px auto 0 auto';
+                    clearBtn.style.display = 'block';
+                    clearBtn.onclick = function() {
+                        instance.clear();
+                        // Trigger change event for jQuery listeners
+                        input.value = '';
+                        var event = new Event('change', { bubbles: true });
+                        input.dispatchEvent(event);
+                    };
+                    instance.calendarContainer.appendChild(clearBtn);
+                }
             }
         });
     });
