@@ -333,8 +333,8 @@
                                             <div class="row_score" style="height: 139px;width: 40%;">
                                                 <div class="col col-display profit_text yesterday-profit" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>0</div>
                                             </div>
+                                            </div>
                                         </div>
-                              </div>
                             </div>
 
                                 <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
@@ -464,16 +464,16 @@
                                                 <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
                                                     <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Wins</h1>
                                                 </div>
-                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                <div class="col col-display last7days-wins" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
                                             </div>
                                             <div class="row_score" style="height: 139px;width: 30%;">
                                                 <div class="col col-heading" style="padding-right: 0px; padding-left: 0px; display: flex; align-items: center; justify-content: center;">
                                                     <h1 style="font-size: 20px; margin: 0; line-height: 30px;">Loss</h1>
                                                 </div>
-                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                <div class="col col-display last7days-losses" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
                                             </div>
                                             <div class="row_score" style="height: 139px;width: 40%;">
-                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                                <div class="col col-display profit_text last7days-profit" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
                                             </div>
                                         </div>
                                     </div>
@@ -491,20 +491,20 @@
                                                 <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1 style="font-size: 20px;">Wins</h1>
                                                 </div>
-                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                <div class="col col-display yesterday-wins" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
                                             </div>
                                             <div class="row_score" style="height: 139px;width: 30%;">
                                                 <div class="col col-heading" style="padding-right: 0px; padding-left: 0px;">
                                                     <h1 style="font-size: 20px;">Loss</h1>
                                                 </div>
-                                                <div class="col col-display" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
+                                                <div class="col col-display yesterday-losses" style="width: 100%;padding: 25px 0px;margin-top: 9px;font-family: Poppins !important;font-size: 40px !important;">2</div>
                                             </div>
                                             <div class="row_score" style="height: 139px;width: 40%;">
-                                                <div class="col col-display profit_text" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                                <div class="col col-display profit_text yesterday-profit" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray; font-family: Times New Roman;">Profit<br>-30</div>
+                                            </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
+                              </div>
 
                                 <div class="col-sm-4 col-xl-4 col-lg-4 col-md-4" style="margin-bottom: 44px;">
                                     <div class="container_score1" style="padding: 10px 10px;">
@@ -543,7 +543,7 @@
                                 <div class="row">
                                         <div class="col-sm-12"><div id="show_spotlight_3" class="row"></div></div>
                                     </div>
-                              </div>
+                                </div>
                             </div>
                           </div>
                         </div>
@@ -1253,11 +1253,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 $(document).ready(function() {
     // Function to update statistics for a specific tab
-    function updateStatistics(tabPaneId, category) {
+    function updateStatistics(tabPaneId, category, sport = '') {
         $.ajax({
             url: '/get-box-statistics',
             method: 'GET',
-            data: { category: category },
+            data: { category: category, sport: sport }, // send sport if provided
             success: function(response) {
                 const tabContent = $('#' + tabPaneId);
 
@@ -1281,6 +1281,9 @@ $(document).ready(function() {
                 tabContent.find('.last30days-wins').text(response.last30Days.wins);
                 tabContent.find('.last30days-losses').text(response.last30Days.losses);
                 tabContent.find('.last30days-profit').html('Profit<br>' + formatProfit(response.last30Days.profit));
+
+                // Log the response for debugging
+                console.log('Statistics updated for', category, sport, ':', response);
             },
             error: function(xhr, status, error) {
                 console.error('Error fetching statistics:', error);
@@ -1293,6 +1296,7 @@ $(document).ready(function() {
         const tabId = $(this).attr('id');
         let category = 'spotlight';
         let tabPaneId = '';
+        let sport = '';
 
         if (tabId === 'marquee-tab') {
             category = 'spotlight';
@@ -1303,18 +1307,22 @@ $(document).ready(function() {
         } else if (tabId === 'mins-tab') {
             category = '2minutes';
             tabPaneId = 'mins-pane';
+            sport = $('#mins-sport-filter').val(); // get selected sport
         } else if (tabId === 'cores-tab') {
             category = '4core';
             tabPaneId = 'cores-pane';
         }
 
-        updateStatistics(tabPaneId, category);
+        setTimeout(() => {
+            updateStatistics(tabPaneId, category, sport);
+        }, 100);
     });
 
     // Initial load for the active tab
     const activeTab = $('.nav-link.active').attr('id');
     let initialCategory = 'spotlight';
     let initialTabPaneId = 'marquee-pane';
+    let initialSport = '';
 
     if (activeTab === 'sdxperts-tab') {
         initialCategory = 'sdxperts';
@@ -1322,12 +1330,21 @@ $(document).ready(function() {
     } else if (activeTab === 'mins-tab') {
         initialCategory = '2minutes';
         initialTabPaneId = 'mins-pane';
+        initialSport = $('#mins-sport-filter').val();
     } else if (activeTab === 'cores-tab') {
         initialCategory = '4core';
         initialTabPaneId = 'cores-pane';
     }
 
-    updateStatistics(initialTabPaneId, initialCategory);
+    setTimeout(() => {
+        updateStatistics(initialTabPaneId, initialCategory, initialSport);
+    }, 100);
+
+    // Listen for changes on the 2 Mins Reports sport dropdown
+    $('#mins-sport-filter').on('change', function() {
+        const selectedSport = $(this).val();
+        updateStatistics('mins-pane', '2minutes', selectedSport);
+    });
 });
 </script>
 

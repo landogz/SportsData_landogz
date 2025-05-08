@@ -925,14 +925,26 @@ public function editfourcore(Request $request) {
 
 public function getBoxStatistics(Request $request) {
     $category = $request->input('category', 'spotlight');
-    
+    $sport = $request->input('sport', null); // new: get sport from request
+
     // Get yesterday's date
     $yesterday = Carbon::yesterday()->format('Y-m-d');
-    
+
     // Get last 7 days data
     $last7Days = Carbon::now()->subDays(7)->format('Y-m-d');
-    $last7DaysData = DB::table('alltimes')
-        ->where('sport', $category)
+    $query = DB::table('alltimes');
+
+    // For 2minutes, filter by sport_name; for others, filter by sport
+    if ($category === '2minutes') {
+        $query = $query->where('category', '2minutes');
+        if (!empty($sport)) {
+            $query = $query->where('sport_name', $sport);
+        }
+    } else {
+        $query = $query->where('sport', $category);
+    }
+
+    $last7DaysData = (clone $query)
         ->whereDate('date', '>=', $last7Days)
         ->select(
             DB::raw('SUM(win) as total_wins'),
@@ -941,9 +953,7 @@ public function getBoxStatistics(Request $request) {
         )
         ->first();
 
-    // Get yesterday's data
-    $yesterdayData = DB::table('alltimes')
-        ->where('sport', $category)
+    $yesterdayData = (clone $query)
         ->whereDate('date', $yesterday)
         ->select(
             DB::raw('SUM(win) as total_wins'),
@@ -952,10 +962,8 @@ public function getBoxStatistics(Request $request) {
         )
         ->first();
 
-    // Get last 30 days data
     $last30Days = Carbon::now()->subDays(30)->format('Y-m-d');
-    $last30DaysData = DB::table('alltimes')
-        ->where('sport', $category)
+    $last30DaysData = (clone $query)
         ->whereDate('date', '>=', $last30Days)
         ->select(
             DB::raw('SUM(win) as total_wins'),
