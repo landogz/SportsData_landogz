@@ -345,7 +345,7 @@ if($startOfWeek == null){
                                     @endif
                                 </span>
                                 <span class="desktop-text35">
-                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }} {{'wwww'}}  {{$odd_team_data->game_price}}
+                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}  {{$odd_team_data->game_price}}
                                 </span> 
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
