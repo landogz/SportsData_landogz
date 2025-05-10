@@ -423,7 +423,7 @@ class OddsController extends Controller
                                     elseif($diff_score < $other_score): // Corrected condition
                                         $odd['game_result']= 'loss';
                                         if($odd->ot == 1):
-                                            $odd['ats'] = 'OT '  . ' L';
+                                            $odd['ats'] = ''  . ' L';
                                         else:
                                             $odd['ats'] = substr($odd->team_name, 0, 3) . ' L';
                                         endif;
