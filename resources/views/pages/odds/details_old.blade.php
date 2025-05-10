@@ -362,8 +362,8 @@ if($startOfWeek == null){
                                     
                                     @endif
                                     @else
-                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}
-                                    {{ $odd_team_data->money_line }} 
+                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
+                                    
                                     @endif
                                 </span>
                             @endif
