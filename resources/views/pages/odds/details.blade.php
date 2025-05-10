@@ -335,7 +335,8 @@ $today = \Carbon\Carbon::now();
                                 {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}   {{$odd_team_data->game_price}}
                                 </span>
                                 @else
-                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }}   {{$odd_team_data->game_price}}
+                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
+                                <!-- for MLB' -->
                                 @endif
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
