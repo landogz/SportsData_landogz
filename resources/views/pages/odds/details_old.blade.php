@@ -190,10 +190,17 @@ if($startOfWeek == null){
                                     style="width: 31px !important;"
                                     class="desktop-image1">
                                 @endif
-                            
+                                @else
+                                    <span style="margin-top: 8px;">
+
+                                    {{ 
+                                         $odd_team_data->ats
+                                    }}
+
+                                </span>
                             @endif
                                     
-                            @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
+                            <!-- @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
                                 <span style="margin-top: 8px;">
 
                                     {{ 
@@ -203,7 +210,15 @@ if($startOfWeek == null){
                                     }}
 
                                 </span>
-                            @endif
+                                @else
+                                    <span style="margin-top: 8px;">
+
+                                    {{ 
+                                         $odd_team_data->ats
+                                    }}
+
+                                </span>
+                            @endif -->
                         {{-- <span style="margin-top: 8px;">
 
                             {{ 
