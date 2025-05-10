@@ -168,7 +168,7 @@ if($startOfWeek == null){
                 
                 @endif
                         
-                @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
+                <!-- @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
                     <span style="margin-top: 8px;">
 
                         {{ 
@@ -178,7 +178,7 @@ if($startOfWeek == null){
                         }}
 
                     </span>
-                @endif
+                @endif -->
             {{-- <span style="margin-top: 8px;">
 
                 {{ 
