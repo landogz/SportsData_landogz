@@ -59,7 +59,8 @@ $today = \Carbon\Carbon::now();
                     <span class="desktop-text05">
                         {{ 
                             $odd[0]->league_id == 7 ? '1P' : 
-                            ($odd[0]->league_id == 9 ? 'Draw' : '1H') 
+                            ($odd[0]->league_id == 9 ? 'Draw' : 
+                            ($odd[0]->league_id == 5 ? 'F5' : '1H')); 
                         }}
                     </span>
                     <span class="desktop-text06">
