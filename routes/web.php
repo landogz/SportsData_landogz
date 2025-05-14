@@ -77,6 +77,12 @@ Route::get('/standings', 'standingsController@index');
 Route::get('/matchup', function () {
     return view('pages.matchup');
 });
+
+Route::get('/lobby', function () {
+    return view('pages.lobby');
+});
+
+
 Route::post('/getLogo', [MatchupController::class, 'getLogo']);
 Route::post('/getLines', [MatchupController::class, 'getLines']);
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
