@@ -27,12 +27,13 @@ class GameView {
         // Check if user is logged in - now awaiting the async call
         const isLoggedIn = await this.checkIfUserIsLoggedIn();
 
-        for (let index = 0; index < notRotatedgames.length; index++) {
-            let element = notRotatedgames[index];
+        // Only display the first game
+        if (notRotatedgames.length > 0) {
+            let element = notRotatedgames[0];
             // console.log(notRotatedgames);
             markup = baseHtmlString;
             markup = markup.replaceAll("%notRotatedGameId%", element[0]);
-            markup = markup.replaceAll("%rotatedGameId%", rotatedgames[index][0]);
+            markup = markup.replaceAll("%rotatedGameId%", rotatedgames[0][0]);
 
             let teamID = element[1].iTeamID; // Extract team ID dynamically
             let teamID2 = element[1].iFoeID;
@@ -103,11 +104,11 @@ class GameView {
             markup = markup.replaceAll("%OUYearTallyTeamA%", this.formatStatistic(element[1].tOUYearTally));
             markup = markup.replaceAll("%ATSYearTallyTeamA%", this.formatStatistic(element[1].tATSYearTally));
             markup = markup.replaceAll("%SUYearTallyTeamA%", this.formatStatistic(element[1].tSUYearTally));
-            markup = markup.replaceAll("%OUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tOUYearTally));
-            markup = markup.replaceAll("%ATSYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tATSYearTally));
-            markup = markup.replaceAll("%SUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tSUYearTally));
+            markup = markup.replaceAll("%OUYearTallyTeamB%", this.formatStatistic(rotatedgames[0][1].tOUYearTally));
+            markup = markup.replaceAll("%ATSYearTallyTeamB%", this.formatStatistic(rotatedgames[0][1].tATSYearTally));
+            markup = markup.replaceAll("%SUYearTallyTeamB%", this.formatStatistic(rotatedgames[0][1].tSUYearTally));
             markup = markup.replaceAll("%teamA%", element[1].iRotationID);
-            markup = markup.replaceAll("%teamB%", rotatedgames[index][1].iRotationID);
+            markup = markup.replaceAll("%teamB%", rotatedgames[0][1].iRotationID);
 
             let sortedRoles = this.AssignGameRoles(element[1].colGameRoles);
            
@@ -283,7 +284,8 @@ class GameView {
           markup = markup.replaceAll("%SPREAD%", "-10.5");
           markup = markup.replaceAll("%TOTAL%", "-225.5");
 
-          // Add blur effect and login button for non-logged in users (except first event)
+          // All matchups are now available to all users without login requirement
+          /* Previously:
           if (!isLoggedIn && index > 0) {
             // Create placeholder data for non-logged in users
             const placeholderMarkup = markup
@@ -312,18 +314,170 @@ class GameView {
               ${loginOverlay}
             </div>`;
           }
-
-          // Add separator before each event except the first one
-          if (index > 0) {
-            parentElement.insertAdjacentHTML("beforeend", '<hr class="event-separator">');
-          }
+          */
           
           parentElement.insertAdjacentHTML("beforeend", markup);
-        };
-
-        // Add a final separator after the last event
-        if (notRotatedgames.length > 0) {
-          parentElement.insertAdjacentHTML("beforeend", '<hr class="event-separator">');
+          
+          // Create a flex container for the side-by-side layout
+          const flexContainer = document.createElement('div');
+          flexContainer.className = 'nba-matchup-flex-container';
+          flexContainer.style.display = 'flex';
+          flexContainer.style.width = '100%';
+          flexContainer.style.marginTop = '25px';
+          
+          // Create the main game content (80%)
+          const mainContent = document.createElement('div');
+          mainContent.className = 'main-game-content';
+          mainContent.style.flex = '0 0 80%';
+          mainContent.style.maxWidth = '80%';
+          mainContent.style.paddingRight = '20px';
+          
+          // Move all existing content to the main content div
+          while (parentElement.firstChild) {
+            mainContent.appendChild(parentElement.firstChild);
+          }
+          
+          // Add the main content to the flex container
+          flexContainer.appendChild(mainContent);
+          
+          // Create the schedule panel (20%)
+          const schedulePanel = document.createElement('div');
+          schedulePanel.className = 'schedule-panel';
+          schedulePanel.style.flex = '0 0 20%';
+          schedulePanel.style.maxWidth = '20%';
+          schedulePanel.style.background = 'white';
+          schedulePanel.style.borderRadius = '10px';
+          schedulePanel.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+          schedulePanel.style.padding = '15px';
+          
+          // Add content to the schedule panel
+          schedulePanel.innerHTML = `
+            <div class="todays-schedule-header" style="margin-top: 20px;background-color: #C9082A; color: white; padding: 10px 15px; border-radius: 22px; text-align: center; margin-bottom: 5px; width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+              <h5 style="font-size: 16px; margin: 0; font-weight: 600;">Schedule</h5>
+            </div>
+             <div style="display: flex;justify-content: center;align-items: center;gap: 10px;margin-bottom: 8px;margin-top: 0px;">
+                <a href="#nba"><img src="/img/logos/nba_.png" alt="NBA" style="height: 30px;"></a> | 
+                <a href="#nfl"><img src="/img/logos/nfl_.jpg" alt="NFL" style="height: 30px;"></a>
+              </div>
+            <div class="schedule-games">
+              <!-- Game 1 -->
+              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="Knicks" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Knicks</div>
+                    <div style="font-size: 10px; color: #666;">(27-17, 17-8 Away)</div>
+                  </div>
+                </div>
+                <div class="game-matchup" style="display: flex; align-items: center;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="Cavaliers" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Cavaliers</div>
+                    <div style="font-size: 10px; color: #666;">(31-16, 20-6 Home)</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Game 2 -->
+              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="Grizzlies" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Grizzlies</div>
+                    <div style="font-size: 10px; color: #666;">(18-29, 11-13 Away)</div>
+                  </div>
+                </div>
+                <div class="game-matchup" style="display: flex; align-items: center;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="Magic" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Magic</div>
+                    <div style="font-size: 10px; color: #666;">(26-20, 17-7 Home)</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Game 3 -->
+              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="Heat" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Heat</div>
+                    <div style="font-size: 10px; color: #666;">(26-20, 14-17 Away)</div>
+                  </div>
+                </div>
+                <div class="game-matchup" style="display: flex; align-items: center;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="Raptors" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Raptors</div>
+                    <div style="font-size: 10px; color: #666;">(17-30, 10-13 Home)</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Game 4 -->
+              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="Pistons" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Pistons</div>
+                    <div style="font-size: 10px; color: #666;">(6-40, 4-19 Away)</div>
+                  </div>
+                </div>
+                <div class="game-matchup" style="display: flex; align-items: center;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="Spurs" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <div class="team-info">
+                    <div style="font-size: 13px; font-weight: 600;">Spurs</div>
+                    <div style="font-size: 10px; color: #666;">(10-36, 6-14 Home)</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- See All Button -->
+              <div class="text-center" style="margin-top: 5px;">
+                <a href="#" class="see-all-link" style="color: #17408B; font-size: 10px; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 15px; border: 1px solid #17408B; border-radius: 5px; transition: all 0.2s ease;">
+                  See All Games <i class="fas fa-arrow-right" style="font-size: 12px; margin-left: 5px;"></i>
+                </a>
+              </div>
+            </div>
+          `;
+          
+          // Add the schedule panel to the flex container
+          flexContainer.appendChild(schedulePanel);
+          
+          // Add responsive behavior for smaller screens
+          const mediaQuery = window.matchMedia('(max-width: 991px)');
+          const handleMediaChange = (e) => {
+            if (e.matches) {
+              // On smaller screens
+              flexContainer.style.flexDirection = 'column';
+              mainContent.style.flex = '0 0 100%';
+              mainContent.style.maxWidth = '100%';
+              mainContent.style.paddingRight = '0';
+              schedulePanel.style.flex = '0 0 100%';
+              schedulePanel.style.maxWidth = '100%';
+              schedulePanel.style.marginTop = '25px';
+            } else {
+              // On larger screens
+              flexContainer.style.flexDirection = 'row';
+              mainContent.style.flex = '0 0 80%';
+              mainContent.style.maxWidth = '80%';
+              mainContent.style.paddingRight = '20px';
+              schedulePanel.style.flex = '0 0 20%';
+              schedulePanel.style.maxWidth = '20%';
+              schedulePanel.style.marginTop = '0';
+            }
+          };
+          
+          // Initial check
+          handleMediaChange(mediaQuery);
+          // Add listener for window resize
+          mediaQuery.addListener(handleMediaChange);
+          
+          // Add the entire container to the parent element
+          parentElement.appendChild(flexContainer);
+        } else {
+          // No games available message
+          parentElement.insertAdjacentHTML("beforeend", '<div class="no-games-message text-center p-4"><h4>No games available</h4></div>');
         }
       }
     catch (error) {

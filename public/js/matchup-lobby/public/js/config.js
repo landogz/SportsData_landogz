@@ -28,3 +28,4 @@ export const equivalentVsRoleTable = [
 export const highRangePercentageColor = "rgb(0, 29, 95)"; //Logo dark blue
 export const mediumRangePercentageColor = "rgb(0, 0, 0)"; //Black
 export const lowRangePercentageColor = "rgb(253, 103, 0)"; //Logo orange
+ 

@@ -18,40 +18,132 @@ const controlSearchGames = async function () {
     );
 
     // Sidebar team block renderer
-    function renderSidebarFullBlock(rot, su, ats, ou, logo, name, city, spread, pillText) {
+    function renderSidebarFullBlock(rot, su, ats, ou, logo, name, city, spread, pillText, otherTeam) {
       function stripPercent(val) {
         return typeof val === 'string' ? val.replace(/\s*\(\d+%\)/, '') : val;
       }
-      return `
-        <div class="sidebar-team-main">
-          <img class="sidebar-logo-main" src="${logo}" alt="${name}">
-          <div class="sidebar-team-main-name">${city}<br>${name}</div>
-          <div class="sidebar-main-spread">${spread}</div>
-        </div>
-        <div class="sidebar-pill">${pillText}</div>
-        <div class="sidebar-team-stats-flex">
-          <div class="sidebar-stat-left-col">
-            <div class="sidebar-rot">${rot}</div>
-            <img class="sidebar-logo" src="${logo}" alt="${name}">
-            <div class="sidebar-team-city">${city}</div>
-            <div class="sidebar-team-name">${name}</div>
-          </div>
-          <div class="sidebar-stat-right-col">
-            <div class="sidebar-stat-row-block">
-              <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
-              <div class="sidebar-stat-value">${stripPercent(su)}</div>
-            </div>
-            <div class="sidebar-stat-row-block">
-              <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
-              <div class="sidebar-stat-value">${stripPercent(ats)}</div>
-            </div>
-            <div class="sidebar-stat-row-block">
-              <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
-              <div class="sidebar-stat-value">${stripPercent(ou)}</div>
+      let leftSideOperator = '@';
+      let rightSideOperator = 'vs';
+      // Left sidebar (YTD VITALS): Miami (top), Chicago (bottom)
+      if (pillText === 'YTD VITALS') {
+        return `
+          <div class="sidebar-team-main">
+            <img class="sidebar-logo-main" src="${logo}" alt="${name}">
+            <div class="sidebar-team-main-name">${city}<br>${name}</div>
+            <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
+              ${leftSideOperator}<br><br>
+              <div class="sidebar-team-main-name">${city}<br>${name}<br><br></div>
+              ${spread}
             </div>
           </div>
-        </div>
-      `;
+          <div class="sidebar-pill">${pillText}</div>
+          <div class="sidebar-team-stats-flex">
+            <div class="sidebar-stat-left-col">
+              <div class="sidebar-rot">${rot}</div>
+              <img class="sidebar-logo" src="${logo}" alt="${name}">
+              <div class="sidebar-team-city">${city}</div>
+              <div class="sidebar-team-name">${name}</div>
+            </div>
+            <div class="sidebar-stat-right-col">
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(su)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(ats)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(ou)}</div>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="sidebar-team-stats-flex">
+            <div class="sidebar-stat-left-col">
+              <div class="sidebar-rot">${otherTeam.rot}</div>
+              <img class="sidebar-logo" src="${otherTeam.logo}" alt="${otherTeam.name}">
+              <div class="sidebar-team-city">${otherTeam.city}</div>
+              <div class="sidebar-team-name">${otherTeam.name}</div>
+            </div>
+            <div class="sidebar-stat-right-col">
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      // Right sidebar (SERIES VITALS): Chicago (top), Miami (bottom)
+      else {
+        return `
+          <div class="sidebar-team-main">
+            <img class="sidebar-logo-main" src="${logo}" alt="${name}">
+            <div class="sidebar-team-main-name">${city}<br>${name}</div>
+            <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
+              ${rightSideOperator}<br><br>
+              <div class="sidebar-team-main-name">${city}<br>${name}<br><br></div>
+              ${spread}
+            </div>
+          </div>
+          <div class="sidebar-pill">${pillText}</div>
+          <div class="sidebar-team-stats-flex">
+            <div class="sidebar-stat-left-col">
+              <div class="sidebar-rot">${rot}</div>
+              <img class="sidebar-logo" src="${logo}" alt="${name}">
+              <div class="sidebar-team-city">${city}</div>
+              <div class="sidebar-team-name">${name}</div>
+            </div>
+            <div class="sidebar-stat-right-col">
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(su)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(ats)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(ou)}</div>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="sidebar-team-stats-flex">
+            <div class="sidebar-stat-left-col">
+              <div class="sidebar-rot">${otherTeam.rot}</div>
+              <img class="sidebar-logo" src="${otherTeam.logo}" alt="${otherTeam.name}">
+              <div class="sidebar-team-city">${otherTeam.city}</div>
+              <div class="sidebar-team-name">${otherTeam.name}</div>
+            </div>
+            <div class="sidebar-stat-right-col">
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
+              </div>
+              <div class="sidebar-stat-row-block">
+                <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
+                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
 
     // Render sidebars for the first game
@@ -73,27 +165,32 @@ const controlSearchGames = async function () {
       .then(data => {
         let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
         let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
+        // Miami (team1), Chicago (team2)
+        const team1 = {
+          rot: firstGame[1].iRotationID,
+          su: firstGame[1].tSUYearTally,
+          ats: firstGame[1].tATSYearTally,
+          ou: firstGame[1].tOUYearTally,
+          logo: data.team1_logo,
+          name: nbateamname1,
+          city: data.team1_city
+        };
+        const team2 = {
+          rot: firstRotatedGame[1].iRotationID,
+          su: firstRotatedGame[1].tSUYearTally,
+          ats: firstRotatedGame[1].tATSYearTally,
+          ou: firstRotatedGame[1].tOUYearTally,
+          logo: data.team2_logo,
+          name: nbateamname2,
+          city: data.team2_city
+        };
+        // Left: Miami (top), Chicago (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
-          firstGame[1].iRotationID,
-          firstGame[1].tSUYearTally,
-          firstGame[1].tATSYearTally,
-          firstGame[1].tOUYearTally,
-          data.team1_logo,
-          nbateamname1,
-          data.team1_city,
-          firstGame[1].spread || '-3.5',
-          'Current Game Roles'
+          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstGame[1].spread || '-3.5', 'YTD VITALS', team2
         );
+        // Right: Chicago (top), Miami (bottom)
         document.getElementById('rightSidebar').innerHTML = renderSidebarFullBlock(
-          firstRotatedGame[1].iRotationID,
-          firstRotatedGame[1].tSUYearTally,
-          firstRotatedGame[1].tATSYearTally,
-          firstRotatedGame[1].tOUYearTally,
-          data.team2_logo,
-          nbateamname2,
-          data.team2_city,
-          firstRotatedGame[1].total || '241.5',
-          'Todays Schedule'
+          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstRotatedGame[1].total || '241.5', 'SERIES VITALS', team1
         );
       });
     }

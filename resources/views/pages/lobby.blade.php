@@ -416,7 +416,7 @@ h5 {
 .sidebar-team-main-name {
   font-size: 20px;
   font-weight: 700;
-  margin-bottom: 5px;
+  /* margin-bottom: 5px; */
   line-height: 1.1;
   letter-spacing: 0.5px;
 }
@@ -539,6 +539,78 @@ h5 {
 }
 </style>
 
+<style>
+/* NBA Matchups Header Style */
+.nba-matchups-header {
+    width: 100%;
+    background-color: #333; /* Charcoal background */
+    position: relative;
+    padding: 15px 0;
+    border-bottom: 3px solid #FF6000; /* Orange bottom border */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nba-matchups-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: white; /* White text */
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.nba-header-tabs {
+    display: flex;
+    margin-right: 20px;
+}
+
+.nba-header-tab {
+    padding: 8px 24px;
+    margin: 0;
+    background-color: #FF6000; /* Orange background */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    border-bottom: none; /* Remove the orange border */
+    transform: translateY(0); /* Remove the upward positioning */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.nba-header-tab:hover, .nba-header-tab.active {
+    background-color: #FF7D33; /* Lighter orange on hover */
+}
+
+@media (max-width: 767px) {
+    .nba-matchups-header {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    
+    .nba-matchups-title {
+        font-size: 22px;
+        padding-left: 0;
+        margin-bottom: 10px;
+    }
+    
+    .nba-header-tabs {
+        margin-right: 0;
+    }
+    
+    .nba-header-tab {
+        padding: 6px 18px;
+        font-size: 14px;
+    }
+}
+</style>
 
     <!-- Bootstrap CSS -->
     <link
@@ -548,8 +620,13 @@ h5 {
       crossorigin="anonymous"
     />
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     <!-- Custom CSS -->
     <!-- <link rel="stylesheet" href="{{ asset('css/matchup.css') }}" /> -->
+
+
    
     <div class="matchup-padding">
         <div class="container">
@@ -579,19 +656,28 @@ h5 {
                             </div>
                         </h4>
                         <div class="sports-data-division-wrapper" id="overtime">
+                              <!-- NBA Matchups Header -->
+                            <div class="nba-matchups-header">
+                                <h1 class="nba-matchups-title">Welcome Lobby</h1>
+                                <div class="nba-header-tabs">
+                                    <button class="nba-header-tab active">Overview</button>
+                                </div>
+                            </div>
                             <div class="sports-data-header" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
                                 <button class="court-btn court-btn-left">YTD</button>
                                 <button class="court-btn court-btn-center">SERIES</button>
                                 <button class="court-btn court-btn-right">PLY</button>
                             </div>
                         </div>
-                        <div id="gamesListView"></div>
+                        <div id="gamesListView">
+                            <!-- Today's Schedule Panel is now handled by gameView.js -->
+                        </div>
                     </div>
                 </div>
                 <!-- Right Sidebar (dynamic) -->
                 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
                     <div id="rightSidebar" style="background: #fff; border-radius: 18px; box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07); padding: 32px 18px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
-                        <!-- Content of right sidebar -->
+                        <!-- Content for right sidebar -->
                     </div>
                 </div>
             </div>
@@ -614,7 +700,7 @@ h5 {
       integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
       crossorigin="anonymous"
     ></script>
-    <script type="module" src="{{ asset('js/matchup-test/controllers/matchupController.js') }}" defer></script>
+    <script type="module" src="{{ asset('js/matchup-lobby/controllers/matchupController.js') }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Get the navbar collapse element
@@ -852,6 +938,71 @@ document.addEventListener('DOMContentLoaded', function() {
     margin: 0 auto !important;
     box-sizing: border-box;
   }
+}
+</style>
+
+<style>
+/* Today's Schedule styles */
+.todays-schedule-container {
+  width: 100%;
+  max-height: 600px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.todays-schedule-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todays-schedule-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.todays-schedule-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.todays-schedule-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.todays-schedule-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+@media (max-width: 767px) {
+  .todays-schedule-container {
+    max-height: 400px;
+  }
+  
+  .final-game {
+    padding: 8px !important;
+  }
+  
+  .game-matchup img {
+    width: 24px !important;
+    height: 24px !important;
+    margin-right: 6px !important;
+  }
+  
+  .team-info div:first-child {
+    font-size: 13px !important;
+  }
+  
+  .team-info div:last-child {
+    font-size: 10px !important;
+  }
+}
+
+/* See All link hover effect */
+.see-all-link:hover {
+  background-color: #17408B;
+  color: white !important;
+  text-decoration: none;
 }
 </style>
 
