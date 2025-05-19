@@ -356,77 +356,79 @@ class GameView {
               <h5 style="font-size: 16px; margin: 0; font-weight: 600;">Schedule</h5>
             </div>
              <div style="display: flex;justify-content: center;align-items: center;gap: 10px;margin-bottom: 8px;margin-top: 0px;">
-                <a href="#nba"><img src="/img/logos/nba_.png" alt="NBA" style="height: 30px;"></a> | 
-                <a href="#nfl"><img src="/img/logos/nfl_.jpg" alt="NFL" style="height: 30px;"></a>
+                <a href="#nba"><img src="/img/logos/nba_.png" alt="NBA" style="width: 50px; height: 50px;"></a> | 
+                <a href="#nfl"><img src="/img/logos/nfl_.jpg" alt="NFL" style="width: 50px; height: 50px;"></a>
               </div>
+              <br>
+            <div style="text-align:center; font-size: 15px; font-weight: 600; color: #C9082A; margin-bottom:20px;">May 19, 2025</div>
             <div class="schedule-games">
               <!-- Game 1 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
                 <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="Knicks" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="NYK" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Knicks</div>
+                    <div style="font-size: 13px; font-weight: 600;">NYK</div>
                     <div style="font-size: 10px; color: #666;">(27-17, 17-8 Away)</div>
                   </div>
                 </div>
                 <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="Cavaliers" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="CLE" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Cavaliers</div>
+                    <div style="font-size: 13px; font-weight: 600;">CLE</div>
                     <div style="font-size: 10px; color: #666;">(31-16, 20-6 Home)</div>
                   </div>
                 </div>
               </div>
               
               <!-- Game 2 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
                 <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="Grizzlies" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="MEM" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Grizzlies</div>
+                    <div style="font-size: 13px; font-weight: 600;">MEM</div>
                     <div style="font-size: 10px; color: #666;">(18-29, 11-13 Away)</div>
                   </div>
                 </div>
                 <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="Magic" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="ORL" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Magic</div>
+                    <div style="font-size: 13px; font-weight: 600;">ORL</div>
                     <div style="font-size: 10px; color: #666;">(26-20, 17-7 Home)</div>
                   </div>
                 </div>
               </div>
               
               <!-- Game 3 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
                 <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="Heat" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="MIA" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Heat</div>
+                    <div style="font-size: 13px; font-weight: 600;">MIA</div>
                     <div style="font-size: 10px; color: #666;">(26-20, 14-17 Away)</div>
                   </div>
                 </div>
                 <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="Raptors" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="TOR" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Raptors</div>
+                    <div style="font-size: 13px; font-weight: 600;">TOR</div>
                     <div style="font-size: 10px; color: #666;">(17-30, 10-13 Home)</div>
                   </div>
                 </div>
               </div>
               
               <!-- Game 4 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
                 <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="Pistons" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="DET" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Pistons</div>
+                    <div style="font-size: 13px; font-weight: 600;">DET</div>
                     <div style="font-size: 10px; color: #666;">(6-40, 4-19 Away)</div>
                   </div>
                 </div>
                 <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="Spurs" style="width: 24px; height: 24px; margin-right: 8px;">
+                  <img src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="SAS" style="width: 50px; height: 50px; margin-right: 8px;">
                   <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Spurs</div>
+                    <div style="font-size: 13px; font-weight: 600;">SAS</div>
                     <div style="font-size: 10px; color: #666;">(10-36, 6-14 Home)</div>
                   </div>
                 </div>
