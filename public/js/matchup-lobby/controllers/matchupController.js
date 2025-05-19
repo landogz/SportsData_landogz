@@ -32,7 +32,7 @@ const controlSearchGames = async function () {
             <div class="sidebar-team-main-name">${city}<br>${name}</div>
             <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
               ${leftSideOperator}<br><br>
-              <div class="sidebar-team-main-name">${city}<br>${name}<br><br></div>
+              <div class="sidebar-team-main-name">${otherTeam.city}<br>${otherTeam.name}<br><br></div>
               ${spread}
             </div>
           </div>
@@ -92,7 +92,7 @@ const controlSearchGames = async function () {
             <div class="sidebar-team-main-name">${city}<br>${name}</div>
             <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
               ${rightSideOperator}<br><br>
-              <div class="sidebar-team-main-name">${city}<br>${name}<br><br></div>
+              <div class="sidebar-team-main-name">${otherTeam.city}<br>${otherTeam.name}<br><br></div>
               ${spread}
             </div>
           </div>
@@ -184,13 +184,18 @@ const controlSearchGames = async function () {
           name: nbateamname2,
           city: data.team2_city
         };
-        // Left: Miami (top), Chicago (bottom)
+        // Debug output
+        console.log('firstGame:', firstGame);
+        console.log('firstRotatedGame:', firstRotatedGame);
+        console.log('team1:', team1);
+        console.log('team2:', team2);
+        // Left: Chicago (top), Miami (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
-          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstGame[1].spread || '-3.5', 'YTD VITALS', team2
+          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstGame[1].spread || '-3.5', 'YTD VITALS', team1
         );
-        // Right: Chicago (top), Miami (bottom)
+        // Right: Miami (top), Chicago (bottom)
         document.getElementById('rightSidebar').innerHTML = renderSidebarFullBlock(
-          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstRotatedGame[1].total || '241.5', 'SERIES VITALS', team1
+          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '241.5', 'SERIES VITALS', team2
         );
       });
     }
