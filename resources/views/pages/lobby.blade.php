@@ -804,18 +804,18 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 }
 @media (max-width: 767px) {
-  body, html {
+  /* body, html {
     overflow-x: hidden;
   }
   .container {
     max-width: 100vw !important;
     padding: 0 !important;
-  }
-  .row {
+  } */
+  /* .row {
     display: block !important;
     flex-direction: column !important;
     margin: 0 !important;
-  }
+  } */
   #leftSidebar, #rightSidebar {
     width: 94vw;
     max-width: 98vw;
