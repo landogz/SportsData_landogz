@@ -31,7 +31,7 @@ const controlSearchGames = async function () {
             <img class="sidebar-logo-main" src="${logo}" alt="${name}">
             <div class="sidebar-team-main-name">${city}<br>${name}</div>
             <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
-              ${leftSideOperator}<br><br>
+              ${rightSideOperator}<br><br>
               <div class="sidebar-team-main-name">${otherTeam.city}<br>${otherTeam.name}<br><br></div>
               ${spread}
             </div>
@@ -91,7 +91,7 @@ const controlSearchGames = async function () {
             <img class="sidebar-logo-main" src="${logo}" alt="${name}">
             <div class="sidebar-team-main-name">${city}<br>${name}</div>
             <div style="width: 100%; margin: 0px 0; padding: 20px 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 24px;">
-              ${rightSideOperator}<br><br>
+              ${leftSideOperator}<br><br>
               <div class="sidebar-team-main-name">${otherTeam.city}<br>${otherTeam.name}<br><br></div>
               ${spread}
             </div>
@@ -191,11 +191,11 @@ const controlSearchGames = async function () {
         console.log('team2:', team2);
         // Left: Chicago (top), Miami (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
-          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstGame[1].spread || '-3.5', 'YTD VITALS', team1
+          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '-3.5', 'SERIES VITALS', team2
         );
         // Right: Miami (top), Chicago (bottom)
         document.getElementById('rightSidebar').innerHTML = renderSidebarFullBlock(
-          team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '241.5', 'SERIES VITALS', team2
+          team2.rot, team2.su, team2.ats, team2.ou, team2.logo, team2.name, team2.city, firstGame[1].spread || '241.5', 'YTD VITALS', team1
         );
       });
     }
