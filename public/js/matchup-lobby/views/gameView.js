@@ -352,7 +352,7 @@ class GameView {
           
           // Add content to the schedule panel
           schedulePanel.innerHTML = `
-            <div class="todays-schedule-header" style="margin-top: 20px;background-color: #C9082A; color: white; padding: 10px 15px; border-radius: 22px; text-align: center; margin-bottom: 5px; width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+            <div class="todays-schedule-header" style="margin-top: 20px;background-color: #C9082A; color: white; padding: 10px 15px; border-radius: 22px; text-align: center; margin-bottom: 31px; width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
               <h5 style="font-size: 16px; margin: 0; font-weight: 600;">Schedule</h5>
             </div>
              <div style="display: flex;justify-content: center;align-items: center;gap: 10px;margin-bottom: 8px;margin-top: 0px;">
@@ -398,41 +398,6 @@ class GameView {
                 </div>
               </div>
               
-              <!-- Game 3 -->
-              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="MIA" style="width: 50px; height: 50px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">MIA</div>
-                    <div style="font-size: 10px; color: #666;">(26-20, 14-17 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="TOR" style="width: 50px; height: 50px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">TOR</div>
-                    <div style="font-size: 10px; color: #666;">(17-30, 10-13 Home)</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Game 4 -->
-              <div class="final-game" style="margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="DET" style="width: 50px; height: 50px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">DET</div>
-                    <div style="font-size: 10px; color: #666;">(6-40, 4-19 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="SAS" style="width: 50px; height: 50px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">SAS</div>
-                    <div style="font-size: 10px; color: #666;">(10-36, 6-14 Home)</div>
-                  </div>
-                </div>
-              </div>
               
               <!-- See All Button -->
               <div class="text-center" style="margin-top: 5px;">
