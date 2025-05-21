@@ -71,16 +71,21 @@ class ProxyController extends Controller
             $sportId = $request->query('sport_id', 2);
             $leagueId = $request->query('league_id', 3);
 
-            // Format today's date to match the database format
-            $today = date('l, F jS, Y');
-            \Log::info("Searching for games on date: $today, sport_id: $sportId, league_id: $leagueId");
+            // Format today's date in multiple formats to try matching the database
+            $today = date('Y-m-d');
+            $todayFormatted = date('l, F jS, Y');
+            
+            \Log::info("Searching for games on dates: $today and $todayFormatted, sport_id: $sportId, league_id: $leagueId");
 
             // Query the odds table for today's games with team information
             $games = DB::table('odds')
                 ->join('teams', 'odds.team_id', '=', 'teams.team_id')
                 ->where('odds.sport_id', $sportId)
                 ->where('odds.league_id', $leagueId)
-                ->where('odds.event_date', $today)
+                ->where(function($query) use ($today, $todayFormatted) {
+                    $query->where('odds.event_date', $today)
+                          ->orWhere('odds.event_date', $todayFormatted);
+                })
                 ->select('odds.*', 'teams.team_abbreviation', 'teams.team_name', 'teams.logo')
                 ->orderBy('odds.event_id')
                 ->get();
@@ -88,7 +93,7 @@ class ProxyController extends Controller
             // Debug: Log the query results
             \Log::info('Found ' . count($games) . ' games');
             if (count($games) === 0) {
-                \Log::info('No games found for date: ' . $today);
+                \Log::info('No games found for dates: ' . $today . ' or ' . $todayFormatted);
                 // Let's check what dates are actually in the database
                 $availableDates = DB::table('odds')
                     ->where('sport_id', $sportId)
@@ -96,6 +101,13 @@ class ProxyController extends Controller
                     ->distinct()
                     ->pluck('event_date');
                 \Log::info('Available dates in database: ' . $availableDates->join(', '));
+                
+                return response()->json([
+                    'success' => true,
+                    'games' => [],
+                    'date' => $todayFormatted,
+                    'message' => 'No games found for today'
+                ]);
             }
 
             // Group games by event_id
@@ -138,9 +150,9 @@ class ProxyController extends Controller
             return response()->json([
                 'success' => true,
                 'games' => $formattedGames,
-                'date' => $today,
+                'date' => $todayFormatted,
                 'debug' => [
-                    'search_date' => $today,
+                    'search_date' => $todayFormatted,
                     'games_found' => count($games),
                     'formatted_games' => count($formattedGames)
                 ]
@@ -148,6 +160,7 @@ class ProxyController extends Controller
 
         } catch (\Exception $e) {
             \Log::error('Error in fetchTodayGames: ' . $e->getMessage());
+            \Log::error('Stack trace: ' . $e->getTraceAsString());
             return response()->json([
                 'success' => false,
                 'message' => 'Error fetching games: ' . $e->getMessage()
