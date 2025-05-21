@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Models\Teams;
+use Illuminate\Support\Facades\DB;
 
 class ProxyController extends Controller
 {
@@ -62,5 +63,95 @@ class ProxyController extends Controller
         ]);
 
         return response()->json($response->json());
+    }
+    public function fetchTodayGames(Request $request)
+    {
+        try {
+            // Get sport_id and league_id from query params, default to NBA
+            $sportId = $request->query('sport_id', 2);
+            $leagueId = $request->query('league_id', 3);
+
+            // Format today's date to match the database format
+            $today = date('l, F jS, Y');
+            \Log::info("Searching for games on date: $today, sport_id: $sportId, league_id: $leagueId");
+
+            // Query the odds table for today's games with team information
+            $games = DB::table('odds')
+                ->join('teams', 'odds.team_id', '=', 'teams.team_id')
+                ->where('odds.sport_id', $sportId)
+                ->where('odds.league_id', $leagueId)
+                ->where('odds.event_date', $today)
+                ->select('odds.*', 'teams.team_abbreviation', 'teams.team_name', 'teams.logo')
+                ->orderBy('odds.event_id')
+                ->get();
+
+            // Debug: Log the query results
+            \Log::info('Found ' . count($games) . ' games');
+            if (count($games) === 0) {
+                \Log::info('No games found for date: ' . $today);
+                // Let's check what dates are actually in the database
+                $availableDates = DB::table('odds')
+                    ->where('sport_id', $sportId)
+                    ->where('league_id', $leagueId)
+                    ->distinct()
+                    ->pluck('event_date');
+                \Log::info('Available dates in database: ' . $availableDates->join(', '));
+            }
+
+            // Group games by event_id
+            $groupedGames = [];
+            foreach ($games as $game) {
+                $groupedGames[$game->event_id][] = $game;
+            }
+
+            // Format the games for display
+            $formattedGames = [];
+            foreach ($groupedGames as $eventId => $gamePair) {
+                if (count($gamePair) === 2) {
+                    $awayTeam = $gamePair[0]->side === 'AWAY' ? $gamePair[0] : $gamePair[1];
+                    $homeTeam = $gamePair[0]->side === 'HOME' ? $gamePair[0] : $gamePair[1];
+
+                    $formattedGames[] = [
+                        'event_id' => $eventId,
+                        'away_team' => [
+                            'rot' => $awayTeam->rot,
+                            'abbr' => $awayTeam->team_abbreviation,
+                            'name' => $awayTeam->team_name,
+                            'logo' => $awayTeam->logo,
+                            'spread' => $awayTeam->game,
+                            'total' => $awayTeam->ov_un,
+                            'time' => $awayTeam->time_formatted
+                        ],
+                        'home_team' => [
+                            'rot' => $homeTeam->rot,
+                            'abbr' => $homeTeam->team_abbreviation,
+                            'name' => $homeTeam->team_name,
+                            'logo' => $homeTeam->logo,
+                            'spread' => $homeTeam->game,
+                            'total' => $homeTeam->ov_un,
+                            'time' => $homeTeam->time_formatted
+                        ]
+                    ];
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'games' => $formattedGames,
+                'date' => $today,
+                'debug' => [
+                    'search_date' => $today,
+                    'games_found' => count($games),
+                    'formatted_games' => count($formattedGames)
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Error in fetchTodayGames: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Error fetching games: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

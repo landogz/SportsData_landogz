@@ -436,6 +436,7 @@ Route::get('/fetch-data', [ProxyController::class, 'fetchData']);
 Route::get('/fetch-matchuphelper', [ProxyController::class, 'fetchMatchHelper']);
 Route::get('/getlogo/{id}', [ProxyController::class, 'get_logo']);
 Route::get('/fetch-data-api', [ProxyController::class, 'fetchData_api']);
+Route::get('/fetch-today-games', [ProxyController::class, 'fetchTodayGames']);
 
 Route::get('/fetchData_yesterday', [ProxyController::class, 'fetchData_yesterday']);
 Route::get('/fetchData_7', [ProxyController::class, 'fetchData_7']);
