@@ -3,8 +3,6 @@ import { GAMES_PER_PAGE } from "../public/js/config.js";
 export const state = {
   currentNotRotatedGame: {
     notRotatedGameId: "",
-    notRotatedGameVitals:[], //new code line
-    notRotatedGameVitalValues:[], //new code line
     notRotatedGameRoles: [],
     notRotatedGameRoleValues: [],
     notRotatedGameRolesQueryStrings: [],
@@ -12,15 +10,12 @@ export const state = {
   },
   currentRotatedGame: {
     rotatedGameId: "",
-    rotatedGameVitals:[], //new code line
-    rotatedGameVitalValues:[], //new code line
     rotatedGameRoles: [],
     rotatedGameRoleValues: [],
     rotatedGameRolesQueryStrings: [],
     rotatedGameRolesForcast: [],
   },
-  //deleted code line currentYTDSeries: "",
-  currentGameScope: "", //new code line
+  currentYTDSeries: "",
   search: {
     query: "",
     results: {

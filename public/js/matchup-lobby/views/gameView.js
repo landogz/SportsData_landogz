@@ -19,7 +19,6 @@ class GameView {
         let baseHtmlString = rawbaseHtmlString.replace(/<img alt=""/g, `<img alt="try"`);
         let markup = "";
         let htmlId = 0;
-        let scope = "SERIES"; //new code line
 
         const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
         const csrfToken = csrfTokenMeta ? csrfTokenMeta.getAttribute("content") : "";

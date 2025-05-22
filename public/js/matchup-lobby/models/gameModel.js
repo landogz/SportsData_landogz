@@ -5,6 +5,8 @@ class GameModel {
   async searchGames(searchParams) {
     try {
       const url = pageUrl + searchParams.jsonFolder + searchParams.jsonFileName;
+      console.log("url: " + url);
+      // const response = await fetch("http://18.235.249.51/sportsdata-experts/api/get_matchuphelper");
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error("Can not open the JSON file!");
@@ -16,7 +18,7 @@ class GameModel {
       if (Array.isArray(allGamesEntries)) {
         const allGamesEntriesFilteredByDate = this.getGamesFilteredByDate(
           allGamesEntries,
-          searchParams.date
+          '2025-04-16'
         );
 
         allGamesEntriesFilteredByDate.sort();
@@ -36,6 +38,7 @@ class GameModel {
       }
     } catch (error) {
       console.error(error);
+      /*gameView.renderError(error);*/
     }
   }
 
@@ -153,8 +156,7 @@ class GameModel {
   searchGameForcastInformation(
     currentNotRotatedGame,
     currentRotatedGame,
-    //deleted code line currentYTDSeries,
-    currentGameScope, //new code line
+    currentYTDSeries,
     notRotatedGames,
     rotatedGames
   ) {
@@ -185,10 +187,8 @@ class GameModel {
         notRotatedGameSortedArrays.arrayToSortSorted;
 
       notRotatedGameRolesSorted.forEach((element) => {
-        //deleted code line notRotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
-        notRotatedGameRolesQueryStrings.push(element + "|" + currentGameScope); //new code line
+        notRotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
       });
-
       //End build the default roles query strings for NOT ROTATED GAME
 
       //Now for each checked box turned on add the corresponding role to the role string for team "A"
@@ -237,8 +237,7 @@ class GameModel {
       const rotatedGameRoleValuesSorted =
         rotatedGameSortedArrays.arrayToSortSorted;
       rotatedGameRolesSorted.forEach((element) => {
-        //deleted code linerotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
-        rotatedGameRolesQueryStrings.push(element + "|" + currentGameScope); //new code line
+        rotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
       });
       //End build the default roles query strings for ROTATED GAME
 
@@ -550,34 +549,6 @@ class GameModel {
       /*gameView.renderError(error);*/
     }
   }
-
-  /* New code block */
-
-  getGameVitals(games, currentGame, currentGameScope) {
-    try {
-      let gameVitalHeaders = [];
-      let gameVitalValues = [];
-
-      for (let index = 0; index < games.length; index++) {
-        if (games[index][0] == currentGame) {
-          if (games[index][1].hasOwnProperty(currentGameScope)) {
-            const gameVitals = games[index][1][currentGameScope];
-            gameVitalHeaders = Object.keys(gameVitals);
-            gameVitalValues = Object.values(gameVitals);
-          }
-        }
-      }
-
-      return {
-        gameVitalHeaders: gameVitalHeaders,
-        gameVitalValues: gameVitalValues,
-      };
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
-  /* End new code block */
 }
 export default new GameModel();
 
