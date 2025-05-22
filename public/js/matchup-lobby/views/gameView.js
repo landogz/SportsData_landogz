@@ -20,6 +20,7 @@ class GameView {
         let baseHtmlString = rawbaseHtmlString.replace(/<img alt=""/g, `<img alt="try"`);
         let markup = "";
         let htmlId = 0;
+        let scope = "SERIES"; //new code line
 
         const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
         const csrfToken = csrfTokenMeta ? csrfTokenMeta.getAttribute("content") : "";
@@ -1008,7 +1009,27 @@ class GameView {
       div.style.visibility = "hidden";
     }
   }*/
- 
+ /* New code block */
+ scopeButtonsControlPerGame(notRotatedGameId, gameType) {
+  const ytdButton = document.querySelector(
+    `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="YTD"]`
+  );
+
+  const plyButton = document.querySelector(
+    `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="PLY"]`
+  );
+
+  if (ytdButton && plyButton) {
+    if (gameType == "POSTSEASON") {
+      ytdButton.disabled = true;
+      plyButton.disabled = false;
+    } else {
+      ytdButton.disabled = false;
+      plyButton.disabled = true;
+    }
+  }
+}
+/* End new code block */
 }
 
 export default new GameView();

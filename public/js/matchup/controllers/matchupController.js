@@ -8,6 +8,7 @@ import { GAMES_PER_PAGE } from "../public/js/config.js";
 const controlSearchGames = async function () {
   try {
     state.search.query = await searchModel.getSearchParams();
+    console.dir(state.search.query);
     const allGames = await gameModel.searchGames(state.search.query);
     state.search.results.notRotatedGames = allGames[0];
     state.search.results.rotatedGames = allGames[1];
@@ -16,6 +17,8 @@ const controlSearchGames = async function () {
       state.search.results.rotatedGames,
       "gamesListView"
     );
+    console.dir(state.search.results.notRotatedGames);
+    console.dir(state.search.results.rotatedGames);
     const loopIterations = state.search.results.notRotatedGames.length;
     for (let index = 0; index < loopIterations; index++) {
       state.currentNotRotatedGame.notRotatedGameId =
@@ -30,12 +33,14 @@ const controlSearchGames = async function () {
 
       state.currentNotRotatedGame = GamesDomInfo[0];
       state.currentRotatedGame = GamesDomInfo[1];
-      state.currentYTDSeries = GamesDomInfo[2];
+      // state.currentYTDSeries = GamesDomInfo[2]; //deleted
+      state.currentGameScope = GamesDomInfo[2]; //new code line
 
       const forcastInfoArray = gameModel.searchGameForcastInformation(
         state.currentNotRotatedGame,
         state.currentRotatedGame,
-        state.currentYTDSeries,
+        // state.currentYTDSeries, //Deleted
+        state.currentGameScope, //new code line
         state.search.results.notRotatedGames,
         state.search.results.rotatedGames
       );
@@ -64,14 +69,50 @@ const controlSearchGames = async function () {
       state.currentRotatedGame.rotatedGameRolesForcast =
         forcastInfoArray[1].rotatedGameRolesForcast;
 
+      //    /* New code block */
+
+      const currentNotRotatedGameVitals = {
+        gameVitalHeaders: [],
+        gameVitalValues: [],
+      };
+
+      state.currentNotRotatedGame.notRotatedGameVitals =
+        currentNotRotatedGameVitals.gameVitalHeaders;
+
+      state.currentNotRotatedGame.notRotatedGameVitalValues =
+        currentNotRotatedGameVitals.gameVitalValues;
+
+      const currentRotatedGameVitals = {
+        gameVitalHeaders: [],
+        gameVitalValues: [],
+      };
+
+      state.currentRotatedGame.rotatedGameVitals =
+        currentRotatedGameVitals.gameVitalHeaders;
+
+      state.currentRotatedGame.rotatedGameVitalValues =
+        currentRotatedGameVitals.gameVitalValues;
+
+      // /* End new code block */
+
       gameView.renderGameForcastInformation(
         state.currentNotRotatedGame.notRotatedGameId,
         state.currentNotRotatedGame.notRotatedGameRoles,
         state.currentNotRotatedGame.notRotatedGameRolesForcast,
+        state.currentNotRotatedGame.notRotatedGameVitals, //new code line
+        state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
         state.currentRotatedGame.rotatedGameId,
         state.currentRotatedGame.rotatedGameRoles,
-        state.currentRotatedGame.rotatedGameRolesForcast
+        state.currentRotatedGame.rotatedGameRolesForcast,
+        state.currentRotatedGame.rotatedGameVitals, //new code line
+        state.currentRotatedGame.rotatedGameVitalValues //new code line
       );
+       /* New code block */
+      gameView.scopeButtonsControlPerGame(
+        state.currentNotRotatedGame.notRotatedGameId,
+        state.search.results.notRotatedGames[index][1].tGameType
+      ); 
+      /* End new code block */
     }
     state.search.page = 1;
     state.search.resultsPerPage = GAMES_PER_PAGE;
@@ -112,12 +153,14 @@ const controlApplyFilters = function () {
 
     state.currentNotRotatedGame = GamesDomInfo[0];
     state.currentRotatedGame = GamesDomInfo[1];
-    state.currentYTDSeries = GamesDomInfo[2];
+    //deleted code line state.currentYTDSeries = GamesDomInfo[2];
+    state.currentGameScope = GamesDomInfo[2]; //new code line
 
     const forcastInfoArray = gameModel.searchGameForcastInformation(
       state.currentNotRotatedGame,
       state.currentRotatedGame,
-      state.currentYTDSeries,
+      //deleted code line state.currentYTDSeries,
+      state.currentGameScope, //new code line
       state.search.results.notRotatedGames,
       state.search.results.rotatedGames
     );
@@ -146,17 +189,55 @@ const controlApplyFilters = function () {
     state.currentRotatedGame.rotatedGameRolesForcast =
       forcastInfoArray[1].rotatedGameRolesForcast;
 
+    /* New code block */
+
+    const currentNotRotatedGameVitals = gameModel.getGameVitals(
+      state.search.results.notRotatedGames,
+      state.currentNotRotatedGame.notRotatedGameId,
+      state.currentGameScope
+    );
+
+    state.currentNotRotatedGame.notRotatedGameVitals =
+      currentNotRotatedGameVitals.gameVitalHeaders;
+
+    state.currentNotRotatedGame.notRotatedGameVitalValues =
+      currentNotRotatedGameVitals.gameVitalValues;
+
+    const currentRotatedGameVitals = gameModel.getGameVitals(
+      state.search.results.rotatedGames,
+      state.currentRotatedGame.rotatedGameId,
+      state.currentGameScope
+    );
+
+    state.currentRotatedGame.rotatedGameVitals =
+      currentRotatedGameVitals.gameVitalHeaders;
+
+    state.currentRotatedGame.rotatedGameVitalValues =
+      currentRotatedGameVitals.gameVitalValues;
+
+    /* End new code block */
+
     gameView.renderGameForcastInformation(
       state.currentNotRotatedGame.notRotatedGameId,
       state.currentNotRotatedGame.notRotatedGameRoles,
       state.currentNotRotatedGame.notRotatedGameRolesForcast,
+      state.currentNotRotatedGame.notRotatedGameVitals, //new code line
+      state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
       state.currentRotatedGame.rotatedGameId,
       state.currentRotatedGame.rotatedGameRoles,
-      state.currentRotatedGame.rotatedGameRolesForcast
+      state.currentRotatedGame.rotatedGameRolesForcast,
+      state.currentRotatedGame.rotatedGameVitals, //new code line
+      state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
+
+    /* New code block */
+    gameView.scopeButtonsControlPerGame(
+      state.currentNotRotatedGame.notRotatedGameId,
+      state.search.results.notRotatedGames[0][1].tGameType
+    );
+    /* End new code block */
   } catch (error) {
     console.error(error);
-    /*gameView.renderError(error);*/
   }
 };
 
@@ -182,12 +263,14 @@ const controlClearFilters = function () {
 
     state.currentNotRotatedGame = GamesDomInfo[0];
     state.currentRotatedGame = GamesDomInfo[1];
-    state.currentYTDSeries = GamesDomInfo[2];
+    //deleted code line state.currentYTDSeries = GamesDomInfo[2];
+    state.currentGameScope = GamesDomInfo[2]; //new code line
 
     const forcastInfoArray = gameModel.searchGameForcastInformation(
       state.currentNotRotatedGame,
       state.currentRotatedGame,
-      state.currentYTDSeries,
+      //deleted code line state.currentYTDSeries,
+      state.currentGameScope, //new code line
       state.search.results.notRotatedGames,
       state.search.results.rotatedGames
     );
@@ -216,17 +299,65 @@ const controlClearFilters = function () {
     state.currentRotatedGame.rotatedGameRolesForcast =
       forcastInfoArray[1].rotatedGameRolesForcast;
 
+    /* New code block */
+
+    /*const currentNotRotatedGameVitals = {
+      gameVitalHeaders: [],
+      gameVitalValues: [],
+    };*/
+
+    const currentNotRotatedGameVitals = gameModel.getGameVitals(
+      state.search.results.notRotatedGames,
+      state.currentNotRotatedGame.notRotatedGameId,
+      state.currentGameScope
+    );
+
+    state.currentNotRotatedGame.notRotatedGameVitals =
+      currentNotRotatedGameVitals.gameVitalHeaders;
+
+    state.currentNotRotatedGame.notRotatedGameVitalValues =
+      currentNotRotatedGameVitals.gameVitalValues;
+
+    /*const currentRotatedGameVitals = {
+      gameVitalHeaders: [],
+      gameVitalValues: [],
+    };*/
+
+    const currentRotatedGameVitals = gameModel.getGameVitals(
+      state.search.results.rotatedGames,
+      state.currentRotatedGame.rotatedGameId,
+      state.currentGameScope
+    );
+
+    state.currentRotatedGame.rotatedGameVitals =
+      currentRotatedGameVitals.gameVitalHeaders;
+
+    state.currentRotatedGame.rotatedGameVitalValues =
+      currentRotatedGameVitals.gameVitalValues;
+
+    /* End new code block */
+
     gameView.renderGameForcastInformation(
       state.currentNotRotatedGame.notRotatedGameId,
       state.currentNotRotatedGame.notRotatedGameRoles,
       state.currentNotRotatedGame.notRotatedGameRolesForcast,
+      state.currentNotRotatedGame.notRotatedGameVitals, //new code line
+      state.currentNotRotatedGame.notRotatedGameVitalValues, //new code line
       state.currentRotatedGame.rotatedGameId,
       state.currentRotatedGame.rotatedGameRoles,
-      state.currentRotatedGame.rotatedGameRolesForcast
+      state.currentRotatedGame.rotatedGameRolesForcast,
+      state.currentRotatedGame.rotatedGameVitals, //new code line
+      state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
+
+    /* New code block */
+    gameView.scopeButtonsControlPerGame(
+      state.currentNotRotatedGame.notRotatedGameId,
+      state.search.results.notRotatedGames[0][1].tGameType
+    );
+    /* End new code block */
   } catch (error) {
     console.error(error);
-    /*gameView.renderError(error);*/
   }
 };
 

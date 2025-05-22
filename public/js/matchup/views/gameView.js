@@ -1,3 +1,5 @@
+import { percentageColor } from "../public/js/helpers.js";
+import { mediumRangePercentageColor } from "../public/js/config.js";
 class GameView {
   async renderGamesList(notRotatedgames, rotatedgames, parentHtmlId) {
     try {
@@ -15,11 +17,11 @@ class GameView {
         });
 
         const parentElement = document.querySelector("#" + parentHtmlId);
-        let rawbaseHtmlString = '<div style=display:flex;><div class="col-12 col-lg-12 col-sm-12 col-md-12"><div class="card p-3"><div class="d-flex justify-content-between" style="align-items: center;"><div class="lines" style="height: 100%; display: flex; justify-content: space-between; flex-direction: column;"><h5 class="text-center"><strong>SU</strong><span class="info-icon" data-tooltip="Straight Up Record">i</span></h5><h6 class="text-center"><strong>%SUYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class="info-icon" data-tooltip="Against The Spread">i</span></h5><h6 class="text-center"><strong>%ATSYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class="info-icon" data-tooltip="Over/Under Record">i</span></h5><h6 class="text-center"><strong>%OUYearTallyTeamA%</strong></h6></div><div style="width: 50%;"><div style="display: flex; justify-content: space-between;"><div class="teams text-center"><h5 class="text-center mb-3"><strong>%teamA%</strong></h5><div class="logo-container"><img alt="try" class="d-block mx-auto img-fluid nbalogo-custom" height="80" src=img/nfllogo/nyj.png width="80"></div><h5 class="text-center mt-3"><strong><span class="d-none d-md-block">%teamCityA%<br>%teamNameA%</span><span class="d-block d-md-none">%teamAbbrA%</span></strong></h5></div><div class="teams text-center"><h5 class="text-center mb-3"><strong>%teamB%</strong></h5><div class="logo-container"><img alt="try" class="d-block mx-auto img-fluid nbalogo-custom" height="80" src=img/nfllogo/SF.png width="80"></div><h5 class="text-center mt-3"><strong><span class="d-none d-md-block">%teamCityB%<br>%teamNameB%</span><span class="d-block d-md-none">%teamAbbrB%</span></strong></h5></div></div><div class="d-flex justify-content-center w-100"><div class="date-container"><div class="score-left" style="width: 25%;"><strong>%SPREAD%</strong></div><div class="date-time-container text-center" style="width: 75%;"><div class="date"><strong>%SHORTDATE%</strong></div><div class="time"><strong>%TIME% EST</strong></div></div><div class="score-right" style="width: 25%;"><strong>%TOTAL%</strong></div></div></div></div><div class="lines" style="height: 100%; display: flex; justify-content: space-between; flex-direction: column;"><h5 class="text-center"><strong>SU</strong><span class="info-icon" data-tooltip="Straight Up Record">i</span></h5><h6 class="text-center"><strong>%SUYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class="info-icon" data-tooltip="Against The Spread">i</span></h5><h6 class="text-center"><strong>%ATSYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class="info-icon" data-tooltip="Over/Under Record">i</span></h5><h6 class="text-center"><strong>%OUYearTallyTeamB%</strong></h6></div></div></div><div class="d-flex justify-content-center mb-3 mt-3"><div class=d-flex><form class=YDTSeriesRadioButtons data-not-rotated-game-id=%notRotatedGameId%><div class="filter-container"><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio class="form-check-input" name=opciones value=1 checked><span class="custom-radio"></span>YTD<span class="info-icon" data-tooltip="Year To Date Statistics">i</span></label><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=2><span class="custom-radio"></span>Series<span class="info-icon" data-tooltip="Head to Head Series Statistics">i</span></label></div><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=3 disabled><span class="custom-radio"></span>PLY<span class="info-icon" data-tooltip="Playoff Statistics">i</span></label></div></div></div></form><button class="btn btn-orange" data-tooltip="Update statistics based on selected filters" data-not-rotated-game-id=%notRotatedGameId% onclick=controlApplyFilters()>Update Stats</button><button class="btn btn-blue" data-tooltip="Reset all filters to default" data-not-rotated-game-id=%notRotatedGameId% onclick=controlClearFilters()>Reset</button></div></div><div class="justify-content-center mx-0 row"><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingUpLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingUpLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%homeAwayTeamALabel%</b><div class="custom-checkbox custom-control homeAwayTeamA"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-not-rotated-game-role=%homeAwayTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-not-rotated-game-role=%somethingUpLeftTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-not-rotated-game-role=%homeAwayTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%homeAwayTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-rotated-game-role=%homeAwayTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingUpRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingUpRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingUpRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-rotated-game-role=%homeAwayTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-rotated-game-role=%somethingUpRightTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingDownLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingDownLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%favoriteDogTeamALabel%</b><div class="custom-checkbox custom-control favoriteDogTeamA"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-not-rotated-game-role=%favoriteDogTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-not-rotated-game-role=%somethingDownLeftTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-not-rotated-game-role=%favoriteDogTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%favoriteDogTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-rotated-game-role=%favoriteDogTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingDownRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingDownRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingDownRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-rotated-game-role=%favoriteDogTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-rotated-game-role=%somethingDownRightTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div></div><div class="d-flex justify-content-center mb-3 errorMessage"><span></span></div></div></div>';
-        // console.log(rawbaseHtmlString);
-        let baseHtmlString = rawbaseHtmlString.replace(/<img alt=""/g, `<img alt="try"`);
+        let rawbaseHtmlString = '<div style=display:flex><div class="col-12 col-sm-12 col-lg-12 col-md-12"><div class="card p-3"><div class="d-flex justify-content-between"style=align-items:center><div class=lines style=height:100%;display:flex;justify-content:space-between;flex-direction:column data-not-rotated-game-id=%notRotatedGameId%><h5 class=text-center><strong>SU</strong><span class=info-icon data-tooltip="Straight Up Record">i</span></h5><h6 class=text-center data-not-rotated-game-vitals=SU><strong>%SUYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class=info-icon data-tooltip="Against The Spread">i</span></h5><h6 class=text-center data-not-rotated-game-vitals=ATS><strong>%ATSYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class=info-icon data-tooltip="Over/Under Record">i</span></h5><h6 class=text-center data-not-rotated-game-vitals=OU><strong>%OUYearTallyTeamA%</strong></h6></div><div style=width:50%><div style=display:flex;justify-content:space-between><div class="text-center teams"><h5 class="text-center mb-3"><strong>%teamA%</strong></h5><div class=logo-container><img alt=try class="d-block mx-auto img-fluid nbalogo-custom"height=80 src=img/nfllogo/nyj.png width=80></div><h5 class="text-center mt-3"><strong><span class="d-md-block d-none">%teamCityA%<br>%teamNameA%</span><span class="d-block d-md-none">%teamAbbrA%</span></strong></h5></div><div class="text-center teams"><h5 class="text-center mb-3"><strong>%teamB%</strong></h5><div class=logo-container><img alt=try class="d-block mx-auto img-fluid nbalogo-custom"height=80 src=img/nfllogo/SF.png width=80></div><h5 class="text-center mt-3"><strong><span class="d-md-block d-none">%teamCityB%<br>%teamNameB%</span><span class="d-block d-md-none">%teamAbbrB%</span></strong></h5></div></div><div class="d-flex justify-content-center w-100"><div class=date-container><div class=score-left style=width:25%><strong>%SPREAD%</strong></div><div class="text-center date-time-container"style=width:75%><div class=date><strong>%SHORTDATE%</strong></div><div class=time><strong>%TIME% EST</strong></div></div><div class=score-right style=width:25%><strong>%TOTAL%</strong></div></div></div></div><div class=lines style=height:100%;display:flex;justify-content:space-between;flex-direction:column data-rotated-game-id=%rotatedGameId%><h5 class=text-center><strong>SU</strong><span class=info-icon data-tooltip="Straight Up Record">i</span></h5><h6 class=text-center data-rotated-game-vitals=SU><strong>%SUYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class=info-icon data-tooltip="Against The Spread">i</span></h5><h6 class=text-center data-rotated-game-vitals=ATS><strong>%ATSYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class=info-icon data-tooltip="Over/Under Record">i</span></h5><h6 class=text-center data-rotated-game-vitals=OU><strong>%OUYearTallyTeamB%</strong></h6></div></div></div><div class="d-flex justify-content-center mb-3 mt-3"><div class=d-flex><form class=YDTSeriesRadioButtons data-not-rotated-game-id=%notRotatedGameId%><div class=filter-container><div class=radio-group><label for=%htmlId%><input id=%htmlId% type=radio class=form-check-input name=opciones value=YTD><span class=custom-radio></span>YTD<span class=info-icon data-tooltip="Year To Date Statistics">i</span></label><div class=radio-group><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=SERIES checked><span class=custom-radio></span>Series<span class=info-icon data-tooltip="Head to Head Series Statistics">i</span></label></div><div class=radio-group><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=PLY><span class=custom-radio></span>PLY<span class=info-icon data-tooltip="Playoff Statistics">i</span></label></div></div></div></form><button class="btn btn-orange"data-not-rotated-game-id=%notRotatedGameId% data-tooltip="Update statistics based on selected filters"onclick=controlApplyFilters()>Update Stats</button><button class="btn btn-blue"data-not-rotated-game-id=%notRotatedGameId% data-tooltip="Reset all filters to default"onclick=controlClearFilters()>Reset</button></div></div><div class="justify-content-center mx-0 row"><div class="col-12 col-sm-12 col-lg-6 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingUpLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingUpLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class=text-center><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%homeAwayTeamALabel%</b><div class="custom-checkbox custom-control homeAwayTeamA"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-not-rotated-game-role=%homeAwayTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div class="text-center stats-container"data-not-rotated-game-role=%somethingUpLeftTeamA%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class=text-center><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div class="text-center stats-container"data-not-rotated-game-role=%homeAwayTeamA%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-sm-12 col-lg-6 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%homeAwayTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-rotated-game-role=%homeAwayTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class=text-center><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingUpRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingUpRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingUpRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div class="text-center stats-container"data-rotated-game-role=%homeAwayTeamB%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class=text-center><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div class="text-center stats-container"data-rotated-game-role=%somethingUpRightTeamB%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-sm-12 col-lg-6 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingDownLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingDownLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class=text-center><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%favoriteDogTeamALabel%</b><div class="custom-checkbox custom-control favoriteDogTeamA"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-not-rotated-game-role=%favoriteDogTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div class="text-center stats-container"data-not-rotated-game-role=%somethingDownLeftTeamA%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class=text-center><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div class="text-center stats-container"data-not-rotated-game-role=%favoriteDogTeamA%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-sm-12 col-lg-6 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%favoriteDogTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-rotated-game-role=%favoriteDogTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class=text-center><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingDownRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingDownRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingDownRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div class="text-center stats-container"data-rotated-game-role=%favoriteDogTeamB%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class=text-center><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div class="text-center stats-container"data-rotated-game-role=%somethingDownRightTeamB%><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div></div><div class="d-flex justify-content-center mb-3 errorMessage"><span></span></div></div></div>';
+        let baseHtmlString = rawbaseHtmlString.replace(/<img alt=""/g, `<img alt="try"`); // modified line
         let markup = "";
         let htmlId = 0;
+        let scope = "SERIES"; //new code line
 
         const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
         const csrfToken = csrfTokenMeta ? csrfTokenMeta.getAttribute("content") : "";
@@ -100,12 +102,12 @@ class GameView {
 
             markup = markup.replaceAll("%SHORTDATE%", shortDate);
             markup = markup.replaceAll("%TIME%", time);
-            markup = markup.replaceAll("%OUYearTallyTeamA%", this.formatStatistic(element[1].tOUYearTally));
-            markup = markup.replaceAll("%ATSYearTallyTeamA%", this.formatStatistic(element[1].tATSYearTally));
-            markup = markup.replaceAll("%SUYearTallyTeamA%", this.formatStatistic(element[1].tSUYearTally));
-            markup = markup.replaceAll("%OUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tOUYearTally));
-            markup = markup.replaceAll("%ATSYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tATSYearTally));
-            markup = markup.replaceAll("%SUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1].tSUYearTally));
+            markup = markup.replaceAll("%OUYearTallyTeamA%", this.formatStatistic(element[1][scope].tOUYearTally)); // modified line
+            markup = markup.replaceAll("%ATSYearTallyTeamA%", this.formatStatistic(element[1][scope].tATSYearTally)); // modified line
+            markup = markup.replaceAll("%SUYearTallyTeamA%", this.formatStatistic(element[1][scope].tSUYearTally)); // modified line
+            markup = markup.replaceAll("%OUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1][scope].tOUYearTally)); // modified line
+            markup = markup.replaceAll("%ATSYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1][scope].tATSYearTally)); // modified line
+            markup = markup.replaceAll("%SUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1][scope].tSUYearTally)); // modified line
             markup = markup.replaceAll("%teamA%", element[1].iRotationID);
             markup = markup.replaceAll("%teamB%", rotatedgames[index][1].iRotationID);
 
@@ -572,15 +574,22 @@ class GameView {
         rotatedGameRoles: rotatedGameRolesArray,
         rotatedGameRoleValues: rotatedGameRoleValuesArray,
       };
-      //--------------------- YTD or Series
-      const ytdSeriesValues = document.querySelector(
-        `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"]`
-      );
+      //--------------------- YTD, Series or PLY
 
-      let ytdSeries = "YTD";
-      ytdSeriesValues.checked = true;
+      // const ytdSeriesValues = document.querySelector(
+      //   `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"]`
+      // ); // deleted code
+      const scopeDomElement = document.querySelector(
+        `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="SERIES"]`
+      ); //new code line
+      scopeDomElement.checked = true; //new code line
+      const scope = scopeDomElement.value; //new code line
 
-      return [notRotatedGameDomInfo, rotatedGameDomInfo, ytdSeries];
+      // let ytdSeries = "YTD"; // deleted
+      // ytdSeriesValues.checked = true; // deleted
+
+      // return [notRotatedGameDomInfo, rotatedGameDomInfo, ytdSeries]; // deleted
+      return [notRotatedGameDomInfo, rotatedGameDomInfo, scope]; //new code line
     } catch (error) {
       console.error(error);
       /*gameView.renderError(error);*/
@@ -590,11 +599,89 @@ class GameView {
     notRotatedGameId,
     notRotatedGameRoles,
     notRotatedGameRolesForcast,
+    notRotatedGameVitals, //new code line
+    notRotatedGameVitalValues, //new code line
     rotatedGameId,
     rotatedGameRoles,
-    rotatedGameRolesForcast
+    rotatedGameRolesForcast,
+    rotatedGameVitals, //new code line
+    rotatedGameVitalValues //new code line
   ) {
     try {
+      /* New code block*/
+
+      let suVitalIndex = notRotatedGameVitals.findIndex(
+        (element) => element == "tSUYearTally"
+      );
+
+      if (suVitalIndex >= 0) {
+        const notRotatedGameSU = document.querySelector(
+          `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="SU"] strong`
+        );
+
+        notRotatedGameSU.textContent = notRotatedGameVitalValues[suVitalIndex];
+      }
+
+      let atsVitalIndex = notRotatedGameVitals.findIndex(
+        (element) => element == "tATSYearTally"
+      );
+
+      if (atsVitalIndex >= 0) {
+        const notRotatedGameATS = document.querySelector(
+          `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="ATS"] strong`
+        );
+
+        notRotatedGameATS.textContent =
+          notRotatedGameVitalValues[atsVitalIndex];
+      }
+
+      let ouVitalIndex = notRotatedGameVitals.findIndex(
+        (element) => element == "tOUYearTally"
+      );
+
+      if (ouVitalIndex >= 0) {
+        const notRotatedGameOU = document.querySelector(
+          `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="OU"] strong`
+        );
+
+        notRotatedGameOU.textContent = notRotatedGameVitalValues[ouVitalIndex];
+      }
+
+      suVitalIndex = rotatedGameVitals.findIndex(
+        (element) => element == "tSUYearTally"
+      );
+
+      if (suVitalIndex >= 0) {
+        const rotatedGameSU = document.querySelector(
+          `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="SU"] strong`
+        );
+        rotatedGameSU.textContent = rotatedGameVitalValues[suVitalIndex];
+      }
+
+      atsVitalIndex = rotatedGameVitals.findIndex(
+        (element) => element == "tATSYearTally"
+      );
+
+      if (atsVitalIndex >= 0) {
+        const rotatedGameATS = document.querySelector(
+          `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="ATS"] strong`
+        );
+        rotatedGameATS.textContent = rotatedGameVitalValues[atsVitalIndex];
+      }
+
+      ouVitalIndex = rotatedGameVitals.findIndex(
+        (element) => element == "tOUYearTally"
+      );
+
+      if (ouVitalIndex >= 0) {
+        const rotatedGameOU = document.querySelector(
+          `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="OU"] strong`
+        );
+        rotatedGameOU.textContent = rotatedGameVitalValues[ouVitalIndex];
+      }
+
+      /* End new code block*/
+
       for (let index = 0; index < notRotatedGameRoles.length; index++) {
         let role = notRotatedGameRoles[index];
         const atsOu = document.querySelector(
@@ -612,6 +699,11 @@ class GameView {
             if (atsOu.children[0].style.color != mediumRangePercentageColor) {
               atsOu.children[0].style.fontWeight = "bold";
             }
+            //New code block
+            else {
+              atsOu.children[0].style.fontWeight = "normal";
+            }
+            //End new code block
             atsOu.children[0].textContent =
               notRotatedGameRolesForcast[index].tATSTally;
 
@@ -621,6 +713,11 @@ class GameView {
             if (atsOu.children[1].style.color != mediumRangePercentageColor) {
               atsOu.children[1].style.fontWeight = "bold";
             }
+            //New code block
+            else {
+              atsOu.children[1].style.fontWeight = "normal";
+            }
+            //End new code block
             atsOu.children[1].textContent =
               notRotatedGameRolesForcast[index].tOUTally;
           } else {
@@ -647,6 +744,11 @@ class GameView {
             if (atsOu.children[0].style.color != mediumRangePercentageColor) {
               atsOu.children[0].style.fontWeight = "bold";
             }
+            //New code block
+            else {
+              atsOu.children[0].style.fontWeight = "normal";
+            }
+            //End new code block
             atsOu.children[0].textContent =
               rotatedGameRolesForcast[index].tATSTally;
             atsOu.children[1].style.color = percentageColor(
@@ -655,6 +757,11 @@ class GameView {
             if (atsOu.children[1].style.color != mediumRangePercentageColor) {
               atsOu.children[1].style.fontWeight = "bold";
             }
+            //New code block
+            else {
+              atsOu.children[1].style.fontWeight = "normal";
+            }
+            //End new code block
             atsOu.children[1].textContent =
               rotatedGameRolesForcast[index].tOUTally;
           } else {
@@ -665,9 +772,9 @@ class GameView {
       }
     } catch (error) {
       console.error(error);
-      /*gameView.renderError(error);*/
     }
   }
+
   getGameInformationFromDom(notRotatedGameId, rotatedGameId) {
     try {
       // --------------------- notRotatedGame dom information
@@ -732,83 +839,171 @@ class GameView {
         rotatedGameRoles: rotatedGameRolesArray,
         rotatedGameRoleValues: rotatedGameRoleValuesArray,
       };
-      //--------------------- YTD or Series
-      const ytdSeriesValues = document.querySelector(
-        `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"]`
-      );
+      //--------------------- YTD, Series or PLY
+      // const ytdSeriesValues = document.querySelector(
+      //   `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"]`
+      // ); // deleted code
+      const scope = document.querySelector(
+        `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"]:checked`
+      ).value; //new code line
 
-      let ytdSeries = "";
+      // let ytdSeries = ""; // deleted
 
-      if (ytdSeriesValues.checked) {
-        ytdSeries = "YTD";
-      } else {
-        ytdSeries = "SERIES";
-      }
+      // if (ytdSeriesValues.checked) { // deleted
+      //   ytdSeries = "YTD"; // deleted
+      // } else { // deleted
+      //   ytdSeries = "SERIES"; // deleted
+      // }
 
-      return [notRotatedGameDomInfo, rotatedGameDomInfo, ytdSeries];
+      // return [notRotatedGameDomInfo, rotatedGameDomInfo, ytdSeries]; // deleted
+      return [notRotatedGameDomInfo, rotatedGameDomInfo, scope]; //new code line
     } catch (error) {
       console.error(error);
       /*gameView.renderError(error);*/
     }
   }
 
-  renderGameForcastInformation(
-    notRotatedGameId,
-    notRotatedGameRoles,
-    notRotatedGameRolesForcast,
-    rotatedGameId,
-    rotatedGameRoles,
-    rotatedGameRolesForcast
-  ) {
-    try {
-      for (let index = 0; index < notRotatedGameRoles.length; index++) {
-        let role = notRotatedGameRoles[index];
-        const atsOu = document.querySelector(
-          `[data-not-rotated-game-id="${notRotatedGameId}"] div[data-not-rotated-game-role="${role}"]`
-        );
+//   renderGameForcastInformation(
+//     notRotatedGameId,
+//     notRotatedGameRoles,
+//     notRotatedGameRolesForcast,
+//     notRotatedGameVitals, //new code line
+//     notRotatedGameVitalValues, //new code line
+//     rotatedGameId,
+//     rotatedGameRoles,
+//     rotatedGameRolesForcast,
+//     rotatedGameVitals, //new code line
+//     rotatedGameVitalValues //new code line
+//   ) {
+//     try {
 
-        if (atsOu) {
-          if (
-            notRotatedGameRolesForcast[index] &&
-            !notRotatedGameRolesForcast[index] == ""
-          ) {
-            atsOu.children[0].innerHTML =
-              this.formatStatistic(notRotatedGameRolesForcast[index].tATSTally);
-            atsOu.children[1].innerHTML =
-              this.formatStatistic(notRotatedGameRolesForcast[index].tOUTally);
-          } else {
-            atsOu.children[0].innerHTML = " ";
-            atsOu.children[1].innerHTML = " ";
-          }
-        }
-      }
+//  /* New code block*/
 
-      for (let index = 0; index < rotatedGameRoles.length; index++) {
-        let role = rotatedGameRoles[index];
-        const atsOu = document.querySelector(
-          `[data-rotated-game-id="${rotatedGameId}"] div[data-rotated-game-role="${role}"]`
-        );
+//  let suVitalIndex = notRotatedGameVitals.findIndex(
+//   (element) => element == "tSUYearTally"
+// );
 
-        if (atsOu) {
-          if (
-            rotatedGameRolesForcast[index] &&
-            !rotatedGameRolesForcast[index] == ""
-          ) {
-            atsOu.children[0].innerHTML =
-              this.formatStatistic(rotatedGameRolesForcast[index].tATSTally);
-            atsOu.children[1].innerHTML =
-              this.formatStatistic(rotatedGameRolesForcast[index].tOUTally);
-          } else {
-            atsOu.children[0].innerHTML = " ";
-            atsOu.children[1].innerHTML = " ";
-          }
-        }
-      }
-    } catch (error) {
-      console.error(error);
-      /*gameView.renderError(error);*/
-    }
-  }
+// if (suVitalIndex >= 0) {
+//   const notRotatedGameSU = document.querySelector(
+//     `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="SU"]`
+//   );
+
+//   notRotatedGameSU.innerhtml =
+//     "<strong>" + notRotatedGameVitalValues[suVitalIndex] + "</strong>";
+// }
+
+// let atsVitalIndex = notRotatedGameVitals.findIndex(
+//   (element) => element == "tATSYearTally"
+// );
+
+// if (atsVitalIndex >= 0) {
+//   const notRotatedGameATS = document.querySelector(
+//     `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="ATS"]`
+//   );
+
+//   notRotatedGameATS.innerhtml =
+//     "<strong>" + notRotatedGameVitalValues[atsVitalIndex] + "</strong>";
+// }
+
+// let ouVitalIndex = notRotatedGameVitals.findIndex(
+//   (element) => element == "tOUYearTally"
+// );
+
+// if (ouVitalIndex >= 0) {
+//   const notRotatedGameOU = document.querySelector(
+//     `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="OU"]`
+//   );
+
+//   notRotatedGameOU.innerhtml =
+//     "<strong>" + notRotatedGameVitalValues[ouVitalIndex] + "</strong>";
+// }
+
+// suVitalIndex = rotatedGameVitals.findIndex(
+//   (element) => element == "tSUYearTally"
+// );
+
+// if (suVitalIndex >= 0) {
+//   const rotatedGameSU = document.querySelector(
+//     `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="SU"]`
+//   );
+//   rotatedGameSU.innerhtml =
+//     "<strong>" + rotatedGameVitalValues[suVitalIndex] + "</strong>";
+// }
+
+// atsVitalIndex = rotatedGameVitals.findIndex(
+//   (element) => element == "tATSYearTally"
+// );
+
+// if (atsVitalIndex >= 0) {
+//   const rotatedGameATS = document.querySelector(
+//     `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="ATS"]`
+//   );
+//   rotatedGameATS.innerhtml =
+//     "<strong>" + rotatedGameVitalValues[atsVitalIndex] + "</strong>";
+// }
+
+// ouVitalIndex = rotatedGameVitals.findIndex(
+//   (element) => element == "tOUYearTally"
+// );
+
+// if (ouVitalIndex >= 0) {
+//   const rotatedGameOU = document.querySelector(
+//     `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="OU"]`
+//   );
+//   rotatedGameOU.innerhtml =
+//     "<strong>" + rotatedGameVitalValues[ouVitalIndex] + "</strong>";
+// }
+
+// /* End new code block*/
+
+//       for (let index = 0; index < notRotatedGameRoles.length; index++) {
+//         let role = notRotatedGameRoles[index];
+//         const atsOu = document.querySelector(
+//           `[data-not-rotated-game-id="${notRotatedGameId}"] div[data-not-rotated-game-role="${role}"]`
+//         );
+
+//         if (atsOu) {
+//           if (
+//             notRotatedGameRolesForcast[index] &&
+//             !notRotatedGameRolesForcast[index] == ""
+//           ) {
+//             atsOu.children[0].innerHTML =
+//               this.formatStatistic(notRotatedGameRolesForcast[index].tATSTally);
+//             atsOu.children[1].innerHTML =
+//               this.formatStatistic(notRotatedGameRolesForcast[index].tOUTally);
+//           } else {
+//             atsOu.children[0].innerHTML = " ";
+//             atsOu.children[1].innerHTML = " ";
+//           }
+//         }
+//       }
+
+//       for (let index = 0; index < rotatedGameRoles.length; index++) {
+//         let role = rotatedGameRoles[index];
+//         const atsOu = document.querySelector(
+//           `[data-rotated-game-id="${rotatedGameId}"] div[data-rotated-game-role="${role}"]`
+//         );
+
+//         if (atsOu) {
+//           if (
+//             rotatedGameRolesForcast[index] &&
+//             !rotatedGameRolesForcast[index] == ""
+//           ) {
+//             atsOu.children[0].innerHTML =
+//               this.formatStatistic(rotatedGameRolesForcast[index].tATSTally);
+//             atsOu.children[1].innerHTML =
+//               this.formatStatistic(rotatedGameRolesForcast[index].tOUTally);
+//           } else {
+//             atsOu.children[0].innerHTML = " ";
+//             atsOu.children[1].innerHTML = " ";
+//           }
+//         }
+//       }
+//     } catch (error) {
+//       console.error(error);
+//       /*gameView.renderError(error);*/
+//     }
+//   }
 
   getCurrentNotRotatedGameIdFromDomTarget(domEventTarget) {
     try {
@@ -887,7 +1082,27 @@ class GameView {
       div.style.visibility = "hidden";
     }
   }*/
- 
+  /* New code block */
+  scopeButtonsControlPerGame(notRotatedGameId, gameType) {
+    const ytdButton = document.querySelector(
+      `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="YTD"]`
+    );
+
+    const plyButton = document.querySelector(
+      `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="PLY"]`
+    );
+
+    if (ytdButton && plyButton) {
+      if (gameType == "POSTSEASON") {
+        ytdButton.disabled = true;
+        plyButton.disabled = false;
+      } else {
+        ytdButton.disabled = false;
+        plyButton.disabled = true;
+      }
+    }
+  }
+  /* End new code block */
 }
 
 export default new GameView();
