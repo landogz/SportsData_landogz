@@ -659,8 +659,10 @@ h5 {
                               <!-- NBA Matchups Header -->
                             <div class="nba-matchups-header">
                                 <h1 class="nba-matchups-title">Welcome Lobby</h1>
-                                <div class="nba-header-tabs">
-                                    <button class="nba-header-tab active">Overview</button>
+                                <div style="display: flex; align-items: center; gap: 5px; margin-right: 18px;">
+                                    <img id="nbaNavBtn" src="/img/logos/nba_.png" alt="NBA" style="height:32px;cursor:pointer;">
+                                    <img id="nflNavBtn" src="/img/logos/nfl_.jpg" alt="NFL" style="height:32px;cursor:pointer;">
+                                    <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
                                 </div>
                             </div>
                             <div class="sports-data-header" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
@@ -802,18 +804,18 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 }
 @media (max-width: 767px) {
-  body, html {
+  /* body, html {
     overflow-x: hidden;
   }
   .container {
     max-width: 100vw !important;
     padding: 0 !important;
-  }
-  .row {
+  } */
+  /* .row {
     display: block !important;
     flex-direction: column !important;
     margin: 0 !important;
-  }
+  } */
   #leftSidebar, #rightSidebar {
     width: 94vw;
     max-width: 98vw;

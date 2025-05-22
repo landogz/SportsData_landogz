@@ -16,7 +16,6 @@ class GameView {
 
         const parentElement = document.querySelector("#" + parentHtmlId);
         let rawbaseHtmlString = '<div style=display:flex;><div class="col-12 col-lg-12 col-sm-12 col-md-12"><div class="card p-3" style="display:none;"><div class="d-flex justify-content-between" style="align-items: center;"><div class="lines" style="height: 100%; display: flex; justify-content: space-between; flex-direction: column;"><h5 class="text-center"><strong>SU</strong><span class="info-icon" data-tooltip="Straight Up Record">i</span></h5><h6 class="text-center"><strong>%SUYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class="info-icon" data-tooltip="Against The Spread">i</span></h5><h6 class="text-center"><strong>%ATSYearTallyTeamA%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class="info-icon" data-tooltip="Over/Under Record">i</span></h5><h6 class="text-center"><strong>%OUYearTallyTeamA%</strong></h6></div><div style="width: 50%;"><div style="display: flex; justify-content: space-between;"><div class="teams text-center"><h5 class="text-center mb-3"><strong>%teamA%</strong></h5><div class="logo-container"><img alt="try" class="d-block mx-auto img-fluid nbalogo-custom" height="80" src=img/nfllogo/nyj.png width="80"></div><h5 class="text-center mt-3"><strong><span class="d-none d-md-block">%teamCityA%<br>%teamNameA%</span><span class="d-block d-md-none">%teamAbbrA%</span></strong></h5></div><div class="teams text-center"><h5 class="text-center mb-3"><strong>%teamB%</strong></h5><div class="logo-container"><img alt="try" class="d-block mx-auto img-fluid nbalogo-custom" height="80" src=img/nfllogo/SF.png width="80"></div><h5 class="text-center mt-3"><strong><span class="d-none d-md-block">%teamCityB%<br>%teamNameB%</span><span class="d-block d-md-none">%teamAbbrB%</span></strong></h5></div></div><div class="d-flex justify-content-center w-100"><div class="date-container"><div class="score-left" style="width: 25%;"><strong>%SPREAD%</strong></div><div class="date-time-container text-center" style="width: 75%;"><div class="date"><strong>%SHORTDATE%</strong></div><div class="time"><strong>%TIME% EST</strong></div></div><div class="score-right" style="width: 25%;"><strong>%TOTAL%</strong></div></div></div></div><div class="lines" style="height: 100%; display: flex; justify-content: space-between; flex-direction: column;"><h5 class="text-center"><strong>SU</strong><span class="info-icon" data-tooltip="Straight Up Record">i</span></h5><h6 class="text-center"><strong>%SUYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>ATS</strong><span class="info-icon" data-tooltip="Against The Spread">i</span></h5><h6 class="text-center"><strong>%ATSYearTallyTeamB%</strong></h6><h5 class="text-center mt-3"><strong>O/U</strong><span class="info-icon" data-tooltip="Over/Under Record">i</span></h5><h6 class="text-center"><strong>%OUYearTallyTeamB%</strong></h6></div></div></div><div class="d-flex justify-content-center mb-3 mt-3"><div class=d-flex><form class=YDTSeriesRadioButtons data-not-rotated-game-id=%notRotatedGameId%><div class="filter-container"><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio class="form-check-input" name=opciones value=1 checked><span class="custom-radio"></span>YTD<span class="info-icon" data-tooltip="Year To Date Statistics">i</span></label><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=2><span class="custom-radio"></span>Series<span class="info-icon" data-tooltip="Head to Head Series Statistics">i</span></label></div><div class="radio-group"><label for=%htmlId%><input id=%htmlId% type=radio name=opciones value=3 disabled><span class="custom-radio"></span>PLY<span class="info-icon" data-tooltip="Playoff Statistics">i</span></label></div></div></div></form><button class="btn btn-orange" data-tooltip="Update statistics based on selected filters" data-not-rotated-game-id=%notRotatedGameId% onclick=controlApplyFilters()>Update Stats</button><button class="btn btn-blue" data-tooltip="Reset all filters to default" data-not-rotated-game-id=%notRotatedGameId% onclick=controlClearFilters()>Reset</button></div></div><div class="justify-content-center mx-0 row"><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingUpLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingUpLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%homeAwayTeamALabel%</b><div class="custom-checkbox custom-control homeAwayTeamA"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-not-rotated-game-role=%homeAwayTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-not-rotated-game-role=%somethingUpLeftTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-not-rotated-game-role=%homeAwayTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%homeAwayTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input home-away"data-rotated-game-role=%homeAwayTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingUpRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingUpRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingUpRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-rotated-game-role=%homeAwayTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-rotated-game-role=%somethingUpRightTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-not-rotated-game-id=%notRotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%somethingDownLeftTeamALabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class=custom-control-input data-not-rotated-game-role=%somethingDownLeftTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/nyj.png width=50></div><span class=d-block><b class=role>%favoriteDogTeamALabel%</b><div class="custom-checkbox custom-control favoriteDogTeamA"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-not-rotated-game-role=%favoriteDogTeamA%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-not-rotated-game-role=%somethingDownLeftTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-not-rotated-game-role=%favoriteDogTeamA% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div><div class="col-12 col-lg-6 col-sm-12 col-md-6 my-2 px-md-1"data-rotated-game-id=%rotatedGameId%><div class=d-flex><div class="card card-rounded pb-3 pt-2 px-2 w-100"><div class="d-flex justify-content-between align-items-start"><span class=d-block><b class=role>%favoriteDogTeamBLabel%</b><div class="custom-checkbox custom-control"><input id=%htmlId% type=checkbox class="custom-control-input favorite-dog"data-rotated-game-role=%favoriteDogTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span><div class="text-center"><img alt=""class="d-block mx-auto"height=50 src=img/nfllogo/SF.png width=50></div><span class=d-block><b class=role>%somethingDownRightTeamBLabel%</b><div class="custom-checkbox custom-control somethingDownRightTeamB"><input id=%htmlId% type=checkbox class=custom-control-input data-rotated-game-role=%somethingDownRightTeamB%> <label for=%htmlId% class=custom-control-label></label></div></span></div><div class="d-flex justify-content-between align-items-end"><div data-rotated-game-role=%favoriteDogTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div><div class="text-center"><span class=d-block><strong>ATS</strong></span> <span class=d-block><strong>OU</strong></span></div><div data-rotated-game-role=%somethingDownRightTeamB% class="text-center stats-container"><span class=d-block>0-0</span> <span class=d-block>0-0</span></div></div></div></div></div></div><div class="d-flex justify-content-center mb-3 errorMessage"><span></span></div></div></div>';
-        // console.log(rawbaseHtmlString);
         let baseHtmlString = rawbaseHtmlString.replace(/<img alt=""/g, `<img alt="try"`);
         let markup = "";
         let htmlId = 0;
@@ -31,7 +30,6 @@ class GameView {
         // Only display the first game
         if (notRotatedgames.length > 0) {
             let element = notRotatedgames[0];
-            // console.log(notRotatedgames);
             markup = baseHtmlString;
             markup = markup.replaceAll("%notRotatedGameId%", element[0]);
             markup = markup.replaceAll("%rotatedGameId%", rotatedgames[0][0]);
@@ -49,7 +47,6 @@ class GameView {
                 });
 
                 const data = await response.json();
-                console.log('Raw server response:', data);
                 
                 if (!data.team1_city || !data.team1_name) {
                     console.error('Missing team data:', data);
@@ -59,13 +56,6 @@ class GameView {
                 if (data.team1_logo) {
                   let nbateamname1 = data.team1_name.replace(data.team1_city, "").trim();
                   let nbateamname2 = data.team2_name.replace(data.team2_city, "").trim();
-                    
-                    console.log('Team 1 Data:', {
-                        city: data.team1_city,
-                        name: nbateamname1,
-                        fullName: data.team1_name,
-                        abbr: data.team1_abbr
-                    });
                     
                     // Create a temporary div to verify replacements
                     let tempMarkup = markup;
@@ -77,14 +67,6 @@ class GameView {
                     tempMarkup = tempMarkup.replace(/%teamNameB%/g, nbateamname2);
                     tempMarkup = tempMarkup.replace(/%teamAbbrA%/g, data.team1_abbr);
                     tempMarkup = tempMarkup.replace(/%teamAbbrB%/g, data.team2_abbr);
-                    
-                    // Verify the replacements worked
-                    console.log('Verifying replacements:', {
-                        hasTeamCityA: !tempMarkup.includes('%teamCityA%'),
-                        hasTeamNameA: !tempMarkup.includes('%teamNameA%'),
-                        teamCityAValue: data.team1_city,
-                        teamNameAValue: nbateamname1
-                    });
                     
                     markup = tempMarkup;
                 }
@@ -285,38 +267,6 @@ class GameView {
           markup = markup.replaceAll("%SPREAD%", "-10.5");
           markup = markup.replaceAll("%TOTAL%", "-225.5");
 
-          // All matchups are now available to all users without login requirement
-          /* Previously:
-          if (!isLoggedIn && index > 0) {
-            // Create placeholder data for non-logged in users
-            const placeholderMarkup = markup
-              .replace(this.formatStatistic(element[1].tOUYearTally), "72-72")
-              .replace(this.formatStatistic(element[1].tATSYearTally), "33-37")
-              .replace(this.formatStatistic(element[1].tSUYearTally), "45-27")
-              .replace(this.formatStatistic(rotatedgames[index][1].tOUYearTally), "72-72")
-              .replace(this.formatStatistic(rotatedgames[index][1].tATSYearTally), "33-37")
-              .replace(this.formatStatistic(rotatedgames[index][1].tSUYearTally), "45-27");
-
-            const loginOverlay = `<div class="login-overlay">
-              <div class="lock-icon">🔒</div>
-              <p>Login to Access All Matchups</p>
-              <div class="value-prop">Get exclusive access to detailed matchup statistics, predictions, and historical performance data for all games.</div>
-              <div class="auth-buttons">
-                <button class="btn-auth btn-signin" onclick="window.location.href='/login?redirect=matchup'">Sign In</button>
-                <button class="btn-auth btn-register" onclick="window.location.href='/register?redirect=matchup'">Register</button>
-              </div>
-            </div>`;
-            
-            // Wrap the content in a container for blur with placeholder data
-            markup = `<div style="position: relative;">
-              <div class="blurred-content">
-                ${placeholderMarkup}
-              </div>
-              ${loginOverlay}
-            </div>`;
-          }
-          */
-          
           parentElement.insertAdjacentHTML("beforeend", markup);
           
           // Create a flex container for the side-by-side layout
@@ -325,6 +275,7 @@ class GameView {
           flexContainer.style.display = 'flex';
           flexContainer.style.width = '100%';
           flexContainer.style.marginTop = '25px';
+          flexContainer.style.height = '100%';
           
           // Create the main game content (80%)
           const mainContent = document.createElement('div');
@@ -353,92 +304,16 @@ class GameView {
           
           // Add content to the schedule panel
           schedulePanel.innerHTML = `
-            <div class="todays-schedule-header" style="margin-top: 20px;background-color: #C9082A; color: white; padding: 10px 15px; border-radius: 22px; text-align: center; margin-bottom: 5px; width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+            <div class="todays-schedule-header" style="margin-top: 20px;background-color: #C9082A; color: white; padding: 10px 15px; border-radius: 22px; text-align: center; margin-bottom: 31px; width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
               <h5 style="font-size: 16px; margin: 0; font-weight: 600;">Schedule</h5>
             </div>
              <div style="display: flex;justify-content: center;align-items: center;gap: 10px;margin-bottom: 8px;margin-top: 0px;">
-                <a href="#nba"><img src="/img/logos/nba_.png" alt="NBA" style="height: 30px;"></a> | 
-                <a href="#nfl"><img src="/img/logos/nfl_.jpg" alt="NFL" style="height: 30px;"></a>
+                <a href="#nba"><img src="/img/logos/nba_.png" alt="NBA" style="width: 50px; height: 50px;"></a> | 
+                <a href="#nfl"><img src="/img/logos/nfl_.jpg" alt="NFL" style="width: 50px; height: 50px;"></a>
               </div>
+              <br>
             <div class="schedule-games">
-              <!-- Game 1 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="Knicks" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Knicks</div>
-                    <div style="font-size: 10px; color: #666;">(27-17, 17-8 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="Cavaliers" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Cavaliers</div>
-                    <div style="font-size: 10px; color: #666;">(31-16, 20-6 Home)</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Game 2 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="Grizzlies" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Grizzlies</div>
-                    <div style="font-size: 10px; color: #666;">(18-29, 11-13 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="Magic" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Magic</div>
-                    <div style="font-size: 10px; color: #666;">(26-20, 17-7 Home)</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Game 3 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="Heat" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Heat</div>
-                    <div style="font-size: 10px; color: #666;">(26-20, 14-17 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="Raptors" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Raptors</div>
-                    <div style="font-size: 10px; color: #666;">(17-30, 10-13 Home)</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Game 4 -->
-              <div class="final-game" style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                <div class="game-matchup" style="display: flex; align-items: center; margin-bottom: 6px;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="Pistons" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Pistons</div>
-                    <div style="font-size: 10px; color: #666;">(6-40, 4-19 Away)</div>
-                  </div>
-                </div>
-                <div class="game-matchup" style="display: flex; align-items: center;">
-                  <img src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="Spurs" style="width: 24px; height: 24px; margin-right: 8px;">
-                  <div class="team-info">
-                    <div style="font-size: 13px; font-weight: 600;">Spurs</div>
-                    <div style="font-size: 10px; color: #666;">(10-36, 6-14 Home)</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- See All Button -->
-              <div class="text-center" style="margin-top: 5px;">
-                <a href="/matchup" class="see-all-link" style="color: #17408B; font-size: 10px; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 15px; border: 1px solid #17408B; border-radius: 5px; transition: all 0.2s ease;">
-                  See All Games <i class="fas fa-arrow-right" style="font-size: 12px; margin-left: 5px;"></i>
-                </a>
-              </div>
+              <!-- Games will be loaded here -->
             </div>
           `;
           
@@ -476,6 +351,10 @@ class GameView {
           
           // Add the entire container to the parent element
           parentElement.appendChild(flexContainer);
+
+          // Fetch and display today's games
+          await this.fetchAndDisplayTodayGames(schedulePanel.querySelector('.schedule-games'));
+          
         } else {
           // No games available message
           parentElement.insertAdjacentHTML("beforeend", '<div class="no-games-message text-center p-4"><h4>No games available</h4></div>');
@@ -1009,27 +888,115 @@ class GameView {
       div.style.visibility = "hidden";
     }
   }*/
- /* New code block */
- scopeButtonsControlPerGame(notRotatedGameId, gameType) {
-  const ytdButton = document.querySelector(
-    `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="YTD"]`
-  );
+ 
+  // Add new method to fetch and display today's games
+  async fetchAndDisplayTodayGames(container, sportId = 2, leagueId = 3) {
+    try {
+      const response = await fetch(`/fetch-today-games?sport_id=${sportId}&league_id=${leagueId}`);
+      const data = await response.json();
 
-  const plyButton = document.querySelector(
-    `[data-not-rotated-game-id="${notRotatedGameId}"] input[type="radio"][value="PLY"]`
-  );
+      // Display the actual date from the controller below the NBA/NFL logos
+      if (data.date) {
+        // Find the schedule panel
+        const schedulePanel = container.closest('.schedule-panel');
+        if (schedulePanel) {
+          // Find the logo row
+          const logoRow = schedulePanel.querySelector('div[style*="align-items: center;gap: 10px"]');
+          // Find or create the date div right after the logo row
+          let dateDiv = null;
+          if (logoRow) {
+            // Check if the next sibling is the date div
+            if (
+              logoRow.nextElementSibling &&
+              logoRow.nextElementSibling.style &&
+              logoRow.nextElementSibling.style.fontSize === '15px'
+            ) {
+              dateDiv = logoRow.nextElementSibling;
+            } else {
+              // Create the date div
+              dateDiv = document.createElement('div');
+              dateDiv.style.textAlign = 'center';
+              dateDiv.style.fontSize = '15px';
+              dateDiv.style.fontWeight = '600';
+              dateDiv.style.color = '#C9082A';
+              dateDiv.style.marginBottom = '20px';
+              // Insert after the logo row
+              logoRow.parentNode.insertBefore(dateDiv, logoRow.nextSibling);
+            }
+            dateDiv.textContent = data.date;
+          }
+        }
+      }
+      // Clear previous games
+      container.innerHTML = '';
 
-  if (ytdButton && plyButton) {
-    if (gameType == "POSTSEASON") {
-      ytdButton.disabled = true;
-      plyButton.disabled = false;
-    } else {
-      ytdButton.disabled = false;
-      plyButton.disabled = true;
+      let gamesToShow = data.games;
+      if (data.success && data.games.length > 3) {
+        gamesToShow = data.games.slice(0, 2);
+      }
+
+      if (data.success && gamesToShow.length > 0) {
+        gamesToShow.forEach(game => {
+          // Remove leading 'o' or 'u' from total
+          let cleanTotal = game.away_team.total ? String(game.away_team.total).replace(/^([ouOU])/, '') : '';
+          const gameHtml = `
+            <div class="final-game" style="margin-bottom: 18px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="${game.away_team.logo}" alt="${game.away_team.abbr}" style="width: 28px; height: 28px; object-fit: contain;">
+                <div style="font-size: 14px; font-weight: bold; color: #17408B;">${game.away_team.rot} - ${game.away_team.abbr}</div>
+              </div>
+              <div style="font-size: 12px; color: #666; margin-bottom: 6px; margin-left: 36px;">${cleanTotal}</div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
+                <img src="${game.home_team.logo}" alt="${game.home_team.abbr}" style="width: 28px; height: 28px; object-fit: contain;">
+                <div style="font-size: 14px; font-weight: bold; color: #C9082A;">${game.home_team.rot} - ${game.home_team.abbr}</div>
+              </div>
+              <div style="font-size: 12px; color: #666; margin-left: 36px;">${game.home_team.spread ? game.home_team.spread : ''}</div>
+            </div>
+          `;
+          container.insertAdjacentHTML('beforeend', gameHtml);
+        });
+
+        // Add "See All" button
+        const seeAllButton = `
+          <div class="text-center" style="margin-top: 5px;">
+            <a href="/matchup" class="see-all-link" style="color: #17408B; font-size: 10px; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 15px; border: 1px solid #17408B; border-radius: 5px; transition: all 0.2s ease;">
+              See All Games <i class="fas fa-arrow-right" style="font-size: 12px; margin-left: 5px;"></i>
+            </a>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', seeAllButton);
+      } else {
+        container.innerHTML = '<div class="no-games-message text-center p-4"><h5>No games scheduled for today</h5></div>';
+      }
+    } catch (error) {
+      console.error('Error fetching today\'s games:', error);
+      container.innerHTML = '<div class="error-message text-center p-4"><h4>Error loading games</h4></div>';
+    }
+    // Always re-attach logo handlers after rendering
+    this.addScheduleLogoHandlers();
+  }
+
+  // Add handler to NBA/NFL logo clicks in the schedule panel
+  addScheduleLogoHandlers() {
+    const schedulePanel = document.querySelector('.schedule-panel');
+    if (!schedulePanel) return;
+    const nbaLogo = schedulePanel.querySelector('a[href="#nba"]');
+    const nflLogo = schedulePanel.querySelector('a[href="#nfl"]');
+    const gamesContainer = schedulePanel.querySelector('.schedule-games');
+    if (!gamesContainer) return;
+    if (nbaLogo) {
+      nbaLogo.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.fetchAndDisplayTodayGames(gamesContainer, 2, 3);
+      });
+    }
+    if (nflLogo) {
+      nflLogo.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.fetchAndDisplayTodayGames(gamesContainer, 1, 1);
+      });
     }
   }
-}
-/* End new code block */
 }
 
 export default new GameView();
@@ -1038,3 +1005,13 @@ export default new GameView();
 // Vicente Padulo
 // Feb 23,2025
 // https://Vicentepadulo.com.ve
+
+window.addEventListener('DOMContentLoaded', () => {
+  const schedulePanel = document.querySelector('.schedule-panel');
+  if (schedulePanel) {
+    const gamesContainer = schedulePanel.querySelector('.schedule-games');
+    if (gamesContainer && typeof gameView !== 'undefined') {
+      gameView.fetchAndDisplayTodayGames(gamesContainer, 2, 3);
+    }
+  }
+});

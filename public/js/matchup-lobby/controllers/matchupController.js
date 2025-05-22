@@ -184,11 +184,6 @@ const controlSearchGames = async function () {
           name: nbateamname2,
           city: data.team2_city
         };
-        // Debug output
-        console.log('firstGame:', firstGame);
-        console.log('firstRotatedGame:', firstRotatedGame);
-        console.log('team1:', team1);
-        console.log('team2:', team2);
         // Left: Chicago (top), Miami (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
           team1.rot, team1.su, team1.ats, team1.ou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '-3.5', 'SERIES VITALS', team2
