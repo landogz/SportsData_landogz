@@ -629,7 +629,8 @@ h5 {
 
    
     <div class="matchup-padding">
-        <div class="container">
+        <div id="mobile-lobby-view" style="display: none;"></div>
+        <div class="container" id="main-content-container">
             <div class="row" style="display: flex; justify-content: center; align-items: flex-start;">
                 <!-- Left Sidebar (dynamic) -->
                 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
@@ -666,9 +667,11 @@ h5 {
                                 </div>
                             </div>
                             <div class="sports-data-header" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
-                                <button class="court-btn court-btn-left">YTD</button>
-                                <button class="court-btn court-btn-center">SERIES</button>
-                                <button class="court-btn court-btn-right">PLY</button>
+                                <div class="court-btn-row">
+                                    <button class="court-btn court-btn-left">YTD</button>
+                                    <button class="court-btn court-btn-center">SERIES</button>
+                                    <button class="court-btn court-btn-right">PLY</button>
+                                </div>
                             </div>
                         </div>
                         <div id="gamesListView">
@@ -1005,6 +1008,101 @@ document.addEventListener('DOMContentLoaded', function() {
   background-color: #17408B;
   color: white !important;
   text-decoration: none;
+}
+</style>
+
+<!-- Add JS for mobile rearrangement at the end of the file -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function isMobile() {
+    return window.innerWidth <= 767;
+  }
+
+  if (isMobile()) {
+    // 1. Header/Welcome Lobby (grouped)
+    const headerBlock = document.querySelector('.sports-data-division-wrapper');
+    // 2. Left Sidebar (Miami Heat)
+    const leftSidebar = document.getElementById('leftSidebar');
+    // 3. Right Sidebar (Chicago Bulls)
+    const rightSidebar = document.getElementById('rightSidebar');
+    // 4. Update Stats, YTD/Series/PLY, Reset
+    const filters = document.querySelector('.filter-menu');
+    // 5. Main Game Box (four-boxes grid)
+    const mainGameBox = document.getElementById('gamesListView');
+    // 6. Schedule Panel (if exists)
+    const schedulePanel = document.querySelector('.schedule-panel');
+
+    // Use the mobile container inside matchup-padding
+    let mobileContainer = document.getElementById('mobile-lobby-view');
+    if (mobileContainer) {
+      mobileContainer.style.display = 'block';
+      mobileContainer.innerHTML = '';
+    }
+
+    // Move (not clone) elements in the correct order (do NOT move navbar)
+    if (headerBlock) mobileContainer.appendChild(headerBlock);
+    if (leftSidebar) mobileContainer.appendChild(leftSidebar);
+    if (rightSidebar) mobileContainer.appendChild(rightSidebar);
+    if (filters) mobileContainer.appendChild(filters);
+    if (mainGameBox) mobileContainer.appendChild(mainGameBox);
+    if (schedulePanel) mobileContainer.appendChild(schedulePanel);
+
+    // Hide only the main content container
+    const desktopContainer = document.getElementById('main-content-container');
+    if (desktopContainer) desktopContainer.style.display = 'none';
+  }
+});
+</script>
+
+<style>
+@media (max-width: 767px) {
+  .navbar { display: block !important; }
+  .nba-matchup-flex-container {
+    display: block !important;
+    flex-direction: unset !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+</style>
+
+<style>
+@media (max-width: 767px) {
+  .sports-data-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 180px;
+    padding: 20px 0;
+    position: relative;
+  }
+  .court-btn {
+    position: static !important;
+    left: unset !important;
+    right: unset !important;
+    top: unset !important;
+    transform: none !important;
+    margin: 0 6px !important;
+    min-width: 80px;
+    font-size: 1.1rem !important;
+    padding: 10px 0 !important;
+    display: inline-block !important;
+  }
+  .court-btn-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .sidebar-team-main{
+    display:none;
+  }
 }
 </style>
 
