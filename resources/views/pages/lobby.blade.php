@@ -667,9 +667,11 @@ h5 {
                                 </div>
                             </div>
                             <div class="sports-data-header" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
-                                <button class="court-btn court-btn-left">YTD</button>
-                                <button class="court-btn court-btn-center">SERIES</button>
-                                <button class="court-btn court-btn-right">PLY</button>
+                                <div class="court-btn-row">
+                                    <button class="court-btn court-btn-left">YTD</button>
+                                    <button class="court-btn court-btn-center">SERIES</button>
+                                    <button class="court-btn court-btn-right">PLY</button>
+                                </div>
                             </div>
                         </div>
                         <div id="gamesListView">
@@ -1060,6 +1062,46 @@ document.addEventListener('DOMContentLoaded', function() {
     flex-direction: unset !important;
     width: 100% !important;
     height: auto !important;
+  }
+}
+</style>
+
+<style>
+@media (max-width: 767px) {
+  .sports-data-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 180px;
+    padding: 20px 0;
+    position: relative;
+  }
+  .court-btn {
+    position: static !important;
+    left: unset !important;
+    right: unset !important;
+    top: unset !important;
+    transform: none !important;
+    margin: 0 6px !important;
+    min-width: 80px;
+    font-size: 1.1rem !important;
+    padding: 10px 0 !important;
+    display: inline-block !important;
+  }
+  .court-btn-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .sidebar-team-main{
+    display:none;
   }
 }
 </style>
