@@ -260,6 +260,7 @@ $today = \Carbon\Carbon::now();
                                     @endif
                             @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
                                     @if( $overorunder !== 'under')
+                                    
                                     <img 
                                     src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
                                     alt="{{ $odd_team_data->game_result }}" 
@@ -270,8 +271,10 @@ $today = \Carbon\Carbon::now();
                                             (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
-                                        }}
 
+                                           
+                                        }}
+                                      
                                     </span>
                                 @elseif( $overorunder === 'under')
                                     
