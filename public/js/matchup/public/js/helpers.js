@@ -1,35 +1,14 @@
 import { highRangePercentageColor } from "../js/config.js";
 import { mediumRangePercentageColor } from "../js/config.js";
 import { lowRangePercentageColor } from "../js/config.js";
-export async function buildJsonFileNameToProcessDinamically(dateStr, Prefix) {
+export function buildJsonFileNameToProcessDinamically(date, Prefix) {
   try {
-    const tryDate = async (date) => {
-      const formatted = date.toISOString().split('T')[0].replaceAll("-", "");
-      const fileName = Prefix + formatted + ".json";
-      try {
-        const response = await fetch(fileName, { method: "HEAD" }); // check if file exists
-        if (response.ok) {
-          return fileName;
-        }
-      } catch (e) {
-        // File not found or network error
-      }
-      return null;
-    };
-
-    let date = new Date(dateStr);
-    let fileName = await tryDate(date);
-
-    if (!fileName) {
-      // Try 1 day back
-      date.setDate(date.getDate() - 1);
-      fileName = await tryDate(date);
-    }
-
+    let fileName = Prefix + date.replaceAll("-", "") + ".json";
+    //  let fileName = Prefix + "updateds" + ".json";
     return fileName;
   } catch (error) {
-    console.error("Error in buildJsonFileNameToProcessDinamically:", error);
-    return null;
+    console.error(error);
+    /*gameView.renderError(error);*/
   }
 }
 export function percentageColor(percentage) {
