@@ -181,7 +181,7 @@ if($startOfWeek == null){
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
                                         }}
-    
+
                                     </span>
                                     <img 
                                     src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
@@ -193,9 +193,9 @@ if($startOfWeek == null){
                                 @else
                                     <span style="margin-top: 8px;">
 
-                                    {{ 
+                                    <!-- {{ 
                                          $odd_team_data->ats
-                                    }}
+                                    }} -->
 
                                 </span>
                             @endif
@@ -205,7 +205,7 @@ if($startOfWeek == null){
 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->game_result) 
                                         : '' 
                                     }}
 
@@ -214,7 +214,7 @@ if($startOfWeek == null){
                                     <span style="margin-top: 8px;">
 
                                     {{ 
-                                         $odd_team_data->ats
+                                         $odd_team_data->game_result
                                     }}
 
                                 </span>
@@ -222,14 +222,14 @@ if($startOfWeek == null){
                         {{-- <span style="margin-top: 8px;">
 
                             {{ 
-                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A' && $odd_team_data->game_result !== 'win') 
                                 ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                 : ' ' 
                             }}
 
                         </span> --}}
 
-                        @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under')
+                        @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under' && $odd_team_data->game_result !== 'win' )
                             @if($odd_team_data->ovun_result === 'under')
                                     <img 
                                     src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
@@ -242,7 +242,7 @@ if($startOfWeek == null){
                                     <span style="margin-top: 8px;">
 
                                         {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A' && $odd_team_data->game_result !== 'win') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
                                         }}
@@ -254,39 +254,24 @@ if($startOfWeek == null){
                     
 
 
-                        @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
-                            @if( $overorunder !== 'under')
-                                    <img 
+                        @if(!empty($odd_team_data->game_result)  && $odd_team_data->game_result === 'win')
+                        {{ 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
+                                            : '' 
+                                        }}            
+                        <img 
                                         src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                         alt="{{ $odd_team_data->game_result }}" 
                                         loading="lazy"   style="width: 23px !important;"
                                         class="desktop-image1">
                                     <span style="margin-top: 8px;">
 
-                                        {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                            : '' 
-                                        }}
+                                   
     
                                     </span>
-                                @elseif( $overorunder === 'under')
-                                    
-                                    <span style="margin-top: 8px;">
-
-                                        {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                            : '' 
-                                        }}
-    
-                                    </span>
-                                    <img 
-                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
-                                        alt="{{ $odd_team_data->game_result }}" 
-                                        loading="lazy"   style="width: 23px !important;"
-                                        class="desktop-image1">
-                                @endif
+                          
+                           
                             
                                 @endif
                         @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
@@ -296,12 +281,12 @@ if($startOfWeek == null){
                                 alt="{{ $odd_team_data->game_result }}" 
                                 loading="lazy"   style="width: 23px !important;"
                                 class="desktop-image1">
-
+<!-- 
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                         ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                         : '' 
-                                    }}
+                                    }} -->
 
                                 </span>
                             @elseif( $overorunder === 'under')
@@ -324,7 +309,7 @@ if($startOfWeek == null){
 
                        
                         @endif
-                                {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ' ' }}</span> --}}
+                                {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->game_result : ' ' }}</span> --}}
                             </span>
                         </div>
                     </div>
