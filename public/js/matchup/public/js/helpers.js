@@ -3,7 +3,23 @@ import { mediumRangePercentageColor } from "../js/config.js";
 import { lowRangePercentageColor } from "../js/config.js";
 export function buildJsonFileNameToProcessDinamically(date, Prefix) {
   try {
-    let fileName = Prefix + date.replaceAll("-", "") + ".json";
+    const fs = require('fs');
+const path = require('path');
+
+let date = new Date();
+let formattedDate = date.toISOString().split('T')[0]; // e.g., "2025-05-27"
+let fileName = Prefix + formattedDate.replaceAll("-", "") + ".json";
+let filePath = path.join(__dirname, fileName);
+
+// Check if today's file exists
+if (!fs.existsSync(filePath)) {
+    // If not, look 1 day back
+    date.setDate(date.getDate() - 1);
+    formattedDate = date.toISOString().split('T')[0];
+    fileName = Prefix + formattedDate.replaceAll("-", "") + ".json";
+    filePath = path.join(__dirname, fileName);
+}
+    // let fileName = Prefix + date.replaceAll("-", "") + ".json";
     //  let fileName = Prefix + "updateds" + ".json";
     return fileName;
   } catch (error) {
