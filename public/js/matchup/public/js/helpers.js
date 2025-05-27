@@ -1,30 +1,35 @@
 import { highRangePercentageColor } from "../js/config.js";
 import { mediumRangePercentageColor } from "../js/config.js";
 import { lowRangePercentageColor } from "../js/config.js";
-export function buildJsonFileNameToProcessDinamically(date, Prefix) {
+export async function buildJsonFileNameToProcessDinamically(dateStr, Prefix) {
   try {
-    const fs = require('fs');
-const path = require('path');
+    const tryDate = async (date) => {
+      const formatted = date.toISOString().split('T')[0].replaceAll("-", "");
+      const fileName = Prefix + formatted + ".json";
+      try {
+        const response = await fetch(fileName, { method: "HEAD" }); // check if file exists
+        if (response.ok) {
+          return fileName;
+        }
+      } catch (e) {
+        // File not found or network error
+      }
+      return null;
+    };
 
-let date = new Date();
-let formattedDate = date.toISOString().split('T')[0]; // e.g., "2025-05-27"
-let fileName = Prefix + formattedDate.replaceAll("-", "") + ".json";
-let filePath = path.join(__dirname, fileName);
+    let date = new Date(dateStr);
+    let fileName = await tryDate(date);
 
-// Check if today's file exists
-if (!fs.existsSync(filePath)) {
-    // If not, look 1 day back
-    date.setDate(date.getDate() - 1);
-    formattedDate = date.toISOString().split('T')[0];
-    fileName = Prefix + formattedDate.replaceAll("-", "") + ".json";
-    filePath = path.join(__dirname, fileName);
-}
-    // let fileName = Prefix + date.replaceAll("-", "") + ".json";
-    //  let fileName = Prefix + "updateds" + ".json";
+    if (!fileName) {
+      // Try 1 day back
+      date.setDate(date.getDate() - 1);
+      fileName = await tryDate(date);
+    }
+
     return fileName;
   } catch (error) {
-    console.error(error);
-    /*gameView.renderError(error);*/
+    console.error("Error in buildJsonFileNameToProcessDinamically:", error);
+    return null;
   }
 }
 export function percentageColor(percentage) {
