@@ -10,8 +10,6 @@ export const searchParams = {    jsonFolder: "/jsonFiles/old/",  // Ensure Larav
 // export const pageUrl = 'http://127.0.0.1:8000/' + "/";
 export const pageUrl = 'https://sportsdata.com' + "/"; 
 
-//https://sportsdata.com/
-
 export const buildJsonFileNameToProcessDinamicallyPrefix = "NBA_GAMES_MRTs_";
 
 export const equivalentVsRoleTable = [
