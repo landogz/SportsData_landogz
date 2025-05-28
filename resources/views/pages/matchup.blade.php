@@ -402,6 +402,12 @@ h5 {
 .container {
     max-width: 1422px !important;
 }
+
+@media only screen and (min-width: 320px) and (max-width: 479px) {
+    #spor {
+         margin-left: 0px !important; 
+    }
+}
 </style>
 
 
@@ -420,18 +426,36 @@ h5 {
         <div class="container">
             <div class="filter-menu">
             <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;">
-                    <div class="row sport-content-title">
-                                <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
-                                   <div class="part-icon">
-                             <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
-                          </div>
-                                </div>
-                                <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
-                                   
-                                </div><div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
-                                <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
+                    <div class="row sport-content-title" style="align-items: center;">
+                        
+                    <div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: left;justify-content: start; ">
+                                <span class="sport-content-conter" style="color: black !important;font-size: 15px;">
                                    <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
                                    </span>
+                                </div>
+                                
+                                <div class="col-xl-6 col-lg-6 d-flex" style="align-items: center;justify-content: center;">
+                                   
+                                </div>
+                                <div class="col-xl-3 col-lg-6 spor " style="text-align: left !important;">
+                                   <div class="part-icon d-flex align-items-center justify-content-center" style="gap: 24px;">
+                                    <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50"
+                                         style="cursor:pointer;"
+                                         onclick="onLogoClick(2, 3)">
+                                    <div class="schedule-dropdown" style="position:relative;display:inline-block;">
+                                        <div class="todays-schedule-header" style="background-color: #C9082A; color: white; padding: 10px 32px; border-radius: 22px; text-align: center; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin: 0; cursor:pointer;" onclick="toggleScheduleDropdown()">Schedule</div>
+                                        <div class="schedule-dropdown-content" id="scheduleDropdown" style="display:none; position:absolute; left:50%; transform:translateX(-50%); top:110%; min-width:220px; background:#fff; border:1px solid #eee; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.10); z-index:1000;">
+                                            <div class="schedule-list" style="max-height:300px; overflow-y:auto;">
+                                                <!-- Games will be added here -->
+                                            </div>
+                                            <div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;">
+                                                <a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <img src="https://sportsdata.com/img/logos/NFL.png" alt="NFL" height="50"
+                                         style="cursor:pointer;"
+                                         onclick="onLogoClick(4, 5)">
                                 </div>
                              </div>
                  </h4>
@@ -439,6 +463,18 @@ h5 {
                     <div class="sports-data-header">
                         <h2>NBA MATCHUPS</h2>
                     </div>
+                </div>
+                <!-- Tab Bar for Mobile View -->
+                <div class="game-tabs-bar d-md-none" style="max-width: 400px; margin: 0 auto 18px auto;">
+                  <div class="tab-bar d-flex justify-content-center align-items-center" style="border: 2px solid #222; border-radius: 6px; background: #fff; overflow: hidden;">
+                    <button class="tab-btn active" style="flex:1; background:none; border:none; font-weight:bold; font-size:1.1em; padding:10px 0; cursor:pointer; color:#222; transition:background 0.2s;">Vitals</button>
+                    <span style="font-weight:bold; color:#222;">|</span>
+                    <button class="tab-btn" style="flex:1; background:none; border:none; font-weight:bold; font-size:1.1em; padding:10px 0; cursor:pointer; color:#222; transition:background 0.2s;">Site</button>
+                    <span style="font-weight:bold; color:#222;">|</span>
+                    <button class="tab-btn" style="flex:1; background:none; border:none; font-weight:bold; font-size:1.1em; padding:10px 0; cursor:pointer; color:#222; transition:background 0.2s;">Prev</button>
+                  </div>
+                  
+                <h5 style="text-align:center; font-weight:600; margin: 18px 0 12px 0;">Vitals Game Data</h5>
                 </div>
             <div id="gamesListView"></div>
         
@@ -503,6 +539,234 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+</script>
+
+<style>
+/* Schedule Dropdown Styles */
+.schedule-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.schedule-dropdown-btn {
+    background-color: #C9082A;
+    color: white;
+    padding: 10px 32px;
+    border-radius: 22px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.schedule-dropdown-btn i {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.schedule-dropdown-btn.active i {
+    transform: rotate(180deg);
+}
+
+.schedule-dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    min-width: 280px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    z-index: 1000;
+    margin-top: 8px;
+}
+
+.schedule-dropdown-content.show {
+    display: block;
+}
+
+.schedule-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.schedule-item {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.schedule-item:hover {
+    background-color: #f5f5f5;
+}
+
+.schedule-item img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.team-info {
+    flex: 1;
+}
+
+.team-info .team-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.team-info .game-time {
+    font-size: 12px;
+    color: #666;
+}
+
+.schedule-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.see-all-games {
+    color: #C9082A;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.see-all-games:hover {
+    color: #a00622;
+    text-decoration: none;
+}
+
+@media (max-width: 767px) {
+    .schedule-dropdown-content {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
+        margin-top: 0;
+    }
+    
+    .schedule-list {
+        max-height: 60vh;
+    }
+}
+</style>
+
+<style>
+.schedule-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 0;
+}
+.schedule-spinner .spinner {
+  border: 4px solid #eee;
+  border-top: 4px solid #C9082A;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+function onScheduleButtonClick() {
+    // NBA default: sport_id=2, league_id=3 (adjust if needed)
+    loadTodayGames(2, 3);
+    toggleScheduleDropdown();
+}
+
+function toggleScheduleDropdown() {
+    const dropdown = document.getElementById('scheduleDropdown');
+    dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function closeDropdown(e) {
+        if (!dropdown.contains(e.target) && !e.target.closest('.todays-schedule-header')) {
+            dropdown.style.display = 'none';
+            document.removeEventListener('click', closeDropdown);
+        }
+    });
+}
+
+function loadTodayGames(sportId, leagueId) {
+    // Show spinner
+    document.querySelector('.schedule-list').innerHTML = `
+      <div class="schedule-spinner"><div class="spinner"></div></div>
+    `;
+    fetch(`/fetch-today-games?sport_id=${sportId}&league_id=${leagueId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.games.length > 0) {
+                const games = data.games.map(g => ({
+                    team1Name: g.away_team.name,
+                    team2Name: g.home_team.name,
+                    team1Logo: g.away_team.logo,
+                    team2Logo: g.home_team.logo,
+                    gameTime: g.home_team.time
+                }));
+                populateScheduleItems(games);
+            } else {
+                populateScheduleItems([]);
+                document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No games found.</div>';
+            }
+        })
+        .catch(err => {
+            populateScheduleItems([]);
+            document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">Error loading games.</div>';
+        });
+}
+
+function populateScheduleItems(games) {
+    const scheduleList = document.querySelector('.schedule-list');
+    scheduleList.innerHTML = '';
+    games.forEach(game => {
+        const item = document.createElement('div');
+        item.className = 'schedule-item';
+        item.style.padding = '10px 16px';
+        item.style.cursor = 'pointer';
+        item.style.display = 'flex';
+        item.style.alignItems = 'center';
+        item.style.gap = '10px';
+        item.onmouseover = () => item.style.background = '#f5f5f5';
+        item.onmouseout = () => item.style.background = '';
+        item.innerHTML = `
+            <img src="${game.team1Logo}" alt="${game.team1Name}" style="width:24px;height:24px;object-fit:contain;">
+            <span style="font-size:13px;font-weight:600;">${game.team1Name} vs ${game.team2Name}</span>
+            <span style="font-size:12px;color:#666;margin-left:auto;">${game.gameTime}</span>
+            <img src="${game.team2Logo}" alt="${game.team2Name}" style="width:24px;height:24px;object-fit:contain;">
+        `;
+        scheduleList.appendChild(item);
+    });
+}
+
+function onLogoClick(sportId, leagueId) {
+    loadTodayGames(sportId, leagueId);
+    // Open the dropdown if not already open
+    const dropdown = document.getElementById('scheduleDropdown');
+    if (dropdown.style.display !== 'block') {
+        dropdown.style.display = 'block';
+    }
+}
 </script>
 
  
