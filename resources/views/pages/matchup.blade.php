@@ -443,7 +443,11 @@ h5 {
                                          style="cursor:pointer;"
                                          onclick="onLogoClick(2, 3)">
                                     <div class="schedule-dropdown" style="position:relative;display:inline-block;">
-                                        <div class="todays-schedule-header" style="background-color: #C9082A; color: white; padding: 10px 32px; border-radius: 22px; text-align: center; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin: 0; cursor:pointer;" onclick="toggleScheduleDropdown()">Schedule</div>
+                                        <div class="todays-schedule-header"
+                                             style="background-color: #C9082A; color: white; padding: 10px 32px; border-radius: 22px; text-align: center; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin: 0; cursor:pointer;"
+                                             onclick="onScheduleButtonClick()">
+                                            Schedule
+                                        </div>
                                         <div class="schedule-dropdown-content" id="scheduleDropdown" style="display:none; position:absolute; left:50%; transform:translateX(-50%); top:110%; min-width:220px; background:#fff; border:1px solid #eee; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.10); z-index:1000;">
                                             <div class="schedule-list" style="max-height:300px; overflow-y:auto;">
                                                 <!-- Games will be added here -->
@@ -652,6 +656,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 @media (max-width: 767px) {
     .schedule-dropdown-content {
+        height: 162px;
         position: fixed;
         top: auto;
         bottom: 0;
@@ -661,6 +666,8 @@ document.addEventListener('DOMContentLoaded', function() {
         width: 100%;
         border-radius: 12px 12px 0 0;
         margin-top: 0;
+        background: #fff !important;   /* <-- Add this line */
+        box-shadow: 0 -2px 16px rgba(0,0,0,0.12); /* Optional: subtle shadow for separation */
     }
     
     .schedule-list {
@@ -713,16 +720,42 @@ function loadTodayGames(sportId, leagueId) {
     document.querySelector('.schedule-list').innerHTML = `
       <div class="schedule-spinner"><div class="spinner"></div></div>
     `;
+
+    // Set today's date at the top of the dropdown
+    const dropdown = document.getElementById('scheduleDropdown');
+    let dateDiv = document.getElementById('schedule-date-today');
+    if (!dateDiv) {
+        dateDiv = document.createElement('div');
+        dateDiv.id = 'schedule-date-today';
+        dateDiv.style.textAlign = 'center';
+        dateDiv.style.fontWeight = 'bold';
+        dateDiv.style.fontSize = '15px';
+        dateDiv.style.padding = '8px 0 4px 0';
+        dateDiv.style.letterSpacing = '1px';
+        dropdown.insertBefore(dateDiv, dropdown.firstChild);
+    }
+    // Format date as 'Wed 05/28'
+    const today = new Date();
+    const day = today.toLocaleDateString('en-US', { weekday: 'short' });
+    const month = (today.getMonth() + 1).toString().padStart(2, '0');
+    const date = today.getDate().toString().padStart(2, '0');
+    dateDiv.textContent = `${day} ${month}/${date}`;
+
     fetch(`/fetch-today-games?sport_id=${sportId}&league_id=${leagueId}`)
         .then(response => response.json())
         .then(data => {
             if (data.success && data.games.length > 0) {
                 const games = data.games.map(g => ({
+                    team1Rot: g.away_team.rot,
+                    team1Abbr: g.away_team.abbr,
                     team1Name: g.away_team.name,
-                    team2Name: g.home_team.name,
                     team1Logo: g.away_team.logo,
+                    team1Total: g.away_team.total, // or g.away_team.total/ov_un
+                    team2Rot: g.home_team.rot,
+                    team2Abbr: g.home_team.abbr,
+                    team2Name: g.home_team.name,
                     team2Logo: g.home_team.logo,
-                    gameTime: g.home_team.time
+                    team2Spread: g.home_team.spread, // or g.home_team.spread/game
                 }));
                 populateScheduleItems(games);
             } else {
@@ -742,18 +775,27 @@ function populateScheduleItems(games) {
     games.forEach(game => {
         const item = document.createElement('div');
         item.className = 'schedule-item';
-        item.style.padding = '10px 16px';
+        item.style.padding = '8px 0';
         item.style.cursor = 'pointer';
-        item.style.display = 'flex';
-        item.style.alignItems = 'center';
-        item.style.gap = '10px';
-        item.onmouseover = () => item.style.background = '#f5f5f5';
-        item.onmouseout = () => item.style.background = '';
+        item.style.display = 'block';
+        item.style.borderBottom = '1px solid #eee';
+        item.style.backgroundColor = '#fff';
+
+        let cleanTotal = (game.team1Total || '').replace(/^[ouOU]/, '');
+
         item.innerHTML = `
-            <img src="${game.team1Logo}" alt="${game.team1Name}" style="width:24px;height:24px;object-fit:contain;">
-            <span style="font-size:13px;font-weight:600;">${game.team1Name} vs ${game.team2Name}</span>
-            <span style="font-size:12px;color:#666;margin-left:auto;">${game.gameTime}</span>
-            <img src="${game.team2Logo}" alt="${game.team2Name}" style="width:24px;height:24px;object-fit:contain;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 16px;">
+                <span style="font-size:13px;width:32px;text-align:left;">${game.team1Rot || ''}</span>
+                <img src="${game.team1Logo}" alt="${game.team1Abbr || ''}" style="width:24px;height:24px;object-fit:contain;">
+                <span style="font-size:15px;font-weight:700;margin:0 6px;">${game.team1Abbr || game.team1Name}</span>
+                <span style="font-size:15px;font-weight:600;color:#222;margin-left:auto;">${cleanTotal}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 16px;">
+                <span style="font-size:13px;width:32px;text-align:left;">${game.team2Rot || ''}</span>
+                <img src="${game.team2Logo}" alt="${game.team2Abbr || ''}" style="width:24px;height:24px;object-fit:contain;">
+                <span style="font-size:15px;font-weight:700;margin:0 6px;">${game.team2Abbr || game.team2Name}</span>
+                <span style="font-size:15px;font-weight:600;color:#222;margin-left:auto;">${game.team2Spread || ''}</span>
+            </div>
         `;
         scheduleList.appendChild(item);
     });
