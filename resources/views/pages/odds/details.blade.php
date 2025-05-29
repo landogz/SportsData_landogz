@@ -177,7 +177,7 @@ $today = \Carbon\Carbon::now();
                                 
                                 @endif
                                         
-                                @if(Str::contains($odd_team_data->ats ?? '', 'OT'))
+                                @if (Str::contains($odd_team_data->ats ?? '', 'OT') &&($odd[0]->league_id ?? null) != 5)
                                     <span style="margin-top: 8px;">
 
                                         {{ 
@@ -232,22 +232,38 @@ $today = \Carbon\Carbon::now();
                                             class="desktop-image1">
                                         <span style="margin-top: 8px;">
 
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
-                                            }}
+                                        {{ 
+    !is_null($odd_team_data->score_event_id) 
+        ? (
+            $odd[0]->league_id == 5
+                ? ($odd_team_data->ats2 !== 'N/A'
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2)
+                    : '')
+                : ($odd_team_data->ats !== 'N/A'
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats)
+                    : '')
+        )
+        : ''
+}}
         
                                         </span>
                                     @elseif( $overorunder === 'under')
                                         
                                         <span style="margin-top: 8px;">
 
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
-                                            }}
+                                        {{
+    (!is_null($odd_team_data->score_event_id)) 
+        ? (
+            $odd[0]->league_id == 5 
+                ? ($odd_team_data->ats2 !== 'N/A' 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
+                    : '')
+                : ($odd_team_data->ats !== 'N/A' 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                    : '')
+        )
+        : ''
+}}
         
                                         </span>
                                         <img 
@@ -260,7 +276,6 @@ $today = \Carbon\Carbon::now();
                                     @endif
                             @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
                                     @if( $overorunder !== 'under')
-                                    
                                     <img 
                                     src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
                                     alt="{{ $odd_team_data->game_result }}" 
@@ -271,10 +286,8 @@ $today = \Carbon\Carbon::now();
                                             (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
-
-                                           
                                         }}
-                                      
+
                                     </span>
                                 @elseif( $overorunder === 'under')
                                     
