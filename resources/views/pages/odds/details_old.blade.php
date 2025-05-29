@@ -256,7 +256,7 @@ if($startOfWeek == null){
 
                         @if(!empty($odd_team_data->game_result)  && $odd_team_data->game_result === 'win')
                         {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats2 !== 'N/A') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
                                             : '' 
                                         }}            
