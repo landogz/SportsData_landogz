@@ -8,7 +8,7 @@
 
 <div class="single-sidebar" style="display: flex;justify-content: center;flex-direction: column;    align-items: center;">
     {{-- <h4 class="title">Conference Tipoff</h4> --}}
-    <img src="{{ asset('img/blog/finals.jpg') }}" alt="" style="width: 90%;height: auto;">
+    <img src="{{ asset('img/blog/finals - Copy.jpg') }}" alt="" style="width: 90%;height: auto;">
     <h4 class="" style="margin-top: 20px;">Conference Finals</h4>
     {{-- <img src="{{ asset('img/blog/four1.jpg') }}" alt="" style="width: 80%;height: auto;"><br>
     <img src="{{ asset('img/blog/four3.jpg') }}" alt="" style="width: 80%;height: auto;"> --}}
