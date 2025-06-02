@@ -42,6 +42,7 @@ class GameView {
 
             let teamID = element[1].iTeamID; // Extract team ID dynamically
             let teamID2 = element[1].iFoeID;
+            console.log(element);
             try {
                 const response = await fetch('/getLogo', {
                     method: "POST",
