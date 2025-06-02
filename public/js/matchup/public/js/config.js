@@ -7,6 +7,7 @@ export const searchParams = {
 };
 
 // Use Laravel's environment URL dynamically (Change this manually if needed)
+//test
 // export const pageUrl = 'http://test.sportsdataodds.com' + "/";
 // export const pageUrl = 'http://127.0.0.1:8000/' + "/";
 export const pageUrl = 'https://sportsdata.com' + "/"; 
