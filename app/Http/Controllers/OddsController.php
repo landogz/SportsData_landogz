@@ -395,7 +395,52 @@ class OddsController extends Controller
                                     endif; 
                                 endif;
                             endif;
+                            // END NHL
 
+                            // START MLB
+                            elseif((int)$odd->league_id === 55):
+                                $total_score = ((int)$away_score + (int)$home_score);
+                                if((int)$odd->game < 0):
+                                  
+                                    $row_score = 0;
+                                    $other_score = 0;
+                                    if($odd->side == 'AWAY'):
+                                        $row_score = $away_score;
+                                        $other_score = $home_score;
+                                    else:
+                                        $row_score = $home_score;
+                                        $other_score = $away_score;
+                                    endif;
+                                    $other_diff_score = $other_score;
+                                    $diff_score = ((int)$row_score );
+                                    if($diff_score > $other_diff_score):
+                                        $odd['game_result']= 'win';
+                                        $odd['testscore'] = 2221;
+                                        $odd['ats2'] = substr($odd->team_name, 0, 3).' W';
+                                    
+                                   
+                         
+                                    endif;
+                                else:
+                                  
+    
+                                    if($total_score == 0):
+                                        $odd['ats'] = '';
+                                    else:
+                                        if($total_score == $ovun):
+                                            $odd['ats'] = 'Push '.$ovun ;
+                                            $odd['ovun_result'] = 'push';
+                                        elseif($total_score > $ovun):
+                                            $odd['ats'] = 'Ovr '.$ovun;
+                                            $odd['ovun_result'] = 'over';
+                                        else:
+                                            $odd['ats'] = 'Und '.$ovun;
+                                            $odd['ovun_result'] = 'under';
+                                        endif; 
+                                    endif;
+                                endif;
+
+                            //END MLB
                          
                             // elseif ((int)$odd->league_id === 5):
 

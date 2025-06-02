@@ -175,10 +175,11 @@ if($startOfWeek == null){
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                 @if($odd_team_data->ovun_result !== 'under')
                                     <span style="margin-top: 8px;">
+                                        12
 
                                         {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats2 !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
                                             : '' 
                                         }}
 
@@ -220,7 +221,7 @@ if($startOfWeek == null){
                                 </span>
                             @endif -->
                         {{-- <span style="margin-top: 8px;">
-
+2
                             {{ 
                                 (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A' && $odd_team_data->game_result !== 'win') 
                                 ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
@@ -240,7 +241,7 @@ if($startOfWeek == null){
 
                                     
                                     <span style="margin-top: 8px;">
-
+3
                                         {{ 
                                             (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A' && $odd_team_data->game_result !== 'win') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
@@ -255,6 +256,7 @@ if($startOfWeek == null){
 
 
                         @if(!empty($odd_team_data->game_result)  && $odd_team_data->game_result === 'win')
+                        4
                         {{ 
                                             (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats2 !== 'N/A') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
@@ -276,6 +278,7 @@ if($startOfWeek == null){
                                 @endif
                         @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'push')
                                 @if( $overorunder !== 'under')
+                                5
                                 <img 
                                 src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
                                 alt="{{ $odd_team_data->game_result }}" 
@@ -292,7 +295,7 @@ if($startOfWeek == null){
                             @elseif( $overorunder === 'under')
                                 
                                 <span style="margin-top: 8px;">
-
+6
                                     {{ 
                                         (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                         ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
@@ -309,6 +312,7 @@ if($startOfWeek == null){
 
                        
                         @endif
+                        7
                                 {{-- <span>{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->game_result : ' ' }}</span> --}}
                             </span>
                         </div>
