@@ -452,9 +452,9 @@ h5 {
                                             <div class="schedule-list" style="max-height:300px; overflow-y:auto;">
                                                 <!-- Games will be added here -->
                                             </div>
-                                            <div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;">
+                                            <!-- <div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;">
                                                 <a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </div>
                                     <img src="https://sportsdata.com/img/logos/NFL.png" alt="NFL" height="50"
@@ -721,29 +721,47 @@ function loadTodayGames(sportId, leagueId) {
       <div class="schedule-spinner"><div class="spinner"></div></div>
     `;
 
-    // Set today's date at the top of the dropdown
-    const dropdown = document.getElementById('scheduleDropdown');
-    let dateDiv = document.getElementById('schedule-date-today');
-    if (!dateDiv) {
-        dateDiv = document.createElement('div');
-        dateDiv.id = 'schedule-date-today';
-        dateDiv.style.textAlign = 'center';
-        dateDiv.style.fontWeight = 'bold';
-        dateDiv.style.fontSize = '15px';
-        dateDiv.style.padding = '8px 0 4px 0';
-        dateDiv.style.letterSpacing = '1px';
-        dropdown.insertBefore(dateDiv, dropdown.firstChild);
+    // Helper to set the date at the top in short format
+    function setScheduleDateShortFromString(dateString) {
+        const dropdown = document.getElementById('scheduleDropdown');
+        let dateDiv = document.getElementById('schedule-date-today');
+        if (!dateDiv) {
+            dateDiv = document.createElement('div');
+            dateDiv.id = 'schedule-date-today';
+            dateDiv.style.textAlign = 'center';
+            dateDiv.style.fontWeight = 'bold';
+            dateDiv.style.fontSize = '15px';
+            dateDiv.style.padding = '8px 0 4px 0';
+            dateDiv.style.letterSpacing = '1px';
+            dropdown.insertBefore(dateDiv, dropdown.firstChild);
+        }
+        let d;
+        if (dateString && /^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+            // Parse as YYYY-MM-DD for cross-browser compatibility
+            const parts = dateString.split('-');
+            d = new Date(parts[0], parts[1] - 1, parts[2]);
+        } else if (dateString) {
+            // Remove ordinal suffixes (st, nd, rd, th) from day
+            const cleaned = dateString.replace(/(\d{1,2})(st|nd|rd|th)/, '$1');
+            d = new Date(cleaned);
+            if (isNaN(d.getTime())) {
+                d = new Date();
+            }
+        } else {
+            d = new Date();
+        }
+        // Format: Mon 06/02
+        const weekday = d.toLocaleDateString('en-US', { weekday: 'short' });
+        const month = (d.getMonth() + 1).toString().padStart(2, '0');
+        const day = d.getDate().toString().padStart(2, '0');
+        dateDiv.textContent = `${weekday} ${month}/${day}`;
     }
-    // Format date as 'Wed 05/28'
-    const today = new Date();
-    const day = today.toLocaleDateString('en-US', { weekday: 'short' });
-    const month = (today.getMonth() + 1).toString().padStart(2, '0');
-    const date = today.getDate().toString().padStart(2, '0');
-    dateDiv.textContent = `${day} ${month}/${date}`;
 
     fetch(`/fetch-today-games?sport_id=${sportId}&league_id=${leagueId}`)
         .then(response => response.json())
         .then(data => {
+            // Use the 'date' field from the response if present
+            setScheduleDateShortFromString(data.date);
             if (data.success && data.games.length > 0) {
                 const games = data.games.map(g => ({
                     team1Rot: g.away_team.rot,
@@ -758,14 +776,88 @@ function loadTodayGames(sportId, leagueId) {
                     team2Spread: g.home_team.spread, // or g.home_team.spread/game
                 }));
                 populateScheduleItems(games);
+                // Always show See All Games
+                document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
             } else {
-                populateScheduleItems([]);
-                document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No games found.</div>';
+                // NBA: sportId=2, leagueId=3
+                if (sportId == 2 && leagueId == 3) {
+                    fetch(`/fetch-next-game?sport_id=${sportId}&league_id=${leagueId}`)
+                        .then(response => response.json())
+                        .then(nextData => {
+                            setScheduleDateShortFromString(nextData.date);
+                            if (nextData.success && nextData.games && nextData.games.length > 0) {
+                                const games = nextData.games.map(g => ({
+                                    team1Rot: g.away_team.rot,
+                                    team1Abbr: g.away_team.abbr,
+                                    team1Name: g.away_team.name,
+                                    team1Logo: g.away_team.logo,
+                                    team1Total: g.away_team.total,
+                                    team2Rot: g.home_team.rot,
+                                    team2Abbr: g.home_team.abbr,
+                                    team2Name: g.home_team.name,
+                                    team2Logo: g.home_team.logo,
+                                    team2Spread: g.home_team.spread,
+                                }));
+                                populateScheduleItems(games);
+                                // Always show See All Games
+                                document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                            } else {
+                                document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No Games Available</div>';
+                                document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                            }
+                        })
+                        .catch(() => {
+                            setScheduleDateShortFromString();
+                            document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No Games Available</div>';
+                            document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                        });
+                }
+                // NFL: sportId=4, leagueId=5
+                else if (sportId == 4 && leagueId == 5) {
+                    fetch(`/fetch-next-nfl-game?sport_id=${sportId}&league_id=${leagueId}`)
+                        .then(response => response.json())
+                        .then(nextData => {
+                            setScheduleDateShortFromString(nextData.date);
+                            if (nextData.success && nextData.games && nextData.games.length > 0) {
+                                const games = nextData.games.map(g => ({
+                                    team1Rot: g.away_team.rot,
+                                    team1Abbr: g.away_team.abbr,
+                                    team1Name: g.away_team.name,
+                                    team1Logo: g.away_team.logo,
+                                    team1Total: g.away_team.total,
+                                    team2Rot: g.home_team.rot,
+                                    team2Abbr: g.home_team.abbr,
+                                    team2Name: g.home_team.name,
+                                    team2Logo: g.home_team.logo,
+                                    team2Spread: g.home_team.spread,
+                                }));
+                                populateScheduleItems(games);
+                                // Always show See All Games
+                                document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                            } else {
+                                document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No Games Available</div>';
+                                document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                            }
+                        })
+                        .catch(() => {
+                            setScheduleDateShortFromString();
+                            document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No Games Available</div>';
+                            document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                        });
+                }
+                // Default fallback for other sports/leagues
+                else {
+                    setScheduleDateShortFromString();
+                    document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">No Games Available</div>';
+                    document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
+                }
             }
         })
         .catch(err => {
+            setScheduleDateShortFromString();
             populateScheduleItems([]);
             document.querySelector('.schedule-list').innerHTML = '<div style="padding:12px;text-align:center;color:#888;">Error loading games.</div>';
+            document.querySelector('.schedule-list').insertAdjacentHTML('beforeend', '<div class="schedule-footer" style="padding:10px 0; border-top:1px solid #eee; text-align:center;"><a href="#" class="see-all-games" style="color:#C9082A; text-decoration:none; font-weight:600; font-size:14px;">See All Games</a></div>');
         });
 }
 
