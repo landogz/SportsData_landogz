@@ -254,8 +254,8 @@ if($startOfWeek == null){
                         @if(!empty($odd_team_data->game_result)  && $odd_team_data->game_result === 'win')
                       
                         {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats2 !== 'N/A') 
-                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
+                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
                                         }}            
                         <img 
@@ -346,7 +346,11 @@ if($startOfWeek == null){
                                     @endif
                                 </span>
                                 <span class="desktop-text35">
-                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }}  {{$odd_team_data->game_price}}
+                                @if((int) $odd_team_data->league_id === 7 && $odd_team_data->money_line === '+0')
+                                    pk
+                                @else
+                                {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
+                                @endif
                                 </span> 
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
@@ -354,16 +358,12 @@ if($startOfWeek == null){
                             <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
                                 <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
                                 <span class="desktop-text35">
-                                    @if((int)$odd_team_data->league_id == 9)
-                                    @if($odd_team_data->money_line == '+0')
-                                    pk 
-                                    @else
-                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . $odd_team_data->nhlpuckline : $odd_team_data->nhlpuckline }} 
-                                    {{ $odd_team_data->money_line }} 
-                                    
-                                    @endif
-                                    @else
-                                    {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
+                                    @if((int)$odd_team_data->league_id == 5)
+                                    @if((int) $odd_team_data->league_id === 5 && $odd_team_data->money_line === '+0')
+                                    pk
+                                     @else
+                                    {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
+                                    @endif 
                                     
                                     @endif
                                 </span>
