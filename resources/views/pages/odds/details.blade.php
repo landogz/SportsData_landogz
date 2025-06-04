@@ -158,21 +158,22 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                     @if($odd_team_data->ovun_result !== 'under')
-                                        <span style="margin-top: 8px;">
-
-                                            {{ 
-                                                (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                                : '' 
-                                            }}
-        
-                                        </span>
+                                    
                                         <img 
                                         src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                         alt="{{ $odd_team_data->ovun_result }}" 
                                         loading="lazy" 
                                         style="width: 31px !important;"
-                                        class="desktop-image1">
+                                        class="desktop-image1">    
+                                        <span style="margin-top: 8px;">
+
+                                    {{ 
+                                        (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                        ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                        : '' 
+                                    }}
+
+</span>
                                     @endif
                                 
                                 @endif
@@ -225,6 +226,15 @@ $today = \Carbon\Carbon::now();
 
                             @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
                                 @if( $overorunder !== 'under')
+                                <span style="margin-top: 8px;">
+
+                                {{ 
+                                    (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                                    : '' 
+                                }}
+
+                                </span>
                                         <img 
                                             src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                             alt="{{ $odd_team_data->game_result }}" 
@@ -232,19 +242,8 @@ $today = \Carbon\Carbon::now();
                                             class="desktop-image1">
                                         <span style="margin-top: 8px;">
 
-                                        {{ 
-    !is_null($odd_team_data->score_event_id) 
-        ? (
-            $odd[0]->league_id == 5
-                ? ($odd_team_data->ats2 !== 'N/A'
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2)
-                    : '')
-                : ($odd_team_data->ats !== 'N/A'
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats)
-                    : '')
-        )
-        : ''
-}}
+
+
         
                                         </span>
                                     @elseif( $overorunder === 'under')
@@ -256,21 +255,23 @@ $today = \Carbon\Carbon::now();
         ? (
             $odd[0]->league_id == 5 
                 ? ($odd_team_data->ats2 !== 'N/A' 
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats2) 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                     : '')
                 : ($odd_team_data->ats !== 'N/A' 
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->at) 
                     : '')
         )
         : ''
 }}
         
                                         </span>
+                                        
                                         <img 
                                             src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                             alt="{{ $odd_team_data->game_result }}" 
                                             loading="lazy"   style="width: 23px !important;"
                                             class="desktop-image1">
+                                            
                                     @endif
                                 
                                     @endif
@@ -354,6 +355,11 @@ $today = \Carbon\Carbon::now();
                                 @else
                                 {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
                                 <!-- for MLB' -->
+                                @endif
+                                @if($odd_team_data->league_id == 5)
+                                <span class="desktop-text35">
+                                {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
+                                    </span>
                                 @endif
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
@@ -496,11 +502,13 @@ $today = \Carbon\Carbon::now();
                                 style="width: 31px !important;"
                                 class="desktop-image1">
                         @endif
-                    
+                    aaaa
 
 
                         @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
-                            <img
+                            
+                        
+                        <img
                                 src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                 alt="{{ $odd_team_data->game_result }}" 
                                 loading="lazy"   style="width: 23px !important;margin-top: -9px;"
