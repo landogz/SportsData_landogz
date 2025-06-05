@@ -502,8 +502,6 @@ $today = \Carbon\Carbon::now();
                                 style="width: 31px !important;"
                                 class="desktop-image1">
                         @endif
-                    aaaa
-
 
                         @if(!empty($odd_team_data->game_result) && $odd_team_data->game_result !== 'N/A' && $odd_team_data->game_result === 'win')
                             
