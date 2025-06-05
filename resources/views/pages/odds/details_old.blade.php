@@ -356,12 +356,17 @@ if($startOfWeek == null){
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
                             <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
                             <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
-                                <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
+                            @if($odd_team_data->league_id == 5)
+                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_ov_un_price === '+0' || $odd_team_data->first_half_ov_un_price === '-0') ? 'pk' : $odd_team_data->first_half_ov_un_price) }}</span>
+                            @else
+                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
+                            @endif
                                 <span class="desktop-text35">
                                     @if((int)$odd_team_data->league_id == 5)
                                     @if((int) $odd_team_data->league_id === 5 && $odd_team_data->money_line === '+0')
                                     pk
                                      @else
+                                    
                                     {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
                                     @endif 
                                     

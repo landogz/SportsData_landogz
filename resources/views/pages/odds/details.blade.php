@@ -358,8 +358,10 @@ $today = \Carbon\Carbon::now();
                                 @endif
                                 @if($odd_team_data->league_id == 5)
                                 <span class="desktop-text35">
+                                    
                                 {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
-                                    </span>
+                                    qqqq
+                            </span>
                                 @endif
                             @else
                             <span class="desktop-text31">{{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</span>
