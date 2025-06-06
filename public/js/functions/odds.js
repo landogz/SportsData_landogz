@@ -21,6 +21,7 @@ $(document).ready(function(){
         // dataType: 'JSON', 
         success:function(response){
             $('#odds-details').html(response);
+            styleScoreCards();
             $('#option_week').html(`
                 <a href="javascript:void(0)" class="sport-content-conter selected-sport" data-sportid="0" data-week="yesterday"  data-default="1" >Yesterday</a>
                 <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
@@ -157,6 +158,7 @@ else{
             // dataType: 'JSON', 
             success:function(response){
                 $('#odds-details').html(response);
+                styleScoreCards();
             },
             error: function(errResponse) {
                 $('#odds-details').html(errResponse);
@@ -266,6 +268,7 @@ else{
             // dataType: 'JSON', 
             success:function(response){
                 $('#odds-details').html(response);
+                styleScoreCards();
             },
             error: function(errResponse) {
                 $('#odds-details').html(errResponse);
@@ -348,6 +351,8 @@ if (key === 'game') {
         $('.page-container05,.ats').css('padding-left', '0');
     }
 
+    
+
 
 } else if (key === '1stH') {
     title_row_1.text('1stHalf');
@@ -361,12 +366,22 @@ if (key === 'game') {
 
          // Check for mobile view
          if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
-            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+            page_container_04.css('padding-left', '0'); // Portrait: No padding  
+            
+            
+        
+        $('.page-container04').css('width', '25%');
+        $('.page-text').css('width', '20%');
+        $('.page-text01').css('width', '20%'); 
+
+
         $('.page-container05,.ats').css('padding-left', '0');
         } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
             page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
             $('.page-container05,.ats').css('padding-left', '0');
         }
+
+  
 
 
 } else if (key === 'mline') {
@@ -383,10 +398,16 @@ if (key === 'game') {
          if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
             page_container_04.css('padding-left', '0'); // Portrait: No padding        
         $('.page-container05,.ats').css('padding-left', '0');
+        
+        $('.page-container04').css('width', '25%');
+        $('.page-text').css('width', '20%');
+        $('.page-text01').css('width', '20%'); 
+
         } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
             page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
             $('.page-container05,.ats').css('padding-left', '0');
         }
+
 
 }
 
@@ -410,6 +431,7 @@ else if (key === '1stP') {
         }
 
 
+
 }else if (key === 'PLine') {
     title_row_1.text('PLine');
     title_row_2.text('');
@@ -428,6 +450,7 @@ else if (key === '1stP') {
             $('.page-container05,.ats').css('padding-left', '0');
         }
 
+     
 
 }
 
@@ -443,7 +466,13 @@ else if (key === '1st5') {
 
          // Check for mobile view
          if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
-            page_container_04.css('padding-left', '0'); // Portrait: No padding        
+            page_container_04.css('padding-left', '0'); // Portrait: No padding     
+
+        
+            $('.page-container04').css('width', '25%');
+            $('.page-text').css('width', '20%');
+            $('.page-text01').css('width', '20%'); 
+
         $('.page-container05,.ats').css('padding-left', '0');
         } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
             page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
@@ -464,14 +493,23 @@ else if (key === '1st5') {
          if (window.matchMedia("(orientation: portrait) and (max-width: 768px)").matches) {
             page_container_04.css('padding-left', '0'); // Portrait: No padding        
         $('.page-container05,.ats').css('padding-left', '0');
+        
+        
+        $('.page-container04').css('width', '25%');
+        $('.page-text').css('width', '20%');
+        $('.page-text01').css('width', '20%'); 
+        
         } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
             page_container_04.css('padding-left', '0'); // Landscape: 67px padding  
             $('.page-container05,.ats').css('padding-left', '0');
         }
 
+
+
 }
 
  else if (key === 'scores') {
+    // alert('scores');
     title_row_1.text('HT');
     title_row_2.text('FNL');
     $('.page-text07.data_row, .page-container05').show(); // Hide the specified elements
@@ -486,10 +524,15 @@ else if (key === '1st5') {
     
     page_text06.css('width', '25%'); // Set the width to 25%
     page_container_04.css('width', '25%'); // Set the width to 25%
-    $('.page-container05, .page-text07, .atsdata').css('width', '25%');
+    $('.page-text07, .atsdata').css('width', '25%');
 
-    $('.ats').addClass('hidden'); // Hide
-    $('.atsdata').addClass('hidden'); // Hide
+$('.page-container05').css('width', '15%');
+$('.page-text').css('width', '27%');
+$('.ats').css('display', 'flex');
+    // $('.ats').addClass('hidden'); // Hide
+    // $('.atsdata').addClass('hidden'); // Hide
+    $('.ats').removeClass('hidden'); // Hide
+    $('.atsdata').removeClass('hidden'); // Hide
 
     } else if (window.matchMedia("(orientation: landscape) and (max-width: 1024px)").matches) {
         page_container_04.css('padding-left', '60px'); // Landscape: 67px padding  
@@ -514,6 +557,10 @@ else if (key === '1st5') {
     
     $('.ats').removeClass('hidden'); // Hide
     $('.atsdata').removeClass('hidden'); // Hide
+
+    $('.page-container05').css('width', 'unset');
+$('.page-text').css('width', '20%');
+$('.page-text01').css('width', '20%'); 
 }
 }
 
