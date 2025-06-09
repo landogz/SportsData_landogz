@@ -357,7 +357,7 @@ if($startOfWeek == null){
                             <span class="desktop-text32">{{ ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0') ? 'pk' : $odd_team_data->last_hour_value }}</span>
                             <span class="desktop-text33">{{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</span>
                             @if($odd_team_data->league_id == 5)
-                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_ov_un_price === '+0' || $odd_team_data->first_half_ov_un_price === '-0') ? 'pk' : $odd_team_data->first_half_ov_un_price) }}</span>
+                            <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_money_line === '+0' || $odd_team_data->first_half_money_line === '-0') ? 'pk' : $odd_team_data->first_half_money_line) }}</span>
                             @else
                             <span class="desktop-text34">{{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}</span>
                             @endif
