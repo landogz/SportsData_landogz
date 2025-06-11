@@ -666,14 +666,25 @@ h5 {
                                     <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
                                 </div>
                             </div>
-                            <div class="sports-data-header" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
-                                <div class="court-btn-row">
-                                    <button class="court-btn court-btn-left">YTD</button>
-                                    <button class="court-btn court-btn-center">SERIES</button>
-                                    <button class="court-btn court-btn-right">PLY</button>
+                            <div class="sports-data-header" id="aiImageArea" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
+                                <div id="aiImageContent" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
+                                    <div class="court-btn-row">
+                                        <button class="court-btn court-btn-left">YTD</button>
+                                        <button class="court-btn court-btn-center">SERIES</button>
+                                        <button class="court-btn court-btn-right">PLY</button>
+                                    </div>
+                                </div>
+                                <div id="ytdInfoBox" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <button id="closeYtdInfo" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #333; cursor: pointer;">&times;</button>
+                                        <b style="font-size: 1.5rem;">YTD = Year To Date</b>
+                                        <br>
+                                        <span style="font-size: 1.1rem;">the YTD results are a comprehensive tabulation of a team's performance in the roles displayed</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                         <div id="gamesListView">
                             <!-- Today's Schedule Panel is now handled by gameView.js -->
                         </div>
@@ -1105,4 +1116,43 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 }
 </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function fadeIn(el) {
+        el.style.display = 'flex';
+        setTimeout(function() {
+            el.style.opacity = 1;
+        }, 10);
+    }
+    function fadeOut(el, callback) {
+        el.style.opacity = 0;
+        setTimeout(function() {
+            el.style.display = 'none';
+            if (callback) callback();
+        }, 400);
+    }
+
+    const ytdBtn = document.querySelector('.court-btn-left');
+    const aiImageContent = document.getElementById('aiImageContent');
+    const ytdInfoBox = document.getElementById('ytdInfoBox');
+    if (ytdBtn && aiImageContent && ytdInfoBox) {
+        ytdBtn.addEventListener('click', function() {
+            fadeOut(aiImageContent, function() {
+                fadeIn(ytdInfoBox);
+            });
+        });
+    }
+    document.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'closeYtdInfo') {
+            fadeOut(ytdInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
+    });
+    // Ensure both have transition for fade
+    aiImageContent.style.transition = 'opacity 0.4s';
+    ytdInfoBox.style.transition = 'opacity 0.4s';
+});
+</script>
 
