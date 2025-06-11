@@ -689,27 +689,6 @@ h5 {
                                         </div>
                                         
                                         <!-- Win-Loss Table -->
-                                        <!-- <div style="display: flex; justify-content: center; margin-bottom: 18px;">
-                                            <table style="background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-collapse: separate; border-spacing: 0; min-width: 320px;">
-                                                <tr>
-                                                    <th style="padding: 8px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">Win - Loss</th>
-                                                    <th style="padding: 8px 18px;"></th>
-                                                    <th style="padding: 8px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">Win - Loss</th>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">18-22</td>
-                                                    <td style="padding: 4px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</td>
-                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">16-23</td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">21-18</td>
-                                                    <td style="padding: 4px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">OU</td>
-                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">18-22</td>
-                                                </tr>
-                                            </table>
-                                        </div> -->
-
-                                        <!-- Win-Loss Table -->
                                         <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 18px;">
                                               <div style="display: flex; flex-direction: column; align-items: center;">
                                                   <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
@@ -719,16 +698,16 @@ h5 {
                                                   </div>
                                                   <div style="    justify-content: space-between;background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: row; align-items: center; min-width: 320px;">
                                                       <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 8px 0 8px 24px;">
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">18-22</div>
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">21-18</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">18 - 22</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">21 - 18</div>
                                                       </div>
                                                       <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 8px 18px; min-width: 48px;">
                                                           <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</div>
                                                           <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">OU</div>
                                                       </div>
                                                       <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 24px 8px 0;">
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">16-23</div>
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">18-22</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">16 - 23</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">18 - 22</div>
                                                       </div>
                                                   </div>
                                               </div>
