@@ -675,22 +675,42 @@ h5 {
                                     </div>
                                 </div>
                                 <div id="ytdInfoBox" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
-                                  <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; font-size: 1.3rem; position: relative; padding-bottom: 0;">
-                                      <!-- Red X Close Button -->
-                                      <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
-                                      
-                                      <!-- Main Content Wrapper -->
-                                      <div style="width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                          <!-- Title -->
-                                          <b style="font-size: 1.4rem; margin-bottom: 8px;">YTD = Year To Date</b>
-                                          
-                                          <!-- Subtitle -->
-                                          <div style="font-size: 1.1rem; margin-bottom: 18px;">
-                                              The YTD Results are a Comprehensive Tabulation<br>
-                                              of a Teams Performance from the Start of the Season
-                                          </div>
-                                          <!-- Win-Loss Table -->
-                                          <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 18px;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <!-- Red X Close Button -->
+                                        <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        
+                                        <!-- Title -->
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px;">YTD = Year To Date</b>
+                                        
+                                        <!-- Subtitle -->
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                            The YTD Results are a Comprehensive Tabulation<br>
+                                            of a Teams Performance from the Start of the Season
+                                        </div>
+                                        
+                                        <!-- Win-Loss Table -->
+                                        <!-- <div style="display: flex; justify-content: center; margin-bottom: 18px;">
+                                            <table style="background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-collapse: separate; border-spacing: 0; min-width: 320px;">
+                                                <tr>
+                                                    <th style="padding: 8px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">Win - Loss</th>
+                                                    <th style="padding: 8px 18px;"></th>
+                                                    <th style="padding: 8px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">Win - Loss</th>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">18-22</td>
+                                                    <td style="padding: 4px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</td>
+                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">16-23</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">21-18</td>
+                                                    <td style="padding: 4px 18px; font-size: 1.1rem; font-weight: bold; text-align: center;">OU</td>
+                                                    <td style="padding: 4px 18px; font-size: 1.2rem; font-weight: bold; text-align: center;">18-22</td>
+                                                </tr>
+                                            </table>
+                                        </div> -->
+
+                                        <!-- Win-Loss Table -->
+                                        <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 18px;">
                                               <div style="display: flex; flex-direction: column; align-items: center;">
                                                   <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
                                                       <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 32px;">Win - Loss</div>
@@ -713,17 +733,16 @@ h5 {
                                                   </div>
                                               </div>
                                           </div>
-                                      </div>
-                                      <!-- Footer Button -->
-                                      <div style="margin-top: -8px;width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: auto; padding-right: 30px; padding-bottom: 18px;">
-                                          <button id="nextSeriesBtn" style="background: none; border: none; color: #222; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer;">
-                                              Next
-                                              <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
-                                              Series
-                                          </button>
-                                      </div>
-                                  </div>
-                              </div>
+                                        
+                                        <!-- Next Button with Arrow and SERIES -->
+                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
+                                            <button id="nextSeriesBtn" style="background: none; border: none; color: #222; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer;">
+                                                Next
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                Series
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
