@@ -679,7 +679,10 @@ h5 {
                                         <button id="closeYtdInfo" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #333; cursor: pointer;">&times;</button>
                                         <b style="font-size: 1.5rem;">YTD = Year To Date</b>
                                         <br>
-                                        <span style="font-size: 1.1rem;">the YTD results are a comprehensive tabulation of a team's performance in the roles displayed</span>
+                                        <span style="font-size: 1.1rem; display: block; margin-top: 10px; line-height: 1.5; text-align: center;">
+                                            The YTD Results are a Comprehensive Tabulation<br>
+                                            of a Teams Performance from the Start of the Season
+                                        </span>
                                     </div>
                                 </div>
                             </div>
