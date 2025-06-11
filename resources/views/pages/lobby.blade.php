@@ -666,7 +666,7 @@ h5 {
                                     <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
                                 </div>
                             </div>
-                            <div class="sports-data-header" id="aiImageArea" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 260px; display: flex; align-items: center; justify-content: center;">
+                            <div class="sports-data-header" id="aiImageArea" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
                                 <div id="aiImageContent" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
                                     <div class="court-btn-row">
                                         <button class="court-btn court-btn-left">YTD</button>
@@ -675,15 +675,55 @@ h5 {
                                     </div>
                                 </div>
                                 <div id="ytdInfoBox" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
-                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
-                                        <button id="closeYtdInfo" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #333; cursor: pointer;">&times;</button>
-                                        <b style="font-size: 1.5rem;">YTD = Year To Date</b>
-                                        <br>
-                                        <span style="font-size: 1.1rem; display: block; margin-top: 10px; line-height: 1.5; text-align: center;">
-                                            The YTD Results are a Comprehensive Tabulation<br>
-                                            of a Teams Performance from the Start of the Season
-                                        </span>
-                                    </div>
+                                  <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; font-size: 1.3rem; position: relative; padding-bottom: 0;">
+                                      <!-- Red X Close Button -->
+                                      <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                      
+                                      <!-- Main Content Wrapper -->
+                                      <div style="width: 100%; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                          <!-- Title -->
+                                          <b style="font-size: 1.4rem; margin-bottom: 8px;">YTD = Year To Date</b>
+                                          
+                                          <!-- Subtitle -->
+                                          <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                              The YTD Results are a Comprehensive Tabulation<br>
+                                              of a Teams Performance from the Start of the Season
+                                          </div>
+                                          <!-- Win-Loss Table -->
+                                          <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 18px;">
+                                              <div style="display: flex; flex-direction: column; align-items: center;">
+                                                  <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
+                                                      <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 32px;">Win - Loss</div>
+                                                      <div style="flex: 0;"></div>
+                                                      <div style="flex: 1; text-align: right; font-weight: bold; font-size: 1.1rem; padding-right: 32px;">Win - Loss</div>
+                                                  </div>
+                                                  <div style="    justify-content: space-between;background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: row; align-items: center; min-width: 320px;">
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 8px 0 8px 24px;">
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">18-22</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">21-18</div>
+                                                      </div>
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 8px 18px; min-width: 48px;">
+                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</div>
+                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">OU</div>
+                                                      </div>
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 24px 8px 0;">
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">16-23</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">18-22</div>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+                                      <!-- Footer Button -->
+                                      <div style="margin-top: -8px;width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: auto; padding-right: 30px; padding-bottom: 18px;">
+                                          <button id="nextSeriesBtn" style="background: none; border: none; color: #222; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer;">
+                                              Next
+                                              <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                              Series
+                                          </button>
+                                      </div>
+                                  </div>
+                              </div>
                                 </div>
                             </div>
                         </div>
