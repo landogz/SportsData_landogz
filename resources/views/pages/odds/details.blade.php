@@ -86,20 +86,42 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text08">{{ $odd[0]->event_date_formatted }}</span>
                         </div>
                         <div class="desktop-container14">
-                            <span class="desktop-text09">                                
-                                {{  
-                                    ($odd[0]->league_id == 7) 
-                                        ? '1P' 
-                                        : (!is_null($odd[0]->score_event_id) ? 'HT' : 'HT') 
-                                }}
-                            </span>
+                        <span class="desktop-text09">
+                        @if ($odd[0]->league_id == 7)
+                            1P
+                        @elseif ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
+                            Score
+                        @elseif ($odd[0]->league_id == 5 && $odd[0]->final_score !== 'N/A')
+                            Gm FNL
+                        @elseif($odd[0]->league_id == 5 && $odd[0]->final_score == 'N/A' && $odd[0]->current_period == '1H')
+                        1H FNL
+                        @else
+                            HT
+                        @endif
+                        </span>
                         </div>
                         <div class="desktop-container15">
-                            <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
+                            <!-- <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span> -->
+                            <!-- new line of code -->
+                            <span class="desktop-text10">
+                            @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
+                            Time
+                            @elseif ($odd[0]->league_id == 5 && ($odd[0]->current_period == '1H' || $odd[0]->final_score !== 'N/A' ))
+                            Line
+                            @else
+                            FNL
+                            @endif
                         </div>
                         <div class="desktop-container16">
                             <span class="desktop-text11">
-                                <span>{{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }}</span>
+                                <span>  
+                                <!-- {{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }} -->
+                            @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
+                            FNL
+                            @else
+                            ATS
+                            @endif
+                            </span>
                             </span>
                         </div>
                     </div>
@@ -148,10 +170,35 @@ $today = \Carbon\Carbon::now();
                             </span>
                         </div>
                         <div class="desktop-container20">
-                            <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
+                        <span class="desktop-text18 
+                    @if ($odd_team_data->half_time_score == $highestScore_half)
+                    highlight-high-score
+                    @endif
+                    ">
+    @if (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A')
+        {{ $odd_team_data->final_score }}
+    @else
+    {{$odd_team_data->current_score == 'N/A' ? '0' : $odd_team_data->current_score}}
+    @endif
+</span>
                         </div>
                         <div class="desktop-container21">
-                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }} </span>
+                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
+                            @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
+                            {{ $odd_team_data->game_price > 0 ? substr($odd_team_data->first_half_ov_un,1) : $odd_team_data->ov_un_price }}
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
+                            0:00
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
+                            1Q
+                            @else
+                                @if($odd_team_data->side == 'AWAY')
+                                {{$odd_team_data->current_time}}
+                                @else
+                                {{$odd_team_data->current_period}}
+                                @endif
+                            @endif
+
+                        </span>
                         </div>
                         <div class="desktop-container22">
                             
