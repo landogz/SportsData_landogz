@@ -1268,21 +1268,21 @@ class OddsController extends Controller
                             $OnepAway = $game_period->away_score;
                             $OnepHome = $game_period->home_score;
                             $current_away_score = $game_period->away_score; 
-                            $current_home_score = $game_period->home_score;
+                            $current_home_score = $game_period->away_score;
                             $current_time = $game_period->description; 
                         break;
                     case '2nd P':
                         $TwopAway = $game_period->away_score;
                         $TwopHome = $game_period->home_score;
                         $current_away_score = $game_period->away_score; 
-                        $current_home_score = $game_period->home_score;
+                        $current_home_score = $game_period->away_score;
                         $current_time = $game_period->description; 
                         break;
                     case '3rd P':
                             $ThreepAway = $game_period->away_score;
                             $ThreepHome = $game_period->home_score;
                             $current_away_score = $game_period->away_score; 
-                            $current_home_score = $game_period->home_score;
+                            $current_home_score = $game_period->away_score;
                             $current_time = $game_period->description; 
                             break;
                         endswitch;
@@ -1309,16 +1309,13 @@ class OddsController extends Controller
 
             elseif((int)$odd->league_id == 7):
 
-                    $odd['current_period'] = $gamecurrentperiod;
-            if($odd->side == 'AWAY'):
-                $odd['current_score'] = ((int)$top1 + (int)$top2 + (int)$top3 + (int)$top4 + (int)$top5 + (int)$top6 + (int)$top7 + (int)$top8 + (int)$top9);
-                $odd['period_score'] = (int)$current_away_score;
-                $odd['current_time'] = (int)$current_time;
-            else:
-                $odd['current_score'] = ((int)$OnepHome + (int)$TwopHome + (int)$ThreepHome);
-                $odd['period_score'] = (int)$current_home_score;
-                $odd['current_time'] = (int)$current_time;
-            endif;
+                if((int)$game_period->period_id == 230):
+                    if($odd->rot == $odd->away_rot):
+                        $odd['half_time_score'] = $game_period->away_score;
+                    else:
+                        $odd['half_time_score'] = $game_period->home_score;
+                    endif;
+                endif;
 
             elseif(in_array((int)$odd->league_id, array(9, 10, 14))): 
 
