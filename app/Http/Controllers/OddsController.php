@@ -1262,30 +1262,6 @@ class OddsController extends Controller
                             break;
                     endswitch;
                 endif;
-               elseif((int)$odd->league_id == 7):
-                switch (strtoupper($game_period->name)):
-                    case '1st P':
-                            $OnepAway = $game_period->away_score;
-                            $OnepHome = $game_period->home_score;
-                            $current_away_score = $game_period->away_score; 
-                            $current_home_score = $game_period->away_score;
-                            $current_time = $game_period->description; 
-                        break;
-                    case '2nd P':
-                        $TwopAway = $game_period->away_score;
-                        $TwopHome = $game_period->home_score;
-                        $current_away_score = $game_period->away_score; 
-                        $current_home_score = $game_period->away_score;
-                        $current_time = $game_period->description; 
-                        break;
-                    case '3rd P':
-                            $ThreepAway = $game_period->away_score;
-                            $ThreepHome = $game_period->home_score;
-                            $current_away_score = $game_period->away_score; 
-                            $current_home_score = $game_period->away_score;
-                            $current_time = $game_period->description; 
-                            break;
-                        endswitch;
 
             elseif(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
 
