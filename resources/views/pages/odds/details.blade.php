@@ -187,7 +187,7 @@ $today = \Carbon\Carbon::now();
                             @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
                             {{ $odd_team_data->game_price > 0 ? substr($odd_team_data->first_half_ov_un,1) : $odd_team_data->ov_un_price }}
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
-                            0:00
+                            
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
                             1Q
                             @else
