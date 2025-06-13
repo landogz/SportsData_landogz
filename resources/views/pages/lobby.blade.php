@@ -729,9 +729,8 @@ h5 {
                                         <button id="closeSeriesInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
                                         <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">SERIES = Head to Head Results S' 1991</b>
                                         <div style="font-size: 1.1rem; margin-bottom: 18px;">
-                                            The Series Results are a Comprehensive Tabulation<br>
-                                            of the Historical Performance Matchup of <br>
-                                            the Team vs Foe from the Start of the Season
+                                        The Series Results are a Comprehensive Tabulation<br>
+                                        of the Team vs Foe from the Start of the 1991 Season
                                         </div>
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
                                             <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
