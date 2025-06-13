@@ -683,9 +683,13 @@ h5 {
                                         <b style="font-size: 1.4rem; margin-bottom: 8px;; color: #ff6000;">YTD = Year To Date</b>
                                         
                                         <!-- Subtitle -->
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
                                             The YTD Results are a Comprehensive Tabulation<br>
                                             of a Teams Performance from the Start of the Season
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                            The YTD Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br>from the Start of the Season
                                         </div>
                                         
                                         <!-- Win-Loss Table -->
@@ -714,7 +718,7 @@ h5 {
                                           </div>
                                         
                                         <!-- Next Button with Arrow and SERIES -->
-                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
+                                        <div id="ytdbox"  style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
                                             <button id="nextYtdBtn" style=" border: none;; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
                                                 
                                                 <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
@@ -728,9 +732,12 @@ h5 {
                                     <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
                                         <button id="closeSeriesInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
                                         <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">SERIES = Head to Head Results S' 1991</b>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
                                         The Series Results are a Comprehensive Tabulation<br>
                                         of the Team vs Foe from the Start of the 1991 Season
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                        The Series Results are a<br>Comprehensive Tabulation of the Team<br> vs Foe from the Start of the 1991 Season
                                         </div>
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
                                             <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
@@ -746,9 +753,13 @@ h5 {
                                     <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
                                         <button id="closePlyInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
                                         <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">PLY = Post Season Playoffs S' 1991</b>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="desktop-view">
                                             The PLY Results are a Comprehensive Tabulation<br>
                                             of a Teams Performance in the Post Season S' 1991
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="mobile-view">
+                                            The PLY Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br> in the Post Season S' 1991
                                         </div>
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
                                             <button id="nextPlyBtn" style="border: none;font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
@@ -1162,9 +1173,16 @@ document.addEventListener('DOMContentLoaded', function() {
     align-items: center !important;
     justify-content: center !important;
     height: auto !important;
-    min-height: 180px;
+    min-height: 368px;
     padding: 20px 0;
     position: relative;
+  }
+  
+  #ytdbox{
+    margin-top: 13px !important;
+  }
+  #seriesInfoBox b,#plyInfoBox b{
+    font-size: 1.2rem !important;
   }
   .court-btn {
     position: static !important;
