@@ -975,7 +975,7 @@ class GameView {
         // Add "See All" button
         const seeAllButton = `
           <div class="text-center" style="margin-top: 5px;">
-            <a href="/matchup" class="see-all-link" style="color: #17408B; font-size: 10px; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 15px; border: 1px solid #17408B; border-radius: 5px; transition: all 0.2s ease;">
+            <a href="/" class="see-all-link" style="color: #17408B; font-size: 10px; font-weight: 600; text-decoration: none; display: inline-block; padding: 8px 15px; border: 1px solid #17408B; border-radius: 5px; transition: all 0.2s ease;">
               See All Games <i class="fas fa-arrow-right" style="font-size: 12px; margin-left: 5px;"></i>
             </a>
           </div>

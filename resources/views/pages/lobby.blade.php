@@ -680,7 +680,7 @@ h5 {
                                         <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
                                         
                                         <!-- Title -->
-                                        <b style="font-size: 1.4rem; margin-bottom: 8px;">YTD = Year To Date</b>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px;; color: #ff6000;">YTD = Year To Date</b>
                                         
                                         <!-- Subtitle -->
                                         <div style="font-size: 1.1rem; margin-bottom: 18px;">
@@ -716,7 +716,7 @@ h5 {
                                         <!-- Next Button with Arrow and SERIES -->
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
                                             <button id="nextYtdBtn" style=" border: none;; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                Next
+                                                
                                                 <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
                                                 Series
                                             </button>
@@ -735,7 +735,7 @@ h5 {
                                         </div>
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
                                             <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                Next
+                                                
                                                 <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
                                                 PLY
                                             </button>
@@ -753,7 +753,7 @@ h5 {
                                         </div>
                                         <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
                                             <button id="nextPlyBtn" style="border: none;font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                Next
+                                                
                                                 <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
                                                 YTD
                                             </button>
