@@ -47,15 +47,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(su)}</div>
+                <div class="sidebar-stat-value">39-42</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(ats)}</div>
+                <div class="sidebar-stat-value">46-35</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(ou)}</div>
+                <div class="sidebar-stat-value">42-39</div>
               </div>
             </div>
           </div>
@@ -70,15 +70,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">SU <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
+                <div class="sidebar-stat-value">37-45</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
+                <div class="sidebar-stat-value">39-42</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="sidebar-info">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
+                <div class="sidebar-stat-value">44-38</div>
               </div>
             </div>
           </div>

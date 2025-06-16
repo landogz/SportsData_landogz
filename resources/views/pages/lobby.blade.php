@@ -666,35 +666,39 @@ h5 {
                                     <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
                                 </div>
                             </div>
-                            <div class="sports-data-header" id="aiImageArea" style="position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
-                                <div id="aiImageContent" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
+                            <div class="sports-data-header" id="aiImageArea" style="border: 2.5px solid #ff6000;position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
+                                <div id="aiImageContent" style=" width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
                                     <div class="court-btn-row">
                                         <button class="court-btn court-btn-left">YTD</button>
                                         <button class="court-btn court-btn-center">SERIES</button>
                                         <button class="court-btn court-btn-right">PLY</button>
                                     </div>
                                 </div>
-                                <div id="ytdInfoBox" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                <div id="ytdInfoBox" style=" border: 2.5px solid #ff6000;display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
                                     <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
                                         <!-- Red X Close Button -->
                                         <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
                                         
                                         <!-- Title -->
-                                        <b style="font-size: 1.4rem; margin-bottom: 8px;">YTD = Year To Date</b>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px;; color: #ff6000;">YTD = Year To Date</b>
                                         
                                         <!-- Subtitle -->
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;">
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
                                             The YTD Results are a Comprehensive Tabulation<br>
                                             of a Teams Performance from the Start of the Season
                                         </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                            The YTD Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br>from the Start of the Season
+                                        </div>
                                         
                                         <!-- Win-Loss Table -->
-                                        <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 18px;">
+                                        <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 0px;">
                                               <div style="display: flex; flex-direction: column; align-items: center;">
                                                   <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
-                                                      <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 32px;">Win - Loss</div>
+                                                      <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 12px;">Win - Loss</div>
                                                       <div style="flex: 0;"></div>
-                                                      <div style="flex: 1; text-align: right; font-weight: bold; font-size: 1.1rem; padding-right: 32px;">Win - Loss</div>
+                                                      <div style="flex: 1; text-align: right; font-weight: bold; font-size: 1.1rem; padding-right: 14px;">Win - Loss</div>
                                                   </div>
                                                   <div style="    justify-content: space-between;background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: row; align-items: center; min-width: 320px;">
                                                       <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 8px 0 8px 24px;">
@@ -714,11 +718,54 @@ h5 {
                                           </div>
                                         
                                         <!-- Next Button with Arrow and SERIES -->
-                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
-                                            <button id="nextSeriesBtn" style="background: none; border: none; color: #222; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer;">
-                                                Next
+                                        <div id="ytdbox"  style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
+                                            <button id="nextYtdBtn" style=" border: none;; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
                                                 <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
                                                 Series
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- SERIES Info Box -->
+                                <div id="seriesInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <button id="closeSeriesInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">SERIES = Head to Head Results S' 1991</b>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
+                                        The Series Results are a Comprehensive Tabulation<br>
+                                        of the Team vs Foe from the Start of the 1991 Season
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                        The Series Results are a<br>Comprehensive Tabulation of the Team<br> vs Foe from the Start of the 1991 Season
+                                        </div>
+                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
+                                            <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                PLY
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- PLY Info Box -->
+                                <div id="plyInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <button id="closePlyInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">PLY = Post Season Playoffs S' 1991</b>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="desktop-view">
+                                            The PLY Results are a Comprehensive Tabulation<br>
+                                            of a Teams Performance in the Post Season S' 1991
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="mobile-view">
+                                            The PLY Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br> in the Post Season S' 1991
+                                        </div>
+                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
+                                            <button id="nextPlyBtn" style="border: none;font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                YTD
                                             </button>
                                         </div>
                                     </div>
@@ -1126,9 +1173,16 @@ document.addEventListener('DOMContentLoaded', function() {
     align-items: center !important;
     justify-content: center !important;
     height: auto !important;
-    min-height: 180px;
+    min-height: 368px;
     padding: 20px 0;
     position: relative;
+  }
+  
+  #ytdbox{
+    margin-top: 13px !important;
+  }
+  #seriesInfoBox b,#plyInfoBox b{
+    font-size: 1.2rem !important;
   }
   .court-btn {
     position: static !important;
@@ -1175,12 +1229,42 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const ytdBtn = document.querySelector('.court-btn-left');
+    const seriesBtn = document.querySelector('.court-btn-center');
+    const plyBtn = document.querySelector('.court-btn-right');
     const aiImageContent = document.getElementById('aiImageContent');
     const ytdInfoBox = document.getElementById('ytdInfoBox');
-    if (ytdBtn && aiImageContent && ytdInfoBox) {
+    const seriesInfoBox = document.getElementById('seriesInfoBox');
+    const plyInfoBox = document.getElementById('plyInfoBox');
+    const nextYtdBtn = document.getElementById('nextYtdBtn');
+    const nextSeriesBtn = document.getElementById('nextSeriesBtn');
+    const nextPlyBtn = document.getElementById('nextPlyBtn');
+
+    function hideAllInfoBoxesImmediately() {
+        [ytdInfoBox, seriesInfoBox, plyInfoBox].forEach(function(box) {
+            if (box) {
+                box.style.opacity = 0;
+                box.style.display = 'none';
+            }
+        });
+    }
+
+    if (ytdBtn && aiImageContent && ytdInfoBox && seriesInfoBox && plyInfoBox) {
         ytdBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
             fadeOut(aiImageContent, function() {
                 fadeIn(ytdInfoBox);
+            });
+        });
+        seriesBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
+            fadeOut(aiImageContent, function() {
+                fadeIn(seriesInfoBox);
+            });
+        });
+        plyBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
+            fadeOut(aiImageContent, function() {
+                fadeIn(plyInfoBox);
             });
         });
     }
@@ -1190,10 +1274,42 @@ document.addEventListener('DOMContentLoaded', function() {
                 fadeIn(aiImageContent);
             });
         }
+        if (e.target && e.target.id === 'closeSeriesInfo') {
+            fadeOut(seriesInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
+        if (e.target && e.target.id === 'closePlyInfo') {
+            fadeOut(plyInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
     });
-    // Ensure both have transition for fade
+
+    // Next button logic for sliding
+    if (nextYtdBtn && nextSeriesBtn && nextPlyBtn) {
+        nextYtdBtn.addEventListener('click', function() {
+            fadeOut(ytdInfoBox, function() {
+                fadeIn(seriesInfoBox);
+            });
+        });
+        nextSeriesBtn.addEventListener('click', function() {
+            fadeOut(seriesInfoBox, function() {
+                fadeIn(plyInfoBox);
+            });
+        });
+        nextPlyBtn.addEventListener('click', function() {
+            fadeOut(plyInfoBox, function() {
+                fadeIn(ytdInfoBox);
+            });
+        });
+    }
+
+    // Ensure all have transition for fade
     aiImageContent.style.transition = 'opacity 0.4s';
     ytdInfoBox.style.transition = 'opacity 0.4s';
+    seriesInfoBox.style.transition = 'opacity 0.4s';
+    plyInfoBox.style.transition = 'opacity 0.4s';
 });
 </script>
 
