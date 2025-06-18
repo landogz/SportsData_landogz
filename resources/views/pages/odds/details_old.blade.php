@@ -103,12 +103,12 @@ if($startOfWeek == null){
                         </div>
                         <div class="desktop-container14">
                             <span class="desktop-text09">
-                            @if ($odd[0]->league_id == 7)
-                            1P
-                        @elseif (($odd[0]->final_score == 'N/A'))
+                            @if (($odd[0]->final_score == 'N/A'))
                             Score
-                        @elseif ($odd[0]->final_score !== 'N/A')
-                            Gm FNL
+                        @elseif ($odd[0]->final_score !== 'N/A' && $odd[0]->league_id == 5)
+                            F5
+                        @elseif($odd[0]->final_score !== 'N/A' && $odd[0]->league_id !== 5)
+                        HT
                         @elseif($odd[0]->final_score == 'N/A' && $odd[0]->current_period == '1H')
                         1H FNL
                         @else
@@ -120,11 +120,11 @@ if($startOfWeek == null){
                             <span class="desktop-text10">
 
                             @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
-                            Time
+                            
                             @elseif ($odd[0]->league_id == 5 && ($odd[0]->current_period == '1H' || $odd[0]->final_score !== 'N/A' ))
-                            Line
+                            Gm FNL
                             @else
-                            FNL
+                            
                             @endif
                             </span>
                         </div>
@@ -188,28 +188,20 @@ if($startOfWeek == null){
                         <div class="desktop-container20">
                             <span class="desktop-text18 {{ $odd_team_data->half_time_score  == $highestScore_half ? 'highlight-high-score' : '' }}">
                             @if (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A')
-        {{ $odd_team_data->final_score }}
-    @else
-    {{$odd_team_data->current_score == 'N/A' ? '0' : $odd_team_data->current_score}}
-    @endif
+                            {{ $odd_team_data->half_time_score}}
+                            @else
+                            {{$odd_team_data->current_score == 'N/A' ? '' : $odd_team_data->current_score}}
+                            @endif
                             </span>
                         </div>
                         <div class="desktop-container21">
                             <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
                             @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
-                            {{ $odd_team_data->game_price > 0 ? substr($odd_team_data->first_half_ov_un,1) : $odd_team_data->ov_un_price }}
+                            {{ $odd_team_data->final_score }}
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
-                            @if($odd_team_data->league_id == 5)
-                            UP
-                            @else
-                            0:00
-                            @endif
+                           
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
-                            @if($odd_team_data->league_id == 5)
-                            1ST
-                            @else
-                            1Q
-                            @endif
+                         
                             @else
                                 @if($odd_team_data->side == 'AWAY')
                                 {{$odd_team_data->current_time}}
@@ -399,7 +391,7 @@ if($startOfWeek == null){
                                 @if((int) $odd_team_data->league_id === 7 && $odd_team_data->money_line === '+0')
                                     pk
                                 @else
-                                {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
+                                {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
                                 @endif
                                 </span> 
                             @else
@@ -417,7 +409,7 @@ if($startOfWeek == null){
                                     pk
                                      @else
                                     
-                                    {{ $odd_team_data->money_line > 0 ? '-1.5 ' . $odd_team_data->money_line : '+1.5'. ' ' . $odd_team_data->money_line }}
+                                     {{ $odd_team_data->game_price }} {{ $odd_team_data->game_price > 0 ? ' -1.5' : ' +1.5' }}
                                     @endif 
                                     
                                     @endif

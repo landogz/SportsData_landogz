@@ -62,6 +62,7 @@ class OddsController extends Controller
             $odd['event_date_formatted_finals'] = $event_date_formatted->format('m.d.y');
             $odd['final_score']             = 'N/A';
             $odd['half_time_score']         = 'N/A';
+            $odd['ht_period']               = 'N/A';
             $odd['current_time']            = 'N/A';
             $odd['period_score']            = 'N/A';
             $odd['current_period']          = 'N/A';
@@ -1026,7 +1027,7 @@ class OddsController extends Controller
         }
         
     }
-    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0)
+    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0)
     {
         foreach(json_decode($odd->period_summary) as $game_period):
             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
@@ -1046,54 +1047,63 @@ class OddsController extends Controller
                                 $gamecurrentperiod = '1ST';
                                 $current_away_score = $game_period->away_score; 
                                 $current_time = substr($game_period->name, 0, 3); 
+                                $ht_period = 0;
                             break;
                         case 'TOP 2ND':
                                 $top2 = $game_period->away_score;
                                 $gamecurrentperiod = '2ND';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;
                         case 'TOP 3RD':
                                 $top3 = $game_period->away_score;
                                 $gamecurrentperiod = '3RD';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;
                         case 'TOP 4TH':
                                 $top4 = $game_period->away_score;
                                 $gamecurrentperiod = '4TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;
                         case 'TOP 5TH':
                                 $top5 = $game_period->away_score;
                                 $gamecurrentperiod = '5TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;
                         case 'TOP 6TH':
                                 $top6 = $game_period->away_score;
                                 $gamecurrentperiod = '6TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;
                         case 'TOP 7TH':
                                 $top7 = $game_period->away_score;
                                 $gamecurrentperiod = '7TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;  
                         case 'TOP 8TH':
                                 $top8 = $game_period->away_score;
                                 $gamecurrentperiod = '8TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;  
                         case 'TOP 9TH':
                                 $top9 = $game_period->away_score;
                                 $gamecurrentperiod = '9TH';
                                 $current_away_score = $game_period->away_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 0;
                             break;  
                     endswitch;
 
@@ -1123,6 +1133,7 @@ class OddsController extends Controller
                                 $bot5 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
+                                 $ht_period = 1;
                             break;
                         case 'BOT 6TH':
                                 $bot6 = $game_period->home_score;
@@ -1156,6 +1167,7 @@ class OddsController extends Controller
                     else:
                         $qt1 = $game_period->home_score;
                     endif;
+                    $ht_period = 0;
 
                 elseif(strtoupper($game_period->name) == '2ND Q'):
 
@@ -1164,6 +1176,7 @@ class OddsController extends Controller
                     else:
                         $qt2 = $game_period->home_score;
                     endif;
+                    $ht_period = 1;
                 elseif(strtoupper($game_period->name) == '3RD Q'):
 
                     if($odd->side == 'AWAY'):
@@ -1171,6 +1184,7 @@ class OddsController extends Controller
                     else:
                         $qt3 = $game_period->home_score;
                     endif;
+                    $ht_period = 0;
                 elseif(strtoupper($game_period->name) == '4TH Q'):
 
                     if($odd->side == 'AWAY'):
@@ -1178,6 +1192,7 @@ class OddsController extends Controller
                     else:
                         $qt4 = $game_period->home_score;
                     endif;
+                    $ht_period = 0;
 
                 endif;
 
