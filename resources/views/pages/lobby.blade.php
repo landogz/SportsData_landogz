@@ -669,9 +669,42 @@ h5 {
                             <div class="sports-data-header" id="aiImageArea" style="border: 2.5px solid #ff6000;position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
                                 <div id="aiImageContent" style=" width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
                                     <div class="court-btn-row">
-                                        <button class="court-btn court-btn-left">YTD</button>
-                                        <button class="court-btn court-btn-center">SERIES</button>
-                                        <button class="court-btn court-btn-right">PLY</button>
+                                        <button class="court-btn court-btn-left">
+                                            YTD
+                                            <span 
+                                                class="info-tooltip" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="Year To Date: Team's performance from the start of the season"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
+                                        <button class="court-btn court-btn-center">
+                                            SERIES
+                                            <span 
+                                                class="info-tooltip" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="Series: Head to head results since 1991"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
+                                        <button class="court-btn court-btn-right">
+                                            PLY
+                                            <span 
+                                                class="info-tooltip" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="PLY: Post Season Playoffs since 1991"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
                                 <div id="ytdInfoBox" style=" border: 2.5px solid #ff6000;display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
@@ -1310,6 +1343,12 @@ document.addEventListener('DOMContentLoaded', function() {
     ytdInfoBox.style.transition = 'opacity 0.4s';
     seriesInfoBox.style.transition = 'opacity 0.4s';
     plyInfoBox.style.transition = 'opacity 0.4s';
+});
+</script>
+
+<script>
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip();
 });
 </script>
 
