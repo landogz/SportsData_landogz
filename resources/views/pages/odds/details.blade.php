@@ -90,8 +90,10 @@ $today = \Carbon\Carbon::now();
                        
                         @if (($odd[0]->final_score == 'N/A'))
                             Score
-                        @elseif ($odd[0]->final_score !== 'N/A')
-                            Gm FNL
+                        @elseif ($odd[0]->final_score !== 'N/A' && $odd[0]->league_id == 5)
+                            F5
+                        @elseif($odd[0]->final_score !== 'N/A' && $odd[0]->league_id !== 5)
+                        HT
                         @elseif($odd[0]->final_score == 'N/A' && $odd[0]->current_period == '1H')
                         1H FNL
                         @else
@@ -104,11 +106,11 @@ $today = \Carbon\Carbon::now();
                             <!-- new line of code -->
                             <span class="desktop-text10">
                             @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
-                            Time
+                            
                             @elseif ($odd[0]->league_id == 5 && ($odd[0]->current_period == '1H' || $odd[0]->final_score !== 'N/A' ))
-                            Line
+                            Gm FNL
                             @else
-                            FNL
+                            
                             @endif
                         </div>
                         <div class="desktop-container16">
@@ -116,7 +118,7 @@ $today = \Carbon\Carbon::now();
                                 <span>  
                                 <!-- {{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }} -->
                             @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
-                            FNL
+                            
                             @else
                             ATS
                             @endif
@@ -174,29 +176,21 @@ $today = \Carbon\Carbon::now();
                     highlight-high-score
                     @endif
                     ">
-    @if (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A')
-        {{ $odd_team_data->final_score }}
-    @else
-    {{$odd_team_data->current_score == 'N/A' ? '0' : $odd_team_data->current_score}}
-    @endif
-</span>
+                        @if (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A')
+                        {{ $odd_team_data->half_time_score}}
+                        @else
+                        {{$odd_team_data->current_score == 'N/A' ? '' : $odd_team_data->current_score}}
+                        @endif
+                        </span>
                         </div>
                         <div class="desktop-container21">
                             <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
                             @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
-                            {{ $odd_team_data->game_price > 0 ? substr($odd_team_data->first_half_ov_un,1) : $odd_team_data->ov_un_price }}
+                            {{ $odd_team_data->final_score }}
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
-                            @if($odd_team_data->league_id == 5)
-                            UP
-                            @else
-                            0:00
-                            @endif
+                           
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
-                            @if($odd_team_data->league_id == 5)
-                            1ST
-                            @else
-                            1Q
-                            @endif
+                         
                             @else
                                 @if($odd_team_data->side == 'AWAY')
                                 {{$odd_team_data->current_time}}
