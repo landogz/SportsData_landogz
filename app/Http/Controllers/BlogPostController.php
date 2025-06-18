@@ -238,7 +238,7 @@ public function delete(Request $request)
             return redirect()->route('blogs.admin.index')->with('success', 'Post created successfully!');
         } catch (\Exception $e) {
             // Log the error for debugging
-            Log::error('BlogPost creation failed: ' . $e->getMessage());
+            // Log::error('BlogPost creation failed: ' . $e->getMessage());
     
             // Redirect back with input and error message
             return redirect()->back()
