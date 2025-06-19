@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\Teams;
 use App\Models\Odds;
+
 
 
 
@@ -58,11 +60,22 @@ class MatchupController extends Controller
 {
     $id = $request->input('teamID');
     $id2 = $request->input('teamID2');
-
+    $awayRot = $request->input('awayRot');
+    $homeRot = $request->input('homeRot');
     // $team = Teams::where('team_id', $id)->first();
             // Access the database using the DB facade
             $team = Teams::from('teams as t1')
             ->join('teams as t2', 't1.team_id', '<>', 't2.team_id')
+            ->leftJoin('odds as o1', function ($join) use ($id, $awayRot) {
+                $join->on('o1.team_id', '=', 't1.team_id')
+                     ->where('o1.rot', '=', $awayRot); // Add AND condition for away_rot
+            })
+        
+            // Join for team 2 odds using home_rot
+            ->leftJoin('odds as o2', function ($join) use ($id2, $homeRot) {
+                $join->on('o2.team_id', '=', 't2.team_id')
+                     ->where('o2.rot', '=', $homeRot); // Add AND condition for home_rot
+            })
             ->where('t1.team_id', $id)
             ->where('t2.team_id', $id2)
             ->select([
@@ -74,6 +87,12 @@ class MatchupController extends Controller
                 't2.team_fullname as team2_name',
                 't2.team_name as team2_city',
                 't2.team_abbreviation as team2_abbr',
+                DB::raw('COALESCE(o1.game_price, 0) as line1'),
+                DB::raw('COALESCE(o2.game_price, 0) as line2'),
+                DB::raw('COALESCE(o1.game, 0) as game1'),
+                DB::raw('COALESCE(o2.game, 0) as game2'),
+                DB::raw('COALESCE(o1.ov_un, 0) as ov_un1'),
+                DB::raw('COALESCE(o2.ov_un, 0) as ov_un2'),
             ])
             ->first();
             // Process the result or perform any database-related logic
