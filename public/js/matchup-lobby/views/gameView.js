@@ -26,6 +26,32 @@ class GameView {
         // Check if user is logged in - now awaiting the async call
         const isLoggedIn = await this.checkIfUserIsLoggedIn();
 
+        // Tooltip mapping for role labels (case-insensitive)
+        const roleTooltips = {
+          'off home': 'Previous Game Site Statistics',
+          'off away': 'Previous Game Site Statistics',
+          'off fav': 'Previous Line Role Statistics',
+          'off dog': 'Previous Line Role Statistics',
+          'home': 'Playing at Home Statistics',
+          'away': 'Playing on the Road Statistics',
+          'fav': 'Favorite Statistics [Minus Points]',
+          'dog': 'Underdog Statistics [Plus Points]'
+        };
+        // Helper to add info-icon to a label (case-insensitive)
+        function labelWithTooltip(label) {
+          let cleanLabel = label.trim();
+          // Normalize whitespace and lowercase for tooltip lookup
+          const tooltipKey = cleanLabel.replace(/\s+/g, ' ').toLowerCase();
+          const tooltip = roleTooltips[tooltipKey] || '';
+          // Debug log
+          // console.log('Label:', cleanLabel, 'Tooltip key:', tooltipKey, 'Tooltip:', tooltip);
+          if (tooltip) {
+            // Remove data-tooltip attribute from the info-icon span
+            return `${cleanLabel}`;
+          }
+          return cleanLabel;
+        }
+
         // Only display the first game
         if (notRotatedgames.length > 0) {
             let element = notRotatedgames[0];
@@ -100,24 +126,24 @@ class GameView {
       
           markup = markup.replaceAll("%nameTeamB%", this.formatTeamName(element[1].tFoeName));
 
-          if(sortedRoles[2] == 'OFF_ROAD')
-          {
-            markup = markup.replaceAll(
-              "%somethingUpLeftTeamALabel%",
-              "off Away"
-            );
-          }
-          else{
-            markup = markup.replaceAll(
-              "%somethingUpLeftTeamALabel%",
-              "off Home"
-            );
-          }
+          // if(sortedRoles[2] == 'OFF_ROAD')
+          // {
+          //   markup = markup.replaceAll(
+          //     "%somethingUpLeftTeamALabel%",
+          //     "off Away"
+          //   );
+          // }
+          // else{
+          //   markup = markup.replaceAll(
+          //     "%somethingUpLeftTeamALabel%",
+          //     "off Home"
+          //   );
+          // }
        
 
           markup = markup.replaceAll(
             "%somethingUpLeftTeamALabel%",
-            sortedRoles[2] ? sortedRoles[2].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set"
+            labelWithTooltip(sortedRoles[2] ? sortedRoles[2].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set")
           );
 
           markup = markup.replaceAll(
@@ -129,7 +155,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replaceAll(
             "%homeAwayTeamALabel%",
-            sortedRoles[0] ? sortedRoles[0].replace("_", " ") : "Not set"
+            labelWithTooltip(sortedRoles[0] ? sortedRoles[0].replace("_", " ") : "Not set")
           );
           markup = markup.replaceAll(
             "%homeAwayTeamA%",
@@ -140,7 +166,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replaceAll(
             "%homeAwayTeamBLabel%",
-            sortedRoles[4] ? sortedRoles[4].replace("_", " ") : "Not set"
+            labelWithTooltip(sortedRoles[4] ? sortedRoles[4].replace("_", " ") : "Not set")
           );
           markup = markup.replaceAll(
             "%homeAwayTeamB%",
@@ -150,24 +176,24 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
 
-          if( sortedRoles[6] == 'OFF_ROAD')
-          {
-            markup = markup.replaceAll(
-              "%somethingUpRightTeamBLabel%",
-              "off Away"
-            );
-          }
-          else{
-            markup = markup.replaceAll(
-              "%somethingUpRightTeamBLabel%",
-              "off Home"
-            );
-          }
+          // if( sortedRoles[6] == 'OFF_ROAD')
+          // {
+          //   markup = markup.replaceAll(
+          //     "%somethingUpRightTeamBLabel%",
+          //     "off Away"
+          //   );
+          // }
+          // else{
+          //   markup = markup.replaceAll(
+          //     "%somethingUpRightTeamBLabel%",
+          //     "off Home"
+          //   );
+          // }
          
 
           markup = markup.replaceAll(
             "%somethingUpRightTeamBLabel%",
-            sortedRoles[6] ? sortedRoles[6].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set"
+            labelWithTooltip(sortedRoles[6] ? sortedRoles[6].replace("OFF_HOME", "off HOME").replace("OFF_ROAD", "off AWAY") : "Not set")
           );
 
           markup = markup.replaceAll(
@@ -195,7 +221,7 @@ class GameView {
 
           markup = markup.replaceAll(
             "%somethingDownLeftTeamALabel%",
-            sortedRoles[3] ? sortedRoles[3].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set"
+            labelWithTooltip(sortedRoles[3] ? sortedRoles[3].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set")
           );
 
           markup = markup.replaceAll(
@@ -207,7 +233,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replaceAll(
             "%favoriteDogTeamALabel%",
-            sortedRoles[1] ? sortedRoles[1].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set"
+            labelWithTooltip(sortedRoles[1] ? sortedRoles[1].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set")
           );
           markup = markup.replaceAll(
             "%favoriteDogTeamA%",
@@ -218,7 +244,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replaceAll(
             "%favoriteDogTeamBLabel%",
-            sortedRoles[5] ? sortedRoles[5].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set"
+            labelWithTooltip(sortedRoles[5] ? sortedRoles[5].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set")
           );
           markup = markup.replaceAll(
             "%favoriteDogTeamB%",
@@ -245,7 +271,7 @@ class GameView {
 
           markup = markup.replaceAll(
             "%somethingDownRightTeamBLabel%",
-            sortedRoles[7] ? sortedRoles[7].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set"
+            labelWithTooltip(sortedRoles[7] ? sortedRoles[7].replace("OFF_FAVORITE", "off FAV").replace("OFF_DOG", "off DOG") : "Not set")
           );
 
           markup = markup.replaceAll(
@@ -275,26 +301,6 @@ class GameView {
             '<button class="btn btn-blue" style="min-width: 70px; padding: 6px 10px; font-size: 13px;"$1>Reset</button>'
           );
 
-          // Tooltip mapping for role labels (case-insensitive)
-          const roleTooltips = {
-            'off home': 'Previous Game Site Statistics',
-            'off away': 'Previous Game Site Statistics',
-            'off fav': 'Previous Line Role Statistics',
-            'off dog': 'Previous Line Role Statistics',
-            'home': 'Playing at Home Statistics',
-            'AWAY': 'Playing on the Road Statistics',
-            'fav': 'Favorite Statistics [Minus Points]',
-            'dog': 'Underdog Statistics [Plus Points]'
-          };
-          // Helper to add info-icon to a label (case-insensitive)
-          function labelWithTooltip(label) {
-            const cleanLabel = label.trim();
-            const tooltip = roleTooltips[cleanLabel.toLowerCase()] || '';
-            if (tooltip) {
-              return `${cleanLabel} <span class=\"info-icon\" data-tooltip=\"${tooltip}\">i</span>`;
-            }
-            return cleanLabel;
-          }
           // Add info-icon tooltips to all role labels
           markup = markup.replace(/<b class=role>([^<]*)<\/b>/g, (match, label) => {
             return `<b class=role>${labelWithTooltip(label)}</b>`;
@@ -312,8 +318,8 @@ class GameView {
           // Create the main game content (75%)
           const mainContent = document.createElement('div');
           mainContent.className = 'main-game-content';
-          mainContent.style.flex = '0 0 75%';
-          mainContent.style.maxWidth = '75%';
+          mainContent.style.flex = '0 0 78%';
+          mainContent.style.maxWidth = '78%';
           
           // Move all existing content to the main content div
           while (parentElement.firstChild) {
@@ -326,8 +332,8 @@ class GameView {
           // Create the schedule panel (25%)
           const schedulePanel = document.createElement('div');
           schedulePanel.className = 'schedule-panel';
-          schedulePanel.style.flex = '0 0 25%';
-          schedulePanel.style.maxWidth = '25%';
+          schedulePanel.style.flex = '0 0 22%';
+          schedulePanel.style.maxWidth = '22%';
           schedulePanel.style.background = 'white';
           schedulePanel.style.borderRadius = '10px';
           schedulePanel.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
@@ -366,11 +372,11 @@ class GameView {
             } else {
               // On larger screens
               flexContainer.style.flexDirection = 'row';
-              mainContent.style.flex = '0 0 75%';
-              mainContent.style.maxWidth = '75%';
-              mainContent.style.paddingRight = '20px';
-              schedulePanel.style.flex = '0 0 25%';
-              schedulePanel.style.maxWidth = '25%';
+              mainContent.style.flex = '0 0 80%';
+              mainContent.style.maxWidth = '80%';
+              mainContent.style.paddingRight = '10px';
+              schedulePanel.style.flex = '0 0 20%';
+              schedulePanel.style.maxWidth = '20%';
               schedulePanel.style.marginTop = '0';
             }
           };
