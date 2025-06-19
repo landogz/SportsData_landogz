@@ -806,7 +806,14 @@ h5 {
                             </div>
                         </div>
 
-                        <div id="gamesListView">
+                        
+                        <div style="
+                                text-align: center;
+                                color: red;
+                                margin-top: 41px;
+                            " class="sidebar-team-main-name">8:05 PM <br> Feb 4th, 2025</div>
+
+                        <div id="gamesListView" style="    margin-top: 0px;">
                             <!-- Today's Schedule Panel is now handled by gameView.js -->
                         </div>
                     </div>
