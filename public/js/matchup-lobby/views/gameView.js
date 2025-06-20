@@ -231,9 +231,14 @@ class GameView {
           htmlId = ++htmlId;
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
+          
+           
+          const favDogTeamALabel = sortedRoles[1] ? sortedRoles[1].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set";
+          const favDogTeamBLabel = sortedRoles[5] ? sortedRoles[5].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set";
+
           markup = markup.replaceAll(
             "%favoriteDogTeamALabel%",
-            labelWithTooltip(sortedRoles[1] ? sortedRoles[1].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set")
+            favDogTeamBLabel
           );
           markup = markup.replaceAll(
             "%favoriteDogTeamA%",
@@ -244,7 +249,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replaceAll(
             "%favoriteDogTeamBLabel%",
-            labelWithTooltip(sortedRoles[5] ? sortedRoles[5].replace("FAVORITE", "FAV").replace("DOG", "DOG") : "Not set")
+            favDogTeamALabel
           );
           markup = markup.replaceAll(
             "%favoriteDogTeamB%",
