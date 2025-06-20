@@ -634,7 +634,7 @@ h5 {
             <div class="row" style="display: flex; justify-content: center; align-items: flex-start;">
                 <!-- Left Sidebar (dynamic) -->
                 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
-                    <div id="leftSidebar" style="background: #fff; border-radius: 18px; box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07); padding: 32px 18px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
+                    <div id="leftSidebar" style="background: #fff; border-radius: 18px;  padding: 32px 18px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
                         <!-- Content of left sidebar -->
                     </div>
                 </div>
@@ -820,7 +820,7 @@ h5 {
                 </div>
                 <!-- Right Sidebar (dynamic) -->
                 <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
-                    <div id="rightSidebar" style="background: #fff; border-radius: 18px; box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07); padding: 32px 58px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
+                    <div id="rightSidebar" style="background: #fff; border-radius: 18px; padding: 32px 58px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
                         <!-- Content for right sidebar -->
                     </div>
                 </div>
@@ -928,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function() {
 #leftSidebar, #rightSidebar {
   background: #fff;
   border-radius: 18px;
-  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07);
+  /* box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07); */
   padding: 32px 18px 32px 18px;
   margin-top: 18px;
   margin-bottom: 18px;
