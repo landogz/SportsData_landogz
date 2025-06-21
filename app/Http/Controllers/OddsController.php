@@ -1027,7 +1027,7 @@ class OddsController extends Controller
         }
         
     }
-    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0)
+    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0, $current_time ='')
     {
         foreach(json_decode($odd->period_summary) as $game_period):
             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
@@ -1225,11 +1225,11 @@ class OddsController extends Controller
             if($odd->side == 'AWAY'):
                 $odd['current_score'] = ((int)$top1 + (int)$top2 + (int)$top3 + (int)$top4 + (int)$top5 + (int)$top6 + (int)$top7 + (int)$top8 + (int)$top9);
                 $odd['period_score'] = (int)$current_away_score;
-                $odd['current_time'] = (int)$current_time;
+                $odd['current_time'] = $current_time;
             else:
                 $odd['current_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5 + (int)$bot6  + (int)$bot7 + (int)$bot8 + (int)$bot9);
                 $odd['period_score'] = (int)$current_home_score;
-                $odd['current_time'] = (int)$current_time;
+                $odd['current_time'] = $current_time;
             endif;
         endif;
 
