@@ -77,6 +77,10 @@ Route::get('/standings', 'standingsController@index');
 Route::get('/matchup', function () {
     return view('pages.matchup');
 });
+Route::get('/nflmatchup', function () {
+    return view('pages.matchupNFL');
+});
+
 
 Route::get('/lobby', function () {
     return view('pages.lobby');
