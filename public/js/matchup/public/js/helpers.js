@@ -3,9 +3,10 @@ import { mediumRangePercentageColor } from "../js/config.js";
 import { lowRangePercentageColor } from "../js/config.js";
 export function buildJsonFileNameToProcessDinamically(date, Prefix) {
   try {
-    let fileName = Prefix + date.replaceAll("-", "") + ".json";
+    // live
+    // let fileName = Prefix + date.replaceAll("-", "") + ".json";
     //for testing
-    //  let fileName = Prefix + "updateds" + ".json";
+     let fileName = Prefix + "updateds" + ".json";
     return fileName;
   } catch (error) {
     console.error(error);
