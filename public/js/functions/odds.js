@@ -1,4 +1,71 @@
 $(document).ready(function(){
+    // Restore last selection if available
+    var lastSelection = localStorage.getItem('lastSportSelection');
+    if (lastSelection) {
+        var sel = JSON.parse(lastSelection);
+        setTimeout(function() {
+            // Remove 'active' from all sidebar nav links
+            $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
+            // Try to find the correct button using data attributes
+            var $li;
+            if (!sel.sport_id || sel.sport_id === 0) {
+                // Remove 'active' and 'show' from all nav links first
+                $('.nav-link.selected-sport, .nav-link.active, .nav-link.show').removeClass('active show');
+                // Find the <li> with .selected-sport and data-sportid=0
+                const $li = $('li[data-sportid="0"]');
+                if ($li.length) {
+                    $li.find('a.all-sports-tab').addClass('active show');
+                    $li.first().trigger('click');
+
+                    // After a short delay, trigger the correct week link if it exists
+                    setTimeout(function() {
+                        // Find the week link for the correct sport_id and week
+                        var $weekLink = $('#option_week .selected-sport[data-sportid="' + sel.sport_id + '"][data-week="' + sel.week + '"]');
+                        if ($weekLink.length) {
+                            $weekLink.first().trigger('click');
+                        }
+                    }, 200); // Adjust delay if needed
+                }
+                console.log('TODAY tab selected');
+                return;
+            }
+            if (sel.league !== undefined && sel.league !== null) {
+                // Try to find league button first
+                $li = $('.selected-sport-league[data-sportid="' + sel.sport_id + '"][data-league="' + sel.league + '"][data-week="' + sel.week + '"]');
+                if (!$li.length) {
+                    // fallback: just sport with data-week
+                    $li = $('.selected-sport[data-sportid="' + sel.sport_id + '"][data-week="' + sel.week + '"]');
+                    // if still not found, fallback to just data-sportid
+                    if (!$li.length) {
+                        $li = $('.selected-sport[data-sportid="' + sel.sport_id + '"]');
+                    }
+                }
+            } else {
+                $li = $('.selected-sport[data-sportid="' + sel.sport_id + '"][data-week="' + sel.week + '"]');
+                // if not found, fallback to just data-sportid
+                if (!$li.length) {
+                    $li = $('.selected-sport[data-sportid="' + sel.sport_id + '"]');
+                }
+            }
+            if ($li.length) {
+                // Remove active from all nav links first
+                $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
+                // Add active and show to the <a> inside the correct <li>
+                $li.first().find('a.nav-link').addClass('active show');
+                // Trigger the click on the <li>
+                $li.first().trigger('click');
+
+                // After a short delay, trigger the correct week link if it exists
+                setTimeout(function() {
+                    // Find the week link for the correct sport_id and week
+                    var $weekLink = $('#option_week .selected-sport[data-sportid="' + sel.sport_id + '"][data-week="' + sel.week + '"]');
+                    if ($weekLink.length) {
+                        $weekLink.first().trigger('click');
+                    }
+                }, 200); // Adjust delay if needed
+            }
+        }, 100); // Delay to ensure DOM is ready
+    }
 
         $(document).on('click', '.show-pitch', function(e){
             $('.pitcher_details').show();
@@ -38,6 +105,16 @@ $(document).ready(function(){
     
     var lastclick = 'today';
     $(document).on('click', '.selected-sport', function(e){
+        // Only run sidebar tab active logic if this is a sidebar tab (not an option_week link)
+        // Sidebar tabs are inside .nav-tabs, option_week links are not
+        if ($(this).closest('.nav-tabs').length) {
+            $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
+            if ($(this).is('a.nav-link')) {
+                $(this).addClass('active');
+            } else {
+                $(this).children('a.nav-link').addClass('active');
+            }
+        }
         $('#odds-details').html('<span class="loader"></span>');
         var sport_id = $(this).data('sportid');
         var league = $(this).data('league');
@@ -165,6 +242,14 @@ else{
             }
         });
 
+        // Save selection to localStorage
+        localStorage.setItem('lastSportSelection', JSON.stringify({
+            sport_id: sport_id,
+            league: league,
+            week: week
+        }));
+        console.log('lastSportSelection:', localStorage.getItem('lastSportSelection'));
+
     });
 
     $(document).on('click', '.selected-sport-league', function(e){
@@ -261,6 +346,10 @@ else{
         // Add 'disabled' class only to the button with ID 'game'
         $('#game').addClass('disabled');
 
+        // Set active class visually
+        $('.nav-link.selected-sport, .nav-link.active').removeClass('active');
+        $(this).find('a.nav-link').addClass('active');
+
         $.ajax({
             url: 'odds/get-odds',
             type: 'POST',
@@ -274,6 +363,14 @@ else{
                 $('#odds-details').html(errResponse);
             }
         });
+
+        // Save selection to localStorage
+        localStorage.setItem('lastSportSelection', JSON.stringify({
+            sport_id: sport_id,
+            league: league,
+            week: week
+        }));
+        console.log('lastSportSelection:', localStorage.getItem('lastSportSelection'));
 
     });
 

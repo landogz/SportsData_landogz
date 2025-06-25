@@ -89,15 +89,24 @@
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
+
 <div class="betting" id="in_play">
    <div class="container">
       <div class="betting-table">
+         <!-- Refresh Button Top -->
+<div style="display: flex; justify-content: flex-end; align-items: center; margin: 20px 0 10px 0;">
+    <button id="refresh-data-btn" style="background: #ff4c00; color: #fff; border: none; border-radius: 4px; padding: 8px 18px; font-size: 16px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+        <i class="fa fa-refresh" aria-hidden="true"></i>
+        <span>Refresh Data</span>
+    </button>
+</div>
+
          <div class="row">
             <div class="col-xl-2 col-lg-2">
                <div class="bett-menu">
                   <ul class="nav nav-tabs" id="myTab" role="tablist">
-                     <li class="nav-item">
-                        <a class="nav-link selected-sport active" data-week="today" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
+                     <li class="nav-item" data-sportid="0" >
+                        <a class="nav-link selected-sport active all-sports-tab" data-week="today" data-sportid="0" id="all-sports-tab" data-toggle="tab" href="#all-sports" role="tab" aria-controls="all-sports" aria-selected="true">
                         <i class="fa-solid fa-medal"></i>
                         <span class="text"> TODAY </span>
                         </a>
@@ -169,5 +178,15 @@
    const CURRENT_DATE = "{{ $currentDate }}"; // Passing the PHP variable to JavaScript
 </script>
 <script type="text/javascript" src="{{ asset('js/functions/odds.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('refresh-data-btn');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                window.location.reload();
+            });
+        }
+    });
+</script>
 <!-- betting end -->
 @endsection
