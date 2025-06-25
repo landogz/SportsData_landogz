@@ -430,7 +430,7 @@ h5 {
                         
                     <div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: left;justify-content: start; ">
                                 <span class="sport-content-conter" style="color: black !important;font-size: 15px;">
-                                   <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
+                                <a href="{{ route('matchup.nba') }}">TODAY </a> &nbsp; | &nbsp;<a href="{{ route('matchup.nbatom') }}">TOMORROW</a>
                                    </span>
                                 </div>
                                 
@@ -439,9 +439,10 @@ h5 {
                                 </div>
                                 <div class="col-xl-3 col-lg-6 spor " style="text-align: left !important;">
                                    <div class="part-icon d-flex align-items-center justify-content-center" style="gap: 24px;">
+                                   <a href="{{ route('matchup.nba') }}">
                                     <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50"
-                                         style="cursor:pointer;"
-                                         onclick="onLogoClick(2, 3)">
+                                         style="cursor:pointer;">
+                                    </a>
                                     <div class="schedule-dropdown" style="position:relative;display:inline-block;">
                                         <div class="todays-schedule-header"
                                              style="background-color: #C9082A; color: white; padding: 10px 32px; border-radius: 22px; text-align: center; font-weight: 600; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin: 0; cursor:pointer;"
@@ -457,9 +458,9 @@ h5 {
                                             </div> -->
                                         </div>
                                     </div>
-                                    <img src="https://sportsdata.com/img/logos/NFL.png" alt="NFL" height="50"
-                                         style="cursor:pointer;"
-                                         onclick="onLogoClick(4, 5)">
+                                    <a href="{{ route('matchup.nfl') }}">
+                                    <img src="https://sportsdata.com/img/logos/NFL.png" alt="NFL" height="50" style="cursor:pointer;">
+                                    </a>
                                 </div>
                              </div>
                  </h4>

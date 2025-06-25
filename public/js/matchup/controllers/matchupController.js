@@ -12,11 +12,14 @@ const controlSearchGames = async function () {
     const allGames = await gameModel.searchGames(state.search.query);
     state.search.results.notRotatedGames = allGames[0];
     state.search.results.rotatedGames = allGames[1];
-    await gameView.renderGamesList(
-      state.search.results.notRotatedGames,
-      state.search.results.rotatedGames,
-      "gamesListView"
-    );
+    const notRotated = state.search.results.notRotatedGames;
+    const rotated = state.search.results.rotatedGames;
+    
+    if ((notRotated && notRotated.length > 0) || (rotated && rotated.length > 0)) {
+      await gameView.renderGamesList(notRotated, rotated, "gamesListView");
+    } else {
+      document.getElementById("gamesListView").innerHTML = '<h5 style="text-align: center;">NO MATCHUPS YET!</h5>';
+    }
     console.dir(state.search.results.notRotatedGames);
     console.dir(state.search.results.rotatedGames);
     const loopIterations = state.search.results.notRotatedGames.length;
