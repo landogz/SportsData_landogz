@@ -13,6 +13,7 @@ export function buildJsonFileNameToProcessDinamically(date, Prefix) {
     /*gameView.renderError(error);*/
   }
 }
+
 export function percentageColor(percentage) {
   try {
     let percentageColor = "black";
