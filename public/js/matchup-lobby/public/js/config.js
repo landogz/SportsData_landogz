@@ -1,5 +1,5 @@
 export const GAMES_PER_PAGE = 10;
-export const searchParams = {    jsonFolder: "/jsonFiles/olds/",  // Ensure Laravel serves from public/jsonFiles
+export const searchParams = {    jsonFolder: "/jsonFiles/",  // Ensure Laravel serves from public/jsonFiles
   jsonFileName: "",
   games: "all",
   date: "",
