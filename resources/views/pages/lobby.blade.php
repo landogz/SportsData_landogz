@@ -9,6 +9,9 @@ column-gap: 20px;
 row-gap: 15px;
 margin-top: 30px;
 } */
+#navbar.header-bottom.fadeInDown.navbar-fixed {
+    position: unset;
+}
 .radio-group {
     display: flex;
     align-items: right;
