@@ -605,11 +605,20 @@ class GameView {
             }
             .mobile-accordion-item {
               border-bottom: 1px solid #eee;
-              margin-bottom: 12px;
+              margin-bottom: 0px;
               border-radius: 14px;
               box-shadow: 0 2px 10px rgba(23,64,139,0.07);
               background: #fff;
               overflow: hidden;
+            }
+            /* Hide the red Schedule header inside the schedule panel on mobile */
+            .todays-schedule-header {
+              display: none !important;
+            }
+            /* Make the mobile schedule panel header red with white text */
+            #mobile-header-schedule-panel {
+              background: #C9082A !important;
+              color: #fff !important;
             }
             .mobile-accordion-header,#mobile-accordion-header-0,#mobile-accordion-header-1,#mobile-accordion-header-2,#mobile-accordion-header-3 {
               background: #f8f9fa;
