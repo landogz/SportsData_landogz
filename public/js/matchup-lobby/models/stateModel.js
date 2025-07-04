@@ -5,22 +5,17 @@ export const state = {
     notRotatedGameId: "",
     notRotatedGameRoles: [],
     notRotatedGameRoleValues: [],
-    notRotatedGameVitals:[], //new code line
-    notRotatedGameVitalValues:[], //new code line
     notRotatedGameRolesQueryStrings: [],
     notRotatedGameRolesForcast: [],
   },
   currentRotatedGame: {
     rotatedGameId: "",
-    rotatedGameVitals:[], //new code line
-    rotatedGameVitalValues:[], //new code line
     rotatedGameRoles: [],
     rotatedGameRoleValues: [],
     rotatedGameRolesQueryStrings: [],
     rotatedGameRolesForcast: [],
   },
-  // currentYTDSeries: "", deleted code
-  currentGameScope: "", //new code line
+  currentYTDSeries: "",
   search: {
     query: "",
     results: {

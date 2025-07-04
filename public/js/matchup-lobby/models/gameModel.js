@@ -14,15 +14,12 @@ class GameModel {
 
       const data = await response.json();
       const allGamesEntries = Array.from(Object.entries(data));
-      
-      
+
       if (Array.isArray(allGamesEntries)) {
         const allGamesEntriesFilteredByDate = this.getGamesFilteredByDate(
           allGamesEntries,
-          // searchParams.date
-          '2025-06-22'
+          '2025-04-16'
         );
-        // console.dir(allGamesEntriesFilteredByDate);
 
         allGamesEntriesFilteredByDate.sort();
 
@@ -159,8 +156,7 @@ class GameModel {
   searchGameForcastInformation(
     currentNotRotatedGame,
     currentRotatedGame,
-    // currentYTDSeries, deleted code
-    currentGameScope, //new code line
+    currentYTDSeries,
     notRotatedGames,
     rotatedGames
   ) {
@@ -191,8 +187,7 @@ class GameModel {
         notRotatedGameSortedArrays.arrayToSortSorted;
 
       notRotatedGameRolesSorted.forEach((element) => {
-        // notRotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries); deleted
-        notRotatedGameRolesQueryStrings.push(element + "|" + currentGameScope); //new code line
+        notRotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
       });
       //End build the default roles query strings for NOT ROTATED GAME
 
@@ -242,8 +237,7 @@ class GameModel {
       const rotatedGameRoleValuesSorted =
         rotatedGameSortedArrays.arrayToSortSorted;
       rotatedGameRolesSorted.forEach((element) => {
-        // rotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries); deleted
-        rotatedGameRolesQueryStrings.push(element + "|" + currentGameScope); //new code line
+        rotatedGameRolesQueryStrings.push(element + "|" + currentYTDSeries);
       });
       //End build the default roles query strings for ROTATED GAME
 
@@ -555,33 +549,6 @@ class GameModel {
       /*gameView.renderError(error);*/
     }
   }
-   /* New code block */
-
-   getGameVitals(games, currentGame, currentGameScope) {
-    try {
-      let gameVitalHeaders = [];
-      let gameVitalValues = [];
-
-      for (let index = 0; index < games.length; index++) {
-        if (games[index][0] == currentGame) {
-          if (games[index][1].hasOwnProperty(currentGameScope)) {
-            const gameVitals = games[index][1][currentGameScope];
-            gameVitalHeaders = Object.keys(gameVitals);
-            gameVitalValues = Object.values(gameVitals);
-          }
-        }
-      }
-
-      return {
-        gameVitalHeaders: gameVitalHeaders,
-        gameVitalValues: gameVitalValues,
-      };
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
-  /* End new code block */
 }
 export default new GameModel();
 
