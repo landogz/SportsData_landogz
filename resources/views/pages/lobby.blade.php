@@ -83,9 +83,7 @@ input[type="radio"]:checked + .custom-radio::after {
     </style>
 
 <style>
-    .matchup-padding {
-    padding-top: 43px !important;
-}
+  
     .dashed-number { 
         color: #ff6000;
         border: 2px dotted #ff6000;
@@ -547,7 +545,7 @@ h5 {
     position: relative;
     padding: 15px 0;
     border-bottom: 3px solid #FF6000; /* Orange bottom border */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    /* box-shadow: 0 4px 8px rgba(0,0,0,0.2); */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -610,284 +608,271 @@ h5 {
         font-size: 14px;
     }
 }
-</style>
 
-    <!-- Bootstrap CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-      integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
-      crossorigin="anonymous"
-    />
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-    <!-- Custom CSS -->
-    <!-- <link rel="stylesheet" href="{{ asset('css/matchup.css') }}" /> -->
-
-
-   
-    <div class="matchup-padding">
-        <div id="mobile-lobby-view" style="display: none;"></div>
-        <div class="container" id="main-content-container">
-            <div class="row" style="display: flex; justify-content: center; align-items: flex-start;">
-                <!-- Left Sidebar (dynamic) -->
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
-                    <div id="leftSidebar" style="background: #fff; border-radius: 18px;  padding: 32px 18px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
-                        <!-- Content of left sidebar -->
-                    </div>
-                </div>
-                <!-- Middle Section -->
-                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12" style="max-width: 60%; flex: 0 0 60%; padding: 0 10px;">
-                    <div class="filter-menu">
-                        <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;display:none;">
-                            <div class="row sport-content-title">
-                                <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
-                                    <div class="part-icon">
-                                        <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
-                                    </div>
-                                </div>
-                                <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;"></div>
-                                <div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
-                                    <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
-                                        <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
-                                    </span>
-                                </div>
-                            </div>
-                        </h4>
-                        <div class="sports-data-division-wrapper" id="overtime">
-                              <!-- NBA Matchups Header -->
-                            <div class="nba-matchups-header">
-                                <h1 class="nba-matchups-title">Welcome Lobby</h1>
-                                <div style="display: flex; align-items: center; gap: 5px; margin-right: 18px;">
-                                    <img id="nbaNavBtn" src="/img/logos/nba_.png" alt="NBA" style="height:32px;cursor:pointer;">
-                                    <img id="nflNavBtn" src="/img/logos/nfl_.jpg" alt="NFL" style="height:32px;cursor:pointer;">
-                                    <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
-                                </div>
-                            </div>
-                            <div class="sports-data-header" id="aiImageArea" style="border: 2.5px solid #ff6000;position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
-                                <div id="aiImageContent" style=" width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
-                                    <div class="court-btn-row">
-                                        <button class="court-btn court-btn-left">
-                                            YTD
-                                            <span 
-                                                class="info-tooltip" 
-                                                data-toggle="tooltip" 
-                                                data-placement="top" 
-                                                title="Year To Date: Team's performance from the start of the season"
-                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
-                                            >
-                                                <i class="fas fa-info-circle"></i>
-                                            </span>
-                                        </button>
-                                        <button class="court-btn court-btn-center">
-                                            SERIES
-                                            <span 
-                                                class="info-tooltip" 
-                                                data-toggle="tooltip" 
-                                                data-placement="top" 
-                                                title="Series: Head to head results since 1991"
-                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
-                                            >
-                                                <i class="fas fa-info-circle"></i>
-                                            </span>
-                                        </button>
-                                        <button class="court-btn court-btn-right">
-                                            PLY
-                                            <span 
-                                                class="info-tooltip" 
-                                                data-toggle="tooltip" 
-                                                data-placement="top" 
-                                                title="PLY: Post Season Playoffs since 1991"
-                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
-                                            >
-                                                <i class="fas fa-info-circle"></i>
-                                            </span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div id="ytdInfoBox" style=" border: 2.5px solid #ff6000;display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
-                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
-                                        <!-- Red X Close Button -->
-                                        <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
-                                        
-                                        <!-- Title -->
-                                        <b style="font-size: 1.4rem; margin-bottom: 8px;; color: #ff6000;">YTD = Year To Date</b>
-                                        
-                                        <!-- Subtitle -->
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
-                                            The YTD Results are a Comprehensive Tabulation<br>
-                                            of a Teams Performance from the Start of the Season
-                                        </div>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
-                                            The YTD Results are a <br> Comprehensive Tabulation<br>
-                                            of a Teams Performance<br>from the Start of the Season
-                                        </div>
-                                        
-                                        <!-- Win-Loss Table -->
-                                        <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 0px;">
-                                              <div style="display: flex; flex-direction: column; align-items: center;">
-                                                  <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
-                                                      <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 12px;">Win - Loss</div>
-                                                      <div style="flex: 0;"></div>
-                                                      <div style="flex: 1; text-align: right; font-weight: bold; font-size: 1.1rem; padding-right: 14px;">Win - Loss</div>
-                                                  </div>
-                                                  <div style="    justify-content: space-between;background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: row; align-items: center; min-width: 320px;">
-                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 8px 0 8px 24px;">
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">18 - 22</div>
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">21 - 18</div>
-                                                      </div>
-                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 8px 18px; min-width: 48px;">
-                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</div>
-                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">OU</div>
-                                                      </div>
-                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 24px 8px 0;">
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">16 - 23</div>
-                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">18 - 22</div>
-                                                      </div>
-                                                  </div>
-                                              </div>
-                                          </div>
-                                        
-                                        <!-- Next Button with Arrow and SERIES -->
-                                        <div id="ytdbox"  style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
-                                            <button id="nextYtdBtn" style=" border: none;; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                
-                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
-                                                Series
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- SERIES Info Box -->
-                                <div id="seriesInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
-                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
-                                        <button id="closeSeriesInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
-                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">SERIES = Head to Head Results S' 1991</b>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
-                                        The Series Results are a Comprehensive Tabulation<br>
-                                        of the Team vs Foe from the Start of the 1991 Season
-                                        </div>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
-                                        The Series Results are a<br>Comprehensive Tabulation of the Team<br> vs Foe from the Start of the 1991 Season
-                                        </div>
-                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
-                                            <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                
-                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
-                                                PLY
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- PLY Info Box -->
-                                <div id="plyInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
-                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
-                                        <button id="closePlyInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
-                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">PLY = Post Season Playoffs S' 1991</b>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="desktop-view">
-                                            The PLY Results are a Comprehensive Tabulation<br>
-                                            of a Teams Performance in the Post Season S' 1991
-                                        </div>
-                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="mobile-view">
-                                            The PLY Results are a <br> Comprehensive Tabulation<br>
-                                            of a Teams Performance<br> in the Post Season S' 1991
-                                        </div>
-                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
-                                            <button id="nextPlyBtn" style="border: none;font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
-                                                
-                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
-                                                YTD
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        
-                        <div style="
+@media (max-width: 767px) {
+  #mobileScheduleAccordionContainer {
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(23,64,139,0.07);
+    padding: 18px 10px 18px 10px;
+    margin: 0 auto 18px auto;
+    display: block;
+    min-height: 120px;
+    box-sizing: border-box;
+  }
+  #mobileScheduleAccordionContainer .schedule-panel {
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #mobileScheduleAccordionContainer .todays-schedule-header {
+    background: #C9082A !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    font-size: 1.1rem !important;
+    margin: 0 0 18px 0 !important;
+    padding: 10px 0 !important;
+    text-align: center !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06) !important;
+  }
+  #mobileScheduleAccordionContainer .schedule-games {
+    margin-top: 10px;
                                 text-align: center;
-                                color: red;
-                                margin-top: 41px;
-                            " class="sidebar-team-main-name">8:05 PM <br> Feb 4th, 2025</div>
-
-                        <div id="gamesListView" style="    margin-top: 0px;">
-                            <!-- Today's Schedule Panel is now handled by gameView.js -->
-                        </div>
-                    </div>
-                </div>
-                <!-- Right Sidebar (dynamic) -->
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
-                    <div id="rightSidebar" style="background: #fff; border-radius: 18px; padding: 32px 58px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
-                        <!-- Content for right sidebar -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-        
-    @endsection
-<script
-      src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
-      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
-      integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
-      crossorigin="anonymous"
-    ></script>
-    <script type="module" src="{{ asset('js/matchup-lobby/controllers/matchupController.js') }}" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Get the navbar collapse element
-    const navbarCollapse = document.getElementById('navbarSupportedContent');
-    
-    // Get the navbar toggler button
-    const navbarToggler = document.querySelector('.navbar-toggler');
-    
-    if (navbarToggler && navbarCollapse) {
-        // Add click event listener to the toggler
-        navbarToggler.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Toggle the collapse
-            $(navbarCollapse).collapse('toggle');
-            
-            // Toggle aria-expanded
-            const isExpanded = navbarToggler.getAttribute('aria-expanded') === 'true';
-            navbarToggler.setAttribute('aria-expanded', !isExpanded);
-        });
-        
-        // Handle Bootstrap collapse events
-        $(navbarCollapse).on('hidden.bs.collapse', function () {
-            navbarToggler.setAttribute('aria-expanded', 'false');
-        });
-        
-        $(navbarCollapse).on('shown.bs.collapse', function () {
-            navbarToggler.setAttribute('aria-expanded', 'true');
-        });
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const isClickInside = navbarToggler.contains(event.target) || navbarCollapse.contains(event.target);
-            
-            if (!isClickInside && navbarCollapse.classList.contains('show')) {
-                $(navbarCollapse).collapse('hide');
-            }
-        });
-    }
-});
-</script>
-
-<style>
+  }
+  #mobileScheduleAccordionContainer .no-games-message {
+    color: #222;
+    font-size: 1.1rem;
+    padding: 18px 0;
+  }
+  #mobileScheduleAccordionContainer .schedule-panel > div,
+  #mobileScheduleAccordionContainer .schedule-panel > br {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #mobileScheduleAccordionContainer img {
+    max-width: 40px;
+    height: auto;
+    vertical-align: middle;
+  }
+}
+.mobile-tooltip {
+  pointer-events: none;
+  animation: fadeIn 0.18s;
+  position: absolute;
+  left: 50%;
+  top: 120%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 9999;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 767px) {
+  #rightSidebar,#leftSidebar {
+    padding: 0 !important;
+    min-height: 0px !important;
+  }
+  .info-icon {
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+  }
+  .vitals-label {
+    position: relative;
+  }
+  .mobile-accordion-header .accordion-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1.1em;
+    margin: 0 2px;
+    border: 0px solid #fff;
+    color: #fff;
+    font-weight: bold;
+    padding: 0;
+  }
+  .mobile-accordion-header .accordion-chevron img {
+    width: 25px;
+    height: 25px;
+    display: block;
+    margin: auto;
+  }
+}
+@media (max-width: 767px) {
+  .mobile-accordion-header {
+    background: #111;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 30px;
+    margin: 18px 0 0 0;
+    cursor: pointer;
+    font-size: 1.15rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    letter-spacing: 1.5px;
+    border: none;
+  }
+  .mobile-accordion-header .accordion-label {
+    flex: 1;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.1em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .mobile-accordion-header .accordion-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1.1em;
+    margin: 0 2px;
+    border: 0px solid #fff;
+    color: #fff;
+    font-weight: bold;
+  }
+  .mobile-accordion-header.active {
+    background: #ff6000;
+    color: #fff;
+  }
+}
+@media (max-width: 767px) {
+  .mobile-sidebar-vitals {
+    background: #fff;
+    border-radius: 18px;
+    margin: 24px 0 24px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 22px 0 22px 0;
+    width: 94vw;
+    max-width: 94vw;
+    min-width: 0;
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .mobile-sidebar-vitals .vitals-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    width: 100%;
+    padding: 0 18px;
+    gap: 0;
+  }
+  .mobile-sidebar-vitals .team-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: none;
+    flex-shrink: 0;
+  }
+  .mobile-sidebar-vitals .sidebar-pill {
+    background: #111;
+    color: #fff;
+    border-radius: 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 8px 32px;
+    text-align: center;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
+    flex: 1 1 auto;
+    margin: 0 10px;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-sidebar-vitals .vitals-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 10px 0;
+    padding: 0 18px;
+    width: 100%;
+  }
+  .mobile-sidebar-vitals .vitals-row:last-child {
+    margin-bottom: 0;
+  }
+  .mobile-sidebar-vitals .vitals-stat {
+    font-weight: 700;
+    color: #222;
+    font-size: 1.18rem;
+    min-width: 56px;
+    text-align: center;
+    flex: 0 0 70px;
+  }
+  .mobile-sidebar-vitals .vitals-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    min-width: 60px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1976d2;
+    gap: 3px;
+    flex: 1 1 auto;
+  }
+  .mobile-sidebar-vitals .stat-label {
+    color: #1976d2;
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: 0.5px;
+  }
+  .mobile-sidebar-vitals .info-icon {
+    color: #1976d2;
+    font-size: 1.01rem;
+    margin-left: 2px;
+    border-radius: 50%;
+    border: 1px solid #1976d2;
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    text-align: center;
+    line-height: 13px;
+    background: #f4faff;
+    font-style: normal;
+    font-family: inherit;
+    font-weight: 700;
+  }
+  #leftSidebar > :not(.mobile-sidebar-vitals),
+  #rightSidebar > :not(.mobile-sidebar-vitals) {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) {
+  .mobile-sidebar-vitals {
+    display: none !important;
+  }
+}
 .court-btn {
   position: absolute;
   background: #fff;
@@ -1017,11 +1002,19 @@ document.addEventListener('DOMContentLoaded', function() {
     display: inline-block;
     margin: 0 6px;
   }
+  #rightSidebar,#leftSidebar {
+    padding: 0 !important;
+    min-height: 0px !important;
+  }
+  .info-icon {
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+  }
+  .vitals-label {
+    position: relative;
+  }
 }
- 
-</style>
-
-<style>
 .sports-data-division-wrapper {
   width: 100%;
   max-width: 700px;
@@ -1068,9 +1061,6 @@ document.addEventListener('DOMContentLoaded', function() {
     top: 54%;
   }
 }
-</style>
-
-<style>
 @media (max-width: 767px) {
   .col-xl-3, .col-lg-3, .col-md-3, .col-sm-12,
   .col-xl-6, .col-lg-6, .col-md-6 {
@@ -1083,9 +1073,6 @@ document.addEventListener('DOMContentLoaded', function() {
     box-sizing: border-box;
   }
 }
-</style>
-
-<style>
 /* Today's Schedule styles */
 .todays-schedule-container {
   width: 100%;
@@ -1148,64 +1135,16 @@ document.addEventListener('DOMContentLoaded', function() {
   color: white !important;
   text-decoration: none;
 }
-</style>
-
-<!-- Add JS for mobile rearrangement at the end of the file -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  function isMobile() {
-    return window.innerWidth <= 767;
-  }
-
-  if (isMobile()) {
-    // 1. Header/Welcome Lobby (grouped)
-    const headerBlock = document.querySelector('.sports-data-division-wrapper');
-    // 2. Left Sidebar (Miami Heat)
-    const leftSidebar = document.getElementById('leftSidebar');
-    // 3. Right Sidebar (Chicago Bulls)
-    const rightSidebar = document.getElementById('rightSidebar');
-    // 4. Update Stats, YTD/Series/PLY, Reset
-    const filters = document.querySelector('.filter-menu');
-    // 5. Main Game Box (four-boxes grid)
-    const mainGameBox = document.getElementById('gamesListView');
-    // 6. Schedule Panel (if exists)
-    const schedulePanel = document.querySelector('.schedule-panel');
-
-    // Use the mobile container inside matchup-padding
-    let mobileContainer = document.getElementById('mobile-lobby-view');
-    if (mobileContainer) {
-      mobileContainer.style.display = 'block';
-      mobileContainer.innerHTML = '';
-    }
-
-    // Move (not clone) elements in the correct order (do NOT move navbar)
-    if (headerBlock) mobileContainer.appendChild(headerBlock);
-    if (leftSidebar) mobileContainer.appendChild(leftSidebar);
-    if (rightSidebar) mobileContainer.appendChild(rightSidebar);
-    if (filters) mobileContainer.appendChild(filters);
-    if (mainGameBox) mobileContainer.appendChild(mainGameBox);
-    if (schedulePanel) mobileContainer.appendChild(schedulePanel);
-
-    // Hide only the main content container
-    const desktopContainer = document.getElementById('main-content-container');
-    if (desktopContainer) desktopContainer.style.display = 'none';
-  }
-});
-</script>
-
-<style>
 @media (max-width: 767px) {
   .navbar { display: block !important; }
   .nba-matchup-flex-container {
-    display: block !important;
-    flex-direction: unset !important;
+    display: flex !important;
+        flex-direction: unset !important;
     width: 100% !important;
     height: auto !important;
+    justify-content: center;
   }
 }
-</style>
-
-<style>
 @media (max-width: 767px) {
   .sports-data-header {
     display: flex !important;
@@ -1250,9 +1189,358 @@ document.addEventListener('DOMContentLoaded', function() {
     display:none;
   }
 }
+@media (max-width: 767px) {
+  .nba-matchups-header .nba-matchups-title {
+    color: #222 !important;
+    position: relative;
+    top: -38px;
+    background: #fff;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 18px 0 0 0;
+    z-index: 10;
+    font-size: 22px !important;
+    text-align: center;
+    /* border-radius: 0 0 12px 12px; */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);        padding-bottom: 10px;
+  }
+  .nba-matchups-header {
+    padding-top: 38px !important;
+  }
+  #menu-buttons{
+    margin-top: -24px !important;
+  }
+  .matchup-padding{
+    padding-top: 0px !important;
+  }
+  #mobile-header-leftSidebar,#mobile-header-rightSidebar,#mobile-header-gamesListView,#mobile-header-schedule-panel{
+    background-color: black;
+    color: white;
+    margin: 20px 20px;
+    
+  }
+}
 </style>
 
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+      integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
+      crossorigin="anonymous"
+    />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <!-- <link rel="stylesheet" href="{{ asset('css/matchup.css') }}" /> -->
+
+
+   
+    <div class="matchup-padding">
+        <div id="mobile-lobby-view" style="display: none;"></div>
+        <div class="container" id="main-content-container">
+            <div class="row" style="display: flex; justify-content: center; align-items: flex-start;">
+                <!-- Left Sidebar (dynamic) -->
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
+                    <div id="leftSidebar" style="background: #fff; border-radius: 18px;  padding: 32px 18px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
+                        <!-- Content of left sidebar -->
+                    </div>
+                </div>
+                <!-- Middle Section -->
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12" style="max-width: 60%; flex: 0 0 60%; padding: 0 10px;">
+                    <div class="filter-menu">
+                        <h4 class="title text-center" style="background: white;border: 5px double; border-radius: 5px; padding: 5px 20px;margin: 7px;display:none;">
+                            <div class="row sport-content-title">
+                                <div class="col-xl-2 col-lg-6 spor " style="text-align: left !important;">
+                                    <div class="part-icon">
+                                        <img src="https://sportsdata.com/img/logos/nba.png" alt="NBA" height="50">
+                                    </div>
+                                </div>
+                                <div class="col-xl-7 col-lg-6 d-flex" style="align-items: center;justify-content: center;"></div>
+                                <div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: center;justify-content: end; ">
+                                    <span class="sport-content-conter" style="color: black !important;margin-left:-66px;font-size: 15px;">
+                                        <a href="#">TODAY </a> &nbsp; | &nbsp;<a href="#">TOMORROW</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </h4>
+                        <div class="sports-data-division-wrapper" id="overtime">
+                              <!-- NBA Matchups Header -->
+                            <div class="nba-matchups-header">
+                                <h1 class="nba-matchups-title">Welcome Lobby</h1>
+                                <div id="menu-buttons" style="display: flex; align-items: center; gap: 5px; margin-right: 18px;">
+                                    <img id="nbaNavBtn" src="/img/logos/nba_.png" alt="NBA" style="height:32px;cursor:pointer;">
+                                    <button class="nba-header-tab active" style="margin-left: 5px;">Overview</button>
+                                    <img id="nflNavBtn" src="/img/logos/nfl_.jpg" alt="NFL" style="height:32px;cursor:pointer;">
+                                </div>
+                            </div>
+                            <div class="sports-data-header" id="aiImageArea" style="border: 2.5px solid #ff6000;position: relative; background: url('/img/court.jpg') center center/cover no-repeat; height: 280px; display: flex; align-items: center; justify-content: center;">
+                                <div id="aiImageContent" style=" width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s;">
+                                    <div class="court-btn-row">
+                                        <button class="court-btn court-btn-left">
+                                            YTD
+                                            <span 
+                                                class="info-tooltip desktop-view" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="Year To Date: Team's performance from the start of the season"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
+                                        <button class="court-btn court-btn-center">
+                                            SERIES
+                                            <span 
+                                                class="info-tooltip desktop-view" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="Series: Head to head results since 1991"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
+                                        <button class="court-btn court-btn-right">
+                                            PLY
+                                            <span 
+                                                class="info-tooltip desktop-view" 
+                                                data-toggle="tooltip" 
+                                                data-placement="top" 
+                                                title="PLY: Post Season Playoffs since 1991"
+                                                style="margin-left: 6px; cursor: pointer; color: #007bff; font-size: 1.1rem;"
+                                            >
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="ytdInfoBox" style=" border: 2.5px solid #ff6000;display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <!-- Red X Close Button -->
+                                        <button id="closeYtdInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        
+                                        <!-- Title -->
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px;; color: #ff6000;">YTD = Year To Date</b>
+                                        
+                                        <!-- Subtitle -->
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
+                                            The YTD Results are a Comprehensive Tabulation<br>
+                                            of a Teams Performance from the Start of the Season
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                            The YTD Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br>from the Start of the Season
+                                        </div>
+                                        
+                                        <!-- Win-Loss Table -->
+                                        <div style="width: 100%; display: flex; justify-content: center; margin-bottom: 0px;">
+                                              <div style="display: flex; flex-direction: column; align-items: center;">
+                                                  <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 2px;">
+                                                      <div style="flex: 1; text-align: left; font-weight: bold; font-size: 1.1rem; padding-left: 12px;">Win - Loss</div>
+                                                      <div style="flex: 0;"></div>
+                                                      <div style="flex: 1; text-align: right; font-weight: bold; font-size: 1.1rem; padding-right: 14px;">Win - Loss</div>
+                                                  </div>
+                                                  <div style="    justify-content: space-between;background: white; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: row; align-items: center; min-width: 320px;">
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 8px 0 8px 24px;">
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">18 - 22</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: right;">21 - 18</div>
+                                                      </div>
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 8px 18px; min-width: 48px;">
+                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">ATS</div>
+                                                          <div style="font-size: 1.1rem; font-weight: bold; text-align: center;">OU</div>
+                                                      </div>
+                                                      <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 24px 8px 0;">
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">16 - 23</div>
+                                                          <div style="font-size: 1.2rem; font-weight: bold; text-align: left;">18 - 22</div>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                        
+                                        <!-- Next Button with Arrow and SERIES -->
+                                        <div id="ytdbox"  style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;margin-left: 40px;margin-top: -37px;">
+                                            <button id="nextYtdBtn" style=" border: none;; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                Series
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- SERIES Info Box -->
+                                <div id="seriesInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <button id="closeSeriesInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">SERIES = Head to Head Results S' 1991</b>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="desktop-view">
+                                        The Series Results are a Comprehensive Tabulation<br>
+                                        of the Team vs Foe from the Start of the 1991 Season
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;" class="mobile-view">
+                                        The Series Results are a<br>Comprehensive Tabulation of the Team<br> vs Foe from the Start of the 1991 Season
+                                        </div>
+                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
+                                            <button id="nextSeriesBtn" style=" border: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                PLY
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- PLY Info Box -->
+                                <div id="plyInfoBox" style=" border: 2.5px solid #ff6000; display: none; width: 100%; height: 100%; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s; position: absolute; left: 0; top: 0;">
+                                    <div style="width: 100%; height: 100%; background: #f7f7f7; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; position: relative;">
+                                        <button id="closePlyInfo" style="position: absolute; top: 12px; right: 18px; background: none; border: none; font-size: 1.7rem; color: red; cursor: pointer;">&times;</button>
+                                        <b style="font-size: 1.4rem; margin-bottom: 8px; color: #ff6000;">PLY = Post Season Playoffs S' 1991</b>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="desktop-view">
+                                            The PLY Results are a Comprehensive Tabulation<br>
+                                            of a Teams Performance in the Post Season S' 1991
+                                        </div>
+                                        <div style="font-size: 1.1rem; margin-bottom: 18px;"class="mobile-view">
+                                            The PLY Results are a <br> Comprehensive Tabulation<br>
+                                            of a Teams Performance<br> in the Post Season S' 1991
+                                        </div>
+                                        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; padding-right: 30px;">
+                                            <button id="nextPlyBtn" style="border: none;font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; cursor: pointer; border-radius: 6px; padding: 6px 18px;">
+                                                
+                                                <img src="/img/arrow-right.png" alt="Next" style="width: 28px; height: 28px; margin: 0 6px; vertical-align: middle;" />
+                                                YTD
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                       
+
+                        <div id="gamesListView" style="    margin-top: 0px;">
+                        <div id="dategame" style="
+                                text-align: center;
+                                color: red;
+                                margin-top: 41px;
+                            " class="sidebar-team-main-name">8:05 PM <br> Feb 4th, 2025</div>
+                            <!-- Today's Schedule Panel is now handled by gameView.js -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Sidebar (dynamic) -->
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12" style="max-width: 20%; flex: 0 0 20%; padding: 0 10px;">
+                    <div id="rightSidebar" style="background: #fff; border-radius: 18px; padding: 32px 58px 32px 18px; margin-top: 18px; margin-bottom: 18px; display: flex; flex-direction: column; align-items: center; min-height: 340px;">
+                        <!-- Content for right sidebar -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    @endsection
+<script
+      src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
+      integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="{{ asset('js/matchup-lobby/controllers/matchupController.js') }}" defer></script>
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the navbar collapse element
+    const navbarCollapse = document.getElementById('navbarSupportedContent');
+    
+    // Get the navbar toggler button
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    
+    if (navbarToggler && navbarCollapse) {
+        // Add click event listener to the toggler
+        navbarToggler.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Toggle the collapse
+            $(navbarCollapse).collapse('toggle');
+            
+            // Toggle aria-expanded
+            const isExpanded = navbarToggler.getAttribute('aria-expanded') === 'true';
+            navbarToggler.setAttribute('aria-expanded', !isExpanded);
+        });
+        
+        // Handle Bootstrap collapse events
+        $(navbarCollapse).on('hidden.bs.collapse', function () {
+            navbarToggler.setAttribute('aria-expanded', 'false');
+        });
+        
+        $(navbarCollapse).on('shown.bs.collapse', function () {
+            navbarToggler.setAttribute('aria-expanded', 'true');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const isClickInside = navbarToggler.contains(event.target) || navbarCollapse.contains(event.target);
+            
+            if (!isClickInside && navbarCollapse.classList.contains('show')) {
+                $(navbarCollapse).collapse('hide');
+            }
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  function isMobile() {
+    return window.innerWidth <= 767;
+  }
+
+  if (isMobile()) {
+    // 1. Header/Welcome Lobby (grouped)
+    const headerBlock = document.querySelector('.sports-data-division-wrapper');
+    // 2. Left Sidebar (Miami Heat)
+    const leftSidebar = document.getElementById('leftSidebar');
+    // 3. Right Sidebar (Chicago Bulls)
+    const rightSidebar = document.getElementById('rightSidebar');
+    // 4. Update Stats, YTD/Series/PLY, Reset
+    const filters = document.querySelector('.filter-menu');
+    // 5. Main Game Box (four-boxes grid)
+    const mainGameBox = document.getElementById('gamesListView');
+    // 6. Schedule Panel (if exists)
+    const schedulePanel = document.querySelector('.schedule-panel');
+
+    // Use the mobile container inside matchup-padding
+    let mobileContainer = document.getElementById('mobile-lobby-view');
+    if (mobileContainer) {
+      mobileContainer.style.display = 'block';
+      mobileContainer.innerHTML = '';
+    }
+
+    // Move (not clone) elements in the correct order (do NOT move navbar)
+    if (headerBlock) mobileContainer.appendChild(headerBlock);
+    if (leftSidebar) mobileContainer.appendChild(leftSidebar);
+    if (rightSidebar) mobileContainer.appendChild(rightSidebar);
+    if (filters) mobileContainer.appendChild(filters);
+    if (mainGameBox) mobileContainer.appendChild(mainGameBox);
+    if (schedulePanel) mobileContainer.appendChild(schedulePanel);
+
+    // Hide only the main content container
+    const desktopContainer = document.getElementById('main-content-container');
+    if (desktopContainer) desktopContainer.style.display = 'none';
+  }
+});
+
+
+
 document.addEventListener('DOMContentLoaded', function() {
     function fadeIn(el) {
         el.style.display = 'flex';
@@ -1351,11 +1639,205 @@ document.addEventListener('DOMContentLoaded', function() {
     seriesInfoBox.style.transition = 'opacity 0.4s';
     plyInfoBox.style.transition = 'opacity 0.4s';
 });
-</script>
 
-<script>
+
 $(function () {
   $('[data-toggle="tooltip"]').tooltip();
 });
-</script>
 
+
+document.addEventListener('DOMContentLoaded', function() {
+    function fadeIn(el) {
+        el.style.display = 'flex';
+        setTimeout(function() {
+            el.style.opacity = 1;
+        }, 10);
+    }
+    function fadeOut(el, callback) {
+        el.style.opacity = 0;
+        setTimeout(function() {
+            el.style.display = 'none';
+            if (callback) callback();
+        }, 400);
+    }
+
+    const ytdBtn = document.querySelector('.court-btn-left');
+    const seriesBtn = document.querySelector('.court-btn-center');
+    const plyBtn = document.querySelector('.court-btn-right');
+    const aiImageContent = document.getElementById('aiImageContent');
+    const ytdInfoBox = document.getElementById('ytdInfoBox');
+    const seriesInfoBox = document.getElementById('seriesInfoBox');
+    const plyInfoBox = document.getElementById('plyInfoBox');
+    const nextYtdBtn = document.getElementById('nextYtdBtn');
+    const nextSeriesBtn = document.getElementById('nextSeriesBtn');
+    const nextPlyBtn = document.getElementById('nextPlyBtn');
+
+    function hideAllInfoBoxesImmediately() {
+        [ytdInfoBox, seriesInfoBox, plyInfoBox].forEach(function(box) {
+            if (box) {
+                box.style.opacity = 0;
+                box.style.display = 'none';
+            }
+        });
+    }
+
+    if (ytdBtn && aiImageContent && ytdInfoBox && seriesInfoBox && plyInfoBox) {
+        ytdBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
+            fadeOut(aiImageContent, function() {
+                fadeIn(ytdInfoBox);
+            });
+        });
+        seriesBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
+            fadeOut(aiImageContent, function() {
+                fadeIn(seriesInfoBox);
+            });
+        });
+        plyBtn.addEventListener('click', function() {
+            hideAllInfoBoxesImmediately();
+            fadeOut(aiImageContent, function() {
+                fadeIn(plyInfoBox);
+            });
+        });
+    }
+    document.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'closeYtdInfo') {
+            fadeOut(ytdInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
+        if (e.target && e.target.id === 'closeSeriesInfo') {
+            fadeOut(seriesInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
+        if (e.target && e.target.id === 'closePlyInfo') {
+            fadeOut(plyInfoBox, function() {
+                fadeIn(aiImageContent);
+            });
+        }
+    });
+
+    // Next button logic for sliding
+    if (nextYtdBtn && nextSeriesBtn && nextPlyBtn) {
+        nextYtdBtn.addEventListener('click', function() {
+            fadeOut(ytdInfoBox, function() {
+                fadeIn(seriesInfoBox);
+            });
+        });
+        nextSeriesBtn.addEventListener('click', function() {
+            fadeOut(seriesInfoBox, function() {
+                fadeIn(plyInfoBox);
+            });
+        });
+        nextPlyBtn.addEventListener('click', function() {
+            fadeOut(plyInfoBox, function() {
+                fadeIn(ytdInfoBox);
+            });
+        });
+    }
+
+    // Ensure all have transition for fade
+    aiImageContent.style.transition = 'opacity 0.4s';
+    ytdInfoBox.style.transition = 'opacity 0.4s';
+    seriesInfoBox.style.transition = 'opacity 0.4s';
+    plyInfoBox.style.transition = 'opacity 0.4s';
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth <= 767) {
+    // All four accordions
+    const ids = ['leftSidebar', 'rightSidebar', 'gamesListView'];
+    ids.forEach(function(id) {
+      const content = document.getElementById(id) || document.querySelector('.' + id);
+      if (content && !document.getElementById('mobile-header-' + id)) {
+        const header = document.createElement('div');
+        header.className = 'mobile-accordion-header';
+        header.id = 'mobile-header-' + id;
+        let label = id.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+        if (id === 'leftSidebar') label = 'SERIES VITALS';
+        if (id === 'rightSidebar') label = 'YTD VITALS';
+        if (id === 'gamesListView') label = 'MATCHUPS';
+        header.innerHTML = `
+          <span class=\"accordion-chevron\">&#9662;</span>
+          <span class=\"accordion-label\"${id === 'gamesListView' ? ' style=\\"font-weight:bold;\\"' : ''}>${label}</span>
+          <span class=\"accordion-chevron\">&#9662;</span>
+        `;
+        content.parentNode.insertBefore(header, content);
+        content.classList.add('mobile-accordion-content');
+        header.addEventListener('click', function() {
+          const isOpen = content.style.display === 'block';
+          content.style.display = isOpen ? 'none' : 'block';
+          header.classList.toggle('active', !isOpen);
+        });
+        content.style.display = 'none';
+        // --- Move gamesListView after its header ---
+        if (id === 'gamesListView') {
+          if (header.nextSibling !== content) {
+            header.parentNode.insertBefore(content, header.nextSibling);
+          }
+        }
+      }
+    });
+    // SCHEDULE ACCORDION
+    const matchupsHeader = document.getElementById('mobile-header-gamesListView');
+    if (matchupsHeader && !document.getElementById('mobile-header-schedule-panel')) {
+      const scheduleHeader = document.createElement('div');
+      scheduleHeader.className = 'mobile-accordion-header';
+      scheduleHeader.id = 'mobile-header-schedule-panel';
+      scheduleHeader.innerHTML = `
+        <span class=\"accordion-chevron\">&#9662;</span>
+        <span class=\"accordion-label\">SCHEDULE</span>
+        <span class=\"accordion-chevron\">&#9662;</span>
+      `;
+      matchupsHeader.parentNode.insertBefore(scheduleHeader, matchupsHeader.nextSibling);
+      let scheduleAccordionContainer = document.getElementById('mobileScheduleAccordionContainer');
+      if (!scheduleAccordionContainer) {
+        scheduleAccordionContainer = document.createElement('div');
+        scheduleAccordionContainer.id = 'mobileScheduleAccordionContainer';
+        scheduleHeader.parentNode.insertBefore(scheduleAccordionContainer, scheduleHeader.nextSibling);
+      }
+      scheduleAccordionContainer.classList.add('mobile-accordion-content');
+      scheduleAccordionContainer.style.display = 'none';
+      scheduleHeader.addEventListener('click', function() {
+        const isOpen = scheduleAccordionContainer.style.display === 'block';
+        scheduleAccordionContainer.style.display = isOpen ? 'none' : 'block';
+        scheduleHeader.classList.toggle('active', !isOpen);
+      });
+    }
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth <= 767) {
+    document.querySelectorAll('.info-icon').forEach(function(icon) {
+      icon.addEventListener('click', function(e) {
+        e.stopPropagation();
+        // Remove any existing tooltip
+        document.querySelectorAll('.mobile-tooltip').forEach(function(tip) { tip.remove(); });
+        // Create tooltip
+        var tooltip = document.createElement('div');
+        tooltip.className = 'mobile-tooltip';
+        tooltip.textContent = icon.getAttribute('title') || icon.getAttribute('data-tooltip') || 'Info';
+        // Append to the label for correct positioning
+        var label = icon.closest('.vitals-label') || icon.parentNode;
+        label.appendChild(tooltip);
+        // Hide on next tap/click
+        setTimeout(function() {
+          function removeTip() { tooltip.remove(); document.removeEventListener('click', removeTip, true); }
+          document.addEventListener('click', removeTip, true);
+        }, 10);
+      });
+    });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Replace all .accordion-chevron content with the arrow image
+  document.querySelectorAll('.accordion-chevron').forEach(function(chevron) {
+    chevron.innerHTML = '<img src="img/arrow-accordion.jpg" alt="arrow">';
+  });
+});
+</script>
