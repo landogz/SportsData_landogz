@@ -706,7 +706,7 @@ input[type="radio"] {
 
   /* Add more space between box groups */
   .card.card-rounded {
-    margin-bottom: 20px;
+    margin-bottom: 0px;
   }
 
   .stats-container {
@@ -893,8 +893,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   background: #0056b3;
   color: white;
   border-radius: 50%;
@@ -1393,7 +1393,7 @@ body {
     min-width: 0 !important;
     flex: 0 0 auto;
     font-size: 13px !important;
-    padding: 4px 10px !important;
+    padding: 4px 5px !important;
   }
   .btn {
     font-size: 13px !important;
@@ -1406,7 +1406,7 @@ body {
     gap: 4px;
   }
   .radio-group label {
-    font-size: 14px !important;
+    font-size: 12px !important;
     margin-right: 2px;
   }
   .radio-group {

@@ -27,8 +27,8 @@ input[type="radio"] {
     gap: 10px; /* Adjust spacing between groups */
 }
 .custom-radio {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     border: 2px solid #007bff;
     border-radius: 50%;
     display: inline-block;
@@ -725,7 +725,7 @@ h5 {
     font-weight: bold;
     padding: 10px 18px;
     border-radius: 30px;
-    margin: 18px 0 0 0;
+    margin: 8px 0 0 0;
     cursor: pointer;
     font-size: 1.15rem;
     text-align: center;
@@ -1875,5 +1875,18 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     }
   });
+
+  // Replace all .accordion-chevron content with the arrow image, using white for schedule panel
+document.querySelectorAll('.accordion-chevron').forEach(function(chevron) {
+  let parent = chevron.closest('#mobile-header-schedule-panel');
+  if (parent) {
+    chevron.innerHTML = '<img src="img/arrow-accordion-white.png" alt="arrow">';
+  } else {
+    chevron.innerHTML = '<img src="img/arrow-accordion.jpg" alt="arrow">';
+  }
 });
+
+
+});
+
 </script>

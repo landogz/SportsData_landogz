@@ -507,41 +507,57 @@ class GameView {
                 if (idx === 0) {
                   content.style.display = 'block';
                   header.classList.add('active');
-                  header.querySelector('.header-chevron').classList.add('open');
                 } else {
                   content.style.display = 'none';
                 }
                 
-                // Click handler: toggle group logic
+                // Click handler: toggle only the content, do not hide the header
                 header.addEventListener('click', function() {
-                  // Query all accordion items in the document, not just in the current container
-                  const allItems = Array.from(document.querySelectorAll('.mobile-accordion-item'));
-                  if (idx < 2) {
-                    // User clicked 1 or 2
-                    allItems.forEach((item, i) => {
-                      const h = item.querySelector('.mobile-accordion-header');
-                      const c = item.querySelector('.mobile-accordion-content');
-                      if (i < 2) {
-                        c.style.display = 'block'; // Show content for 1/2 immediately
-                        setTimeout(() => { h.style.display = 'none'; }, 0); // Hide headers for 1/2
-                      } else {
-                        h.style.display = ''; // Show headers for 3/4
-                        c.style.display = 'none'; // Hide content for 3/4
-                      }
-                    });
-                  } else {
-                    // User clicked 3 or 4
-                    allItems.forEach((item, i) => {
-                      const h = item.querySelector('.mobile-accordion-header');
-                      const c = item.querySelector('.mobile-accordion-content');
-                      if (i >= 2) {
-                        c.style.display = 'block'; // Show content for 3/4 immediately
-                        setTimeout(() => { h.style.display = 'none'; }, 0); // Hide headers for 3/4
-                      } else {
-                        h.style.display = ''; // Show headers for 1/2
-                        c.style.display = 'none'; // Hide content for 1/2
-                      }
-                    });
+                  // Group logic: 0/1 and 2/3 open/close together, and only one group open at a time
+                  const content0 = document.getElementById('mobile-accordion-content-0');
+                  const content1 = document.getElementById('mobile-accordion-content-1');
+                  const header0 = document.getElementById('mobile-accordion-header-0');
+                  const header1 = document.getElementById('mobile-accordion-header-1');
+                  const content2 = document.getElementById('mobile-accordion-content-2');
+                  const content3 = document.getElementById('mobile-accordion-content-3');
+                  const header2 = document.getElementById('mobile-accordion-header-2');
+                  const header3 = document.getElementById('mobile-accordion-header-3');
+                  if (idx === 0 || idx === 1) {
+                    const isOpen = content0.style.display === 'block' && content1.style.display === 'block';
+                    if (isOpen) {
+                      content0.style.display = 'none';
+                      content1.style.display = 'none';
+                      header0.classList.remove('active');
+                      header1.classList.remove('active');
+                    } else {
+                      content0.style.display = 'block';
+                      content1.style.display = 'block';
+                      header0.classList.add('active');
+                      header1.classList.add('active');
+                      // Close 2/3
+                      content2.style.display = 'none';
+                      content3.style.display = 'none';
+                      header2.classList.remove('active');
+                      header3.classList.remove('active');
+                    }
+                  } else if (idx === 2 || idx === 3) {
+                    const isOpen = content2.style.display === 'block' && content3.style.display === 'block';
+                    if (isOpen) {
+                      content2.style.display = 'none';
+                      content3.style.display = 'none';
+                      header2.classList.remove('active');
+                      header3.classList.remove('active');
+                    } else {
+                      content2.style.display = 'block';
+                      content3.style.display = 'block';
+                      header2.classList.add('active');
+                      header3.classList.add('active');
+                      // Close 0/1
+                      content0.style.display = 'none';
+                      content1.style.display = 'none';
+                      header0.classList.remove('active');
+                      header1.classList.remove('active');
+                    }
                   }
                 });
                 
