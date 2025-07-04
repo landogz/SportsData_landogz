@@ -1,5 +1,5 @@
 export const GAMES_PER_PAGE = 10;
-export const searchParams = {    jsonFolder: "/jsonFiles/",  // Ensure Laravel serves from public/jsonFiles
+export const searchParams = {    jsonFolder: "/jsonFiles/olds/",  // Ensure Laravel serves from public/jsonFiles
   jsonFileName: "",
   games: "all",
   date: "",
@@ -7,8 +7,8 @@ export const searchParams = {    jsonFolder: "/jsonFiles/",  // Ensure Laravel s
 
 // Use Laravel's environment URL dynamically (Change this manually if needed)
 // export const pageUrl = 'http://test.sportsdataodds.com' + "/";
-export const pageUrl = 'http://127.0.0.1:8000/' + "/";
-// export const pageUrl = 'https://sportsdata.com' + "/"; 
+// export const pageUrl = 'http://127.0.0.1:8000/' + "/";
+export const pageUrl = 'https://sportsdata.com' + "/"; 
 
 export const buildJsonFileNameToProcessDinamicallyPrefix = "NBA_GAMES_MRTs_";
 
