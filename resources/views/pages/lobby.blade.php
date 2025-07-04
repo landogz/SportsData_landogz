@@ -1149,6 +1149,7 @@ h5 {
   }
 }
 @media (max-width: 767px) {
+    
   .sports-data-header {
     display: flex !important;
     flex-direction: column !important;
@@ -1158,6 +1159,10 @@ h5 {
     min-height: 368px;
     padding: 20px 0;
     position: relative;
+    height: 180px !important;      /* Adjust this value as needed */
+    overflow: hidden !important;
+    min-height: unset !important;
+    max-height: 180px !important; 
   }
   
   #ytdbox{
@@ -1225,6 +1230,7 @@ h5 {
     
   }
 }
+
 </style>
 
     <!-- Bootstrap CSS -->
@@ -1841,6 +1847,33 @@ document.addEventListener('DOMContentLoaded', function() {
   // Replace all .accordion-chevron content with the arrow image
   document.querySelectorAll('.accordion-chevron').forEach(function(chevron) {
     chevron.innerHTML = '<img src="img/arrow-accordion.jpg" alt="arrow">';
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  function setSportsHeaderHeight(height) {
+    var header = document.querySelector('.sports-data-header');
+    if (window.innerWidth <= 767 && header) {
+      header.style.setProperty('max-height', height, 'important');
+      header.style.setProperty('height', height, 'important');
+    }
+  }
+
+  // Expand to 368px when any court-btn is clicked
+  document.querySelectorAll('.court-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setSportsHeaderHeight('368px');
+    });
+  });
+
+  // Collapse to 180px when any close button is clicked
+  ['closeYtdInfo', 'closeSeriesInfo', 'closePlyInfo'].forEach(function(id) {
+    var btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener('click', function() {
+        setSportsHeaderHeight('180px');
+      });
+    }
   });
 });
 </script>
