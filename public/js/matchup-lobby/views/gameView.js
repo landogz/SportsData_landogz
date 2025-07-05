@@ -1,3 +1,21 @@
+// Add this function near the top-level of the file (outside any class):
+function updateMobileFilterText() {
+  if (window.innerWidth <= 767) {
+    // Change 'Update Stats' button to 'Update' on mobile
+    document.querySelectorAll('button.btn.btn-orange').forEach(function(btn) {
+      if (btn.textContent.trim() === 'Update Stats') {
+        btn.textContent = 'Update';
+      }
+    });
+    // Change 'Series' radio label to 'SER' on mobile
+    document.querySelectorAll('.radio-group label').forEach(function(label) {
+      if (label.textContent.includes('Series')) {
+        label.innerHTML = label.innerHTML.replace('Series', 'SER');
+      }
+    });
+  }
+}
+
 class GameView {
   async renderGamesList(notRotatedgames, rotatedgames, parentHtmlId) {
     try {
@@ -324,7 +342,7 @@ class GameView {
           flexContainer.className = 'nba-matchup-flex-container';
           flexContainer.style.display = 'flex';
           flexContainer.style.width = '100%';
-          flexContainer.style.marginTop = '25px';
+          flexContainer.style.marginTop = '-45px';
           flexContainer.style.height = '100%';
           
           // Create the main game content (75%)
@@ -511,52 +529,71 @@ class GameView {
                   content.style.display = 'none';
                 }
                 
-                // Click handler: toggle only the content, do not hide the header
+                // Click handler: each accordion works independently
                 header.addEventListener('click', function() {
-                  // Group logic: 0/1 and 2/3 open/close together, and only one group open at a time
-                  const content0 = document.getElementById('mobile-accordion-content-0');
-                  const content1 = document.getElementById('mobile-accordion-content-1');
-                  const header0 = document.getElementById('mobile-accordion-header-0');
-                  const header1 = document.getElementById('mobile-accordion-header-1');
-                  const content2 = document.getElementById('mobile-accordion-content-2');
-                  const content3 = document.getElementById('mobile-accordion-content-3');
-                  const header2 = document.getElementById('mobile-accordion-header-2');
-                  const header3 = document.getElementById('mobile-accordion-header-3');
-                  if (idx === 0 || idx === 1) {
-                    const isOpen = content0.style.display === 'block' && content1.style.display === 'block';
-                    if (isOpen) {
-                      content0.style.display = 'none';
-                      content1.style.display = 'none';
-                      header0.classList.remove('active');
-                      header1.classList.remove('active');
-                    } else {
-                      content0.style.display = 'block';
-                      content1.style.display = 'block';
-                      header0.classList.add('active');
-                      header1.classList.add('active');
-                      // Close 2/3
-                      content2.style.display = 'none';
-                      content3.style.display = 'none';
-                      header2.classList.remove('active');
-                      header3.classList.remove('active');
+                  const isOpen = content.style.display === 'block';
+                  if (!isOpen) {
+                    // Hide header, show content
+                    header.style.display = 'none';
+                    content.style.display = 'block';
+                    header.classList.add('active');
+                    // Remove any existing collapse arrow before adding a new one
+                    const oldArrow = content.querySelector('.collapse-arrow');
+                    if (oldArrow) oldArrow.remove();
+                    // Add collapse arrow
+                    const collapseArrow = document.createElement('div');
+                    collapseArrow.className = 'collapse-arrow';
+                    collapseArrow.style.display = 'flex';
+                    collapseArrow.style.justifyContent = 'center';
+                    collapseArrow.style.alignItems = 'center';
+                    collapseArrow.style.width = '100%';
+                    collapseArrow.style.margin = '0 auto 8px auto';
+                    collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+                    // Insert above the logo, centered in the logo container if possible
+                    const logoImg = content.querySelector('img');
+                    const logoContainer = content.querySelector('.text-center');
+                    if (logoContainer && logoImg && logoContainer.contains(logoImg)) {
+                      logoContainer.insertBefore(collapseArrow, logoContainer.firstChild);
+                      // Set flex-direction: column and reduce arrow size
+                      logoContainer.style.display = 'flex';
+                      logoContainer.style.flexDirection = 'column';
+                      collapseArrow.querySelector('span').style.width = '20px';
+                      collapseArrow.querySelector('span').style.height = '20px';
+                    } else if (logoImg) {
+                      logoImg.parentNode.insertBefore(collapseArrow, logoImg);
+                      collapseArrow.querySelector('span').style.width = '20px';
+                      collapseArrow.querySelector('span').style.height = '20px';
+                      } else {
+                      content.insertBefore(collapseArrow, content.firstChild);
+                      collapseArrow.querySelector('span').style.width = '20px';
+                      collapseArrow.querySelector('span').style.height = '20px';
                     }
-                  } else if (idx === 2 || idx === 3) {
-                    const isOpen = content2.style.display === 'block' && content3.style.display === 'block';
-                    if (isOpen) {
-                      content2.style.display = 'none';
-                      content3.style.display = 'none';
-                      header2.classList.remove('active');
-                      header3.classList.remove('active');
-                    } else {
-                      content2.style.display = 'block';
-                      content3.style.display = 'block';
-                      header2.classList.add('active');
-                      header3.classList.add('active');
-                      // Close 0/1
-                      content0.style.display = 'none';
-                      content1.style.display = 'none';
-                      header0.classList.remove('active');
-                      header1.classList.remove('active');
+                    // Collapse handler
+                    collapseArrow.querySelector('button').addEventListener('click', function(e) {
+                      e.stopPropagation();
+                      content.style.display = 'none';
+                      header.style.display = '';
+                      header.classList.remove('active');
+                      // Remove the collapse arrow when closing
+                      if (collapseArrow.parentNode) collapseArrow.parentNode.removeChild(collapseArrow);
+                      // Restore original flex-direction if changed
+                      if (logoContainer && logoImg && logoContainer.contains(logoImg)) {
+                        logoContainer.style.flexDirection = '';
+                      }
+                    });
+                  } else {
+                    // Show header, hide content
+                    content.style.display = 'none';
+                    header.style.display = '';
+                    header.classList.remove('active');
+                    // Remove the collapse arrow if present
+                    const oldArrow = content.querySelector('.collapse-arrow');
+                    if (oldArrow) oldArrow.remove();
+                    // Restore original flex-direction if changed
+                    const logoImg = content.querySelector('img');
+                    const logoContainer = content.querySelector('.text-center');
+                    if (logoContainer && logoImg && logoContainer.contains(logoImg)) {
+                      logoContainer.style.flexDirection = '';
                     }
                   }
                 });
@@ -630,7 +667,7 @@ class GameView {
               border-bottom: 1px solid #eee;
               margin-bottom: 0px;
               border-radius: 14px;
-              box-shadow: 0 2px 10px rgba(23,64,139,0.07);
+              box-shadow: 0 0px 0px rgba(23,64,139,0.07);
               background: #fff;
               overflow: hidden;
             }
@@ -642,6 +679,10 @@ class GameView {
             #mobile-header-schedule-panel {
               background: #C9082A !important;
               color: #fff !important;
+            }
+            /* Remove box-shadow from mobile accordion content to prevent double shadow */
+            .mobile-accordion-content {
+              box-shadow: none !important;
             }
             .mobile-accordion-header,#mobile-accordion-header-0,#mobile-accordion-header-1,#mobile-accordion-header-2,#mobile-accordion-header-3 {
               background: #f8f9fa;
@@ -741,6 +782,8 @@ class GameView {
       console.error(error);
       /*gameView.renderError(error);*/
     }
+    // Add this function near the top-level of the file (outside any class):
+    updateMobileFilterText();
   }
 
   // Check if user is logged in
@@ -1398,5 +1441,56 @@ window.addEventListener('DOMContentLoaded', () => {
     if (gamesContainer && typeof gameView !== 'undefined') {
       gameView.fetchAndDisplayTodayGames(gamesContainer, 2, 3);
     }
+  }
+});
+
+// After DOMContentLoaded or after the code that creates the mobile headers and content:
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.innerWidth <= 767) {
+    // Helper to add expand/collapse logic to a header/content pair
+    function setupMobileSidebarAccordion(headerId, contentId) {
+      var header = document.getElementById(headerId);
+      var content = document.getElementById(contentId);
+      if (!header || !content) return;
+      header.addEventListener('click', function() {
+        header.style.display = 'none';
+        content.style.display = 'block';
+        // Remove any existing collapse arrow
+        var oldArrow = content.querySelector('.collapse-arrow');
+        if (oldArrow) oldArrow.remove();
+        // Add collapse arrow
+        var collapseArrow = document.createElement('div');
+        collapseArrow.className = 'collapse-arrow';
+        collapseArrow.style.display = 'flex';
+        collapseArrow.style.justifyContent = 'center';
+        collapseArrow.style.alignItems = 'center';
+        collapseArrow.style.width = '100%';
+        collapseArrow.style.margin = '0 auto 8px auto';
+        collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+        // Insert at the top of the content
+        content.insertBefore(collapseArrow, content.firstChild);
+        // Collapse handler (arrow)
+        collapseArrow.querySelector('button').addEventListener('click', function(e) {
+          e.stopPropagation();
+          content.style.display = 'none';
+          header.style.display = '';
+          if (collapseArrow.parentNode) collapseArrow.parentNode.removeChild(collapseArrow);
+        });
+        // Collapse handler (sidebar-pill)
+        var pill = content.querySelector('.sidebar-pill');
+        if (pill) {
+          pill.addEventListener('click', function pillHandler(e) {
+            e.stopPropagation();
+            content.style.display = 'none';
+            header.style.display = '';
+            if (collapseArrow.parentNode) collapseArrow.parentNode.removeChild(collapseArrow);
+            pill.removeEventListener('click', pillHandler);
+          });
+        }
+      });
+    }
+    // Setup for leftSidebar and rightSidebar
+    setupMobileSidebarAccordion('mobile-header-leftSidebar', 'leftSidebar');
+    setupMobileSidebarAccordion('mobile-header-rightSidebar', 'rightSidebar');
   }
 });
