@@ -34,7 +34,11 @@ const controlSearchGames = async function () {
           <div class=\"mobile-sidebar-vitals\">
             <div class=\"vitals-header-row\">
               <img class=\"team-logo\" src=\"img/nbalogo/MIA.png\" alt=\"Heat\">
-              <div class=\"sidebar-pill\">${pillText}</div>
+              <div class=\"sidebar-pill\"><span class=\"header-chevron\">\
+                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
+              </span> ${pillText} <span class=\"header-chevron\">\
+                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
+              </span></div>
               <img class=\"team-logo\" src=\"img/nbalogo/CHI.png\" alt=\"Bulls\">
             </div>
             <div class=\"vitals-row\">
@@ -60,7 +64,11 @@ const controlSearchGames = async function () {
           <div class=\"mobile-sidebar-vitals\">
             <div class=\"vitals-header-row\">
               <img class=\"team-logo\" src=\"${logo}\" alt=\"${name}\">
-              <div class=\"sidebar-pill\">${pillText}</div>
+              <div class=\"sidebar-pill\"><span class=\"header-chevron\">\
+                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
+              </span> ${pillText} <span class=\"header-chevron\">\
+                <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
+              </span></div>
               <img class=\"team-logo\" src=\"${otherTeam.logo}\" alt=\"${otherTeam.name}\">
             </div>
             <div class=\"vitals-row\">

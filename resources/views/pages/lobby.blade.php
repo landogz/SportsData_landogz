@@ -768,9 +768,9 @@ h5 {
   .mobile-sidebar-vitals {
     background: #fff;
     border-radius: 18px;
-    margin: 24px 0 24px 0;
+    margin: 0px 0 0px 0;
     box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    padding: 22px 0 22px 0;
+    padding: 10px 0 10px 0;
     width: 94vw;
     max-width: 94vw;
     min-width: 0;
@@ -1226,7 +1226,7 @@ h5 {
   #mobile-header-leftSidebar,#mobile-header-rightSidebar,#mobile-header-gamesListView,#mobile-header-schedule-panel{
     background-color: black;
     color: white;
-    margin: 20px 20px;
+    margin: 40px 20px;
     
   }
 }
@@ -1536,8 +1536,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Move (not clone) elements in the correct order (do NOT move navbar)
     if (headerBlock) mobileContainer.appendChild(headerBlock);
-    if (leftSidebar) mobileContainer.appendChild(leftSidebar);
     if (rightSidebar) mobileContainer.appendChild(rightSidebar);
+    if (leftSidebar) mobileContainer.appendChild(leftSidebar);
     if (filters) mobileContainer.appendChild(filters);
     if (mainGameBox) mobileContainer.appendChild(mainGameBox);
     if (schedulePanel) mobileContainer.appendChild(schedulePanel);
