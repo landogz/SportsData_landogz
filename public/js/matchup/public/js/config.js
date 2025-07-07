@@ -12,7 +12,7 @@ export const searchParams = {
 // export const pageUrl = 'http://127.0.0.1:8000/' + "/";
 export const pageUrl = 'https://sportsdata.com' + "/"; 
 //use sportdata url
-// https://sportsdata.com/
+// https://sportsdata.com/a
 
 export const buildJsonFileNameToProcessDinamicallyPrefix = "NBA_GAMES_MRTs_";
 
