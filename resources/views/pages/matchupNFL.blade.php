@@ -430,7 +430,7 @@ h5 {
                         
                     <div class="col-xl-3 col-lg-6 d-flex spor" id="spor" style="align-items: left;justify-content: start; ">
                                 <span class="sport-content-conter" style="color: black !important;font-size: 15px;">
-                                <a href="{{ route('matchup.nfl') }}">TODAY </a> &nbsp; | &nbsp;<a href="{{ route('matchup.nfltom') }}">TOMORROW</a>
+                                <a href="{{ route('matchup.nfl') }}">TODAY </a> &nbsp;  &nbsp;<a href="{{ route('matchup.nfltom') }}"></a>
                                    </span>
                                 </div>
                                 
