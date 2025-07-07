@@ -86,6 +86,22 @@
  .hidden {
     display: none !important;
 }
+@media (max-width: 600px) {
+  #buttonGroup .button {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    min-width: 40px !important;
+    margin-right: 2px !important;
+  }
+  #refresh-data-btn {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    min-width: 40px !important;
+  }
+  #refresh-data-btn span {
+    /* display: none !important; */
+  }
+}
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
@@ -93,13 +109,7 @@
 <div class="betting" id="in_play">
    <div class="container">
       <div class="betting-table">
-         <!-- Refresh Button Top -->
-<div style="display: flex; justify-content: flex-end; align-items: center; margin: 20px 0 10px 0;">
-    <button id="refresh-data-btn" style="background: #ff4c00; color: #fff; border: none; border-radius: 4px; padding: 8px 18px; font-size: 16px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
-        <i class="fa fa-refresh" aria-hidden="true"></i>
-        <span>Refresh Data</span>
-    </button>
-</div>
+
 
          <div class="row">
             <div class="col-xl-2 col-lg-2">
@@ -128,15 +138,21 @@
                <div class="tab-content bet-tab-content" id="myTabContent">
                   <div class="tab-pane fade show active" id="all-sports" role="tabpanel" aria-labelledby="all-sports-tab">
                      <div class="row sport-content-title">
-                        <div class="col-xl-6 col-lg-6  col-sm-6 ">
+                        <div class="col-xl-5 col-lg-5  col-sm-6 ">
                            <!-- <h3><span class="sport-content-conter"></span></h3> -->
                            <h3 id="leagues"></h3>
+                        </div>
+                        <div class="col-xl-2 col-lg-2  col-sm-6 desktop_view" style="    display: flex;padding: 12px 0px;">
+                        <button id="refresh-data-btn" style="background: #ff4c00; color: #fff; border: none; border-radius: 4px; padding: 8px 18px; font-size: 16px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                              <i class="fa fa-refresh" aria-hidden="true"></i>
+                              <span>Refresh Data</span>
+                           </button>
                         </div>
                         @php
                            use Carbon\Carbon;
                            $currentDate = Carbon::now()->format('l M d'); // Format: Thursday Nov 21
                         @endphp
-                        <div class="col-xl-6 col-lg-6  col-sm-6" id="spor">
+                        <div class="col-xl-5 col-lg-5  col-sm-6" id="spor">
                            <h3 id="option_week" style="text-align: right;">
                               {{-- <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="yesterday">Yesterday</a>
                               <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
@@ -154,7 +170,12 @@
                               </div>
                               <div class="tabbed-container tab-buttons-only tabs--odds-types" data-once="os-tabbed-containers">
                                  <div class="tab-group__overflow">
-                                    <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup"  style="display: flex; justify-content: center;gap:5px;">
+                                    <div class="tab-group foil odds-tabbed-filters odds-only" id="buttonGroup"  style="display: flex; justify-content: center;gap:5px; flex-wrap: wrap;">
+                                       
+                                    <button id="refresh-data-btn" class="button button--tab-primary no-wrap" style="display: flex; align-items: center; gap: 5px; background: #ff4c00; color: #fff; border: none; font-size: 15px;" title="Refresh Data">
+                                          <i class="fa fa-refresh" aria-hidden="true"></i>
+                                          <span class="">Refresh</span>
+                                       </button>
                                        <button class="button button--tab-primary no-wrap disabled" data-key="game" id="game" > Game </button>
                                        <button class="button button--tab-primary no-wrap" data-key="1stH" id="1stH"> 1stHalf </button>
                                        <button class="button button--tab-primary no-wrap" data-key="mline" id="mline"> MLine </button>
@@ -179,14 +200,10 @@
 </script>
 <script type="text/javascript" src="{{ asset('js/functions/odds.js') }}"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var btn = document.getElementById('refresh-data-btn');
-        if (btn) {
-            btn.addEventListener('click', function() {
-                window.location.reload();
-            });
-        }
-    });
+// Use jQuery event delegation so the refresh button always works
+$(document).on('click', '#refresh-data-btn', function() {
+    window.location.reload();
+});
 </script>
 <!-- betting end -->
 @endsection
