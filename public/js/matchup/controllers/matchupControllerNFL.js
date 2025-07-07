@@ -1,5 +1,5 @@
 import searchView from "../views/searchView.js";
-import searchModel from "../models/searchModel.js";
+import searchModel from "../models/searchNFLModel.js";
 import gameModel from "../models/gameNFLModel.js";
 import gameView from "../views/gameView.js";
 import { state } from "../models/stateModel.js";
