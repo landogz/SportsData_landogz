@@ -20,7 +20,7 @@ class GameModel {
         const allGamesEntriesFilteredByDate = this.getGamesFilteredByDate(
           allGamesEntries,
           // searchParams.date
-          '2025-06-21'
+          '2025-03-08'
         );
         console.dir(allGamesEntriesFilteredByDate);
 

@@ -20,7 +20,7 @@ class GameModel {
         const allGamesEntriesFilteredByDate = this.getGamesFilteredByDate(
           allGamesEntries,
           // searchParams.date
-          '2025-06-21'
+          '2025-09-04'
         );
         console.dir(allGamesEntriesFilteredByDate);
 
@@ -48,19 +48,27 @@ class GameModel {
   getGamesFilteredByDate(games, date) {
     try {
       const gamesFilteredByDate = [];
-
+  
+      const startDate = new Date(date);
+      const endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 6); // 7-day range including start
+  
       for (let i = 0; i < games.length; i++) {
-        if (games[i][1].dEventDate == date) {
+        const gameDate = new Date(games[i][1].dEventDate);
+  
+        // Check if gameDate is between startDate and endDate
+        if (gameDate >= startDate && gameDate <= endDate) {
           gamesFilteredByDate.push(games[i]);
         }
       }
+  
       return gamesFilteredByDate;
     } catch (error) {
       console.error(error);
-      /*gameView.renderError(error);*/
+      // gameView.renderError(error);
     }
   }
-
+  
   getNotRotatedGames(allGamesEntriesFilteredByDate) {
     try {
       const notRotatedGames = [];

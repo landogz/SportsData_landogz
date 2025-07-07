@@ -6,7 +6,7 @@ export function buildJsonFileNameToProcessDinamically(date, Prefix) {
     // live
     // let fileName = Prefix + date.replaceAll("-", "") + ".json";
     //for testing
-     let fileName = Prefix + "updateds" + ".json";
+     let fileName = Prefix + "updated" + ".json";
     return fileName;
   } catch (error) {
     console.error(error);
