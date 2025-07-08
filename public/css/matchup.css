@@ -523,7 +523,7 @@ input[type="radio"] {
     grid-template-columns: minmax(auto, 800px);  /* Single column with max width */
     justify-content: center;  /* Center the column */
     row-gap: 0;  /* Remove default gap since we're using margins */
-    margin-top: 30px;
+    margin-top: 90px;
     margin-left: auto;
     margin-right: auto;
     padding-bottom: 30px;  /* Add padding at the bottom to match top spacing */

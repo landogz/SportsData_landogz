@@ -350,8 +350,13 @@ class GameView {
           // Create the main game content (75%)
           const mainContent = document.createElement('div');
           mainContent.className = 'main-game-content';
-          mainContent.style.flex = '0 0 100%';
-          mainContent.style.maxWidth = '100%';
+          if (window.innerWidth > 767) {
+            mainContent.style.flex = '0 0 78%';
+            mainContent.style.maxWidth = '78%';
+          } else {
+            mainContent.style.flex = '0 0 100%';
+            mainContent.style.maxWidth = '100%';
+          }
           
           // Move all existing content to the main content div
           while (parentElement.firstChild) {
@@ -388,28 +393,29 @@ class GameView {
             </div>
           `;
           
-          // Add the schedule panel to the flex container
-          flexContainer.appendChild(schedulePanel);
+          // For desktop, append schedule panel beside main content
+          if (window.innerWidth > 767) {
+            flexContainer.appendChild(mainContent);
+            flexContainer.appendChild(schedulePanel);
+          } else {
+            flexContainer.appendChild(mainContent);
+          }
           
-          // Add mobile accordion for schedule panel
+          // Add mobile accordion for schedule panel (mobile only)
           if (window.innerWidth <= 767) {
-            // Find the schedule panel inside the flexContainer
-            const schedulePanel = flexContainer.querySelector('.schedule-panel');
-           
-              // Find the MATCHUPS accordion header
-              const matchupsHeader = document.getElementById('mobile-header-gamesListView');
-              if (matchupsHeader) {
-                // Create a new container for the schedule accordion if not exists
-                let scheduleAccordionContainer = document.getElementById('mobileScheduleAccordionContainer');
-                if (!scheduleAccordionContainer) {
-                  scheduleAccordionContainer = document.createElement('div');
-                  scheduleAccordionContainer.id = 'mobileScheduleAccordionContainer';
-                  // Insert after the MATCHUPS header
-                  matchupsHeader.parentNode.insertBefore(scheduleAccordionContainer, matchupsHeader.nextSibling);
-                }
-                // Append the schedule panel to this container
-                scheduleAccordionContainer.appendChild(schedulePanel);
-              
+            // Find the MATCHUPS accordion header
+            const matchupsHeader = document.getElementById('mobile-header-gamesListView');
+            if (matchupsHeader) {
+              // Create a new container for the schedule accordion if not exists
+              let scheduleAccordionContainer = document.getElementById('mobileScheduleAccordionContainer');
+              if (!scheduleAccordionContainer) {
+                scheduleAccordionContainer = document.createElement('div');
+                scheduleAccordionContainer.id = 'mobileScheduleAccordionContainer';
+                // Insert after the MATCHUPS header
+                matchupsHeader.parentNode.insertBefore(scheduleAccordionContainer, matchupsHeader.nextSibling);
+              }
+              // Append the schedule panel to this container
+              scheduleAccordionContainer.appendChild(schedulePanel);
             }
           }
           //diri taman
@@ -766,10 +772,13 @@ class GameView {
               border-top: none;
               display: none;
             }
+              #gamesListView{
+                  margin-top:30px !important;
+              }
           }
             @media (min-width: 769px) {
   .schedule-panel {
-    display: none !important;
+        margin-top: 37px;
   }
 }
           `;

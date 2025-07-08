@@ -176,7 +176,7 @@ input[type="radio"]:checked + .custom-radio::after {
     }
 
     .matchup-padding {
-        padding-top: 120px;
+        padding-top: 50px;
     }
 
     .matchup-padding .filter-menu .form-control {
@@ -533,7 +533,7 @@ h5 {
   font-weight: 500;
   padding: 8px 32px;
   text-align: center;
-  margin: 0 auto 18px auto;
+  margin:69px auto 18px auto;
   width: fit-content;
   letter-spacing: 0.5px;
   box-shadow: 0 2px 8px 0 rgba(0,0,0,0.10);
@@ -1430,7 +1430,7 @@ h5 {
                         
                        
 
-                        <div id="gamesListView" style="    margin-top: 0px;">
+                        <div id="gamesListView" style="">
                         <div id="dategame" style="
                                 text-align: center;
                                 color: red;
