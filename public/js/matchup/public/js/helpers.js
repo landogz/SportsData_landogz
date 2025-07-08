@@ -10,7 +10,7 @@ export function buildJsonFileNameToProcessDinamically(date, Prefix) {
     return fileName;
   } catch (error) {
     console.error(error);
-    /*gameView.renderError(error);*/
+    /*gameView.renderError(error);*/ //dfds
   }
 }
 
