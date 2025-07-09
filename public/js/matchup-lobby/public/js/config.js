@@ -5,7 +5,7 @@ export const searchParams = {    jsonFolder: "/jsonFiles/olds/",  // Ensure Lara
   date: "",
 };
 
-// Use Laravel's environment URL dynamically (Change this manually if needed)
+// Use Laravel's environment URL dynamically (Change this manually if neededssssdd)
 // export const pageUrl = 'http://test.sportsdataodds.com' + "/";
 // export const pageUrl = 'http://127.0.0.1:8000/' + "/";
 export const pageUrl = 'https://sportsdata.com' + "/"; 
