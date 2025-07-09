@@ -1435,7 +1435,7 @@ h5 {
                                 text-align: center;
                                 color: red;
                                 margin-top: 41px;
-                            " class="sidebar-team-main-name">7:05 PM <br> Mar 7th, 2025</div>
+                            " class="sidebar-team-main-name">8:30 PM EST<br>March 8, 2025</div>
                             <!-- Today's Schedule Panel is now handled by gameView.js -->
                         </div>
                     </div>

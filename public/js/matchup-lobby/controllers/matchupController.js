@@ -22,8 +22,8 @@ const controlSearchGames = async function () {
       function stripPercent(val) {
         return typeof val === 'string' ? val.replace(/\s*\(\d+%\)/, '') : val;
       }
-      let leftSideOperator = '@';
-      let rightSideOperator = 'vs';
+      let leftSideOperator = 'vs';
+      let rightSideOperator = '@';
 
       // --- MOBILE-ONLY HTML ---
       // This block is always rendered, but only visible on mobile via CSS
@@ -113,15 +113,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(ssu)}</div>
+                <div class="sidebar-stat-value">37-43</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(sats)}</div>
+                <div class="sidebar-stat-value">41-37</div>
               </div>
               <div class="sidebar-stat-row-block">
                  <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(sou)}</div>
+                <div class="sidebar-stat-value">44-35</div>
               </div>
             </div>
           </div>
@@ -136,15 +136,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
+                <div class="sidebar-stat-value">43-37</div>
               </div>
               <div class="sidebar-stat-row-block">
                  <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
+                <div class="sidebar-stat-value">37-37</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
+                <div class="sidebar-stat-value">44-35</div>
               </div>
             </div>
           </div>
@@ -173,15 +173,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(su)}</div>
+                <div class="sidebar-stat-value">45-18</div>
               </div>
               <div class="sidebar-stat-row-block">
                <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(ats)}</div>
+                <div class="sidebar-stat-value">29-31</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(ou)}</div>
+                <div class="sidebar-stat-value">29-34</div>
               </div>
             </div>
           </div>
@@ -196,15 +196,15 @@ const controlSearchGames = async function () {
             <div class="sidebar-stat-right-col">
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">SU <span class="info-icon" data-tooltip="Straight Up Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.su)}</div>
+                <div class="sidebar-stat-value">40-21</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ats)}</div>
+                <div class="sidebar-stat-value">35-25</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
-                <div class="sidebar-stat-value">${stripPercent(otherTeam.ou)}</div>
+                <div class="sidebar-stat-value">29-32</div>
               </div>
             </div>
           </div>
@@ -258,11 +258,11 @@ const controlSearchGames = async function () {
         };
         // Left: Chicago (top), Miami (bottom)
         document.getElementById('leftSidebar').innerHTML = renderSidebarFullBlock(
-          team1.rot, team1.su, team1.ats, team1.ou, team1.ssu, team1.sats, team1.sou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '-3.5', 'SERIES VITALS', team2
+          team1.rot, team1.su, team1.ats, team1.ou, team1.ssu, team1.sats, team1.sou, team1.logo, team1.name, team1.city, firstRotatedGame[1].total || '225.5', 'SERIES VITALS', team2
         );
         // Right: Miami (top), Chicago (bottom)
         document.getElementById('rightSidebar').innerHTML = renderSidebarFullBlock(
-          team2.rot, team2.su, team2.ats, team2.ou, team2.ssu, team2.sats, team2.sou, team2.logo, team2.name, team2.city, firstGame[1].spread || '241.5', 'YTD VITALS', team1
+          team2.rot, team2.su, team2.ats, team2.ou, team2.ssu, team2.sats, team2.sou, team2.logo, team2.name, team2.city, firstGame[1].spread || '-6.5', 'YTD VITALS', team1
         );
       });
     }
