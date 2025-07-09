@@ -10,14 +10,14 @@
     "tEventTime": "20:40:00",
     "tGameType": "REGULAR SEASON",
     "YTD": {
-      "tATSYearTally": "42-39 (52%)",
-      "tOUYearTally": "38-46 (45%)",
-      "tSUYearTally": "49-32 (60%)"
+      "tATSYearTally": "29-31 (52%)",
+      "tOUYearTally": "29-34 (45%)",
+      "tSUYearTally": "45-18 (60%)"
     },
     "SERIES": {
-      "tATSYearTally": "37-42 (47%)",
-      "tOUYearTally": "44-36 (55%)",
-      "tSUYearTally": "43-38 (53%)"
+      "tATSYearTally": "41-37 (47%)",
+      "tOUYearTally": "44-35 (55%)",
+      "tSUYearTally": "37-43 (53%)"
     },
     "colGameRoles": [
       "AWAY",
@@ -21581,14 +21581,14 @@
     "tEventTime": "20:40:00",
     "tGameType": "REGULAR SEASON",
     "YTD": {
-      "tATSYearTally": "37-44 (46%)",
-      "tOUYearTally": "36-45 (44%)",
-      "tSUYearTally": "60-21 (74%)"
+      "tATSYearTally": "35-25 (46%)",
+      "tOUYearTally": "29-32 (44%)",
+      "tSUYearTally": "40-21 (74%)"
     },
     "SERIES": {
-      "tATSYearTally": "42-37 (53%)",
-      "tOUYearTally": "44-36 (55%)",
-      "tSUYearTally": "38-43 (47%)"
+      "tATSYearTally": "37-41 (53%)",
+      "tOUYearTally": "44-35 (55%)",
+      "tSUYearTally": "43-37 (47%)"
     },
     "colGameRoles": [
       "FAVORITE",
