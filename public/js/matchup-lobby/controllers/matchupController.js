@@ -33,13 +33,13 @@ const controlSearchGames = async function () {
         mobileHtml = `
           <div class=\"mobile-sidebar-vitals\">
             <div class=\"vitals-header-row\">
-              <img class=\"team-logo\" src=\"${otherTeam.logo}\" alt=\"Heat\">
+              <img class=\"team-logo\" src=\"img/nbalogo/MIA.png\" alt=\"Heat\">
               <div class=\"sidebar-pill\"><span class=\"header-chevron\">\
                 <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
               </span> ${pillText} <span class=\"header-chevron\">\
                 <svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6 8L10 12L14 8\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\
               </span></div>
-              <img class=\"team-logo\" src=\"${logo}\" alt=\"Bulls\">
+              <img class=\"team-logo\" src=\"img/nbalogo/CHI.png\" alt=\"Bulls\">
             </div>
             <div class=\"vitals-row\">
               <div class=\"vitals-stat\">${stripPercent(su)}</div>              
@@ -140,7 +140,7 @@ const controlSearchGames = async function () {
               </div>
               <div class="sidebar-stat-row-block">
                  <div class="sidebar-stat-label">ATS <span class="info-icon" data-tooltip="Against the Spread">i</span></div>
-                <div class="sidebar-stat-value">37-37</div>
+                <div class="sidebar-stat-value">37-41</div>
               </div>
               <div class="sidebar-stat-row-block">
                 <div class="sidebar-stat-label">O/U <span class="info-icon" data-tooltip="Over | Under Stats">i</span></div>
