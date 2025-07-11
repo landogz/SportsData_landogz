@@ -123,13 +123,14 @@
                      </li>
                      @foreach ($sports as $sport)
                         <li class="nav-item selected-sport"  @if($sport->sport_id != 0)  data-default="0"  @endif data-sportid="{{ $sport->sport_id }}"   @if($sport->sport_id == 4) data-week="today" @endif   @if($sport->sport_id == 5) data-week="today" @endif @if($sport->sport_id == 2) data-week="today" @endif  @if($sport->sport_id == 1) data-week="current" @endif>
-                        <!-- <a class="nav-link {{ ($sport->sport_id == $default_sport[0]->sport_id ? 'active' : null)}}" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true"> -->
-                           <a class="nav-link" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}"  @if($sport->sport_id == 4) data-week="today" @endif   @if($sport->sport_id == 5) data-week="today" @endif  @if($sport->sport_id == 2) data-week="today" @endif  @if($sport->sport_id == 1) data-week="current" @endif aria-selected="true">
+                        <a class="nav-link {{ ($sport->sport_id == $default_sport[0]->sport_id ? 'active' : null)}}" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}" aria-selected="true">
+                           <!-- <a class="nav-link" data-toggle="tab" href="#" role="tab" aria-controls="{{ $sport->sport_id }}"  @if($sport->sport_id == 4) data-week="today" @endif   @if($sport->sport_id == 5) data-week="today" @endif  @if($sport->sport_id == 2) data-week="today" @endif  @if($sport->sport_id == 1) data-week="current" @endif aria-selected="true"> -->
                               <i class="{{ $sport->icon }}"></i>
                               <span class="text"> {{ $sport->sport_name }} </span>
                            </a>
                         </li>
                      @endforeach
+                     
                   </ul>
                </div>
             </div>
@@ -147,23 +148,21 @@
                               <i class="fa fa-refresh" aria-hidden="true"></i>
                               <span>Refresh Data</span>
                            </button>
+                        
                         </div>
                         @php
                            use Carbon\Carbon;
                            $currentDate = Carbon::now()->format('l M d'); // Format: Thursday Nov 21
                         @endphp
-                        <div class="col-xl-5 col-lg-5  col-sm-6" id="spor">
-                           <h3 id="option_week" style="text-align: right;">
-                              {{-- <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="yesterday">Yesterday</a>
-                              <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                              <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="today">{{ $currentDate }}</a>
-                              <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
-                              <a href="javascript:void(0)" class="sport-content-conter selected-sport-league" data-sportid="0"  data-week="tomorrow"> Tomorrow </a> --}}
-                           </h3>
-                        {{-- <span class="sport-content-conter" style="color: black !important; margin-left:-66px;">
-                           <a href="#">SATURDAY </a> | <a href="#">SUNDAY DECEMBER 19</a>&nbsp; | <a href="#">MONDAY</a> 
-                           </span> --}}
-                        </div>
+                        <div class="col-xl-5 col-lg-5 col-sm-6" id="spor">
+    <h3 id="option_week" class="text-end">
+        <a href="{{ url('/odds#yesterday') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="yesterday">Yesterday</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="{{ url('/odds#today') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="today">Today</a>
+        <a href="javascript:void(0)" class="sport-content-conter"> ● </a>
+        <a href="{{ url('/odds#tomorrow') }}" class="sport-content-conter selected-sport-league" data-sportid="0" data-week="tomorrow">Tomorrow</a>
+    </h3>
+</div>
                      </div>
                            <div class="sticky-container no-futures margin-top mobile_view">
                               <div class="future-event-name futures-only hide">
@@ -205,5 +204,22 @@ $(document).on('click', '#refresh-data-btn', function() {
     window.location.reload();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const hash = window.location.hash;
+    if (hash) {
+        const el = document.querySelector(hash);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            // Or activate Bootstrap tab:
+            const tab = document.querySelector(`a[href="${hash}"]`);
+            if (tab && typeof bootstrap !== 'undefined') {
+                new bootstrap.Tab(tab).show();
+            }
+        }
+    }
+});
+</script>
+
 <!-- betting end -->
 @endsection

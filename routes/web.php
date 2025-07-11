@@ -60,7 +60,7 @@ Route::get('/blogdetails10','HomeController@blogdetails10')->name('blogdetails10
 
 Route::get('/qualifications','HomeController@quality')->name('quality');
 
-Route::get('/odds', 'OddsController@index');
+Route::get('/odds', 'OddsController@index')->name('odds.index');
 Route::get('/finalscore', 'OddsController@index_finals');
 Route::match(['get', 'post'], '/odds/get-odds', 'OddsController@getOddsData');
 

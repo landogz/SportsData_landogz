@@ -58,7 +58,7 @@ if($startOfWeek == null){
                 <div class="desktop-container03">
                     <div class="desktop-container04">
                         <div class="desktop-container05">
-                            <span class="desktop-text">ROT | TIME</span>
+                            <span class="desktop-text">ROT | TIME ss</span>
                         </div>
                         <div class="desktop-container06">
                             <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" class="desktop-image" />
@@ -216,18 +216,21 @@ if($startOfWeek == null){
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                 @if($odd_team_data->ovun_result !== 'under')
-                              
+                                <div class="d-flex justify-content-center align-items-center">      
                                     <img 
                                     src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                     alt="{{ $odd_team_data->ovun_result }}" 
                                     loading="lazy" 
                                     style="width: 31px !important;"
                                     class="desktop-image1">
+                                </div>
+                                    <div class="d-flex justify-content-end align-items-center">
                                     {{ 
                                             (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
                                             ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                             : '' 
                                         }}
+                                    </div>
                                 @endif
                                 @else
                                     <span style="margin-top: 8px;">
@@ -259,25 +262,26 @@ if($startOfWeek == null){
                                 </span>
                             @endif -->
                         {{-- <span style="margin-top: 8px;">
-
+                            <div class="d-flex justify-content-end align-items-center">
                             {{ 
                                 (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A' && $odd_team_data->game_result !== 'win') 
                                 ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                                 : ' ' 
                             }}
+                        </div>
 
                         </span> --}}
                         @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result === 'under' && $odd_team_data->game_result !== 'win' )
                             @if($odd_team_data->ovun_result === 'under')
-                                    
+                            <div class="d-flex justify-content-center align-items-center">     
                             <img 
                                     src="{{ $odd_team_data->ovun_result === 'under' ? asset('img/adds/down_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
                                     alt="{{ $odd_team_data->ovun_result }}" 
                                     loading="lazy" 
                                     style="width: 31px !important;"
                                     class="desktop-image1">
-
-                                    
+                                </div>
+                                    <div class="d-flex justify-content-end align-items-center">
                                     <span style="margin-top: 8px;">
 
                                         {{ 
@@ -287,6 +291,7 @@ if($startOfWeek == null){
                                         }}
     
                                     </span>
+                                    </div>
                                 @endif
                                 
                             @endif
@@ -295,17 +300,24 @@ if($startOfWeek == null){
 
                         @if(!empty($odd_team_data->game_result)  && $odd_team_data->game_result === 'win')
                       
-                        {{ 
-                                            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
-                                            ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
-                                            : '' 
-                                        }}            
-                        <img 
-                                        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
-                                        alt="{{ $odd_team_data->game_result }}" 
-                                        loading="lazy"   style="width: 23px !important;"
-                                        class="desktop-image1">
-                                    <span style="margin-top: 8px;">
+                        <div style="padding-left: 0; margin-left: 0;">
+    <div class="d-flex justify-content-start align-items-center" style="width: 100%;">
+        {{
+            (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') 
+                ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats)  
+                : '' 
+        }}
+    </div>
+</div>                                 
+                                        <div class="d-flex justify-content-end align-items-center">
+    <img 
+        src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
+        alt="{{ $odd_team_data->game_result }}" 
+        loading="lazy" 
+        style="width: 23px !important;" 
+        class="desktop-image1">
+   
+</div>
 
                                    
     
