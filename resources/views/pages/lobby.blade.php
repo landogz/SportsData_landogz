@@ -1229,6 +1229,18 @@ h5 {
     margin: 40px 20px;
     
   }
+
+  .radio-group {
+    gap: 15px !important;
+}
+
+.card.card-rounded .d-flex.justify-content-between.align-items-start {
+    margin-bottom: 0px;
+}
+.card.card-rounded .d-flex.justify-content-between.align-items-end {
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
 }
 
 </style>

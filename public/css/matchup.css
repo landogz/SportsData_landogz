@@ -663,7 +663,7 @@ input[type="radio"] {
 @media (max-width: 768px) {
   .d-flex.justify-content-center.mb-3.mt-3 {
     flex-direction: column;
-    padding: 20px 0;
+    padding: 0px 0;
   }
 
   .d-flex.justify-content-center.mb-3.mt-3 .d-flex {
@@ -1393,7 +1393,7 @@ body {
     min-width: 0 !important;
     flex: 0 0 auto;
     font-size: 13px !important;
-    padding: 4px 5px !important;
+    padding: 5px 17px !important
   }
   .btn {
     font-size: 13px !important;
@@ -1406,7 +1406,7 @@ body {
     gap: 4px;
   }
   .radio-group label {
-    font-size: 12px !important;
+    font-size: 18px !important;
     margin-right: 2px;
   }
   .radio-group {
