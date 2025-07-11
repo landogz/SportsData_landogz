@@ -1243,6 +1243,11 @@ h5 {
     margin-top: 0rem !important;
 }
 
+#button{
+    display: none !important;
+}
+.mobile-accordion-group-0-1, .mobile-accordion-group-2-3{
+    height: 280px !important;
 
 .card.card-rounded .d-flex.justify-content-between.align-items-start {
     margin-bottom: 0px;
