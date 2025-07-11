@@ -801,7 +801,7 @@ class GameView {
           @media (max-width: 767px) {
             .mobile-stats-accordion {
               width: 100%;
-              margin-bottom: 20px;
+              margin-bottom: 0px;
             }
             .mobile-accordion-item {
               border-bottom: 1px solid #eee;
@@ -928,7 +928,7 @@ class GameView {
             }
             .mobile-accordion-content {
               background: #fff;
-              padding: 0 0 0px 0;
+              padding: 0 0 5px 0;
               border-radius: 0 0 8px 8px;
               border: 1px solid #dee2e6;
               border-top: none;
@@ -957,7 +957,6 @@ class GameView {
             border-radius: 12px !important;
             background: #fff;
             padding: 0 0 0 0;
-            margin-bottom: 18px;
             margin-left: 10px;
             margin-right: 10px;
           }
@@ -967,7 +966,6 @@ class GameView {
             border-radius: 12px !important;
             background: #fff;
             padding: 0 0 0 0;
-            margin-bottom: 18px;
             margin-left: 10px;
             margin-right: 10px;
           }
@@ -1859,7 +1857,7 @@ document.addEventListener('DOMContentLoaded', function() {
         collapseArrow.style.justifyContent = 'center';
         collapseArrow.style.alignItems = 'center';
         collapseArrow.style.width = '100%';
-        collapseArrow.style.margin = '0 auto 8px auto';
+        collapseArrow.style.margin = '0 auto 0px auto';
         collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
         leftSidebar.insertBefore(collapseArrow, leftSidebar.firstChild);
         // Collapse handler (arrow) - closes both panels

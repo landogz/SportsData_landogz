@@ -1231,8 +1231,18 @@ h5 {
   }
 
   .radio-group {
-    gap: 15px !important;
+    gap:8px !important;
 }
+
+#mobile-accordion-content-0 .card, #mobile-accordion-content-1 .card, #mobile-accordion-content-2 .card, #mobile-accordion-content-3 .card, #mobile-accordion-content-0 .card-rounded, #mobile-accordion-content-1 .card-rounded, #mobile-accordion-content-2 .card-rounded, #mobile-accordion-content-3 .card-rounded{
+    padding: 0px !important;
+}
+
+#mobile-accordion-content-0 .my-2, #mobile-accordion-content-1 .my-2, #mobile-accordion-content-2 .my-2, #mobile-accordion-content-3 .my-2 {
+    margin-bottom: 2px !important;
+    margin-top: 0rem !important;
+}
+
 
 .card.card-rounded .d-flex.justify-content-between.align-items-start {
     margin-bottom: 0px;
