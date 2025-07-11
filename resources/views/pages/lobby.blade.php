@@ -1242,12 +1242,17 @@ h5 {
     margin-bottom: 2px !important;
     margin-top: 0rem !important;
 }
+.d-flex.justify-content-center.mb-3.mt-3, .d-flex.justify-content-center.mb-3.mt-3 > .d-flex{
+    margin-bottom: 8px !important;
+    margin-top: 0rem !important;
+}
 
 #button{
     display: none !important;
 }
 .mobile-accordion-group-0-1, .mobile-accordion-group-2-3{
-    height: 280px !important;
+    height: 297px !important;
+}
 
 .card.card-rounded .d-flex.justify-content-between.align-items-start {
     margin-bottom: 0px;

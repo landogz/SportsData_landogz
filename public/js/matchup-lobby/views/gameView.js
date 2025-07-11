@@ -504,7 +504,7 @@ class GameView {
                   case 3: // Off Away - logo - off Fav
                     // Box 3: favoriteDogTeamBLabel (Fav/Dog) - logo - somethingDownRightTeamBLabel (off Fav/off Dog)
                     // For header 3, we want: Off Away - logo - off Fav
-                    leftLabel = 'off Home';
+                    leftLabel = 'off Away';
                     rightLabel = 'off Fav';
                     break;
                   default:
@@ -653,6 +653,10 @@ class GameView {
                     content0.parentNode.insertBefore(groupWrapper, content0);
                   }
                   groupWrapper.appendChild(content0);
+                  // Insert divider
+                  var divider = document.createElement('div');
+                  divider.className = 'mobile-accordion-group-divider';
+                  groupWrapper.appendChild(divider);
                   groupWrapper.appendChild(content1);
                 }
                 // Add collapse arrow to content0 only if not present
@@ -663,9 +667,17 @@ class GameView {
                   collapseArrow.style.justifyContent = 'center';
                   collapseArrow.style.alignItems = 'center';
                   collapseArrow.style.width = '100%';
-                  collapseArrow.style.margin = '0 auto 8px auto';
+                  collapseArrow.style.margin = '12px auto 0px';
                   collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
-                  content0.insertBefore(collapseArrow, content0.firstChild);
+                  // Insert above the logo, centered in the logo container if possible
+                  var logoContainer = content0.querySelector('.text-center');
+                  if (logoContainer) {
+                    logoContainer.style.display = 'flex';
+                    logoContainer.style.flexDirection = 'column';
+                    logoContainer.insertBefore(collapseArrow, logoContainer.firstChild);
+                  } else {
+                    content0.insertBefore(collapseArrow, content0.firstChild);
+                  }
                   // Collapse handler
                   collapseArrow.querySelector('button').addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -715,6 +727,10 @@ class GameView {
                     content2.parentNode.insertBefore(groupWrapper, content2);
                   }
                   groupWrapper.appendChild(content2);
+                  // Insert divider
+                  var divider = document.createElement('div');
+                  divider.className = 'mobile-accordion-group-divider';
+                  groupWrapper.appendChild(divider);
                   groupWrapper.appendChild(content3);
                 }
                 // Add collapse arrow to content2 only if not present
@@ -725,9 +741,17 @@ class GameView {
                   collapseArrow.style.justifyContent = 'center';
                   collapseArrow.style.alignItems = 'center';
                   collapseArrow.style.width = '100%';
-                  collapseArrow.style.margin = '0 auto 8px auto';
+                  collapseArrow.style.margin = '12px auto 0px';
                   collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
-                  content2.insertBefore(collapseArrow, content2.firstChild);
+                  // Insert above the logo, centered in the logo container if possible
+                  var logoContainer = content2.querySelector('.text-center');
+                  if (logoContainer) {
+                    logoContainer.style.display = 'flex';
+                    logoContainer.style.flexDirection = 'column';
+                    logoContainer.insertBefore(collapseArrow, logoContainer.firstChild);
+                  } else {
+                    content2.insertBefore(collapseArrow, content2.firstChild);
+                  }
                   // Collapse handler
                   collapseArrow.querySelector('button').addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -928,7 +952,7 @@ class GameView {
             }
             .mobile-accordion-content {
               background: #fff;
-              padding: 0 0 5px 0;
+              padding: 0 0 0px 0;
               border-radius: 0 0 8px 8px;
               border: 1px solid #dee2e6;
               border-top: none;
@@ -957,8 +981,17 @@ class GameView {
             border-radius: 12px !important;
             background: #fff;
             padding: 0 0 0 0;
+            margin-bottom: 18px;
             margin-left: 10px;
             margin-right: 10px;
+          }
+          .mobile-accordion-group-divider {
+            width: 70%;
+            margin: 12px auto 12px auto;
+            border: none;
+            border-top: 1px solid #d3d3d3;
+            height: 0;
+            background: none;
           }
           .mobile-accordion-group-2-3 {
             border: 1.5px solid #e0e0e0 !important;
@@ -966,6 +999,7 @@ class GameView {
             border-radius: 12px !important;
             background: #fff;
             padding: 0 0 0 0;
+            margin-bottom: 18px;
             margin-left: 10px;
             margin-right: 10px;
           }
@@ -1857,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', function() {
         collapseArrow.style.justifyContent = 'center';
         collapseArrow.style.alignItems = 'center';
         collapseArrow.style.width = '100%';
-        collapseArrow.style.margin = '0 auto 0px auto';
+        collapseArrow.style.margin = '0 auto 8px auto';
         collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
         leftSidebar.insertBefore(collapseArrow, leftSidebar.firstChild);
         // Collapse handler (arrow) - closes both panels
@@ -1934,9 +1968,17 @@ document.addEventListener('DOMContentLoaded', function() {
         collapseArrow.style.justifyContent = 'center';
         collapseArrow.style.alignItems = 'center';
         collapseArrow.style.width = '100%';
-        collapseArrow.style.margin = '0 auto 8px auto';
+        collapseArrow.style.margin = '12px auto 0px';
         collapseArrow.innerHTML = '<button style="background: none; border: none; display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 0;" aria-label="Collapse"><span class="header-chevron" style="transform: rotate(180deg); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 8L10 12L14 8" stroke="#17408B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
-        content0.insertBefore(collapseArrow, content0.firstChild);
+        // Insert above the logo, centered in the logo container if possible
+        var logoContainer = content0.querySelector('.text-center');
+        if (logoContainer) {
+          logoContainer.style.display = 'flex';
+          logoContainer.style.flexDirection = 'column';
+          logoContainer.insertBefore(collapseArrow, logoContainer.firstChild);
+        } else {
+          content0.insertBefore(collapseArrow, content0.firstChild);
+        }
         // Collapse handler
         collapseArrow.querySelector('button').addEventListener('click', function(e) {
           e.stopPropagation();
@@ -1945,6 +1987,13 @@ document.addEventListener('DOMContentLoaded', function() {
           if (header0) header0.style.display = '';
           if (header1) header1.style.display = '';
           if (collapseArrow.parentNode) collapseArrow.parentNode.removeChild(collapseArrow);
+          // --- Unwrap group ---
+          let groupWrapper = document.querySelector('.mobile-accordion-group-0-1');
+          if (groupWrapper && content0 && content1) {
+            groupWrapper.parentNode.insertBefore(content0, groupWrapper);
+            groupWrapper.parentNode.insertBefore(content1, groupWrapper);
+            groupWrapper.remove();
+          }
         });
       }
     }
