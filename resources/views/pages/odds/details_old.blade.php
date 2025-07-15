@@ -58,7 +58,7 @@ if($startOfWeek == null){
                 <div class="desktop-container03">
                     <div class="desktop-container04">
                         <div class="desktop-container05">
-                            <span class="desktop-text">ROT | TIME ss</span>
+                            <span class="desktop-text">ROT | TIME</span>
                         </div>
                         <div class="desktop-container06">
                             <img src="{{ asset($odd[0]->logo_one) }}" alt="{{ $odd[0]->league_abbreviation}}" class="desktop-image" />
