@@ -1,7 +1,7 @@
 import searchView from "../views/searchView.js";
 import searchModel from "../models/searchNFLModel.js";
 import gameModel from "../models/gameNFLModel.js";
-import gameView from "../views/gameView.js";
+import gameView from "../views/gameViewNfl.js";
 import { state } from "../models/stateModel.js";
 import { GAMES_PER_PAGE } from "../public/js/config2.js";
 
