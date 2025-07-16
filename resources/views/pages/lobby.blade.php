@@ -1511,10 +1511,10 @@ h5 {
                         Boston Celtics to play a scheduled NBA game.
                     </p>
                     <div class="odds-info">
-                        <p>Lakers were listed as the <strong>Underdog [ +x.x points ]</strong><br>
-                        while the Total ( Over-Under ) was <strong>xxx points</strong></p>
+                        <p>Lakers were listed as the <strong>Underdog [ +6.5 points ]</strong><br>
+                        while the Total ( Over-Under ) was <strong>225.5 points</strong></p>
                         <p>The Reciprocal of this matchup finds Boston as the<br>
-                        <strong>Favorite ( -x.x )</strong> with the Ou <strong>xxx points</strong>.</p>
+                        <strong>Favorite ( -6.5 )</strong> with the Ou <strong>225.5 points</strong>.</p>
                     </div>
                 </div>
             </div>
