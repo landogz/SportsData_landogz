@@ -109,12 +109,13 @@ const controlSearchGames = async function () {
         state.currentRotatedGame.rotatedGameVitals, //new code line
         state.currentRotatedGame.rotatedGameVitalValues //new code line
       );
-       /* New code block */
-      gameView.scopeButtonsControlPerGame(
-        state.currentNotRotatedGame.notRotatedGameId,
-        state.search.results.notRotatedGames[index][1].tGameType
-      ); 
-      /* End new code block */
+      //deleted code
+      //  /* New code block */
+      // gameView.scopeButtonsControlPerGame(
+      //   state.currentNotRotatedGame.notRotatedGameId,
+      //   state.search.results.notRotatedGames[index][1].tGameType
+      // ); 
+      // /* End new code block */
     }
     state.search.page = 1;
     state.search.resultsPerPage = GAMES_PER_PAGE;
@@ -231,13 +232,13 @@ const controlApplyFilters = function () {
       state.currentRotatedGame.rotatedGameVitals, //new code line
       state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
-
-    /* New code block */
-    gameView.scopeButtonsControlPerGame(
-      state.currentNotRotatedGame.notRotatedGameId,
-      state.search.results.notRotatedGames[0][1].tGameType
-    );
-    /* End new code block */
+    //deleted code
+    // /* New code block */
+    // gameView.scopeButtonsControlPerGame(
+    //   state.currentNotRotatedGame.notRotatedGameId,
+    //   state.search.results.notRotatedGames[0][1].tGameType
+    // );
+    // /* End new code block */
   } catch (error) {
     console.error(error);
   }
@@ -352,12 +353,13 @@ const controlClearFilters = function () {
       state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
 
-    /* New code block */
-    gameView.scopeButtonsControlPerGame(
-      state.currentNotRotatedGame.notRotatedGameId,
-      state.search.results.notRotatedGames[0][1].tGameType
-    );
-    /* End new code block */
+    //deleted code
+    // /* New code block */
+    // gameView.scopeButtonsControlPerGame(
+    //   state.currentNotRotatedGame.notRotatedGameId,
+    //   state.search.results.notRotatedGames[0][1].tGameType
+    // );
+    // /* End new code block */
   } catch (error) {
     console.error(error);
   }
