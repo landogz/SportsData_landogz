@@ -211,6 +211,80 @@
     .categories-border-right{
         border-right: 1px solid black !important;
     }
+
+    
+
+    /* Custom NFL/Playoff Header Styles */
+    .nfl-playoff-header-outer {
+        margin-top: 20px;
+        display: flex;
+    }
+    .nfl-playoff-header-double-border {
+        border: 4px double white;
+        padding: 15px 15px;
+        background: #fff;
+        /* display: inline-block; */
+        width: 72%;
+        background-color: black;
+    }
+    .nfl-playoff-header-single-border {
+        border: 3px solid #000;
+        padding: 16px 32px;
+    }
+    .nfl-playoff-header-table {
+        border-collapse: collapse;
+        color: black;
+    }
+    .nfl-playoff-header-label {
+        color: rgb(255, 68, 0) !important;
+        font-weight: bold;
+        font-size: 28px;
+        padding-right: 32px;
+        vertical-align: top;
+        font-family: 'Times New Roman', Times, serif;
+    }
+    .nfl-playoff-header-years {
+        font-size: 26px;
+        font-family: 'Times New Roman', Times, serif;
+    }
+    .nfl-playoff-header-years-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5em;
+        margin-bottom: 8px;
+    }
+    .nfl-playoff-header-years-row:last-child {
+        margin-bottom: 0;
+    }
+    .nfl-playoff-header-link {
+        color: rgb(255, 68, 0) !important;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.2s;
+    }
+    .nfl-playoff-header-link:hover {
+        color: #ff4400;
+    }
+    .nfl-playoff-header-bullet {
+        color: rgb(255, 68, 0) !important;
+        font-weight: bold;
+        margin: 0 0.3em;
+    }
+    @media (max-width: 600px) {
+        .nfl-playoff-header-label, .nfl-playoff-header-years {
+            font-size: 16px;
+            padding-right: 10px;
+        }
+        .nfl-playoff-header-double-border {
+            padding: 8px 4px;
+            width: 100% !important;
+        }
+        .nfl-playoff-header-single-border {
+            padding: 6px 2px;
+        }
+        
+    }
 </style>
 
 <!-- breadcrumb begin -->
@@ -220,24 +294,28 @@
             <div class="col-xl-7 col-lg-7">
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">NFLTouchDown</h2>
-                     <ul>
-                        <li>
-                            <a style="font-size: 20px;" href="{{url('home')}}">Home</a>
-                        </li>
-                        <li style="font-size: 20px;">
-                            {{-- <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  •  --}}
-                            NFLTOUCHDOWN &nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:20px;" href="{{url('nfltouchdown2024')}}">2024</a> • <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:24px;" href="{{url('nfltouchdown2023')}}">2023</a>
-                        </li>
-                    </ul>
-                    <ul>
-                        <li>
-                            <a style="font-size: 20px;" href="#">&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</a>
-                        </li>
-                        <li style="font-size: 20px;">
-                            {{-- <a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:16px;" href="{{url('nfltouchdown2023')}}">2023</a>  •  --}}
-                            PLAYOFFS &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<a class="nav-link" style="color: rgb(255, 68, 0) !important;font-size:20px;" href="{{url('nfltouchdown')}}">2024</a>
-                        </li>
-                    </ul>
+                    <div class="nfl-playoff-header-outer">
+                        <div class="nfl-playoff-header-double-border" >
+                            <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
+                                <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
+                                    <table class="nfl-playoff-header-table">
+                                        <tr>
+                                            <td class="nfl-playoff-header-label" style="width: 100px !important;">NFL Season</td>
+                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2024" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown2023" class="nfl-playoff-header-link">2023</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="nfl-playoff-header-label"  style="width: 100px !important;">Playoffs</td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="#" class="nfl-playoff-header-link"></a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/nfltouchdown" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2023</a></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
                 </div>
             </div>
         </div>
