@@ -501,7 +501,6 @@ class GameModel {
       /*gameView.renderError(error);*/
     }
   }
-
   sendTheRoleSeriesToTheEndOfTheOrder(rolesString) {
     try {
       //This function assumes that the separator between roles in the string parameter is "|"
@@ -510,27 +509,61 @@ class GameModel {
       // Convert the string to array
       let rolesStringArray = rolesString.split("|");
 
-      // Let's Filter elements that are not "SERIES"
-      let filteredArr = rolesStringArray.filter((item) => item !== "SERIES");
+      // Let's Filter elements that ARE NOT "SERIES" nor "PLY" nor "YTD"
+      let rolesStringArrayWithNoPeriodFilteringString = rolesStringArray.filter(
+        (item) => item !== "SERIES" && item !== "PLY" && item !== "YTD"
+      );
 
-      // Lets count how many elements "SERIES" there are in the original array (it will be allways 1)
-      const seriesCount = rolesStringArray.length - filteredArr.length;
+      // Let's Filter elements that ARE "SERIES" or "PLY" or "YTD"
+      let PeriodFilteringString = rolesStringArray.filter(
+        (item) => item === "SERIES" || item === "PLY" || item === "YTD"
+      );
 
-      // Create an array with the amount of elements found (it will be allways 1)
-      const seriesArr = Array(seriesCount).fill("SERIES");
-
-      // Let's Combine the arrays
-      filteredArr = filteredArr.concat(seriesArr);
+      // Let's Combine the arrays, and now the period filtering string is at the end!
+      let rolesStringArrayWithPeriodFilteringStringAtTheEnd =
+        rolesStringArrayWithNoPeriodFilteringString.concat(
+          PeriodFilteringString
+        );
 
       // Convert the array back to a string using '|' separator
-      let result = filteredArr.join("|");
+      let result = rolesStringArrayWithPeriodFilteringStringAtTheEnd.join("|");
 
       return result;
     } catch (error) {
       console.error(error);
       /*gameView.renderError(error);*/
     }
-  }
+}
+
+  // sendTheRoleSeriesToTheEndOfTheOrder(rolesString) {
+  //   try {
+  //     //This function assumes that the separator between roles in the string parameter is "|"
+  //     //roles are not repeated and are sorted alphabetically!
+
+  //     // Convert the string to array
+  //     let rolesStringArray = rolesString.split("|");
+
+  //     // Let's Filter elements that are not "SERIES"
+  //     let filteredArr = rolesStringArray.filter((item) => item !== "SERIES");
+
+  //     // Lets count how many elements "SERIES" there are in the original array (it will be allways 1)
+  //     const seriesCount = rolesStringArray.length - filteredArr.length;
+
+  //     // Create an array with the amount of elements found (it will be allways 1)
+  //     const seriesArr = Array(seriesCount).fill("SERIES");
+
+  //     // Let's Combine the arrays
+  //     filteredArr = filteredArr.concat(seriesArr);
+
+  //     // Convert the array back to a string using '|' separator
+  //     let result = filteredArr.join("|");
+
+  //     return result;
+  //   } catch (error) {
+  //     console.error(error);
+  //     /*gameView.renderError(error);*/
+  //   }
+  // }
 
   getRotatedGameId(notRotatedGameId, notRotatedGames, rotatedGames) {
     try {
