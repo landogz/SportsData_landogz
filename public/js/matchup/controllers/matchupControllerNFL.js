@@ -1,7 +1,7 @@
 import searchView from "../views/searchView.js";
 import searchModel from "../models/searchNFLModel.js";
 import gameModel from "../models/gameNFLModel.js";
-import gameView from "../views/gameView.js";
+import gameView from "../views/gameViewNfl.js";
 import { state } from "../models/stateModel.js";
 import { GAMES_PER_PAGE } from "../public/js/config2.js";
 
@@ -109,12 +109,13 @@ const controlSearchGames = async function () {
         state.currentRotatedGame.rotatedGameVitals, //new code line
         state.currentRotatedGame.rotatedGameVitalValues //new code line
       );
-       /* New code block */
-      gameView.scopeButtonsControlPerGame(
-        state.currentNotRotatedGame.notRotatedGameId,
-        state.search.results.notRotatedGames[index][1].tGameType
-      ); 
-      /* End new code block */
+      //deleted code
+      //  /* New code block */
+      // gameView.scopeButtonsControlPerGame(
+      //   state.currentNotRotatedGame.notRotatedGameId,
+      //   state.search.results.notRotatedGames[index][1].tGameType
+      // ); 
+      // /* End new code block */
     }
     state.search.page = 1;
     state.search.resultsPerPage = GAMES_PER_PAGE;
@@ -231,13 +232,13 @@ const controlApplyFilters = function () {
       state.currentRotatedGame.rotatedGameVitals, //new code line
       state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
-
-    /* New code block */
-    gameView.scopeButtonsControlPerGame(
-      state.currentNotRotatedGame.notRotatedGameId,
-      state.search.results.notRotatedGames[0][1].tGameType
-    );
-    /* End new code block */
+    //deleted code
+    // /* New code block */
+    // gameView.scopeButtonsControlPerGame(
+    //   state.currentNotRotatedGame.notRotatedGameId,
+    //   state.search.results.notRotatedGames[0][1].tGameType
+    // );
+    // /* End new code block */
   } catch (error) {
     console.error(error);
   }
@@ -352,12 +353,13 @@ const controlClearFilters = function () {
       state.currentRotatedGame.rotatedGameVitalValues //new code line
     );
 
-    /* New code block */
-    gameView.scopeButtonsControlPerGame(
-      state.currentNotRotatedGame.notRotatedGameId,
-      state.search.results.notRotatedGames[0][1].tGameType
-    );
-    /* End new code block */
+    //deleted code
+    // /* New code block */
+    // gameView.scopeButtonsControlPerGame(
+    //   state.currentNotRotatedGame.notRotatedGameId,
+    //   state.search.results.notRotatedGames[0][1].tGameType
+    // );
+    // /* End new code block */
   } catch (error) {
     console.error(error);
   }
