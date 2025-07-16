@@ -366,7 +366,7 @@ grid-template-columns: repeat(2, 100%);
       
     }
     .sports-data-header {
-    background-image: url(/img/helmets/matchup.png);
+    background-image: url(/img/helmets/nflmatchup.png);
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
