@@ -45,6 +45,8 @@ class GameView {
 
             let teamID = element[1].iTeamID; // Extract team ID dynamically
             let teamID2 = element[1].iFoeID;
+            let awayrot = element[1].iRotationID;
+            let homerot = rotatedgames[index][1].iRotationID;
             // console.log(element);
             try {
                 const response = await fetch('/getLogo', {
@@ -53,7 +55,7 @@ class GameView {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": csrfToken,
                     },
-                    body: JSON.stringify({ teamID: teamID, teamID2: teamID2 })
+                    body: JSON.stringify({ teamID: teamID, teamID2: teamID2, awayrot: awayrot, homerot: homerot })
                 });
 
                 const data = await response.json();
@@ -86,6 +88,9 @@ class GameView {
                     tempMarkup = tempMarkup.replace(/%teamNameB%/g, nbateamname2);
                     tempMarkup = tempMarkup.replace(/%teamAbbrA%/g, data.team1_abbr);
                     tempMarkup = tempMarkup.replace(/%teamAbbrB%/g, data.team2_abbr);
+                    tempMarkup = tempMarkup.replace(/%SPREAD%/g, data.line1);
+                    tempMarkup = tempMarkup.replace(/%TOTAL%/g, data.line2);
+          
                 
                     // Verify the replacements worked
                     // console.log('Verifying replacements:', {
@@ -119,6 +124,7 @@ class GameView {
             markup = markup.replaceAll("%SUYearTallyTeamB%", this.formatStatistic(rotatedgames[index][1][scope].tSUYearTally)); // modified line
             markup = markup.replaceAll("%teamA%", element[1].iRotationID);
             markup = markup.replaceAll("%teamB%", rotatedgames[index][1].iRotationID);
+            
          
             let sortedRoles = this.AssignGameRoles(element[1].colGameRoles);
            
@@ -291,42 +297,7 @@ class GameView {
           markup = markup.replace("%htmlId%", htmlId);
           markup = markup.replace("%htmlId%", htmlId);
 
-         
-          let event_id = element[1].iTeamID; // Extract team ID dynamically
-          let rot1 = element[1].iRotationID;
-          let rot2 = rotatedgames[index][1].iRotationID;
-          console.log(rot1);
-          const responserot1 = await fetch('/getLines', {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-TOKEN": csrfToken,
-            },
-            body: JSON.stringify({ rot: rot1 })
-        });
         
-        const contentType = responserot1.headers.get("content-type");
-        
-        const rawText = await responserot1.text(); // Get raw response text
-        
-        if (contentType && contentType.includes("application/json")) {
-            const data1 = JSON.parse(rawText);
-            console.log("Raw server response:", data1);
-            if ( data1) {
-           
-               
-                console.log('Team 2 Data:', data1);
-            } else {
-                console.warn('Incomplete data returned:', data1);
-            }
-        } else {
-            console.warn("Server returned non-JSON response:", rawText); // Log HTML or errors
-        }
-          
-          markup = markup.replaceAll("%SPREAD%", "-10.5");
-
-          markup = markup.replaceAll("%TOTAL%", "-225.5");
-
           // Add blur effect and login button for non-logged in users (except first event)
           if (!isLoggedIn && index > 0) {
             // Create placeholder data for non-logged in users
@@ -642,7 +613,7 @@ class GameView {
           `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="SU"] strong`
         );
 
-        notRotatedGameSU.textContent = notRotatedGameVitalValues[suVitalIndex];
+        notRotatedGameSU.textContent =  this.formatStatistic(notRotatedGameVitalValues[suVitalIndex]);
       }
 
       let atsVitalIndex = notRotatedGameVitals.findIndex(
@@ -655,7 +626,7 @@ class GameView {
         );
 
         notRotatedGameATS.textContent =
-          notRotatedGameVitalValues[atsVitalIndex];
+        this.formatStatistic(notRotatedGameVitalValues[atsVitalIndex]);
       }
 
       let ouVitalIndex = notRotatedGameVitals.findIndex(
@@ -667,7 +638,7 @@ class GameView {
           `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="OU"] strong`
         );
 
-        notRotatedGameOU.textContent = notRotatedGameVitalValues[ouVitalIndex];
+        notRotatedGameOU.textContent =  this.formatStatistic(notRotatedGameVitalValues[ouVitalIndex]);
       }
 
       suVitalIndex = rotatedGameVitals.findIndex(
@@ -678,7 +649,7 @@ class GameView {
         const rotatedGameSU = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="SU"] strong`
         );
-        rotatedGameSU.textContent = rotatedGameVitalValues[suVitalIndex];
+        rotatedGameSU.textContent =  this.formatStatistic(rotatedGameVitalValues[suVitalIndex]);
       }
 
       atsVitalIndex = rotatedGameVitals.findIndex(
@@ -689,7 +660,7 @@ class GameView {
         const rotatedGameATS = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="ATS"] strong`
         );
-        rotatedGameATS.textContent = rotatedGameVitalValues[atsVitalIndex];
+        rotatedGameATS.textContent =  this.formatStatistic(rotatedGameVitalValues[atsVitalIndex]);
       }
 
       ouVitalIndex = rotatedGameVitals.findIndex(
@@ -700,7 +671,7 @@ class GameView {
         const rotatedGameOU = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="OU"] strong`
         );
-        rotatedGameOU.textContent = rotatedGameVitalValues[ouVitalIndex];
+        rotatedGameOU.textContent =  this.formatStatistic(rotatedGameVitalValues[ouVitalIndex]);
       }
 
       /* End new code block*/
@@ -728,7 +699,7 @@ class GameView {
             }
             //End new code block
             atsOu.children[0].textContent =
-              notRotatedGameRolesForcast[index].tATSTally;
+            this.formatStatistic(notRotatedGameRolesForcast[index].tATSTally);
 
             atsOu.children[1].style.color = percentageColor(
               notRotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
@@ -742,10 +713,10 @@ class GameView {
             }
             //End new code block
             atsOu.children[1].textContent =
-              notRotatedGameRolesForcast[index].tOUTally;
+            this.formatStatistic(notRotatedGameRolesForcast[index].tOUTally);
           } else {
-            atsOu.children[0].textContent = " ";
-            atsOu.children[1].textContent = " ";
+            atsOu.children[0].textContent = "0-0";
+            atsOu.children[1].textContent = "0-0";
           }
         }
       }
@@ -773,7 +744,7 @@ class GameView {
             }
             //End new code block
             atsOu.children[0].textContent =
-              rotatedGameRolesForcast[index].tATSTally;
+            this.formatStatistic(rotatedGameRolesForcast[index].tATSTally);
             atsOu.children[1].style.color = percentageColor(
               rotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
             );
@@ -786,10 +757,10 @@ class GameView {
             }
             //End new code block
             atsOu.children[1].textContent =
-              rotatedGameRolesForcast[index].tOUTally;
+            this.formatStatistic(rotatedGameRolesForcast[index].tOUTally);
           } else {
-            atsOu.children[0].textContent = " ";
-            atsOu.children[1].textContent = " ";
+            atsOu.children[0].textContent = "0-0 ";
+            atsOu.children[1].textContent = "0-0 ";
           }
         }
       }
@@ -916,29 +887,40 @@ class GameView {
     }
   }
 
-  formatStatistic(statistic) {
-    if (!statistic) return "0-0";
+  // formatStatistic(statistic) {
+  //   if (!statistic) return "0-0";
     
-    // Extract the percentage if it exists
-    const match = statistic.match(/(\d+-\d+)\s*\((\d+)%\)/);
+  //   // Extract the percentage if it exists
+  //   const match = statistic.trim().match(/(\d+\s*-\s*\d+)\s*\((\d+)%\)/);
+  //   if (match) {
+  //     const [_, record, percentage] = match;
+  //     // const percentageNum = parseInt(percentage);
+  //     // let colorClass = '';
+      
+  //     // // New threshold structure:
+  //     // // ≥ 70% = high-percentage (blue)
+  //     // // ≤ 69% = low-percentage (orange)
+  //     // if (percentageNum >= 70) {
+  //     //   colorClass = 'high-percentage';
+  //     // } else {
+  //     //   colorClass = 'low-percentage';
+  //     // }
+      
+  //     // return `${record} <span class="${colorClass}">(${percentage}%)</span>`;
+  //     return record;
+  //   }
+    
+  //   return statistic;
+  // }
+   formatStatistic(statistic) {
+    if (!statistic) return "0-0";
+  
+    const match = statistic.trim().match(/(\d+\s*-\s*\d+)\s*\((\d+)%\)/);
     if (match) {
-      const [_, record, percentage] = match;
-      // const percentageNum = parseInt(percentage);
-      // let colorClass = '';
-      
-      // // New threshold structure:
-      // // ≥ 70% = high-percentage (blue)
-      // // ≤ 69% = low-percentage (orange)
-      // if (percentageNum >= 70) {
-      //   colorClass = 'high-percentage';
-      // } else {
-      //   colorClass = 'low-percentage';
-      // }
-      
-      // return `${record} <span class="${colorClass}">(${percentage}%)</span>`;
+      const record = match[1];
       return record;
     }
-    
+  
     return statistic;
   }
 
