@@ -60,8 +60,8 @@ class MatchupController extends Controller
 {
     $id = $request->input('teamID');
     $id2 = $request->input('teamID2');
-    $awayRot = $request->input('awayRot');
-    $homeRot = $request->input('homeRot');
+    $awayRot = $request->input('awayrot');
+    $homeRot = $request->input('homerot');
     // $team = Teams::where('team_id', $id)->first();
             // Access the database using the DB facade
             $team = Teams::from('teams as t1')

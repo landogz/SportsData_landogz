@@ -642,7 +642,7 @@ class GameView {
           `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="SU"] strong`
         );
 
-        notRotatedGameSU.textContent = notRotatedGameVitalValues[suVitalIndex];
+        notRotatedGameSU.textContent = this.formatStatistic(notRotatedGameVitalValues[suVitalIndex]);
       }
 
       let atsVitalIndex = notRotatedGameVitals.findIndex(
@@ -655,7 +655,7 @@ class GameView {
         );
 
         notRotatedGameATS.textContent =
-          notRotatedGameVitalValues[atsVitalIndex];
+        this.formatStatistic(notRotatedGameVitalValues[atsVitalIndex]);
       }
 
       let ouVitalIndex = notRotatedGameVitals.findIndex(
@@ -667,7 +667,7 @@ class GameView {
           `[data-not-rotated-game-id="${notRotatedGameId}"] [data-not-rotated-game-vitals="OU"] strong`
         );
 
-        notRotatedGameOU.textContent = notRotatedGameVitalValues[ouVitalIndex];
+        notRotatedGameOU.textContent = this.formatStatistic(notRotatedGameVitalValues[ouVitalIndex]);
       }
 
       suVitalIndex = rotatedGameVitals.findIndex(
@@ -678,7 +678,7 @@ class GameView {
         const rotatedGameSU = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="SU"] strong`
         );
-        rotatedGameSU.textContent = rotatedGameVitalValues[suVitalIndex];
+        rotatedGameSU.textContent = this.formatStatistic(rotatedGameVitalValues[suVitalIndex]);
       }
 
       atsVitalIndex = rotatedGameVitals.findIndex(
@@ -689,7 +689,7 @@ class GameView {
         const rotatedGameATS = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="ATS"] strong`
         );
-        rotatedGameATS.textContent = rotatedGameVitalValues[atsVitalIndex];
+        rotatedGameATS.textContent = this.formatStatistic(rotatedGameVitalValues[atsVitalIndex]);
       }
 
       ouVitalIndex = rotatedGameVitals.findIndex(
@@ -700,7 +700,7 @@ class GameView {
         const rotatedGameOU = document.querySelector(
           `[data-rotated-game-id="${rotatedGameId}"] [data-rotated-game-vitals="OU"] strong`
         );
-        rotatedGameOU.textContent = rotatedGameVitalValues[ouVitalIndex];
+        rotatedGameOU.textContent = this.formatStatistic(rotatedGameVitalValues[ouVitalIndex]);
       }
 
       /* End new code block*/
@@ -728,7 +728,7 @@ class GameView {
             }
             //End new code block
             atsOu.children[0].textContent =
-              notRotatedGameRolesForcast[index].tATSTally;
+            this.formatStatistic(notRotatedGameRolesForcast[index].tATSTally);
 
             atsOu.children[1].style.color = percentageColor(
               notRotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
@@ -742,10 +742,10 @@ class GameView {
             }
             //End new code block
             atsOu.children[1].textContent =
-              notRotatedGameRolesForcast[index].tOUTally;
+            this.formatStatistic(notRotatedGameRolesForcast[index].tOUTally);
           } else {
-            atsOu.children[0].textContent = " ";
-            atsOu.children[1].textContent = " ";
+            atsOu.children[0].textContent = "0-0";
+            atsOu.children[1].textContent = "0-0";
           }
         }
       }
@@ -773,7 +773,7 @@ class GameView {
             }
             //End new code block
             atsOu.children[0].textContent =
-              rotatedGameRolesForcast[index].tATSTally;
+            this.formatStatistic(rotatedGameRolesForcast[index].tATSTally);
             atsOu.children[1].style.color = percentageColor(
               rotatedGameRolesForcast[index].tOUTally.match(/\((\d+)%\)/)[1]
             );
@@ -786,10 +786,10 @@ class GameView {
             }
             //End new code block
             atsOu.children[1].textContent =
-              rotatedGameRolesForcast[index].tOUTally;
+            this.formatStatistic(rotatedGameRolesForcast[index].tOUTally);
           } else {
-            atsOu.children[0].textContent = " ";
-            atsOu.children[1].textContent = " ";
+            atsOu.children[0].textContent = "0-0";
+            atsOu.children[1].textContent = "0-0";
           }
         }
       }
