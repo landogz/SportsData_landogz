@@ -88,8 +88,17 @@ class GameView {
                     tempMarkup = tempMarkup.replace(/%teamNameB%/g, nbateamname2);
                     tempMarkup = tempMarkup.replace(/%teamAbbrA%/g, data.team1_abbr);
                     tempMarkup = tempMarkup.replace(/%teamAbbrB%/g, data.team2_abbr);
-                    tempMarkup = tempMarkup.replace(/%SPREAD%/g, data.line1);
-                    tempMarkup = tempMarkup.replace(/%TOTAL%/g, data.line2);
+                    if (data.game1 > 0) {
+                      tempMarkup = tempMarkup.replace(/%SPREAD%/g, data.ov_un1.substring(1));
+                    } else {
+                      tempMarkup = tempMarkup.replace(/%SPREAD%/g, data.game1);
+                    }
+                    
+                    if (data.game2 > 0) {
+                      tempMarkup = tempMarkup.replace(/%TOTAL%/g, data.ov_un2.substring(1));
+                    } else {
+                      tempMarkup = tempMarkup.replace(/%TOTAL%/g, data.game2);
+                    }
           
                 
                     // Verify the replacements worked
