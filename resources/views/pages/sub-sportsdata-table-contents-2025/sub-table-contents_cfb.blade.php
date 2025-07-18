@@ -27,6 +27,50 @@ h4.interactive {
     display: flex;
 }
 
+/* Collapse/Expand Arrow Styles */
+.sports-data-header {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sports-data-header .collapse-arrow {
+    position: absolute;
+    right: 34px;
+    top: 55%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-image: url('img/arrow-accordion.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+
+.sports-data-header.collapsed .collapse-arrow {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.sports-data-header.expanded .collapse-arrow {
+    transform: translateY(-50%) rotate(0deg);
+}
+
+/* Collapsible content animation */
+.collapsible-content {
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    overflow: hidden;
+}
+
+.collapsible-content.collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+.collapsible-content.expanded {
+    max-height: 2000px;
+    opacity: 1;
+}
 
 
 .col-heading h2{
@@ -222,119 +266,132 @@ h4.interactive {
 
 }
 
+
+.sports-data-header .collapse-arrow {
+    width: 20px;
+    height: 20px;
+}
+
+.table-of-contents-grid {
+    display: grid !important;
+    }
+
+
 }
 
 </style>
 <div class="sports-data-table-contents-wrapper">
 
-    <div class="sports-data-division-wrapper">
-        <div class="sports-data-header">
+    <div class="sports-data-division-wrapper" id="sports-data-division-wrapper">
+        <div class="sports-data-header expanded" onclick="toggleCollapse('sports-data-division-wrapper')">
             <h2>SportsData CFB Playoff</h2>
+            <div class="collapse-arrow"></div>
         </div>
-        <div class="box-lightblue-top box-top-3"  style="display: none;">
-            <div class="row">
-              <div class="col-md-6">
-                <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
-              </div>
-              <div class="col-md-6">
-                <h6 class="text-end me-2">SEPTEMBER 2023</h6>
-              </div>
-            </div>
-          </div> 
+        <div class="collapsible-content expanded">
+            <div class="box-lightblue-top box-top-3"  style="display: none;">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6 class="text-start ms-2">VOLUME 3 • SPORTSDATA INTERACTIVE</h6>
+                  </div>
+                  <div class="col-md-6">
+                    <h6 class="text-end me-2">SEPTEMBER 2023</h6>
+                  </div>
+                </div>
+              </div> 
 
-          <div class="row">
-            <div class="col-md-5">
-                <div class="box-violet-top">
-                    <div class="row">
-                      <div class="col-md-12">
-                        <img id="first_image" src="{{ asset('img/helmets/sportsdata3.png') }}" class="d-block mx-auto" alt="Image">
-                      </div> 
-                      {{-- <div class="col-md-9">
-                          <h4 class="sportsdata"><i>Sportsdata</i></h4>
-                          <p class="sportsdata-subtitle">Sports Investing Thru Science</p>
-                      </div> --}}
+              <div class="row" id="collapsible-content-row">
+                <div class="col-md-5">
+                    <div class="box-violet-top">
+                        <div class="row">
+                          <div class="col-md-12">
+                            <img id="first_image" src="{{ asset('img/helmets/sportsdata2026.png') }}" class="d-block mx-auto" alt="Image">
+                          </div> 
+                          {{-- <div class="col-md-9">
+                              <h4 class="sportsdata"><i>Sportsdata</i></h4>
+                              <p class="sportsdata-subtitle">Sports Investing Thru Science</p>
+                          </div> --}}
+                        </div>
                     </div>
-                </div>
 
-                <div class="row align-items-center box-top-3">
-                  <div class="col-10 col-sm-10 col-md-8">
-                      <div class="box-hr-line mt-2">
-                        <div class="box-lightblue-small mt-2">
-                          <ul class="list-unstyled">
-                            <li><h6>COACHES DATA</h6></li>
-                            <li><h6>CONFERENCE DATA</h6></li>
-                          </ul>
-                        </div>
-                      </div>
-                  </div>
-                  <div class="col-2 col-sm-2 col-md-4">
-                      <div class="border-line2-narrow"></div>
-                      <div class="mt-2 mb-2">
-                        <div class="mt-2 mb-2">
-                            <div class="row">
-                              <div class="col-md-8">
-                                  <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input" id="checkCircle1" checked=""    >
-                                    <label class="custom-control-label" for="checkCircle1"></label>
-                                  </div>
-                              </div>
-                              <div class="col-md-4 checkbox-borderr"></div>
+                    <div class="row align-items-center box-top-3">
+                      <div class="col-10 col-sm-10 col-md-8">
+                          <div class="box-hr-line mt-2">
+                            <div class="box-lightblue-small mt-2">
+                              <ul class="list-unstyled">
+                                <li><h6>COACHES DATA</h6></li>
+                                <li><h6>CONFERENCE DATA</h6></li>
+                              </ul>
                             </div>
-                        </div>
+                          </div>
                       </div>
-                      <div class="border-line2-wide"></div>
-                  </div>
-                </div>
-                <div class="row align-items-center box-top-3">
-                  <div class="col-10 col-sm-10 col-md-8">
-                      <div class="box-lightblue-small mt-3">
-                          <ul class="list-unstyled">
-                            <li><h6>QUARTERLY REPORTS</h6></li>
-                            <li><h6>SEASON SCHEDULES</h6></li>
-                          </ul>
-                      </div>
-                  </div>
-                  <div class="col-2 col-sm-2 col-md-4">
-                      <div class="border-line1"></div>
-                      <div class="mt-2 mb-2">
-                          <div class="row">
-                            <div class="col-md-8">
-                                <div class="custom-control custom-checkbox">
-                                  <input type="checkbox" class="custom-control-input" id="checkCircle2" checked="">
-                                  <label class="custom-control-label" for="checkCircle2"></label>
+                      <div class="col-2 col-sm-2 col-md-4">
+                          <div class="border-line2-narrow"></div>
+                          <div class="mt-2 mb-2">
+                            <div class="mt-2 mb-2">
+                                <div class="row">
+                                  <div class="col-md-8">
+                                      <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="checkCircle1" checked=""    >
+                                        <label class="custom-control-label" for="checkCircle1"></label>
+                                      </div>
+                                  </div>
+                                  <div class="col-md-4 checkbox-borderr"></div>
                                 </div>
                             </div>
-                            <div class="col-md-4 checkbox-borderr"></div>
+                          </div>
+                          <div class="border-line2-wide"></div>
+                      </div>
+                    </div>
+                    <div class="row align-items-center box-top-3">
+                      <div class="col-10 col-sm-10 col-md-8">
+                          <div class="box-lightblue-small mt-3">
+                              <ul class="list-unstyled">
+                                <li><h6>QUARTERLY REPORTS</h6></li>
+                                <li><h6>SEASON SCHEDULES</h6></li>
+                              </ul>
                           </div>
                       </div>
-                      <div class="border-line2-wide"></div>
-                      <div class="border-line1"></div>
-                  </div>
-                </div>
-
-                <div class="row align-items-center box-top-3">
-                  <div class="col-10 col-sm-10 col-md-8">
-                      <div class="box-lightblue-small mt-4">
-                        <ul class="list-unstyled">
-                          <li><h6>EMERGING TRENDS</h6></li>
-                          <li><h6>COACHES TRENDS</h6></li>
-                        </ul>
-                      </div>
-                  </div>
-                  <div class="col-2 col-sm-2 col-md-4">
-                      <div class="border-line2-wide"></div>
-                      <div class="border-line1-bottom"></div>
-
-                      <div class="mt-2 mb-2">
-                          <div class="custom-control custom-checkbox">
-                            <input type="checkbox" class="custom-control-input" id="checkCircle3" checked="">
-                            <label class="custom-control-label" for="checkCircle3"></label>
+                      <div class="col-2 col-sm-2 col-md-4">
+                          <div class="border-line1"></div>
+                          <div class="mt-2 mb-2">
+                              <div class="row">
+                                <div class="col-md-8">
+                                    <div class="custom-control custom-checkbox">
+                                      <input type="checkbox" class="custom-control-input" id="checkCircle2" checked="">
+                                      <label class="custom-control-label" for="checkCircle2"></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 checkbox-borderr"></div>
+                              </div>
                           </div>
+                          <div class="border-line2-wide"></div>
+                          <div class="border-line1"></div>
                       </div>
+                    </div>
 
-                      <div class="border-line2-wide-bottom"></div>
-                      <div class="border-line1-bottom"></div>
-                  </div>
+                    <div class="row align-items-center box-top-3">
+                      <div class="col-10 col-sm-10 col-md-8">
+                          <div class="box-lightblue-small mt-4">
+                            <ul class="list-unstyled">
+                              <li><h6>EMERGING TRENDS</h6></li>
+                              <li><h6>COACHES TRENDS</h6></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-2 col-sm-2 col-md-4">
+                        <div class="border-line2-wide"></div>
+                        <div class="border-line1-bottom"></div>
+
+                        <div class="mt-2 mb-2">
+                            <div class="custom-control custom-checkbox">
+                              <input type="checkbox" class="custom-control-input" id="checkCircle3" checked="">
+                              <label class="custom-control-label" for="checkCircle3"></label>
+                            </div>
+                        </div>
+
+                        <div class="border-line2-wide-bottom"></div>
+                        <div class="border-line1-bottom"></div>
+                    </div>
                 </div>
             </div>
             <div class="col-md-7 my-3">
@@ -371,49 +428,32 @@ h4.interactive {
           </div>
 
           <br>
-          <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 20px;">
 
-          <div class="container_score1">
-				<div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
-					<div class="row_score performance_height" style="height: 50px;">
-						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
-						</div>
-					</div>
-					<div class="row_score performance_height" style="height: 50px;">
-						<div class="col col-heading">
-							<h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
-						</div>
-					</div>
-				</div>
-				<div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
-					<div class="row_score" style="height: 139px;width: 30%;">
-						<div class="col col-heading">
-							<h1> Wins </h1>
-						</div>
-						<div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
-					</div>
-					<div class="row_score" style="height: 139px;width: 30%;">
-						<div class="col col-heading">
-							<h1> Loss </h1>
-						</div>
-						<div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
-					</div>
-					<div class="row_score" style="height: 139px;width: 40%;">
-						<div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
-					</div>
-				</div>
-			</div>
-			
-         </div>
+        
 
-    </div>
-    
-    <div class="table-contents-wrapper">
-        <div class="sports-data-header table-contents-header">
-            <h2>Introduction</h2>
         </div>
-        <div class="table-of-contents-grid">
+
+        
+    
+
+          
+    <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 35px;">
+            <div class="col-md-12">
+                 <img src="/img/cfbleft.png" class="d-block mx-auto w-100" alt="Image">
+            </div>
+
+        </div>
+
+        
+    </div>
+
+    
+    <div class="table-contents-wrapper" id="table-contents-wrapper">
+        <div class="sports-data-header table-contents-header expanded" onclick="toggleCollapse('table-contents-wrapper')">
+            <h2>Introduction</h2>
+            <div class="collapse-arrow"></div>
+        </div>
+        <div class="table-of-contents-grid collapsible-content expanded">
 
             <div class="px-2 text-justify">
                 <div class="welcome-to-the-all-sports-data">
@@ -453,7 +493,43 @@ h4.interactive {
             </div>
         </div>
 
-        <div class="abbreviations-legend-wrapper">
+        <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 95px;">
+
+<div class="container_score1">
+      <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
+          <div class="row_score performance_height" style="height: 50px;">
+              <div class="col col-heading">
+                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
+              </div>
+          </div>
+          <div class="row_score performance_height" style="height: 50px;">
+              <div class="col col-heading">
+                  <h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+              </div>
+          </div>
+      </div>
+      <div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
+          <div class="row_score" style="height: 139px;width: 30%;">
+              <div class="col col-heading">
+                  <h1> Wins </h1>
+              </div>
+              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorewinCount }}</div>
+          </div>
+          <div class="row_score" style="height: 139px;width: 30%;">
+              <div class="col col-heading">
+                  <h1> Loss </h1>
+              </div>
+              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">{{ $fourcorelossCount }}</div>
+          </div>
+          <div class="row_score" style="height: 139px;width: 40%;">
+              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>{{ $fourcoreprofit }}</div>
+          </div>
+      </div>
+  </div>
+  
+</div>
+
+        <div class="abbreviations-legend-wrapper hidden" id="abbreviations-legend-wrapper">
             <div class="sports-data-header">
                 <h2>Abbreviations Legend</h2>
             </div>
@@ -591,3 +667,52 @@ h4.interactive {
         </div>
     </div>
 </div>
+
+<script>
+function toggleCollapse(wrapperId) {
+    const wrapper = document.getElementById(wrapperId);
+    
+    if (!wrapper) {
+        console.error('Wrapper element not found:', wrapperId);
+        return;
+    }
+    
+    const header = wrapper.querySelector('.sports-data-header');
+    const content = wrapper.querySelector('.collapsible-content');
+    
+    if (!header || !content) {
+        console.error('Header or content element not found in wrapper:', wrapperId);
+        return;
+    }
+    
+    if (header.classList.contains('expanded')) {
+        // Collapse
+        header.classList.remove('expanded');
+        header.classList.add('collapsed');
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        
+        // Special handling for table-contents-wrapper
+        if (wrapperId === 'table-contents-wrapper') {
+            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 95px"]');
+            if (scoreContainer) {
+                scoreContainer.style.marginTop = '0px';
+            }
+        }
+    } else {
+        // Expand
+        header.classList.remove('collapsed');
+        header.classList.add('expanded');
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        
+        // Special handling for table-contents-wrapper
+        if (wrapperId === 'table-contents-wrapper') {
+            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 0px"]');
+            if (scoreContainer) {
+                scoreContainer.style.marginTop = '95px';
+            }
+        }
+    }
+}
+</script>
