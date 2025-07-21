@@ -283,11 +283,11 @@ h4.interactive {
 <div class="sports-data-table-contents-wrapper">
 
     <div class="sports-data-division-wrapper" id="sports-data-division-wrapper">
-        <div class="sports-data-header expanded" onclick="toggleCollapse('sports-data-division-wrapper')">
+        <div class="sports-data-header collapsed" onclick="toggleCollapse('sports-data-division-wrapper')">
             <h2>SportsData CFB Playoff</h2>
             <div class="collapse-arrow"></div>
         </div>
-        <div class="collapsible-content expanded">
+        <div class="collapsible-content collapsed">
             <div class="box-lightblue-top box-top-3"  style="display: none;">
                 <div class="row">
                   <div class="col-md-6">
@@ -437,7 +437,7 @@ h4.interactive {
     
 
           
-    <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 35px;">
+    <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 50px;">
             <div class="col-md-12">
                  <img src="/img/cfbleft.png" class="d-block mx-auto w-100" alt="Image">
             </div>
@@ -449,11 +449,11 @@ h4.interactive {
 
     
     <div class="table-contents-wrapper" id="table-contents-wrapper">
-        <div class="sports-data-header table-contents-header expanded" onclick="toggleCollapse('table-contents-wrapper')">
+        <div class="sports-data-header table-contents-header collapsed" onclick="toggleCollapse('table-contents-wrapper')">
             <h2>Introduction</h2>
             <div class="collapse-arrow"></div>
         </div>
-        <div class="table-of-contents-grid collapsible-content expanded">
+        <div class="table-of-contents-grid collapsible-content collapsed">
 
             <div class="px-2 text-justify">
                 <div class="welcome-to-the-all-sports-data">
@@ -493,7 +493,7 @@ h4.interactive {
             </div>
         </div>
 
-        <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 95px;">
+        <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 30px;">
 
 <div class="container_score1">
       <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
@@ -694,9 +694,9 @@ function toggleCollapse(wrapperId) {
         
         // Special handling for table-contents-wrapper
         if (wrapperId === 'table-contents-wrapper') {
-            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 95px"]');
+            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 30px"]');
             if (scoreContainer) {
-                scoreContainer.style.marginTop = '0px';
+                scoreContainer.style.marginTop = '50px';
             }
         }
     } else {
@@ -708,9 +708,9 @@ function toggleCollapse(wrapperId) {
         
         // Special handling for table-contents-wrapper
         if (wrapperId === 'table-contents-wrapper') {
-            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 0px"]');
+            const scoreContainer = document.querySelector('.col-sm-12.col-xl-12.col-lg-12.col-md-12[style*="margin-top: 50px"]');
             if (scoreContainer) {
-                scoreContainer.style.marginTop = '95px';
+                scoreContainer.style.marginTop = '30px';
             }
         }
     }
