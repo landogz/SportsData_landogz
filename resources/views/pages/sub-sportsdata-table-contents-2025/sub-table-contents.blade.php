@@ -422,7 +422,7 @@ h4.interactive {
                    
     <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 50px;">
             <div class="col-md-12">
-                 <img src="/img/cfbleft.png" class="d-block mx-auto w-100" alt="Image">
+                 <img src="/img/nflleft.png" class="d-block mx-auto w-100" alt="Image">
             </div>
 
         </div>
