@@ -420,12 +420,44 @@ h4.interactive {
         
 </div>
                    
-    <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 50px;">
-            <div class="col-md-12">
-                 <img src="/img/nflleft.png" class="d-block mx-auto w-100" alt="Image">
-            </div>
 
-        </div>
+
+<div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 30px;">
+
+<div class="container_score1">
+      <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
+          <div class="row_score performance_height" style="height: 50px;">
+              <div class="col col-heading">
+                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
+              </div>
+          </div>
+          <div class="row_score performance_height" style="height: 50px;">
+              <div class="col col-heading">
+                  <h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
+              </div>
+          </div>
+      </div>
+      <div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
+          <div class="row_score" style="height: 139px;width: 30%;">
+              <div class="col col-heading">
+                  <h1> Wins </h1>
+              </div>
+              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">2</div>
+          </div>
+          <div class="row_score" style="height: 139px;width: 30%;">
+              <div class="col col-heading">
+                  <h1> Loss </h1>
+              </div>
+              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">1</div>
+          </div>
+          <div class="row_score" style="height: 139px;width: 40%;">
+              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>+90</div>
+          </div>
+      </div>
+  </div>
+  
+</div>
+
 
         
     </div>
@@ -520,43 +552,13 @@ h4.interactive {
         </div>
 
 
+        <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 15px;">
+            <div class="col-md-12">
+                 <img src="/img/nflleft.png" class="d-block mx-auto w-100" alt="Image">
+            </div>
+
+        </div>
         
-        <div class="col-sm-12 col-xl-12 col-lg-12 col-md-12" style="margin-bottom: 44px ;margin-top: 30px;">
-
-<div class="container_score1">
-      <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
-          <div class="row_score performance_height" style="height: 50px;">
-              <div class="col col-heading">
-                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
-              </div>
-          </div>
-          <div class="row_score performance_height" style="height: 50px;">
-              <div class="col col-heading">
-                  <h2 id="" style="text-align: center;font-weight: bold;">View All</h2>
-              </div>
-          </div>
-      </div>
-      <div style="      display: flex;      flex-direction: row;      width: 100%;      gap: 5px;      ">
-          <div class="row_score" style="height: 139px;width: 30%;">
-              <div class="col col-heading">
-                  <h1> Wins </h1>
-              </div>
-              <div class="col col-display" id="scoreHome" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">2</div>
-          </div>
-          <div class="row_score" style="height: 139px;width: 30%;">
-              <div class="col col-heading">
-                  <h1> Loss </h1>
-              </div>
-              <div class="col col-display" id="scoreGuest" style="width: 58%;padding: 25px  0px;margin-top: 9px; font-family: Poppins !important;    font-size: 40px !important;">1</div>
-          </div>
-          <div class="row_score" style="height: 139px;width: 40%;">
-              <div class="col col-display profit_text" id="scoreGuest" style="width: 100%;padding: 22px 0px;margin-top: 9px;font-size: 28px;border-color: gray;     font-family: Times New Roman;">Y'Day Profit<br>+90</div>
-          </div>
-      </div>
-  </div>
-  
-</div>
-
         <div class="abbreviations-legend-wrapper hidden" id="abbreviations-legend-wrapper">
             <div class="sports-data-header">
                 <h2>Abbreviations Legend</h2>
