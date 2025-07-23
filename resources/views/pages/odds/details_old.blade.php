@@ -421,7 +421,7 @@ if($startOfWeek == null){
                                     pk
                                      @else
                                     
-                                     {{ $odd_team_data->game_price }} {{ $odd_team_data->is_flagged == 1 ? (ABS($odd_team_data->game) > 199 ? ' +1.5' : ' -.5') : ($odd_team_data->game_price > 0 ? ' -1.5' : ' +1.5') }}
+                                     {{ $odd_team_data->game_price }} {{ $odd_team_data->is_flagged == 1 ? (ABS($odd_team_data->game) > 199 ? ' +1.5' : ' -1.5') : ($odd_team_data->game_price > 0 ? ' -1.5' : ' +1.5') }}
 
                                     @endif 
                                     
