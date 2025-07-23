@@ -12,6 +12,8 @@ use App\Models\SportsBook;
 use App\Models\Leagues;
 use App\Models\Teams;
 use App\Models\Sports;
+use Illuminate\Support\Facades\DB;
+
 
 use Carbon\Carbon;
 
@@ -607,6 +609,7 @@ class OddsController extends Controller
     public function getCompleteOddsDetails($league_id = null, $sport_id = null, $sportsbook_id = null, $default = true)
     {
         $odds = Odds::selectRaw("odds.*,
+                            IF(flagged.is_flagged IS NOT NULL, 1, 0) AS is_flagged,
                             open_odds.game as open_game,
                             open_odds.ov_un as open_ov_un,
                             odds.first_half_game as nhlats,
@@ -631,6 +634,16 @@ class OddsController extends Controller
                             teams.logo,
                             teams.team_abbreviation,
                             last_hour.last_hour_value")
+                            ->leftJoinSub(
+                                DB::table('odds')
+                                ->select('event_id', DB::raw('1 as is_flagged')) // <= Fix here
+                                    ->whereRaw("game REGEXP '^-?[0-9]+(\\.[0-9]+)?$' AND ABS(CAST(game AS DECIMAL(10,2))) > 200")
+                                    ->groupBy('event_id'),
+                                'flagged',
+                                'flagged.event_id',
+                                '=',
+                                'odds.event_id'
+                            )
                         ->leftJoin('open_odds', function($join){
                             $join->on('open_odds.event_id', '=', 'odds.event_id');
                             $join->on('open_odds.rot', '=', 'odds.rot');
@@ -667,8 +680,8 @@ class OddsController extends Controller
         $odds->groupBy('odds.sportsbook', 'odds.rot');
         $odds->orderBy('odds.sportsbook', 'asc');
         $odds->orderBy('odds.league_id', 'asc');
-        $odds->orderBy('odds.event_datetime_input', 'asc');
         $odds->orderBy('odds.rot', 'asc');
+        $odds->orderBy('odds.event_datetime_input', 'asc');
         return $odds->get();
     }
 

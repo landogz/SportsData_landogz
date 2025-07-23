@@ -15,8 +15,19 @@ $rotB = $b[0]->rot;
 return $rotA - $rotB;
 }
 // Sort the odds array using the sortByRot function
-usort($odds, 'sortByRot');
-$uniqueOdds = array_map("unserialize", array_unique(array_map("serialize", $odds)));
+// Sort by the minimum ROT number in each game
+    usort($odds, function ($a, $b) {
+        $rotA = min($a[0]->rot ?? 0, $a[1]->rot ?? 0);
+        $rotB = min($b[0]->rot ?? 0, $b[1]->rot ?? 0);
+        return $rotA <=> $rotB;
+    });
+$uniqueOdds = collect($odds)
+        ->unique(function ($item) {
+            // Group uniqueness by both ROTs
+            return $item[0]->rot . '-' . $item[1]->rot;
+        })
+        ->values()
+        ->all();
 @endphp
 @foreach ($numbers as $number)
 @forelse ($uniqueOdds as $odd)
@@ -431,7 +442,7 @@ $today = \Carbon\Carbon::now();
                                     {{ $odd_team_data->money_line }}
                                     @endif
                                     @elseif((int)$odd_team_data->league_id == 5)
-                                    {{ $odd_team_data->game_price }} {{ $odd_team_data->game_price > 0 ? ' -1.5' : ' +1.5' }}
+                                    {{ $odd_team_data->game_price }} {{ $odd_team_data->is_flagged == 1 ? (ABS($odd_team_data->game) > 199 ? ' +1.5' : ' -1.5') : ($odd_team_data->game_price > 0 ? ' -1.5' : ' +1.5') }}
                                     @else 
                                     {{ $odd_team_data->money_line }}
                                     @endif
