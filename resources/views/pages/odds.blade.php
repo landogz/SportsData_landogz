@@ -102,6 +102,10 @@
     /* display: none !important; */
   }
 }
+
+#option_week:has(a[data-week="last"]):has(a[data-week="current"]):has(a[data-week="next"]) {
+    font-size: 15px;
+}
 </style>
 
 <link rel="stylesheet" href="{{ asset('css/odds.css') }}">
