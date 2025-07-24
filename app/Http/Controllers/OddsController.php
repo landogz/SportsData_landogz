@@ -1247,7 +1247,7 @@ class OddsController extends Controller
         endif;
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-            $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 + (int)$qt3 + (int)$qt4) ;
+            $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 ) ;
         endif;
     }
     
