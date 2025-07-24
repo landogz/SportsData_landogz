@@ -334,7 +334,7 @@ if($startOfWeek == null){
         $desktop_text32 = $odd_team_data->ov_un;
     } 
     else if ($odd_team_data->side === 'HOME' && ($odd_team_data->last_hour_value === '+0' || $odd_team_data->last_hour_value === '-0')) {
-        $desktop_text32 = 'pk';
+        $desktop_text32 = '';
     }
     else {
         $desktop_text32 = $odd_team_data->last_hour_value;
@@ -347,7 +347,7 @@ if($startOfWeek == null){
         $desktop_text33 = $odd_team_data->ov_un;
     }
     else if ($odd_team_data->side === 'HOME' && ($odd_team_data->game === '+0' || $odd_team_data->game === '-0')) {
-        $desktop_text33 = 'pk';
+        $desktop_text33 = '';
     } 
     else {
         $desktop_text33 = $odd_team_data->game;
@@ -360,7 +360,7 @@ if($startOfWeek == null){
         $desktop_text34 = $odd_team_data->ov_un;
     }
     else if ($odd_team_data->side === 'HOME' && ($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0')) {
-        $desktop_text34 ='pk';
+        $desktop_text34 ='';
     }
     else {
         $desktop_text34 = $odd_team_data->first_half_game;
@@ -374,7 +374,7 @@ if($startOfWeek == null){
                             <span class="desktop-text35">
                                 @if((int)$odd_team_data->league_id == 9)
                                 @if($odd_team_data->money_line == '+0')
-                                pk
+                                
                                 @else
                                 {{ $odd_team_data->money_line }}
                                 @endif
@@ -456,8 +456,8 @@ $imageSrc = asset('/img/image.png');
                         <h1 class="page-text04">{{ $odd_team_data->team_name }}</h1>
                         <span class="page-text05">{{ $odd_team_data->rot }}</span>
                     </div>
-                    <h1 class="page-text06 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}" data-1stH="{{ ($odd_team_data->game > 0) ? (trim(substr($odd_team_data->first_half_ov_un, 1)) !== '' ? substr($odd_team_data->first_half_ov_un, 1) : '-') : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : (trim($odd_team_data->first_half_game) !== '' ? $odd_team_data->first_half_game : '-')) }}" data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game) }}</h1>
-                    <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }}</h1>
+                    <h1 class="page-text06 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '' : $odd_team_data->open_game) }}" data-1stH="{{ ($odd_team_data->game > 0) ? (trim(substr($odd_team_data->first_half_ov_un, 1)) !== '' ? substr($odd_team_data->first_half_ov_un, 1) : '-') : (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? '' : (trim($odd_team_data->first_half_game) !== '' ? $odd_team_data->first_half_game : '-')) }}" data-mline="{{ isset($odd_team_data->money_line) ? $odd_team_data->money_line : '' }}" data-scores="{{ isset($odd_team_data->half_time_score) ? ($odd_team_data->half_time_score != 'N/A' ? $odd_team_data->half_time_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '' : $odd_team_data->open_game) }}</h1>
+                    <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '' : $odd_team_data->game) }}</h1>
                 </div>
                 @empty
                 @endforelse
