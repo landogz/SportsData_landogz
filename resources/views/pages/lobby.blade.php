@@ -1261,6 +1261,9 @@ h5 {
     margin-bottom: 0px;
     margin-top: 0px;
 }
+#button{
+    display: none !important;
+}
 }
 
 </style>
