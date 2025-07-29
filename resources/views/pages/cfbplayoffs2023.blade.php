@@ -356,13 +356,13 @@
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">CFB PLAYOFF</h2>
                     <div class="nfl-playoff-header-outer">
-                        <div class="nfl-playoff-header-double-border" >
+                    <div class=""  style="width: 72%;" >
                             <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
                                 <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
                                     <table class="nfl-playoff-header-table">
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">Reg Season</td>
-                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2025</a></td>
+                                            <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/cfbplayoffs2025" class="nfl-playoff-header-link">2025</a></td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2024" class="nfl-playoff-header-link">2024</a></td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2023" class="nfl-playoff-header-link">2023</a></td>
                                         </tr>
