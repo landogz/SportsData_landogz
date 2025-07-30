@@ -80,10 +80,10 @@ $formattedDate = date("m.d.y", strtotime($selected_date));
                 foreach ($odd as $odd_team_data) {
                     $row_data = [
                         'team' => $odd_team_data->rot . ' ' . $odd_team_data->team_name,
-                        'open' => ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game),
-                        'current' => ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game),
-                        'mline' => (int)$odd_team_data->league_id == 9 && $odd_team_data->money_line == '+0' ? 'pk' : $odd_team_data->money_line,
-                        '1st_hl' => ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game),
+                        'open' => ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->open_ov_un) : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '0' : $odd_team_data->open_game),
+                        'current' => ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game),
+                        'mline' => (int)$odd_team_data->league_id == 9 && $odd_team_data->money_line == '+0' ? '0' : $odd_team_data->money_line,
+                        '1st_hl' => ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? '0' : $odd_team_data->first_half_game),
                         '1hsc' => (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : '',
                         'fscore' => (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : '',
                         'ats' => (!is_null($odd_team_data->score_event_id) && $odd_team_data->ats !== 'N/A') ? $odd_team_data->ats : ''
