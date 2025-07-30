@@ -160,24 +160,24 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td width="95">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game)  }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '0' : $odd_team_data->open_game)  }} </span>
                                     </td>
                                     <td width="144">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game) }} </span>
                                     </td>
                                     <td width="120">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game) }} </span>
                                     </td>
                                     <td width="120">
                                        <span class="team-name1">
-                                          {{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}
+                                          {{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? '0' : $odd_team_data->first_half_game) }}
                                        </span>
                                     </td>
                                     <td width="109">
                                        <span class="team-name1" style="text-transform: none;">
                                           @if((int)$odd_team_data->league_id == 9)
                                              @if($odd_team_data->money_line == '+0')
-                                                pk
+                                                0
                                              @else
                                                 {{ $odd_team_data->money_line }}
                                              @endif
@@ -566,24 +566,24 @@
                               @forelse ($odd as $odd_team_data)
                                  <tr>
                                     <td width="95">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? 'pk' : $odd_team_data->open_game)  }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->open_ov_un : (($odd_team_data->open_game === '+0' || $odd_team_data->open_game === '-0') ? '0' : $odd_team_data->open_game)  }} </span>
                                     </td>
                                     <td width="144">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game) }} </span>
                                     </td>
                                     <td width="120">
-                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? 'pk' : $odd_team_data->game) }} </span>
+                                       <span class="team-name1"> {{ ($odd_team_data->game > 0) ? $odd_team_data->ov_un :  (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '0' : $odd_team_data->game) }} </span>
                                     </td>
                                     <td width="120">
                                        <span class="team-name1">
-                                          {{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? 'pk' : $odd_team_data->first_half_game) }}
+                                          {{ ($odd_team_data->game > 0) ? substr($odd_team_data->first_half_ov_un, 1) :  (($odd_team_data->first_half_game === '+0' || $odd_team_data->first_half_game === '-0') ? '0' : $odd_team_data->first_half_game) }}
                                        </span>
                                     </td>
                                     <td width="109">
                                        <span class="team-name1" style="text-transform: none;">
                                           @if((int)$odd_team_data->league_id == 9)
                                              @if($odd_team_data->money_line == '+0')
-                                                pk
+                                                0
                                              @else
                                                 {{ $odd_team_data->money_line }}
                                              @endif
