@@ -204,7 +204,7 @@ if($startOfWeek == null){
                          
                             @else
                                 @if($odd_team_data->side == 'AWAY')
-                                {{$odd_team_data->current_time}}
+                                {{$odd_team_data->current_time}} 
                                 @else
                                 {{$odd_team_data->current_period}}
                                 @endif

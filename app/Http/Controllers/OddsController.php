@@ -1123,47 +1123,56 @@ class OddsController extends Controller
                 else:
                     switch (strtoupper($game_period->name)):
                         case 'BOT 1ST':
+                                $gamecurrentperiod = '1ST';
                                 $bot1 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 2ND':
+                                $gamecurrentperiod = '2ND';
                                 $bot2 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 3RD':
+                                $gamecurrentperiod = '3RD';
                                 $bot3 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 4TH':
+                                $gamecurrentperiod = '4TH';
                                 $bot4 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 5TH':
+                                $gamecurrentperiod = '5TH';
                                 $bot5 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                                  $ht_period = 1;
                             break;
                         case 'BOT 6TH':
+                                $gamecurrentperiod = '6TH';
                                 $bot6 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 7TH':
+                                $gamecurrentperiod = '7TH';
                                 $bot7 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 8TH':
+                                $gamecurrentperiod = '8TH';
                                 $bot8 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
                             break;
                         case 'BOT 9TH':
+                                $gamecurrentperiod = '9TH';
                                 $bot9 = $game_period->home_score;
                                 $current_home_score = $game_period->home_score; 
                                  $current_time = substr($game_period->name, 0, 3); 
