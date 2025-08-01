@@ -470,7 +470,7 @@
 <div class="container container-max-width-custom">
 
     <!--TABLE OF CONTENTS-->
-    @include('pages.sub-sportsdata-table-contents-2025.sub-table-contents_cfb')
+    @include('pages.sub-sportsdata-table-contents-2026.sub-table-contents_cfb')
 
     <!--VARIOUS COLOR TABLES-->
     <div class="bulk-various-color-table-wrapper">
