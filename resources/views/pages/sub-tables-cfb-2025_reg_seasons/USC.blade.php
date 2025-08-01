@@ -356,7 +356,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
-        <h6 class="fourteen-px">TROJANS Q4 • ATS RESULTS GAMES 5-1 • 2021</h6>
+        <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 1-1 • FAVS: 6-2 • DOGS: 1-0</h6>
     </div>
 

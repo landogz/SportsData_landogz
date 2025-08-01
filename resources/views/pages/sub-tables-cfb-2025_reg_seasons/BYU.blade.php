@@ -358,7 +358,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-byu">
-        <h6 class="fourteen-px">COUGARS Q4 • ATS RESULTS GAMES 4-1 • 2021</h6>
+        <h6 class="fourteen-px">COUGARS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-1 • AWAY: 4-1 • FAVS: 4-1 • DOGS: 2-1</h6>
     </div>
 

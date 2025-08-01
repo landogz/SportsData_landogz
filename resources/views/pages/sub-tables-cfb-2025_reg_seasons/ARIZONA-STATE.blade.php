@@ -355,7 +355,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q4 • ATS RESULTS GAMES 2-3  • 2021</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-1 • FAVS: 2-1 • DOGS: 1-3</h6>
     </div>
 

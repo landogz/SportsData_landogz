@@ -352,7 +352,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-oklahoma-st">
-        <h6 class="fourteen-px">COWBOYS Q4 • ATS RESULTS GAMES 0-0  • 2021</h6>
+        <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 

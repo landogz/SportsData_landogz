@@ -366,7 +366,7 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">BUCKEYES Q4 • ATS RESULTS GAMES 3-5 • 2021</h6>
+        <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 0-1 • FAVS: 3-5 • DOGS: 0-0</h6>
     </div>
 

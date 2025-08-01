@@ -361,7 +361,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">LIONS Q4 • ATS RESULTS GAMES 7-1 • 2021</h6>
+        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 4-0 • FAVS: 7-1 • DOGS: 0-0</h6>
     </div>
 

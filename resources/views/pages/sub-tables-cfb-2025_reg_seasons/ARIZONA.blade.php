@@ -356,7 +356,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-arizona-w">
-        <h6 class="fourteen-px">WILDCATS Q4 • ATS RESULTS GAMES 0-0 • 2021</h6>
+        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0  • DOGS: 0-0</h6>
     </div>
 

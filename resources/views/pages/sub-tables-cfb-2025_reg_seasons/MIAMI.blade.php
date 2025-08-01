@@ -358,7 +358,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
-        <h6 class="fourteen-px">HURRICANES Q4 • ATS RESULTS GAMES 4-1  • 2021</h6>
+        <h6 class="fourteen-px">HURRICANES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-1 • AWAY: 1-1 • FAVS: 4-1 • DOGS: 1-1</h6>
     </div>
 

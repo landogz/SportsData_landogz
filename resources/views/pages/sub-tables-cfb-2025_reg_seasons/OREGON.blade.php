@@ -359,7 +359,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS Q4 • ATS RESULTS GAMES 4-3  • 2021</h6>
+        <h6 class="fourteen-px">DUCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 1-2 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 

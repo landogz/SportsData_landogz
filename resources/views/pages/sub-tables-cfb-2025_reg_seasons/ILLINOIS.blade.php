@@ -359,7 +359,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-ill">
-        <h6 class="fourteen-px"> ILLINI Q4 • ATS RESULTS GAMES 3-1 • 2021</h6>
+        <h6 class="fourteen-px"> ILLINI Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 3-1 • DOGS: 2-3</h6>
     </div>
 

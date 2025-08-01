@@ -366,7 +366,7 @@
 <!--### purple-yellow-floridagators TABLE SOLID COLOR-->
 <div class="purple-yellow-floridagators-solid-table-floridagators">
     <div class="border-purple-yellow-floridagators-solid-header">
-        <h6 class="fourteen-px">GATORS Q4 • ATS RESULTS GAMES 2-6 • 2021</h6>
+        <h6 class="fourteen-px">GATORS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 0-1 • FAVS: 0-2 • DOGS: 2-3</h6>
     </div>
 

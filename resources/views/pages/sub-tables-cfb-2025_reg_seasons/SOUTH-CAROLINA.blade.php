@@ -366,7 +366,7 @@
 <!--### purple-yellow-scarolina TABLE SOLID COLOR-->
 <div class="purple-yellow-scarolina-solid-table-scarolina">
     <div class="border-purple-yellow-scarolina-solid-header">
-        <h6 class="fourteen-px">GAMECOCKS Q4 • ATS RESULTS GAMES 4-4 • 2021</h6>
+        <h6 class="fourteen-px">GAMECOCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-2 • FAVS: 1-1 • DOGS: 3-3</h6>
     </div>
 
