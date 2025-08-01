@@ -101,6 +101,8 @@
     .border-blue-solid-header .fourteen-px, .border-red-solid-header .fourteen-px, .border-dark-light-green-solid-header .fourteen-px, .border-red-yellow-solid-header .fourteen-px, .border-orange-violet-solid-header .fourteen-px, .border-sky-blue-solid-header .fourteen-px, .border-green-yellow-solid-header .fourteen-px, .border-purple-yellow-solid-header .fourteen-px, .border-red-black-solid-header .fourteen-px, .border-sky-blue-black-solid-header .fourteen-px, .border-gold-black-solid-header .fourteen-px, .border-red-brown-solid-header .fourteen-px, .border-light-gold-red-solid-header .fourteen-px, .border-light-blue-yellow-solid-header .fourteen-px, .border-dark-red-light-brown-solid-header .fourteen-px, .border-light-green-dark-blue-solid-header .fourteen-px, .border-light-red-light-blue-solid-header .fourteen-px, .border-light-blue-orange-blue-green-solid-header .fourteen-px, .border-dark-blue-light-red-solid-header .fourteen-px, .border-medium-green-solid-header .fourteen-px, 
     .border-medium-green-solid-header .fourteen-px,
     .border-purple-yellow-auburn-solid-header .fourteen-px,
+    .border-purple-yellow-floridagators-solid-header .fourteen-px,
+    .border-purple-yellow-scarolina-solid-header .fourteen-px,
     .border-light-brown-light-purple-solid-header .fourteen-px,
     .border-light-orange-with-dark-color-solid-header .fourteen-px,
     .border-pure-orange-with-dark-color-solid-header .fourteen-px,
@@ -507,51 +509,59 @@
         @include('pages.sub-tables-cfb-2025_reg_seasons.PENN-ST')
         @include('pages.sub-tables-cfb-2025_reg_seasons.GEORGIA')
         @include('pages.sub-tables-cfb-2025_reg_seasons.OHIO-STATE')  
+
+
+
+        <div class="column-span-every-division">
+            @include('pages.sub-title-division-cfb-2025_reg_seasons.two-every-division-cfb')
+        </div>
+
+        
         @include('pages.sub-tables-cfb-2025_reg_seasons.CLEMSON')
         @include('pages.sub-tables-cfb-2025_reg_seasons.LSU')
         @include('pages.sub-tables-cfb-2025_reg_seasons.MIAMI')
         @include('pages.sub-tables-cfb-2025_reg_seasons.NOTRE-DAME')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.NORTH-CAROLINA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A&M')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')
-        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.USC')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN')
 
-
-
-
-        <!-- <div class="column-span-every-division">
-            @include('pages.sub-title-division-cfb-2025_reg_seasons.two-every-division-cfb')
-        </div>
       
 
 
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.three-every-division-cfb')
         </div> 
+
+        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
         
 
           <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.four-every-division-cfb')
         </div> 
 
+        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
 
         
         <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.five-every-division-cfb')
         </div>
 
-        <div class="column-span-every-division">
+        
+        @include('pages.sub-tables-cfb-2025_reg_seasons.IOWA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.MISSOURI')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OKLAHOMA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.AUBURN')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.USC')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ARIZONA-STATE')
+
+        <!-- <div class="column-span-every-division">
             @include('pages.sub-title-division-cfb-2025_reg_seasons.six-every-division-cfb')
         </div> -->
 

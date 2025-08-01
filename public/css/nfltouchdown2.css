@@ -446,8 +446,9 @@ padding: 0px 5px !important;
     color: white;
 }
 
-.border-blue-solid-header-between, .border-red-solid-header-between, .border-dark-light-green-solid-header-between, .border-red-yellow-solid-header-between, .border-orange-violet-solid-header-between, .border-sky-blue-solid-header-between, .border-green-yellow-solid-header-between, .border-purple-yellow-solid-header-between, .border-red-black-solid-header-between, .border-sky-blue-black-solid-header-between, .border-gold-black-solid-header-between, .border-red-brown-solid-header-between, .border-light-gold-red-solid-header-between, .border-light-blue-yellow-solid-header-between, .border-dark-red-light-brown-solid-header-between, .border-light-green-dark-blue-solid-header-between, .border-light-red-light-blue-solid-header-between, .border-light-blue-orange-blue-green-solid-header-between, .border-dark-blue-light-red-solid-header-between, .border-medium-green-solid-header-between, 
+.border-blue-solid-header-between, .border-red-solid-header-between, .border-dark-light-green-solid-header-between, .border-red-yellow-solid-header-between, .border-orange-violet-solid-header-between, .border-sky-blue-solid-header-between, .border-green-yellow-solid-header-between,.border-purple-yellow-scarolina-solid-header,.border-purple-yellow-auburn-solid-header, .border-purple-yellow-solid-header-between, .border-red-black-solid-header-between, .border-sky-blue-black-solid-header-between, .border-gold-black-solid-header-between, .border-red-brown-solid-header-between, .border-light-gold-red-solid-header-between, .border-light-blue-yellow-solid-header-between, .border-dark-red-light-brown-solid-header-between, .border-light-green-dark-blue-solid-header-between, .border-light-red-light-blue-solid-header-between, .border-light-blue-orange-blue-green-solid-header-between, .border-dark-blue-light-red-solid-header-between, .border-medium-green-solid-header-between, 
 .border-medium-green-solid-header-between,
+.border-purple-yellow-floridagators-solid-header-between,
 .border-light-brown-light-purple-solid-header-between,
 .border-light-orange-with-dark-color-solid-header-between,
 .border-pure-orange-with-dark-color-solid-header-between,
@@ -569,7 +570,18 @@ padding: 0px 5px !important;
 }
 
 .tendecies-blue-wrapper-table-between,
+.tendecies-purple-yellow-scarolina-wrapper-table-between,
+.tendecies-purple-yellow-auburn-wrapper-table-between,
+.tendecies-purple-yellow-floridagators-wrapper-table-between,
 .tendecies-dark-light-green-wrapper-table-between,
+.tendecies-dark-red-light-brown-wrapper-table-between-iowa,
+.tendecies-dark-red-light-brown-wrapper-table-between-texas-a-m,
+.tendecies-dark-red-light-brown-wrapper-table-between-arizona-w,
+.tendecies-dark-red-light-brown-wrapper-table-between-nc-st,
+.tendecies-dark-red-light-brown-wrapper-table-between-usc-t,
+.tendecies-dark-red-light-brown-wrapper-table-between-kansas-j,
+.tendecies-dark-red-light-brown-wrapper-table-between-iowa,
+
 .tendecies-red-yellow-wrapper-table-between,
 .tendecies-orange-violet-wrapper-table-between,
 .tendecies-sky-blue-wrapper-table-between,
@@ -621,6 +633,9 @@ padding: 0px 5px !important;
 .border-sky-blue-solid-header-between-white-inside,
 .border-green-yellow-solid-header-between-white-inside,
 .border-purple-yellow-solid-header-between-white-inside,
+.border-purple-yellow-auburn-solid-header-between-white-inside,
+.border-purple-yellow-scarolina-solid-header-between-white-inside,
+.border-purple-yellow-floridagators-solid-header-between-white-inside,
 .border-red-black-solid-header-between-white-inside,
 .border-sky-blue-black-solid-header-between-white-inside,
 .border-gold-black-solid-header-between-white-inside,
@@ -646,6 +661,7 @@ padding: 0px 5px !important;
 .border-blue-light-gray-with-darker-solid-header-between-white-inside,
 .border-yellow-orange-with-blueish-solid-header-between-white-inside,
 .border-orange-violet-solid-header-misso-between-white-inside,
+.border-dark-red-light-brown-solid-header-iowa-between-white-inside,
 .border-orange-violet-solid-header-lsu-between-white-inside,.border-light-red-light-blue-solid-header-clemson-between-white-inside
 ,.border-light-red-light-blue-solid-header-tennesse-between-white-inside,.border-light-red-light-blue-solid-header-wildcats-between-white-inside
 ,.border-light-red-light-blue-solid-header-oklahoma-st-between-white-inside,.border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside
@@ -664,6 +680,9 @@ padding: 0px 5px !important;
 .border-sky-blue-solid-header-between,
 .border-green-yellow-solid-header-between,
 .border-purple-yellow-solid-header-between,
+.border-purple-yellow-auburn-solid-header-between,
+.border-purple-yellow-scarolina-solid-header-between,
+.border-purple-yellow-floridagators-solid-header-between,
 .border-red-black-solid-header-between,
 .border-sky-blue-black-solid-header-between,
 .border-gold-black-solid-header-between,
@@ -702,6 +721,9 @@ padding: 0px 5px !important;
 .border-sky-blue-solid-header-between-white-inside h6,
 .border-green-yellow-solid-header-between-white-inside h6,
 .border-purple-yellow-solid-header-between-white-inside h6,
+.border-purple-yellow-auburn-solid-header-between-white-inside h6,
+.border-purple-yellow-scarolina-solid-header-between-white-inside h6,
+.border-purple-yellow-floridagators-solid-header-between-white-inside h6,
 .border-red-black-solid-header-between-white-inside h6,
 .border-sky-blue-black-solid-header-between-white-inside h6,
 .border-gold-black-solid-header-between-white-inside h6,
@@ -725,6 +747,7 @@ padding: 0px 5px !important;
 .border-crimson-orange-with-darky-blue-solid-header-between-white-inside h6,
 .border-crimson-yellow-crimson-red-solid-header-between-white-inside h6,
 .border-blue-light-gray-with-darker-solid-header-between-white-inside h6,
+.border-dark-red-light-brown-solid-header-iowa-between-white-inside h6,
 .border-yellow-orange-with-blueish-solid-header-between-white-inside h6,
 .border-orange-violet-solid-header-misso-between-white-inside h6,.border-orange-violet-solid-header-lsu-between-white-inside h6
 ,.border-light-red-light-blue-solid-header-clemson-between-white-inside h6
