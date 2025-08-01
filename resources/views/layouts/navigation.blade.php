@@ -175,7 +175,7 @@ select option:disabled {
         }else if (selectedValue === 'NCAAB') {
             window.location.href = "{{url('cbb2mins')}}";
         }else if (selectedValue === 'CFB') {
-            window.location.href = "{{url('cfbplayoffs')}}";
+            window.location.href = "{{url('cfbplayoffs2025')}}";
         }else if (selectedValue === 'NFLt') {
             window.location.href = "{{url('nfltouchdown')}}";
         }else if (selectedValue === 'NBA4core') {
