@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-arizona-st">
     <div class="border-dark-red-light-brown-outline-header-arizona-st">
         <div>
-            <h6>RUSH: 199</h6>
+            <h6>RUSH: 201</h6>
             <h6>OYPR: 4.8</h6>
-            <h6>PASS: 225</h6>
+            <h6>PASS: 230</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 118</h6>
-            <h6>DYPR: 3.8</h6>
-            <h6>PASS: 215</h6>
+            <h6>RUSH: 119</h6>
+            <h6>DYPR: 3.9</h6>
+            <h6>PASS: 211</h6>
         </div>
     </div>
 
@@ -199,82 +199,88 @@
          
             
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">NO ARIZONA</td>
+                <td class="categories-border-right">08/30</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">@ Miss State</td>
+                <td class="categories-border-right">09/06</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">TEXAS ST</td>
+                <td class="categories-border-right">09/13</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">@ Baylor •</td>
+                <td class="categories-border-right">09/20</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">TCU •</td>
+                <td class="categories-border-right">09/26</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">10/04</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">@ Utah •</td>
+                <td class="categories-border-right">10/11</td>
+                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-4 L5</td>
+            </tr>
+     <tr>
+                <td class="first-column">TEXAS TECH</td>
+                <td class="categories-border-right">10/18</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">HOUSTON •</td>
+                <td class="categories-border-right">10/25</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">@ Iowa St •</td>
+                <td class="categories-border-right">11/01</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">IDLE</td>
+                <td class="categories-border-right">11/08</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">W VIRGINIA</td>
+                <td class="categories-border-right">11/15</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">@ Colorado •</td>
+                <td class="categories-border-right">11/22</td>
+                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td class="first-column">ARIZONA •</td>
+                <td class="categories-border-right">11/28</td>
                 <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-1 L5</td>
             </tr>
         
 
@@ -290,57 +296,57 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>0-0</h6>
+                <h6>10-8</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>0-0</h6>
+                <h6>5-1</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6>0-0</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>0-0</h6>
+                <h6>8-4</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>0-0</h6>
+                <h6>13-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;"> A Fav</h6>
-                <h6>0-0</h6>
+                <h6>2-0</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>0-0</h6>
+                <h6>11-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>10-4</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>0-0</h6>
+                <h6>10-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>0-0</h6>
+                <h6>12-7</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>0-0</h6>
+                <h6>9-11</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>0-0</h6>
+                <h6>13-2</h6>
             </div> 
         </div> 
    </div>
@@ -349,8 +355,8 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q4 • ATS RESULTS GAMES 0-0  • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q4 • ATS RESULTS GAMES 2-3  • 2021</h6>
+        <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-1 • FAVS: 2-1 • DOGS: 1-3</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
@@ -363,18 +369,18 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 off DD $ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>2-6 off DD $ATS Win</h6>
+                <h6>( 2-6 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou Line 62 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>1-4 Ou Line 62 > pts</h6>
+                <h6>( 1-4 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 oU off DD Win</h6>
-                <h6>( 0-0 )</h6>
+                <h6>4-11 oU off DD Win</h6>
+                <h6>( 4-11 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -394,57 +400,57 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>0-0</h6>
+                <h6>10-8</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>0-0</h6>
+                <h6>5-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>0-0</h6>
+                <h6>8-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>0-0</h6>
+                <h6>13-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>0-0</h6>
+                <h6>2-0</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-0</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>10-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>0-0</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>0-0</h6>
+                <h6>3-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>0-0</h6>
+                <h6>8-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>0-0</h6>
+                <h6>5-1</h6>
             </div>
         </div>
     </div>
@@ -457,57 +463,57 @@
             <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white">
             <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>Home</h6>
-                    <h6>0-0</h6>
+                    <h6>10-8</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>0-0</h6>
+                    <h6>5-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>5-7</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white">
             <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>Away</h6>
-                    <h6>0-0</h6>
+                    <h6>13-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>0-0</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>11-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>0-0</h6>
+                    <h6>10-6</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>0-0</h6>
+                    <h6>12-7</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>0-0</h6>
+                    <h6>9-11</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-arizona-st-between-white-inside">
                     <h6>Non Conf </h6>
-                    <h6>0-0</h6>
+                    <h6>13-2</h6>
                 </div>
             </div>
         </div>

@@ -447,7 +447,9 @@
         .nfl-playoff-header-single-border {
             padding: 6px 2px;
         }
-        
+        #doublebox{
+            width: 100% !important;
+        }
     }
 </style>
 
@@ -459,7 +461,7 @@
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">CFB PLAYOFF</h2>
                     <div class="nfl-playoff-header-outer">
-                    <div class=""  style="width: 72%;" >
+                    <div class=""  style="width: 72%;"   id="doublebox">
                             <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
                                 <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
                                     <table class="nfl-playoff-header-table">

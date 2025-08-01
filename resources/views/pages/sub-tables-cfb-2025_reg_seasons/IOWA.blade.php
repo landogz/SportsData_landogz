@@ -1,7 +1,7 @@
 <style> .border-dark-red-light-brown-outline-header-iowa {
         display: flex;
         justify-content: space-between;
-        border: 1px solid #E11547;
+        border: 1px solid #030919;
         border-radius: 15px;
         padding: 0px 8px;
         text-align: center;
@@ -9,13 +9,13 @@
 
     .border-dark-red-light-brown-outline-header-iowa h6 { 
         font-size: 10px;
-        color: #E11547;
+        color: #030919;
         font-weight: 800;
     }
 
     .border-dark-red-light-brown-outline-header-iowa small { 
         /* font-size: 80% !important; */
-        color: #E11547;
+        color: #030919;
     }
 
     .dark-red-light-brown-table-iowa th{ 
@@ -28,7 +28,7 @@
         border: 2px solid #000000;
     }
     .dark-red-light-brown-table-iowa thead tr { 
-        background-color: black;
+        background-color: #030919;
         border-bottom: 1px solid #000;
         color: white;
     }
@@ -36,9 +36,9 @@
     .dark-red-light-brown-table-iowa table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #E11547;
+        background-color: #FCD202;
         border-bottom: 1px solid #AFBFCE;
-        color: white;
+        color: black;
     }
 
     .dark-red-light-brown-table-iowa table tbody tr {
@@ -54,7 +54,7 @@
     }
 
     .border-dark-red-light-brown-solid-header-iowa { 
-        background-color: #E11547;
+        background-color: #030919;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -76,7 +76,7 @@
 
     .tendencies-dark-red-light-brown-wrapper-iowa .outline-tendencies {
         background-color: transparent;
-        border: 2px solid #E11547;
+        border: 2px solid #030919;
         border-radius: 15px;
         padding: 0.1rem 0.5rem;
     }
@@ -84,7 +84,7 @@
     .tendencies-dark-red-light-brown-wrapper-iowa .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #E11547;
+        color: #030919;
         font-weight: 800;
     }
 
@@ -157,9 +157,9 @@
 <div class="dark-red-light-brown-table-iowa">
     <div class="border-dark-red-light-brown-outline-header-iowa">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 157</h6>
+            <h6>OYPR: 4.2</h6>
+            <h6>PASS: 129</h6>
         </div>
 
         <div class="title_align">
@@ -168,9 +168,9 @@
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 91</h6>
+            <h6>DYPR: 3.1</h6>
+            <h6>PASS: 216</h6>
         </div>
     </div>
 
@@ -189,7 +189,7 @@
         </thead>
 
         <tbody>
-        <tr style="background-color: #E11547;color:white;">
+        <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
@@ -297,57 +297,57 @@
     <div class="col-sm-4" style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Home</h6>
-                <h6>0-0</h6>
+                <h6>9-13</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Fav</h6>
-                <h6>0-0</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H Dog</h6>
-                <h6>0-0</h6>
+                <h6>1-2</h6>
             </div>
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">H vRvg</h6>
-                <h6>0-0</h6>
+                <h6>7-6</h6>
             </div>
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>0-0</h6>
+                <h6>11-5</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;"> A Fav</h6>
-                <h6>0-0</h6>
+                <h6>7-4</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
-                <h6>0-0</h6>
+                <h6>4-1</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>10-4</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>0-0</h6>
+                <h6>16-14</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>0-0</h6>
+                <h6>3-2</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
-                <h6>0-0</h6>
+                <h6>13-9</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Loss</h6>
-                <h6>0-0</h6>
+                <h6>6-7</h6>
             </div> 
         </div> 
    </div>
@@ -356,13 +356,13 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6 class="fourteen-px">HAWKEYES Q2 • ATS RESULTS GAMES 0-0 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HAWKEYES Q2 • ATS RESULTS GAMES 3-4 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-0 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div>
-            <img src="{{ asset('img/CFB_Helmets/texas.png') }}" width="175" height="175" class="img-fluid" alt="">
+            <img src="{{ asset('img/CFB_Helmets/iowa.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
@@ -370,8 +370,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs foe off DD Loss > Pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6>3-4 vs foe off DD Loss > Pts</h6>
+                <h6>( 3-4 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -401,97 +401,97 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>0-0</h6>
+                <h6>9-13</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>0-0</h6>
+                <h6>8-11</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-0</h6>
+                <h6>1-2</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>0-0</h6>
+                <h6>7-6</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>0-0</h6>
+                <h6>11-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>0-0</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>0-0</h6>
+                <h6>4-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>0-0</h6>
+                <h6>10-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Hm off Away</h6>
-                <h6>0-0</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Home</h6>
-                <h6>0-0</h6>
+                <h6>2-10</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Aw off Home</h6>
-                <h6>0-0</h6>
+                <h6>8-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>2nd BB Away</h6>
-                <h6>0-0</h6>
+                <h6>3-4</h6>
             </div>
         </div>
     </div>
 
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6>LONGHORNS vs CFB PLAYOFF TEAMS 2014</h6>
+        <h6>HAWKEYES vs CFB PLAYOFF TEAMS 2014</h6>
         
 
         <div class="border-dark-red-light-brown-solid-header-iowa-between mt-2">
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Home</h6>
-                    <h6>0-0</h6>
+                    <h6>9-13</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>9-11</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>H Dogs</h6>
-                    <h6>0-0</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>HvRvg</h6>
-                    <h6>0-0</h6>
+                    <h6>5-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white">
             <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Away</h6>
-                    <h6>0-0</h6>
+                    <h6>11-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>0-0</h6>
+                    <h6>7-4</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>0-0</h6>
+                    <h6>4-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>AwRvg</h6>
@@ -502,19 +502,19 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>0-0</h6>
+                    <h6>16-14</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>0-0</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>0-0</h6>
+                    <h6>13-9</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-iowa-between-white-inside">
                     <h6>Non Conf </h6>
-                    <h6>0-0</h6>
+                    <h6>6-7</h6>
                 </div>
             </div>
         </div>

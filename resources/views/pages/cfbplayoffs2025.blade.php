@@ -224,115 +224,89 @@
         } */
 
         
-        .dark-light-green-table{
+        /* First Four - TEXAS, PENN-ST, GEORGIA, OHIO-STATE */
+        .dark-red-light-brown-table {
             grid-area: 3;
         }
         
-        .purple-yellow-table{
+        .red-brown-table {
             grid-area: 5;
         }
-        .dark-red-light-brown-table {
+        .dark-light-green-table {
             grid-area: 7;
         }
-        .gold-black-table {
+        .purple-yellow-table {
             grid-area: 9;
         }
 
-
-
-        .blue-table {
+        /* Knockin on the Door - CLEMSON, LSU, MIAMI FL, NOTRE DAME */
+        .light-red-light-blue-table-clemson {
             grid-area: 12;
         }
-        .sky-blue-table {
+        .orange-violet-table-lsu {
             grid-area: 14;
         }
-        .red-black-table{
+        .orange-violet-table {
             grid-area: 16;
         }
-        .red-yellow-table{
+        .red-black-table {
             grid-area: 18;
         }
 
-
-        .red-brown-table{
+        /* Last Four - ALABAMA, S CAROLINA, TEXAS AM, OREGON */
+        .blue-table {
             grid-area: 21;
         }
-        .red-table{
+        .purple-yellow-scarolina-table-scarolina {
             grid-area: 23;
         }
-        .orange-violet-table-misso{
+        .dark-red-light-brown-table-texas-a-m {
             grid-area: 25;
         }
-        .orange-violet-table-lsu{
+        .gold-black-table {
             grid-area: 27;
         }
 
-
-        .dark-red-light-brown-table-arizona-w{
+        /* Dirty Dozen - First Six - SMU, FLORIDA, BYU, ILLINOIS, KANSAS ST, MICHIGAN */
+        .dark-red-light-brown-table-smu {
             grid-area: 30;
         }
-        .light-red-light-blue-table-clemson{
+        .purple-yellow-floridagators-table-floridagators {
             grid-area: 32;
         }
-        .dark-red-light-brown-table-kansas-j{
+        .light-red-light-blue-table-byu {
             grid-area: 34;
         }
-        .light-red-light-blue-table-wildcats{
+        .light-red-light-blue-table-ill {
             grid-area: 36;
         }
-        
-        .orange-violet-table{
+        .light-red-light-blue-table-wildcats {
             grid-area: 38;
         }
-        .dark-red-light-brown-table-nc-st{
+        
+        .red-yellow-table {
             grid-area: 40;
         }
 
-
-        .sky-blue-black-table{
+        /* Dirty Dozen - Second Six - IOWA, MISSOURI, OKLAHOMA, AUBURN, USC, ARIZONA ST */
+        .dark-red-light-brown-table-iowa {
             grid-area: 43;
         }
-        .light-red-light-blue-table-oklahoma-st{
+        .orange-violet-table-misso {
             grid-area: 45;
         }
-        .light-red-light-blue-table-tennesse{
+        .sky-blue-black-table {
             grid-area: 47;
         }
-        .dark-red-light-brown-table-texas-a-m{
+        .purple-yellow-auburn-table-auburn{
             grid-area: 49;
         }
         
-        .dark-red-light-brown-table-usc-t{
+        .dark-red-light-brown-table-usc-t {
             grid-area: 51;
         }
-        .light-red-light-blue-table{
+        .dark-red-light-brown-table-arizona-st {
             grid-area: 53;
-        }
-        
-
-
-        .dark-red-light-brown-table-iowa{
-            grid-area: 55;
-        }
-
-        .light-red-light-blue-table-boise{
-            grid-area: 56;
-        }
-
-        .light-red-light-blue-table-byu{
-            grid-area: 58;
-        }
-        .light-red-light-blue-table-ill{
-            grid-area: 60;
-        }
-        .light-red-light-blue-table-indiana{
-            grid-area: 62;
-        }
-        .light-red-light-blue-table-iowa-st{
-            grid-area: 64;
-        }
-        .light-red-light-blue-table-pitt{
-            grid-area: 66;
         }
 
         .first-col{
@@ -450,6 +424,9 @@
         .nfl-playoff-header-single-border {
             padding: 6px 2px;
         }
+        #doublebox{
+            width: 100% !important;
+        }
         
     }
 </style>
@@ -462,7 +439,7 @@
                 <div class="breadcrumb-content">
                     <h2 class="sdexperts-text-air">CFB PLAYOFF</h2>
                     <div class="nfl-playoff-header-outer">
-                    <div class=""  style="width: 72%;" >
+                    <div class=""  style="width: 72%;"  id="doublebox">
                             <div class="nfl-playoff-header-double-border" style="width: 100% !important;    padding: 0px 0px !important;">
                                 <div class="nfl-playoff-header-single-border"  style="background-color: white;    padding: 10px 10px !important;">
                                     <table class="nfl-playoff-header-table">
