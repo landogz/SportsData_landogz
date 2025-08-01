@@ -204,9 +204,17 @@ $today = \Carbon\Carbon::now();
                          
                             @else
                                 @if($odd_team_data->side == 'AWAY')
-                                {{$odd_team_data->current_time}}
+                                    @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'TOP')
+                                    {{$odd_team_data->current_period}} 
+                                    @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'TOP')
+                                    {{$odd_team_data->current_time}}
+                                    @endif
                                 @else
+                                @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'BOT')
                                 {{$odd_team_data->current_period}}
+                                @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @endif
                                 @endif
                             @endif
 

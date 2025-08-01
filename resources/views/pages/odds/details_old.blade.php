@@ -203,9 +203,9 @@ if($startOfWeek == null){
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
                          
                             @else
-                                @if($odd_team_data->side == 'AWAY')
-                                {{$odd_team_data->current_time}} 
-                                @else
+                                @if($odd_team_data->side == 'AWAY' && $odd_team_data->period_now == 'TOP')
+                                {{$odd_team_data->current_period}} 
+                                @elseif($odd_team_data->side == 'HOME' && $odd_team_data->period_now == 'BOT')
                                 {{$odd_team_data->current_period}}
                                 @endif
                             @endif
