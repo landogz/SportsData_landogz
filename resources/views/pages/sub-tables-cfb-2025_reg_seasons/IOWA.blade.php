@@ -251,8 +251,9 @@
      <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-1 L7</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -267,8 +268,9 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ USC •</td>
+                <td class="first-column">@ Usc •</td>
                 <td class="categories-border-right">11/15</td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
@@ -281,8 +283,9 @@
      <tr>
                 <td class="first-column">@ Nebraska •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-1 L5A</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         
 

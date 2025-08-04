@@ -236,7 +236,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Texas AM</td>
+                <td class="first-column">@ Texas A&M</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -250,8 +250,9 @@
      <tr>
                 <td class="first-column">GEORGIA •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">2-6 L8</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">MISSOURI •</td>
@@ -272,7 +273,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Vanderbilt</td>
+                <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -292,8 +293,9 @@
      <tr>
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-0 L4H</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
 
         </tbody>

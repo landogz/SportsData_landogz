@@ -216,11 +216,12 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ Georgia •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-1 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">VANDERBILT</td>
+                <td class="first-column">VANDERBILT •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -228,7 +229,8 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ Missouri •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -240,7 +242,8 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ S Carolina •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td></td>
+                <td colspan="3" style="color: black !important;">1-5 L6</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -256,7 +259,7 @@ padding: 0px 5px !important;
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">OKLAHOMA</td>
+                <td class="first-column">OKLAHOMA •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -270,8 +273,9 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ Auburn •</td>
                 <td class="categories-border-right">11/29</td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-4 L4 A</td>
                 <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;">0-4 L4</td>
             </tr>
             
            

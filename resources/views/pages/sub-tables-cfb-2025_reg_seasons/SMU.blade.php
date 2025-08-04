@@ -201,13 +201,13 @@
 
             
             <tr>
-                <td class="first-column">vs E Texas AM</td>
+                <td class="first-column">E Texas AM</td>
                 <td class="categories-border-right">08/30</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs BAYLOR</td>
+                <td class="first-column">BAYLOR</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -221,8 +221,9 @@
      <tr>
                 <td class="first-column">@ Tcu</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-1 L5A</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -231,13 +232,13 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs SYRACUSE •</td>
+                <td class="first-column">SYRACUSE •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs STANDFORD</td>
+                <td class="first-column">STANDFORD •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -249,13 +250,13 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Wake Forest</td>
+                <td class="first-column">@ Wake Forest •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs MIAMI FLA •</td>
+                <td class="first-column">MIAMI FLA •</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -273,13 +274,13 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs LOUISVILLE •</td>
+                <td class="first-column">LOUISVILLE •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ California</td>
+                <td class="first-column">@ California •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

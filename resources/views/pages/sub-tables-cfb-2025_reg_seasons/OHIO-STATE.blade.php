@@ -266,9 +266,10 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs PENN ST •</td>
+                <td class="first-column">PENN ST •</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-3 L4H</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -278,13 +279,13 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs UCLA •</td>
+                <td class="first-column">UCLA •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs RUTGERS •</td>
+                <td class="first-column">RUTGERS •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -292,7 +293,8 @@
      <tr>
                 <td class="first-column">@ Michigan •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-4 L4</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
 

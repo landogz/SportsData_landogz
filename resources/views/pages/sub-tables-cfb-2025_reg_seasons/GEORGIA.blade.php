@@ -216,8 +216,9 @@
      <tr>
                 <td class="first-column">@ Tennessee •</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-0 L6</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -228,8 +229,9 @@
      <tr>
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">1-4 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">KENTUCKY •</td>
@@ -240,8 +242,9 @@
      <tr>
                 <td class="first-column">@ Auburn •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-2 L8</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">OLE MISS •</td>
@@ -282,7 +285,8 @@
      <tr>
                 <td class="first-column">@ Georgia Tech</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">12-1 L1</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
           

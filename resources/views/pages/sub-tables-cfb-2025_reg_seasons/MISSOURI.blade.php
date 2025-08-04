@@ -225,8 +225,9 @@
      <tr>
                 <td class="first-column">S CAROLINA</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-0 L6</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">UMASS</td>
@@ -243,7 +244,8 @@
      <tr>
                 <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-4 L5</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -277,7 +279,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Oklahoma</td>
+                <td class="first-column">@ Oklahoma •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

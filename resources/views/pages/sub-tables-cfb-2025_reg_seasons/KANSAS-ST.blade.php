@@ -204,10 +204,11 @@
 
             
                 <tr>
-                <td class="first-column">vs Iowa St •</td>
+                <td class="first-column">Iowa St •</td>
                 <td class="categories-border-right">08/23</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">0-5L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">N DAKOTA</td>
@@ -242,14 +243,16 @@
      <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">3-1 L4</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TCU •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-1 L7</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -264,10 +267,11 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">TEXAS TECH</td>
+                <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-0-1 L7</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -276,8 +280,9 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Oklahoma</td>
+                <td class="first-column">@ Oklahoma St •</td>
                 <td class="categories-border-right">11/15</td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
@@ -288,7 +293,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">COLORADO</td>
+                <td class="first-column">COLORADO •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

@@ -208,7 +208,8 @@
             <tr>
                 <td class="first-column">NOTRE DAME</td>
                 <td class="categories-border-right">08/31</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-4 L5</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -286,8 +287,9 @@
      <tr>
                 <td class="first-column">@ Pitt •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-1 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         </tbody>
     </table>

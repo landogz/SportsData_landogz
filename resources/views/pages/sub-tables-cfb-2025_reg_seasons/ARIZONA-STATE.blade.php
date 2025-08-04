@@ -206,7 +206,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Miss State</td>
+                <td class="first-column">@ MissState</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -238,8 +238,9 @@
      <tr>
                 <td class="first-column">@ Utah •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">1-4 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS TECH</td>
@@ -254,7 +255,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Iowa St •</td>
+                <td class="first-column">@ IowaSt •</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -266,7 +267,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">W VIRGINIA</td>
+                <td class="first-column">W VIRGINIA •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -280,8 +281,9 @@
      <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">4-1 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         
 

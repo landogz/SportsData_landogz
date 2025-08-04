@@ -216,11 +216,12 @@
      <tr>
                 <td class="first-column">UTEP</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">4-0 L4</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">SAM HOUSTO</td>
+                <td class="first-column">SAM HOUSTON ST</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -276,13 +277,15 @@
      <tr>
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-7 L8</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">vs Texas AM •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-2 L8H</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
 
