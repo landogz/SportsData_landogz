@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">AUBURN TIGERS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #22</small>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #22</small>
         </div>
 
         <div>
@@ -368,7 +368,7 @@
 <!--### purple-yellow-auburn TABLE SOLID COLOR-->
 <div class="purple-yellow-auburn-solid-table-auburn">
     <div class="border-purple-yellow-auburn-solid-header">
-        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 0-0 • FAVS: 2-2 • DOGS: 0-1</h6>
     </div>
 
@@ -405,7 +405,7 @@
 
     <div class="tendencies-purple-yellow-auburn-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

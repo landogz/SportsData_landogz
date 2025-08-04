@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">NC STATE WOLFPACK</h6>
-            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank #22</small>
+            <small class="team_rank">2025 Wins 8.5  •  ACC  •  Rank #22</small>
         </div>
 
         <div>
@@ -351,7 +351,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-nc-st">
-        <h6 class="fourteen-px">WOLFPACK Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">WOLFPACK Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 

@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS A&M AGGIES</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #11</small>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #11</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-texas-a-m">
-        <h6 class="fourteen-px">AGGIES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">AGGIES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-3 • AWAY: 1-1 • FAVS: 4-4 • DOGS: 0-0</h6>
     </div>
 

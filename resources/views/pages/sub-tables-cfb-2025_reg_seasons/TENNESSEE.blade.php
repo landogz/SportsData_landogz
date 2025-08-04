@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TENNESSEE VOLUNTEERS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  SEC  •  Rank #15</small>
+            <small class="team_rank">2025 Wins 8.5  •  SEC  •  Rank #15</small>
         </div>
 
         <div>
@@ -358,7 +358,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-tennesse">
-        <h6 class="fourteen-px">VOLUNTEERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">VOLUNTEERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 

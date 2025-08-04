@@ -167,7 +167,7 @@
 
         <div class="title_align">
             <h6 class="team_name">LSU TIGERS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  SEC  •  Rank #6</small>
+            <small class="team_rank">2025 Wins 8.5  •  SEC  •  Rank #6</small>
         </div>
 
         <div>
@@ -361,7 +361,7 @@
 <!--### orange-violet TABLE SOLID COLOR-->
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
-        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 1-2 • AWAY: 1-3 • FAVS: 1-5 • DOGS: 1-0 </h6>
     </div>
 

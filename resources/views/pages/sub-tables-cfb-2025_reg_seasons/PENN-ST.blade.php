@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">PENN ST NITTANY LIONS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #2</small>
+            <small class="team_rank">2025 Wins 10.5  •  BIG10  •  Rank #2</small>
         </div>
 
         <div>
@@ -365,7 +365,7 @@
 <!--### red-brown TABLE SOLID COLOR-->
 <div class="red-brown-solid-table">
     <div class="border-red-brown-solid-header">
-        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 4-0 • FAVS: 7-1 • DOGS: 0-0</h6>
     </div>
 

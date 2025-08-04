@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SMU MUSTANGS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank #13</small>
+            <small class="team_rank">2025 Wins 8.5  •  ACC  •  Rank #13</small>
         </div>
 
         <div>
@@ -359,7 +359,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-smu">
     <div class="border-dark-red-light-brown-solid-header-smu">
-        <h6 class="fourteen-px">MUSTANGS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">MUSTANGS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 1-1 • AWAY: 1-3 • FAVS: 2-2 • DOGS: 0-2</h6>
     </div>
 
@@ -396,7 +396,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu">
         <div class="outline-tendencies w-100">
-            <h6>MUSTANGS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>MUSTANGS ATS RESULTS VS ACC FOES SINCE 2021</h6>
         </div>
     </div>
 

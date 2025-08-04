@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">IOWA HAWKEYES</h6>
-            <small class="team_rank">2024 Wins 8.5  •  BIG10  •  Rank #19</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG10  •  Rank #19</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-0 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 
@@ -397,7 +397,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div class="outline-tendencies w-100">
-            <h6>HAWKEYES ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>HAWKEYES ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
         </div>
     </div>
 

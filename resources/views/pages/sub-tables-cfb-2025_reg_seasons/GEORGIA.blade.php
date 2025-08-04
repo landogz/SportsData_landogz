@@ -165,7 +165,7 @@
 
         <div class="title_align">
             <h6 class="team_name">GEORGIA BULLDOGS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #3</small>
+            <small class="team_rank">2025 Wins 9.5  •  SEC  •  Rank #3</small>
         </div>
 
         <div>
@@ -236,8 +236,9 @@
      <tr>
                 <td class="first-column">KENTUCKY •</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">1-5 L6</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Auburn •</td>
@@ -362,7 +363,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="dark-light-green-solid-table">
     <div class="border-dark-light-green-solid-header">
-        <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">BULLDOGS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 1-1 • FAVS: 3-3 • DOGS: 0-0</h6>
     </div>
 

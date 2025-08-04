@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">UTAH UTES</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #13</small>
+            <small class="team_rank">2025 Wins 9.5  •  BIG12  •  Rank #13</small>
         </div>
 
         <div>
@@ -353,7 +353,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
-        <h6 class="fourteen-px">UTES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">UTES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 

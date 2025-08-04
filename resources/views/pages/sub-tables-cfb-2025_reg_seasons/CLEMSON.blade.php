@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">CLEMSON TIGERS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #5</small>
+            <small class="team_rank">2025 Wins 9.5  •  ACC  •  Rank #5</small>
         </div>
 
         <div>
@@ -365,7 +365,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-clemson">
-        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 1-2 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 

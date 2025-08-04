@@ -170,7 +170,7 @@
 
         <div class="title_align">
             <h6 class="team_name">NOTRE DAME FIGHTING IRISH</h6>
-            <small class="team_rank">2024 Wins 10.5  •  INDEP  •  Rank #8</small>
+            <small class="team_rank">2025 Wins 10.5  •  INDEP  •  Rank #8</small>
         </div>
 
         <div>
@@ -368,7 +368,7 @@
 <!--### red-black TABLE SOLID COLOR-->
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
-        <h6 class="fourteen-px">IRISH Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">IRISH Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-3 • AWAY: 4-0 • FAVS: 3-3 • DOGS: 2-0</h6>
     </div>
 

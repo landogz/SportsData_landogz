@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">KANSAS STATE WILDCATS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  BIG12  •  Rank #17</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG12  •  Rank #17</small>
         </div>
 
         <div>
@@ -369,7 +369,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
-        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-2 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 

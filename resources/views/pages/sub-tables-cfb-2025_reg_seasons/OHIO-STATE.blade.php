@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OHIO STATE BUCKEYES</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
+            <small class="team_rank">2025 Wins 10.5  •  BIG10  •  Rank #4</small>
         </div>
 
         <div>
@@ -368,7 +368,7 @@
 <!--### purple-yellow TABLE SOLID COLOR-->
 <div class="purple-yellow-solid-table">
     <div class="border-purple-yellow-solid-header">
-        <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">BUCKEYES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-4 • AWAY: 0-1 • FAVS: 3-5 • DOGS: 0-0</h6>
     </div>
 

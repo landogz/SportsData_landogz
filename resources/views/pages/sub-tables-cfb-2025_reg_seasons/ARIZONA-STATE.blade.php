@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA STATE SUN DEVILS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  BIG12  •  Rank #24</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG12  •  Rank #24</small>
         </div>
 
         <div>
@@ -358,7 +358,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-1 • FAVS: 2-1 • DOGS: 1-3</h6>
     </div>
 
@@ -395,7 +395,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
         <div class="outline-tendencies w-100">
-            <h6>SUN DEVILS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>SUN DEVILS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
         </div>
     </div>
 

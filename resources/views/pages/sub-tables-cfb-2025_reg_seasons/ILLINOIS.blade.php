@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ILLINOIS ILLINI</h6>
-            <small class="team_rank">2024 Wins 7.5  •  BIG 10  •  Rank #16</small>
+            <small class="team_rank">2025 Wins 7.5  •  BIG 10  •  Rank #16</small>
         </div>
 
         <div>
@@ -259,7 +259,8 @@
      <tr>
                 <td class="first-column">RUTGERS •</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td>&nbsp;</td>
+                <td colspan="3" style="color: black !important;">4-1 L5</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -359,7 +360,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-ill">
-        <h6 class="fourteen-px"> ILLINI Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px"> ILLINI Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 4-2 • AWAY: 1-2 • FAVS: 3-1 • DOGS: 2-3</h6>
     </div>
 

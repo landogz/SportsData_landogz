@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SOUTH CAROLINA GAMECOCKS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #12</small>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #12</small>
         </div>
 
         <div>
@@ -367,7 +367,7 @@
 <!--### purple-yellow-scarolina TABLE SOLID COLOR-->
 <div class="purple-yellow-scarolina-solid-table-scarolina">
     <div class="border-purple-yellow-scarolina-solid-header">
-        <h6 class="fourteen-px">GAMECOCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">GAMECOCKS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-2 • AWAY: 2-2 • FAVS: 1-1 • DOGS: 3-3</h6>
     </div>
 
@@ -404,7 +404,7 @@
 
     <div class="tendencies-purple-yellow-scarolina-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>GAMECOCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>GAMECOCKS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

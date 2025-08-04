@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">2024 Wins 10  •  SEC  •  Rank #1</small>
+            <small class="team_rank">2025 Wins 10  •  SEC  •  Rank #1</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
-        <h6 class="fourteen-px">LONGHORNS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">LONGHORNS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-0 • FAVS: 5-2 • DOGS: 2-0</h6>
     </div>
 

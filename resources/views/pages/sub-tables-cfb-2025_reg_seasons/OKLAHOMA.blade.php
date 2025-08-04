@@ -167,7 +167,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OKLAHOMA SOONERS</h6>
-            <small class="team_rank">2024 Wins 6.5  •  SEC  •  Rank #21</small>
+            <small class="team_rank">2025 Wins 6.5  •  SEC  •  Rank #21</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <!--### sky-blue-black TABLE SOLID COLOR-->
 <div class="sky-blue-black-solid-table">
     <div class="border-sky-blue-black-solid-header">
-        <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">SOONERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 5-2 • AWAY: 2-0 • FAVS: 7-2 • DOGS: 0-0</h6>
     </div>
 
