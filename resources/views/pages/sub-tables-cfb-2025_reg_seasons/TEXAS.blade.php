@@ -367,7 +367,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LONGHORNS Q4 TRENDS</h6>
+                <h6>LONGHORNS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
