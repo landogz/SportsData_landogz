@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">PENN ST NITTANY LIONS</h6>
-            <small class="team_rank">2025 Wins 10.5  •  BIG10  •  Rank #2</small>
+            <small class="team_rank">2025 Wins 10.5  •  BIG 10  •  Rank #2</small>
         </div>
 
         <div>
@@ -402,7 +402,7 @@
 
     <div class="tendencies-red-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LIONS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>LIONS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 

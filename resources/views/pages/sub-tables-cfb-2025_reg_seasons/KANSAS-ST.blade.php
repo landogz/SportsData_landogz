@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">KANSAS STATE WILDCATS</h6>
-            <small class="team_rank">2025 Wins 8.5  •  BIG12  •  Rank #17</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 12  •  Rank #17</small>
         </div>
 
         <div>

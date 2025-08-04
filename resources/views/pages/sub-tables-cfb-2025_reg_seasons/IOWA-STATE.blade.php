@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">IOWA STATE CYCLONES</h6>
-            <small class="team_rank">2025 Wins 7.5  •  BIG12  •  Rank </small>
+            <small class="team_rank">2025 Wins 7.5  •  BIG 12  •  Rank </small>
         </div>
 
         <div>

@@ -397,7 +397,7 @@
 
     <div class="tendencies-sky-blue-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SOONERS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>SOONERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

@@ -406,7 +406,7 @@
 
     <div class="tendencies-purple-yellow-floridagators-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>GATORS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>GATORS ATS RESULTS VS SEC FOES SINCE 2021</h6>
         </div>
     </div>
 

@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">UTAH UTES</h6>
-            <small class="team_rank">2025 Wins 9.5  •  BIG12  •  Rank #13</small>
+            <small class="team_rank">2025 Wins 9.5  •  BIG 12  •  Rank #13</small>
         </div>
 
         <div>

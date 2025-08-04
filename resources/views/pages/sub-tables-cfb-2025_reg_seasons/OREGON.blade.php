@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">2025 Wins 10.5  •  BIG10  •  Rank #10</small>
+            <small class="team_rank">2025 Wins 10.5  •  BIG 10  •  Rank #10</small>
         </div>
 
         <div>
@@ -396,7 +396,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 

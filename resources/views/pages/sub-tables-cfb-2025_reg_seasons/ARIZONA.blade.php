@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA WILDCATS</h6>
-            <small class="team_rank">2025 Wins 7.5  •  BIG12  •  Rank #21</small>
+            <small class="team_rank">2025 Wins 7.5  •  BIG 12  •  Rank #21</small>
         </div>
 
         <div>

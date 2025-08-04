@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">KANSAS JAYHAWKS</h6>
-            <small class="team_rank">2025 Wins 8.5  •  BIG12  •  Rank #24</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 12  •  Rank #24</small>
         </div>
 
         <div>
@@ -388,7 +388,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-kansas-j">
         <div class="outline-tendencies w-100">
-            <h6>JAYHAWKS ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>JAYHAWKS ATS RESULTS VS BIG 12 FOES SINCE 2021</h6>
         </div>
     </div>
 
