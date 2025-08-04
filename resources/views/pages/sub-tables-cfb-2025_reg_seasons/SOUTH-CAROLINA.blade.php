@@ -10,13 +10,13 @@
 
     .border-purple-yellow-scarolina-outline-header h6 { 
         font-size: 10px;
-        color: #283140;
+        color: #840F06;
         font-weight: 800;
     }
 
     .border-purple-yellow-scarolina-outline-header small { 
         /* font-size: 80% !important; */
-        color: #283140;
+        color: #840F06;
     }
 
     .purple-yellow-scarolina-table-scarolina th{ 
@@ -30,14 +30,14 @@
     }
 
     .purple-yellow-scarolina-table-scarolina thead tr { 
-        background-color: #030919;
+        background-color: #840F06;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
     .purple-yellow-scarolina-table-scarolina table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #283140;
+        background-color: #010101;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -55,7 +55,7 @@
     }
 
     .border-purple-yellow-scarolina-solid-header { 
-        background-color: #283140;
+        background-color: #840F06;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -85,7 +85,7 @@
     .tendencies-purple-yellow-scarolina-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #283140;
+        color: #840F06;
         font-weight: 800;
     }
 
@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SOUTH CAROLINA GAMECOCKS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #2</small>
+            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #12</small>
         </div>
 
         <div>
@@ -200,7 +200,7 @@
 
         <tbody>
            
-        <tr style="background-color: #283140;color: white;">
+        <tr style="background-color: #010101;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>GAMECOCKS Q4 TRENDS</h6>
+                <h6>GAMECOCKS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-4 vs Foes off $ATS Win</h6>
-                <h6>( 4-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-1 Favs aft Score 40 > ps</h6>
-                <h6>( 1-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes Scored 14 < pts</h6>
+                <h6>7-2 First Lined Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou vs Foes off BB Wins</h6>
+                <h6>6-2 vs ACC Foes</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>7-3 vs New Foe ( Ø rvg L3y )</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
@@ -466,7 +466,7 @@
         </div>
     </div>
 
-    <div class="border-purple-yellow-scarolina-solid-header" style="background-color:#283140;">
+    <div class="border-purple-yellow-scarolina-solid-header" style="background-color:#840F06;">
         <h6>GAMECOCKS vs CFB PLAYOFF TEAMS 2014</h6>
         
 

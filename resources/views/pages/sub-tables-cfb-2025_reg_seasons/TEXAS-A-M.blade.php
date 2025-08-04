@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS A&M AGGIES</h6>
-            <small class="team_rank">2024 Wins 8.5  •  SEC  •  Rank #20</small>
+            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #11</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
@@ -368,27 +369,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>AGGIES Q4 TRENDS</h6>
+                <h6>AGGIES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-4 DD Favs vs Foe off Hm</h6>
-                <h6>( 4-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>3-3 Home ( 3-3 vs 500+ )</h6>
-                <h6>( 3-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 oU vs Foes w Revnge</h6>
+                <h6>4-1 w Revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0oU w Rest</h6>
+                <h6>0-3 vs Independents</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-8 Away 2nd BB Nconf</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

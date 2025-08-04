@@ -165,7 +165,7 @@
 
         <div class="title_align">
             <h6 class="team_name">GEORGIA BULLDOGS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #1</small>
+            <small class="team_rank">2024 Wins 9.5  •  SEC  •  Rank #3</small>
         </div>
 
         <div>
@@ -368,27 +368,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BULLDOGS Q4 TRENDS</h6>
+                <h6>BULLDOGS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-3 vs Non Conf</h6>
-                <h6>( 3-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 w Rest</h6>
-                <h6>(  0-0  )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>TBD</h6>
+                <h6>9-2 vs New Foe ( Ø rvg L3Y)</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 off Fav $Loss</h6>
+                <h6>6-1 Game One</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>3-12 Ou DD favs</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

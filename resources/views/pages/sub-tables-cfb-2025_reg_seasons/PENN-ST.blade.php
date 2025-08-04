@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">PENN ST NITTANY LIONS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG10  •  Rank #9</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #2</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #00325B;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -371,27 +372,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>NITTANY LIONS Q4 TRENDS</h6>
+                <h6>NITTANY LIONS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-1 Favs or Dogs +3 <</h6>
-                <h6>( 7-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Favs off Su$ Loss</h6>
+                <h6>10-1 L11 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou Favs vs Foe off Fav</h6>
+                <h6>6-1 off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foe off BB Su$ Wins</h6>
+                <h6>6-1 favs 14 < pts</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">AUBURN TIGERS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #2</small>
+            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #22</small>
         </div>
 
         <div>
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TIGERS Q4 TRENDS</h6>
+                <h6>TIGERS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-3 vs Foes off $ATS Win</h6>
-                <h6>( 2-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Favs aft Score 40 > ps</h6>
+                <h6>5-0 vs Foe off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes Scored 14 < pts</h6>
+                <h6>13-6 Favs [ 1-4 dogs ]</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-1 Ou vs Foes off BB Wins</h6>
-                <h6>( 0-1 )</h6>
+                <h6>1-7 off DD Su Win</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

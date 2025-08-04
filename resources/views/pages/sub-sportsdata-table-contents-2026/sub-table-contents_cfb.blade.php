@@ -515,7 +515,7 @@ h4.interactive {
                 <a href="#division_2"><h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Clemson • LSU • Miami Fl • Notre Dame</h6></a>
                 <br>
                  <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">LAST FOUR</h6>
-                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Alabama • S Carolina • Texas AM • Oregon</h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Alabama • Oregon • Texas AM • S Carolina</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">DIRTY DOZEN - FIRST SIX</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Smu • Florida • BYU • Illinois • Kansas St • Michigan</h6>

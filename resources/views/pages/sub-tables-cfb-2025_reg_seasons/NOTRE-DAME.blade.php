@@ -170,7 +170,7 @@
 
         <div class="title_align">
             <h6 class="team_name">NOTRE DAME FIGHTING IRISH</h6>
-            <small class="team_rank">2024 Wins 10.5  •  INDEP  •  Rank #7</small>
+            <small class="team_rank">2024 Wins 10.5  •  INDEP  •  Rank #8</small>
         </div>
 
         <div>
@@ -372,27 +372,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>IRISH Q4 TRENDS</h6>
+                <h6>IRISH Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-3 Favs aft Score 40 > pts</h6>
-                <h6>( 3-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off Dog Role</h6>
+                <h6>6-2 Away One</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off Rvng Gm</h6>
+                <h6>11-22 Won 10+ LY vs Ncon</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou off $ATS Win 14 ></h6>
+                <h6>3-1 Ou bef SEC Foes</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

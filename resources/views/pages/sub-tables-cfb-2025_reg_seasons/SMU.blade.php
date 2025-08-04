@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SMU MUSTANGS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #41</small>
+            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank #13</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #005FAF;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
@@ -367,27 +368,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>MUSTANGS Q4 TRENDS</h6>
+                <h6>MUSTANGS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-2 Dogs</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-4 L6 Games</h6>
-                <h6>( 2-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 oU All Games</h6>
+                <h6>4-1 2nd BB Home Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0oU w Rest</h6>
+                <h6>11-28 Away Games</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>6-15 vs B12 Foes</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

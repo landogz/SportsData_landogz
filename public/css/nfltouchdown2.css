@@ -281,7 +281,7 @@ b.text-danger {
     display: grid;
     grid-template-columns: repeat(4, 385px);
     column-gap: 20px;
-    row-gap: 15px;
+    row-gap: 50px;
 }
 
 /********  Blue  **********/

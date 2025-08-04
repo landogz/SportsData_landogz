@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ILLINOIS ILLINI</h6>
-            <small class="team_rank">2024 Wins 5.5  •  BIG 10  •  Rank </small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG 10  •  Rank #16</small>
         </div>
 
         <div>
@@ -369,27 +369,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6> ILLINI Q4 TENDENCIES</h6>
+                <h6> ILLINI Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-1 Away Games</h6>
-                <h6>( 3-1 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-3 Dogs</h6>
-                <h6>( 2-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                   <h6>0-0 off B10 ( 0-0 vs 500+ )</h6>
+                <h6>2-11 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off BB Wins</h6>
+                <h6>4-11 off Home Game</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                   <h6>1-5 vs 500+ Mac Foes</h6>
+                   <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

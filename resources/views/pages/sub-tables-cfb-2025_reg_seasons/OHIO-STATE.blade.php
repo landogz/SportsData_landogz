@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OHIO STATE BUCKEYES</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #2</small>
+            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
         </div>
 
         <div>
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BUCKEYES Q4 TRENDS</h6>
+                <h6>BUCKEYES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-5 vs Foes off $ATS Win</h6>
-                <h6>( 3-5 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Favs aft Score 40 > ps</h6>
+                <h6>3-8 L11 ( 1-4 Game One )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes Scored 14 < pts</h6>
+                <h6>7-0 Ou off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou vs Foes off BB Wins</h6>
+                <h6>5-1 Ou L6 Games</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

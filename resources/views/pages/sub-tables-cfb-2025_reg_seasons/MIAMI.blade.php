@@ -167,7 +167,7 @@
 
         <div class="title_align">
             <h6 class="team_name">MIAMI FL HURRICANES</h6>
-            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #19</small>
+            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank #7</small>
         </div>
 
         <div>
@@ -196,7 +196,8 @@
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -368,27 +369,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HURRICANES Q4 TRENDS</h6>
+                <h6>HURRICANES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-1 Favs -11 > pts</h6>
-                <h6>( 4-1)</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 off BB Wins</h6>
+                <h6>5-0 L5 Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off BB Wins</h6>
+                <h6>4-0 1st BB Home</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou Home Games</h6>
+                <h6>9-1 Btwn -3 to +3 pts</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

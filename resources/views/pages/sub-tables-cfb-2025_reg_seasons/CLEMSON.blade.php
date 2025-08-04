@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">CLEMSON TIGERS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #14</small>
+            <small class="team_rank">2024 Wins 9.5  •  ACC  •  Rank #5</small>
         </div>
 
         <div>
@@ -195,7 +195,8 @@
         <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
-                    <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                    <td style="color: white !important;">OWL</td>
+                    <td colspan="2" style="color: white !important;">ATS SERIES</td>
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
 
@@ -367,27 +368,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TIGERS Q4 TENDENCIES</h6>
+                <h6>TIGERS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-2 L19 Games </h6>
-                <h6>( 4-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 vs 500+ Foes</h6>
+                <h6>4-1 off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 oU off Awaay Game</h6>
-                <h6>(  0-0 )</h6>
+                <h6>3-8 vs New Foe ( Ø rvg L3Y)</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 oU Away Games</h6>
-                <h6>(  0-0 )</h6>
+                <h6>1-6 vs SEC</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

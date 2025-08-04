@@ -193,6 +193,7 @@
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">OWL</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -385,8 +386,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs foes off Rvng Gm</h6>
-                <h6>( 0-0 )</h6>
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

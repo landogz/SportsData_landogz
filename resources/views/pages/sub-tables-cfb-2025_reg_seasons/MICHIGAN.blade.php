@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">MICHIGAN WOLVERINES</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG10  •  Rank #8</small>
+            <small class="team_rank">2024 Wins 7.5  •  BIG10  •  Rank #18</small>
         </div>
 
         <div>
@@ -368,27 +368,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WOLVERINES Q4 TRENDS</h6>
+                <h6>WOLVERINES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 vs Foe off $ATS Win</h6>
-                <h6>( 2-6 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Away Games</h6>
+                <h6>1-7 vs Foe off BB Wins</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off DD Loss</h6>
+                <h6>1-7 vs New Foe ( Ø rvg L3Y )</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou vs Foes off DD Win</h6>
+                <h6>3-10 Away ( 1-6 favs )</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

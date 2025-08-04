@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS LONGHORNS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #3</small>
+            <small class="team_rank">2024 Wins 10  •  SEC  •  Rank #1</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #C55E18;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
          
@@ -316,7 +317,7 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>0-0</h6>
+                <h6>9-11</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
@@ -335,11 +336,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Win</h6>
-                <h6>15-16</h6>
+                <h6>10-6</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Off Loss</h6>
-                <h6>5-2</h6>
+                <h6>1-0</h6>
             </div> 
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Foe off Win</h6>
@@ -371,23 +372,23 @@
 
             <div class="tendecies-score-data-flex">
                 <h6>17-8 vs Nconf ( 4-1 Dogs )</h6>
-                <h6>( 17-8 )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes off Su$ Win</h6>
+                <h6>6-1 Favs -30 > pts</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 oU vs Foe +3 < LGm</h6>
+                <h6>6-1 Ou Away</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou off Win 30 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
@@ -503,11 +504,11 @@
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>15-16</h6>
+                    <h6>10-6</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>5-2</h6>
+                    <h6>1-0</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-between-white-inside">
                     <h6>vs Conf</h6>

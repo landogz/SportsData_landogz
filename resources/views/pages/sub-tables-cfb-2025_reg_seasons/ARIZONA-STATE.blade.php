@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA STATE SUN DEVILS</h6>
-            <small class="team_rank">2024 Wins 4.5  •  SEC  •  Rank #75</small>
+            <small class="team_rank">2024 Wins 8.5  •  BIG12  •  Rank #24</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #FEC559;color:#A2224B;">
                 <td class="first-column"> </td>
                 <td style="color: #A2224B !important;">DATE</td>
-                <td colspan="3" style="color: #A2224B !important;">ATS SERIES</td>                
+                <td style="color: #A2224B !important;">0WL</td>
+                <td colspan="2" style="color: #A2224B !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: #A2224B !important;">GAME NO. MRT</td>
             </tr>
          
@@ -365,27 +366,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SUN DEVILS Q4 TRENDS</h6>
+                <h6>SUN DEVILS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 off DD $ATS Win</h6>
-                <h6>( 2-6 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-4 Ou Line 62 > pts</h6>
-                <h6>( 1-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-11 oU off DD Win</h6>
-                <h6>( 4-11 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0oU w Rest</h6>
+                <h6>2-6 Favs -10 > points</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-4 off Su Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-11 oU 500+</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

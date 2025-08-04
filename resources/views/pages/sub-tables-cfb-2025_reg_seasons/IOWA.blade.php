@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">IOWA HAWKEYES</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2024 Wins 8.5  •  BIG10  •  Rank #19</small>
         </div>
 
         <div>
@@ -192,7 +192,8 @@
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
@@ -366,27 +367,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HAWKEYES Q2 TRENDS</h6>
+                <h6>HAWKEYES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-4 vs foe off DD Loss > Pts</h6>
-                <h6>( 3-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Dogs vs foe off Home</h6>
+                <h6>4-0 Away One w Revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 off Home vs Ncon</h6>
+                <h6>6-1 off HF Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs foe w/ rev</h6>
+                <h6>17-6 vs New Foe ( Ø rvg L3Y )</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

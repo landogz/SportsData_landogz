@@ -167,7 +167,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OKLAHOMA SOONERS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #16</small>
+            <small class="team_rank">2024 Wins 6.5  •  SEC  •  Rank #21</small>
         </div>
 
         <div>
@@ -196,7 +196,8 @@
         <tr style="background-color: #A90533;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
-                    <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                    <td style="color: white !important;">OWL</td>
+                    <td colspan="2" style="color: white !important;">ATS SERIES</td>
                     
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
@@ -369,27 +370,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SOONERS Q4 TRENDS</h6>
+                <h6>SOONERS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-2 Dogs  ( 5-2 Ou Dogs )</h6>
-                <h6>( 5-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>2-0 off DD Win vs 500+</h6>
-                <h6>( 2-0 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>7-2 vs Foe off Su Away Loss</h6>
-                <h6>( 7-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 L6 Away Games</h6>
+                <h6>9-1 Away vs Nconf Foes</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>6-1 L7 Games</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>20-7 off Su Win vs Nconf</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

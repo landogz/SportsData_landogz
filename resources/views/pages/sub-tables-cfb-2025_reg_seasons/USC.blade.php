@@ -193,7 +193,8 @@
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td style="color: white !important;">OWL</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
@@ -366,27 +367,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies"> 
-                <h6>TROJANS Q4 TRENDS</h6>
+                <h6>TROJANS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 w Revenge</h6>
-                <h6>( 5-1 )</h6>
+                <h6>10-3 L13 [ 6-2 HF's ]</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-1 vs Foes off Su$ Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>6-1 vs 500+ Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 vs Non Conf Foes</h6>
-                <h6>( 6-2 )</h6>
+                <h6>8-2 vs Nw Foe ( Ø rvn L3Y )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-0 w Rest</h6>
-                <h6>( 1-0 )</h6>
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

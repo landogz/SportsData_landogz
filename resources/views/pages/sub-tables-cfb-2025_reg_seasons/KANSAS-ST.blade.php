@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">KANSAS STATE WILDCATS</h6>
-            <small class="team_rank">2024 Wins 9.5  •  BIG12  •  Rank #17</small>
+            <small class="team_rank">2024 Wins 8.5  •  BIG12  •  Rank #17</small>
         </div>
 
         <div>
@@ -195,7 +195,8 @@
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
-                    <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                    <td style="color: white !important;">OWL</td>
+                    <td colspan="2" style="color: white !important;">ATS SERIES</td>
                     
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                 </tr>
@@ -373,27 +374,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>WILDCATS Q4 TENDENCIES</h6>
+                <h6>WILDCATS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-4 vs 500+ Fos off $ATS L</h6>
-                <h6>( 3-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 off DD Su Win</h6>
+                <h6>9-3 vs Foe off Home Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Dogs</h6>
+                <h6>8-2 vs Foe off $ATS Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou Favs</h6>
-                <h6>(  0-0 )</h6>
+                <h6>6-1 vs Foe off Dog Role</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

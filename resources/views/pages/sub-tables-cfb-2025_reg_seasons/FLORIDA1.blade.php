@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">FLORIDA GATORS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  SEC  •  Rank #2</small>
+            <small class="team_rank">2024 Wins 7.5  •  SEC  •  Rank #14</small>
         </div>
 
         <div>
@@ -376,27 +376,27 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>GATORS Q4 TRENDS</h6>
+                <h6>GATORS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 vs Foes off $ATS Win</h6>
-                <h6>( 2-6 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-2 Favs aft Score 40 > ps</h6>
-                <h6>( 0-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 vs Foes Scored 14 < pts</h6>
+                <h6>8-2 Dogs vs Same Conf</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou vs Foes off BB Wins</h6>
+                <h6>7-16 L23 ( 4-12 favs )</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-1 Ou Away One</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>

@@ -122,7 +122,7 @@
     ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
     ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px
     ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px{
-        font-size: 14px !important;
+        font-size: 13px !important;
     }
 
     .blue-solid-table h6{
@@ -257,13 +257,13 @@
         .blue-table {
             grid-area: 21;
         }
-        .purple-yellow-scarolina-table-scarolina {
+        .gold-black-table {
             grid-area: 23;
         }
         .dark-red-light-brown-table-texas-a-m {
             grid-area: 25;
         }
-        .gold-black-table {
+        .purple-yellow-scarolina-table-scarolina {
             grid-area: 27;
         }
 
@@ -508,9 +508,9 @@
 
         
         @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
         @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
         
 
           <div class="column-span-every-division">
