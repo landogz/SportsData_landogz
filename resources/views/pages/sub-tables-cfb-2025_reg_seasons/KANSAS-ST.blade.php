@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">KANSAS STATE WILDCATS</h6>
-            <small class="team_rank">2025 Wins 8.5  •  BIG 12  •  Rank #17</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 12  •  Rank #15</small>
         </div>
 
         <div>
@@ -195,7 +195,7 @@
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
-                    <td style="color: white !important;">OWL</td>
+
                     <td colspan="2" style="color: white !important;">ATS SERIES</td>
                     
                     <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
@@ -206,83 +206,78 @@
                 <tr>
                 <td class="first-column">Iowa St •</td>
                 <td class="categories-border-right">08/23</td>
-                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">0-5L5</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">N DAKOTA</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">ARMY</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ ARIZONA •</td>
                 <td class="categories-border-right">09/12</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">C FLORIDA •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">10/04</td>
-                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TCU •</td>
                 <td class="categories-border-right">10/11</td>
-                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-1 L7</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/18</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Kansas •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">11/01</td>
-                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;">6-0-1 L7</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Oklahoma St •</td>
                 <td class="categories-border-right">11/15</td>
-                <td>&nbsp;</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>

@@ -193,7 +193,7 @@
         <tr style="background-color: #E11837;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
@@ -202,7 +202,7 @@
             <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>

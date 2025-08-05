@@ -442,7 +442,7 @@ h4.interactive {
       <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
           <div class="row_score performance_height" style="height: 50px;">
               <div class="col col-heading">
-                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
+                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2025</h2>
               </div>
           </div>
           <div class="row_score performance_height" style="height: 50px;">
@@ -515,10 +515,10 @@ h4.interactive {
                 <a href="#division_2"><h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Clemson • LSU • Miami Fl • Notre Dame</h6></a>
                 <br>
                  <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">LAST FOUR</h6>
-                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Alabama • Oregon • Texas AM • S Carolina</h6>
+                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Alabama • Oregon • S Carolina • Texas AM</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">DIRTY DOZEN - FIRST SIX</h6>
-                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Smu • Florida • BYU • Illinois • Kansas St • Michigan</h6>
+                <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Smu • Florida • Kansas St • Michigan • BYU • Illinois</h6>
                 <br>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">DIRTY DOZEN - SECOND SIX</h6>
                 <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Iowa • Missouri • Oklahoma • Auburn • USC • Arizona St</h6>

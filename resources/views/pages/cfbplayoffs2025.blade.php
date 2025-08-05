@@ -447,13 +447,14 @@
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">Reg Season</td>
                                             <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/cfbplayoffs2025" class="nfl-playoff-header-link">2025</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2024" class="nfl-playoff-header-link">2024</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2023" class="nfl-playoff-header-link">2023</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs2024" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">| </span> <a href="/cfbplayoffs2023" class="nfl-playoff-header-link">2023</a></td>
                                         </tr>
                                         <tr>
                                             <td class="nfl-playoff-header-label"  style="width: 100px !important;">Playoffs</td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="#" class="nfl-playoff-header-link"></a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>                                            
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">| </span></td>
                                             <!-- <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2023</a></td> -->
                                         </tr>
                                     </table>
