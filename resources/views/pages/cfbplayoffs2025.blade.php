@@ -260,10 +260,10 @@
         .gold-black-table {
             grid-area: 23;
         }
-        .dark-red-light-brown-table-texas-a-m {
+        .purple-yellow-scarolina-table-scarolina {
             grid-area: 25;
         }
-        .purple-yellow-scarolina-table-scarolina {
+        .dark-red-light-brown-table-texas-a-m {
             grid-area: 27;
         }
 
@@ -274,17 +274,18 @@
         .purple-yellow-floridagators-table-floridagators {
             grid-area: 32;
         }
-        .light-red-light-blue-table-byu {
-            grid-area: 34;
-        }
-        .light-red-light-blue-table-ill {
-            grid-area: 36;
-        }
+        
         .light-red-light-blue-table-wildcats {
-            grid-area: 38;
+            grid-area: 34;
         }
         
         .red-yellow-table {
+            grid-area: 36;
+        }
+        .light-red-light-blue-table-byu {
+            grid-area: 38;
+        }
+        .light-red-light-blue-table-ill {
             grid-area: 40;
         }
 
@@ -509,8 +510,8 @@
         
         @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
         @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
         @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
         
 
           <div class="column-span-every-division">
@@ -519,11 +520,11 @@
 
         
         @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')        
         @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
         @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
 
         
         <div class="column-span-every-division">

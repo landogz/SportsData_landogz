@@ -10,13 +10,13 @@
 
     .border-purple-yellow-scarolina-outline-header h6 { 
         font-size: 10px;
-        color: #840F06;
+        color: black;
         font-weight: 800;
     }
 
     .border-purple-yellow-scarolina-outline-header small { 
         /* font-size: 80% !important; */
-        color: #840F06;
+        color: black;
     }
 
     .purple-yellow-scarolina-table-scarolina th{ 
@@ -37,7 +37,7 @@
     .purple-yellow-scarolina-table-scarolina table tbody tr .first-column {
         font-size:9px;
         padding: 3px;
-        background-color: #010101;
+        background-color: #840F06;
         border-bottom: 1px solid #AFBFCE;
         color: white;
     }
@@ -55,7 +55,7 @@
     }
 
     .border-purple-yellow-scarolina-solid-header { 
-        background-color: #840F06;
+        background-color: black;
         border-radius: 10px;
         padding: 6px;
         color: white;
@@ -85,7 +85,7 @@
     .tendencies-purple-yellow-scarolina-wrapper .outline-tendencies h6 {
         font-size: 12px;
         text-transform: uppercase;
-        color: #840F06;
+        color: black;
         font-weight: 800;
     }
 
@@ -200,7 +200,7 @@
 
         <tbody>
            
-        <tr style="background-color: #010101;color: white;">
+        <tr style="background-color: #840F06;color: white;">
             <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
                 <td style="color: white !important;">0WL</td>
@@ -467,7 +467,7 @@
         </div>
     </div>
 
-    <div class="border-purple-yellow-scarolina-solid-header" style="background-color:#840F06;">
+    <div class="border-purple-yellow-scarolina-solid-header" style="background-color:black;">
         <h6>GAMECOCKS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
