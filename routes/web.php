@@ -99,6 +99,7 @@ Route::post('/getLogo', [MatchupController::class, 'getLogo']);
 Route::post('/getLines', [MatchupController::class, 'getLines']);
 Route::get('/nfltouchdown2023', 'nfltouchdownController@indexTwo');
 Route::get('/nfltouchdown2024', 'nfltouchdownController@index2024');
+Route::get('/nfltouchdown2025', 'nfltouchdownController@index2025_reg');
 Route::get('/nfltouchdown', 'nfltouchdownController@index2025');
 
 
