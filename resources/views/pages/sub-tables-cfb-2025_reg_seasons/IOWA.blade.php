@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">IOWA HAWKEYES</h6>
-            <small class="team_rank">SEC • CFP RANK #3</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 10  •  Rank #19</small>
         </div>
 
         <div>
@@ -192,7 +192,8 @@
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
        
@@ -202,71 +203,71 @@
             <tr>
                 <td class="first-column">ALBANY</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Iowa St</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">U MASS</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Rutgers •</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">INDIANA •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Wisconsin •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">PENN ST •</td>
                 <td class="categories-border-right">10/18</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">6-1 L7</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">OREGON •</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ USC •</td>
+                <td class="first-column">@ Usc •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -274,14 +275,14 @@
      <tr>
                 <td class="first-column">MICH STATE</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Nebraska •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-1 L5A</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         
 
@@ -356,7 +357,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-iowa">
-        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">HAWKEYES Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-4 • AWAY: 1-0 • FAVS: 3-4 • DOGS: 0-0</h6>
     </div>
 
@@ -366,34 +367,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>HAWKEYES Q2 TRENDS</h6>
+                <h6>HAWKEYES Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-4 vs foe off DD Loss > Pts</h6>
-                <h6>( 3-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Dogs vs foe off Home</h6>
+                <h6>4-0 Away One w Revenge</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 off Home vs Ncon</h6>
+                <h6>6-1 off HF Role</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs foe w/ rev</h6>
+                <h6>17-6 vs New Foe ( Ø rvg L3Y )</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div class="outline-tendencies w-100">
-            <h6>HAWKEYES ATS RESULTS VS BIG12 FOES SINCE 2021</h6>
+            <h6>HAWKEYES ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 

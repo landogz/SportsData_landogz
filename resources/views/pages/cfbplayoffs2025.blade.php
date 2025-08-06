@@ -122,7 +122,7 @@
     ,.border-dark-red-light-brown-solid-header-iowa .fourteen-px,.border-light-red-light-blue-solid-header-boise .fourteen-px,.border-light-red-light-blue-solid-header-byu .fourteen-px
     ,.border-light-red-light-blue-solid-header-ill .fourteen-px,.border-light-red-light-blue-solid-header-indiana .fourteen-px,.border-light-red-light-blue-solid-header-iowa-st .fourteen-px,.border-light-red-light-blue-solid-header-pitt .fourteen-px
     ,.border-dark-red-light-brown-solid-header-arizona-st .fourteen-px  ,.border-dark-red-light-brown-solid-header-smu .fourteen-px{
-        font-size: 14px !important;
+        font-size: 13px !important;
     }
 
     .blue-solid-table h6{
@@ -257,13 +257,13 @@
         .blue-table {
             grid-area: 21;
         }
-        .purple-yellow-scarolina-table-scarolina {
+        .gold-black-table {
             grid-area: 23;
         }
-        .dark-red-light-brown-table-texas-a-m {
+        .purple-yellow-scarolina-table-scarolina {
             grid-area: 25;
         }
-        .gold-black-table {
+        .dark-red-light-brown-table-texas-a-m {
             grid-area: 27;
         }
 
@@ -274,17 +274,18 @@
         .purple-yellow-floridagators-table-floridagators {
             grid-area: 32;
         }
-        .light-red-light-blue-table-byu {
-            grid-area: 34;
-        }
-        .light-red-light-blue-table-ill {
-            grid-area: 36;
-        }
+        
         .light-red-light-blue-table-wildcats {
-            grid-area: 38;
+            grid-area: 34;
         }
         
         .red-yellow-table {
+            grid-area: 36;
+        }
+        .light-red-light-blue-table-byu {
+            grid-area: 38;
+        }
+        .light-red-light-blue-table-ill {
             grid-area: 40;
         }
 
@@ -446,13 +447,14 @@
                                         <tr>
                                             <td class="nfl-playoff-header-label" style="width: 100px !important;">Reg Season</td>
                                             <td class="nfl-playoff-header-years" style="padding-left: 53px !important;"><span class="nfl-playoff-header-bullet"></span> <a href="/cfbplayoffs2025" class="nfl-playoff-header-link">2025</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2024" class="nfl-playoff-header-link">2024</a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs2023" class="nfl-playoff-header-link">2023</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs2024" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">| </span> <a href="/cfbplayoffs2023" class="nfl-playoff-header-link">2023</a></td>
                                         </tr>
                                         <tr>
                                             <td class="nfl-playoff-header-label"  style="width: 100px !important;">Playoffs</td>
                                             <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet"></span> <a href="#" class="nfl-playoff-header-link"></a></td>
-                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">&nbsp;|</span> <a href="/cfbplayoffs" class="nfl-playoff-header-link">2024</a></td>                                            
+                                            <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">| </span></td>
                                             <!-- <td class="nfl-playoff-header-years"><span class="nfl-playoff-header-bullet">•</span> <a href="javascript:void(0)" class="nfl-playoff-header-link">2023</a></td> -->
                                         </tr>
                                     </table>
@@ -508,9 +510,9 @@
 
         
         @include('pages.sub-tables-cfb-2025_reg_seasons.ALABAMA')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
         @include('pages.sub-tables-cfb-2025_reg_seasons.SOUTH-CAROLINA')
         @include('pages.sub-tables-cfb-2025_reg_seasons.TEXAS-A-M')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.OREGON')
         
 
           <div class="column-span-every-division">
@@ -519,11 +521,11 @@
 
         
         @include('pages.sub-tables-cfb-2025_reg_seasons.SMU')        
-        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
-        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.FLORIDA1')        
         @include('pages.sub-tables-cfb-2025_reg_seasons.KANSAS-ST')
         @include('pages.sub-tables-cfb-2025_reg_seasons.MICHIGAN')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.BYU')
+        @include('pages.sub-tables-cfb-2025_reg_seasons.ILLINOIS')
 
         
         <div class="column-span-every-division">

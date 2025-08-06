@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">OREGON DUCKS</h6>
-            <small class="team_rank">2024 Wins 10.5  •  BIG10  •  Rank #4</small>
+            <small class="team_rank">2025 Wins 10.5  •  BIG 10  •  Rank #10</small>
         </div>
 
         <div>
@@ -195,7 +195,7 @@
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td style="color: white !important;">0WL</td>
+                
                 <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>          
@@ -206,85 +206,85 @@
             <tr>
                 <td class="first-column">MONTANA ST</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ OKLAHOMA S</td>
+                <td class="first-column">OKLAHOMA ST</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">N'Western •</td>
+                <td class="first-column">@ N'Western •</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ OREGON ST</td>
+                <td class="first-column">OREGON ST</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">Penn St •</td>
+                <td class="first-column">@ Penn St •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ INDIANA •</td>
+                <td class="first-column">INDIANA •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">Rutgers •</td>
+                <td class="first-column">@ Rutgers •</td>
                 <td class="categories-border-right">10/18</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">WISCONSIN •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ IDLE</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">Iowa •</td>
+                <td class="first-column">@ Iowa •</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">MINNESOTA</td>
                 <td class="categories-border-right">11/15</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ USC</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">Washington</td>
+                <td class="first-column">@ Washington</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
 
@@ -359,7 +359,7 @@
 <!--### GREEN GREEN TABLE SOLID COLOR-->
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
-        <h6 class="fourteen-px">DUCKS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">DUCKS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 3-1 • AWAY: 1-2 • FAVS: 4-2 • DOGS: 0-1</h6>
     </div>
 
@@ -369,34 +369,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>DUCKS Q4 TRENDS</h6>
+                <h6>DUCKS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>4-3 L11 Games</h6>
-                <h6>( 4-3 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-2 oU DD Favorites</h6>
-                <h6>( 4-2 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 oU Favs vs Non Conf</h6>
+                <h6>6-1 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 oU off DD Fav Role</h6>
+                <h6>3-1 vs B12 Foes</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>10-2 vs Same Conf</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 

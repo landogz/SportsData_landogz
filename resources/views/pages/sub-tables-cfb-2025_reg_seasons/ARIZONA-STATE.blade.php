@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA STATE SUN DEVILS</h6>
-            <small class="team_rank">2024 Wins 4.5  •  SEC  •  Rank #75</small>
+            <small class="team_rank">2025 Wins 8.5  •  BIG 12  •  Rank #24</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #FEC559;color:#A2224B;">
                 <td class="first-column"> </td>
                 <td style="color: #A2224B !important;">DATE</td>
-                <td colspan="3" style="color: #A2224B !important;">ATS SERIES</td>                
+                
+                <td colspan="2" style="color: #A2224B !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: #A2224B !important;">GAME NO. MRT</td>
             </tr>
          
@@ -201,86 +202,86 @@
      <tr>
                 <td class="first-column">NO ARIZONA</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Miss State</td>
+                <td class="first-column">@ MissState</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS ST</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TCU •</td>
                 <td class="categories-border-right">09/26</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Utah •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">1-4 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS TECH</td>
                 <td class="categories-border-right">10/18</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">HOUSTON •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Iowa St •</td>
+                <td class="first-column">@ IowaSt •</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">W VIRGINIA</td>
+                <td class="first-column">W VIRGINIA •</td>
                 <td class="categories-border-right">11/15</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">ARIZONA •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">4-1 L5</td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
         
 
@@ -355,7 +356,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table-arizona-st">
     <div class="border-dark-red-light-brown-solid-header-arizona-st">
-        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">SUN DEVILS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 2-3 • AWAY: 1-1 • FAVS: 2-1 • DOGS: 1-3</h6>
     </div>
 
@@ -365,34 +366,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>SUN DEVILS Q4 TRENDS</h6>
+                <h6>SUN DEVILS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-6 off DD $ATS Win</h6>
-                <h6>( 2-6 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>1-4 Ou Line 62 > pts</h6>
-                <h6>( 1-4 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>4-11 oU off DD Win</h6>
-                <h6>( 4-11 )</h6>
-            </div>
-
-            <div class="tendecies-score-data-flex">
-                <h6>0-0oU w Rest</h6>
+                <h6>2-6 Favs -10 > points</h6>
                 <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>1-4 off Su Loss</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6>4-11 oU 500+</h6>
+                <h6>( 0-0 )</h6>
+            </div>
+
+            <div class="tendecies-score-data-flex">
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-arizona-st">
         <div class="outline-tendencies w-100">
-            <h6>SUN DEVILS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>SUN DEVILS ATS RESULTS VS BIG 12 FOES SINCE 2021</h6>
         </div>
     </div>
 

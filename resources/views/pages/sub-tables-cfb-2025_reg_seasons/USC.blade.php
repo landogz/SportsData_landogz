@@ -142,7 +142,7 @@
     .border-dark-red-light-brown-solid-header-usc-t-between-white-inside h6 { 
         font-size: 10px;
         font-weight: 800;
-        color: white;
+        color: #A90432;
     }
 
     .team_name{
@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">USC TROJANS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  BIG10  •  Rank #23</small>
+            <small class="team_rank">2025 Wins 7.5  •  BIG 10  •  Rank #23</small>
         </div>
 
         <div>
@@ -193,7 +193,8 @@
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>                
+
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
      
@@ -203,85 +204,85 @@
             <tr>
                 <td class="first-column">MISSOURI ST</td>
                 <td class="categories-border-right">08/30</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">GA SOUTHER</td>
                 <td class="categories-border-right">09/06</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Purdue •</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">MICHIGAN ST</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Illinois •</td>
                 <td class="categories-border-right">09/27</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">MICHIGAN •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Notre Dame</td>
                 <td class="categories-border-right">10/18</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Nebraska</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">N'WESTERN</td>
                 <td class="categories-border-right">11/07</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">IOWA •</td>
                 <td class="categories-border-right">11/15</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">@ Oregon •</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">UCLA •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
 
@@ -356,7 +357,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-usc-t">
-        <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">TROJANS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 5-1 • AWAY: 1-1 • FAVS: 6-2 • DOGS: 1-0</h6>
     </div>
 
@@ -366,34 +367,34 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies"> 
-                <h6>TROJANS Q4 TRENDS</h6>
+                <h6>TROJANS Q1 TRENDS</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-1 w Revenge</h6>
-                <h6>( 5-1 )</h6>
+                <h6>10-3 L13 [ 6-2 HF's ]</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-1 vs Foes off Su$ Loss</h6>
-                <h6>( 1-1 )</h6>
+                <h6>6-1 vs 500+ Foes</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>6-2 vs Non Conf Foes</h6>
-                <h6>( 6-2 )</h6>
+                <h6>8-2 vs Nw Foe ( Ø rvn L3Y )</h6>
+                <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-0 w Rest</h6>
-                <h6>( 1-0 )</h6>
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper-usc-t">
         <div class="outline-tendencies w-100">
-            <h6>TROJANS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>TROJANS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -456,13 +457,13 @@
         </div>
     </div>
 
-    <div class="border-dark-red-light-brown-solid-header-usc-t" style="background-color:#FEBF41">
+    <div class="border-dark-red-light-brown-solid-header-usc-t" style="background-color:#FEBF41;color:#A90432">
         <h6>TROJANS vs CFB PLAYOFF TEAMS 2014</h6>
         
 
-        <div class="border-dark-red-light-brown-solid-header-usc-t-between mt-2">
+        <div class="border-dark-red-light-brown-solid-header-usc-t-between mt-2" style="color:#A90432 !important">
             <div class="border-dark-red-light-brown-solid-header-usc-t-between-white">
-            <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside">
+            <div class="border-dark-red-light-brown-solid-header-usc-t-between-white-inside" >
                     <h6>Home</h6>
                     <h6>11-8</h6>
                 </div>

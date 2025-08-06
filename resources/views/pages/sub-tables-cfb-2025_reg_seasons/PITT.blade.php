@@ -166,7 +166,7 @@
 
         <div class="title_align">
             <h6 class="team_name">PITTSBURGH PANTHERS</h6>
-            <small class="team_rank">2024 Wins 8.5  •  ACC  •  Rank </small>
+            <small class="team_rank">2025 Wins 8.5  •  ACC  •  Rank </small>
         </div>
 
         <div>
@@ -195,7 +195,7 @@
                                           <tr style="background-color: #FFB81C;color: white;">
                                             <td class="first-column"></td> 
                                             <td style="color: white !important;">DATE</td>
-                                            <td style="color: white !important;">0WL</td>
+                                            
                                             <td colspan="2" style="color: white !important;">ATS SERIES</td>                
                                             <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
                                         </tr>
@@ -206,7 +206,7 @@
                                         <tr>
                 <td class="first-column"></td>
                 <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
@@ -354,7 +354,7 @@
 <!--### light-red-light-blue TABLE SOLID COLOR-->
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-pitt">
-        <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">PANTHERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
     </div>
 

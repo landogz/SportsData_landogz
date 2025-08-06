@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">ARIZONA WILDCATS</h6>
-            <small class="team_rank">2024 Wins 7.5  •  BIG12  •  Rank #21</small>
+            <small class="team_rank">2025 Wins 7.5  •  BIG 12  •  Rank #21</small>
         </div>
 
         <div>
@@ -193,6 +193,7 @@
         <tr style="background-color: #003876;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
+                <td style="color: white !important;">OWL</td>
                 <td colspan="3" style="color: white !important;">ATS SERIES</td>                
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
@@ -356,7 +357,7 @@
 <!--### dark-red-light-brown TABLE SOLID COLOR-->
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header-arizona-w">
-        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2021</h6>
+        <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
         <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0  • DOGS: 0-0</h6>
     </div>
 
@@ -385,8 +386,8 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>0-0 vs foes off Rvng Gm</h6>
-                <h6>( 0-0 )</h6>
+                <h6></h6>
+                <h6></h6>
             </div>
         </div>
     </div>
