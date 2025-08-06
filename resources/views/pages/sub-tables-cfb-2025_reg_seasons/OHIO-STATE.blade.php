@@ -212,19 +212,19 @@
 
             
             <tr>
-                <td class="first-column">vs Texas</td>
+                <td class="first-column">TEXAS</td>
                 <td class="categories-border-right">08/30</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs GRAMBLING</td>
+                <td class="first-column">GRAMBLING</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">vs OHIO</td>
+                <td class="first-column">OHIO</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

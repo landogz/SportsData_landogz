@@ -260,7 +260,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Alabama •</td>
+                <td class="first-column">ALABAMA •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="3" style="color: black !important;">5-1 L6</td>
                 <td colspan="3" style="color: black !important;"></td>
