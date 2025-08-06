@@ -1055,6 +1055,7 @@ if (!empty($periods)) {
         foreach(json_decode($odd->period_summary) as $game_period):
             if((int)$odd->league_id == 4 || (int)$odd->league_id == 17):
                 if((int)$game_period->period_id == 176):
+                    $gamecurrentperiod = $game_period->name;
                     if($odd->rot == $odd->away_rot):
                         $odd['current_score'] = $game_period->away_score;
                     else:
@@ -1209,9 +1210,9 @@ if (!empty($periods)) {
                 endif;
 
             elseif(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-
+               
                 if(strtoupper($game_period->name) == '1ST Q'):
-
+                    $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
                         $qt1 = $game_period->away_score;
                     else:
@@ -1220,7 +1221,7 @@ if (!empty($periods)) {
                     $ht_period = 0;
 
                 elseif(strtoupper($game_period->name) == '2ND Q'):
-
+                    $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
                         $qt2 = $game_period->away_score;
                     else:
@@ -1228,7 +1229,7 @@ if (!empty($periods)) {
                     endif;
                     $ht_period = 1;
                 elseif(strtoupper($game_period->name) == '3RD Q'):
-
+                    $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
                         $qt3 = $game_period->away_score;
                     else:
@@ -1236,7 +1237,7 @@ if (!empty($periods)) {
                     endif;
                     $ht_period = 0;
                 elseif(strtoupper($game_period->name) == '4TH Q'):
-
+                    $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
                         $qt4 = $game_period->away_score;
                     else:
@@ -1247,8 +1248,9 @@ if (!empty($periods)) {
                 endif;
 
             elseif((int)$odd->league_id == 7):
-
+                $gamecurrentperiod = $game_period->name;
                 if((int)$game_period->period_id == 230):
+                    
                     if($odd->rot == $odd->away_rot):
                         $odd['half_time_score'] = $game_period->away_score;
                     else:
@@ -1257,7 +1259,7 @@ if (!empty($periods)) {
                 endif;
 
             elseif(in_array((int)$odd->league_id, array(9, 10, 14))): 
-
+                $gamecurrentperiod = $game_period->name;
                 if((int)$game_period->period_id == 240):
                     if($odd->rot == $odd->away_rot):
                         $odd['half_time_score'] = $game_period->away_score;
@@ -1287,6 +1289,7 @@ if (!empty($periods)) {
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
             $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 ) ;
+            $odd['current_period'] = $gamecurrentperiod;
         endif;
     }
     
