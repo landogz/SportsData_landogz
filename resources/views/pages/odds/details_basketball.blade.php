@@ -87,7 +87,7 @@ if($startOfWeek == null){
                   <span class="desktop-text09">{{ (!is_null($odd[0]->score_event_id)) ? 'HT' : 'HT' }}</span>
                 </div>
                 <div class="desktop-container15">
-                  <span class="desktop-text10">{{ (!is_null($odd[0]->score_event_id)) ? 'FNL' : 'FNL' }}</span>
+                  <span class="desktop-text10">{{ (($odd[0]->final_score !== 'N/A')) ? 'FNL' : '' }}</span>
                 </div>
                 <div class="desktop-container16">
                   <span class="desktop-text11">
@@ -142,7 +142,16 @@ if($startOfWeek == null){
                   <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->half_time_score !== 'N/A') ? $odd_team_data->half_time_score : ' ' }}</span>
                 </div>
                 <div class="desktop-container21">
-                  <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">{{ (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A') ? $odd_team_data->final_score : ' ' }}</span>
+                  <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
+                  @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
+                            {{ $odd_team_data->final_score }}
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY')
+                           PERIOD
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME')
+                            {{$odd_team_data->current_period}}
+                        
+                            @endif
+                  </span>
                 </div>
                 <div class="desktop-container22">
                  
