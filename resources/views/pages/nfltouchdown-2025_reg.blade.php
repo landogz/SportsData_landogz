@@ -585,7 +585,7 @@
     </div>
 
     <!--SPORTS DATA SCHEDULE TABLES-->
-    @include('pages.sub-sportsdata-schedule-2024.sportsdata-schedule')
+    @include('pages.sub-sportsdata-schedule-2025_reg.sportsdata-schedule')
 </div>
 
 @endsection
