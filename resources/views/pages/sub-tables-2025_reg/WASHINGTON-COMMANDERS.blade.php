@@ -343,7 +343,7 @@
 <!--### RED YELLOW TABLE SOLID COLOR-->
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
-        <h6 class="fourteen-px">COMMANDERS Q4 • ATS RESULTS GAMES 13-17  • 2020</h6>
+        <h6 class="fourteen-px">COMMANDERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
         <h6 class="fourteen-px">HOME:  6-7 • AWAY:  2-6  • FAVS:  3-5  • DOGS:  6-8</h6>
     </div>
 
