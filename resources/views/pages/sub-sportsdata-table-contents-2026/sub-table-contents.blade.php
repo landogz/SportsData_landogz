@@ -428,7 +428,7 @@ h4.interactive {
       <div  class="title_top" style="      display: flex;      flex-direction: row;      width: 100%;      justify-content: space-around;  padding-bottom: 10px;    ">
           <div class="row_score performance_height" style="height: 50px;">
               <div class="col col-heading">
-                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2024</h2>
+                  <h2 id="" style="text-align: center;font-weight: bold;">4 Square FB 2025</h2>
               </div>
           </div>
           <div class="row_score performance_height" style="height: 50px;">
@@ -528,26 +528,40 @@ h4.interactive {
                 </div>
             </div> --}}
             <div class="table-contents-issue-bg">
-                <br>
-               <h6 style="margin-bottom:20px;text-align:center;">Table of Contents</h6>
-               <br>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">Super Bowl</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Philadelphia • Kansas City</h6>
-               <br>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC Championship</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Washington • Philadelphia </h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC Championship</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Buffalo • Kansas City</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC Divisional Round</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Washington • Detroit • La Rams • Philadelphia </h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC Divisional Round</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Houston • Kansas City • Baltimore • Buffalo</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">NFC WILD CARD</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Green Bay • Philadelphia  • Washington<br> Tampa Bay  • Minnesota  • La Rams</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;"></h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 16px;">AFC WILD CARD</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;">Denver • Buffalo  • Pittsburgh <br> Baltimore  • La Chargers  • Houston</h6>
-               <h6 style="margin-bottom:20px;text-align:center;font-size: 12px;"></h6>
+                
+            <h6 style="margin-bottom:20px;text-align:center;margin-top: 50px;">Table of Contents</h6>
+            <div class="in-this-issue-below">
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_1"><h6>NFC East: Dallas | NY Giants | Philadelphia | Washington</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_2"><h6>NFC North: Chicago | Detroit | Green Bay | Minnesota</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_3"><h6>NFC South: Atlanta | Carolina | New Orleans | Tampa Bay</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_4"> <h6>NFC West: Arizona | La Rams | San Francisco | Seattle</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_5"><h6>AFC East: Buffalo | Miami | New England | NY Jets</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_6"> <h6>AFC North: Baltimore | Cincinnati | Cleveland | Pittsburgh</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_7">  <h6>AFC South: Houston | Indianapolis | Jacksonville | Tennessee</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#division_8"> <h6>AFC West: Denver | Kansas City | La Chargers | Las Vegas</h6></a></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#schedule"> <h6>NFL Weekly Schedule • Last Meeting Data • Revenge</h6></a>
+                    </div>
+                    <div class="in-this-issue-below-row">
+                        <a href="#overtime">   <h6>NFL Overtime Chart</h6></a>
+                    </div>
+                </div>
            </div>
         </div>
 
