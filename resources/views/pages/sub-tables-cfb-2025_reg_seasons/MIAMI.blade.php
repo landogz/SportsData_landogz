@@ -227,7 +227,7 @@
                 <td class="first-column">FLORIDA</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -239,7 +239,7 @@
                 <td class="first-column">@ Florida St •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 ATS Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -281,7 +281,7 @@
                 <td class="first-column">@ Virginia Tech •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-0 OU Game Eleven</td>
             </tr>
      <tr>
                 <td class="first-column">@ Pitt •</td>
@@ -293,7 +293,7 @@
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">HURRICANES ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">HURRICANES ATS RESULTS VS ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -396,7 +396,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>HURRICANES ATS RESULTS VS ACC FOES SINCE 2021</h6>
+            <h6>HURRICANES ATS RESULTS VS ACC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -404,38 +404,38 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>7-11</h6>
+                <h6>3-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-9</h6>
+                <h6>2-7</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-2</h6>
+                <h6>1-2</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>3-9</h6>
+                <h6>0-5</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>7-10</h6>
+                <h6>4-8</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-7</h6>
+                <h6>2-6</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>2-3</h6>
+                <h6>2-2</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>4-9</h6>
+                <h6>2-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

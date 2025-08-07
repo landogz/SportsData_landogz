@@ -267,7 +267,7 @@
                 <td class="first-column">@ Iowa •</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">7-0 SUATS Game Nine</td>
             </tr>
      <tr>
                 <td class="first-column">MINNESOTA</td>
@@ -293,7 +293,7 @@
 
     <div class="tendencies-gold-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">DUCKS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">DUCKS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-gold-black-wrapper-table-between">
@@ -396,7 +396,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>DUCKS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
+            <h6>DUCKS ATS RESULTS VS BIG 10 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -404,11 +404,11 @@
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>11-7</h6>
+                <h6>9-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-7</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -416,26 +416,26 @@
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>9-5</h6>
+                <h6>3-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-gold-black-wrapper-table-between-border">
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>12-7</h6>
+                <h6>9-4</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>11-4</h6>
+                <h6>8-3</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-3</h6>
+                <h6>1-1</h6>
             </div>
             <div class="tendecies-gold-black-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>10-3</h6>
+                <h6>1-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

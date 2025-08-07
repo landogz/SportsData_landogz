@@ -285,7 +285,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-nc-st"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">WOLFPACK ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">WOLFPACK ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
@@ -388,7 +388,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-nc-st">
         <div class="outline-tendencies w-100">
-            <h6>WOLFPACK ATS RESULTS VS ACC FOES SINCE 2021</h6>
+            <h6>WOLFPACK ATS RESULTS VS ACC FOES SINCE 2022</h6>
         </div>
     </div>
 

@@ -214,19 +214,19 @@
                 <td class="first-column">LA TECH</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">FLORIDA •</td>
                 <td class="categories-border-right">09/13</td>
-                <td colspan="3" style="color: black !important;">4-1 L5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5</td>
+                <td colspan="3" style="color: black !important;">5-1 OU Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">SE LOUISIANA</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 OU Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">@ Ole Miss •</td>
@@ -250,13 +250,13 @@
                 <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">12-0 ATS Game Seven</td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS AM •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;">8-2 L10</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">8-2 L10</td>
+                <td colspan="3" style="color: black !important;">5-1 OU Game Eight</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -274,26 +274,26 @@
                 <td class="first-column">ARKANSAS •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 SU Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">W KENTUCKY</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">9-0 SU Game Eleven</td>
             </tr>
      <tr>
                 <td class="first-column">@ Oklahoma •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">9-1 ATS Game Twelve</td>
             </tr>
        
         </tbody>
     </table>
     <div class="tendencies-orange-violet-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies-lsu w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -396,7 +396,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies-lsu w-100" style="margin-bottom: 1rem;">
-            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -404,11 +404,11 @@
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>13-7</h6>
+                <h6>8-4</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-5</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -416,18 +416,18 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>8-4</h6>
+                <h6>3-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-orange-violet-wrapper-table-between-border">
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>5-12</h6>
+                <h6>4-9</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>4-9</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -435,7 +435,7 @@
             </div>
             <div class="tendecies-orange-violet-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>4-8</h6>
+                <h6>0-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

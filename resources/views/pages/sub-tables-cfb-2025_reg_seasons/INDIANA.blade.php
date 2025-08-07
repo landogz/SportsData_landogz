@@ -295,7 +295,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">HOOSIERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">HOOSIERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -399,7 +399,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-indiana">
         <div class="outline-tendencies w-100">
-            <h6>HOOSIERS ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
+            <h6>HOOSIERS ATS RESULTS VS BIG 10 FOES SINCE 2022</h6>
         </div>
     </div>
 

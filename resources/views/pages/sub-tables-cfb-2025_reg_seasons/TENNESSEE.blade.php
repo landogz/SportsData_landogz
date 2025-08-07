@@ -292,7 +292,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">VOLUNTEERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">VOLUNTEERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -395,7 +395,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-tennesse">
         <div class="outline-tendencies w-100">
-            <h6>VOLUNTEERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>VOLUNTEERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
     </div>
 

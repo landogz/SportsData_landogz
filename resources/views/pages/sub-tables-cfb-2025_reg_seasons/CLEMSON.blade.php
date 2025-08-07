@@ -234,8 +234,8 @@
      <tr>
                 <td class="first-column">@ N Carolina</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
+                <td colspan="3" style="color: black !important;">14-0 SU Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">@ Boston Coll •</td>
@@ -270,14 +270,14 @@
      <tr>
                 <td class="first-column">@ Louisville •</td>
                 <td class="categories-border-right">11/14</td>
-                <td colspan="3" style="color: black !important;">6-1 L7</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">6-1 L7</td>
+                <td colspan="3" style="color: black !important;">6-2 ATS Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">FURMAN</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Eleven</td>
             </tr>
      <tr>
                 <td class="first-column">@ S Carolina</td>
@@ -292,7 +292,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -395,7 +395,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-clemson">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS vs ACC FOES SINCE 2021</h6>
+            <h6>TIGERS ATS RESULTS vs ACC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -403,38 +403,38 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>10-9</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-8</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>1-1</h6>
+                <h6>0-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6> H vRvg</h6>
-                <h6>7-5</h6>
+                <h6>4-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>9-10</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>8-8</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-2</h6>
+                <h6>0-0</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>7-7</h6>
+                <h6>0-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

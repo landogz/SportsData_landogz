@@ -233,7 +233,7 @@
                 <td class="first-column">@ Miami Fla</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">7-1 ATS Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -251,7 +251,7 @@
                 <td class="first-column">@ Texas AM •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Six</td>
             </tr>
      <tr>
                 <td class="first-column">Miss State •</td>
@@ -274,14 +274,14 @@
      <tr>
                 <td class="first-column">@ Kentucky •</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;">1-7 L8</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-7 L8</td>
+                <td colspan="3" style="color: black !important;">1-12 ATS Game Nine</td>
             </tr>
      <tr>
                 <td class="first-column">@ Ole Miss •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-1 OU Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">TENNESSEE •</td>
@@ -292,15 +292,15 @@
      <tr>
                 <td class="first-column">FLORIDA ST</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 OU Game Twelve</td>
             </tr>
 
         </tbody>
     </table>
     <div class="tendencies-purple-yellow-floridagators-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">GATORS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">GATORS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
@@ -403,7 +403,7 @@
 
     <div class="tendencies-purple-yellow-floridagators-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>GATORS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>GATORS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -411,19 +411,19 @@
         <div class="tendecies-purple-yellow-floridagators-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-floridagators-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-9</h6>
+                <h6>8-5</h6>
             </div>
             <div class="tendecies-purple-yellow-floridagators-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-3</h6>
+                <h6>2-4</h6>
             </div>
             <div class="tendecies-purple-yellow-floridagators-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-6</h6>
+                <h6>4-1</h6>
             </div>
             <div class="tendecies-purple-yellow-floridagators-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>6-4</h6>
+                <h6>0-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

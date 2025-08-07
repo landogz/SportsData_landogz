@@ -219,7 +219,7 @@
                 <td class="first-column">C MICHIGAN</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">2-10 ATS Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">@ Nebraska •</td>
@@ -243,13 +243,13 @@
                 <td class="first-column">@ Usc •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Six</td>
             </tr>
      <tr>
                 <td class="first-column">WASHINGTON •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
             </tr>
      <tr>
                 <td class="first-column">@ Mich State •</td>
@@ -273,7 +273,7 @@
                 <td class="first-column">@ N'Western •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">@ Maryland •</td>
@@ -292,7 +292,7 @@
     </table>
     <div class="tendencies-red-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">WOLVERINES ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">WOLVERINES ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -395,7 +395,7 @@
  
     <div class="tendencies-red-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>WOLVERINES ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
+            <h6>WOLVERINES ATS RESULTS VS BIG 10 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -403,38 +403,38 @@
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-9</h6>
+                <h6>7-6</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-8</h6>
+                <h6>6-5</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>0-1</h6>
+                <h6>1-1</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>6-5</h6>
+                <h6>5-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-yellow-wrapper-table-between-border">
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-6</h6>
+                <h6>11-4</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>5-3</h6>
+                <h6>8-3</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>6-3</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-red-yellow-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>9-6</h6>
+                <h6>0-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

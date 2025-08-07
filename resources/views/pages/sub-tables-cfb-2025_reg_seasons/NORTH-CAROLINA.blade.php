@@ -371,7 +371,7 @@
 
     <div class="tendencies-green-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TAR HEELS ATS RESULTS VS BIG10 FOES SINCE 2021</h6>
+            <h6>TAR HEELS ATS RESULTS VS BIG10 FOES SINCE 2022</h6>
         </div>
     </div>
 

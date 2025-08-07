@@ -215,31 +215,31 @@
                 <td class="first-column">@ Baylor</td>
                 <td class="categories-border-right">08/29</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game One</td>
             </tr>
      <tr>
                 <td class="first-column">BALL ST</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">S ALABAMA</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">2-11 ATS Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">@ Oklahoma</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-5 ATS Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">@ Texas A&M</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -263,7 +263,7 @@
                 <td class="first-column">@ Arkansas •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-5 ATS Game Nine</td>
             </tr>
      <tr>
                 <td class="first-column">KENTUCKY •</td>
@@ -300,7 +300,7 @@
     </table>
     <div class="tendencies-purple-yellow-auburn-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">TIGERS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
@@ -403,7 +403,7 @@
 
     <div class="tendencies-purple-yellow-auburn-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>TIGERS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -411,19 +411,19 @@
         <div class="tendecies-purple-yellow-auburn-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-11</h6>
+                <h6>5-7</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>6-8</h6>
+                <h6>2-5</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-3</h6>
+                <h6>3-2</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>5-7</h6>
+                <h6>1-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
@@ -442,13 +442,13 @@
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>6-4</h6>
+                <h6>3-4</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">
-                <h6>Home off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>3-4</h6>
             </div>
             <div class="tendecies-purple-yellow-auburn-wrapper-table-between-inside">

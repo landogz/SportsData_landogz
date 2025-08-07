@@ -247,7 +247,7 @@
                 <td class="first-column">OLE MISS •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">2-11 ATS Game Seven</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -259,7 +259,7 @@
                 <td class="first-column">vs Florida •</td>
                 <td class="categories-border-right">11/01</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-2 ATS Game Eight</td>
             </tr>
      <tr>
                 <td class="first-column">@ Miss State •</td>
@@ -271,7 +271,7 @@
                 <td class="first-column">TEXAS •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 SUATS Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">CHARLOTTE</td>
@@ -291,7 +291,7 @@
     </table>
     <div class="tendencies-dark-light-green-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BULLDOGS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">BULLDOGS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-blue-wrapper-table-between">
@@ -395,7 +395,7 @@
 
     <div class="tendencies-dark-light-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BULLDOGS ATS RESULTS VS SEC FOES SINCE 2021</h6>
+            <h6>BULLDOGS ATS RESULTS VS SEC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -403,11 +403,11 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-10</h6>
+                <h6>6-4</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-10</h6>
+                <h6>6-4</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -422,19 +422,19 @@
         <div class="tendecies-dark-light-green-wrapper-table-between-border">
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-12</h6>
+                <h6>6-10</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>6-11</h6>
+                <h6>5-10</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>2-1</h6>
+                <h6>1-0</h6>
             </div>
             <div class="tendecies-dark-light-green-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>6-10</h6>
+                <h6>0-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

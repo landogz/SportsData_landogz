@@ -370,7 +370,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>49ERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6>49ERS ATS RESULTS VS ALL FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -434,7 +434,7 @@
     </div>
 
     <div class="border-dark-red-light-brown-solid-header">
-        <h6>49ERS DIVISION DATA SINCE 2021</h6>
+        <h6>49ERS DIVISION DATA SINCE 2022</h6>
         
 
         <div class="border-dark-red-light-brown-solid-header-between mt-2">

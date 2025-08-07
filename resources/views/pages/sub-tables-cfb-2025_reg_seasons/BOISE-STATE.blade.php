@@ -284,7 +284,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-boise"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BRONCOS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">BRONCOS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -388,7 +388,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-boise">
         <div class="outline-tendencies w-100">
-            <h6>BRONCOS ATS RESULTS VS MWEST FOES SINCE 2021</h6>
+            <h6>BRONCOS ATS RESULTS VS MWEST FOES SINCE 2022</h6>
         </div>
     </div>
 

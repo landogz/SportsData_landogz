@@ -206,8 +206,8 @@
                 <tr>
                 <td class="first-column">Iowa St •</td>
                 <td class="categories-border-right">08/23</td>
-                <td colspan="3" style="color: black !important;">0-5L5</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-5L5</td>
+                <td colspan="3" style="color: black !important;">10-3 OU Game One</td>
             </tr>
      <tr>
                 <td class="first-column">N DAKOTA</td>
@@ -225,7 +225,7 @@
                 <td class="first-column">@ ARIZONA •</td>
                 <td class="categories-border-right">09/12</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 OU Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -237,13 +237,13 @@
                 <td class="first-column">C FLORIDA •</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-7 ATS Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">@ Baylor •</td>
                 <td class="categories-border-right">10/04</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
+                <td colspan="3" style="color: black !important;">1-15 SU Game Six</td>
             </tr>
      <tr>
                 <td class="first-column">TCU •</td>
@@ -261,7 +261,7 @@
                 <td class="first-column">@ Kansas •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">7-0 OU Game Eight</td>
             </tr>
      <tr>
                 <td class="first-column">TEXAS TECH •</td>
@@ -284,21 +284,21 @@
      <tr>
                 <td class="first-column">@ Utah •</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">7-1 ATS Game Eleven</td>
             </tr>
      <tr>
                 <td class="first-column">COLORADO •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 OU Game Twelve</td>
             </tr>
         </tbody>
     </table>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">WILDCATS ATS RESULTS VS ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">WILDCATS ATS RESULTS VS ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -401,7 +401,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats">
         <div class="outline-tendencies w-100">
-            <h6>WILDCATS ATS RESULTS vs BIG 12 FOES SINCE 2021</h6>
+            <h6>WILDCATS ATS RESULTS vs BIG 12 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -409,11 +409,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>12-6</h6>
+                <h6>10-4</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>12-5</h6>
+                <h6>10-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -421,26 +421,26 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>10-4</h6>
+                <h6>4-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>7-12</h6>
+                <h6>6-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-9</h6>
+                <h6>2-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>4-3</h6>
+                <h6>4-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>6-9</h6>
+                <h6>3-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

@@ -212,7 +212,7 @@
                 <td class="first-column">STANFORD</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -224,13 +224,13 @@
                 <td class="first-column">@ E Carolina</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-1 ATS Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">@ Colorado •</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">W VIRGINIA</td>
@@ -284,7 +284,7 @@
                 <td class="first-column">C FLORIDA •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 OU Game Twelve</td>
             </tr>
 
         </tbody>
@@ -292,7 +292,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-byu"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">COUGARS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">COUGARS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-light-red-light-blue-wrapper-table-between">
@@ -396,7 +396,7 @@
 
     <div class="tendencies-light-red-light-blue-wrapper-byu">
         <div class="outline-tendencies w-100">
-            <h6>COUGARS ATS RESULTS VS BIG 12 FOES SINCE 2021</h6>
+            <h6>COUGARS ATS RESULTS VS BIG 12 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -404,38 +404,38 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>8-8</h6>
+                <h6>7-3</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>5-6</h6>
+                <h6>4-2</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>3-2</h6>
+                <h6>3-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>8-3</h6>
+                <h6>0-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-9</h6>
+                <h6>3-6</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>3-2</h6>
+                <h6>0-1</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>8-7</h6>
+                <h6>3-5</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>4-8</h6>
+                <h6>0-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

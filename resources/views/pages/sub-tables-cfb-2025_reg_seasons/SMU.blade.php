@@ -221,8 +221,8 @@
      <tr>
                 <td class="first-column">@ Tcu</td>
                 <td class="categories-border-right">09/20</td>
-                <td colspan="3" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5A</td>
+                <td colspan="3" style="color: black !important;">6-2 ATS Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -240,13 +240,13 @@
                 <td class="first-column">STANDFORD •</td>
                 <td class="categories-border-right">10/11</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">2-6 ATS Game Six</td>
             </tr>
      <tr>
                 <td class="first-column">@ Clemson •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-1 ATS Game Seven</td>
             </tr>
      <tr>
                 <td class="first-column">@ Wake Forest •</td>
@@ -282,7 +282,7 @@
                 <td class="first-column">@ California •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Twelve</td>
             </tr>
           
         
@@ -292,7 +292,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">MUSTANGS ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">MUSTANGS ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
@@ -395,7 +395,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-smu">
         <div class="outline-tendencies w-100">
-            <h6>MUSTANGS ATS RESULTS VS ACC FOES SINCE 2021</h6>
+            <h6>MUSTANGS ATS RESULTS VS ACC FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -403,38 +403,38 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>10-6</h6>
+                <h6>8-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-5</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-1</h6>
+                <h6>1-0</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>8-4</h6>
+                <h6>3-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-13</h6>
-            </div>
-            <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
-                <h6>A Fav</h6>
                 <h6>7-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
+                <h6>A Fav</h6>
+                <h6>5-3</h6>
+            </div>
+            <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-7</h6>
+                <h6>2-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>7-7</h6>
+                <h6>1-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

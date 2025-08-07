@@ -215,19 +215,19 @@
                 <td class="first-column">TEXAS</td>
                 <td class="categories-border-right">08/30</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">6-0 OU Game One</td>
             </tr>
      <tr>
                 <td class="first-column">GRAMBLING</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-6 OU Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">OHIO</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -245,7 +245,7 @@
                 <td class="first-column">vs MINNESOTA</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0-1 ATS Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">@ Illinois •</td>
@@ -257,7 +257,7 @@
                 <td class="first-column">@ Wisconsin •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Seven</td>
             </tr>
      <tr>
                 <td class="first-column">IDLE</td>
@@ -268,8 +268,8 @@
      <tr>
                 <td class="first-column">PENN ST •</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;">1-3 L4H</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">1-3 L4H</td>
+                <td colspan="3" style="color: black !important;">0-5 ATS Game Eight</td>
             </tr>
      <tr>
                 <td class="first-column">@ Purdue •</td>
@@ -292,15 +292,15 @@
      <tr>
                 <td class="first-column">@ Michigan •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;">0-4 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">0-4 L4</td>
+                <td colspan="3" style="color: black !important;">0-4 SUATS Game Twelve</td>
             </tr>
 
         </tbody>
     </table>
     <div class="tendencies-purple-yellow-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">BUCKEYES ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">BUCKEYES ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-green-yellow-wrapper-table-between">
@@ -403,7 +403,7 @@
 
     <div class="tendencies-purple-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BUCKEYES ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
+            <h6>BUCKEYES ATS RESULTS VS BIG 10 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -411,11 +411,11 @@
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>14-7</h6>
+                <h6>10-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>14-7</h6>
+                <h6>10-3</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H Dog</h6>
@@ -423,32 +423,32 @@
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>11-3</h6>
+                <h6>8-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-purple-yellow-wrapper-table-between-border">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>8-9</h6>
+                <h6>4-8</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-8</h6>
+                <h6>4-7</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>1-1</h6>
+                <h6>0-1</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>6-8</h6>
+                <h6>0-1</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">
-                <h6>Home off Away</h6>
+                <h6>Hm off Away</h6>
                 <h6>8-4</h6>
             </div>
             <div class="tendecies-purple-yellow-wrapper-table-between-inside">

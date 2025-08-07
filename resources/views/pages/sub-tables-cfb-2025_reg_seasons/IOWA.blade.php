@@ -210,7 +210,7 @@
                 <td class="first-column">@ Iowa St</td>
                 <td class="categories-border-right">09/06</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-6 OU Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">U MASS</td>
@@ -264,7 +264,7 @@
                 <td class="first-column">OREGON •</td>
                 <td class="categories-border-right">11/08</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">5-0 OU Game Ten</td>
             </tr>
      <tr>
                 <td class="first-column">@ Usc •</td>
@@ -281,8 +281,8 @@
      <tr>
                 <td class="first-column">@ Nebraska •</td>
                 <td class="categories-border-right">11/28</td>
-                <td colspan="3" style="color: black !important;">4-1 L5A</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-1 L5A</td>
+                <td colspan="3" style="color: black !important;">7-1 OU Game Twelve</td>
             </tr>
         
 
@@ -291,7 +291,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">HAWKEYES ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">HAWKEYES ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-dark-red-light-brown-wrapper-table-between">
@@ -394,7 +394,7 @@
 
     <div class="tendencies-dark-red-light-brown-wrapper-iowa">
         <div class="outline-tendencies w-100">
-            <h6>HAWKEYES ATS RESULTS VS BIG 10 FOES SINCE 2021</h6>
+            <h6>HAWKEYES ATS RESULTS VS BIG 10 FOES SINCE 2022</h6>
         </div>
     </div>
 
@@ -402,38 +402,38 @@
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>9-13</h6>
+                <h6>7-5</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>8-11</h6>
+                <h6>7-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>1-2</h6>
+                <h6>0-1</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>7-6</h6>
+                <h6>5-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-dark-red-light-brown-wrapper-table-between-border">
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>11-5</h6>
+                <h6>8-6</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>7-4</h6>
+                <h6>3-3</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>4-1</h6>
+                <h6>5-4</h6>
             </div>
             <div class="tendecies-dark-red-light-brown-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>10-4</h6>
+                <h6>3-2</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>

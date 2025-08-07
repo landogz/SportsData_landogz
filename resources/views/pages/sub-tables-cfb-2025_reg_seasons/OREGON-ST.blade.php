@@ -389,7 +389,7 @@
 
     <div class="tendencies-light-gold-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BEAVERS ATS RESULTS VS PAC12 FOES SINCE 2021</h6>
+            <h6>BEAVERS ATS RESULTS VS PAC12 FOES SINCE 2022</h6>
         </div>
     </div>
 

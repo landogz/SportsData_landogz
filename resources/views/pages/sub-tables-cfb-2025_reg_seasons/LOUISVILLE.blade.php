@@ -372,7 +372,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CARDINALS ATS RESULTS VS ACC FOES SINCE 2021</h6>
+            <h6>CARDINALS ATS RESULTS VS ACC FOES SINCE 2022</h6>
         </div>
     </div>
 

@@ -222,25 +222,25 @@
                 <td class="first-column">TEXAS AM</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
             </tr>
      <tr>
                 <td class="first-column">PURDUE</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">0-4 ATS Game Three</td>
             </tr>
      <tr>
                 <td class="first-column">@ Arkansas</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">10-0 OU Game Four</td>
             </tr>
      <tr>
                 <td class="first-column">BOISE ST</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">1-5 OU Game Five</td>
             </tr>
      <tr>
                 <td class="first-column">NC STATE</td>
@@ -263,14 +263,14 @@
      <tr>
                 <td class="first-column">@ Boston Coll</td>
                 <td class="categories-border-right">11/01</td>
-                <td colspan="3" style="color: black !important;">4-0 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">4-0 L4</td>
+                <td colspan="3" style="color: black !important;">5-0 SUATS Game Eight</td>
             </tr>
      <tr>
                 <td class="first-column">NAVY</td>
                 <td class="categories-border-right">11/08</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
+                <td colspan="3" style="color: black !important;">6-0 SUATS Game Nine</td>
             </tr>
      <tr>
                 <td class="first-column">@ Pittsburgh</td>
@@ -282,20 +282,20 @@
                 <td class="first-column">SYRACUSE</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="3" style="color: black !important;">3-1 L4</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;">4-0 SUATS Game Eleven</td>
             </tr>
      <tr>
                 <td class="first-column">@ Stanford</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;">5-1 L6</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;">5-1 L6</td>
+                <td colspan="3" style="color: black !important;">4-0 OU Game Twelve</td>
             </tr>
         </tbody>
     </table>
 
     <div class="tendencies-red-black-wrapper"  style="margin-top:10px;">
         <div class="outline-tendencies w-100" style="margin-bottom: 0px !important;">
-            <h6 style="text-align:center;">IRISH ATS RESULTS vs ALL FOES SINCE 2021</h6>
+            <h6 style="text-align:center;">IRISH ATS RESULTS vs ALL FOES SINCE 2022</h6>
         </div>
     </div>
     <div class="tendecies-red-black-wrapper-table-between">
@@ -399,7 +399,7 @@
 
     <div class="tendencies-red-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>IRISH ATS RESULTS VS INDEPENDENT SINCE 2021</h6>
+            <h6>IRISH ATS RESULTS VS INDEPENDENT SINCE 2022</h6>
         </div>
     </div>
 
@@ -407,38 +407,38 @@
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Home</h6>
-                <h6>11-7</h6>
+                <h6>0-3</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Fav</h6>
-                <h6>9-7</h6>
+                <h6>0-3</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H Dog</h6>
-                <h6>2-0</h6>
+                <h6>0-0</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>H vRvg</h6>
-                <h6>11-7</h6>
+                <h6>4-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-red-black-wrapper-table-between-border">
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>17-5</h6>
+                <h6>4-0</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>13-3</h6>
+                <h6>4-0</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>A Dog</h6>
-                <h6>4-2</h6>
+                <h6>0-0</h6>
             </div>
             <div class="tendecies-red-black-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>17-5</h6>
+                <h6>2-0</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
