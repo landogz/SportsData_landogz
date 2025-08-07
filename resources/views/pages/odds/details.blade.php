@@ -118,6 +118,8 @@ $today = \Carbon\Carbon::now();
                             <span class="desktop-text10">
                             @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
                             
+                            @elseif ($odd[0]->league_id !== 5 && $odd[0]->final_score !== 'N/A' )
+                            FNL
                             @elseif ($odd[0]->league_id == 5 && ($odd[0]->current_period == '1H' || $odd[0]->final_score !== 'N/A' ))
                             Gm FNL
                             @else
@@ -129,7 +131,7 @@ $today = \Carbon\Carbon::now();
                                 <span>  
                                 <!-- {{ (!is_null($odd[0]->score_event_id)) ? 'ATS' : 'ATS' }} -->
                             @if ($odd[0]->league_id == 5 && ($odd[0]->final_score == 'N/A'))
-                            
+                            <!-- NOt sure if this is intentionally blank -->
                             @else
                             ATS
                             @endif
@@ -187,10 +189,12 @@ $today = \Carbon\Carbon::now();
                     highlight-high-score
                     @endif
                     ">
-                        @if (!is_null($odd_team_data->score_event_id) && $odd_team_data->final_score !== 'N/A')
-                        {{ $odd_team_data->half_time_score}}
+                        @if($odd_team_data->isNotHt == 1 && $odd_team_data->final_score !== 'N/A' && $odd_team_data->current_score !== 'N/A')
+                        {{$odd_team_data->half_time_score}}
+                        @elseif (!is_null($odd_team_data->score_event_id) && $odd_team_data->isNotHt == 0 && $odd_team_data->final_score !== 'N/A')
+                        {{ $odd_team_data->current_score}}
                         @else
-                        {{$odd_team_data->current_score == 'N/A' ? '' : $odd_team_data->current_score}}
+                        {{$odd_team_data->final_score == 'N/A' ? '' : $odd_team_data->final_score}}
                         @endif
                         </span>
                         </div>
@@ -202,9 +206,9 @@ $today = \Carbon\Carbon::now();
                            
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
                          
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY')
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5)
                            PERIOD
-                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME')
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5)
                            {{$odd_team_data->current_period}} 
                             @else
                                 @if($odd_team_data->side == 'AWAY')
