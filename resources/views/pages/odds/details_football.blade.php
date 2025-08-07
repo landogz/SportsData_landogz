@@ -143,11 +143,28 @@ $today = \Carbon\Carbon::now('America/New_York');
                             <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
                             @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
                             {{ $odd_team_data->final_score }}
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY')
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
+                           
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
+                         
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5)
                            PERIOD
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME')
-                            {{$odd_team_data->current_period}}
-                        
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5)
+                           {{$odd_team_data->current_period}} 
+                            @else
+                                @if($odd_team_data->side == 'AWAY')
+                                    @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'TOP')
+                                    {{$odd_team_data->current_period}} 
+                                    @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'TOP')
+                                    {{$odd_team_data->current_time}}
+                                    @endif
+                                @else
+                                @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @endif
+                                @endif
                             @endif
                             </span>
                         </div>

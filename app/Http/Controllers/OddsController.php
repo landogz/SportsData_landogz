@@ -76,6 +76,7 @@ class OddsController extends Controller
             $odd['nhlpuckline']             = 'N/A';
             $odd['nhlpuckline2']             = 'N/A';
             $odd['period_now']               = 'N/A';
+            $odd['isNotHt']                  = 'N/A';
             $odd['open_view'] = '';
             $odd['period'] = '';
             $odd['previous_score'] = '';
@@ -1279,17 +1280,38 @@ if (!empty($periods)) {
                 $odd['period_score'] = (int)$current_away_score;
                 $odd['current_time'] = $current_time;
                 $odd['period_now'] = $latest_period_name;
+                if (in_array($latest_period_name, ['TOP 5TH', 'TOP 6TH', 'TOP 7TH', 'TOP 8TH']))
+                {
+                    $odd['isNotHt'] = 1;
+                }
+                else{
+                    $odd['isNotHt'] = 0;
+                }
             else:
                 $odd['current_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5 + (int)$bot6  + (int)$bot7 + (int)$bot8 + (int)$bot9);
                 $odd['period_score'] = (int)$current_home_score;
                 $odd['current_time'] = $current_time;
                 $odd['period_now'] = $latest_period_name;
+                if (in_array($latest_period_name, ['BOT 5TH', 'BOT 6TH', 'BOT 7TH', 'BOT 8TH']))
+                {
+                    $odd['isNotHt'] = 1;
+                }
+                else{
+                    $odd['isNotHt'] = 0;
+                }
             endif;
         endif;
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
             $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 ) ;
             $odd['current_period'] = $gamecurrentperiod;
+            if (in_array($latest_period_name, ['TOP 5TH', 'TOP 6TH', 'TOP 7TH', 'TOP 8TH']))
+            {
+                $odd['isNotHt'] = 1;
+            }
+            else{
+                $odd['isNotHt'] = 0;
+            }
         endif;
     }
     
