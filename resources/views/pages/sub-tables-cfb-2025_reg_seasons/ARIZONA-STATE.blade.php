@@ -238,7 +238,7 @@
      <tr>
                 <td class="first-column">@ Utah •</td>
                 <td class="categories-border-right">10/11</td>
-                <td colspan="3" style="color: black !important;">1-4 L5</td>
+                <td colspan="2" style="color: black !important;">1-4 L5</td>
                 <td colspan="3" style="color: black !important;">14-1 ATS Game Six</td>
             </tr>
      <tr>

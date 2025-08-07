@@ -281,7 +281,7 @@
      <tr>
                 <td class="first-column">SYRACUSE</td>
                 <td class="categories-border-right">11/22</td>
-                <td colspan="3" style="color: black !important;">3-1 L4</td>
+                <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">4-0 SUATS Game Eleven</td>
             </tr>
      <tr>

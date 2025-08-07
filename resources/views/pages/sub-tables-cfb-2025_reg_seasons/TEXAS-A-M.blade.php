@@ -253,7 +253,7 @@
      <tr>
                 <td class="first-column">@ LSU •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;">2-8 L10</td>
+                <td colspan="2" style="color: black !important;">2-8 L10</td>
                 <td colspan="3" style="color: black !important;">5-1 OU Game Eight</td>
             </tr>
      <tr>

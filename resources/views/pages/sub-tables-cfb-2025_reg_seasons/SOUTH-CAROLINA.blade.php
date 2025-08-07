@@ -292,7 +292,7 @@
      <tr>
                 <td class="first-column">CLEMSON •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;"></td>
+                <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">2-6 ATS Game Twelve</td>
             </tr>
 

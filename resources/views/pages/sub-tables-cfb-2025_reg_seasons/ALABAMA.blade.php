@@ -240,7 +240,7 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ S Carolina •</td>
                 <td class="categories-border-right">10/25</td>
-                <td colspan="3" style="color: black !important;">1-5 L6</td>
+                <td colspan="2" style="color: black !important;">1-5 L6</td>
                 <td colspan="3" style="color: black !important;">9-0 ATS Game Eight</td>
             </tr>
      <tr>
@@ -270,7 +270,7 @@ padding: 0px 5px !important;
      <tr>
                 <td class="first-column">@ Auburn •</td>
                 <td class="categories-border-right">11/29</td>
-                <td colspan="3" style="color: black !important;">0-4 L4 A</td>
+                <td colspan="2" style="color: black !important;">0-4 L4 A</td>
                 <td colspan="3" style="color: black !important;">2-6-1 ATS Game Twelve</td>
             </tr>
             
