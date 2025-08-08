@@ -281,7 +281,7 @@
                 <td colspan="3" style="color: black !important;">5-0 ATS Game Eleven</td>
             </tr>
      <tr>
-                <td class="first-column">N'WESTERN</td>
+                <td class="first-column">N'WESTERN •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

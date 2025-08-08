@@ -270,19 +270,19 @@
                 <td colspan="3" style="color: black !important;">7-0 SUATS Game Nine</td>
             </tr>
      <tr>
-                <td class="first-column">MINNESOTA</td>
+                <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">11/15</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ USC</td>
+                <td class="first-column">@ USC •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Washington</td>
+                <td class="first-column">@ Washington •</td>
                 <td class="categories-border-right">11/29</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

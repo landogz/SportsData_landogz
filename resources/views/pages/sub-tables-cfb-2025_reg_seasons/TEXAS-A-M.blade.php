@@ -215,7 +215,7 @@
                 <td colspan="3" style="color: black !important;">0-4 ATS Game Two</td>
             </tr>
      <tr>
-                <td class="first-column">@ Notre Dame •</td>
+                <td class="first-column">@ Notre Dame</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">5-0 SUATS Game Three</td>

@@ -249,7 +249,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">MINNESOTA</td>
+                <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="3" style="color: black !important;">6-1 L7</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -273,7 +273,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">MICH STATE</td>
+                <td class="first-column">MICH STATE •</td>
                 <td class="categories-border-right">11/22</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

@@ -223,7 +223,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">S CAROLINA</td>
+                <td class="first-column">S CAROLINA •</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="3" style="color: black !important;">6-0 L6</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -253,7 +253,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Vanderbilt</td>
+                <td class="first-column">@ Vanderbilt •</td>
                 <td class="categories-border-right">10/25</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

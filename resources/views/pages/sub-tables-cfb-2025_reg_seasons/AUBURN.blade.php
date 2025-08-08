@@ -230,13 +230,13 @@
                 <td colspan="3" style="color: black !important;">2-11 ATS Game Three</td>
             </tr>
      <tr>
-                <td class="first-column">@ Oklahoma</td>
+                <td class="first-column">@ Oklahoma •</td>
                 <td class="categories-border-right">09/20</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-5 ATS Game Four</td>
             </tr>
      <tr>
-                <td class="first-column">@ Texas A&M</td>
+                <td class="first-column">@ Texas A&M •</td>
                 <td class="categories-border-right">09/27</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">5-1 ATS Game Five</td>

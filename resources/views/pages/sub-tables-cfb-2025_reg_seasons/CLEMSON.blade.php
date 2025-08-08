@@ -214,7 +214,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ Georgia Tech</td>
+                <td class="first-column">@ Georgia Tech •</td>
                 <td class="categories-border-right">09/13</td>
                 <td colspan="3" style="color: black !important;">5-1 L6</td>
                 <td colspan="3" style="color: black !important;"></td>
@@ -232,7 +232,7 @@
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
-                <td class="first-column">@ N Carolina</td>
+                <td class="first-column">@ N Carolina •</td>
                 <td class="categories-border-right">10/04</td>
                 <td colspan="2" style="color: black !important;">3-1 L4</td>
                 <td colspan="3" style="color: black !important;">14-0 SU Game Five</td>

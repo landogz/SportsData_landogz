@@ -233,7 +233,7 @@
                 <td colspan="3" style="color: black !important;">1-6 ATS Game Four</td>
             </tr>
      <tr>
-                <td class="first-column">W VIRGINIA</td>
+                <td class="first-column">W VIRGINIA •</td>
                 <td class="categories-border-right">10/03</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;"></td>

@@ -242,7 +242,7 @@
                 <td colspan="3" style="color: black !important;">14-1 ATS Game Six</td>
             </tr>
      <tr>
-                <td class="first-column">TEXAS TECH</td>
+                <td class="first-column">TEXAS TECH •</td>
                 <td class="categories-border-right">10/18</td>
                 <td colspan="2" style="color: black !important;"></td>
                 <td colspan="3" style="color: black !important;">0-6 SU Game Seven</td>
