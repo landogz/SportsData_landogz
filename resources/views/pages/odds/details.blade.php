@@ -189,13 +189,16 @@ $today = \Carbon\Carbon::now();
                     highlight-high-score
                     @endif
                     ">
-                        @if($odd_team_data->isNotHt == 1 && $odd_team_data->final_score !== 'N/A' && $odd_team_data->current_score !== 'N/A')
-                        {{$odd_team_data->half_time_score}}
-                        @elseif (!is_null($odd_team_data->score_event_id) && $odd_team_data->isNotHt == 0 && $odd_team_data->final_score !== 'N/A')
+                    @if($odd_team_data->isHt == 0 && $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
+                  
+                        @elseif (!is_null($odd_team_data->score_event_id) && $odd_team_data->isHt == 0 && $odd_team_data->final_score == 'N/A')
+                        {{ $odd_team_data->half_time_score}}
+                        @elseif (!is_null($odd_team_data->score_event_id) && $odd_team_data->isHt == 1 && $odd_team_data->final_score !== 'N/A')
                         {{ $odd_team_data->current_score}}
                         @else
-                        {{$odd_team_data->final_score == 'N/A' ? '' : $odd_team_data->final_score}}
+                        {{$odd_team_data->final_score == 'N/A' ? '' : $odd_team_data->half_time_score}} 
                         @endif
+                        
                         </span>
                         </div>
                         <div class="desktop-container21">
