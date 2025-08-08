@@ -76,7 +76,7 @@ class OddsController extends Controller
             $odd['nhlpuckline']             = 'N/A';
             $odd['nhlpuckline2']             = 'N/A';
             $odd['period_now']               = 'N/A';
-            $odd['isNotHt']                  = 'N/A';
+            $odd['isHt']                  = 'N/A';
             $odd['open_view'] = '';
             $odd['period'] = '';
             $odd['previous_score'] = '';
@@ -1211,7 +1211,7 @@ if (!empty($periods)) {
                 endif;
 
             elseif(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-               
+                
                 if(strtoupper($game_period->name) == '1ST Q'):
                     $gamecurrentperiod = $game_period->name;
                     if($odd->side == 'AWAY'):
@@ -1245,7 +1245,7 @@ if (!empty($periods)) {
                         $qt4 = $game_period->home_score;
                     endif;
                     $ht_period = 0;
-
+                    $odd['current_score'] = ((int)$qt1 + (int)$qt2  + (int)$qt3  + (int)$qt4 ) ;
                 endif;
 
             elseif((int)$odd->league_id == 7):
@@ -1253,9 +1253,9 @@ if (!empty($periods)) {
                 if((int)$game_period->period_id == 230):
                     
                     if($odd->rot == $odd->away_rot):
-                        $odd['half_time_score'] = $game_period->away_score;
+                        $odd['current_score'] = $game_period->away_score;
                     else:
-                        $odd['half_time_score'] = $game_period->home_score;
+                        $odd['current_score'] = $game_period->home_score;
                     endif;
                 endif;
 
@@ -1263,9 +1263,9 @@ if (!empty($periods)) {
                 $gamecurrentperiod = $game_period->name;
                 if((int)$game_period->period_id == 240):
                     if($odd->rot == $odd->away_rot):
-                        $odd['half_time_score'] = $game_period->away_score;
+                        $odd['current_score'] = $game_period->away_score;
                     else:
-                        $odd['half_time_score'] = $game_period->home_score;
+                        $odd['current_score'] = $game_period->home_score;
                     endif;
                 endif;
 
@@ -1282,10 +1282,10 @@ if (!empty($periods)) {
                 $odd['period_now'] = $latest_period_name;
                 if (in_array($latest_period_name, ['TOP 5TH', 'TOP 6TH', 'TOP 7TH', 'TOP 8TH']))
                 {
-                    $odd['isNotHt'] = 1;
+                    $odd['isHt'] = 1;
                 }
                 else{
-                    $odd['isNotHt'] = 0;
+                    $odd['isHt'] = 0;
                 }
             else:
                 $odd['current_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5 + (int)$bot6  + (int)$bot7 + (int)$bot8 + (int)$bot9);
@@ -1294,23 +1294,24 @@ if (!empty($periods)) {
                 $odd['period_now'] = $latest_period_name;
                 if (in_array($latest_period_name, ['BOT 5TH', 'BOT 6TH', 'BOT 7TH', 'BOT 8TH']))
                 {
-                    $odd['isNotHt'] = 1;
+                    $odd['isHt'] = 1;
                 }
                 else{
-                    $odd['isNotHt'] = 0;
+                    $odd['isHt'] = 0;
                 }
             endif;
         endif;
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
-            $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 ) ;
+            // $odd['half_time_score'] = ((int)$qt1 + (int)$qt2 ) ;
+
             $odd['current_period'] = $gamecurrentperiod;
-            if (in_array($latest_period_name, ['TOP 5TH', 'TOP 6TH', 'TOP 7TH', 'TOP 8TH']))
+            if (in_array($latest_period_name, ['1st Q', '2nd Q']))
             {
-                $odd['isNotHt'] = 1;
+                $odd['isHt'] = 1;
             }
             else{
-                $odd['isNotHt'] = 0;
+                $odd['isHt'] = 0;
             }
         endif;
     }
