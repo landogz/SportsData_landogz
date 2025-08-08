@@ -190,7 +190,7 @@
             <tr style="background-color: #4495D1;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>

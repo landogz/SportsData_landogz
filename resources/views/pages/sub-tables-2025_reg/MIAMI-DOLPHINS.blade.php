@@ -190,134 +190,152 @@
             <tr style="background-color: #005778;color: #fff;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
-                <td colspan="3" style="color: white !important;">ATS SERIES</td>
+                <td colspan="2" style="color: white !important;">ATS SERIES</td>
                 
                 <td colspan="3" style="color: white !important;">GAME NO. MRT</td>
             </tr>
 
             
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">at Indianapolis</td>
+                <td class="categories-border-right">9/7</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
-            </tr>
-            
-
-            <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">NEW ENGLAND •</td>
+                <td class="categories-border-right">9/14</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ Buffalo • T</td>
+                <td class="categories-border-right">9/18</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">NY JETS • M</td>
+                <td class="categories-border-right">9/29</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ Carolina</td>
+                <td class="categories-border-right">10/5</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">LA CHARGERS</td>
+                <td class="categories-border-right">10/12</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ Cleveland</td>
+                <td class="categories-border-right">10/19</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ Atlanta</td>
+                <td class="categories-border-right">10/26</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">BALTIMORE T</td>
+                <td class="categories-border-right">10/30</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">BUFFALO •</td>
+                <td class="categories-border-right">11/9</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">n Washington *</td>
+                <td class="categories-border-right">11/16</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">OPEN DATE</td>
+                <td class="categories-border-right">11/23</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">NEW ORLEANS</td>
+                <td class="categories-border-right">11/30</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ NY Jets •</td>
+                <td class="categories-border-right">12/7</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">@ Pittsburgh M</td>
+                <td class="categories-border-right">12/15</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">CINCINNATI</td>
+                <td class="categories-border-right">12/21</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
             
 
             <tr>
-                <td class="first-column">&nbsp;</td>
-                <td>&nbsp;</td>
-                <td colspan="6">&nbsp;</td>
+                <td class="first-column">TAMPA BAY</td>
+                <td class="categories-border-right">12/28</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
+            </tr>
+            
+
+            <tr>
+                <td class="first-column">@ New England •</td>
+                <td class="categories-border-right">1/4</td>
+                <td colspan="2" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">&nbsp;</td>
             </tr>
        
          

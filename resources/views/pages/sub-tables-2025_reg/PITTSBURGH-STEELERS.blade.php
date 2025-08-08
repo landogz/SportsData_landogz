@@ -190,7 +190,7 @@
             <tr class="site-foe-pitts">
                 <td class="first-column"></td>
                 <td>DATE</td>
-                <td colspan="3">ATS SERIES</td>
+                <td colspan="2">ATS SERIES</td>
                 
                 <td colspan="3">GAME NO. MRT</td>
             </tr>
