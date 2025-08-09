@@ -217,9 +217,9 @@ $today = \Carbon\Carbon::now();
                         <div class="desktop-container22">
                             
                             <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
-                            @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5)
-                           PERIOD
-                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5)
+                            @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '4th Q']))
+                            {{$odd_team_data->current_period}} 
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '3rd Q']))
                            {{$odd_team_data->current_period}} 
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A'  && $odd_team_data->league_id == 5)
                                 @if($odd_team_data->side == 'AWAY')
@@ -235,7 +235,7 @@ $today = \Carbon\Carbon::now();
                                 {{$odd_team_data->current_period}}
                                 @endif
                                 @endif
-                            @endif
+                            @endif 
 
                                 @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                     @if($odd_team_data->ovun_result !== 'under')
