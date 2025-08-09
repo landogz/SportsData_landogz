@@ -1282,10 +1282,10 @@ if (!empty($periods)) {
                 $odd['period_now'] = $latest_period_name;
                 if (in_array($latest_period_name, ['TOP 5TH', 'TOP 6TH', 'TOP 7TH', 'TOP 8TH']))
                 {
-                    $odd['isHt'] = 1;
+                    $odd['isHt'] = 0;
                 }
                 else{
-                    $odd['isHt'] = 0;
+                    $odd['isHt'] = 1;
                 }
             else:
                 $odd['current_score'] = ((int)$bot1 + (int)$bot2 + (int)$bot3 + (int)$bot4 + (int)$bot5 + (int)$bot6  + (int)$bot7 + (int)$bot8 + (int)$bot9);
@@ -1294,10 +1294,10 @@ if (!empty($periods)) {
                 $odd['period_now'] = $latest_period_name;
                 if (in_array($latest_period_name, ['BOT 5TH', 'BOT 6TH', 'BOT 7TH', 'BOT 8TH']))
                 {
-                    $odd['isHt'] = 1;
+                    $odd['isHt'] = 0;
                 }
                 else{
-                    $odd['isHt'] = 0;
+                    $odd['isHt'] = 1;
                 }
             endif;
         endif;
