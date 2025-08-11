@@ -224,7 +224,7 @@
                 <td class="first-column">INDIANAPOLIS</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-5 ATS Game Four</td>
             </tr>
             
 
@@ -240,7 +240,7 @@
                 <td class="first-column">@ Baltimore</td>
                 <td class="categories-border-right">10/12</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-7 OU Game Six</td>
             </tr>
             
 
@@ -288,7 +288,7 @@
                 <td class="first-column">TAMPA BAY</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-6 ATS Game Eleven</td>
             </tr>
             
 
@@ -296,7 +296,7 @@
                 <td class="first-column">@ Carolina</td>
                 <td class="categories-border-right">11/30</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">8-0 ATS Game Twelve</td>
             </tr>
             
 
@@ -304,7 +304,7 @@
                 <td class="first-column">@ Arizona •</td>
                 <td class="categories-border-right">12/7</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-0 ATS Game Thirteen</td>
             </tr>
             
 
@@ -369,7 +369,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>LA RAMS Q4 TENDENCIES</h6>
+                <h6>LA RAMS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

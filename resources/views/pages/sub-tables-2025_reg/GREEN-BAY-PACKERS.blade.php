@@ -206,7 +206,7 @@
                 <td class="first-column">WASHINGTON T</td>
                 <td class="categories-border-right">9/11</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">7-0 ATS Game Two</td>
             </tr>
             
 
@@ -214,7 +214,7 @@
                 <td class="first-column">@ Cleveland</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-0 SUATS Game Three</td>
             </tr>
             
 
@@ -246,7 +246,7 @@
                 <td class="first-column">@ Arizona</td>
                 <td class="categories-border-right">10/19</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-5-1 OU Game Six</td>
             </tr>
             
 
@@ -262,7 +262,7 @@
                 <td class="first-column">CAROLINA</td>
                 <td class="categories-border-right">11/2</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Eight</td>
             </tr>
             
 
@@ -286,7 +286,7 @@
                 <td class="first-column">MINNESOTA •</td>
                 <td class="categories-border-right">11/23</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">5-0 OU Game Eleven</td>
             </tr>
             
 
@@ -294,7 +294,7 @@
                 <td class="first-column">@ Detroit • T</td>
                 <td class="categories-border-right">11/27</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">5-1 ATS Game Twelve</td>
             </tr>
             
 
@@ -364,7 +364,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>PACKERS Q4 TENDENCIES</h6>
+                <h6>PACKERS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">

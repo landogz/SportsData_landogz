@@ -366,7 +366,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>CARDINALS Q4 TENDENCIES</h6>
+                <h6>CARDINALS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
