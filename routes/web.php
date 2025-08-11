@@ -93,6 +93,10 @@ Route::get('/nflmatchuptom', function () {
 Route::get('/lobby', function () {
     return view('pages.lobby');
 });
+Route::get('/lobbyNfl', function () {
+    return view('pages.lobbynfl');
+});
+
 
 
 Route::post('/getLogo', [MatchupController::class, 'getLogo']);
