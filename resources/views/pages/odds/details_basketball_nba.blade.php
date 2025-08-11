@@ -136,13 +136,26 @@ if($startOfWeek == null){
                   // Initialize the highest score variable
                   $highestScore = 0;
                   $highestScore_half = 0;
+                  $highestCount = 0;
 
-                  // Find the highest score in the loop
-                  foreach ($odd as $odd_team_data) {
-                      if (!empty($odd_team_data->final_score) && $odd_team_data->final_score !== 'N/A') {
-                          $highestScore = max($highestScore, $odd_team_data->final_score);
-                      }
-                  }
+// Find the highest score in the loop
+foreach ($odd as $odd_team_data) {
+if (!empty($odd_team_data->final_score) &&
+$odd_team_data->final_score !== 'N/A' &&
+is_numeric($odd_team_data->final_score)) {
+
+$score = (int)$odd_team_data->final_score;
+
+if ($score > $highestScore) {
+// Found a new highest, reset count
+$highestScore = $score;
+$highestCount = 1;
+} elseif ($score === $highestScore) {
+// Same as current highest, increment count
+$highestCount++;
+}
+}
+}
 
                   foreach ($odd as $odd_team_data) {
                       if (!empty($odd_team_data->half_time_score) && $odd_team_data->half_time_score !== 'N/A') {
@@ -187,7 +200,7 @@ if($startOfWeek == null){
                             </span>
                         </div>
                         <div class="desktop-container21">
-                            <span class="desktop-text19 {{ $odd_team_data->final_score == $highestScore ? 'highlight-high-score' : '' }}">
+                        <span class="desktop-text19 {{ ($odd_team_data->final_score == $highestScore && $highestCount === 1) ? 'highlight-high-score' : '' }}">
                             @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
                             {{ $odd_team_data->final_score }}
                             @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
