@@ -21,6 +21,7 @@ class GameModel {
           allGamesEntries,
           // searchParams.date
           '2025-03-08'
+          // '2025-01-18'
         );
         console.dir(allGamesEntriesFilteredByDate);
 
