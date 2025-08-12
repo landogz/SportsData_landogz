@@ -161,7 +161,7 @@
 
         <div>
             <h6>NY GIANTS • NFC EAST</h6>
-            <small>2023 • 6-11 | 3rd • 2024 Win Total: 5.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 5.5</small>
         </div>
 
         <div>
@@ -396,7 +396,7 @@
 
     <div class="tendencies-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>NY GIANTS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>NY GIANTS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -448,7 +448,7 @@
     </div>
 
     <div class="border-blue-solid-header">
-        <h6>NY GIANTS DIVISION DATA SINCE 2020</h6>
+        <h6>NY GIANTS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-red-solid-header-between mt-2">

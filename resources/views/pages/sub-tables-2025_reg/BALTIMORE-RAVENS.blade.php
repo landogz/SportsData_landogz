@@ -162,7 +162,7 @@
 
         <div>
             <h6>BALTIMORE RAVENS • AFC NORTH</h6>
-            <small>2023 • 13-4 | 1st • Win Total: 11.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 11.5</small>
         </div>
 
         <div>
@@ -175,12 +175,12 @@
     <table>
         <thead>
             <tr>
-                <th class="categories-border-right-header">SITE/FOE</th>
-                <th class="categories-border-right-header">DATE</th>
-                <th class="categories-border-right-header">SU</th>
-                <th class="categories-border-right-header">PF-PA</th>
-                <th class="categories-border-right-header">LINE</th>
-                <th class="categories-border-right-header">ROLE</th>
+                <th class="categories-border-right">SITE/FOE</th>
+                <th class="categories-border-right">DATE</th>
+                <th class="categories-border-right">SU</th>
+                <th class="categories-border-right">PF-PA</th>
+                <th class="categories-border-right">LINE</th>
+                <th class="categories-border-right">ROLE</th>
                 <th colspan="2">OU RESULTS</th>
 
             </tr>
@@ -372,7 +372,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>RAVENS Q4 TENDENCIES</h6>
+                <h6>RAVENS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -399,7 +399,7 @@
 
     <div class="tendencies-light-brown-light-purple-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>RAVENS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>RAVENS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -451,7 +451,7 @@
     </div>
 
     <div class="border-light-brown-light-purple-solid-header">
-        <h6>RAVENS DIVISION DATA SINCE 2020</h6>
+        <h6>RAVENS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-brown-light-purple-solid-header-between mt-2">

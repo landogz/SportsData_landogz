@@ -161,7 +161,7 @@
 
         <div>
             <h6>ARIZONA CARDINALS • NFC WEST</h6>
-            <small>2023 • 4-13 | 4th • 2024 Win Total: 8.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 8.5</small>
         </div>
 
         <div>
@@ -393,7 +393,7 @@
 
     <div class="tendencies-light-gold-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>CARDINALS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -445,7 +445,7 @@
     </div>
 
     <div class="border-light-gold-red-solid-header">
-        <h6>CARDINALS DIVISION DATA SINCE 2020</h6>
+        <h6>CARDINALS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-gold-red-solid-header-between mt-2">

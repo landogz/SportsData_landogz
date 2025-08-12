@@ -161,7 +161,7 @@
 
         <div>
             <h6>CINCINNATI BENGALS • AFC NORTH</h6>
-            <small>2023 • 0-0 | 0th • Win Total: 10</small>
+            <small>2025 • 0-0 | 0th • Win Total: 10</small>
         </div>
 
         <div>
@@ -366,7 +366,7 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>BENGALS Q4 TENDENCIES</h6>
+                <h6>BENGALS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
@@ -393,7 +393,7 @@
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BENGALS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>BENGALS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -445,7 +445,7 @@
     </div>
 
     <div class="border-light-orange-with-dark-color-solid-header">
-        <h6>BENGALS DIVISION DATA SINCE 2020</h6>
+        <h6>BENGALS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-light-orange-with-dark-color-solid-header-between mt-2">

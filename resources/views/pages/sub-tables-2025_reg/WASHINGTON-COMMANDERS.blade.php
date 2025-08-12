@@ -160,7 +160,7 @@
 
         <div>
             <h6>WASHINGTON COMMANDERS • NFC EAST</h6>
-            <small>2023 • 4-13 | 4th • 2024 Win Total: 9.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
@@ -381,7 +381,7 @@
 
     <div class="tendencies-red-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>COMMANDERS  ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>COMMANDERS  ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -433,7 +433,7 @@
     </div>
 
     <div class="border-red-yellow-solid-header">
-        <h6>COMMANDERS  DIVISION DATA SINCE 2020</h6>
+        <h6>COMMANDERS  DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-red-yellow-solid-header-between mt-2">

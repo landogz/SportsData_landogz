@@ -154,20 +154,20 @@
 <div class="pure-dark-purple-with-crimson-red-table">
     <div class="border-pure-dark-purple-with-crimson-red-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 117</h6>
+            <h6>OYPR: 4.5</h6>
+            <h6>PASS: 209</h6>
         </div>
 
         <div>
             <h6>HOUSTON TEXANS • AFC SOUTH</h6>
-            <small>2023 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 107</h6>
+            <h6>DYPR: 4.2</h6>
+            <h6>PASS: 199</h6>
         </div>
     </div>
 
@@ -207,7 +207,7 @@
                 <td class="first-column">TAMPA BAY M</td>
                 <td class="categories-border-right">9/15</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">2-7 OU Game Two</td>
             </tr>
             
 
@@ -223,7 +223,7 @@
                 <td class="first-column">TENNESSEE •</td>
                 <td class="categories-border-right">9/28</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-5 ATS Game Four</td>
             </tr>
             
 
@@ -231,7 +231,7 @@
                 <td class="first-column">@ Baltimore</td>
                 <td class="categories-border-right">10/5</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-0 ATS Game Five</td>
             </tr>
             
 
@@ -255,7 +255,7 @@
                 <td class="first-column">SAN FRANCISCO</td>
                 <td class="categories-border-right">10/26</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-5 ATS Game Seven</td>
             </tr>
             
 
@@ -279,7 +279,7 @@
                 <td class="first-column">@ Tennessee •</td>
                 <td class="categories-border-right">11/16</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-5-1 OU Game Ten</td>
             </tr>
             
 
@@ -303,7 +303,7 @@
                 <td class="first-column">@ Kansas City</td>
                 <td class="categories-border-right">12/7</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">1-6-1 ATS Game Thirteen</td>
             </tr>
             
 
@@ -311,7 +311,7 @@
                 <td class="first-column">ARIZONA</td>
                 <td class="categories-border-right">12/14</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">6-0 ATS Game Fourteen</td>
             </tr>
             
 
@@ -335,7 +335,7 @@
                 <td class="first-column">INDIANAPOLIS •</td>
                 <td class="categories-border-right">1/4</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">5-0 ATS Game Seventeen</td>
             </tr>
        
          
@@ -366,26 +366,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>TEXANS Q4 TENDENCIES</h6>
+                <h6>TEXANS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>9-3 vs Foe off Away Game</h6>
+                <h6>1-9 Favorites</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-10 HF's off Su Win</h6>
+                <h6>2-11 off Su Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>5-16 off Su Ndiv Win</h6>
+                <h6>4-16 off Ndiv Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>10-21 vs Ndiv ( 3-11 500- )</h6>
+                <h6>1-6 vs Foe off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -393,95 +393,95 @@
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TEXANS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>TEXANS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
     <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between">
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Home</h6><h6>0-0</h6>
+                <h6>Home</h6><h6>16-18</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>0-0</h6>
+                <h6>H Fav</h6><h6>4-7</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Dog</h6><h6>0-0</h6>
+                <h6>H Dog</h6><h6>12-11</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>0-0</h6>
+                <h6>H Conf</h6><h6>13-13</h6>
             </div>
         </div>
          <div class="vr-custom-for-table"></div>
         <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-border">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>Away</h6><h6>0-0</h6>
+                <h6>Away</h6><h6>18-17</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>0-0</h6>
+                <h6>A Fav</h6><h6>3-5</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>0-0</h6>
+                <h6>A Dog</h6><h6>15-12</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>0-0</h6>
+                <h6>A Conf</h6><h6>14-12</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>H off Away</h6><h6>0-0</h6>
+                <h6>H off Away</h6><h6>12-15</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>2nd BB Home</h6><h6>0-0</h6>
+                <h6>2nd BB Home</h6><h6>4-3</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>A off Home</h6><h6>0-0</h6>
+                <h6>A off Home</h6><h6>15-13</h6>
             </div>
             <div class="tendecies-pure-dark-purple-with-crimson-red-wrapper-table-between-inside">
-                <h6>2nd BB Away</h6><h6>0-0</h6>
+                <h6>2nd BB Away</h6><h6>3-4</h6>
             </div>
         </div>
     </div>
 
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
-        <h6>TEXANS DIVISION DATA SINCE 2020</h6>
+        <h6>TEXANS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-pure-dark-purple-with-crimson-red-solid-header-between mt-2">
             <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>0-0</h6>
+                    <h6>H Favs</h6><h6>3-4</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>0-0</h6>
+                    <h6>H Dogs</h6><h6>3-4</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>0-0</h6>
+                    <h6>H vRvg</h6><h6>0-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>0-0</h6>
+                    <h6>A Favs</h6><h6>6-4</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>0-0</h6>
+                    <h6>A Dogs</h6><h6>1-4</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>0-0</h6>
+                    <h6>A wRvg</h6><h6>3-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>0-0</h6>
+                    <h6>Before Div</h6><h6>1-2</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>0-0</h6>
+                    <h6>2nd BB Div</h6><h6>8-1</h6>
                 </div>
                 <div class="border-pure-dark-purple-with-crimson-red-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>0-0</h6>
+                    <h6>After Div</h6><h6>5-1</h6>
                 </div>
             </div>
         </div>

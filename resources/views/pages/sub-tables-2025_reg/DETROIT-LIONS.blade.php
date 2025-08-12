@@ -390,7 +390,7 @@
 
     <div class="tendencies-sky-blue-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>LIONS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>LIONS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -442,7 +442,7 @@
     </div>
 
     <div class="border-sky-blue-solid-header">
-        <h6>LIONS DIVISION DATA SINCE 2020</h6>
+        <h6>LIONS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-sky-blue-solid-header-between mt-2">

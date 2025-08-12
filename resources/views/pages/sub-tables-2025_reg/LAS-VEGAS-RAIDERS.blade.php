@@ -154,20 +154,20 @@
 <div class="blue-light-gray-with-darker-table">
     <div class="border-blue-light-gray-with-darker-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 80</h6>
+            <h6>OYPR: 3.6</h6>
+            <h6>PASS: 223</h6>
         </div>
 
         <div>
             <h6>LAS VEGAS RAIDERS • AFC WEST</h6>
-            <small>2023 • 8-9 | 2nd • Win Total: 7</small>
+            <small>2025 • 0-0 | 0th • Win Total: 6.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 117</h6>
+            <h6>DYPR: 4.4</h6>
+            <h6>PASS: 216</h6>
         </div>
     </div>
 
@@ -215,7 +215,7 @@
                 <td class="first-column">@ Washington</td>
                 <td class="categories-border-right">9/21</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-8 ATS Game Three</td>
             </tr>
             
 
@@ -303,7 +303,7 @@
                 <td class="first-column">DENVER •</td>
                 <td class="categories-border-right">12/7</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">0-5-1 ATS Game Thirteen</td>
             </tr>
             
 
@@ -319,7 +319,7 @@
                 <td class="first-column">@ Houston</td>
                 <td class="categories-border-right">12/21</td>
                 <td colspan="2" style="color: black !important;">&nbsp;</td>
-                <td colspan="3" style="color: black !important;">&nbsp;</td>
+                <td colspan="3" style="color: black !important;">8-1 ATS Game Fifteen</td>
             </tr>
             
 
@@ -364,26 +364,26 @@
         </div>
         <div class="outline-tendencies-wrapper">
             <div class="outline-tendencies">
-                <h6>RAIDERS Q4 TENDENCIES</h6>
+                <h6>RAIDERS Q1 TENDENCIES</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>13-25 -500 off Home</h6>
+                <h6>10-4 off Fav Role vs Ndiv</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-19 -500 off ATS Win</h6>
+                <h6>6-18 vs Foe off $ATS Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>2-12 A vs Foe off BB Wins</h6>
+                <h6>3-14 vs Foe off Home Loss</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-9 -500 off Su Dog Win</h6>
+                <h6>2-10 vs Foe off Away Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -391,95 +391,95 @@
 
     <div class="tendencies-blue-light-gray-with-darker-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>RAIDERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>RAIDERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
     <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between">
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>Home</h6><h6>0-0</h6>
+                <h6>Home</h6><h6>18-14</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>0-0</h6>
+                <h6>H Fav</h6><h6>11-7</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>H Dog</h6><h6>0-0</h6>
+                <h6>H Dog</h6><h6>7-7</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>0-0</h6>
+                <h6>H Conf</h6><h6>14-10</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-border">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>Away</h6><h6>0-0</h6>
+                <h6>Away</h6><h6>15-20</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>0-0</h6>
+                <h6>A Fav</h6><h6>1-7</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>0-0</h6>
+                <h6>A Dog</h6><h6>14-13</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>0-0</h6>
+                <h6>A Conf</h6><h6>11-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>H off Away</h6><h6>0-0</h6>
+                <h6>H off Away</h6><h6>13-12</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>2nd BB Home</h6><h6>0-0</h6>
+                <h6>2nd BB Home</h6><h6>5-2</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>A off Home</h6><h6>0-0</h6>
+                <h6>A off Home</h6><h6>11-12</h6>
             </div>
             <div class="tendecies-blue-light-gray-with-darker-wrapper-table-between-inside">
-                <h6>2nd BB Away</h6><h6>0-0</h6>
+                <h6>2nd BB Away</h6><h6>4-8</h6>
             </div>
         </div>
     </div>
 
     <div class="border-blue-light-gray-with-darker-solid-header">
-        <h6>RAIDERS DIVISION DATA SINCE 2020</h6>
+        <h6>RAIDERS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-blue-light-gray-with-darker-solid-header-between mt-2">
             <div class="border-blue-light-gray-with-darker-solid-header-between-white">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>0-0</h6>
+                    <h6>H Favs</h6><h6>3-4</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>0-0</h6>
+                    <h6>H Dogs</h6><h6>3-6</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>0-0</h6>
+                    <h6>H vRvg</h6><h6>1-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-light-gray-with-darker-solid-header-between-white">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>0-0</h6>
+                    <h6>A Favs</h6><h6>4-8</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
                     <h6>A Dogs</h6><h6>0-0</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>0-0</h6>
+                    <h6>A wRvg</h6><h6>6-6</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>0-0</h6>
+                    <h6>Before Div</h6><h6>3-2</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>0-0</h6>
+                    <h6>2nd BB Div</h6><h6>10-10</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>0-0</h6>
+                    <h6>After Div</h6><h6>3-0</h6>
                 </div>
             </div>
         </div>

@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW ORLEANS SAINTS • NFC SOUTH</h6>
-            <small>2023 • 9-8 | 2nd • 2024 Win Total: 6</small>
+            <small>2025 • 0-0 | 0th • Win Total: 6</small>
         </div>
 
         <div>
@@ -381,7 +381,7 @@
 
     <div class="tendencies-gold-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>SAINTS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>SAINTS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -433,7 +433,7 @@
     </div>
 
     <div class="border-gold-black-solid-header">
-        <h6>SAINTS DIVISION DATA SINCE 2020</h6>
+        <h6>SAINTS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-gold-black-solid-header-between mt-2">

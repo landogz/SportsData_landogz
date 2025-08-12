@@ -406,7 +406,7 @@
 
     <div class="tendencies-red-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>FALCONS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>FALCONS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -458,7 +458,7 @@
     </div>
 
     <div class="border-red-black-solid-header">
-        <h6>FALCONS DIVISION DATA SINCE 2020</h6>
+        <h6>FALCONS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-red-black-solid-header-between mt-2">

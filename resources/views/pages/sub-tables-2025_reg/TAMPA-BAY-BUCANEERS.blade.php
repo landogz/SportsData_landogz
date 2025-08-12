@@ -158,7 +158,7 @@
 
         <div>
             <h6>TAMPA BAY BUCANEERS • NFC SOUTH</h6>
-            <small>2023 • 9-8 | 1st • 2024 Win Total: 9.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
@@ -391,7 +391,7 @@
 
     <div class="tendencies-red-brown-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>TB BUCS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>TB BUCS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -443,7 +443,7 @@
     </div>
 
     <div class="border-red-brown-solid-header">
-        <h6>TB BUCS DIVISION DATA SINCE 2020</h6>
+        <h6>TB BUCS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-red-brown-solid-header-between mt-2">

@@ -161,7 +161,7 @@
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2023 • 7-10 | 4th • 2024 Win Total: 8.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 8.5</small>
         </div>
 
         <div>
@@ -397,7 +397,7 @@
 
     <div class="tendencies-orange-violet-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>BEARS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>BEARS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -449,7 +449,7 @@
     </div>
 
     <div class="border-orange-violet-solid-header">
-        <h6>BEARS DIVISION DATA SINCE 2020</h6>
+        <h6>BEARS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-orange-violet-solid-header-between mt-2">

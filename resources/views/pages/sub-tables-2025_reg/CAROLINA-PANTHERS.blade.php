@@ -161,7 +161,7 @@
 
         <div>
             <h6>CAROLINA PANTHERS • NFC SOUTH</h6>
-            <small>2023 • 2-15 | 4th • 2024 Win Total: 5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 5</small>
         </div>
 
         <div>
@@ -392,7 +392,7 @@
 
     <div class="tendencies-sky-blue-black-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>PANTHERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>PANTHERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -444,7 +444,7 @@
     </div>
 
     <div class="border-sky-blue-black-solid-header">
-        <h6>PANTHERS DIVISION DATA SINCE 2020</h6>
+        <h6>PANTHERS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-sky-blue-black-solid-header-between mt-2">

@@ -153,20 +153,20 @@
 <div class="green-yellow-table">
     <div class="border-green-yellow-outline-header">
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>OYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 145</h6>
+            <h6>OYPR: 4.7</h6>
+            <h6>PASS: 222</h6>
         </div>
 
         <div>
             <h6>GREEN BAY PACKERS • NFC NORTH</h6>
-            <small>2023 • 9-8 | 2nd • 2024 Win Total: 10</small>
+            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
-            <h6>RUSH: 0</h6>
-            <h6>DYPR: 0.0</h6>
-            <h6>PASS: 0</h6>
+            <h6>RUSH: 103</h6>
+            <h6>DYPR: 4.0</h6>
+            <h6>PASS: 210</h6>
         </div>
     </div>
 
@@ -368,22 +368,22 @@
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>7-2 off Su Fav Loss vs NFC</h6>
+                <h6>12-1 off Div Game</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>1-7 Favs vs Foe off Div</h6>
+                <h6>12-4 Away Games</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>3-8 off DD ATS Win</h6>
+                <h6>11-3 vs -500 Foes</h6>
                 <h6>( 0-0 )</h6>
             </div>
 
             <div class="tendecies-score-data-flex">
-                <h6>15-2 Ou Away w/ Rvg</h6>
+                <h6>10-4 vs Foes off Su Win</h6>
                 <h6>( 0-0 )</h6>
             </div>
         </div>
@@ -391,96 +391,95 @@
 
     <div class="tendencies-green-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>PACKERS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>PACKERS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
     <div class="tendecies-green-yellow-wrapper-table-between">
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>Home</h6><h6>0-0</h6>
+                <h6>Home</h6><h6>21-13</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H Fav</h6><h6>0-0</h6>
+                <h6>H Fav</h6><h6>16-11</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H Dog</h6><h6>0-0</h6>
+                <h6>H Dog</h6><h6>5-2</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H Conf</h6><h6>0-0</h6>
+                <h6>H Conf</h6><h6>16-8</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="tendecies-green-yellow-wrapper-table-between-border">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>Away</h6><h6>0-0</h6>
+                <h6>Away</h6><h6>19-19</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>A Fav</h6><h6>0-0</h6>
+                <h6>A Fav</h6><h6>5-12</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>A Dog</h6><h6>0-0</h6>
+                <h6>A Dog</h6><h6>14-7</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>A Conf</h6><h6>0-0</h6>
+                <h6>A Conf</h6><h6>14-14</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
         <div class="">
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>H off Away</h6><h6>0-0</h6>
+                <h6>H off Away</h6><h6>17-9</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>2nd BB Home</h6><h6>0-0</h6>
+                <h6>2nd BB Home</h6><h6>4-4</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>A off Home</h6><h6>0-0</h6>
+                <h6>A off Home</h6><h6>10-14</h6>
             </div>
             <div class="tendecies-green-yellow-wrapper-table-between-inside">
-                <h6>2nd BB Away</h6><h6>0-0</h6>
+                <h6>2nd BB Away</h6><h6>9-5</h6>
             </div>
         </div>
     </div>
 
     <div class="border-green-yellow-solid-header">
-        <h6>PACKERS DIVISION DATA SINCE 2020</h6>
+        <h6>PACKERS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-green-yellow-solid-header-between mt-2">
             <div class="border-green-yellow-solid-header-between-white">
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>0-0</h6>
+                    <h6>H Favs</h6><h6>5-3</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>0-0</h6>
+                    <h6>H Dogs</h6><h6>5-1</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>0-0</h6>
+                    <h6>H vRvg</h6><h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-green-yellow-solid-header-between-white">
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>0-0</h6>
+                    <h6>A Favs</h6><h6>6-3</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>0-0</h6>
+                    <h6>A Dogs</h6><h6>4-4</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>A wR</h6>
-                    <h6>3-2</h6>
+                    <h6>A wRvg</h6><h6>4-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>0-0</h6>
+                    <h6>Before Div</h6><h6>2-4</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>0-0</h6>
+                    <h6>2nd BB Div</h6><h6>4-2</h6>
                 </div>
                 <div class="border-green-yellow-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>0-0</h6>
+                    <h6>After Div</h6><h6>3-3</h6>
                 </div>
             </div>
         </div>

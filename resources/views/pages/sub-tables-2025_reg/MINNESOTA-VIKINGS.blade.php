@@ -161,7 +161,7 @@
 
         <div>
             <h6>MINNESOTA VIKINGS • NFC NORTH</h6>
-            <small>2023 • 7-10 | 3rd • 2024 Win Total: 8.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 8.5</small>
         </div>
 
         <div>
@@ -381,7 +381,7 @@
 
     <div class="tendencies-purple-yellow-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>VIKINGS ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>VIKINGS ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -433,7 +433,7 @@
     </div>
 
     <div class="border-purple-yellow-solid-header">
-        <h6>VIKINGS DIVISION DATA SINCE 2020</h6>
+        <h6>VIKINGS DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-purple-yellow-solid-header-between mt-2">

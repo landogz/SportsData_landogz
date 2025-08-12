@@ -160,7 +160,7 @@
 
         <div>
             <h6>PHILADELPHIA EAGLES • NFC EAST</h6>
-            <small>2023 • 2nd | 11-6 • 2024 Win Total: 11.5</small>
+            <small>2025 • 0-0 | 0th • Win Total: 11.5</small>
         </div>
 
         <div>
@@ -397,7 +397,7 @@
 
     <div class="tendencies-dark-light-green-wrapper">
         <div class="outline-tendencies w-100">
-            <h6>EAGLES ATS RESULTS VS ALL FOES SINCE 2020</h6>
+            <h6>EAGLES ATS RESULTS VS ALL FOES SINCE 2021</h6>
         </div>
     </div>
 
@@ -449,7 +449,7 @@
     </div>
 
     <div class="border-dark-light-green-solid-header">
-        <h6>EAGLES DIVISION DATA SINCE 2020</h6>
+        <h6>EAGLES DIVISION DATA SINCE 2021</h6>
         
 
         <div class="border-dark-light-green-solid-header-between mt-2">
