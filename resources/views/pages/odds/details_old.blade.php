@@ -214,15 +214,10 @@ $highestCount++;
                         </div>
                         <div class="desktop-container21">
                         <span class="desktop-text19 {{ ($odd_team_data->final_score == $highestScore && $highestCount === 1) ? 'highlight-high-score' : '' }}">
-                            @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
+                        @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
                             {{ $odd_team_data->final_score }}
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
-                           
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
-                         
-                           
                             @else
-                            {{ $odd_team_data->current_score}}
+                            {{ ''}}
                             @endif
                             
                             </span>
