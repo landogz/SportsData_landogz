@@ -90,7 +90,7 @@ $today = \Carbon\Carbon::now();
                         <div class="desktop-container14">
                             <span class="desktop-text09">
                             @if (($odd[0]->final_score == 'N/A'))
-                            Score
+                            1H
                         @elseif ($odd[0]->final_score !== 'N/A' && $odd[0]->league_id == 5)
                             F5
                         @elseif($odd[0]->final_score !== 'N/A' && $odd[0]->league_id !== 5)
@@ -188,8 +188,8 @@ $highestCount++;
                         </div>
                         <div class="desktop-container20">
                             <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">
-                            @if($odd_team_data->isHt == 'N/A' && $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
-                    {{''}}
+                            @if( $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
+                            {{ ''}}
                         @else 
                         {{ $odd_team_data->half_time_score}} 
                         @endif
@@ -197,27 +197,18 @@ $highestCount++;
                         </div>
                         <div class="desktop-container21">
                         <span class="desktop-text19 {{ ($odd_team_data->final_score == $highestScore && $highestCount === 1) ? 'highlight-high-score' : '' }}">
-                            @if(($odd_team_data->final_score !== 'N/A') || $odd_team_data->current_period == '1H')
+                        @if(($odd_team_data->final_score !== 'N/A'))
                             {{ $odd_team_data->final_score }}
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'AWAY')
-                           
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period == 'N/A' && $odd_team_data->side == 'HOME')
-                         
-                           
+                            @elseif($odd_team_data->final_score === 'N/A' && $odd_team_data->isHt === 0 && $odd_team_data->league_id != 5 && $odd_team_data->current_score !== 'N/A')
+                            {{$odd_team_data->current_score}}
+                            @elseif($odd_team_data->final_score === 'N/A' && in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']) && $odd_team_data->league_id === 5)
+                            {{$odd_team_data->current_score}}
                             @else
-                            {{ $odd_team_data->current_score}}
-                            @endif
-
-                            </span>
-                        </div>
-                        <div class="desktop-container22">
-                            
-                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
-                            @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']))
-                            {{$odd_team_data->current_period}} 
-                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '4th Q']))
+                            @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']) && $odd_team_data->isHt === 1)
+                            {{$odd_team_data->current_period}}  
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '4th Q']) && $odd_team_data->isHt === 1)
                            {{$odd_team_data->current_period}} 
-                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A'  && $odd_team_data->league_id == 5)
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A'  && $odd_team_data->league_id == 5 && !in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']))
                                 @if($odd_team_data->side == 'AWAY')
                                     @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'TOP')
                                     {{$odd_team_data->current_period}} 
@@ -232,6 +223,32 @@ $highestCount++;
                                 @endif
                                 @endif
                             @endif 
+                            @endif
+
+                            </span>
+                        </div>
+                        <div class="desktop-container22">
+                            
+                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
+                            @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']) && $odd_team_data->isHt === 0)
+                            {{$odd_team_data->current_period}} 
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '4th Q']) && $odd_team_data->isHt === 0)
+                           {{$odd_team_data->current_period}} 
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A'  && $odd_team_data->league_id == 5 && in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']))
+                                @if($odd_team_data->side == 'AWAY')
+                                    @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'TOP')
+                                    {{$odd_team_data->current_period}} 
+                                    @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'TOP')
+                                    {{$odd_team_data->current_time}}
+                                    @endif
+                                @else
+                                @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @endif
+                                @endif
+                            @endif  
                             @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                                 @if($odd_team_data->ovun_result !== 'under')
                                     <span style="margin-top: 8px;">
