@@ -161,7 +161,7 @@
 
         <div>
             <h6>PITTSBURGH STEELERS • AFC NORTH</h6>
-            <small>2021 • 10-7 | 2nd • Win Total: 8.5</small>
+            <small>2024 • 10-7 | 2nd • Win Total: 8.5</small>
         </div>
 
         <div>

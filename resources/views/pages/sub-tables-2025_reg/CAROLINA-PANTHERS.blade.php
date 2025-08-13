@@ -161,7 +161,7 @@
 
         <div>
             <h6>CAROLINA PANTHERS • NFC SOUTH</h6>
-            <small>2021 • 5-12 | 3rd • Win Total: 6.5</small>
+            <small>2024 • 5-12 | 3rd • Win Total: 6.5</small>
         </div>
 
         <div>

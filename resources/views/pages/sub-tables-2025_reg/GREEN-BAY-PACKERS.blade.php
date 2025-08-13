@@ -160,7 +160,7 @@
 
         <div>
             <h6>GREEN BAY PACKERS • NFC NORTH</h6>
-            <small>2021 • 11-6 | 3rd • Win Total: 9.5</small>
+            <small>2024 • 11-6 | 3rd • Win Total: 9.5</small>
         </div>
 
         <div>

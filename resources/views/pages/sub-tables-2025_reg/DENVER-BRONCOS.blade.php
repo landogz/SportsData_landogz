@@ -159,7 +159,7 @@
 
         <div>
             <h6>DENVER BRONCOS • AFC WEST</h6>
-            <small>2021 • 10-7 | 3rd • Win Total: 9</small>
+            <small>2024 • 10-7 | 3rd • Win Total: 9</small>
         </div>
 
         <div>

@@ -161,7 +161,7 @@
 
         <div>
             <h6>CINCINNATI BENGALS • AFC NORTH</h6>
-            <small>2021 • 9-8 | 3rd • Win Total: 10</small>
+            <small>2024 • 9-8 | 3rd • Win Total: 10</small>
         </div>
 
         <div>

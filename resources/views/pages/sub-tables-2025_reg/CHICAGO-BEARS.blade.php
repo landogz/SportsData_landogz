@@ -161,7 +161,7 @@
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2021 • 5-12 | 4th • Win Total: 8.5</small>
+            <small>2024 • 5-12 | 4th • Win Total: 8.5</small>
         </div>
 
         <div>

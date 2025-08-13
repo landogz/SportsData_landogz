@@ -162,7 +162,7 @@
 
         <div>
             <h6>ATLANTA FALCONS • NFC SOUTH</h6>
-            <small>2021 • 8-9 | 2nd • Win Total: 8</small>
+            <small>2024 • 8-9 | 2nd • Win Total: 8</small>
         </div>
 
         <div>

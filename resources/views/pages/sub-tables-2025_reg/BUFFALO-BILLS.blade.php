@@ -163,7 +163,7 @@
 
         <div>
             <h6>BUFFALO BILLS • AFC EAST</h6>
-            <small>2021 • 13-4 | 1st • Win Total: 11.5</small>
+            <small>2024 • 13-4 | 1st • Win Total: 11.5</small>
         </div>
 
         <div>

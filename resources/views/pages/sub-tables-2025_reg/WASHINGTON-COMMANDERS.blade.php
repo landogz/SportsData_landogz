@@ -160,7 +160,7 @@
 
         <div>
             <h6>WASHINGTON COMMANDERS • NFC EAST</h6>
-            <small>2021 • 12-5 | 2nd • Win Total: 9.5</small>
+            <small>2024 • 12-5 | 2nd • Win Total: 9.5</small>
         </div>
 
         <div>
