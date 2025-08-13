@@ -20,7 +20,7 @@
 
         <div>
             <h6>DALLAS COWBOYS • NFC EAST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 7.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 7.5</small>
         </div>
 
         <div>
@@ -227,7 +227,7 @@
 <div class="blue-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">COWBOYS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0 </h6>
+        <h6 class="fourteen-px">HOME: 6-3 • AWAY: 5-1 • FAVS: 6-3 • DOGS: 5-1 </h6>
         
     </div>
 
@@ -322,13 +322,13 @@
         <div class="border-blue-solid-header-between mt-2">
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>6-3</h6>
+                    <h6>H Favs</h6><h6>9-1</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>5-1</h6>
+                    <h6>H Dogs</h6><h6>1-1</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>6-3</h6>
+                    <h6>H vRvg</h6><h6>6-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
@@ -337,22 +337,22 @@
                     <h6>A Favs</h6><h6>5-1</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>6-3</h6>
+                    <h6>A Dogs</h6><h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>5-1</h6>
+                    <h6>A wRvg</h6><h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>9-1</h6>
+                    <h6>Before Div</h6><h6>14-9</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>1-1</h6>
+                    <h6>2nd BB Div</h6><h6>6-0</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>6-2</h6>
+                    <h6>After Div</h6><h6>16-7</h6>
                 </div>
             </div>
         </div>

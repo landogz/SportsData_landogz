@@ -160,7 +160,7 @@
 
         <div>
             <h6>CLEVELAND BROWNS • AFC NORTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 5.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 5.5</small>
         </div>
 
         <div>
@@ -357,7 +357,7 @@
 <div class="pure-orange-with-dark-color-solid-table">
     <div class="border-pure-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BROWNS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 4-3 • FAVS: 4-7 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-pure-orange-with-dark-color-wrapper">

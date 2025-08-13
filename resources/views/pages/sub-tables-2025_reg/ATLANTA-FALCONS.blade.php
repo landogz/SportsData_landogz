@@ -370,7 +370,7 @@
 <div class="red-black-solid-table">
     <div class="border-red-black-solid-header">
         <h6 class="fourteen-px">FALCONS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 4-6 • AWAY: 3-9 • FAVS: 3-5• DOGS: 4-10 </h6>
+        <h6 class="fourteen-px">HOME: 3-6 • AWAY: 4-2 • FAVS: 1-4 • DOGS: 6-5</h6>
     </div>
 
     <div class="tendencies-red-black-wrapper">

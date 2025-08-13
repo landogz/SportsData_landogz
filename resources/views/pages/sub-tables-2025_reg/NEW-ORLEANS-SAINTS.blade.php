@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW ORLEANS SAINTS • NFC SOUTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 6</small>
+            <small>2021 • 0-0 | 0th • Win Total: 6</small>
         </div>
 
         <div>
@@ -345,7 +345,7 @@
 <div class="gold-black-solid-table">
     <div class="border-gold-black-solid-header">
         <h6 class="fourteen-px">SAINTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 1-5 • AWAY: 3-5 • FAVS: 1-8 • DOGS: 5-2</h6>
     </div>
 
     <div class="tendencies-gold-black-wrapper">

@@ -162,7 +162,7 @@
 
         <div>
             <h6>LA RAMS • NFC WEST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 10</small>
+            <small>2021 • 0-0 | 0th • Win Total: 10</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <div class="light-blue-yellow-solid-table">
     <div class="border-light-blue-yellow-solid-header">
         <h6 class="fourteen-px">LA RAMS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 3-5 • FAVS: 3-4 • DOGS: 4-4</h6>
     </div>
 
     <div class="tendencies-light-blue-yellow-wrapper">

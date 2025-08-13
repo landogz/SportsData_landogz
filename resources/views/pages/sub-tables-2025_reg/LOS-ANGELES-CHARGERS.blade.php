@@ -161,7 +161,7 @@
 
         <div>
             <h6>LOS ANGELES CHARGERS • AFC WEST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
@@ -355,7 +355,7 @@
 <div class="yellow-orange-with-blueish-solid-table">
     <div class="border-yellow-orange-with-blueish-solid-header">
         <h6 class="fourteen-px">CHARGERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-3 • AWAY: 6-2 • FAVS: 6-4 • DOGS: 4-1</h6>
     </div>
 
     <div class="tendencies-yellow-orange-with-blueish-wrapper">

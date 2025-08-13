@@ -161,7 +161,7 @@
 
         <div>
             <h6>CHICAGO BEARS • NFC NORTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 8.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 8.5</small>
         </div>
 
         <div>
@@ -361,7 +361,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header">
         <h6 class="fourteen-px">BEARS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-1 • AWAY: 0-7 • FAVS: 4-1 • DOGS: 1-7</h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">

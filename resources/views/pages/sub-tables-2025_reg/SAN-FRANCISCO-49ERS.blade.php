@@ -158,7 +158,7 @@
 
         <div>
             <h6>SAN FRANCISCO 49ERS • NFC WEST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
         </div>
 
         <div>
@@ -353,7 +353,7 @@
 <div class="dark-red-light-brown-solid-table">
     <div class="border-dark-red-light-brown-solid-header">
         <h6 class="fourteen-px">49ERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-dark-red-light-brown-wrapper">

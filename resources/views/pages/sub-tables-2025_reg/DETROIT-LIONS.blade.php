@@ -160,7 +160,7 @@
 
         <div>
             <h6>DETROIT LIONS • NFC NORTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 10.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 11.5</small>
         </div>
 
         <div>
@@ -353,7 +353,7 @@
 <div class="sky-blue-solid-table">
     <div class="border-sky-blue-solid-header">
         <h6 class="fourteen-px">LIONS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 7-3 • AWAY: 4-2 • FAVS: 5-3 • DOGS: 6-2</h6>
     </div>
 
     <div class="tendencies-sky-blue-wrapper">
@@ -448,37 +448,37 @@
         <div class="border-sky-blue-solid-header-between mt-2">
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>7-3</h6>
+                    <h6>H Favs</h6><h6>4-4</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>4-2</h6>
+                    <h6>H Dogs</h6><h6>4-0</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>5-3</h6>
+                    <h6>H vRvg</h6><h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-sky-blue-solid-header-between-white">
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>6-2</h6>
+                    <h6>A Favs</h6><h6>4-1</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>4-4</h6>
+                    <h6>A Dogs</h6><h6>5-2</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>4-0</h6>
+                    <h6>A wRvg</h6><h6>3-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>4-3</h6>
+                    <h6>Before Div</h6><h6>17-7</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>4-1</h6>
+                    <h6>2nd BB Div</h6><h6>2-4</h6>
                 </div>
                 <div class="border-sky-blue-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>5-2</h6>
+                    <h6>After Div</h6><h6>13-8</h6>
                 </div>
             </div>
         </div>

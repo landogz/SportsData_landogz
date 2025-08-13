@@ -163,7 +163,7 @@
 
         <div>
             <h6>BUFFALO BILLS • AFC EAST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 11.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 11.5</small>
         </div>
 
         <div>
@@ -366,7 +366,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header">
         <h6 class="fourteen-px">BILLS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 6-2 • AWAY: 4-4 • FAVS: 9-5 • DOGS: 1-1</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper">

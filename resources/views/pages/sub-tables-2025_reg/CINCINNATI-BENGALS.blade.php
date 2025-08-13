@@ -161,7 +161,7 @@
 
         <div>
             <h6>CINCINNATI BENGALS • AFC NORTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 10</small>
+            <small>2021 • 0-0 | 0th • Win Total: 10</small>
         </div>
 
         <div>
@@ -357,7 +357,7 @@
 <div class="light-orange-with-dark-color-solid-table">
     <div class="border-light-orange-with-dark-color-solid-header">
         <h6 class="fourteen-px">BENGALS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 4-4 • FAVS: 3-8 • DOGS: 3-1</h6>
     </div>
 
     <div class="tendencies-light-orange-with-dark-color-wrapper">

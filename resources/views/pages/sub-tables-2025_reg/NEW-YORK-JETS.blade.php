@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW YORK JETS • AFC EAST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
         </div>
 
         <div>
@@ -356,7 +356,7 @@
 <div class="medium-green-solid-table">
     <div class="border-medium-green-solid-header">
         <h6 class="fourteen-px">NY JETS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-5 • AWAY: 3-4 • FAVS: 2-1 • DOGS: 5-8</h6>
     </div>
 
     <div class="tendencies-medium-green-wrapper">
@@ -450,37 +450,37 @@
         <div class="border-medium-green-solid-header-between mt-2">
             <div class="border-medium-green-solid-header-between-white">
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>0-0</h6>
+                    <h6>H Favs</h6><h6>1-0</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>0-0</h6>
+                    <h6>H Dogs</h6><h6>4-7</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>0-0</h6>
+                    <h6>H vRvg</h6><h6>1-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-medium-green-solid-header-between-white">
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>0-0</h6>
+                    <h6>A Favs</h6><h6>0-1</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>0-0</h6>
+                    <h6>A Dogs</h6><h6>3-7</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>0-0</h6>
+                    <h6>A wRvg</h6><h6>2-5</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>0-0</h6>
+                    <h6>Before Div</h6><h6>6-17</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>0-0</h6>
+                    <h6>2nd BB Div</h6><h6>2-3</h6>
                 </div>
                 <div class="border-medium-green-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>0-0</h6>
+                    <h6>After Div</h6><h6>10-10</h6>
                 </div>
             </div>
         </div>

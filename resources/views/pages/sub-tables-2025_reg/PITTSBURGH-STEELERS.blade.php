@@ -161,7 +161,7 @@
 
         <div>
             <h6>PITTSBURGH STEELERS • AFC NORTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 8.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 8.5</small>
         </div>
 
         <div>
@@ -357,7 +357,7 @@
 <div class="pure-yellow-with-black-color-solid-table">
     <div class="border-pure-yellow-with-black-color-solid-header">
         <h6 class="fourteen-px">STEELERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-4 • AWAY: 5-4 • FAVS: 2-5 • DOGS: 5-3</h6>
     </div>
 
     <div class="tendencies-pure-yellow-with-black-color-wrapper">

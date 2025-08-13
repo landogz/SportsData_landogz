@@ -161,7 +161,7 @@
 
         <div>
             <h6>NY GIANTS • NFC EAST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 5.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 5.5</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <div class="red-solid-table">
     <div class="border-blue-solid-header">
         <h6 class="fourteen-px">NY GIANTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0 </h6>
+        <h6 class="fourteen-px">HOME: 2-6 • AWAY: 4-3 • FAVS: 1-3 • DOGS: 5-6 </h6>
     </div>
 
     <div class="tendencies-red-wrapper">

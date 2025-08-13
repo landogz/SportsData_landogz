@@ -161,7 +161,7 @@
 
         <div>
             <h6>TENNESSEE TITANS • AFC SOUTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 5.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 5.5</small>
         </div>
 
         <div>
@@ -357,7 +357,7 @@
 <div class="crimson-dark-bluey-solid-table">
     <div class="border-crimson-dark-bluey-solid-header">
         <h6 class="fourteen-px">TITANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 4-4 • AWAY: 4-4 • FAVS: 1-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-crimson-dark-bluey-wrapper">

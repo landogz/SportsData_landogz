@@ -161,7 +161,7 @@
 
         <div>
             <h6>INDIANAPOLIS COLTS • AFC SOUTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 7.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 7.5</small>
         </div>
 
         <div>
@@ -360,7 +360,7 @@
 <div class="pure-slight-blue-with-slight-grey-solid-table">
     <div class="border-pure-slight-blue-with-slight-grey-solid-header">
         <h6 class="fourteen-px">COLTS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 5-4 • AWAY: 3-4 • FAVS: 1-4 • DOGS: 7-4</h6>
     </div>
 
     <div class="tendencies-pure-slight-blue-with-slight-grey-wrapper">

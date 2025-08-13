@@ -162,7 +162,7 @@
 
         <div>
             <h6>SEATTLE SEAHAWKS • NFC WEST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
         </div>
 
         <div>
@@ -357,8 +357,8 @@
 <!--### light-green-dark-blue TABLE SOLID COLOR-->
 <div class="light-green-dark-blue-solid-table">
     <div class="border-light-green-dark-blue-solid-header">
-        <h6 class="fourteen-px">SEAHWAKS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">SEAHAWKS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 5-3 • FAVS: 4-5 • DOGS: 4-2</h6>
     </div>
 
     <div class="tendencies-light-green-dark-blue-wrapper">

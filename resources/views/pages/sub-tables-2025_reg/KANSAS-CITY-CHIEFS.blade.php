@@ -159,7 +159,7 @@
 
         <div>
             <h6>KANSAS CITY CHIEFS • AFC WEST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 11.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 11.5</small>
         </div>
 
         <div>
@@ -355,7 +355,7 @@
 <div class="crimson-yellow-crimson-red-solid-table">
     <div class="border-crimson-yellow-crimson-red-solid-header">
         <h6 class="fourteen-px">CHIEFS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-3 • FAVS: 6-8 • DOGS: 1-0</h6>
     </div>
 
     <div class="tendencies-crimson-yellow-crimson-red-wrapper">

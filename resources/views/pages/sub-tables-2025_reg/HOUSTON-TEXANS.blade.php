@@ -161,7 +161,7 @@
 
         <div>
             <h6>HOUSTON TEXANS • AFC SOUTH</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
@@ -357,7 +357,7 @@
 <div class="pure-dark-purple-with-crimson-red-solid-table">
     <div class="border-pure-dark-purple-with-crimson-red-solid-header">
         <h6 class="fourteen-px">TEXANS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME: 0-0 • AWAY: 0-0 • FAVS: 0-0 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-4 • AWAY: 3-4 • FAVS: 0-4 • DOGS: 6-4</h6>
     </div>
 
     <div class="tendencies-pure-dark-purple-with-crimson-red-wrapper">

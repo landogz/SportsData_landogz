@@ -160,7 +160,7 @@
 
         <div>
             <h6>WASHINGTON COMMANDERS • NFC EAST</h6>
-            <small>2025 • 0-0 | 0th • Win Total: 9.5</small>
+            <small>2021 • 0-0 | 0th • Win Total: 9.5</small>
         </div>
 
         <div>
@@ -345,7 +345,7 @@
 <div class="red-yellow-solid-table">
     <div class="border-red-yellow-solid-header">
         <h6 class="fourteen-px">COMMANDERS Q1 • ATS RESULTS GAMES 1-4 • 2021</h6>
-        <h6 class="fourteen-px">HOME:  6-7 • AWAY:  2-6  • FAVS:  3-5  • DOGS:  6-8</h6>
+        <h6 class="fourteen-px">HOME: 2-5 • AWAY: 5-4 • FAVS: 3-4 • DOGS: 4-5</h6>
     </div>
 
     <div class="tendencies-red-yellow-wrapper">
