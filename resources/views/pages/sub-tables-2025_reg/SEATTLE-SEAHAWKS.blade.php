@@ -162,7 +162,7 @@
 
         <div>
             <h6>SEATTLE SEAHAWKS • NFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 10-7 | 2nd • Win Total: 7.5</small>
         </div>
 
         <div>

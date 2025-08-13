@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW ENGLAND PATRIOTS • AFC EAST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 5-12 | 3rd • Win Total: 8.5</small>
         </div>
 
         <div>

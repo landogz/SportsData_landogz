@@ -161,7 +161,7 @@
 
         <div>
             <h6>HOUSTON TEXANS • AFC SOUTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 9.5</small>
+            <small>2021 • 10-7 | 1st • Win Total: 9.5</small>
         </div>
 
         <div>

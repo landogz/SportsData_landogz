@@ -158,7 +158,7 @@
 
         <div>
             <h6>SAN FRANCISCO 49ERS • NFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 6-11 | 4th • Win Total: 10</small>
         </div>
 
         <div>

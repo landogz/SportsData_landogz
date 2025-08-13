@@ -161,7 +161,7 @@
 
         <div>
             <h6>LAS VEGAS RAIDERS • AFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 6.5</small>
+            <small>2021 • 4-13 | 4th • Win Total: 6.5</small>
         </div>
 
         <div>

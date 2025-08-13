@@ -20,7 +20,7 @@
 
         <div>
             <h6>DALLAS COWBOYS • NFC EAST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 7.5</small>
+            <small>2021 • 7-10 | 3rd • Win Total: 7.5</small>
         </div>
 
         <div>

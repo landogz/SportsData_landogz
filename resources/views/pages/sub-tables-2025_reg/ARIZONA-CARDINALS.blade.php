@@ -161,7 +161,7 @@
 
         <div>
             <h6>ARIZONA CARDINALS • NFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 8.5</small>
+            <small>2021 • 8-9 | 3rd • Win Total: 8.5</small>
         </div>
 
         <div>

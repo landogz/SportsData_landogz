@@ -161,7 +161,7 @@
 
         <div>
             <h6>MINNESOTA VIKINGS • NFC NORTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 8.5</small>
+            <small>2021 • 14-3 | 2nd • Win Total: 8.5</small>
         </div>
 
         <div>

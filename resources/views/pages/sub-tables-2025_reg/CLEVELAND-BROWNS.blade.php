@@ -160,7 +160,7 @@
 
         <div>
             <h6>CLEVELAND BROWNS • AFC NORTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 5.5</small>
+            <small>2021 • 3-14 | 4th • Win Total: 5.5</small>
         </div>
 
         <div>

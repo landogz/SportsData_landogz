@@ -161,7 +161,7 @@
 
         <div>
             <h6>MIAMI DOLPHINS • AFC EAST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 8.5</small>
+            <small>2021 • 8-9 | 2nd • Win Total: 8.5</small>
         </div>
 
         <div>

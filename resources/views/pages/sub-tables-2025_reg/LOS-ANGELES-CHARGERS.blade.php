@@ -161,7 +161,7 @@
 
         <div>
             <h6>LOS ANGELES CHARGERS • AFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 9.5</small>
+            <small>2021 • 11-6 | 2nd • Win Total: 9.5</small>
         </div>
 
         <div>

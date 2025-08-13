@@ -161,7 +161,7 @@
 
         <div>
             <h6>INDIANAPOLIS COLTS • AFC SOUTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 7.5</small>
+            <small>2021 • 8-9 | 2nd • Win Total: 7.5</small>
         </div>
 
         <div>

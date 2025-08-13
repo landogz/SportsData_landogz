@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW YORK JETS • AFC EAST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 0.0</small>
+            <small>2021 • 4-13 | 4th • Win Total: 5.5</small>
         </div>
 
         <div>

@@ -159,7 +159,7 @@
 
         <div>
             <h6>JACKSONVILLE JAGUARS • AFC SOUTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 7.5</small>
+            <small>2021 • 4-13 | 3rd • Win Total: 7.5</small>
         </div>
 
         <div>

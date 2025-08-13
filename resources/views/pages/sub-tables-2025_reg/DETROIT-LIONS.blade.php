@@ -160,7 +160,7 @@
 
         <div>
             <h6>DETROIT LIONS • NFC NORTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 11.5</small>
+            <small>2021 • 15-2 | 1st • Win Total: 10.5</small>
         </div>
 
         <div>

@@ -162,7 +162,7 @@
 
         <div>
             <h6>LA RAMS • NFC WEST</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 10</small>
+            <small>2021 • 10-7 | 1st • Win Total: 10</small>
         </div>
 
         <div>

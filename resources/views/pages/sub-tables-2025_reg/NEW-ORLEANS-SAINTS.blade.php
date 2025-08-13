@@ -160,7 +160,7 @@
 
         <div>
             <h6>NEW ORLEANS SAINTS • NFC SOUTH</h6>
-            <small>2021 • 0-0 | 0th • Win Total: 6</small>
+            <small>2021 • 5-12 | 3rd • Win Total: 6</small>
         </div>
 
         <div>
