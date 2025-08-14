@@ -373,29 +373,49 @@
         <div>
             <img src="{{ asset('img/helmets/BUFFALO BILLS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>BILLS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>BILLS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>14-5 off Su Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>14-5 off Su Win</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>12-4 Home Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>12-4 Home Games</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>13-3 vs Foe off Su Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>13-3 vs Foe off Su Win</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>3-15 oU Away Games</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>3-15 oU Away Games</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>This Year Results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>

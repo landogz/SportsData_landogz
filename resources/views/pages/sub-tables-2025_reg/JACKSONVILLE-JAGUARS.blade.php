@@ -362,30 +362,49 @@
         <div>
             <img src="{{ asset('img/helmets/JACKSONVILLE JAGUARS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>JAGUARS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>JAGUARS Q1 TENDENCIES</h6>
+                </div>
 
-        
-            <div class="tendecies-score-data-flex">
-                <h6>1-8 vs Foe off HFL Role</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>1-8 vs Foe off HFL Role</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>13-23 off Ndiv ( 5-17  BB )</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>13-23 off Ndiv ( 5-17  BB )</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>6-17 Home Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>6-17 Home Games</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>8-17 vs Foe off $ATS Win</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>8-17 vs Foe off $ATS Win</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>This Year Results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>

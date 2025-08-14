@@ -235,29 +235,49 @@
         <div>
             <img src="{{ asset('img/helmets/helmet-grey.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>COWBOYS Q1 TENDENCIES</h6>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>COWBOYS Q1 TENDENCIES</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>9-0 vs Division Foes</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>7-1 vs Foe off Loss w Rvng</h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>7-2 aft Division Foes</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>14-4 Away One</h6>
+                </div>
             </div>
+            
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>This Year Results</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>9-0 vs Division Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <!-- <h6>W • W • W</h6> -->
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>7-1 vs Foe off Loss w Rvng</h6>
-                <h6>( 0-0 )</h6>
-            </div>                   
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <!-- <h6>L • W • W</h6> -->
+                </div>                   
 
-            <div class="tendecies-score-data-flex">
-                <h6>7-2 aft Division Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <!-- <h6>W • W • W</h6> -->
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>14-4 Away One</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <!-- <h6>W • W • W</h6> -->
+                </div>
             </div>
         </div>
     </div>
