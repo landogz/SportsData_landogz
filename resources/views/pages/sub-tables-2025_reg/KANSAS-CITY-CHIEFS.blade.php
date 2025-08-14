@@ -449,37 +449,37 @@
         <div class="border-crimson-yellow-crimson-red-solid-header-between mt-2">
             <div class="border-crimson-yellow-crimson-red-solid-header-between-white">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>2-5</h6>
+                    <h6>H Favs</h6><h6>4-8</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>5-3</h6>
+                    <h6>H Dogs</h6><h6>0-0</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>6-8</h6>
+                    <h6>H vRvg</h6><h6>4-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-crimson-yellow-crimson-red-solid-header-between-white">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>1-0</h6>
+                    <h6>A Favs</h6><h6>4-5</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>4-4</h6>
+                    <h6>A Dogs</h6><h6>1-1</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>4-5</h6>
+                    <h6>A wRvg</h6><h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>1-1</h6>
+                    <h6>Before Div</h6><h6>14-9</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>1-1</h6>
+                    <h6>2nd BB Div</h6><h6>4-2</h6>
                 </div>
                 <div class="border-crimson-yellow-crimson-red-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>14-9</h6>
+                    <h6>After Div</h6><h6>14-10</h6>
                 </div>
             </div>
         </div>

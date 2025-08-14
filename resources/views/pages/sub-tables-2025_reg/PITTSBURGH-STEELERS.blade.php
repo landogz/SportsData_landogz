@@ -451,37 +451,37 @@
         <div class="border-pure-yellow-with-black-color-solid-header-between mt-2">
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>2-4</h6>
+                    <h6>H Favs</h6><h6>2-2</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>5-4</h6>
+                    <h6>H Dogs</h6><h6>7-1</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>2-5</h6>
+                    <h6>H vRvg</h6><h6>7-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-pure-yellow-with-black-color-solid-header-between-white">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>5-3</h6>
+                    <h6>A Favs</h6><h6>2-1</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>2-1</h6>
+                    <h6>A Dogs</h6><h6>5-5</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>5-5</h6>
+                    <h6>A wRvg</h6><h6>4-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>4-3</h6>
+                    <h6>Before Div</h6><h6>12-11</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>12-11</h6>
+                    <h6>2nd BB Div</h6><h6>6-2</h6>
                 </div>
                 <div class="border-pure-yellow-with-black-color-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>6-2</h6>
+                    <h6>After Div</h6><h6>11-11</h6>
                 </div>
             </div>
         </div>

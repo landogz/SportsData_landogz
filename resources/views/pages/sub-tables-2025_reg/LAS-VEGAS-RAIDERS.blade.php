@@ -449,37 +449,37 @@
         <div class="border-blue-light-gray-with-darker-solid-header-between mt-2">
             <div class="border-blue-light-gray-with-darker-solid-header-between-white">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>3-4</h6>
+                    <h6>H Favs</h6><h6>4-0</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>3-6</h6>
+                    <h6>H Dogs</h6><h6>3-5</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>1-5</h6>
+                    <h6>H vRvg</h6><h6>4-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-light-gray-with-darker-solid-header-between-white">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>4-8</h6>
+                    <h6>A Favs</h6><h6>0-0</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>0-0</h6>
+                    <h6>A Dogs</h6><h6>6-6</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>6-6</h6>
+                    <h6>A wRvg</h6><h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>3-2</h6>
+                    <h6>Before Div</h6><h6>10-10</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>10-10</h6>
+                    <h6>2nd BB Div</h6><h6>3-0</h6>
                 </div>
                 <div class="border-blue-light-gray-with-darker-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>3-0</h6>
+                    <h6>After Div</h6><h6>10-10</h6>
                 </div>
             </div>
         </div>

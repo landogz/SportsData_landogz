@@ -449,37 +449,37 @@
         <div class="border-yellow-orange-with-blueish-solid-header-between mt-2">
             <div class="border-yellow-orange-with-blueish-solid-header-between-white">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>4-3</h6>
+                    <h6>H Favs</h6><h6>6-3</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>6-2</h6>
+                    <h6>H Dogs</h6><h6>1-1</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>6-4</h6>
+                    <h6>H vRvg</h6><h6>2-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-yellow-orange-with-blueish-solid-header-between-white">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>4-1</h6>
+                    <h6>A Favs</h6><h6>2-2</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>2-2</h6>
+                    <h6>A Dogs</h6><h6>4-4</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>4-4</h6>
+                    <h6>A wRvg</h6><h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>3-2</h6>
+                    <h6>Before Div</h6><h6>11-9</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>11-9</h6>
+                    <h6>2nd BB Div</h6><h6>3-3</h6>
                 </div>
                 <div class="border-yellow-orange-with-blueish-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>3-3</h6>
+                    <h6>After Div</h6><h6>10-12</h6>
                 </div>
             </div>
         </div>
