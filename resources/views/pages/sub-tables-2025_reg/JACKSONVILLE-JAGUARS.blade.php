@@ -363,7 +363,7 @@
             <img src="{{ asset('img/helmets/JACKSONVILLE JAGUARS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
         <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
-            <div style="flex: 1;">
+            <div style="flex: 0.7;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
                     <h6>JAGUARS Q1 TENDENCIES</h6>
                 </div>
@@ -385,9 +385,7 @@
                 </div>
             </div>
             
-            <div style="flex: 1;">
-                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
-                    <h6>This Year Results</h6>
+            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -505,3 +503,9 @@
         </div>
     </div>
 </div>
+
+
+
+
+
+
