@@ -366,29 +366,49 @@
         <div>
             <img src="{{ asset('img/CFB_Helmets/smu.jpg') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>MUSTANGS Q1 TRENDS</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>MUSTANGS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>4-1 2nd BB Home Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>4-1 2nd BB Home Games</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>11-28 Away Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>11-28 Away Games</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>6-15 vs B12 Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>6-15 vs B12 Foes</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+            </div>
+            
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>This Year Results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>

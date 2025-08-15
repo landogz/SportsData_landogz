@@ -396,6 +396,80 @@
         }
         
     }
+
+    /* Mobile optimization for Q1 Tendencies section */
+    @media (max-width: 768px) {
+        .outline-tendencies-wrapper {
+            gap: 10px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 10px !important;
+            line-height: 1.1 !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .outline-tendencies-wrapper {
+            gap: 5px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 10px !important;
+            padding: 5px 2px !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 9px !important;
+            padding: 3px 1px !important;
+        }
+        
+        /* Make the "This Year Results" text shorter on very small screens */
+        .outline-tendencies h6:contains("This Year Results") {
+            font-size: 9px !important;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .outline-tendencies-wrapper {
+            flex-direction: column !important;
+            gap: 5px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 9px !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 8px !important;
+        }
+    }
+
+    /* CSS to automatically shorten "This Year Results" to "Results" on mobile */
+    @media (max-width: 480px) {
+        .outline-tendencies h6:contains("This Year Results")::after {
+            content: "Results" !important;
+        }
+        
+        .outline-tendencies h6:contains("This Year Results") {
+            font-size: 0 !important;
+        }
+        
+        .outline-tendencies h6:contains("This Year Results")::after {
+            font-size: 10px !important;
+            display: block !important;
+        }
+    }
+
+    /* Hide table of contents when collapsed */
+    .table-of-contents-grid.collapsible-content.collapsed {
+        display: none !important;
+    }
 </style>
 
 <!-- breadcrumb begin -->

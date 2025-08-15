@@ -474,17 +474,17 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2nd edition of the SportsData NFL Touchdown Divisions Digest. We move into the Frozen Tundra Playoffs edition of the 2024 football season
+                        elcome to the 3rd edition of the SportsData NFL Touchdown Divisions Digest. We kickoff the 2025 football season
                     </p>
                 </div>
                 <p>
                     Our unique approach emulates the Quarterly format of football game play by quarters. We often hear Coaching strategies preparing their teams to win games by the quarter in their quest for victory. This model synthesizes our 4-Core application isolating the prowess or lack thereof as the season unfolds.
                     <br><br>
-                    This perspective moves to the Playoff Quarter Team Tendencies with a spotlight on Games 18-22 dating back to 2020 season revealing individual performances while isolating home and away characteristics previously unseen.
+                    This perspective illuminates each Teams Tendencies with a spotlight on Games 1-4 dating back to 2021 season revealing individual performances while isolating home and away characteristics previously unseen.
                     <br><br>
                     Strengths & Weaknesses are illustrated for every team in Division, Conference and Non-Conference action along with highlighting 4 team tendencies associated with the current quarter of the season
                     <br><br>
-                    Best of all .... Thanks for joining SportsData for your winning information this 2024 NFL football season ...
+                    Best of all .... Thanks for joining SportsData for your winning information this 2025 NFL football season ...
                      <br><br>
                      May The Ball Bounce Our Way!  
                     <br><br>

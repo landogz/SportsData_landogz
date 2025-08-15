@@ -355,29 +355,49 @@ padding: 0px 5px !important;
         <div>
             <img src="{{ asset('img/CFB_Helmets/alabama.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>ROLL TIDE Q1 TRENDS</h6>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>ROLL TIDE Q1 TENDENCIES</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>8-0 vs ACC Foes</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-4 A1 Favs -14 < pts</h6>
+                </div>                   
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-5 2nd BB Home Games</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
+            
+            <div style="flex: 1;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>This Year Results</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>8-0 vs ACC Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-4 A1 Favs -14 < pts</h6>
-                <h6>( 0-0 )</h6>
-            </div>                   
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-5 2nd BB Home Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
