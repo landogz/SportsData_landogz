@@ -23,6 +23,7 @@ use App\Http\Controllers\CommentController;
 
 Route::get('/blog', [BlogPostController::class, 'index'])->name('pages.blogs.index');
 Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
+Route::get('/blog/25', [BlogPostController::class, 'show'])->name('blogs.show.25')->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/blogs/list', [BlogPostController::class, 'adminIndex'])->name('blogs.admin.index');
