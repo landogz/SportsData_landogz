@@ -174,7 +174,7 @@
 
         <div class="title_align">
             <h6 class="team_name">SOUTH CAROLINA GAMECOCKS</h6>
-            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #12</small>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #11</small>
         </div>
 
         <div>
