@@ -192,6 +192,16 @@
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">NOTRE DAME</td>
+                <td class="categories-border-right">08/31</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">&nbsp;2</td>
+                <td class="categories-border-right"></td>
+                <td>&nbsp;50</td>
+            </tr>
        
         <tr style="background-color: #F47421;color:white !important;">
                 <td class="first-column"></td>
@@ -487,57 +497,57 @@
             <div class="border-orange-violet-solid-header-between-white">
             <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>7-11</h6>
+                    <h6>2-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H Favs</h6>
-                    <h6>5-9</h6>
+                    <h6>1-3</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Dogs</h6>
-                    <h6>2-2</h6>
+                    <h6>1-3</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>0-5</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-orange-violet-solid-header-between-white">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>7-10</h6>
+                    <h6>4-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>A Favs</h6>
-                    <h6>5-7</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>DD RF</h6>
-                    <h6>2-3</h6>
+                    <h6>3-5</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>2-4</h6>
+                    <h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Vs Top 16</h6>
-                    <h6>7-13</h6>
+                    <h6>3-10</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>5-8</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>8-11</h6>
+                    <h6>6-9</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
                     <h6>N Conf</h6>
-                    <h6>3-10</h6>
+                    <h6>0-3</h6>
                 </div>
             </div>
         </div>

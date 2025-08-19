@@ -189,6 +189,16 @@
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">ALBANY</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+            </tr>
         <tr style="background-color: #030919;color:white;">
                 <td class="first-column">SITE/ FOE </td>
                 <td style="color: white !important;">DATE</td>

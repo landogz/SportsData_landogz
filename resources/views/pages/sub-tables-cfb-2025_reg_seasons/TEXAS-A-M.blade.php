@@ -190,6 +190,16 @@
 
         <tbody>
             
+            <tr>
+                <td class="first-column">UTSA</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-22</td>
+                <td class="categories-border-right"></td>
+                <td>57</td>
+            </tr>
+            
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
                 <td style="color: white !important;">DATE</td>
@@ -487,57 +497,57 @@
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white">
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Home</h6>
-                    <h6>8-11</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>7-9</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>1-2</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>1-2</h6>
+                    <h6>0-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white">
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Away</h6>
-                    <h6>5-9</h6>
+                    <h6>4-6</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>3-5</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>2-4</h6>
+                    <h6>4-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>2-1</h6>
+                    <h6>1-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>8-9</h6>
+                    <h6>7-8</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>4-10</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>10-9</h6>
+                    <h6>7-10</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Non Conf </h6>
-                    <h6>2-9</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
         </div>

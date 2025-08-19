@@ -189,6 +189,16 @@
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">NO ARIZONA</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+            </tr>
          
         <tr style="background-color: #FEC559;color:#A2224B;">
                 <td class="first-column"> </td>

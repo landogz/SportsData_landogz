@@ -191,6 +191,16 @@
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">NEW MEXICO</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-36'</td>
+                <td class="categories-border-right"></td>
+                <td>&nbsp;50</td>
+            </tr>
      
             <tr style="background-color: #002E5E;color: white;">
                 <td class="first-column"></td>
@@ -486,57 +496,57 @@
             <div class="border-red-yellow-solid-header-between-white">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>9-9</h6>
+                    <h6>1-1</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>9-8</h6>
+                    <h6>0-0</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>0-1</h6>
+                    <h6>1-0</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>5-4</h6>
+                    <h6>1-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-red-yellow-solid-header-between-white">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>11-6</h6>
+                    <h6>3-3</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>5-3</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>6-3</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>5-1</h6>
+                    <h6>0-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>13-10</h6>
+                    <h6>0-3</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>7-4</h6>
+                    <h6>4-0</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>11-9</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-red-yellow-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>9-5</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
         </div>

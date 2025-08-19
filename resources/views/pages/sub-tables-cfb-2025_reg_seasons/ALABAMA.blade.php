@@ -182,6 +182,16 @@ padding: 0px 5px !important;
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">@ Florida St</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-13'</td>
+                <td class="categories-border-right"></td>
+                <td>50'</td>
+            </tr>
         <tr style="background-color: #9F1C34;color: white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -475,11 +485,11 @@ padding: 0px 5px !important;
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>14-5</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>13-5</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H Dog</h6>
@@ -487,45 +497,45 @@ padding: 0px 5px !important;
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-3</h6>
+                    <h6>2-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-blue-solid-header-between-white">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>7-10</h6>
+                    <h6>10-12</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>7-10</h6>
+                    <h6>8-10</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>0-0</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>4-6</h6>
+                    <h6>3-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>15-12</h6>
+                    <h6>11-15</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>3-3</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>14-9</h6>
+                    <h6>7-7</h6>
                 </div>
                 <div class="border-blue-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>4-6</h6>
+                    <h6>7-8</h6>
                 </div>
             </div>
         </div>

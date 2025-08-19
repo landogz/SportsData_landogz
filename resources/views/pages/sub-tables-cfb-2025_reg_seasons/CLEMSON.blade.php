@@ -192,6 +192,16 @@
 
         <tbody>
             
+            <tr>
+                <td class="first-column">LSU</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-4</td>
+                <td class="categories-border-right"></td>
+                <td>57'</td>
+            </tr>
+            
         <tr style="background-color: #34297B;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -486,11 +496,11 @@
             <div class="border-light-red-light-blue-solid-header-clemson-between-white">
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Home</h6>
-                    <h6>10-9</h6>
+                    <h6>5-2</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>9-8</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>H Dog</h6>
@@ -498,7 +508,7 @@
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-6</h6>
+                    <h6>3-1</h6>
                 </div>
             </div>
           
@@ -506,38 +516,38 @@
             <div class="border-light-red-light-blue-solid-header-clemson-between-white">
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Away</h6>
-                    <h6>9-10</h6>
+                    <h6>11-8</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
-                    <h6>8-8</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>1-2</h6>
+                    <h6>6-3</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>1-1</h6>
+                    <h6>4-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
             <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>11-16</h6>
+                    <h6>13-8</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>7-1</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>14-9</h6>
+                    <h6>6-3</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-clemson-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>4-7</h6>
+                    <h6>9-7</h6>
                 </div>
             </div>
         </div>
