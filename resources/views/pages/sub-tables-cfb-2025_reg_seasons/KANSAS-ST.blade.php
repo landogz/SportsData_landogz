@@ -193,8 +193,8 @@
         <tbody>
             
             <tr>
-                <td class="first-column">N DAKOTA</td>
-                <td class="categories-border-right">08/30</td>
+                <td class="first-column">Iowa St •</td>
+                <td class="categories-border-right">08/23</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
                 <td style="text-align: center;">-3</td>

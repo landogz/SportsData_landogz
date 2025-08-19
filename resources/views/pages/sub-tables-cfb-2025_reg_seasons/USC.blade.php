@@ -189,7 +189,15 @@
         </thead>
 
         <tbody>
-        
+        <tr>
+                <td class="first-column">MISSOURI ST</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-35</td>
+                <td class="categories-border-right"></td>
+                <td>&nbsp;60</td>
+            </tr>
         <tr style="background-color: #A90432;color:white;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -199,16 +207,11 @@
             </tr>
      
    
-
-            
-            <tr>
+     <tr>
                 <td class="first-column">MISSOURI ST</td>
                 <td class="categories-border-right">08/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">-35</td>
-                <td class="categories-border-right"></td>
-                <td>&nbsp;60</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
      <tr>
                 <td class="first-column">GA SOUTHER</td>
