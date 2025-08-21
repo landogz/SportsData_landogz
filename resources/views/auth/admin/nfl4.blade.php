@@ -815,13 +815,7 @@ function hide_load(){
         var selectedOption = $(this).find('option:selected');
         var logoUrl = selectedOption.data('logo');
         
-        // Debug logging
-        console.log('Foe dropdown changed:', {
-            id: id,
-            selectedFoe: selectedFoe,
-            selectedFoeType: typeof selectedFoe,
-            selectedFoeLength: selectedFoe ? selectedFoe.length : 'null'
-        });
+
         
         // Update the logo display immediately
         var logoContainer = $(this).closest('.foe-container').find('.foe-logo');
@@ -839,8 +833,7 @@ function hide_load(){
             _token: '{{ csrf_token() }}'
         };
 
-        // Debug logging
-        console.log('Sending data:', data);
+
 
         // Send AJAX request to save the data
         $.ajax({
@@ -848,7 +841,6 @@ function hide_load(){
             method: 'POST',
             data: data,
             success: function (response) {
-                console.log('Response received:', response);
                 if (response.success) {
                     if (selectedFoe) {
                         toastr.success('Opponent updated successfully.', 'Success', {
@@ -869,7 +861,6 @@ function hide_load(){
                 }
             },
             error: function (xhr, status, error) {
-                console.log('Error response:', xhr.responseText);
                 toastr.error('There was an error updating the opponent.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000

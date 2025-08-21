@@ -540,12 +540,7 @@ public function nfl4update(Request $request)
             // Convert empty string to null for foe field
             $value = empty($validated['value']) ? null : $validated['value'];
             
-            // Log the conversion
-            \Log::info('Foe value conversion', [
-                'original_value' => $validated['value'],
-                'converted_value' => $value,
-                'id' => $validated['id']
-            ]);
+
             
             // Update the foe field directly
             $updated = DB::table('nfl4s')
@@ -553,12 +548,7 @@ public function nfl4update(Request $request)
                 ->where('game', 'today')
                 ->update(['foe' => $value]);
                 
-            // Log the update result
-            \Log::info('Foe update result', [
-                'id' => $validated['id'],
-                'updated' => $updated,
-                'value_set' => $value
-            ]);
+
         } else {
             // For other columns, use the original logic
             DB::table('nfl4s')
