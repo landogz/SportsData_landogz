@@ -337,14 +337,14 @@ class StoreOddsDetails extends Command
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
                                                                 
                                                                 // Add the data to the odds_details array
-                                                                if (
-                                                                    is_null($data['game']) ||
-                                                                    $data['game'] === '+0' ||
-                                                                    $data['game'] === '0' ||
-                                                                    $data['game'] === 0
-                                                                ) {
-                                                                    continue;
-                                                                }
+                                                                // if (
+                                                                //     is_null($data['game']) ||
+                                                                //     $data['game'] === '+0' ||
+                                                                //     $data['game'] === '0' ||
+                                                                //     $data['game'] === 0
+                                                                // ) {
+                                                                //     continue;
+                                                                // }
                                                                 array_push($odds_details, $data);
                                                                 $current_date_time = strtotime(date('Y-m-d H:i:s'));
                                                                 $event_date_time = strtotime($data['event_datetime_input']);
@@ -485,13 +485,13 @@ class StoreOddsDetails extends Command
 
                                                                
                                                                
-                                                                if (
-                                                                    is_null($data['game']) ||
-                                                                    trim((string) $data['game']) === '' ||
-                                                                    in_array((string) $data['game'], ['0', '+0'], true)
-                                                                ) {
-                                                                    continue;
-                                                                }
+                                                                // if (
+                                                                //     is_null($data['game']) ||
+                                                                //     trim((string) $data['game']) === '' ||
+                                                                //     in_array((string) $data['game'], ['0', '+0'], true)
+                                                                // ) {
+                                                                //     continue;
+                                                                // }
                                                                  // Prepare the upsert data
                                                                 $odds_details[] = $data;
                                                                 
@@ -534,9 +534,9 @@ class StoreOddsDetails extends Command
         if(count($scores) > 0):
             foreach($scores as $score_data):
                 // Skip if both scores are null
-                if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
-                    continue;
-                }
+                // if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
+                //     continue;
+                // }
     
                 $data = array();
                 $data['event_id'] = $score_data->id ?? null;
