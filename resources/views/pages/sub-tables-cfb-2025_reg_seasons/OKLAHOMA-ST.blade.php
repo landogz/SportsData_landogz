@@ -274,12 +274,6 @@
                 <td colspan="3" style="color: black !important;">&nbsp</td>
                 <td colspan="3" style="color: black !important;"></td>
             </tr>
-     <tr>
-                <td class="first-column"></td>
-                <td class="categories-border-right"></td>
-                <td colspan="3" style="color: black !important;">&nbsp</td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
 
         </tbody>
     </table>
@@ -360,29 +354,49 @@
         <div>
             <img src="{{ asset('img/CFB_Helmets/oklastate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>COWBOYS Q4 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>COWBOYS Q4 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Sub 500 WL ( 0-0 Ou )</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-0 Sub 500 WL ( 0-0 Ou )</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 off BB Su Losses</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-0 off BB Su Losses</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 off Su Dog Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-0 off Su Dog Win</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-0 Ou aft allow 35 > pts</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-0 Ou aft allow 35 > pts</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>

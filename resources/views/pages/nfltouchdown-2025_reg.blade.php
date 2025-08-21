@@ -322,6 +322,47 @@
     .categories-border-right{
         border-right: 1px solid black !important;
     }
+    
+    /* Mobile-specific border fixes for iPhone */
+    @media (max-width: 768px) {
+        .table_ou {
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+        }
+        
+        .table_ou td,
+        .table_ou th {
+            border: 1px solid black !important;
+            -webkit-border-image: none !important;
+            border-image: none !important;
+        }
+        
+        .categories-border-right {
+            border-right: 1px solid black !important;
+            -webkit-border-right: 1px solid black !important;
+        }
+        
+        .categories-border-right-header {
+            border-right: 1px solid white !important;
+            -webkit-border-right: 1px solid white !important;
+        }
+    }
+    
+    /* iPhone-specific fixes */
+    @media screen and (-webkit-min-device-pixel-ratio: 2) {
+        .table_ou td,
+        .table_ou th {
+            border: 1px solid black !important;
+            -webkit-transform: translateZ(0) !important;
+            transform: translateZ(0) !important;
+        }
+        
+        .categories-border-right {
+            border-right: 1px solid black !important;
+            -webkit-transform: translateZ(0) !important;
+            transform: translateZ(0) !important;
+        }
+    }
 
     
 
@@ -395,6 +436,80 @@
             padding: 6px 2px;
         }
         
+    }
+
+    /* Mobile optimization for Q1 Tendencies section */
+    @media (max-width: 768px) {
+        .outline-tendencies-wrapper {
+            gap: 10px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 10px !important;
+            line-height: 1.1 !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .outline-tendencies-wrapper {
+            gap: 5px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 10px !important;
+            padding: 5px 2px !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 9px !important;
+            padding: 3px 1px !important;
+        }
+        
+        /* Make the "This Year Results" text shorter on very small screens */
+        .outline-tendencies h6:contains("This Year Results") {
+            font-size: 9px !important;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .outline-tendencies-wrapper {
+            flex-direction: column !important;
+            gap: 5px !important;
+        }
+        
+        .outline-tendencies h6 {
+            font-size: 9px !important;
+        }
+        
+        .tendecies-score-data-flex h6 {
+            font-size: 8px !important;
+        }
+    }
+
+    /* CSS to automatically shorten "This Year Results" to "Results" on mobile */
+    @media (max-width: 480px) {
+        .outline-tendencies h6:contains("This Year Results")::after {
+            content: "Results" !important;
+        }
+        
+        .outline-tendencies h6:contains("This Year Results") {
+            font-size: 0 !important;
+        }
+        
+        .outline-tendencies h6:contains("This Year Results")::after {
+            font-size: 10px !important;
+            display: block !important;
+        }
+    }
+
+    /* Hide table of contents when collapsed */
+    .table-of-contents-grid.collapsible-content.collapsed {
+        display: none !important;
     }
 </style>
 

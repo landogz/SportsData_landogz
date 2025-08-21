@@ -164,7 +164,7 @@
 
         <div class="title_align">
             <h6 class="team_name">TEXAS A&M AGGIES</h6>
-            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #11</small>
+            <small class="team_rank">2025 Wins 7.5  •  SEC  •  Rank #12</small>
         </div>
 
         <div>
@@ -189,6 +189,16 @@
         </thead>
 
         <tbody>
+            
+            <tr>
+                <td class="first-column">UTSA</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-22</td>
+                <td class="categories-border-right"></td>
+                <td>57</td>
+            </tr>
             
         <tr style="background-color: #7D1B1C;color:white;">
                 <td class="first-column"> </td>
@@ -367,29 +377,49 @@
         <div>
             <img src="{{ asset('img/CFB_Helmets/texasa&m.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>AGGIES Q1 TRENDS</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>AGGIES Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>4-1 w Revenge</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>4-1 w Revenge</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-3 vs Independents</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-3 vs Independents</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>3-8 Away 2nd BB Nconf</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>3-8 Away 2nd BB Nconf</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -467,57 +497,57 @@
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white">
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Home</h6>
-                    <h6>8-11</h6>
+                    <h6>5-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>7-9</h6>
+                    <h6>1-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>1-2</h6>
+                    <h6>4-3</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>1-2</h6>
+                    <h6>0-0</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white">
             <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Away</h6>
-                    <h6>5-9</h6>
+                    <h6>4-6</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>3-5</h6>
+                    <h6>0-1</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>2-4</h6>
+                    <h6>4-5</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>2-1</h6>
+                    <h6>1-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>8-9</h6>
+                    <h6>7-8</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6> Off Loss</h6>
-                    <h6>4-10</h6>
+                    <h6>2-2</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>10-9</h6>
+                    <h6>7-10</h6>
                 </div>
                 <div class="border-dark-red-light-brown-solid-header-texas-a-m-between-white-inside">
                     <h6>Non Conf </h6>
-                    <h6>2-9</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
         </div>

@@ -487,19 +487,19 @@ h4.interactive {
                 <div class="welcome-to-the-all-sports-data">
                     <b class="text-danger">W</b>
                     <p>
-                        elcome to the 2024 SportsData College Football Playoffs for the inaugural season kickoff.
+                        elcome to the 2025 SportsData College Football Playoffs for the second season kickoff.
                     </p>
                 </div>
                 <p>
                     A collection of unique College Football team information carefully designed to help you achieve your winning objectives.
                     <br><br>
-                    The Quarterly Trends report isolates the 2024 CFB Playoffs revealing the 4-Core Home | Away | Fav | Dog results for teams playing their way to capture the National Championship Hardware.
+                    The Quarterly Trends report isolates the 2025 CFB Playoffs revealing the 4-Core Home | Away | Fav | Dog results for teams playing their way to capture the National Championship Hardware.
                     <br><br>
-                    We focus the spotlight on the prowess of each team in conference & non-conference games since the 2021 season identifying their home and away tendencies
+                    We focus the spotlight on the prowess of each team in conference & non-conference games since the 2022 season identifying their home and away tendencies
                     <br><br>
                     Additionally, Head-to-Head series and team Game Number MRTs are revealed. Finally, you will discover insights on how the teams perform vs fellow College Football Playoff participants since the 2014 campaigns.
                     <br><br>
-                    Thanks for choosing SportsData 2024 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
+                    Thanks for choosing SportsData 2025 CFB Playoffs Spotlight for your winning information ... May The Ball Bounce Our Way !! 
                     <br><br>
                 </p> 
             </div>

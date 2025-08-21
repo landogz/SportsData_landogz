@@ -192,6 +192,16 @@
 
         <tbody>
             
+            <tr>
+                <td class="first-column">Iowa St •</td>
+                <td class="categories-border-right">08/23</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right"></td>
+                <td>49'</td>
+            </tr>
+            
         <tr style="background-color: #4F2683;color:white !important;">
                     <td class="first-column"></td>
                     <td style="color: white !important;">DATE</td>
@@ -372,29 +382,49 @@
         <div>
             <img src="{{ asset('img/CFB_Helmets/kansasstate.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>WILDCATS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>WILDCATS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>9-3 vs Foe off Home Game</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>9-3 vs Foe off Home Game</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>8-2 vs Foe off $ATS Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>8-2 vs Foe off $ATS Win</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>6-1 vs Foe off Dog Role</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>6-1 vs Foe off Dog Role</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -470,19 +500,19 @@
             <div class="border-light-red-light-blue-solid-header-wildcats-between-white">
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Home</h6>
-                    <h6>12-6</h6>
+                    <h6>5-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>12-5</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>0-1</h6>
+                    <h6>3-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>4-2</h6>
+                    <h6>2-1</h6>
                 </div>
             </div>
           
@@ -490,38 +520,38 @@
     <div class="border-light-red-light-blue-solid-header-wildcats-between-white">
         <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Away</h6>
-                    <h6>7-12</h6>
+                    <h6>5-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>A&nbsp;Fav</h6>
-                    <h6>3-9</h6>
+                    <h6>2-0</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>4-3</h6>
+                    <h6>3-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>4-3</h6>
+                    <h6>3-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
         <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>11-15</h6>
+                    <h6>4-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>8-2</h6>
+                    <h6>6-1</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>13-12</h6>
+                    <h6>9-4</h6>
                 </div>
                 <div class="border-light-red-light-blue-solid-header-wildcats-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>6-5</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
         </div>

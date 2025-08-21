@@ -363,29 +363,47 @@
         <div>
             <img src="{{ asset('img/helmets/NEW YORK JETS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>NY JETS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>NY JETS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-7 vs Foe off Su Fav Loss</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-7 vs Foe off Su Fav Loss</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>2-10 off Division Game</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>2-10 off Division Game</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>9-22 vs Ndiv ( 3-12 w Rvng )</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>9-22 vs Ndiv ( 3-12 w Rvng )</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>0-7 oU H vs Div ( 3-1 Ou A )</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>0-7 oU H vs Div ( 3-1 Ou A )</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -486,3 +504,9 @@
         </div>
     </div>
 </div>
+
+
+
+
+
+

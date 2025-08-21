@@ -367,29 +367,47 @@
         <div>
             <img src="{{ asset('img/helmets/INDIANAPOLIS COLTS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>COLTS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>COLTS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>10-1 vs +500 Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>10-1 vs +500 Foes</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>8-2 vs Foe off Su Win</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>8-2 vs Foe off Su Win</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>9-3 Win/loss -500</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>9-3 Win/loss -500</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>12-5 vs Ndiv Foes</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>12-5 vs Ndiv Foes</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -454,39 +472,45 @@
         <div class="border-pure-slight-blue-with-slight-grey-solid-header-between mt-2">
             <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>H Favs</h6><h6>5-4</h6>
+                    <h6>H Favs</h6><h6>3-5</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>H Dogs</h6><h6>3-4</h6>
+                    <h6>H Dogs</h6><h6>2-2</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>H vRvg</h6><h6>1-4</h6>
+                    <h6>H vRvg</h6><h6>2-3</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>A Favs</h6><h6>7-4</h6>
+                    <h6>A Favs</h6><h6>2-3</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>A Dogs</h6><h6>2-3</h6>
+                    <h6>A Dogs</h6><h6>4-3</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>A wRvg</h6><h6>2-3</h6>
+                    <h6>A wRvg</h6><h6>3-4</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>Before Div</h6><h6>4-3</h6>
+                    <h6>Before Div</h6><h6>12-9</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>2nd BB Div</h6><h6>3-4</h6>
+                    <h6>2nd BB Div</h6><h6>2-3</h6>
                 </div>
                 <div class="border-pure-slight-blue-with-slight-grey-solid-header-between-white-inside">
-                    <h6>After Div</h6><h6>12-9</h6>
+                    <h6>After Div</h6><h6>12-8</h6>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+
+
+
+
+

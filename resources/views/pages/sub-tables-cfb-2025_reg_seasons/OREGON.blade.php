@@ -192,6 +192,16 @@
 
         <tbody>
             
+            <tr>
+                <td class="first-column">MONTANA ST</td>
+                <td class="categories-border-right">08/30</td>
+                <td class="categories-border-right" style="text-align: center !important;"></td>
+                <td></td>
+                <td style="text-align: center;"></td>
+                <td class="categories-border-right"></td>
+                <td></td>
+            </tr>
+            
             <tr style="background-color: #FEE11B;color:#104735;">
                 <td class="first-column"></td>
                 <td style="color: white !important;">DATE</td>
@@ -367,29 +377,49 @@
         <div>
             <img src="{{ asset('img/CFB_Helmets/oregon.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>DUCKS Q1 TRENDS</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>DUCKS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>6-1 Away Games</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>6-1 Away Games</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>3-1 vs B12 Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>3-1 vs B12 Foes</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>10-2 vs Same Conf</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>10-2 vs Same Conf</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6></h6>
-                <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -467,57 +497,57 @@
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Home</h6>
-                    <h6>11-7</h6>
+                    <h6>2-3</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Fav</h6>
-                    <h6>9-7</h6>
+                    <h6>0-2</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H Dog</h6>
-                    <h6>1-0</h6>
+                    <h6>2-1</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>H vRvg</h6>
-                    <h6>3-2</h6>
+                    <h6>0-2</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="border-gold-black-solid-header-between-white">
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Away</h6>
-                    <h6>12-7</h6>
+                    <h6>6-5</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Fav</h6>
-                    <h6>11-4</h6>
+                    <h6>3-2</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>A Dog</h6>
-                    <h6>1-3</h6>
+                    <h6>3-3</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>AwRvg</h6>
-                    <h6>1-0</h6>
+                    <h6>1-1</h6>
                 </div>
             </div>
             <div class="vr-custom-for-table"></div>
             <div class="">
             <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Off Win</h6>
-                    <h6>22-10</h6>
+                    <h6>8-5</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Off Loss</h6>
-                    <h6>1-2</h6>
+                    <h6>0-2</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>vs Conf</h6>
-                    <h6>16-5</h6>
+                    <h6>5-4</h6>
                 </div>
                 <div class="border-gold-black-solid-header-between-white-inside">
                     <h6>Vs NConf</h6>
-                    <h6>7-7</h6>
+                    <h6>3-4</h6>
                 </div>
             </div>
         </div>

@@ -365,29 +365,47 @@
         <div>
             <img src="{{ asset('img/helmets/SEATTLE SEAHAWKS.png') }}" width="175" height="175" class="img-fluid" alt="">
         </div>
-        <div class="outline-tendencies-wrapper">
-            <div class="outline-tendencies">
-                <h6>SEAHAWKS Q1 TENDENCIES</h6>
-            </div>
+        <div class="outline-tendencies-wrapper" style="display: flex; gap: 20px;">
+            <div style="flex: 0.7;">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <h6>SEAHAWKS Q1 TENDENCIES</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>7-1 aft Score 35 > pts</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>7-1 aft Score 35 > pts</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>13-4 vs 500+ Foes</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>13-4 vs 500+ Foes</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>17-9 Home ( 5-0 Doggies )</h6>
-                <h6>( 0-0 )</h6>
-            </div>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>17-9 Home ( 5-0 Doggies )</h6>
+                </div>
 
-            <div class="tendecies-score-data-flex">
-                <h6>2-11 oU vs Division Foes</h6>
-                <h6>( 0-0 )</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6>2-11 oU vs Division Foes</h6>
+                </div>
+            </div>
+            
+            <div style="flex: 0.3;"><div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;"><h6>2025 RESULTS</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                    <h6></h6>
+                </div>
             </div>
         </div>
     </div>
@@ -489,3 +507,9 @@
     </div>
 
 </div>
+
+
+
+
+
+
