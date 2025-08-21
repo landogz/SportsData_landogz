@@ -220,7 +220,7 @@ $today = \Carbon\Carbon::now();
                             @if(($odd_team_data->final_score !== 'N/A'))
                             {{ $odd_team_data->final_score }}
                             @php $scoreNow = $odd_team_data->final_score ; @endphp
-                            @elseif($odd_team_data->final_score === 'N/A' && $odd_team_data->isHt === 0 && $odd_team_data->league_id != 5 && $odd_team_data->current_score !== 'N/A')
+                            @elseif($odd_team_data->final_score === 'N/A' && $odd_team_data->isHt === 1 && $odd_team_data->league_id != 5 && $odd_team_data->current_score !== 'N/A')
                             {{$odd_team_data->current_score}}
                             @php $scoreNow = $odd_team_data->current_score ; @endphp
                             @elseif($odd_team_data->final_score === 'N/A' && in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']) && $odd_team_data->league_id === 5)
