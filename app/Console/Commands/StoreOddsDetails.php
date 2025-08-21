@@ -337,6 +337,14 @@ class StoreOddsDetails extends Command
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
                                                                 
                                                                 // Add the data to the odds_details array
+                                                                if (
+                                                                    is_null($data['game']) ||
+                                                                    $data['game'] === '+0' ||
+                                                                    $data['game'] === '0' ||
+                                                                    $data['game'] === 0
+                                                                ) {
+                                                                    continue;
+                                                                }
                                                                 array_push($odds_details, $data);
                                                                 $current_date_time = strtotime(date('Y-m-d H:i:s'));
                                                                 $event_date_time = strtotime($data['event_datetime_input']);
@@ -453,7 +461,7 @@ class StoreOddsDetails extends Command
                                                                 $data['total'] = $participant_team->event_value->total ?? null;
                                                                 $data['match'] = $participant_team->event_value->match ?? null;
                                                                 $data['strokes'] = $participant_team->event_value->strokes ?? null;
-                                                                $data['to_win'] = $participant_team->event_value->to_win ?? null;
+                                               
                                                                 $data['matchup'] = $participant_team->event_value->matchup ?? null;
                                                                 $data['rounds'] = $participant_team->event_value->rounds ?? null;
                                                                 $data['rounds_price'] = $participant_team->event_value->rounds_price ?? null;
@@ -475,9 +483,18 @@ class StoreOddsDetails extends Command
                                                                 $data['no_line'] = $participant_team->event_value->no_line ?? null;
                                                                 $data['created_at'] = date('Y-m-d H:i:s');
 
-                                                                // Prepare the upsert data
+                                                               
+                                                               
+                                                                if (
+                                                                    is_null($data['game']) ||
+                                                                    trim((string) $data['game']) === '' ||
+                                                                    in_array((string) $data['game'], ['0', '+0'], true)
+                                                                ) {
+                                                                    continue;
+                                                                }
+                                                                 // Prepare the upsert data
                                                                 $odds_details[] = $data;
-
+                                                                
                                                                 // Perform upsert in batches
                                                                 if (count($odds_details) == 1000) {
                                                                     OpenOdds::upsert($odds_details, ['event_id', 'rot', 'team_id'], array_keys($data));
@@ -516,6 +533,11 @@ class StoreOddsDetails extends Command
         
         if(count($scores) > 0):
             foreach($scores as $score_data):
+                // Skip if both scores are null
+                if (is_null($score_data->home_score) && is_null($score_data->away_score)) {
+                    continue;
+                }
+    
                 $data = array();
                 $data['event_id'] = $score_data->id ?? null;
                 $data['league_id'] = $score_data->league_id ?? null;
@@ -531,20 +553,21 @@ class StoreOddsDetails extends Command
                 $data['period_id'] = $score_data->period_id ?? null;
                 $data['period_summary'] = json_encode($score_data->period_summary) ?? null;
                 $data['created_at'] = date('Y-m-d H:i:s');
-
+    
                 array_push($scores_details, $data);
-
+    
                 if(count($scores_details) == 1000):
                     $this->upsertScores($scores_details);
                     $scores_details = array();
                 endif;
             endforeach;
         endif;
-
+    
         if(count($scores_details) > 0):
             $this->upsertScores($scores_details);
         endif;
     }
+    
 
     private function upsertScores($scores_details)
     {
