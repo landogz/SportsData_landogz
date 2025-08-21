@@ -1043,7 +1043,7 @@ class OddsController extends Controller
         }
         
     }
-    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0, $current_time ='')
+    public function get_current_score($odd, $qt1 = 0, $qt2 = 0, $qt3 = 0, $qt4 = 0, $top1 = 0, $top2 = 0, $top3 = 0, $top4 = 0, $top5 = 0, $top6 = 0, $top7 = 0, $top8 = 0, $top9 = 0, $bot1 = 0, $bot2 = 0, $bot3 = 0, $bot4 = 0, $bot5 = 0, $bot6 = 0, $bot7 = 0, $bot8 = 0, $bot9 = 0, $gamecurrentperiod = '', $current_away_score = 0, $current_home_score = 0, $ht_period = 0, $current_time ='')
     {
         $periods = json_decode($odd->period_summary);
 $latest_period_name = '';
@@ -1255,7 +1255,7 @@ if (!empty($periods)) {
                 else{
                     $odd['isHt'] =  1;
                 }
-                    $odd['current_score'] = ((int)$qt1 + (int)$qt2  + (int)$qt3  + (int)$qt4 ) ;
+             
                 endif;
 
             elseif((int)$odd->league_id == 7):
@@ -1318,7 +1318,7 @@ if (!empty($periods)) {
 
         if(in_array((int)$odd->league_id, array(1, 2, 3, 8, 18))):
          
-
+            $odd['current_score'] = ($qt1 + $qt2  + $qt3  + $qt4 ) ;
             $odd['current_period'] = $gamecurrentperiod;
             if (in_array($latest_period_name, ['1st Q', '2nd Q']))
             {

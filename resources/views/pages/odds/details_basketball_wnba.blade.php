@@ -188,8 +188,8 @@ $highestCount++;
                         </div>
                         <div class="desktop-container20">
                             <span class="desktop-text18 {{ $odd_team_data->half_time_score == $highestScore_half ? 'highlight-high-score' : '' }}">
-                            @if( $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
-                            {{ ''}}
+                            @if($odd_team_data->isHt == 'N/A' && $odd_team_data->final_score == 'N/A' && $odd_team_data->current_score == 'N/A')
+                    {{''}}
                         @else 
                         {{ $odd_team_data->half_time_score}} 
                         @endif
@@ -511,7 +511,25 @@ $imageSrc = asset('/img/image.png');
                     <h1 class="page-text07 data_row" data-game="{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '' : $odd_team_data->game) }}" data-scores="{{ isset($odd_team_data->final_score) ? ($odd_team_data->final_score != 'N/A' ? $odd_team_data->final_score : '-') : '-' }}">{{ ($odd_team_data->game > 0) ? str_replace(['o', 'u'], '', $odd_team_data->ov_un) : (($odd_team_data->game === '+0' || $odd_team_data->game === '-0') ? '' : $odd_team_data->game) }}</h1>
                    
                     <span class="page-text08  atsdata hidden" >
-                   
+                    @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']) && $odd_team_data->isHt === 0)
+                            {{$odd_team_data->current_period}} 
+                           @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '4th Q']) && $odd_team_data->isHt === 0)
+                           {{$odd_team_data->current_period}} 
+                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A'  && $odd_team_data->league_id == 5 && in_array($odd_team_data->game_period, ['6th', '7th', '8th', '9th', '10th']))
+                                @if($odd_team_data->side == 'AWAY')
+                                    @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'TOP')
+                                    {{$odd_team_data->current_period}} 
+                                    @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'TOP')
+                                    {{$odd_team_data->current_time}}
+                                    @endif
+                                @else
+                                @if($odd_team_data->league_id == 5 && $odd_team_data->period_now == 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @elseif($odd_team_data->league_id != 5 && $odd_team_data->period_now != 'BOT')
+                                {{$odd_team_data->current_period}}
+                                @endif
+                                @endif
+                            @endif 
                         @if(!empty($odd_team_data->ovun_result) && $odd_team_data->ovun_result !== 'N/A'   && $odd_team_data->ovun_result !== 'under')
                         <img 
                             src="{{ $odd_team_data->ovun_result === 'over' ? asset('img/adds/up_.png') : ($odd_team_data->ovun_result === 'push' ? asset('img/adds/push.png') : '') }}" 
