@@ -1,0 +1,872 @@
+html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}input {  padding: 2px 4px;}img {  display: block;}html { scroll-behavior: smooth  }
+    </style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-size: 16px;
+  font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.15;
+        color: var(--dl-color-gray-black);
+        background-color: var(--dl-color-gray-white);
+
+      }
+       .ats_ou_text{
+        display: flex;justify-content: space-between;
+        width: 70%;
+  }
+  .ats_ou_text a:hover{
+        color: #f28500;
+  }
+
+.dupimage{
+/*  display: none !important;*/
+}
+  .nfl-container07 h1{
+        font-weight: 900;
+  }
+    .nfl-container18 h1{
+        font-weight: 900;
+  }
+  .nfl-container {
+  width: 100%;
+  display: flex;
+  overflow: auto;
+  margin: 30px auto;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 1600px;
+}
+.nfl-container01 {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  padding: 20px;
+  align-items: flex-start;
+  border-color: var(--dl-color-gray-black);
+  border-width: 0px;
+  border-radius: 30px;
+  flex-direction: column;
+}
+.nfl-container02 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-color: var(--dl-color-gray-black);
+  border-width: 1px;
+  border-radius: var(--dl-radius-radius-radius4);
+  justify-content: flex-start;
+  border-top-width: 0px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 0px;
+
+    background-image: url(/img/helmets/matchup2.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 3.5rem 4rem;
+
+}
+.nfl-container03 {
+  flex: 0 0 auto;
+  width: 25%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text {
+  font-size: 28px;
+  font-style: normal;
+  text-align: center;
+  font-weight: 700;
+    color: white;
+}
+.nfl-container04 {
+  flex: 0 0 auto;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+    flex-direction: column;
+}
+.nfl-image {
+  width: 461px;
+  height: 192px;
+  object-fit: contain;
+}
+.nfl-container05 {
+  flex: 0 0 auto;
+  width: 25%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.nfl-text009 {
+  font-size: 28px;
+  font-style: normal;
+  text-align: center;
+  font-weight: 700;
+    color: white;
+}
+.nfl-container06 {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0px;
+}
+.nfl-container07 {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-self: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  align-items: center;
+  border-color: var(--dl-color-gray-black);
+  border-width: 2px;
+  border-radius: 0px;
+  justify-content: center;
+  background-color: #f28500;
+  border-left-width: 0px;
+  border-right-width: 0px;
+}
+.nfl-container08 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.nfl-text018 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container09 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text019 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container10 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text020 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container11 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text025 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 21px;
+  text-align: center;
+}
+.nfl-container12 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text030 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container13 {
+  flex: 0 0 auto;
+  width: 25%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text031 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 22px;
+  text-align: center;
+}
+.nfl-container14 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text032 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container15 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text033 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container16 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text038 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container17 {
+  flex: 0 0 auto;
+  width: 7%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nfl-text043 {
+  color: rgb(255, 255, 255);
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+}
+.nfl-container18 {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-self: center;
+  margin-top: 30px;
+  align-items: center;
+  border-radius: 0px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+.nfl-container19 {
+  /* margin-top: -10px; */
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.nfl-image1 {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+.nfl-container20 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text044 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.nfl-container21 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text045 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.nfl-container22 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text048 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.nfl-container23 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text051 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.nfl-container24 {
+  flex: 0 0 auto;
+  width: 25%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text052 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 21px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.nfl-container25 {
+  flex: 0 0 auto;
+  width: 7.78%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding-top: 30px;
+  border-color: #f28500;
+  border-width: 1px;
+  padding-bottom: 30px;
+  justify-content: center;
+  border-top-width: 2px;
+  border-left-width: 0px;
+  border-right-width: 0px;
+  border-bottom-width: 2px;
+}
+.nfl-text053 {
+  color: rgb(4, 4, 4);
+  width: 100%;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+@media(max-width: 991px) {
+
+  .nfl-container28 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container27 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container26 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container25 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container24 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container23 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+.nfl-container22 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.nfl-container21 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+.nfl-container20 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+
+
+
+  .nfl-container02 {
+    height: 109px;
+    padding: 1.2rem 1rem;
+    background-size: cover; 
+  }
+  .nfl-text {
+        font-size: 16px;
+  }
+  .nfl-image {
+    width: 80%;
+    height: 80%;
+  }
+  .nfl-container05 {
+    align-items: center;
+    justify-content: center;
+  }
+  .nfl-text009 {
+    font-size: 16px;
+  }
+  .nfl-text060 {
+    font-size: 18px;
+  }
+  .nfl-text077 {
+    font-size: 18px;
+  }
+  .nfl-text094 {
+    font-size: 18px;
+  }
+  .nfl-text111 {
+    font-size: 18px;
+  }
+  .nfl-text112 {
+    font-size: 16px;
+  }
+  .nfl-text113 {
+    font-size: 16px;
+  }
+
+  .nfl-image1 {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+  .nfl-container07 h1{
+        font-size: 12px;
+        font-weight: 900;
+  }
+    .nfl-container18 h1,.nfl-container62 span{
+        font-size: 12px;
+        font-weight: 900;
+  }
+  .nfl-container21,.nfl-container20,.nfl-container22,.nfl-container23,.nfl-container24,.nfl-container25,.nfl-container26,.nfl-container27,.nfl-container28{
+    height: 20px;
+  }
+  .nfl-container07{
+    margin-top: 10px;
+  margin-bottom: 0px;
+  }
+  .nfl-container18{
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .nfl-container10,.nfl-container11,.nfl-container15,.nfl-container16,.nfl-container21,.nfl-container22,.nfl-container26,.nfl-container27{
+/*    display: none;*/
+  }
+  .nfl-container19,.nfl-container20 ,.nfl-container23,.nfl-container25,.nfl-container28,.nfl-container08,.nfl-container09,.nfl-container12,.nfl-container14,.nfl-container17{
+    width: 6.8% !important
+}
+.image-left{
+  margin-right: 15px;
+}
+.image-right{
+  margin-left: 15px;
+}
+.dupimage{
+  display: flex !important;
+}
+
+.nfl-container24 {
+    width: 30%;
+}
+.nfl-container13 {
+    width: 30%;
+}
+.nfl-container01 {
+    border-width: 0px;
+}
+
+}
+@media(max-width: 767px) {
+  .nfl-text {
+    font-size: 18px;
+  }
+  .nfl-image {
+    width: 307px;
+    height: 148px;
+  }
+  .nfl-text009 {
+    font-size: 18px;
+  }
+  .nfl-image1 {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+  }
+  .nfl-text052 {
+    font-size: 20px;
+  }
+  .nfl-image2 {
+    width: 70px;
+    height: 70px;
+  }
+  .nfl-text069 {
+    font-size: 20px;
+  }
+  .nfl-image3 {
+    width: 70px;
+    height: 70px;
+  }
+  .nfl-text086 {
+    font-size: 20px;
+  }
+  .nfl-image4 {
+    width: 70px;
+    height: 70px;
+  }
+  .nfl-text103 {
+    font-size: 20px;
+  }
+  .nfl-text112 {
+    font-size: 13px;
+  }
+  .nfl-text113 {
+    font-size: 13px;
+  }
+}
+@media(max-width: 479px) {
+  .nfl-container01 {
+    padding: 10px;
+  }
+  .nfl-text {
+    font-size: 14px;
+  }
+  .nfl-image {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+  }
+  .nfl-text009 {
+    font-size: 14px;
+  }
+  .ats_ou_text{
+            width: 76%;
+  }
+  .nfl-container03 {
+    width: 20%;
+    margin: 0px -5px;
+    padding-left: 32px;
+} 
+.nfl-container05 {
+    width: 20%;
+}
+.nfl-container04{
+  width: 60%;
+}
+  .nfl-text018 {
+    font-size: 12px;
+  }
+  .nfl-text019 {
+    font-size: 12px;
+  }
+  .nfl-text020 {
+    font-size: 12px;
+  }
+  .nfl-text025 {
+    font-size: 12px;
+  }
+  .nfl-text030 {
+    font-size: 12px;
+  }
+  .nfl-text031 {
+    font-size: 12px;
+  }
+  .nfl-text032 {
+    font-size: 12px;
+  }
+  .nfl-text033 {
+    font-size: 12px;
+  }
+  .nfl-text038 {
+    font-size: 12px;
+  }
+  .nfl-text043 {
+    font-size: 12px;
+  }
+  .nfl-image1 {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+  }
+  .nfl-container07 h1{
+        font-size: 10px;
+        font-weight: 900;
+  }
+    .nfl-container18 h1{
+        font-size: 10px;
+        font-weight: 900;
+  }
+  .nfl-container21,.nfl-container20,.nfl-container22,.nfl-container23,.nfl-container24,.nfl-container25,.nfl-container26,.nfl-container27,.nfl-container28{
+    height: 20px;
+  }
+  .nfl-container07{
+    margin-top: 10px;
+  }
+  .nfl-container18{
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .nfl-container10,.nfl-container11,.nfl-container15,.nfl-container16,.nfl-container21,.nfl-container22,.nfl-container26,.nfl-container27{
+    display: none;
+  }
+  .nfl-container19,.nfl-container20 ,.nfl-container23,.nfl-container25,.nfl-container28,.nfl-container08,.nfl-container09,.nfl-container12,.nfl-container14,.nfl-container17{
+    width: 11.66666666666667% !important
+}
+.image-left{
+  margin-right: 15px;
+}
+.image-right{
+  margin-left: 15px;
+}
+.dupimage{
+  display: flex !important;
+}
+   .nfl-container18 h1,.nfl-container62 span{
+        font-size: 10px;
+        font-weight: 900;
+  }
+  .nfl-text044 {
+    font-size: 12px;
+  }
+  .nfl-text045 {
+    font-size: 12px;
+  }
+  .nfl-text048 {
+    font-size: 12px;
+  }
+  .nfl-text051 {
+    font-size: 12px;
+  }
+  .nfl-text052 {
+    font-size: 12px;
+  }
+  .nfl-text053 {
+    font-size: 12px;
+  }
+  .nfl-text054 {
+    font-size: 12px;
+  }
+  .nfl-text057 {
+    font-size: 12px;
+  }
+  .nfl-text060 {
+    font-size: 12px;
+  }
+  .nfl-image2 {
+    width: 40px;
+    height: 40px;
+  }
+  .nfl-text061 {
+    font-size: 12px;
+  }
+  .nfl-text062 {
+    font-size: 12px;
+  }
+  .nfl-text065 {
+    font-size: 12px;
+  }
+  .nfl-text068 {
+    font-size: 12px;
+  }
+  .nfl-text069 {
+    font-size: 12px;
+  }
+  .nfl-text070 {
+    font-size: 12px;
+  }
+  .nfl-text071 {
+    font-size: 12px;
+  }
+  .nfl-text074 {
+    font-size: 12px;
+  }
+  .nfl-text077 {
+    font-size: 12px;
+  }
+  .nfl-image3 {
+    width: 40px;
+    height: 40px;
+  }
+  .nfl-text078 {
+    font-size: 12px;
+  }
+  .nfl-text079 {
+    font-size: 12px;
+  }
+  .nfl-text082 {
+    font-size: 12px;
+  }
+  .nfl-text085 {
+    font-size: 12px;
+  }
+  .nfl-text086 {
+    font-size: 12px;
+  }
+  .nfl-text087 {
+    font-size: 12px;
+  }
+  .nfl-text088 {
+    font-size: 12px;
+  }
+  .nfl-text091 {
+    font-size: 12px;
+  }
+  .nfl-text094 {
+    font-size: 12px;
+  }
+  .nfl-image4 {
+    width: 40px;
+    height: 40px;
+  }
+  .nfl-text095 {
+    font-size: 12px;
+  }
+  .nfl-text096 {
+    font-size: 12px;
+  }
+  .nfl-text099 {
+    font-size: 12px;
+  }
+  .nfl-text102 {
+    font-size: 12px;
+  }
+  .nfl-text103 {
+    font-size: 12px;
+  }
+  .nfl-text104 {
+    font-size: 12px;
+  }
+  .nfl-text105 {
+    font-size: 12px;
+  }
+  .nfl-text108 {
+    font-size: 12px;
+  }
+  .nfl-text111 {
+    font-size: 12px;
+  }
+  .nfl-text112 {
+    font-size: 10px;
+  }
+  .nfl-text113 {
+    font-size: 10px;
+  }
+} 

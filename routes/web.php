@@ -131,6 +131,9 @@ Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
 Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
 
+Route::get('/nfl4core', 'NFLmins@nfl4core');
+Route::get('/nfl4corey', 'NFLmins@nfl4corey');
+
 
 Route::get('/cfb2mins', 'CFBmins@index');
 Route::get('/cfb2minsou', 'CFBmins@cfb2minsou');
@@ -197,6 +200,14 @@ Route::post('/profile/update', [MembersController::class, 'update'])->name('prof
 	Route::get('/fetchSettings_nba4', [AdminController::class, 'fetchSettings_nba4'])->name('fetchSettings_nba4');	
 	Route::get('/editSettings_nba4', [AdminController::class, 'editSettings_nba4'])->name('editSettings_nba4');
 	Route::post('/updateSettings_nba4', [AdminController::class, 'updateSettings_nba4'])->name('updateSettings_nba4');
+
+	Route::get('/nfl4', [AdminController::class, 'nfl4'])->name('nfl4')->middleware('auth');
+	Route::post('/nfl4/nfl4update', 'AdminController@nfl4update')->name('nfl4.nfl4update')->middleware('auth');
+	Route::post('/nfl4/nfl4clear', 'AdminController@nfl4clear')->name('nfl4.nfl4clear')->middleware('auth');
+	Route::post('/nfl4/setyesterday_nfl4', 'AdminController@setyesterday_nfl4')->name('nfl4.setyesterday_nfl4')->middleware('auth');	
+	Route::get('/fetchSettings_nfl4', [AdminController::class, 'fetchSettings_nfl4'])->name('fetchSettings_nfl4')->middleware('auth');	
+	Route::get('/editSettings_nfl4', [AdminController::class, 'editSettings_nfl4'])->name('editSettings_nfl4')->middleware('auth');
+	Route::post('/updateSettings_nfl4', [AdminController::class, 'updateSettings_nfl4'])->name('updateSettings_nfl4')->middleware('auth');
 
 
 	Route::post('/store', [AdminController::class, 'store'])->name('store');

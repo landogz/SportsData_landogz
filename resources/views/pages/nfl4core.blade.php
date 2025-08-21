@@ -1,0 +1,518 @@
+@extends('layouts.default')
+@section('content')
+
+<link rel="stylesheet" href="{{ asset('css/nfl.css') }}">
+<link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
+
+<style>
+    .nfl-text044,.nfl-text048,.nfl-text045,.nfl-text052,.nfl-text053{
+        font-size: 21px !important;
+    }
+   body{
+     font-family: 'Times New Roman', sans-serif;
+                                                
+   }
+   h1, h2, h3, h4, h5, h6,span {
+    font-family: 'Times New Roman', sans-serif;
+}
+   span a{
+    font-family: 'Times New Roman', sans-serif;
+}
+.sports-data-header {
+    background-image: url(/img/helmets/matchup.png);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    padding: 4.5rem 7rem;
+    display: flex;
+}
+.sports-data-header h2 {
+    color: white;
+    text-align: center;
+    padding-top: 0px;
+    font-size: 40px;
+    margin: 10px 0px;
+}
+
+.sports-data-header span{
+    color:white;
+    font-weight: 900;
+    font-size: 21px;
+    text-align: center;
+}
+.sports-flex-start{
+    align-content: center;
+}
+.sports-flex-center{
+    align-content: center;
+    justify-items: center !important;
+    text-align: center;
+}
+.sports-flex-center span{
+   text-align: center;
+}
+.sports-flex-end{
+    display: flex;
+    align-items: end;
+    flex-direction: column;
+    justify-content: space-between;
+}
+a:hover{
+   color:#f28500;
+}
+.nfl-container{
+       overflow: hidden;
+}
+.nfl-container01 {
+    padding: 0px;
+}
+.nfl-container08,.nfl-container09,.nfl-container10,.nfl-container11,.nfl-container12,.nfl-container13,.nfl-container14,.nfl-container15
+ {
+    width: 12.5%;
+    height: 30px;
+   padding-top: 25px;
+   padding-bottom: 25px;
+   justify-content: center;
+}
+.nfl-container19,.nfl-container20,.nfl-container21,.nfl-container22,.nfl-container23,.nfl-container24,.nfl-container25{
+   width: 12.5%;
+   height: 30px;
+   padding-top: 25px;
+   padding-bottom: 25px;
+   justify-content: center;
+   border-width: 1px !important;
+   border-color: #cbccce;
+}
+.nfl-container06 {
+    gap: 0px;
+}
+.nfl-container18 {
+    height: 30px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.nfl-container07 {   
+   height: 40px;
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+.nfl-image1 {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+}
+.nfl-image-header {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+/* For screens with a maximum width of 1024px */
+@media (max-width: 1024px) {
+    .sports-data-header h2 {
+        font-size: 27px !important;
+        margin: 0;
+    }
+    
+    .sports-flex-start,
+    .sports-flex-end {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    .sports-flex-center {
+        flex: 0 0 50%;
+        max-width: 50%;
+        text-align: center;
+    }
+
+    .nfl-image-header {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nfl-container08,
+    .nfl-container09,
+    .nfl-container10,
+    .nfl-container11,
+    .nfl-container12,
+    .nfl-container13,
+    .nfl-container14,
+    .nfl-container15 {
+        width: 12.5% !important;
+        height: unset !important;
+        display: flex;
+    }
+
+    .nfl-container19,
+    .nfl-container20,
+    .nfl-container21,
+    .nfl-container22,
+    .nfl-container23,
+    .nfl-container24,
+    .nfl-container25 {
+        display: flex;
+        width: 12.5% !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+
+    .nfl-text051 {
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    .nfl-image1 {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    .nfl-container19 {
+        padding: 0px 12px !important;
+    }
+
+    .team-name,
+    .division-name {
+        display: block;
+    }
+
+    .sports-data-header {
+        padding: 2.5rem 4rem !important;
+    }
+
+    .sports-data-header span {
+        font-size: 14px !important;
+        padding: 5px 0px !important;
+    }
+
+    .sports-flex-start {
+        padding-top: 3px !important;
+    }
+
+    .sports-flex-end {
+        padding: 3px 0px !important;
+    }
+    .sports-data-header .col-sm-4 {
+        padding: 0px !important;
+
+    }
+    .nfl-container07{
+    height: 35px !important; 
+    }
+    .image-left {
+        margin-right: 0px !important;
+    }
+    .nfl-container08{
+        padding: 0px 12px !important;
+    }
+
+}
+
+/* For screens with a maximum width of 768px and minimum width of 250px */
+@media (max-width: 768px) and (min-width: 250px) {
+    .nfl-text044, .nfl-text048, .nfl-text045, .nfl-text052, .nfl-text053 {
+    font-size: 10px !important;
+}
+    .nfl-image-header {
+        width: 25px;
+        height: 25px;
+    }
+
+    .nfl-container08,
+    .nfl-container09,
+    .nfl-container10,
+    .nfl-container11,
+    .nfl-container12,
+    .nfl-container13,
+    .nfl-container14,
+    .nfl-container15 {
+        width: 12.5% !important;
+        height: unset !important;
+        display: flex;
+    }
+
+    .nfl-container19,
+    .nfl-container20,
+    .nfl-container21,
+    .nfl-container22,
+    .nfl-container23,
+    .nfl-container24,
+    .nfl-container25 {
+        display: flex;
+        width: 12.5% !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .nfl-text051 {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .nfl-container19 {
+        padding: 0 8px !important;
+    }
+    .nfl-container07{
+    height: 35px !important; 
+    }
+
+    .team-name,
+    .division-name {
+        display: none !important;
+    }
+
+    .sports-data-header span {
+        font-size: 8px !important;
+        padding: 5px 0px !important;
+    }
+
+    .sports-data-header h2 {
+        font-size: 11px !important;
+        margin: 0px 0px !important;
+    }
+
+    .sports-flex-start,
+    .sports-flex-end {
+        flex: 0 0 30%;
+        max-width: 30%;
+        text-align: left;
+    }
+
+    .sports-flex-center {
+        flex: 0 0 40%;
+        max-width: 40%;
+        text-align: center;
+    }
+
+    .sports-data-header {
+        padding: 1rem 2.2rem !important;
+    }
+
+    .sports-flex-start span,
+    .sports-flex-end span {
+        font-size: 8px !important;
+    }
+
+    .nfl-image1 {
+        width: 20px !important;
+        height: 20px !important;
+    }
+    .sports-flex-start {
+        padding-top: 0px !important;
+    }
+    .sports-data-header .col-sm-4 {
+        padding: 0px !important;
+
+    }
+    .image-left {
+        margin-right: 0px !important;
+    }
+    .nfl-container08{
+        padding: 2px 12px !important;
+    }
+}
+
+.nfl-filter-buttons {
+    text-align: center;
+    margin: 20px 0;
+}
+.nfl-filter-buttons button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.nfl-filter-buttons button:hover {
+    background-color: #0056b3;
+}
+</style>
+
+<div>
+    <div class="nfl-container">
+        <div class="nfl-container01">
+            
+            <div class="sports-data-division-wrapper" id="overtime" style="width: 100%;">
+                <div class="sports-data-header">
+                    <div class="col-sm-4 sports-flex-start">
+                        <span>OU</span>
+                    </div>
+                    <div class="col-sm-4 sports-flex-center">
+                        <h2>NFL 4 Point Play</h2>
+                        <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
+                    </div>
+                    <div class="col-sm-4 sports-flex-end">
+                        <span style="cursor:pointer" onclick="window.location.href='{{url('nfl4corey')}}';">Y'Day</span>
+                        <span id="date_today">{{ $zeroTeamData->first()->home ?? '' }}</span>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="nfl-filter-buttons">        
+                <button id="toggle-view" class="btn btn-primary">Show Active</button>
+            </div>
+
+            <div class="nfl-container06">
+                @php
+                    // Group teams by division
+                    $teamsByDivision = $combinedData->groupBy('division');
+                @endphp
+             
+                @foreach ($teamsByDivision as $division => $teams)
+                    <!-- Display division header -->
+                    <div class="nfl-container07" style="height: 70px;">
+                        <div class="nfl-container08" style="padding: 30px 12px;justify-content: left !important;flex-direction: row;    background: white;">
+                            <h1 class="nfl-text025 division-name" style="text-align: left ;padding-left: 12px;    color: black;">{{ $division }}</h1>
+                        </div>
+                        <div class="nfl-container09">
+                            <h1 class="nfl-text025">Line</h1>
+                        </div>
+                        <div class="nfl-container10">
+                            <h1 class="nfl-text025">Home</h1>
+                        </div>
+                        <div class="nfl-container12">
+                            <h1 class="nfl-text025">Favs</h1>
+                        </div>
+                        <div class="nfl-container11">
+                            <h1 class="nfl-text025">Away</h1>
+                        </div>
+                        <div class="nfl-container14">
+                            <h1 class="nfl-text025">Dogs</h1>
+                        </div>
+                        <div class="nfl-container15">
+                            <h1 class="nfl-text025">Line</h1>
+                        </div>
+                        <div class="nfl-container12">
+                            <h1 class="nfl-text025">Foe</h1>
+                        </div>
+                    </div>
+         
+                    <!-- Team rows for this division -->
+                    @foreach ($teams as $index => $data)
+                        @php
+                            // Determine if the team is active or not
+                            $isActive = $data->Active == 'yes';
+                        @endphp
+                        <div class="nfl-container18" data-active="{{ $isActive ? 'yes' : 'no' }}">
+                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <img alt="image" src="{{ $data->logo }}" class="nfl-image1 image-left">
+                                <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->full_team_name ?? $data->team_nickname }}</h1>
+                            </div>
+                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text044">{!! $data->line !!}</h1>
+                            </div>
+                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text044">{!! $data->home !!}</h1>
+                            </div>
+                            <div class="nfl-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text048">{!! $data->favs !!}</h1>
+                            </div>
+                            <div class="nfl-container21" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text045">{!! $data->away !!}</h1>
+                            </div>
+                            <div class="nfl-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text052">{!! $data->dogs !!}</h1>
+                            </div>
+                            <div class="nfl-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                <h1 class="nfl-text053">{!! $data->line !!}</h1>
+                            </div>
+                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
+                                @if($data->foe)
+                                    @php
+                                        // Get the foe team data to display logo and team_name
+                                        $foeTeam = DB::table('teams')
+                                            ->where('team_id', $data->foe)
+                                            ->first();
+                                    @endphp
+                                    @if($foeTeam)
+                                        <img alt="image" src="{{ $foeTeam->logo }}" class="nfl-image1 image-left">
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</h1>
+                                    @else
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->foe }}</h1>
+                                    @endif
+                                @else
+                                    <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                @endforeach
+            </div>
+            
+            <div class="" style="text-align: center; width: 100%; margin-top:50px;">
+                <p style="padding: 0px 20px;">*Mobile Visitors... Flip Your Device For Desktop View</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+    // Function to update the button text based on the screen size
+    function updateButtonText() {
+        if ($(window).width() < 768) {
+            // Mobile view
+            $('#toggle-view').text('View All');
+        } else if ($(window).width() >= 768 && $(window).width() <= 1024) {
+            // Tablet view
+            $('#toggle-view').text('View All');
+        } else {
+            // Desktop view
+            $('#toggle-view').text('View Active');
+        }
+    }
+
+    // Update button text on page load based on the current screen size
+    updateButtonText();
+
+    // Update button text on window resize
+    $(window).resize(function () {
+        updateButtonText();
+    });
+
+    // Function to update division headers visibility
+    function updateDivisionHeaders() {
+        $('.nfl-container07').each(function () {
+            // Check if there's any visible .nfl-container18 after the header
+            const hasVisibleTeams = $(this)
+                .nextUntil('.nfl-container07', '.nfl-container18')
+                .filter(function () {
+                    return $(this).css('display') === 'flex';
+                }).length > 0;
+
+            // Show or hide the header based on visible teams
+            $(this).css('display', hasVisibleTeams ? 'flex' : 'none');
+        });
+    }
+
+    // Toggle the view button functionality
+    $('#toggle-view').on('click', function () {
+        var isActiveView = $(this).text() === "View Active"; // Check if currently active teams are being shown
+
+        if (isActiveView) {
+            // Show only active teams
+            $('.nfl-container18').each(function () {
+                if ($(this).data('active') === 'yes') {
+                    $(this).css('display', 'flex'); // Set display to flex for active teams
+                } else {
+                    $(this).css('display', 'none'); // Hide non-active teams
+                }
+            });
+            $(this).text("View All");
+        } else {
+            // Show all teams
+            $('.nfl-container18').css('display', 'flex'); // Set display to flex for all teams
+            $(this).text("View Active");
+        }
+
+        // Update division headers visibility
+        updateDivisionHeaders();
+    });
+
+    // Initial division headers update
+    updateDivisionHeaders();
+});
+</script>
+
+@endsection 

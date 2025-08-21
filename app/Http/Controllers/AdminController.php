@@ -341,6 +341,293 @@ public function updateSettings_nba4(Request $request) {
     }
 }
 
+// NFL 4-Core Admin Methods
+public function nfl4(){
+     // Define NFL divisions and their teams
+     $nflDivisions = [
+         'NFC East' => ['Dallas', 'NY Giants', 'Philadelphia', 'Washington'],
+         'NFC North' => ['Chicago', 'Detroit', 'Green Bay', 'Minnesota'],
+         'NFC South' => ['Atlanta', 'Carolina', 'New Orleans', 'Tampa Bay'],
+         'NFC West' => ['Arizona', 'LA Rams', 'San Francisco', 'Seattle'],
+         'AFC East' => ['Buffalo', 'Miami', 'New England', 'NY Jets'],
+         'AFC North' => ['Baltimore', 'Cincinnati', 'Cleveland', 'Pittsburgh'],
+         'AFC South' => ['Houston', 'Indianapolis', 'Jacksonville', 'Tennessee'],
+         'AFC West' => ['Denver', 'Kansas City', 'San Diego', 'Oakland']
+     ];
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $allTeamsWithNfl4 = DB::table('nfl4s')
+     ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+     ->select('nfl4s.*', 'teams.*') // Select columns from both tables
+     ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Group teams by division
+     $teamsWithNfl4 = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+             $team = $allTeamsWithNfl4->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
+     $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
+     ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
+     ->select('nfl4s.*', 'teams.*') // Select columns from both tables
+     ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->get();
+
+     // Group teams by division for yesterday
+     $teamsWithNfl4_yesterday = collect();
+     foreach ($nflDivisions as $division => $teamNames) {
+         foreach ($teamNames as $teamName) {
+             $team = $allTeamsWithNfl4_yesterday->where('team_name', $teamName)->first();
+             if ($team) {
+                 $team->division = $division;
+                 $teamsWithNfl4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between nfl4s and teams based on team_id and id
+     $total = DB::table('nfl4s')
+     ->where('nfl4s.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+// dd( $teamsWithNfl4);
+  return view('auth.admin.nfl4', compact('teamsWithNfl4','total'), compact('teamsWithNfl4_yesterday'));
+}
+
+public function nfl4clear(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required|string', // Ensure id is provided and is a string
+    ]);
+
+    // Check if the request_id is "alldata"
+    if ($validated['id'] === 'alldata') {
+        // Update records where game is 'today' and team_id is not 0
+        DB::table('nfl4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing data with game = 'today' and team_id != 0
+        return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+    }
+
+    // For other cases, where specific team data needs to be cleared
+    $team = DB::table('nfl4s')
+        ->where('team_id', $validated['id'])
+        ->where('game', 'today')
+        ->first();
+
+    if ($team) {
+        // Update the specific team record to clear data
+        DB::table('nfl4s')
+            ->where('team_id', $validated['id'])
+            ->where('game', 'today')
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+            ]);
+
+        // Return a success response for clearing the team data
+        return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+    }
+
+    // Return an error if the team does not exist
+    return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+}
+
+public function setyesterday_nfl4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    try {
+        // Step 1: Delete all existing records where 'game' column is 'yesterday'
+        $deleted = DB::table('nfl4s')
+            ->where('game', 'yesterday')
+            ->delete();
+
+        // Step 2: Copy all current 'today' records to 'yesterday'
+        $todayRecords = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->get();
+
+        foreach ($todayRecords as $record) {
+            $yesterdayData = [
+                'team_id' => $record->team_id,
+                'line' => $record->line,
+                'home' => $record->home,
+                'away' => $record->away,
+                'day' => $record->day,
+                'favs' => $record->favs,
+                'dogs' => $record->dogs,
+                'foe' => $record->foe,
+                'dup_line' => $record->dup_line,
+                'game' => 'yesterday',
+            ];
+            
+            DB::table('nfl4s')->insert($yesterdayData);
+        }
+
+        // Step 3: Reset all 'today' records (except team_id = 0 which keeps line/home)
+        $updated = DB::table('nfl4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->update([
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+            ]);
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function nfl4update(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'exists:nfl4s,team_id', // Ensure team exists by ID
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'string',  // Ensure new value is provided
+    ]);
+
+    // Find the team by ID from the nfl4s table
+    $team = DB::table('nfl4s')->where('team_id', $validated['id'])->first();
+
+    // Check if the team exists before trying to update
+    if (!$team) {
+        return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+    }
+
+    // Perform the dynamic update on the specific column
+    DB::table('nfl4s')
+        ->where('team_id', $validated['id'])
+        ->where('game', 'today')  // You may want to adjust this condition if needed
+        ->update([$validated['column'] => $validated['value']]);
+
+    // Return a success response
+    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+}
+
+public function fetchSettings_nfl4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('nfl4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+public function editSettings_nfl4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('nfl4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+// Update header ajax request
+public function updateSettings_nfl4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('nfl4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
 
 
 
