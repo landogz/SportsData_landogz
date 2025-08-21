@@ -525,14 +525,7 @@ public function setyesterday_nfl4(Request $request)
 
 public function nfl4update(Request $request)
 {
-    // Log the incoming request for debugging
-    \Log::info('nfl4update request received', [
-        'all_data' => $request->all(),
-        'id' => $request->input('id'),
-        'column' => $request->input('column'),
-        'value' => $request->input('value'),
-        'value_type' => gettype($request->input('value'))
-    ]);
+
 
     // Validate the incoming request
     $validated = $request->validate([
