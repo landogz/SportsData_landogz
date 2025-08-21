@@ -144,6 +144,7 @@ select option:disabled {
                                           <option value="CFB" onclick="{{url('cfbplayoffs2025')}}">CFB PLAYOFFS</option>
                                           <option value="NFLt" onclick="{{url('nfltouchdown')}}">NFL TOUCHDOWN</option>
                                           <option value="NBA4core" onclick="{{url('nba4core')}}">NBA 4 POINT PLAY</option>
+                                          <option value="NFL4core" onclick="{{url('nfl4core')}}">NFL 4 POINT PLAY</option>
                                        </select>
                                     </div>
                                 </li>  
@@ -180,6 +181,8 @@ select option:disabled {
             window.location.href = "{{url('nfltouchdown2025')}}";
         }else if (selectedValue === 'NBA4core') {
             window.location.href = "{{url('nba4core')}}";
+        }else if (selectedValue === 'NFL4core') {
+            window.location.href = "{{url('nfl4core')}}";
         }
     }
 
