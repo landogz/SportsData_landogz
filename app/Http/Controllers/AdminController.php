@@ -358,7 +358,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id
      $allTeamsWithNfl4 = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.*', 'teams.*') // Select columns from both tables
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'today') // Additional condition on 'game yday/today'
      ->get();
 
@@ -377,7 +377,7 @@ public function nfl4(){
      // Perform the INNER JOIN between nfl4s and teams based on team_id and id for yesterday
      $allTeamsWithNfl4_yesterday = DB::table('nfl4s')
      ->join('teams', 'nfl4s.team_id', '=', 'teams.id')
-     ->select('nfl4s.*', 'teams.*') // Select columns from both tables
+     ->select('nfl4s.id as nfl4s_id', 'nfl4s.team_id', 'nfl4s.Active', 'nfl4s.line', 'nfl4s.home', 'nfl4s.away', 'nfl4s.day', 'nfl4s.favs', 'nfl4s.dogs', 'nfl4s.foe', 'nfl4s.dup_line', 'nfl4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
      ->where('nfl4s.game', 'yesterday') // Additional condition on 'game yday/today'
      ->get();
 
@@ -525,29 +525,64 @@ public function setyesterday_nfl4(Request $request)
 
 public function nfl4update(Request $request)
 {
-    // Validate the incoming request
-    $validated = $request->validate([
-        'id' => 'exists:nfl4s,team_id', // Ensure team exists by ID
-        'column' => 'required|string', // Ensure column name is provided
-        'value' => 'string',  // Ensure new value is provided
+    // Log the incoming request for debugging
+    \Log::info('nfl4update request received', [
+        'all_data' => $request->all(),
+        'id' => $request->input('id'),
+        'column' => $request->input('column'),
+        'value' => $request->input('value'),
+        'value_type' => gettype($request->input('value'))
     ]);
 
-    // Find the team by ID from the nfl4s table
-    $team = DB::table('nfl4s')->where('team_id', $validated['id'])->first();
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required', // Just require the id to be present
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'nullable',  // Allow null/empty values
+    ]);
 
-    // Check if the team exists before trying to update
-    if (!$team) {
-        return response()->json(['success' => false, 'message' => 'Team not found'], 404);
+    try {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Log the conversion
+            \Log::info('Foe value conversion', [
+                'original_value' => $validated['value'],
+                'converted_value' => $value,
+                'id' => $validated['id']
+            ]);
+            
+            // Update the foe field directly
+            $updated = DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+                
+            // Log the update result
+            \Log::info('Foe update result', [
+                'id' => $validated['id'],
+                'updated' => $updated,
+                'value_set' => $value
+            ]);
+        } else {
+            // For other columns, use the original logic
+            DB::table('nfl4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update([$validated['column'] => $validated['value']]);
+        }
+
+        // Return a success response
+        return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error updating: ' . $e->getMessage()
+        ]);
     }
-
-    // Perform the dynamic update on the specific column
-    DB::table('nfl4s')
-        ->where('team_id', $validated['id'])
-        ->where('game', 'today')  // You may want to adjust this condition if needed
-        ->update([$validated['column'] => $validated['value']]);
-
-    // Return a success response
-    return response()->json(['success' => true, 'message' => 'Team updated successfully']);
 }
 
 public function fetchSettings_nfl4(Request $request) {

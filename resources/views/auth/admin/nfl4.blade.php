@@ -147,9 +147,9 @@
                                                 
                                                             <!-- Team Rows -->
                                                             @foreach ($teams as $team)
-                                                                <tr data-id="{{ $team->id }}">
+                                                                <tr data-id="{{ $team->nfl4s_id }}">
                                                                     <td>
-                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                        <input type="checkbox" class="active-checkbox" data-id="{{ $team->nfl4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                     </td>
                                                                     <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                     <td contenteditable="false" class="editable" data-column="logo">
@@ -166,10 +166,10 @@
                                                                     <td contenteditable="true" class="editable" data-column="dogs">{{ $team->dogs }}</td>
                                                                     <td>
                                                                         <div class="foe-container" style="display: flex; align-items: center; gap: 10px;">
-                                                                            <select class="form-select foe-select" data-id="{{ $team->id }}" data-column="foe" style="flex: 1;">
+                                                                            <select class="form-select foe-select" data-id="{{ $team->nfl4s_id }}" data-column="foe" style="flex: 1;">
                                                                                 <option value="">Select Opponent</option>
                                                                                 @foreach ($teamsWithNfl4 as $opponent)
-                                                                                    @if($opponent->id != $team->id)
+                                                                                    @if($opponent->nfl4s_id != $team->nfl4s_id)
                                                                                         @php
                                                                                             // Get the team nickname from teams_name table
                                                                                             $opponentNickname = DB::table('teams_name')
@@ -291,9 +291,9 @@
                                                      
                                                                 <!-- Team Rows -->
                                                                 @foreach ($teams as $team)
-                                                                    <tr data-id="{{ $team->id }}">
+                                                                    <tr data-id="{{ $team->nfl4s_id }}">
                                                                         <td>
-                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
+                                                                            <input type="checkbox" disabled class="active-checkbox" data-id="{{ $team->nfl4s_id }}" {{ $team->Active == 'yes' ? 'checked' : '' }} style="transform: scale(1.5);">
                                                                         </td>
                                                                         <td contenteditable="false" class="editable" data-column="name">{{ $team->team_name }}</td>
                                                                         <td contenteditable="false" class="editable" data-column="logo">
@@ -815,6 +815,14 @@ function hide_load(){
         var selectedOption = $(this).find('option:selected');
         var logoUrl = selectedOption.data('logo');
         
+        // Debug logging
+        console.log('Foe dropdown changed:', {
+            id: id,
+            selectedFoe: selectedFoe,
+            selectedFoeType: typeof selectedFoe,
+            selectedFoeLength: selectedFoe ? selectedFoe.length : 'null'
+        });
+        
         // Update the logo display immediately
         var logoContainer = $(this).closest('.foe-container').find('.foe-logo');
         if (selectedFoe && logoUrl) {
@@ -831,17 +839,28 @@ function hide_load(){
             _token: '{{ csrf_token() }}'
         };
 
+        // Debug logging
+        console.log('Sending data:', data);
+
         // Send AJAX request to save the data
         $.ajax({
             url: '{{ route("nfl4.nfl4update") }}',
             method: 'POST',
             data: data,
             success: function (response) {
+                console.log('Response received:', response);
                 if (response.success) {
-                    toastr.success('Opponent updated successfully.', 'Success', {
-                        positionClass: 'toast-top-right',
-                        timeOut: 5000
-                    });
+                    if (selectedFoe) {
+                        toastr.success('Opponent updated successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    } else {
+                        toastr.success('Opponent cleared successfully.', 'Success', {
+                            positionClass: 'toast-top-right',
+                            timeOut: 5000
+                        });
+                    }
                 } else {
                     toastr.error('Failed to update opponent.', 'Error', {
                         positionClass: 'toast-top-right',
@@ -849,7 +868,8 @@ function hide_load(){
                     });
                 }
             },
-            error: function () {
+            error: function (xhr, status, error) {
+                console.log('Error response:', xhr.responseText);
                 toastr.error('There was an error updating the opponent.', 'Error', {
                     positionClass: 'toast-top-right',
                     timeOut: 5000
