@@ -195,11 +195,21 @@
             <tr>
                 <td class="first-column">Iowa St •</td>
                 <td class="categories-border-right">08/23</td>
+                <td class="categories-border-right" style="text-align: center !important;">L</td>
+                <td>21-24</td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right">NFL</td>
+                <td>50' Und</td>
+            </tr>
+
+            <tr>
+                <td class="first-column">N DAKOTA</td>
+                <td class="categories-border-right">08/30</td>
                 <td class="categories-border-right" style="text-align: center !important;"></td>
                 <td></td>
-                <td style="text-align: center;">-3</td>
+                <td style="text-align: center;"></td>
                 <td class="categories-border-right"></td>
-                <td>49'</td>
+                <td></td>
             </tr>
             
         <tr style="background-color: #4F2683;color:white !important;">
@@ -213,12 +223,6 @@
       
 
             
-                <tr>
-                <td class="first-column">Iowa St •</td>
-                <td class="categories-border-right">08/23</td>
-                <td colspan="2" style="color: black !important;">0-5L5</td>
-                <td colspan="3" style="color: black !important;">10-3 OU Game One</td>
-            </tr>
      <tr>
                 <td class="first-column">N DAKOTA</td>
                 <td class="categories-border-right">08/30</td>
@@ -334,11 +338,11 @@
         <div class="col-sm-4"  style="width:33.3%;">
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">Away</h6>
-                <h6>7-12</h6>
+                <h6>7-13</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Fav</h6>
-                <h6>3-9</h6>
+                <h6>3-10</h6>
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">A Dog</h6>
@@ -346,7 +350,7 @@
             </div>   
             <div class="tendecies-score-data-flex">
                 <h6 style="margin-top:0px;">AwRvg</h6>
-                <h6>6-9</h6>
+                <h6>6-10</h6>
             </div>    
         </div> 
         <div class="vr-custom-for-table"></div>
@@ -375,7 +379,7 @@
 <div class="light-red-light-blue-solid-table">
     <div class="border-light-red-light-blue-solid-header-wildcats">
         <h6 class="fourteen-px">WILDCATS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-2 • FAVS: 3-4 • DOGS: 0-0</h6>
+        <h6 class="fourteen-px">HOME: 3-2 • AWAY: 0-3 • FAVS: 3-5 • DOGS: 0-0</h6>
     </div>
 
     <div class="tendencies-light-red-light-blue-wrapper-wildcats">
@@ -458,11 +462,11 @@
         <div class="tendecies-light-red-light-blue-wrapper-table-between-border">
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>Away</h6>
-                <h6>6-7</h6>
+                <h6>6-8</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Fav</h6>
-                <h6>2-6</h6>
+                <h6>2-7</h6>
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>A Dog</h6>
@@ -470,7 +474,7 @@
             </div>
             <div class="tendecies-light-red-light-blue-wrapper-table-between-inside">
                 <h6>AwRvg</h6>
-                <h6>3-2</h6>
+                <h6>3-3</h6>
             </div>
         </div>
         <div class="vr-custom-for-table"></div>
