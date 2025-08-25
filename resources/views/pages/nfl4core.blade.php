@@ -19,7 +19,7 @@
     font-family: 'Times New Roman', sans-serif;
 }
 .sports-data-header {
-    background-image: url(/img/helmets/matchup.png);
+    background-image: url(/img/helmets/nfl4coretop.png);
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
@@ -336,7 +336,7 @@ a:hover{
             <div class="sports-data-division-wrapper" id="overtime" style="width: 100%;">
                 <div class="sports-data-header">
                     <div class="col-sm-4 sports-flex-start">
-                        <span>OU</span>
+                        <!-- <span>OU</span> -->
                     </div>
                     <div class="col-sm-4 sports-flex-center">
                         <h2>NFL 4 Point Play</h2>
