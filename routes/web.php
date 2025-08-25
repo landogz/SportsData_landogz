@@ -25,7 +25,7 @@ Route::get('/blog', [BlogPostController::class, 'index'])->name('pages.blogs.ind
 Route::get('/blog/25', function() {
     return app(BlogPostController::class)->show(25);
 })->name('blogs.show.25')->middleware('auth');
-Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
+Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show')->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/blogs/list', [BlogPostController::class, 'adminIndex'])->name('blogs.admin.index');
