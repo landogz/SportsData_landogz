@@ -336,7 +336,7 @@ a:hover{
             <div class="sports-data-division-wrapper" id="overtime" style="width: 100%;">
                 <div class="sports-data-header">
                     <div class="col-sm-4 sports-flex-start">
-                        <span>OU</span>
+                        <!-- <span>OU</span> -->
                     </div>
                     <div class="col-sm-4 sports-flex-center">
                         <h2>NFL 4 Core</h2>
