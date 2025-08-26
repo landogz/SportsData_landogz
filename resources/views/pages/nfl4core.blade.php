@@ -339,7 +339,7 @@ a:hover{
                         <!-- <span>OU</span> -->
                     </div>
                     <div class="col-sm-4 sports-flex-center">
-                        <h2>NFL 4 Point Play</h2>
+                        <h2>NFL 4 Core</h2>
                         <span id="middletext">{{ $zeroTeamData->first()->line ?? '' }}</span>
                     </div>
                     <div class="col-sm-4 sports-flex-end">
