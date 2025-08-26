@@ -365,7 +365,7 @@ $today = \Carbon\Carbon::now();
                                     @elseif( $overorunder === 'under')
                                         
                                         <span style="margin-top: 8px;">
-                                        
+                                
                                         {{
     (!is_null($odd_team_data->score_event_id)) 
         ? (
@@ -374,7 +374,7 @@ $today = \Carbon\Carbon::now();
                     ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                     : '')
                 : ($odd_team_data->ats !== 'N/A' 
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->at) 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                     : '')
         )
         : ''
