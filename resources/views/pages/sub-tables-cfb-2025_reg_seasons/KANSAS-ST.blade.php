@@ -98,6 +98,17 @@
         font-size: 10px;
         font-weight: 800;
         color: #111705;
+    }
+
+    /* Hover effects for locked content */
+    .locked-content:hover {
+        background-color: #e9ecef !important;
+        transform: scale(1.02);
+    }
+
+    .locked-table-cell:hover {
+        background-color: #e9ecef !important;
+    }
         margin-top: 4px; 
     } 
 
@@ -195,10 +206,23 @@
             <tr>
                 <td class="first-column">Iowa St •</td>
                 <td class="categories-border-right">08/23</td>
+                @auth
                 <td class="categories-border-right" style="text-align: center !important;">L</td>
                 <td>21-24</td>
                 <td style="text-align: center;">-3</td>
                 <td class="categories-border-right">NFL</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">-3</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
                 <td>50' Und</td>
             </tr>
 
@@ -409,6 +433,7 @@
                 </div>
             </div>
             
+            @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center;">
                     <h6>2025 RESULTS</h6>
@@ -430,6 +455,32 @@
                     <h6></h6>
                 </div>
             </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies" style="height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                </div>
+            </div>
+            @endauth
         </div>
     </div>
 
