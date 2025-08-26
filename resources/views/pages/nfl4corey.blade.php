@@ -26,7 +26,7 @@
     margin: 10px 0px;
 }
 .sports-data-header {
-    background-image: url(/img/helmets/matchup.png);
+    background-image: url(/img/helmets/nfl4coretop.png);
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
