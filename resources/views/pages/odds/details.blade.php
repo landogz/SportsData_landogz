@@ -470,7 +470,7 @@ $today = \Carbon\Carbon::now();
                                 </span>
                                 @else
                                 {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
-                                <!-- for MLBs' -->
+                                <!-- for MLBs's -->
                                 @endif
                                 @if($odd_team_data->league_id == 5)
                                 <span class="desktop-text35">
