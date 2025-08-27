@@ -20,6 +20,7 @@
    @if ($odd[0]->sportsbook_id == 52)   
       <!-- @if ($odd[0]->league_id != $current_league)
          @php
+         dsfsfsdfsdfsd
             $loopCounter = 0;
          @endphp      
           @if ($current_sport_id != 0)

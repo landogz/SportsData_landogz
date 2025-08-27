@@ -458,7 +458,8 @@ $today = \Carbon\Carbon::now();
                                         </span>
                                     @endif
                                     
-                                    @if($loop->index == 1) <!-- This checks if it's the second iteration in the loop -->
+                                    @if($loop->index == 1)
+                                     <!-- This checks if it's the second iteration in the loop this is added -->
                                         <span class="desktop-text31">
                                             {{$odd_team_data->first_half_money_line}}
                                         </span>
@@ -470,7 +471,7 @@ $today = \Carbon\Carbon::now();
                                 </span>
                                 @else
                                 {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
-                                <!-- for MLBs' -->
+                                <!-- for MLBs'ssss -->
                                 @endif
                                 @if($odd_team_data->league_id == 5)
                                 <span class="desktop-text35">
