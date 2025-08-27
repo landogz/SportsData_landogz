@@ -458,7 +458,8 @@ $today = \Carbon\Carbon::now();
                                         </span>
                                     @endif
                                     
-                                    @if($loop->index == 1) <!-- This checks if it's the second iteration in the loop -->
+                                    @if($loop->index == 1)
+                                     <!-- This checks if it's the second iteration in the loop this is added -->
                                         <span class="desktop-text31">
                                             {{$odd_team_data->first_half_money_line}}
                                         </span>
