@@ -253,7 +253,8 @@ $today = \Carbon\Carbon::now();
                         </div>
                         <div class="desktop-container22">
                             
-                            <span class="desktop-text20" style="display: flex;align-items: center;justify-content:space-around;width: 95%;    font-weight: 600 !important;">
+                        <span class="desktop-text20" 
+                        style="display: flex; justify-content: space-between; align-items: center; width: 75%; font-weight: 600 !important;">
                             @if(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'AWAY' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['1st Q', '3rd Q']) && $odd_team_data->isHt === 0)
                             {{$odd_team_data->current_period}} 
                            @elseif(($odd_team_data->final_score == 'N/A') && $odd_team_data->current_period !== 'N/A' && $odd_team_data->side == 'HOME' && $odd_team_data->league_id != 5 && in_array($odd_team_data->current_period, ['2nd Q', '4th Q']) && $odd_team_data->isHt === 0)
@@ -352,22 +353,19 @@ $today = \Carbon\Carbon::now();
                                     : '' 
                                 }}
 
-                                </span>
+                                </span> 
+                                <span style="display: flex; align-items: center; gap: 4px;">
                                         <img 
                                             src="{{ $odd_team_data->game_result === 'win' ? asset('img/adds/money_odds.png') : '' }}" 
                                             alt="{{ $odd_team_data->game_result }}" 
                                             loading="lazy"   style="width: 23px !important;"
                                             class="desktop-image1">
-                                        <span style="margin-top: 8px;">
-
-
-
-        
-                                        </span>
+                            </span>
+                                        
                                     @elseif( $overorunder === 'under')
                                         
                                         <span style="margin-top: 8px;">
-
+                                
                                         {{
     (!is_null($odd_team_data->score_event_id)) 
         ? (
@@ -376,7 +374,7 @@ $today = \Carbon\Carbon::now();
                     ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                     : '')
                 : ($odd_team_data->ats !== 'N/A' 
-                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->at) 
+                    ? str_replace(['Ovr', 'Und', 'Push', ' W'], '', $odd_team_data->ats) 
                     : '')
         )
         : ''
@@ -423,7 +421,7 @@ $today = \Carbon\Carbon::now();
                                     src="{{ $odd_team_data->game_result === 'push' ? asset('img/adds/push.png') : '' }}" 
                                     alt="{{ $odd_team_data->game_result }}" 
                                     loading="lazy"   style="width: 23px !important;"
-                                    class="desktop-image1">
+                                    class="desktop-image1"> 
                                 @endif
 
                            
@@ -472,7 +470,7 @@ $today = \Carbon\Carbon::now();
                                 </span>
                                 @else
                                 {{ $odd_team_data->nhlpuckline >= 0 ? '+' . '1.5' :'-1.5' }} {{$odd_team_data->game_price}} 
-                                <!-- for MLB' -->
+                                <!-- for MLBs' -->
                                 @endif
                                 @if($odd_team_data->league_id == 5)
                                 <span class="desktop-text35">
@@ -608,7 +606,7 @@ $today = \Carbon\Carbon::now();
 
     } elseif (
         $odd_team_data->final_score === 'N/A' &&
-        $odd_team_data->isHt === 0 &&
+        $odd_team_data->isHt === 1 &&
         $odd_team_data->league_id != 5 &&
         $odd_team_data->current_score !== 'N/A'
     ) {
