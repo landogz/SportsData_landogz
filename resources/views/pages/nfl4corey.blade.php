@@ -254,9 +254,16 @@ a:hover{
     height: 35px !important; 
     }
 
-    .team-name,
-    .division-name {
+    .team-name {
         display: none !important;
+    }
+    
+    .division-name {
+        font-size: 8px !important;
+        padding-left: 4px !important;
+        line-height: 1.2 !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
     }
 
     .sports-data-header span {
@@ -326,6 +333,13 @@ a:hover{
 .nfl-filter-buttons button:hover {
     background-color: #0056b3;
 }
+
+/* Hide "Login Required" text on mobile devices */
+@media (max-width: 768px) {
+    .login-text {
+        display: none !important;
+    }
+}
 </style>
 
 <div>
@@ -394,45 +408,161 @@ a:hover{
                             $isActive = $data->Active == 'yes';
                         @endphp
                         <div class="nfl-container18" data-active="{{ $isActive ? 'yes' : 'no' }}">
-                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <img alt="image" src="{{ $data->logo }}" class="nfl-image1 image-left">
-                                <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->full_team_name ?? $data->team_nickname }}</h1>
+                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <img alt="image" src="{{ $data->logo }}" class="nfl-image1 image-left">
+                                    <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->full_team_name ?? $data->team_nickname }}</h1>
+                                @else
+                                    <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                        <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                            <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                <span style="font-size: 16px;">🔒</span>
+                                                <span class="login-text">Login Required</span>
+                                            </h6>
+                                        </div>
+                                    </a>
+                                @endauth
                             </div>
-                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text044">{!! $data->line !!}</h1>
-                            </div>
-                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text044">{!! $data->home !!}</h1>
-                            </div>
-                            <div class="nfl-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text048">{!! $data->favs !!}</h1>
-                            </div>
-                            <div class="nfl-container21" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text045">{!! $data->away !!}</h1>
-                            </div>
-                            <div class="nfl-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text052">{!! $data->dogs !!}</h1>
-                            </div>
-                            <div class="nfl-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                <h1 class="nfl-text053">{!! $data->line !!}</h1>
-                            </div>
-                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }};">
-                                @if($data->foe)
-                                    @php
-                                        // Get the foe team data to display logo and team_name
-                                        $foeTeam = DB::table('teams')
-                                            ->where('team_id', $data->foe)
-                                            ->first();
-                                    @endphp
-                                    @if($foeTeam)
-                                        <img alt="image" src="{{ $foeTeam->logo }}" class="nfl-image1 image-left">
-                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</h1>
+                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text044">{!! $data->line !!}</h1>
+                                @else
+                                    @if(!empty($data->line) && $data->line != '-' && $data->line != '' && $data->line != '0')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
                                     @else
-                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->foe }}</h1>
+                                        <h1 class="nfl-text044">{!! $data->line !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container20" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text044">{!! $data->home !!}</h1>
+                                @else
+                                    @if(!empty($data->home) && $data->home != '-' && $data->home != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text044">{!! $data->home !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container23" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text048">{!! $data->favs !!}</h1>
+                                @else
+                                    @if(!empty($data->favs) && $data->favs != '-' && $data->favs != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text048">{!! $data->favs !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container21" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text045">{!! $data->away !!}</h1>
+                                @else
+                                    @if(!empty($data->away) && $data->away != '-' && $data->away != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text045">{!! $data->away !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container24" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text052">{!! $data->dogs !!}</h1>
+                                @else
+                                    @if(!empty($data->dogs) && $data->dogs != '-' && $data->dogs != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text052">{!! $data->dogs !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container25" style="background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    <h1 class="nfl-text053">{!! $data->line !!}</h1>
+                                @else
+                                    @if(!empty($data->line) && $data->line != '-' && $data->line != '' && $data->line != '0')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text053">{!! $data->line !!}</h1>
+                                    @endif
+                                @endauth
+                            </div>
+                            <div class="nfl-container19" style="padding: 25px 12px;justify-content: left;flex-direction: row;background-color: {{ $index % 2 == 0 ? '#F2F2F2' : '#ffffff' }}; position: relative;">
+                                @auth
+                                    @if($data->foe)
+                                        @php
+                                            // Get the foe team data to display logo and team_name
+                                            $foeTeam = DB::table('teams')
+                                                ->where('team_id', $data->foe)
+                                                ->first();
+                                        @endphp
+                                        @if($foeTeam)
+                                            <img alt="image" src="{{ $foeTeam->logo }}" class="nfl-image1 image-left">
+                                            <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $foeTeam->team_name ?? $foeTeam->team_nickname }}</h1>
+                                        @else
+                                            <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">{{ $data->foe }}</h1>
+                                        @endif
+                                    @else
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
                                     @endif
                                 @else
-                                    <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
-                                @endif
+                                    @if(!empty($data->foe) && $data->foe != '-' && $data->foe != '')
+                                        <a href="{{ route('login', ['redirect' => url()->current()]) }}" style="text-decoration: none; color: inherit; width: 100%;">
+                                            <div class="" style="width: 100%; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                                                <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                    <span style="font-size: 16px;">🔒</span>
+                                                    <span class="login-text">Login Required</span>
+                                                </h6>
+                                            </div>
+                                        </a>
+                                    @else
+                                        <h1 class="nfl-text044 team-name" style="padding-left: 12px !important;text-align:left">-</h1>
+                                    @endif
+                                @endauth
                             </div>
                         </div>
                     @endforeach

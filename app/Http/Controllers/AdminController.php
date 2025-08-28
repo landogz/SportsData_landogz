@@ -646,6 +646,314 @@ public function updateSettings_nfl4(Request $request) {
     }
 }
 
+// CFB 4-Core Admin Methods
+public function cfb4(){
+     // Define CFB team groupings with team IDs as specified
+     $cfbTeamGroupings = [
+         'FIRST FOUR' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
+         'KNOCKIN ON THE DOOR' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
+         'LAST FOUR' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
+         'DIRTY DOZEN - FIRST SIX' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
+         'DIRTY DOZEN - SECOND SIX' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+     ];
+
+     // Create a flat list of all team IDs from the groupings
+     $allGroupedTeamIds = [];
+     foreach ($cfbTeamGroupings as $group => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $allGroupedTeamIds[] = $teamId;
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id
+     $allTeamsWithCfb4 = DB::table('cfb4s')
+     ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('cfb4s.game', 'today') // Additional condition on 'game yday/today'
+     ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
+     ->get();
+
+     // Group teams by the specified groupings
+     $teamsWithCfb4 = collect();
+     foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $team = $allTeamsWithCfb4->where('team_id', $teamId)->first();
+             if ($team) {
+                 $team->conference = $groupName; // Use groupName as conference for display
+                 $teamsWithCfb4->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id for yesterday
+     $allTeamsWithCfb4_yesterday = DB::table('cfb4s')
+     ->join('teams', 'cfb4s.team_id', '=', 'teams.team_id')
+     ->select('cfb4s.id as cfb4s_id', 'cfb4s.team_id', 'cfb4s.Active', 'cfb4s.line', 'cfb4s.home', 'cfb4s.away', 'cfb4s.day', 'cfb4s.favs', 'cfb4s.dogs', 'cfb4s.foe', 'cfb4s.dup_line', 'cfb4s.game', 'teams.team_name', 'teams.logo') // Select specific columns to avoid conflicts
+     ->where('cfb4s.game', 'yesterday') // Additional condition on 'game yday/today'
+     ->whereIn('cfb4s.team_id', $allGroupedTeamIds) // Filter by specific team IDs
+     ->get();
+
+     // Group teams by the specified groupings for yesterday
+     $teamsWithCfb4_yesterday = collect();
+     foreach ($cfbTeamGroupings as $groupName => $teamIds) {
+         foreach ($teamIds as $teamId) {
+             $team = $allTeamsWithCfb4_yesterday->where('team_id', $teamId)->first();
+             if ($team) {
+                 $team->conference = $groupName; // Use groupName as conference for display
+                 $teamsWithCfb4_yesterday->push($team);
+             }
+         }
+     }
+
+     // Perform the INNER JOIN between cfb4s and teams based on team_id and id
+     $total = DB::table('cfb4s')
+     ->where('cfb4s.team_id', '-1') // Additional condition on 'game yday/today'
+     ->get();
+
+// dd( $teamsWithCfb4);
+  return view('auth.admin.cfb4', compact('teamsWithCfb4','total','teamsWithCfb4_yesterday','cfbTeamGroupings'));
+}
+
+public function cfb4clear(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required|string', // Ensure id is provided and is a string
+    ]);
+
+    // Check if the request_id is "alldata"
+    if ($validated['id'] === 'alldata') {
+        // Update records where game is 'today' and team_id is not 0
+        DB::table('cfb4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->where('team_id', '!=', -1)
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+                'Active' => 'no',
+            ]);
+
+        // Return a success response for clearing data with game = 'today' and team_id != 0
+        return response()->json(['success' => true, 'message' => 'Data cleared successfully for game = today and team_id != 0']);
+    }
+
+    // For other cases, where specific team data needs to be cleared
+    $team = DB::table('cfb4s')
+        ->where('team_id', $validated['id'])
+        ->where('game', 'today')
+        ->first();
+
+    if ($team) {
+        // Update the specific team record to clear data
+        DB::table('cfb4s')
+            ->where('team_id', $validated['id'])
+            ->where('game', 'today')
+            ->update([
+                'line' => null,
+                'home' => null,
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+            ]);
+
+        // Return a success response for clearing the team data
+        return response()->json(['success' => true, 'message' => 'Team data cleared successfully']);
+    }
+
+    // Return an error if the team does not exist
+    return response()->json(['success' => false, 'message' => 'Team not found or game is not today']);
+}
+
+public function setyesterday_cfb4(Request $request)
+{
+    // Validate the incoming request, ensuring the action is legitimate
+    $validated = $request->validate([
+        '_token' => 'required',  // Ensure CSRF token is valid
+    ]);
+
+    try {
+        // Step 1: Delete all existing records where 'game' column is 'yesterday'
+        $deleted = DB::table('cfb4s')
+            ->where('game', 'yesterday')
+            ->delete();
+
+        // Step 2: Copy all current 'today' records to 'yesterday'
+        $todayRecords = DB::table('cfb4s')
+            ->where('game', 'today')
+            ->get();
+
+        foreach ($todayRecords as $record) {
+            $yesterdayData = [
+                'team_id' => $record->team_id,
+                'line' => $record->line,
+                'home' => $record->home,
+                'away' => $record->away,
+                'day' => $record->day,
+                'favs' => $record->favs,
+                'dogs' => $record->dogs,
+                'foe' => $record->foe,
+                'dup_line' => $record->dup_line,
+                'game' => 'yesterday',
+            ];
+            
+            DB::table('cfb4s')->insert($yesterdayData);
+        }
+
+        // Step 3: Reset all 'today' records (except team_id = 0 which keeps line/home)
+        $updated = DB::table('cfb4s')
+            ->where('game', 'today')
+            ->where('team_id', '!=', 0)
+            ->update([
+                'away' => null,
+                'day' => null,
+                'favs' => null,
+                'dogs' => null,
+                'foe' => null,
+                'dup_line' => null,
+            ]);
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Successfully moved today\'s data to yesterday and reset today\'s data'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function cfb4update(Request $request)
+{
+    // Validate the incoming request
+    $validated = $request->validate([
+        'id' => 'required', // Just require the id to be present
+        'column' => 'required|string', // Ensure column name is provided
+        'value' => 'nullable',  // Allow null/empty values
+    ]);
+
+    try {
+        // For foe column updates, handle differently
+        if ($validated['column'] === 'foe') {
+            // Convert empty string to null for foe field
+            $value = empty($validated['value']) ? null : $validated['value'];
+            
+            // Update the foe field directly
+            $updated = DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update(['foe' => $value]);
+                
+
+        } else {
+            // For other columns, use the original logic
+            DB::table('cfb4s')
+                ->where('id', $validated['id'])
+                ->where('game', 'today')
+                ->update([$validated['column'] => $validated['value']]);
+        }
+
+        // Return a success response
+        return response()->json(['success' => true, 'message' => 'Team updated successfully']);
+        
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false, 
+            'message' => 'Error updating: ' . $e->getMessage()
+        ]);
+    }
+}
+
+public function fetchSettings_cfb4(Request $request) {
+    // Get the 'game' parameter from the request, default to 'today' if not provided
+    $game = $request->get('game');
+    
+    // Query to fetch records based on the team_id and game date
+    $employees = DB::table('cfb4s')
+        ->where('team_id', 0)
+        ->where('game', $game)  // Filter based on 'game' column (today or yesterday)
+        ->get();
+
+    // Generate the HTML output
+    $output = '';
+    if ($employees->count() > 0) {
+        $output .= '<table class="table table-hover" id="settings">
+        <thead> 
+            <tr>
+                <th>Middle Text</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>';
+        
+        foreach ($employees as $employee) {
+            $output .= '<tr>
+                <td>' . $employee->line . '</td>
+                <td>' . $employee->home . '</td>
+                <td>
+                    <a href="#" id="' . $employee->id . '" class="text-success mx-1 editIconSettings" data-bs-toggle="modal" data-bs-target="#editheaderModal"><i class="bi-pencil-square h4"></i></a>
+                </td>
+            </tr>';
+        }
+        $output .= '</tbody></table>';
+    } else {
+        $output = '<div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+            No record in the database!
+        </div>';
+    }
+
+    return response()->json($output);
+}
+
+public function editSettings_cfb4(Request $request) {
+    // Get the ID from the request
+    $id = $request->id;
+
+    // Use the where method to find the record by ID
+    $emp = DB::table('cfb4s')->where('id', $id)->first();  // Use first() to get a single record
+
+    // Return the record as a JSON response
+    return response()->json($emp);
+}
+
+// Update header ajax request
+public function updateSettings_cfb4(Request $request) {
+    // Prepare the data to be updated
+    $empData = [
+        'line' => $request->middletext_today,
+        'home' => $request->date_today
+    ];
+
+    // Update the record in the database
+    $updated = DB::table('cfb4s')->where('id', $request->header_id)->update($empData);
+
+    // Check if update was successful
+    if ($updated) {
+        return response()->json([
+            'status' => 200,
+            'message' => 'Settings updated successfully.'
+        ]);
+    } else {
+        return response()->json([
+            'status' => 500,
+            'message' => 'Failed to update settings.'
+        ]);
+    }
+}
+
 
 
 

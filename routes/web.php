@@ -131,8 +131,8 @@ Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
 Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
 
-Route::get('/nfl4core', 'NFLmins@nfl4core')->middleware('auth');
-Route::get('/nfl4corey', 'NFLmins@nfl4corey')->middleware('auth');
+Route::get('/nfl4core', 'NFLmins@nfl4core');
+Route::get('/nfl4corey', 'NFLmins@nfl4corey');
 
 Route::get('/cfb4core', 'CFBmins@cfb4core');
 Route::get('/cfb4corey', 'CFBmins@cfb4corey');
