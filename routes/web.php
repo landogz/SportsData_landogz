@@ -25,7 +25,7 @@ Route::get('/blog', [BlogPostController::class, 'index'])->name('pages.blogs.ind
 Route::get('/blog/25', function() {
     return app(BlogPostController::class)->show(25);
 })->name('blogs.show.25')->middleware('auth');
-Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show')->middleware('auth');
+Route::get('/blog/{id}', [BlogPostController::class, 'show'])->name('blogs.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/blogs/list', [BlogPostController::class, 'adminIndex'])->name('blogs.admin.index');
@@ -131,8 +131,11 @@ Route::get('/nfl2minsou', 'NFLmins@nfl2minsou');
 Route::get('/nfl2minsy', 'NFLmins@index1');
 Route::get('/nfl2minsouy', 'NFLmins@nfl2minsou1');
 
-Route::get('/nfl4core', 'NFLmins@nfl4core');
-Route::get('/nfl4corey', 'NFLmins@nfl4corey');
+Route::get('/nfl4core', 'NFLmins@nfl4core')->middleware('auth');
+Route::get('/nfl4corey', 'NFLmins@nfl4corey')->middleware('auth');
+
+Route::get('/cfb4core', 'CFBmins@cfb4core');
+Route::get('/cfb4corey', 'CFBmins@cfb4corey');
 
 
 Route::get('/cfb2mins', 'CFBmins@index');
@@ -487,3 +490,12 @@ Route::post('/check-auth', function () {
 });
 
 Route::get('/get-box-statistics', [AllTimeController::class, 'getBoxStatistics']);
+
+// CFB 4-Core Routes
+Route::get('/cfb4', [AdminController::class, 'cfb4'])->name('cfb4')->middleware('auth');
+Route::post('/cfb4/cfb4update', 'AdminController@cfb4update')->name('cfb4.cfb4update')->middleware('auth');
+Route::post('/cfb4/cfb4clear', 'AdminController@cfb4clear')->name('cfb4.cfb4clear')->middleware('auth');
+Route::post('/cfb4/setyesterday_cfb4', 'AdminController@setyesterday_cfb4')->name('cfb4.setyesterday_cfb4')->middleware('auth');
+Route::get('/fetchSettings_cfb4', [AdminController::class, 'fetchSettings_cfb4'])->name('fetchSettings_cfb4')->middleware('auth');
+Route::get('/editSettings_cfb4', [AdminController::class, 'editSettings_cfb4'])->name('editSettings_cfb4')->middleware('auth');
+Route::post('/updateSettings_cfb4', [AdminController::class, 'updateSettings_cfb4'])->name('updateSettings_cfb4')->middleware('auth');
