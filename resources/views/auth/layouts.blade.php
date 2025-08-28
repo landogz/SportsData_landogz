@@ -171,7 +171,7 @@
           <li>
             <a class="nav-link collapsed" href="{{ route('nfl4') }}">
               <i class="bi bi-card-list"></i>
-              <span>NFL 4 Point Play</span>
+              <span>NFL 4 Core</span>
             </a>
           </li>
         </ul>
@@ -206,6 +206,12 @@
             <a class="nav-link collapsed" href="{{ route('cfbsousettings') }}">
               <i class="bi bi-card-list"></i>
               <span>CFB2MinsSou</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" href="{{ route('cfb4') }}">
+              <i class="bi bi-card-list"></i>
+              <span>CFB 4 Core</span>
             </a>
           </li>
         </ul>
