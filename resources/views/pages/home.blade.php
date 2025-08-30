@@ -107,7 +107,7 @@
 								</div>
 								<div class="col-md-2">
 									<div>
-										<img src="{{ asset('img/MLBGroupOrange.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+										<img src="{{ asset('img/SportsData_NFL.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 									</div>
 								</div>
 								<div class="col-md-5">
@@ -830,7 +830,7 @@
 									</div>
 									<div class="col-md-2">
 										<div>
-											<img src="{{ asset('img/MLBGroupOrange.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+											<img src="{{ asset('img/SportsData_NFL.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 										</div>
 									</div>
 									<div class="col-md-5">
@@ -1357,7 +1357,7 @@
 											</div>
 											<div class="col-md-4">
 												<div>
-													<img src="{{ asset('img/MLBGroupOrange.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
+													<img src="{{ asset('img/SportsData_NFL.png') }}" alt="Performance Image" style="display: inline-block; vertical-align: middle;">
 												</div>
 											</div>
 											<div class="col-md-4">
