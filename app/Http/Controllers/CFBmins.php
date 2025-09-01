@@ -154,11 +154,11 @@ class CFBmins extends Controller
     public function cfb4core(){
         // Define CFB team groupings with team IDs as specified
         $cfbTeamGroupings = [
-            'FIRST FOUR' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
-            'KNOCKIN ON THE DOOR' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
-            'LAST FOUR' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
-            'DIRTY DOZEN - FIRST SIX' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'DIRTY DOZEN - SECOND SIX' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
+            'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
+            'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
+            'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
+            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
         ];
 
         // Create a flat list of all team IDs from the groupings
@@ -204,11 +204,11 @@ class CFBmins extends Controller
     public function cfb4corey(){
         // Define CFB team groupings with team IDs as specified
         $cfbTeamGroupings = [
-            'FIRST FOUR' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
-            'KNOCKIN ON THE DOOR' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
-            'LAST FOUR' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
-            'DIRTY DOZEN - FIRST SIX' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
-            'DIRTY DOZEN - SECOND SIX' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
+            'Teams Ranked 1-4' => [49, 57, 107, 56], // Texas, Penn St, Georgia, Ohio St
+            'Teams Ranked 5-8' => [35, 117, 65, 137], // Clemson, LSU, Miami Fl, Notre Dame
+            'Teams Ranked 9-12' => [116, 97, 111, 50], // Alabama, Oregon, S Carolina, Texas AM
+            'Teams Ranked 13-18' => [133, 108, 43, 59, 121, 64], // Smu, Florida, Kansas St, Michigan, BYU, Illinois
+            'Teams Ranked 19-24' => [58, 45, 48, 113, 104, 99] // Iowa, Missouri, Oklahoma, Auburn, USC, Arizona St
         ];
 
         // Create a flat list of all team IDs from the groupings
