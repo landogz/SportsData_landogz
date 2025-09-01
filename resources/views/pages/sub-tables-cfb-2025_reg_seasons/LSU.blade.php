@@ -196,11 +196,31 @@
             <tr>
                 <td class="first-column">@ Clemson</td>
                 <td class="categories-border-right">08/30</td>
-                <td class="categories-border-right" style="text-align: center !important;"></td>
-                <td></td>
-                <td style="text-align: center;">&nbsp;4</td>
-                <td class="categories-border-right"></td>
-                <td>57'</td>
+                @auth
+                <td class="categories-border-right" style="text-align: center !important;">W</td>
+                <td>17-10</td>
+                <td style="text-align: center;">5'</td>
+                <td class="categories-border-right">ADW</td>
+                @else
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important; color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td class="locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                <td style="text-align: center;">5'</td>
+                <td class="categories-border-right locked-table-cell" style="text-align: center !important;color: #6c757d; cursor: pointer; transition: background-color 0.3s ease;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                    <span style="font-size: 14px;">🔒</span>
+                </td>
+                @endauth
+                <td>56' Und</td>
+            </tr>
+            
+     <tr>
+                <td class="first-column">LA TECH</td>
+                <td class="categories-border-right">09/06</td>
+                <td colspan="2" style="color: black !important;"></td>
+                <td colspan="3" style="color: black !important;"></td>
             </tr>
        
         <tr style="background-color: #4E2984;color:white !important;">
@@ -213,13 +233,6 @@
             </tr>
 
 
-            
-            <tr>
-                <td class="first-column">@ Clemson</td>
-                <td class="categories-border-right">08/30</td>
-                <td colspan="2" style="color: black !important;"></td>
-                <td colspan="3" style="color: black !important;"></td>
-            </tr>
      <tr>
                 <td class="first-column">LA TECH</td>
                 <td class="categories-border-right">09/06</td>
@@ -370,7 +383,7 @@
 <div class="orange-violet-solid-table">
     <div class="border-orange-violet-solid-header-lsu">
         <h6 class="fourteen-px">TIGERS Q1 • ATS RESULTS GAMES 1-3 • 2022</h6>
-        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 1-3 • FAVS: 1-5 • DOGS: 1-0 </h6>
+        <h6 class="fourteen-px">HOME: 1-2 • AWAY: 2-3 • FAVS: 1-5 • DOGS: 2-0 </h6>
     </div>
 
     <div class="tendencies-orange-violet-wrapper">
@@ -383,44 +396,71 @@
                     <h6>TIGERS Q1 TENDENCIES</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>5-1 Doggies</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center; padding: 5px 0px;">
+                    <h6>6-1 Doggies</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>1-6 vs New Foe ( Ø rvg L3Y)</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>2-6 vs New Foe ( Ø rvg L3Y)</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6>1-4 L5 Games</h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                    <h6>2-4 L6 Games</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
                     <h6></h6>
                 </div>
             </div>
             
+            @auth
             <div style="flex: 0.3;">
                 <div class="outline-tendencies-lsu" style="margin-bottom: 1rem; height: 40px; display: flex; align-items: center; justify-content: center;">
                     <h6>2025 RESULTS</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                    <h6><img alt="image" src="img/adds/money.png" class="nba-image1 image-right" style="width:20px"></h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; ">
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
-                </div>
-
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                    <h6>&nbsp;</h6>
                 </div>
             </div>
+            @else
+            <div class="locked-content" style="flex: 0.3; cursor: pointer;" onclick="window.location.href='{{ route('login') }}?redirect={{ urlencode(request()->url()) }}'">
+                <div class="outline-tendencies-lsu" style="margin-bottom: 1rem; height: 40px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; transition: all 0.3s ease;">
+                    <h6 style="color: #6c757d; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 16px;">🔒</span>
+                        <span>Login Required</span>
+                    </h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">Sign in to view</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">2025 results</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">and data</h6>
+                </div>
+
+                <div class="tendecies-score-data-flex" style="justify-content: center; background-color: #f8f9fa; border: 2px dashed #dee2e6; border-top: none; transition: all 0.3s ease; padding: 5px 0px;">
+                    <h6 style="color: #6c757d; margin: 0;">🔒</h6>
+                </div>
+            </div>
+            @endauth
         </div>
     </div>
 
