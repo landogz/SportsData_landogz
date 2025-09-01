@@ -95,6 +95,8 @@ a:hover{
    height: 40px;
     margin-top: 20px;
     margin-bottom: 0px;
+    
+    background-color: #369434  !important;
 }
 .nfl-image1 {
     width: 30px;
