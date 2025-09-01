@@ -710,8 +710,16 @@ public function cfb4(){
      ->where('cfb4s.team_id', '-1') // Additional condition on 'game yday/today'
      ->get();
 
+     // Get all teams with sport_id = 1 and league_id = 2 for Foe dropdown
+     $allCfbTeams = DB::table('teams')
+         ->where('sport_id', 1)
+         ->where('league_id', 2)
+         ->select('team_id', 'team_name', 'logo')
+         ->orderBy('team_name')
+         ->get();
+
 // dd( $teamsWithCfb4);
-  return view('auth.admin.cfb4', compact('teamsWithCfb4','total','teamsWithCfb4_yesterday','cfbTeamGroupings'));
+  return view('auth.admin.cfb4', compact('teamsWithCfb4','total','teamsWithCfb4_yesterday','cfbTeamGroupings','allCfbTeams'));
 }
 
 public function cfb4clear(Request $request)
