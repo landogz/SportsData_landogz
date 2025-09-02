@@ -407,8 +407,8 @@ padding: 0px 5px !important;
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                <h6>&nbsp;</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
@@ -416,7 +416,7 @@ padding: 0px 5px !important;
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <h6><img alt="image" src="img/adds/trash.png" class="nba-image1 image-right" style="width:20px"></h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">

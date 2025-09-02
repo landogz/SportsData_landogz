@@ -415,8 +415,8 @@
                     <h6>2025 RESULTS</h6>
                 </div>
 
-                <div class="tendecies-score-data-flex" style="justify-content: center;">
-                    <h6></h6>
+                <div class="tendecies-score-data-flex" style="justify-content: center;padding: 5px 0px;">
+                <h6>&nbsp;</h6>
                 </div>
 
                 <div class="tendecies-score-data-flex" style="justify-content: center;">

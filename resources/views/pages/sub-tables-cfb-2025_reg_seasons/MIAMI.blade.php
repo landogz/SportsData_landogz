@@ -572,19 +572,19 @@
             <div class="vr-custom-for-table"></div>
             <div class="">
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Vs Top 16</h6>
+                    <h6>Off Win</h6>
                     <h6>6-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Home</h6>
+                    <h6>Off Loss</h6>
                     <h6>3-1</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>Away</h6>
+                    <h6>vs Conf</h6>
                     <h6>8-6</h6>
                 </div>
                 <div class="border-orange-violet-solid-header-between-white-inside">
-                    <h6>N Conf</h6>
+                    <h6>Vs N Conf</h6>
                     <h6>3-1</h6>
                 </div>
             </div>
