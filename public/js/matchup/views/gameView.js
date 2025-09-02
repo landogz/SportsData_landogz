@@ -262,12 +262,18 @@ class GameView {
               "%somethingDownRightTeamBLabel%",
               "off Dog" 
             );
+            htmlId = ++htmlId;
+            markup = markup.replace("%htmlId%", htmlId);
+            markup = markup.replace("%htmlId%", htmlId);
           }
           else{
             markup = markup.replaceAll(
               "%somethingDownRightTeamBLabel%",
               "off Fav" 
             );
+            htmlId = ++htmlId;
+            markup = markup.replace("%htmlId%", htmlId);
+            markup = markup.replace("%htmlId%", htmlId);
           }
          
 
